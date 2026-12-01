@@ -181,13 +181,13 @@ def profil(dirg, k):
                 if c.get('wand') is not None and not FIX[q]: Wn[q] = c['wand']
         # 5) Glätten: Absperrung in ruhigen Bögen, Flächen mit glatten Umrissen (die Kante zwischen den Belägen bleibt hart – eigene Flächen im Spiel)
         Wn = gauss(Wn, 2.5, ~FIX)
-        for _ in range(2):   # höchstens 1 m Abstandsänderung je 5 m (≈ 11°), nur nach innen begrenzen
+        for _ in range(2):   # höchstens 2,5 m Abstandsänderung je 5 m (≈ 27°, wie echte Auslaufenden), nur nach innen begrenzen
             for q in range(1, 2 * ns):
                 a0, b0 = (q - 1) % ns, q % ns
-                if not FIX[b0] and not FIX[a0]: Wn[b0] = min(Wn[b0], Wn[a0] + 1.0)
+                if not FIX[b0] and not FIX[a0]: Wn[b0] = min(Wn[b0], Wn[a0] + 2.5)
             for q in range(2 * ns, 0, -1):
                 a0, b0 = q % ns, (q - 1) % ns
-                if not FIX[b0] and not FIX[a0]: Wn[b0] = min(Wn[b0], Wn[a0] + 1.0)
+                if not FIX[b0] and not FIX[a0]: Wn[b0] = min(Wn[b0], Wn[a0] + 2.5)
         Wn = gauss(Wn, 1.2, ~FIX)
         Wn[FIX] = 0
         A = gauss(A, 1.4); A[A < 1.0] = 0
@@ -223,9 +223,9 @@ def neu_wande(E, out):
             v = w[q] * (1 - t) + w[q2] * t if w[q] > 0 and w[q2] > 0 else (w[q] if t < .5 else w[q2])
             if v > 0:
                 W[i] = HW[i] + v
-        for _ in range(2):   # wie im Spiel: höchstens 0,35 m je Abschnitt, dann runden
-            for i in range(2 * N): j = i % N; W[(i + 1) % N] = min(W[(i + 1) % N], W[j] + 0.35)
-            for i in range(2 * N, 0, -1): j = i % N; W[(i - 1) % N] = min(W[(i - 1) % N], W[j] + 0.35)
+        for _ in range(2):   # wie im Spiel: höchstens 0,5 m je Meter, dann runden
+            for i in range(2 * N): j = i % N; W[(i + 1) % N] = min(W[(i + 1) % N], W[j] + 0.5 * DS)
+            for i in range(2 * N, 0, -1): j = i % N; W[(i - 1) % N] = min(W[(i - 1) % N], W[j] + 0.5 * DS)
         W = np.maximum(gauss(W, 3.0), HW + 1.6)
         res.append(W)
     return res
