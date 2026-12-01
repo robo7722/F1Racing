@@ -141,5 +141,65 @@
   "wand": null,
   "grund": "Rechts sind die Boxeneinfahrt und das Gelände dahinter als Asphalt-Auslauf erkannt. In Wirklichkeit liegt ein Grasstreifen vor der Boxeneinfahrt.",
   "pruefung": "Bild suz_04800: Rechts von 5039 bis 5231 deckt das Blau die abzweigende Boxeneinfahrt und das Gelände dahinter ab. Direkt am Rand liegt nur ein schmaler Grasstreifen. Die Korrektur setzt nur Asphalt auf 0, der echte Kies davor (bis ≈ 5040) bleibt erhalten."
+ },
+ {
+  "seite": "R",
+  "von": 2040,
+  "bis": 2130,
+  "asphalt_bis": null,
+  "kies_von": 0,
+  "kies_bis": 8,
+  "wand": null,
+  "grund": "Rechts hinter Degner 2 ist im Luftbild nur grüne Grasböschung, das Ergebnis zeichnet dort ein gelbes Kiesbett.",
+  "pruefung": "Richtung stimmt: Der gelbe Keil rechts zwischen 2094 und 2142 liegt auf der grünen Grasböschung und gehört weg. Direkt neben dem Fahrbahnrand (R) liegt aber ein ca. 8 m breiter heller, beiger Streifen in derselben Farbe wie das Kiesbett von Degner 2. kies_bis = 0 würde ihn als Gras stehen lassen. Deshalb angepasst: Kies 0–8 m, darüber Gras.",
+  "runde": 2
+ },
+ {
+  "seite": "R",
+  "von": 2190,
+  "bis": 2380,
+  "asphalt_bis": null,
+  "kies_von": 0,
+  "kies_bis": 12,
+  "wand": null,
+  "grund": "Innen rechts vor der Unterführung liegt nur ein schmaler heller Streifen (~8 m), dahinter grünes Gras bis zur oberen Strecke; das Ergebnis zeichnet ein Kiesbett von bis zu ~40 m quer über das Gras.",
+  "pruefung": "Bestätigt: Innen (R) an Degner 2 zeichnet das Ergebnis eine große gelbe Fläche, die bis zur oberen Strecke über die grüne Böschung reicht. Das ist falsch. Der beige Streifen direkt am Rand ist selbst NICHT gelb, das Kies sitzt erst ab der Graskante. Der Streifen ist ca. 12–18 m breit (bei 2334–2380 schmaler, ca. 5–8 m), also breiter als 8 m. Mit kies_von = null bliebe zudem der falsche Anfang erhalten. Angepasst: Kies 0–12 m.",
+  "runde": 2
+ },
+ {
+  "seite": "L",
+  "von": 3390,
+  "bis": 3520,
+  "asphalt_bis": null,
+  "kies_von": 1.5,
+  "kies_bis": 24,
+  "wand": 26,
+  "grund": "Außen in der ersten Spoon-Kurve (links) liegt ein breites, gleichmäßig helles Kiesbett bis zur Absperrung; das Ergebnis zeigt dort nur Gras.",
+  "pruefung": "Bestätigt: Links (außen) liegt bei 3390–3500 ein breites, gleichmäßig hellbeiges Kiesbett bis zur sichtbaren Mauer/Leitplankenlinie, bei 3438 etwa 23–25 m. Das Ergebnis zeigt dort Gras. Die grüne Linie steht aber bei ca. 13–15 m mitten im Kies und würde ihn abschneiden, darum wand = 26. Ab ca. 3520 grenzt links nur noch ein schmaler Streifen an die große dunkle Asphaltfläche (Logo-Fläche). Der Bereich ist daher auf 3390–3520 gekürzt.",
+  "runde": 2
+ },
+ {
+  "seite": "R",
+  "von": 3740,
+  "bis": 3990,
+  "asphalt_bis": null,
+  "kies_von": 16,
+  "kies_bis": 34,
+  "wand": 36,
+  "grund": "Außen in der zweiten Spoon-Kurve folgt auf den ~20 m breiten Asphalt-Auslauf ein beiges Kiesbett von ~15–20 m bis zur Mauer. Die grüne Linie steht schon am Ende des Asphalts, deshalb wird der Kies abgeschnitten.",
+  "pruefung": "Bestätigt: Außen (R) in der zweiten Spoon-Kurve folgt auf den dunklen Asphalt-Auslauf ein heller beiger Kiesstreifen bis zur äußeren Mauer. Die grüne Linie steht am Ende des Asphalts und schneidet den Kies ab. Gemessen (Fahrbahn ≈ 13 m): Bei 3838 ist der Asphalt ca. 13 m breit, der Kies reicht bis ca. 33 m, die Mauer steht bei ca. 34 m. Bei 3790 ist der Asphalt ca. 20 m breit, der Kies reicht bis ca. 37 m. Bei 3680–3740 ist kaum Kies zu sehen (Asphalt bis zur Außenkante), dafür setzt sich der Kies bis ca. 3990 fort. Werte und Bereich sind deshalb leicht angepasst.",
+  "runde": 2
+ },
+ {
+  "seite": "L",
+  "von": 5240,
+  "bis": 5320,
+  "asphalt_bis": 30,
+  "kies_von": null,
+  "kies_bis": null,
+  "wand": 35,
+  "grund": "Links an der Casio-Schikane liegt eine große türkis bemalte Asphaltfläche (Logo-Insel), etwa 30–40 m tief. Sie wird nicht als Asphalt erkannt, und die grüne Linie läuft mitten durch die Fläche.",
+  "pruefung": "Bestätigt: Links (Innenseite) an der Schikane bei 5247–5320 liegt die türkis bemalte Asphalt-Insel mit Schriftzügen, dahinter die dunkle Notausfahrt bis zur Mauer vor der Tribüne. Das sind etwa 30 m Asphalt und eine Mauer bei ca. 31–40 m. Die grüne Linie läuft mitten durch die Insel (ca. 12 m), und die Insel ist nur teilweise blau. asphalt_bis 30 und wand 35 liegen im Rahmen.",
+  "runde": 2
  }
 ]
