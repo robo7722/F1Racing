@@ -252,7 +252,7 @@ Gelände (nur bei Strecken mit `el`):
 4. **Kerbs**: `KERB[i] = 1`, wo im Umkreis von ±3 Abschnitten der Radius unter 350 m liegt. `KERBL`/`KERBR` sind normalerweise identisch.
 5. **Ideallinie**: `ropeLine` spannt ein „Seil“ durch die Fahrbahn (mit Kerb bis `HW + 0,2`, sonst `HW − 1,15`) → `RL` (seitlicher Versatz je Abschnitt).
 6. **Absperrung**: `WL`/`WR` = Abstand der Mauer von der Mittellinie (Formel siehe `wall`/`runoff`). Danach automatische Korrekturen: enge Haarnadeln (innere Planke dicht an der Fahrbahn), nahe Nachbarabschnitte (Lücke zwischen den Absperrungen), nie näher als `HW + 1,2`. `NOWALL` markiert Stellen ohne Mauer (Bit 1 links, Bit 2 rechts), z. B. wo sich die innere Planke über die Fahrbahn falten würde.
-7. **Auslaufzonen**: `GRL`/`GRR` (Kiesbett), `PAVEZ` (Schikane mit ebener Asphalt-/Kiesfläche, nur über die Hilfsfunktion `noWall(a, b, ext, pave)`), `GOL`/`GOR` (äußere Kiesgrenze, nur im `refFull`-Pfad).
+7. **Auslaufzonen** (ab v3.07 für permanente Strecken gemessen: `AUSLAUF.<k>`, siehe `docs/AUSLAUF.md`): `GRL`/`GRR` (Kiesbett), `PAVEZ` (Schikane mit ebener Asphalt-/Kiesfläche, nur über die Hilfsfunktion `noWall(a, b, ext, pave)`), `GOL`/`GOR` (äußere Kiesgrenze, nur im `refFull`-Pfad).
 8. **Tempoprofile und Ideallinie**: `buildProfile`, `buildRacingLine`.
 9. **Boden**: Geländeplatte, Geländebänder von der Mauer ins Umland, Gras-Füllstreifen zwischen Fahrbahn und Mauer.
 10. **Fahrbahn**: `hStrip` für Asphalt, weiße Linien, Kerbs (drei Streifen, 1,5 m breit, Farbe wechselt alle 2 Abschnitte), Auslauf je `runoffKind`, Gummispur auf der Ideallinie in Brems- und Kurvenbereichen.
