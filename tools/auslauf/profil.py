@@ -16,6 +16,12 @@ PITOUT = {'yas', 'mia'}
 ALPHA = ''.join(chr(c) for c in range(40, 127) if c != 92)   # 86 Zeichen
 ZCAP = 36.0   # breitere „Ausläufe“ sind fast immer Fahrerlager, Parkplätze oder Servicewege
 # handgebaute Abschnitte (Streckenmeter): Spielwerte behalten – Mexikos Foro Sol (Mauern vor den Rängen), Boxeneinfahrt São Paulo
+KORR = {}
+_kd = os.path.join(HIER, 'korrekturen')
+if os.path.isdir(_kd):
+    for _f in os.listdir(_kd):
+        if _f.endswith('.json'):
+            KORR[_f[:-5]] = json.load(open(os.path.join(_kd, _f)))
 AUSNAHMEN = {'mex': [(3500, 3840)], 'bra': [(-360, -200)]}
 
 
@@ -82,6 +88,20 @@ def zone(c, step=0.5, off0=0.4):
     return a, k0, k1, o(end) + step / 2, closed, obst
 
 
+def gauss(v, sig, mask=None):
+    """Gauß-Glättung auf dem geschlossenen Rundkurs; mit mask nur über die markierten Stationen (andere bleiben, wie sie sind)"""
+    v = np.asarray(v, float); n = len(v); r = int(3 * sig) + 1
+    w = np.exp(-0.5 * (np.arange(-r, r + 1) / sig) ** 2)
+    m = np.ones(n, bool) if mask is None else np.asarray(mask, bool)
+    out = v.copy()
+    for i in range(n):
+        if not m[i]: continue
+        idx = [(i + d) % n for d in range(-r, r + 1)]
+        mm = m[idx]
+        out[i] = (v[idx] * w * mm).sum() / (w * mm).sum()
+    return out
+
+
 def medfilt(v, r):
     v = np.asarray(v, float); n = len(v)
     return np.array([np.median(v[[(i + d) % n for d in range(-r, r + 1)]]) for i in range(n)])
@@ -115,20 +135,9 @@ def profil(dirg, k):
                 if closed == 'X' and Wn[q] < gw:   # bemalte Flächen/Bauten: unsicher – nur nach außen verschieben
                     Wn[q] = 0
             OB[q] = obst if obst is not None else 99.0
-        # glätten: Median über 25 m, kurze Kiesstücke (< 15 m) weg
+        # 1) Ausreißer weg: Median über 25 m
         A = medfilt(A, 2); K0 = medfilt(K0, 2); K1 = medfilt(K1, 2); Wn = medfilt(Wn, 2); OB = medfilt(OB, 2)
-        has = K1 > 0
-        for q in range(ns):
-            if has[q]:
-                r = 0
-                while r < ns and has[(q + r) % ns]:
-                    r += 1
-                l2 = 0
-                while l2 < ns and has[(q - l2) % ns]:
-                    l2 += 1
-                if r + l2 - 1 < 3:
-                    K1[q] = K0[q] = 0
-        # Kurveninnenseite: Querschnitte fächern auf – nichts weiter als 70 % des Radius (wie foldLim im Spiel)
+        # 2) Kurveninnenseite: Querschnitte fächern auf – nichts weiter als 70 % des Radius (wie foldLim im Spiel)
         for q, row in enumerate(LB['st']):
             i = row['i']; kk = 0.0
             for d in range(-8, 9):
@@ -144,21 +153,56 @@ def profil(dirg, k):
                 i = row['i']
                 if max(abs(KS[(i + d) % N]) for d in range(-30, 31, 3)) < 1 / 250:
                     K0[q] = K1[q] = 0
+        # 3) Rückfallwert der Absperrung (Faustregel, aber nie in Bäume/Gebäude, in Schikanen nicht dicht am Randstein)
         W = WL if sd < 0 else WR
+        FIX = np.zeros(ns, bool)
         for q, row in enumerate(LB['st']):
             i = row['i']; s = q * 5.0
-            if any(a0 <= s - (L if a0 < 0 and s > L / 2 else 0) <= b0 for a0, b0 in AUSNAHMEN.get(k, [])):
-                A[q] = K0[q] = K1[q] = Wn[q] = 0; continue
-            game = W[i] - HW[i]
-            if sd == pit and (s >= L - 420 or s <= 270):   # Boxengasse: Spielwerte behalten
-                A[q] = K0[q] = K1[q] = Wn[q] = 0; continue
+            if any(a0 <= s - (L if a0 < 0 and s > L / 2 else 0) <= b0 for a0, b0 in AUSNAHMEN.get(k, [])) or (sd == pit and (s >= L - 420 or s <= 270)):
+                FIX[q] = True; continue   # Ausnahmen und Boxengasse: Spielwerte behalten
             if Wn[q] <= 0:
-                # keine klare Auslaufgrenze: Spielwert, aber nie in Bäume/Gebäude und in Schikanen nicht dicht an die Fahrbahn
-                w = game
+                w = W[i] - HW[i]
                 if w < 6 and OB[q] > 10:
                     w = min(10.0, OB[q] - 1.5)
-                w = min(w, OB[q] - 1.0) if OB[q] < 99 else w
-                Wn[q] = max(w, 2.2) if abs(w - game) > 0.5 else 0
+                if OB[q] < 99:
+                    w = min(w, OB[q] - 1.0)
+                Wn[q] = max(w, 2.2)
+        # 4) Korrekturen aus der Bildprüfung (korrekturen/<k>.json) – vor dem Glätten, damit auch sie weich eingebunden werden
+        for c in KORR.get(k, []):
+            if nm not in c['seite']:
+                continue
+            for q in range(ns):
+                s = q * 5.0
+                if not (c['von'] <= s <= c['bis'] or (c['von'] > c['bis'] and (s >= c['von'] or s <= c['bis']))):
+                    continue
+                if c.get('asphalt_bis') is not None: A[q] = c['asphalt_bis']
+                if c.get('kies_bis') is not None:
+                    K1[q] = c['kies_bis']; K0[q] = c.get('kies_von') or max(1.5, A[q]) if K1[q] else 0
+                if c.get('wand') is not None and not FIX[q]: Wn[q] = c['wand']
+        # 5) Glätten: Absperrung in ruhigen Bögen, Flächen mit glatten Umrissen (die Kante zwischen den Belägen bleibt hart – eigene Flächen im Spiel)
+        Wn = gauss(Wn, 2.5, ~FIX)
+        for _ in range(2):   # höchstens 1 m Abstandsänderung je 5 m (≈ 11°), nur nach innen begrenzen
+            for q in range(1, 2 * ns):
+                a0, b0 = (q - 1) % ns, q % ns
+                if not FIX[b0] and not FIX[a0]: Wn[b0] = min(Wn[b0], Wn[a0] + 1.0)
+            for q in range(2 * ns, 0, -1):
+                a0, b0 = q % ns, (q - 1) % ns
+                if not FIX[b0] and not FIX[a0]: Wn[b0] = min(Wn[b0], Wn[a0] + 1.0)
+        Wn = gauss(Wn, 1.2, ~FIX)
+        Wn[FIX] = 0
+        A = gauss(A, 1.4); A[A < 1.0] = 0
+        has = K1 - K0 > 0.5
+        wd = np.where(has, K1 - np.maximum(K0, 1.5), 0)
+        k0f = K0.copy()   # Kiesanfang auch zwischen den Kiesstationen bekannt (für die Auslaufkanten)
+        for q in range(ns):
+            if not has[q]:
+                for d in range(1, 6):
+                    if has[(q - d) % ns]: k0f[q] = K0[(q - d) % ns]; break
+                    if has[(q + d) % ns]: k0f[q] = K0[(q + d) % ns]; break
+        wd = gauss(wd, 1.6)   # Kiesbett läuft an den Enden schräg aus statt im Treppenschnitt
+        k0f = gauss(np.maximum(k0f, 1.5), 1.6)
+        K0 = np.where(wd > 1.5, k0f, 0); K1 = np.where(wd > 1.5, k0f + wd, 0)
+        A[FIX] = 0; K0[FIX] = 0; K1[FIX] = 0
         out[nm] = {'a': A, 'k0': K0, 'k1': K1, 'w': Wn}
     return E, out
 
@@ -179,6 +223,10 @@ def neu_wande(E, out):
             v = w[q] * (1 - t) + w[q2] * t if w[q] > 0 and w[q2] > 0 else (w[q] if t < .5 else w[q2])
             if v > 0:
                 W[i] = HW[i] + v
+        for _ in range(2):   # wie im Spiel: höchstens 0,35 m je Abschnitt, dann runden
+            for i in range(2 * N): j = i % N; W[(i + 1) % N] = min(W[(i + 1) % N], W[j] + 0.35)
+            for i in range(2 * N, 0, -1): j = i % N; W[(i - 1) % N] = min(W[(i - 1) % N], W[j] + 0.35)
+        W = np.maximum(gauss(W, 3.0), HW + 1.6)
         res.append(W)
     return res
 

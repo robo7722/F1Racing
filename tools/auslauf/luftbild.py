@@ -73,7 +73,7 @@ def mosaic(lat, lon, z, pad_px=40):
     return img, (x0, y0)
 
 
-def overlay(E, k, z=17, s0=None, s1=None, new=None, f=None, flaechen=None):
+def overlay(E, k, z=17, s0=None, s1=None, new=None, f=None, flaechen=None, nur_rand=False, alt=True, marken=None):
     g = Geo(k)
     N, DS = E['N'], E['DS']
     G = np.c_[E['PX'], E['PZ']]; RXZ = np.c_[E['RX'], E['RZ']]; HW = np.array(E['HW'])
@@ -94,7 +94,7 @@ def overlay(E, k, z=17, s0=None, s1=None, new=None, f=None, flaechen=None):
         for sg in (-1, 1):
             dr.line(px(G[run] + RXZ[run] * (sg * HW[run])[:, None]), fill=(255, 255, 255, 200), width=1)
         GR = (np.array(E['GRL']), np.array(E['GRR']))
-        for W, sg, gr in ((WL, -1, GR[0]), (WR, 1, GR[1])):
+        for W, sg, gr in (() if nur_rand or not alt else ((WL, -1, GR[0]), (WR, 1, GR[1]))):
             P = px(G[run] + RXZ[run] * (sg * W[run])[:, None])
             for a in range(len(run) - 1):
                 c = (255, 40, 40, 230) if not (E['NW'][run[a]] & (1 if sg < 0 else 2)) else (255, 140, 140, 120)
@@ -105,7 +105,7 @@ def overlay(E, k, z=17, s0=None, s1=None, new=None, f=None, flaechen=None):
                 if gr[i]:
                     q = px((G[i] + RXZ[i] * sg * (HW[i] + 2.5))[None])[0]
                     dr.ellipse([q[0] - 1.5, q[1] - 1.5, q[0] + 1.5, q[1] + 1.5], fill=(255, 220, 0, 220))
-        if flaechen:   # neue Auslaufflächen: [(Seite, innen, außen, Farbe)] – Abstände ab Mittellinie je Index
+        if flaechen and not nur_rand:   # neue Auslaufflächen: [(Seite, innen, außen, Farbe)] – Abstände ab Mittellinie je Index
             for sg, I0, I1, colr in flaechen:
                 for a in range(0, len(run) - 1):
                     i, j = run[a], run[a + 1]
@@ -113,17 +113,21 @@ def overlay(E, k, z=17, s0=None, s1=None, new=None, f=None, flaechen=None):
                         continue
                     poly = px(np.array([G[i] + RXZ[i] * sg * I0[i], G[j] + RXZ[j] * sg * I0[j], G[j] + RXZ[j] * sg * I1[j], G[i] + RXZ[i] * sg * I1[i]]))
                     dr.polygon(poly, fill=colr)
-        if new is not None:
+        if new is not None and not nur_rand:
             for W, sg in ((new[0], -1), (new[1], 1)):
                 dr.line(px(G[run] + RXZ[run] * (sg * W[run])[:, None]), fill=(40, 255, 80, 230), width=2)
     try:
         font = ImageFont.load_default(size=14)
     except Exception:
         font = ImageFont.load_default()
-    step = int(100 / DS) if s0 is not None else int(250 / DS)
+    step = int((marken or (100 if s0 is not None else 250)) / DS)
     for i in idx[::max(1, step)]:
         q = px((G[i] + RXZ[i] * 0)[None])[0]
-        dr.text((q[0] + 4, q[1] - 4), str(int(i * DS)), fill=(255, 255, 255, 255), font=font, stroke_width=2, stroke_fill=(0, 0, 0, 255))
+        dr.text((q[0] + 4, q[1] - 4), str(int(round(i * DS))), fill=(255, 255, 255, 255), font=font, stroke_width=2, stroke_fill=(0, 0, 0, 255))
+        if marken:
+            for sg, t in ((-1, 'L'), (1, 'R')):
+                p2 = px((G[i] + RXZ[i] * sg * (HW[i] + 14))[None])[0]
+                dr.text((p2[0] - 4, p2[1] - 7), t, fill=(255, 255, 80, 255), font=font, stroke_width=2, stroke_fill=(0, 0, 0, 255))
     if f:
         img.save(f, quality=85)
     return img

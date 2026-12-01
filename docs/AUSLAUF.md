@@ -35,6 +35,22 @@ So wirkt das im Spiel (`buildTrack`):
 
 Strecken ohne Daten (Stadtkurse, Nordschleife, Monaco, Kartbahnen) laufen unverändert über die alten Regeln.
 
+## Glättung (Rückmeldung 01.12.2026: „keine harten Kanten bei den Absperrungen, flüssige Übergänge, aber abgehackt zwischen Kies/Gras“)
+
+- **Absperrung:** keine Sprünge und Knicke. In `profil.py` Gauß-Glättung (σ ≈ 12 m) und höchstens 1 m Abstandsänderung je 5 m, danach noch einmal weich gerundet.
+  Im Spiel wird die Neigung auf 0,35 m je Abschnitt (≈ 10°) begrenzt, dann dreifach gemittelt (≈ Gauß). Die Planke läuft so in ruhigen Bögen.
+  Erst danach kommt der Abstand zu anderen Streckenästen, damit die Glättung nie in einen Nachbarast schiebt.
+  Wo keine Messung vorliegt, wird der Rückfallwert (Faustregel) in die Glättung einbezogen. Daten und Faustregel gehen so ohne Sprung ineinander über.
+- **Flächen:** Kies, Asphalt und Gras sind getrennte Flächen mit **harter** Grenze, ohne Überblendung. Nur ihre Umrisse sind geglättet (Gauß σ ≈ 7–8 m).
+  Kiesbetten laufen an den Enden schräg aus, statt in 5-m-Treppen abzubrechen.
+
+## Korrekturen aus der Bildprüfung
+
+`tools/auslauf/korrekturen/<k>.json`: Liste von Korrekturen, die `profil.py` vor dem Glätten anwendet.
+Felder: `seite` (`L`, `R`, `LR`), `von`/`bis` (Streckenmeter), `asphalt_bis`, `kies_von`, `kies_bis`, `wand` (Meter ab Fahrbahnrand; `null` = unverändert, `0` = keine Fläche).
+Entstanden sind sie aus einer Bildprüfung: `pruefbilder.py` erzeugt je 400 m ein Bildpaar (links das echte Luftbild, rechts das Ergebnis).
+Ein Prüfer je Strecke schlug Korrekturen vor, ein unabhängiger Gegenprüfer musste jede bestätigen. Übernommen wurden nur bestätigte Korrekturen.
+
 ## Werkzeuge (`tools/auslauf/`)
 
 | Skript | Zweck |
@@ -45,6 +61,7 @@ Strecken ohne Daten (Stadtkurse, Nordschleife, Monaco, Kartbahnen) laufen unver�
 | `luftbild.py` | Luftbild (Esri World Imagery, Kachel-Zwischenspeicher außerhalb des Repos) mit Spielrand überlagern. Rot = Absperrung im Spiel, gelb = Kies im Spiel |
 | `erkennen.py` | Luftbild-Querschnitte je 5 m klassifizieren: Asphalt, Kies/Erde, Gras, Bäume, Sonstiges. → `mess/<k>_lb.json`, `--bild` zeigt die Klassen |
 | `profil.py` | Auslaufprofil ableiten: zusammenhängende Asphalt-/Kieszone ab Randstein, OSM-Kies hat Vorrang, Absperrung am Zonenende, sonst Faustregel (aber nie in Bäume, in engen Kurven nicht dicht am Randstein). Ausgabe als JS, `--bild` zeigt neu (grün) gegen alt (rot) mit blauen Asphalt- und gelben Kiesflächen |
+| `pruefbilder.py` | Bildpaare je 400 m für die Prüfung (echt / Ergebnis, Metermarken alle 50 m, L/R) |
 | `einbauen.py` | JS-Daten in `index.html` eintragen |
 | `sonde.js` | Draufsichten aus dem Spiel (Headless-Chromium, Linux) |
 
