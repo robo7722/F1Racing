@@ -3050,7 +3050,7 @@ const RAINC = (() => {
 })();
 // Gischt: weiche Wasserschleier hinter den Hinterrädern (wenige, große, schwache Partikel; in Kameranähe ausgeblendet – sonst füllt ein Schleier das ganze Bild)
 const SPRAY = (() => {
-  const n = 1400, p = new Float32Array(n * 3), v = new Float32Array(n * 3), life = new Float32Array(n), max = new Float32Array(n), s = new Float32Array(n * 2), al = new Float32Array(n), size = new Float32Array(n), a = new Float32Array(n);
+  const n = 1800, p = new Float32Array(n * 3), v = new Float32Array(n * 3), life = new Float32Array(n), max = new Float32Array(n), s = new Float32Array(n * 2), al = new Float32Array(n), size = new Float32Array(n), a = new Float32Array(n), own = new Uint8Array(n);   // own: Teilchen des eigenen Autos (schwächere Luftbremse, siehe ownSpray)
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); geo.setAttribute('aA', new THREE.BufferAttribute(a, 1));
   const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { uScale: { value: 500 }, uCol: { value: new THREE.Color(0.7, 0.73, 0.78) } },
     vertexShader: `attribute float aSize, aA; uniform float uScale; varying float vA; void main() { vec4 mv = modelViewMatrix * vec4( position, 1.0 ); float d = - mv.z;
@@ -3061,12 +3061,14 @@ const SPRAY = (() => {
       }` });
   const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.visible = false; pts.renderOrder = 4; scene.add(pts);
   const o = { n, i: 0, live: false, pts, mat,
-    emit(x, y, z, vx, vy, vz, lf, s0, s1, a0) { const i = o.i; o.i = (i + 1) % n; o.live = true; p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z; v[i * 3] = vx; v[i * 3 + 1] = vy; v[i * 3 + 2] = vz; life[i] = max[i] = lf; s[i * 2] = s0; s[i * 2 + 1] = s1; al[i] = a0; },
-    update(dt) { if (!o.live) { if (pts.visible) pts.visible = false; return; } let alive = 0; const dr = Math.exp(-1.9 * dt);
+    emit(x, y, z, vx, vy, vz, lf, s0, s1, a0, ow = 0) { const i = o.i; o.i = (i + 1) % n; o.live = true; own[i] = ow; p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z; v[i * 3] = vx; v[i * 3 + 1] = vy; v[i * 3 + 2] = vz; life[i] = max[i] = lf; s[i * 2] = s0; s[i * 2 + 1] = s1; al[i] = a0; },
+    update(dt) { if (!o.live) { if (pts.visible) pts.visible = false; return; } let alive = 0; const dr0 = Math.exp(-1.9 * dt), dr1 = Math.exp(-0.75 * dt);
       for (let i = 0; i < n; i++) { if (life[i] <= 0) { if (size[i] !== 0) { size[i] = 0; a[i] = 0; } continue; } alive++; life[i] -= dt; const t = 1 - Math.max(life[i], 0) / max[i], k = i * 3;
-        v[k] *= dr; v[k + 2] *= dr; v[k + 1] = v[k + 1] * dr - 0.5 * dt; p[k] += v[k] * dt; p[k + 1] += v[k + 1] * dt; p[k + 2] += v[k + 2] * dt;
+        const dr = own[i] ? dr1 : dr0; v[k] *= dr; v[k + 2] *= dr; v[k + 1] = v[k + 1] * dr - 0.5 * dt; p[k] += v[k] * dt; p[k + 1] += v[k + 1] * dt; p[k + 2] += v[k + 2] * dt;
         size[i] = s[i * 2] + (s[i * 2 + 1] - s[i * 2]) * Math.sqrt(t); a[i] = al[i] * (1 - t) * (1 - t) * Math.min(1, t * 9); }
       const A = geo.attributes; A.position.needsUpdate = A.aSize.needsUpdate = A.aA.needsUpdate = true; pts.visible = true; EVT.fx++; if (!alive) o.live = false; },
+    // eigene Gischt nie schneller als das Auto in Fahrtrichtung: beim harten Anbremsen zöge sie sonst nach vorn ins Bild
+    cap(fx, fz, lim) { if (!o.live) return; for (let i = 0; i < n; i++) { if (!own[i] || life[i] <= 0) continue; const k = i * 3, f = v[k] * fx + v[k + 2] * fz; if (f > lim) { v[k] -= (f - lim) * fx; v[k + 2] -= (f - lim) * fz; } } },
     clear() { life.fill(0); size.fill(0); a.fill(0); o.live = false; pts.visible = false; } };
   return o;
 })();
@@ -3114,12 +3116,32 @@ function wxTick(dt, now) {
   SPRAY.mat.uniforms.uScale.value = renderer.getDrawingBufferSize(_v2b).y / (2 * Math.tan(camera.fov * Math.PI / 360));
   if (!paused) SPRAY.update(dt);
 }
+// Gischt des eigenen Autos (v3.09, kräftiger als bei den Gegnern): Fontänen hinter beiden Hinterreifen und eine Nebelwand aus dem Diffusor.
+// Die Verfolgerkamera sitzt nur ~5 m hinter dem Auto, und SPRAY blendet Teilchen näher als 5 m an der Kamera aus. Mit der normalen Luftbremse (1,9/s)
+// flog die eigene Gischt in Sekundenbruchteilen hinter die Kamera und war kaum zu sehen. Darum fliegen die eigenen Teilchen mit 86–96 % des Tempos mit,
+// werden schwächer gebremst (0,75/s, own-Kennung) und steigen höher: Die Fahne steht hinter dem Heck und wächst über den Heckflügel.
+// SPRAY.cap hält sie beim Anbremsen hinter dem Auto. Bei „Schnell“ etwa halb so dicht.
+function ownSpray(c, dt, k) {
+  const fx = Math.sin(c.h), fz = Math.cos(c.h); SPRAY.cap(fx, fz, Math.max(0, c.v) * 0.97);
+  if (k <= 0) return;
+  const lo = S.gfx === 'low', rx = -fz, rz = fx, y0 = (c.ey || 0) + 0.28, hw = c.hb ? c.hb.hw * 0.8 : 0.75, zr = c.hb ? c.hb.zr + 0.55 : -1.6, big = 0.7 + 0.3 * WX.rain, sc = c.mesh && c.mesh.kart ? 0.6 : 1;
+  c.spAcc = (c.spAcc || 0) + k * (lo ? 60 : 120) * dt;
+  while (c.spAcc >= 1) { c.spAcc -= 1; const sg = Math.random() < 0.5 ? -1 : 1, sd = sg * hw * (0.85 + Math.random() * 0.25), vf = c.v * (0.86 + Math.random() * 0.1), out = sg * (0.6 + Math.random() * 1.6), sw = (Math.random() - 0.5) * 1.2;
+    SPRAY.emit(c.x + fx * zr + rx * sd, y0, c.z + fz * zr + rz * sd, fx * vf + rx * (out + sw), (3.0 + Math.random() * 3.0 + c.v * 0.02) * sc, fz * vf + rz * (out + sw),
+      0.8 + Math.random() * 0.5, (0.6 + Math.random() * 0.4) * sc, (3.6 + Math.random() * 1.8) * big * sc, (0.95 + Math.random() * 0.35) * k * big, 1); }
+  c.spAccB = (c.spAccB || 0) + k * (lo ? 16 : 34) * dt;
+  while (c.spAccB >= 1) { c.spAccB -= 1; const o = (Math.random() - 0.5) * hw * 1.6, vf = c.v * (0.88 + Math.random() * 0.08);
+    SPRAY.emit(c.x + fx * (zr - 0.3) + rx * o, y0 + 0.3 * sc, c.z + fz * (zr - 0.3) + rz * o, fx * vf + rx * (Math.random() - 0.5) * 2.6, (1.2 + Math.random() * 1.6) * sc, fz * vf + rz * (Math.random() - 0.5) * 2.6,
+      1.1 + Math.random() * 0.6, 1.4 * sc, (6 + Math.random() * 3) * big * sc, 0.5 * k * big, 1); }
+}
 // Gischt eines Autos: hinter beiden Hinterrädern, Menge mit Tempo und Nässe; Gegner nur in Kameranähe
 function wxSpray(c, dt) {
-  if (!WX.on || S.gfx === 'low' || c.v < 9 || window.__noSpray) return;
+  const own = c === pl;
+  if (!WX.on || (S.gfx === 'low' && !own) || c.v < 9 || window.__noSpray) return;   // eigenes Auto: Gischt auch bei „Schnell“
   const dx = c.x - camera.position.x, dz = c.z - camera.position.z, d2 = dx * dx + dz * dz; if (d2 > 150 * 150) return;
   const on = c.surf === 'road' || c.surf === 'kerb' || c.surf === 'runoff', k = WX.wet * (on ? 1 : 0.35) * clamp((c.v - 9) / 45, 0, 1);
-  const rate = k * (d2 < 70 * 70 ? 30 : 14) * (c === pl ? 1.15 : 1); c.spAcc = (c.spAcc || 0) + rate * dt; if (c.spAcc < 1) return;
+  if (own) { ownSpray(c, dt, k); return; }
+  const rate = k * (d2 < 70 * 70 ? 30 : 14); c.spAcc = (c.spAcc || 0) + rate * dt; if (c.spAcc < 1) return;
   const fx = Math.sin(c.h), fz = Math.cos(c.h), rx = -fz, rz = fx, y0 = (c.ey || 0) + 0.3, hw = c.hb ? c.hb.hw * 0.78 : 0.75, zr = c.hb ? c.hb.zr + 0.5 : -1.6, big = 0.6 + 0.4 * WX.rain;
   while (c.spAcc >= 1) { c.spAcc -= 1; const sd = (Math.random() < 0.5 ? -1 : 1) * hw * (0.5 + Math.random() * 0.6), back = 1.5 + Math.random() * 3.5, up = 1.6 + Math.random() * 2.6 + c.v * 0.02, sw = (Math.random() - 0.5) * 2.4;
     SPRAY.emit(c.x + fx * zr + rx * sd, y0, c.z + fz * zr + rz * sd, fx * (c.v * 0.42 - back) + rx * sw, up, fz * (c.v * 0.42 - back) + rz * sw, 1.0 + Math.random() * 0.9, 0.8 + Math.random() * 0.5, (3.8 + Math.random() * 2.6) * big, (0.42 + Math.random() * 0.2) * k * big); }
@@ -13978,7 +14000,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.08'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.09'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;

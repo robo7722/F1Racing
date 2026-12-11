@@ -148,7 +148,11 @@ Alles steht in `index.html` im Block „Wetter: Regen (v2.95)“ vor dem Himmel.
 - **Visierschmutz** (`visorDirtTick`, dunkle Flecken aus Staub/Gummiabrieb/Insekten, gab es schon vorher): bei Regen kommen keine neuen dazu (v2.97) –
   zwischen den Tropfen sahen sie wie Fehler aus.
 - **Composer neu bauen** (`buildComposer()`): danach immer `resize()` aufrufen – der neue Composer startet sonst in einfacher Auflösung (siehe Abschnitt 5a).
-- **Gischt** (`SPRAY`, `wxSpray`): bis 1.400 weiche Punkte, nur Autos im Umkreis von 150 m, in Kameranähe ausgeblendet.
+- **Gischt** (`SPRAY`, `wxSpray`): bis 1.800 weiche Punkte, nur Autos im Umkreis von 150 m, in Kameranähe ausgeblendet.
+- **Eigene Gischt** (`ownSpray`, ab v3.09): Die Verfolgerkamera sitzt ~5 m hinter dem Auto, SPRAY blendet unter 5 m Kameraabstand aus – mit der
+  normalen Luftbremse (1,9/s) flog die eigene Gischt sofort hinter die Kamera und war kaum zu sehen. Eigene Teilchen (`own`-Kennung) fliegen daher
+  mit 86–96 % des Tempos mit, werden nur mit 0,75/s gebremst, steigen höher und sind deckender; `SPRAY.cap` hält sie beim Anbremsen hinter dem Auto.
+  Die eigene Gischt läuft auch bei Grafik „Schnell“ (halbe Menge), die der Gegner dort weiterhin nicht. Vergleichsbild: `docs/bilder/gischt_eigen_vergleich.jpg`.
 - **Vorwärmen**: `precompile()` zeichnet Regen, Gischt und Lichtkegel einmal mit; `warmKey` enthält das Wetter. Gemessen (Spa, starker Regen, alle vier Kameras):
   nach dem Laden 171 Shader, im Rennen kommt keiner dazu.
 
