@@ -3151,9 +3151,9 @@ function wxSpray(c, dt) {
 const NOISE_TEX = (() => { const n = 256, d = new Uint8Array(n * n * 4); for (let k = 0; k < n * n; k++) { const v = Math.random() * 255 | 0; d[k * 4] = d[k * 4 + 1] = d[k * 4 + 2] = v; d[k * 4 + 3] = 255; }
   const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; })();
 const skyMat = new THREE.ShaderMaterial({
-  uniforms: { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color() }, cloudCol: { value: new THREE.Color() }, cloud: { value: new THREE.Vector4(0, 0.55, 1, 0) }, sunExp: { value: 900 }, haze: { value: 0 }, hazeCol: { value: new THREE.Color() }, overlay: { value: 0 }, tNoise: { value: NOISE_TEX } },
+  uniforms: { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color() }, cloudCol: { value: new THREE.Color() }, cloud: { value: new THREE.Vector4(0, 0.55, 1, 0) }, sunExp: { value: 900 }, haze: { value: 0 }, hazeCol: { value: new THREE.Color() }, overlay: { value: 0 }, tNoise: { value: NOISE_TEX }, tWa: { value: null }, tWb: { value: null } },
   vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; gl_Position.z = gl_Position.w; }',
-  fragmentShader: `uniform vec3 top, mid, hor, sunDir, sunCol, cloudCol; uniform vec4 cloud; uniform float overlay, sunExp, haze; uniform vec3 hazeCol; varying vec3 vW;
+  fragmentShader: `uniform vec3 top, mid, hor, sunDir, sunCol, cloudCol; uniform vec4 cloud; uniform float overlay, sunExp, haze; uniform vec3 hazeCol; uniform sampler2D tWa, tWb; varying vec3 vW;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     uniform sampler2D tNoise;
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(tNoise, (i + f + 0.5) / 256.0).r; }
@@ -3172,11 +3172,18 @@ const skyMat = new THREE.ShaderMaterial({
       c += sunCol * (pow(s, sunExp) * 6.0 + pow(s, 10.0) * 0.35);
       gl_FragColor = vec4(c, 1.0);
       if (overlay > 0.5) { float a = 0.0; vec3 cc2 = vec3(0.0);
-        if (h > 0.0 && cloud.x > 0.0) { vec2 uv = d.xz / (h + 0.08) * cloud.z + vec2(cloud.w, cloud.w * 0.3); vec2 wq = vec2(fbm3(uv * 0.6 + 3.1), fbm3(uv * 0.6 + 7.7)); vec2 q = uv + wq * 0.9; float n = fbm(q);
-          vec2 sd2 = normalize(sunDir.xz + 1e-4) * 0.07; float oc = 0.0; for (int k = 1; k <= 4; k++) oc += max(fbm(q + sd2 * float(k)) - cloud.y, 0.0) * (1.0 - float(k) * 0.15);   // Licht: Dichte auf dem Weg zur Sonne (einmal je Strecke gebacken, darf aufwendig sein)
-          a = smoothstep(cloud.y, cloud.y + 0.24, n) * smoothstep(0.0, 0.14, h) * cloud.x; float lit = clamp(1.3 - oc * 2.6, 0.42, 1.3);
-          float edge = 1.0 - smoothstep(cloud.y, cloud.y + 0.16, n);   // dünne Ränder leuchten im Gegenlicht (Silberrand)
-          cc2 = cloudCol * lit * (0.86 + 0.24 * n) + sunCol * pow(s, 5.0) * 0.45 * lit + sunCol * pow(s, 14.0) * edge * 1.6 + hor * 0.08; }
+        if (h > -0.02 && cloud.x > 0.0) {   // Wolken aus Fotos: Haufenwolken als Rundbild, darüber hohe Wolken (einmal je Strecke gebacken)
+          float az = atan(d.z, d.x) / 6.2831853, el = asin(clamp(h, 0.0, 1.0)), x = min(cloud.x, 1.0), dicht = 1.0 - smoothstep(0.30, 0.42, cloud.y);
+          vec2 ua = vec2(az * 3.0 + cloud.w * 0.13 + 0.21, el / 1.13), pb = d.xz / (h + 0.22);
+          float fl = smoothstep(0.78, 0.42, fbm3(vec2(cos(az * 6.2831853), sin(az * 6.2831853)) * 1.7 + 5.3 + h * 1.5) - 0.34 * x + 0.12);   // wie viele der Haufenwolken stehen, wechselt rundum
+          float wa = textureGrad(tWa, vec2(ua.x, ua.y), vec2(0.0005, 0.0), vec2(0.0, 0.0008)).r * smoothstep(1.12, 0.86, el) * mix(smoothstep(0.25, 0.7, x), 1.0, 0.35) * fl;
+          float wb = texture2D(tWb, pb * 0.42 + cloud.w).r, wc = texture2D(tWb, pb.yx * 0.19 + 0.37).r;
+          float aa = smoothstep(0.05, 0.42, wa), ab = smoothstep(0.12, 0.8, wb) * (0.2 + 0.45 * x) * smoothstep(0.02, 0.25, h);
+          vec3 la = cloudCol * (0.5 + 0.72 * smoothstep(0.1, 0.92, wa)) , lb = cloudCol * (0.8 + 0.3 * wb);
+          a = aa + ab * (1.0 - aa); cc2 = (la * aa + lb * ab * (1.0 - aa)) / max(a, 1e-3);
+          cc2 += sunCol * pow(s, 5.0) * 0.4 + sunCol * pow(s, 14.0) * (1.0 - aa * wa) * 1.3 + hor * 0.08;
+          a *= mix(0.55, 1.0, smoothstep(0.0, 0.10, h)) * smoothstep(-0.02, 0.01, h);
+          if (dicht > 0.0) { float st = wb * 0.45 + wc * 0.55; cc2 = mix(cc2, cloudCol * (0.62 + 0.62 * st) + sunCol * pow(s, 6.0) * 0.12, dicht); a = mix(a, 1.0, dicht); } }   // Regen: geschlossene Decke mit Struktur
         if (haze > 0.0) { float hz = clamp(haze * exp(-abs(h) * 7.5) * (0.5 + 1.1 * pow(s, 3.0)), 0.0, 0.95); vec3 hc = mix(hazeCol, sunCol * 1.4, pow(s, 8.0));
           float na = a + hz * (1.0 - a); cc2 = (cc2 * a + hc * hz * (1.0 - a)) / max(na, 1e-4); a = na; }
         gl_FragColor = vec4(cc2, a); }
@@ -3224,6 +3231,7 @@ function applySky() {
   u.turbidity.value = P.turb ?? 4; u.rayleigh.value = P.ray ?? 1.5; u.mieCoefficient.value = P.mie ?? .005; u.mieDirectionalG.value = P.g ?? .8; u.skyGain.value = P.gain ?? 1;
   u.sunPosition.value.copy(skyMat.uniforms.sunDir.value); u.sunCosU.value = TH.sunCos ?? 0.99995667; skyMat.uniforms.sunExp.value = TH.sunExp ?? 900; skyMat.uniforms.haze.value = TH.haze ?? 0; skyMat.uniforms.hazeCol.value.setHex(TH.hazeCol ?? 0xffffff);
   skyMat.uniforms.overlay.value = 1;
+  if (!skyMat.uniforms.tWa.value) for (const [u, k] of [['tWa', 'wolken_a'], ['tWb', 'wolken_b']]) { const im = ACG[k], t = im ? new THREE.Texture(im) : NOISE_TEX; if (im) { t.wrapS = THREE.RepeatWrapping; t.wrapT = k === 'wolken_a' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; } skyMat.uniforms[u].value = t; }
   bakeSky();
 }
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -3640,7 +3648,7 @@ const ACG = {};
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
     pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
-    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
+    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
   ]);
 }
 // einzelne Teile aus den Atlanten (Raster: Blätter 3×2, Nadelzweige 3 Reihen, Halme 9 Spalten)
@@ -3675,6 +3683,12 @@ function frondTex() {
       for (const sd of [-1, 1]) { const P = acgPart('Foliage001', Math.floor(Math.random() * 9)); if (!P) continue; g.save(); g.translate(w / 2, h - y); g.rotate(sd * (1.05 + f * 0.35) + (Math.random() - .5) * 0.12); g.drawImage(P[0], P[1], P[2], P[3], P[4], -5, -L, 10, L); g.restore(); } }
     g.strokeStyle = '#5d6a2e'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, h); g.lineTo(w / 2, h * 0.01); g.stroke(); });
 }
+// Ausschnitt eines Foto-Atlas als eigene, wiederholbare Textur (Zeile/Feld in Bildpunkten)
+const cropTex = (im, x, y, w, h, o = {}) => { const t = canvasTex(o.w || w, o.h || h, (g, W, H) => { g.imageSmoothingQuality = 'high'; g.drawImage(im, x, y, w, h, 0, 0, W, H); if (o.draw) o.draw(g, W, H); }); if (o.lin) t.colorSpace = THREE.NoColorSpace; return t; };
+const rawTex = ([d, w, h]) => { const o = new Uint8Array(d.length), q = w * 4; for (let y = 0; y < h; y++) o.set(d.subarray((h - 1 - y) * q, (h - y) * q), y * q); const t = new THREE.DataTexture(o, w, h, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = maxAniso; t.needsUpdate = true; return t; };
+if (ACG.bande && ACG.bande_n) { const B = (i, o) => cropTex(ACG.bande, 0, i * 256, 1024, 256, o), BN = i => cropTex(ACG.bande_n, 0, i * 256, 1024, 256, { lin: true });   // Banden aus Fotos: 4 m × 1 m je Kachel
+  TEX.armcoP = B(0); TEX.armcoN = BN(0); TEX.concrete = B(1); TEX.concreteW = BN(1); TEX.tyreWall = B(2); TEX.tyreWallN = BN(2); TEX.tread = B(4); TEX.treadN = BN(4); TEX.bannerN = BN(3); }
+if (ACG.zaun) { TEX.fence = rawTex(ACG.zaun); TEX.fence.repeat.set(1, 2); }
 if (ACG.grass) { TEX.grassP = ACG.grass.d; TEX.grassN = ACG.grass.n; _dryG = null; }
 TEX.grassP.userData.gv = 1; TEX.gravel.userData.gv = 0.55;   /* Bodentexturen mit großflächiger Farbvariation (siehe groundVar) */
 const FOL = {};
@@ -3904,17 +3918,19 @@ function houseKit(kind, deck = 4) {
 TEX.city = canvasTex(128, 256, (g, w, h) => { g.fillStyle = '#c9c1b3'; g.fillRect(0, 0, w, h); for (let y = 0; y < 32; y++) { g.fillStyle = 'rgba(40,52,66,.85)'; g.fillRect(0, y * 8 + 2, w, 4); } g.fillStyle = 'rgba(0,0,0,.08)'; for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 2, h); });
 TEX.cityE = canvasTex(128, 256, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); for (let y = 0; y < 32; y++) for (let x = 0; x < 8; x++) if (Math.random() < .42) { g.fillStyle = `rgba(255,${180 + Math.random() * 60},${110 + Math.random() * 80},${.4 + Math.random() * .6})`; g.fillRect(x * 16 + 2, y * 8 + 2, 12, 4); } });
 TEX.windows = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#dfe4ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#28384b'; for (let y = 4; y < h; y += 16) g.fillRect(0, y, w, 9); });
-function adsTex(TH) {
-  return canvasTex(2048, 64, (g, w, h) => {
-    const n = 8, pw = w / n;
+function adsTex(TH) {   // Werbeplanen: Schrift scharf (64 Bildpunkte je Meter), darüber Falten, Ösen und Gummiabrieb der fotografierten Plane
+  const low = S.gfx === 'low', W0 = low ? 2048 : 4096;
+  return canvasTex(W0, W0 / 32, (g, w, h) => {
+    const n = 8, pw = w / n, k = h / 64;
     for (let i = 0; i < n; i++) {
       const bg = TH.adCols[i % TH.adCols.length], txt = TH.ads[i % TH.ads.length];
       g.fillStyle = bg; g.fillRect(i * pw, 0, pw, h);
       const light = ['#ffffff', '#f2c200', '#d4af37'].includes(bg);
-      g.fillStyle = light ? '#111' : '#fff'; g.font = 'italic 900 34px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(txt, i * pw + pw / 2, h / 2 + 2, pw - 20);
-      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(i * pw, 0, 2, h);
+      g.fillStyle = light ? '#111' : '#fff'; g.font = `italic 900 ${34 * k}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(txt, i * pw + pw / 2, h / 2 + 2 * k, pw - 20 * k);
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(i * pw, 0, 2 * k, h);
     }
+    if (ACG.bande) { g.globalCompositeOperation = 'multiply'; for (let i = 0; i < 16; i++) { g.save(); g.translate((i + .5) * w / 16, 0); if (i % 3 === 1) g.scale(-1, 1); g.drawImage(ACG.bande, 0, 768, 1024, 256, -w / 32, 0, w / 16, h); g.restore(); } g.globalCompositeOperation = 'source-over'; }
   });
 }
 function beltTex(TH) { return canvasTex(128, 32, (g, w, h) => { for (let i = 0; i < 4; i++) { g.fillStyle = TH.belt[i % 2]; g.fillRect(i * 32, 0, 32, h); } g.fillStyle = 'rgba(0,0,0,.35)'; for (let y = 6; y < h; y += 9) g.fillRect(0, y, w, 1); }); }
@@ -6759,21 +6775,31 @@ function bauStruktur(m, art) { const tx = { value: hausTex() }; m.onBeforeCompil
   m.customProgramCacheKey = () => 'bau' + art + (TH.night ? 1 : 0); return m; }
 // Plastischer Rasen: kleine Grasbüschel (zwei gekreuzte, halb durchsichtige Flächen mit Halmen) auf ALLEN Grasflächen innerhalb der Absperrung
 // (dicht in Fahrbahnnähe, nach außen lockerer). Je 40 m Strecke und Seite eine Instanz-Gruppe; blendet zwischen 40 und 68 m weich ein.
+let STAPELB = null;
 function grassTufts() {
   if (S.gfx === 'low' || TH.ground !== 'grass' || !N) return;
   let avg = [72, 104, 46]; try { const im = TEX.grassP.image, c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; avg = [0, 0, 0]; for (let k = 0; k < d.length; k += 4) for (let q = 0; q < 3; q++) avg[q] += d[k + q] / 64; } catch (e) {}
   const key = avg.map(v => v | 0).join(',');
-  if (!TEX.tuft || TEX.tuft.userData.key !== key + 'd') { TEX.tuft = canvasTex(256, 64, (g, w, h) => { g.clearRect(0, 0, w, h);   // Halme in den Farbtönen der Rasentextur, Spitzen heller
+  const foto = !!ACG.gras, dry = !!TH.dryGrass; let gain = null;
+  if (foto) { const [d, w, h] = ACG.gras; if (!TEX.tuft) { TEX.tuft = rawTex(ACG.gras); TEX.tuft.userData.gv = 1; TEX.tuft.wrapS = TEX.tuft.wrapT = THREE.ClampToEdgeWrapping; }
+    const m = [0, 0, 0]; let c = 0; for (let y = 0; y < h / 2; y += 3) for (let x = 0; x < w; x += 5) { const p = (y * w + x) * 4; if (d[p + 3] < 200) continue; for (let q = 0; q < 3; q++) m[q] += d[p + q]; c++; }
+    gain = m.map((v, q) => Math.min(1.6, Math.pow(avg[q] / Math.max(1, v / c), 2.2))); }   /* mittlere Farbe der Büschel = Farbe des Rasenfotos darunter */
+  else if (!TEX.tuft || TEX.tuft.userData.key !== key + 'd') { TEX.tuft = canvasTex(256, 64, (g, w, h) => { g.clearRect(0, 0, w, h);   // Halme in den Farbtönen der Rasentextur, Spitzen heller
       for (let k = 0; k < 300; k++) { const x = Math.random() * w, hh = h * (0.35 + Math.random() * 0.65), lean = (Math.random() - .5) * 18, f = 0.66 + Math.random() * 0.3; g.strokeStyle = `rgb(${Math.min(255, avg[0] * f) | 0},${Math.min(255, avg[1] * f) | 0},${Math.min(255, avg[2] * f) | 0})`; g.lineWidth = 0.9 + Math.random() * 1.3; g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x + lean * 0.3, h - hh * 0.6, x + lean, h - hh); g.stroke(); }
       g.globalCompositeOperation = 'source-atop'; const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.16)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); TEX.tuft.userData.key = key + 'd'; TEX.tuft.userData.gv = 1;   /* gleiche großflächige Farbflecken wie der Rasen darunter */ TEX.tuft.wrapS = TEX.tuft.wrapT = THREE.ClampToEdgeWrapping; }
   const geo = new THREE.BufferGeometry(), P = [], U = [], W2 = 0.42, H2 = 0.12;
-  for (const a of [0, Math.PI / 2]) { const cx = Math.cos(a) * W2, cz = Math.sin(a) * W2; P.push(-cx, 0, -cz, cx, 0, cz, -cx, H2, -cz, -cx, H2, -cz, cx, 0, cz, cx, H2, cz); U.push(0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1); }
+  for (const a of [0, Math.PI / 2]) { const cx = Math.cos(a) * W2, cz = Math.sin(a) * W2; P.push(-cx, 0, -cz, cx, 0, cz, -cx, H2, -cz, -cx, H2, -cz, cx, 0, cz, cx, H2, cz); { const u0 = foto && a ? .5 : 0, u1 = foto ? u0 + .5 : 1, v0 = foto ? .752 : 0, v1 = foto ? .996 : 1; U.push(u0, v0, u1, v0, u0, v1, u0, v1, u1, v0, u1, v1); } }
   geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(36).fill(0).map((_, k) => k % 3 === 1 ? 1 : 0), 3)); geo.computeBoundingSphere();
-  const mat = distFade(lam({ map: TEX.tuft, alphaTest: 0.4, alphaToCoverage: true, side: THREE.DoubleSide, roughness: .95, color: TH.groundTint ?? 0xffffff }), 40, 68);
+  const mat = distFade(lam({ map: TEX.tuft, alphaTest: 0.4, alphaToCoverage: true, side: THREE.DoubleSide, roughness: .95, color: foto ? new THREE.Color(TH.groundTint ?? 0xffffff).multiply(new THREE.Color(...gain)) : TH.groundTint ?? 0xffffff }), 40, 68);
   { const prev = mat.onBeforeCompile, pk = mat.customProgramCacheKey;   /* Halme immer wie der Boden beleuchten (Normale nach oben) – sonst sind die Rückseiten der Flächen schwarz */
-    mat.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+    mat.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+      if (foto) sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
+      #ifdef USE_INSTANCING
+      { float gr = fract( sin( dot( instanceMatrix[ 3 ].xz, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); vMapUv.y -= ${dry ? 'gr < 0.7 ? 0.5 : 0.25' : 'gr < 0.62 ? 0.0 : gr < 0.93 ? 0.25 : gr < 0.95 ? 0.5 : 0.75'}; }   // Sorte: kurz, lang, trocken, Wiesenrand
+      #endif`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       normal = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );`); };
-    mat.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tuftUp'; }; }
+    mat.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tuftUp' + (foto ? dry ? 'D' : 'F' : ''); }; }
   const per = Math.max(4, Math.round(40 / DS)), dens = (S.gfx === 'ultra' ? 1.5 : 1) * (L > 9000 ? 0.4 : 1), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), cc = new THREE.Color();
   for (let a = 0; a < N; a += per) for (const sg of [-1, 1]) { const L0 = []; const Wd = sg < 0 ? WL : WR;
     for (let i = a; i < Math.min(N, a + per); i++) { const lo = HW[i] + 2.2, hi2 = Math.min(Wd[i] - 0.9, HW[i] + 24); if (hi2 - lo < 0.6 || (NOWALL[i] & (sg < 0 ? 1 : 2) && !POCK[i])) continue;
@@ -7644,8 +7670,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
 
   // Leitplanken / Mauern, Werbung, Reifenstapel, Fangzäune
   const hi = S.gfx !== 'low', wH = TH.wallH;
-  const wallMat = TH.wallKind === 'armco' ? new THREE.MeshStandardMaterial({ map: TEX.armcoP, normalMap: TEX.armcoN, metalness: .75, roughness: .38, envMapIntensity: 1.2, side: THREE.DoubleSide }) : lam({ map: TEX.concrete, roughness: .92, side: THREE.DoubleSide });   /* Betonmauer glatt (ohne Relief-Normalen: wirkte wie grobe Bumpmap und glitzerte unter Flutlicht) */
-  const ads = adsTex(TH); ads.userData.own = true; const adMat = lam({ map: ads, side: THREE.DoubleSide }), skirtM = TH.bandStone ? lam({ map: (t => (t.repeat.set(1, 14 / 6), t))(STONE_T(1)), color: TH.bandStone, side: THREE.DoubleSide }) : lam({ color: 0x30353b, side: THREE.DoubleSide });   /* Monaco: Stützmauern aus Naturstein statt schwarzer Schürze */
+  const wallMat = TH.wallKind === 'armco' ? new THREE.MeshStandardMaterial({ map: TEX.armcoP, normalMap: TEX.armcoN, metalness: ACG.bande ? .45 : .75, roughness: .46, envMapIntensity: 1.2, color: ACG.bande ? 0xf4f6f8 : 0xffffff, side: THREE.DoubleSide }) : lam({ map: TEX.concrete, normalMap: TEX.concreteW || null, normalScale: new THREE.Vector2(.5, .5), color: ACG.bande ? new THREE.Color(1.35, 1.34, 1.32) : 0xffffff, roughness: .9, side: THREE.DoubleSide });   /* Betonmauer glatt (ohne Relief-Normalen: wirkte wie grobe Bumpmap und glitzerte unter Flutlicht) */
+  const ads = adsTex(TH); ads.userData.own = true; const adMat = lam({ map: ads, roughness: .62, side: THREE.DoubleSide }), skirtM = TH.bandStone ? lam({ map: (t => (t.repeat.set(1, 14 / 6), t))(STONE_T(1)), color: TH.bandStone, side: THREE.DoubleSide }) : lam({ color: 0x30353b, side: THREE.DoubleSide });   /* Monaco: Stützmauern aus Naturstein statt schwarzer Schürze */
   let tricolM = null, neonM = null;
   if (TH.vegas) { const nt = canvasTex(256, 4, (g, w, h) => { const cs = ['#ff2bd6', '#00e5ff', '#ffd400', '#7c3aed', '#ff6a00', '#39ff88']; for (let k = 0; k < 6; k++) { g.fillStyle = cs[k]; g.fillRect(k * w / 6, 0, w / 6, h); } }); nt.userData.own = true;
     neonM = new THREE.MeshBasicMaterial({ map: nt, color: new THREE.Color(2.6, 2.6, 2.6), side: THREE.DoubleSide }); }
@@ -7704,8 +7730,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     vStrip(i => s * W[i], 0, wH, adMat, { mask: i => adMask[i] && !(NOWALL[i] & nb) && !(WT && WT[i] === 2), vScale: 64, cast: true, flip: s > 0, runAlign: true });
     vStrip(i => s * W[i], TH.bandStone ? -14 : -3.6, 0, skirtM, { mask: i => !(NOWALL[i] & nb), vScale: TH.bandStone ? 6 : undefined });   /* endet genau an der Unterkante von Mauer/Bande: 2 cm Überlappung in derselben Ebene flimmerten (Z-Fighting) – die Fuge liegt unter den Bodenstreifen */
     if (hi) { const fm = i => !(NOWALL[i] & nb) && fenceAt(i, s);
-      const mesh = vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fence, transparent: true, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide, metalness: .5, roughness: .5, color: 0xd8dde2 }), { mask: fm, vScale: 1 }); if (mesh) { mesh.renderOrder = 1; mesh.receiveShadow = false; }   // Geflecht: weich überblendet (kein Flimmern in der Ferne)
-      vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fencePost, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, metalness: .6, roughness: .45 }), { mask: fm, vScale: 4 }); }   // Pfosten und Spannseile: deckend
+      const mesh = vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fence, transparent: true, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide, metalness: .35, roughness: .5, color: 0xd8dde2 }), { mask: fm, vScale: ACG.zaun ? 4 : 1 }); if (mesh) { mesh.renderOrder = 1; mesh.receiveShadow = false; }   // Geflecht: weich überblendet (kein Flimmern in der Ferne)
+      if (!ACG.zaun) vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fencePost, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, metalness: .6, roughness: .45 }), { mask: fm, vScale: 4 }); }   // Pfosten und Spannseile: deckend
   }
 
   // ---- Streckenrand-Details ----
@@ -7717,11 +7743,11 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     { const kept = [], last = {}; for (const sp of spots) { const l = last[sp[3]]; if (l && Math.hypot(sp[0] - l[0], sp[1] - l[1]) < 0.7) continue; last[sp[3]] = sp; kept.push(sp); } spots.length = 0; spots.push(...kept); }   /* Reifen/Poller in engen Innenkurven nicht ineinander stapeln (Abstand mind. 0,7 m) */
     if (spots.length) {
       const tyres = TH.wallKind === 'armco';
-      const geo = tyres ? mergeParts([0.13, 0.39, 0.65].map(y => [new THREE.CylinderGeometry(0.33, 0.33, 0.25, 10).translate(0, y, 0), col(0x141414)])) : mergeParts([[new THREE.CylinderGeometry(0.34, 0.34, 0.95, 16).translate(0, 0.475, 0), col(0xffffff)], [new THREE.CylinderGeometry(0.345, 0.345, 0.12, 16).translate(0, 0.85, 0), col(0x222222)]]);
-      geo.userData.lod = [[tyres ? mergeParts([[new THREE.CylinderGeometry(0.33, 0.33, 0.78, 6).translate(0, 0.39, 0), col(0x141414)]]) : mergeParts([[new THREE.CylinderGeometry(0.34, 0.34, 0.95, 6).translate(0, 0.475, 0), col(0xffffff)]]), 70]];   /* Reifenstapel/Poller: einfache Stufe schon ab 70 m (dort ~6 Pixel hoch) statt 130 m */
+      const geo = tyres ? mergeParts([0.13, 0.39, 0.65].map(y => [TEX.tread ? new THREE.LatheGeometry([[0.2, -0.118], [0.3, -0.125], [0.33, -0.09], [0.33, 0.09], [0.3, 0.125], [0.2, 0.118]].map(q => new THREE.Vector2(...q)), 14).translate(0, y, 0) : new THREE.CylinderGeometry(0.33, 0.33, 0.25, 10).translate(0, y, 0), col(TEX.tread ? 0xb8b8b8 : 0x141414)]), !!TEX.tread) : mergeParts([[new THREE.CylinderGeometry(0.34, 0.34, 0.95, 16).translate(0, 0.475, 0), col(0xffffff)], [new THREE.CylinderGeometry(0.345, 0.345, 0.12, 16).translate(0, 0.85, 0), col(0x222222)]]);
+      geo.userData.lod = [[tyres ? mergeParts([[new THREE.CylinderGeometry(0.33, 0.33, 0.78, 6).translate(0, 0.39, 0), col(TEX.tread ? 0xb8b8b8 : 0x141414)]], !!TEX.tread) : mergeParts([[new THREE.CylinderGeometry(0.34, 0.34, 0.95, 6).translate(0, 0.475, 0), col(0xffffff)]]), 70]];   /* Reifenstapel/Poller: einfache Stufe schon ab 70 m (dort ~6 Pixel hoch) statt 130 m */
       const belt = tyres ? new THREE.PlaneGeometry(0.66, 0.78).translate(0, 0.39, 0.34) : null;
-      const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), spots.length);
-      const ib = belt ? new THREE.InstancedMesh(belt, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), spots.length) : null;
+      const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, map: tyres && TEX.tread ? TEX.tread : null }), spots.length);
+      const ib = belt ? new THREE.InstancedMesh(belt, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: ACG.bande ? (STAPELB ||= cropTex(ACG.bande, 300, 768, 256, 256)) : null }), spots.length) : null;
       const cols = tyres ? TH.belt.map(c => new THREE.Color(c)) : [new THREE.Color(0x1450b4), new THREE.Color(0xf2f2f2), new THREE.Color(0xd42a1e)];
       spots.forEach(([x, z, h, s], k) => { qq.setFromAxisAngle(_v2, h + (s > 0 ? Math.PI / 2 : -Math.PI / 2)); m4.compose(pv.set(x, 0, z), qq, sc); im.setMatrixAt(k, m4); const cl = cols[Math.floor(k / 2) % cols.length]; if (ib) { ib.setMatrixAt(k, m4); ib.setColorAt(k, cl); } else im.setColorAt(k, cl); });
       trackGroup.add(im); if (ib) trackGroup.add(ib);
@@ -7729,7 +7755,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     // Zaunpfosten
     if (S.gfx !== 'low') {
       const posts = []; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += 2) { if ((NOWALL[i] & (s < 0 ? 1 : 2)) || !fenceAt(i, s)) continue; const p = trackAt(i * DS, s * W[i]); { const [, mj] = spiNear(p.x, p.z), lt = (p.x - PX[mj]) * RX[mj] + (p.z - PZ[mj]) * RZ[mj]; if (Math.abs(lt) < wallAt(mj, lt >= 0 ? 1 : -1) - 0.5) continue; } posts.push([p.x, p.z]); }   /* kein Pfosten, der in der Auslaufzone eines anderen Abschnitts steht */
-      const ip = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, TH.wallH + 3.3, 0.09).translate(0, (TH.wallH + 3.3) / 2, 0), lam({ color: 0x3a4048 }), posts.length);
+      const ip = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, TH.wallH + 3.3, 0.09).translate(0, (TH.wallH + 3.3) / 2, 0), lam(ACG.zaun ? { color: 0x8d959c, metalness: .55, roughness: .5 } : { color: 0x3a4048 }), posts.length);
       posts.forEach(([x, z], k) => { m4.makeTranslation(x, 0, z); ip.setMatrixAt(k, m4); }); trackGroup.add(ip);
     }
     // Werbetafeln auf Stelzen hinter den Zäunen der Geraden

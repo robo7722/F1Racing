@@ -1,0 +1,51 @@
+"""Zweiter Satz Foto-Atlanten (v3.10): Himmel, Banden, Gras. Aufruf: python atlas2.py <Ordner mit Vorlagen> <Ordner textures>
+wolken_a.jpg  Haufenwolken als Panorama (Grau = Deckung und Licht, nahtlos in der Breite, unten = Horizont)
+wolken_b.jpg  hohe Wolken, in beide Richtungen kachelbar
+bande.jpg     5 Reihen à 1024×256: Leitplanke, Beton, Reifenstapel, Werbeplane, Reifenprofil (4 m × 1 m, nahtlos in der Breite)
+bande_n.jpg   Normalenkarte dazu
+gras_farbe/gras_maske.jpg  4 Reihen à 1024×128 Grasbüschel (kurz, lang, trocken, Wiesenrand), Enden auslaufend"""
+import sys, numpy as np
+from PIL import Image
+SRC, OUT = sys.argv[1], sys.argv[2]; L = Image.LANCZOS
+ld = lambda n, m='RGB': np.array(Image.open(f'{SRC}/{n}.png').convert(m)).astype(np.float32)
+def sv(a, n, q=84): Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(f'{OUT}/{n}.jpg', quality=q); print(n, a.shape)
+def rs(a, w, h): return np.array(Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((w, h), L)).astype(np.float32)
+def wrap(a, b, ax=1):   # letzte b Pixel in den Anfang überblenden
+    a = a.swapaxes(0, ax); n = a.shape[0] - b; f = np.linspace(0, 1, b); f = (f * f * (3 - 2 * f)).reshape((-1,) + (1,) * (a.ndim - 1)); t = a[:n].copy(); t[:b] = a[:b] * f + a[n:] * (1 - f); return t.swapaxes(0, ax)
+def blurx(a, r, ax):
+    for _ in range(3):
+        p = np.cumsum(np.pad(a, [(r + 1, r) if k == ax else (0, 0) for k in range(a.ndim)], mode='wrap' if ax == 1 else 'edge'), axis=ax, dtype=np.float64); n = 2 * r + 1; a = (np.take(p, range(n, p.shape[ax]), ax) - np.take(p, range(0, p.shape[ax] - n), ax)) / n
+    return a
+# --- Himmel ---
+A = ld('wolkenA', 'L')[0:1420]; sv(rs(wrap(np.clip(A - 8, 0, 255) * 1.06, 260), 2048, 1024), 'wolken_a', 86)
+B = ld('wolkenB', 'L')[60:1400]; sv(rs(wrap(wrap(np.clip(B - 14, 0, 255) * 1.1, 420), 380, 0), 1024, 512), 'wolken_b', 84)
+# --- Banden ---
+b = ld('bande'); rows = [b[4:508], b[520:1012], b[1024:1532], b[1548:2044], None]
+t = b[1200:1296, 560:820]; rows[4] = np.tile(wrap(t, 60), (1, 4, 1))
+out, nor = [], []
+for i, r in enumerate(rows):
+    r = wrap(r, 90 if i != 4 else 20); r = rs(r, 1024, 256)
+    if i in (1, 3): m = blurx(blurx(r.mean(-1), 120, 1), 60, 0)[..., None]; r = r / np.maximum(m, 1) * (150 if i == 1 else 222)   # Helligkeit ausgleichen
+    if i == 3: r = 222 + (r - 222) * .55
+    g = r.mean(-1); h = (g - blurx(blurx(g, 24, 1), 24, 0)) / 255
+    if i == 0:   # drei W-Profile: Höhe aus der Form statt aus dem Licht im Foto
+        y = (np.arange(256) + .5) / 256 * 3 % 1; h = h * .4 + (np.abs(np.sin(y * np.pi * 2)) * (y > .04) * (y < .96))[:, None] * 5; r = r * .9 + 26
+    k = [1.0, 6, 9, 5, 7][i]; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k; dy = np.gradient(h, axis=0) * 2 * k
+    n = np.stack([-dx, dy, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); out.append(r); nor.append(n * 127.5 + 127.5)
+sv(np.concatenate(out), 'bande', 86); sv(np.concatenate(nor), 'bande_n', 88)
+# --- Grasbüschel ---
+g = ld('gras', 'RGBA'); a = g[..., 3].mean(1) > 6; ed = np.flatnonzero(np.diff(np.concatenate([[0], a.astype(int), [0]]))); seg = [(p, q) for p, q in zip(ed[::2], ed[1::2]) if q - p > 150]; print('Reihen', seg)
+C, M = np.zeros((512, 1024, 3), np.float32), np.zeros((512, 1024), np.float32); rnd = np.random.default_rng(4)
+for i, (y0, y1) in enumerate(seg[:4]):
+    s = g[y0:y1 - 10]; xs = np.flatnonzero(s[..., 3].mean(0) > 20); s = s[:, xs[0] + 10:xs[-1] - 10]; al = s[..., 3:4] / 255
+    im = Image.fromarray(s.astype(np.uint8)).resize((1024, 128), L); s = np.array(im).astype(np.float32)
+    for half in (0, 1):   # je zwei Büschel zu 512: zum Rand hin wachsen die Halme niedriger
+        x = np.arange(512); e = np.clip(np.sin((x + .5) / 512 * np.pi), 0, 1) ** .5; e = np.clip(e + np.convolve(rnd.normal(0, .5, 512), np.ones(9) / 9, 'same') * (1 - e) * .8, .0, 1)
+        for c in x: d = int((1 - e[c]) * 120); col = s[:128 - d, half * 512 + c]; C[i * 128 + d:(i + 1) * 128, half * 512 + c] = col[:, :3]; M[i * 128 + d:(i + 1) * 128, half * 512 + c] = col[:, 3]
+    k = slice(i * 128, i * 128 + 128); w = M[k][..., None] / 255; mean = (C[k] * w).sum((0, 1)) / w.sum(); C[k] = C[k] * w + mean * (1 - w)
+sv(C, 'gras_farbe', 86); sv(M, 'gras_maske', 82)
+# --- Fangzaun: Drahtgitter mit Spannseilen, Kachel 4 m × 1,6 m ---
+z = ld('zaun', 'RGBA'); r = z[:960, :, 3].mean(1); ys = np.flatnonzero(r > 12); z = z[ys[0]:ys[-1]]; pk = z[..., 3].mean(1); top = int(np.argmax(pk[:60])); bot = len(pk) - 60 + int(np.argmax(pk[-60:])); z = z[top:bot]
+best = min(((np.abs(z[:, x0:x0 + 14] - z[:, x1:x1 + 14]).mean(), x0, x1) for x0 in range(4, 120, 2) for x1 in range(1900, 2030, 2)))
+z = wrap(z[:, best[1]:best[2] + 14], 14); al = z[..., 3:4] / 255; mean = (z[..., :3] * al).sum((0, 1)) / al.sum(); z[..., :3] = z[..., :3] * al + mean * (1 - al); z = rs(z, 1024, 448); print('Zaun Naht', best)
+sv(z[..., :3], 'zaun_farbe', 84); sv(z[..., 3] * 1.15, 'zaun_maske', 84)
