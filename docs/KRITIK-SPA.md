@@ -26,3 +26,5 @@ Bestanden: Gebäude/Boxen, Banden/Zäune, Licht/Himmel. Durchgefallen: Wahrzeich
 - [~] B6 (allg, gebaut: Bahnen, Fugen, Flicken) große graue Flächen ohne Fahrspuren, Fugen, Markierungen
 - [ ] B7 Fahrerlager dichter; B8 Garagen ohne Raumtiefe; B9 Kommandostände wie weiße Kästen; B10 Erdwege ohne Fahrspuren; B11 Punktraster beim Baumwechsel
 Schwebeprüfung (erste gültige): 18 Rückseiten von Werbetafeln 16 bis 56 m über dem Boden, Ursache behoben (GEHOBEN); alle Strecken erneut prüfen.
+
+Raidillon-Tribüne (22:40): nach Foto vom 14.05.2023 (Wikimedia, „Circuit de Spa-Francorchamps 03/04“, Kopie in tools/vorlagen/spa) und Luftbild neu gebaut, neben dem Foto geprüft: Form, Bänder, Dach, Unterbau stimmen. Danach ergänzt: Wald dahinter, kleine Tribüne gegenüber gedreht (ansehen).
