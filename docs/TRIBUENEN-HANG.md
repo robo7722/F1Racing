@@ -1,0 +1,17 @@
+# Tribünen im Gefälle: mit Originalfotos abgleichen (Nutzer 22.12.2026)
+Regel: nie Stufen zwischen Abschnitten. Entweder waagerechter Bau auf Unterbau (wie Raidillon) oder stufenlos dem Gefälle folgend (`standSchief`), je nach Foto. Liste aus `tools/pruefen/hang.js`: [x, z, Abschnitte, Länge m, Höhenunterschied m, Streckenmeter].
+Fehlt ein Foto, steht hier „Foto fehlt“; dann gilt das Luftbild, und der Vergleich bleibt offen.
+
+## Spa (22:41)
+- [x] Raidillon (290, −710): nach Foto 14.05.2023 gebaut, waagerecht auf Unterbau
+- [ ] (−101, −1178) 4 Abschnitte, 219 m, 11,3 m, bei 544 m: gegenüber den Endurance-Boxen; laut Presse 2024 neue überdachte Endurance-Tribüne (4.104 Plätze)
+- [ ] (81, −1068) 47 m, 7,3 m, bei 740 m
+- [ ] (58, −1004) 79 m, 3,9 m, bei 774 m
+- [ ] (245, −810) und (228, −842) blaue offene Sitzblöcke am Raidillon, 3,7 und 2,7 m
+- [ ] (363, 547) 116 m, 3,7 m, bei 3216 m
+- [ ] (140, −899) 33 m, 3,0 m, bei 910 m
+- [ ] (−287, −1303) 65 m, 2,5 m, bei 328 m
+- [ ] (−246, −994) 89 m, 2,1 m, bei 6925 m (rotes Dach)
+- [ ] (183, −770) kleine überdachte Tribüne gegenüber Raidillon, 1,6 m
+## Übrige Strecken
+Liste läuft (hun rbr bcn zan monza sil suz bra cota mad mel mtl mex yas); Bot-Strecken melden die Bots.
