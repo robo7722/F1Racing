@@ -17,13 +17,13 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔶 | ⬜ | Bot A |
 | Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔶 | ⬜ | Bot A |
 | Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔶 | ⬜ | Bot A |
-| Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔧 | ⬜ | Bot B |
-| Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔧 | ⬜ | Bot B |
-| Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔧 | ⬜ | Bot B |
-| Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔧 | ⬜ | Bot B |
-| Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔧 | Haupttribüne ✅ | Bot B |
-| Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔧 | ⬜ | Bot B |
-| Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔧 | ⬜ | Bot B |
+| Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔶 | ⬜ | Bot B |
+| Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔶 | ⬜ | Bot B |
+| Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔶 | ⬜ | Bot B |
+| Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔶 | ⬜ | Bot B |
+| Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
+| Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔶 | ⬜ | Bot B |
+| Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
 | Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔶 | ⬜ | Bot C |
 | Shanghai | 🔶 Klipp-Funde | ✅ | – | ✅ wz_chn | 🔶 | ⬜ | Bot C |
 | Montréal | 🔶 echtes Ufer | ✅ | 🔶 | ✅ wz_mtl | 🔶 | ⬜ | Bot C |
@@ -36,7 +36,7 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
-| Spa (Runde 1, KRITIK-SPA.md) | ⬜ kein Bild | ❌ | ✅ (B offen) | ❌ | ❌ | ✅ | ✅ |
+| Spa (Runde 2, KRITIK-SPA.md) | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ | ✅ |
 | Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Spielberg | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -73,13 +73,13 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - 🔧 Ferne Berge und Landschaft mit Luftbild-Textur (landschaft.jpg) statt kahler Farbe
 - 🔧 Einfarbige Bauteile (Boxen, Tribünen) bekommen automatisch Fotostruktur
 - ⬜ Normal Maps auch für die Bauten der Bots B und C und für Las Vegas
-- ⬜ Stände der Bots A bis E endgültig zusammenführen
+- 🔶 Bots A bis E um 22:20 zusammengeführt (Zwischenstände); B meldet offen: Moschee Jeddah steht auf Landzunge statt Pfählen, Madrid Außentribünen zu niedrig, Miami Unterbau leer, Lusail Club zu flach, Stirnseite Bahrain-Tribüne, runde Asphaltflächen am Foro und Palacio
 - ⬜ Danach JEDES Wahrzeichen neu rendern, neben das Foto legen, Kritiker
 - ⬜ Interlagos: Häuser aus der Karte holen; Wüstenboden Bahrain, Jeddah, Katar
 
 - 🔶 Bodentexturen und Übergänge: Saum, entrümpelte Bodenkarte, Gras nur auf Wiese, Fahrphysik passend; in Spa und Barcelona angesehen. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
-- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:12 Uhr gelten nicht (Prüfung war fehlerhaft)
+- 🔧 (erster Fund behoben: Tafelrückseiten in Spa bis 56 m hoch) Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:12 Uhr gelten nicht (Prüfung war fehlerhaft)
 
 **B. Licht und Farbe**
 - 🔧 Autolack (Wolken in der Spiegelung eingebaut, ansehen) · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · ✅ Laubkronen aus Fotos (Spa angesehen, sehr gut), 🔶 Unterholz am Waldrand
