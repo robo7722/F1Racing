@@ -50,3 +50,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 22.12. gegen 21:45: „Verliere nicht den Überblick, mache dir Notizen, was erledigt ist und was noch ansteht.“ → docs/UEBERSICHT.md, nach jedem Schritt aktualisieren.
 - 22.12. gegen 21:48: „und auch die Bodentexturen mit Übergängen. Auf das achtet der Kritiker-Bot auch, oder?“ → war bisher kein fester Prüfpunkt; jetzt im Auftrag des Kritikers und je Strecke in der Übersicht.
 - 22.12. gegen 21:49: „Der Kritiker soll alles überprüfen mit den gleichen Kriterien.“ → Regel in CLAUDE.md und im Auftrag des Kritikers; Prüfliste je Strecke in UEBERSICHT.md.
+- 22.12. gegen 21:54: Cloud-Auslagerung besprochen und vom Nutzer verworfen („dann lass ich dich weiter arbeiten ohne die Cloud“). Repository ist öffentlich, Branch grafik-modelle NICHT hochladen.
