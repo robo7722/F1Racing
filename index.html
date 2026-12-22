@@ -2348,17 +2348,17 @@ THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace('gl_Frag
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogC, fogFactor );`);
 // Laub: Blätter lassen Licht durch. Die sonnenabgewandte Seite der Krone säuft nicht mehr schwarz ab (weicher Lichtübergang),
 // und im Gegenlicht leuchtet das Laub gelbgrün auf.
-function foliageMat(m) {
+function foliageMat(m) { const foto = !!(m.map && m.map.userData.fol === 1 && ACG.baum);
   const prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
     sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
       #if NUM_DIR_LIGHTS > 0
       { vec3 fL = directionalLights[ 0 ].direction, fV = normalize( vViewPosition ), fC = directionalLights[ 0 ].color * diffuseColor.rgb * RECIPROCAL_PI;
         float fNL = dot( normal, fL ), fWrap = clamp( ( fNL + 0.6 ) / 1.6, 0.0, 1.0 ) - clamp( fNL, 0.0, 1.0 ), fBack = pow( clamp( dot( fV, - fL ), 0.0, 1.0 ), 3.0 );
-        reflectedLight.directDiffuse += fC * ( fWrap * 0.5 + fBack * 0.8 * ( 0.35 + 0.65 * clamp( 1.0 - fNL, 0.0, 1.0 ) ) ) * vec3( 0.95, 1.1, 0.55 ); }
+        reflectedLight.directDiffuse += fC * ( fWrap * 0.5 + fBack * 0.8 * ( 0.35 + 0.65 * clamp( 1.0 - fNL, 0.0, 1.0 ) ) ) * ${foto ? 'vec3( 0.86, 1.04, 0.7 )' : 'vec3( 0.95, 1.1, 0.55 )'}; }
       #endif
       reflectedLight.directSpecular *= 0.08; reflectedLight.indirectSpecular *= 0.25;   // kein Glanz auf Laub: schräg gesehene Laubflächen spiegelten den Himmel – in der Ferne helle/weiße Punkte in den Kronen`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|fol2'; };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|fol2' + (foto ? 'f' : ''); };
   return m;
 }
 // Asphalt: bei flachem Blick spiegelt die raue Oberfläche den hellen Horizont (Fresnel) – die Fahrbahn wird zur Ferne hin heller statt gleichmäßig schwarz
@@ -3639,10 +3639,15 @@ const ACG = {};
     let sl = 0, sn = 0; for (let i = 0; i < D.length; i += 4) if (D[i + 3] > 200) { sl += D[i] * 0.3 + D[i + 1] * 0.59 + D[i + 2] * 0.11; sn++; }
     const lMax = (sl / Math.max(1, sn)) * 1.15; for (let i = 0; i < D.length; i += 4) { if (D[i + 3] > 230) continue; const l = D[i] * 0.3 + D[i + 1] * 0.59 + D[i + 2] * 0.11; if (l > lMax) { const f = lMax / l; D[i] *= f; D[i + 1] *= f; D[i + 2] *= f; } }
     g.putImageData(d, 0, 0); return cv; };
+  // Foto-Atlanten (v3.10, gebaut mit tools/grafik/atlas.py): Farbe + Maske getrennt als JPG, hier zu RGBA-Rohdaten vereint (kein schwarzer Rand in den Mip-Stufen)
+  const pair = async (n, max) => { const [c, m] = await Promise.all([img(`textures/${n}_farbe.jpg`), img(`textures/${n}_maske.jpg`)]); if (!c || !m) return null; const w = Math.min(max, c.width), cv = document.createElement('canvas'); cv.width = cv.height = w; const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(m, 0, 0, w, w); const a = g.getImageData(0, 0, w, w).data; g.drawImage(c, 0, 0, w, w); const d = g.getImageData(0, 0, w, w).data, o = new Uint8Array(d.buffer); for (let i = 0; i < o.length; i += 4) o[i + 3] = a[i]; return [o, w]; };
   await Promise.all([
     Promise.all(['Color', 'NormalGL'].map(m => new THREE.TextureLoader().loadAsync(`textures/acg_Grass004_${m}.jpg`).catch(() => null))).then(([d, n]) => { if (!d || !n) return;
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
+    pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
+    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }),
   ]);
 }
 // einzelne Teile aus den Atlanten (Raster: Blätter 3×2, Nadelzweige 3 Reihen, Halme 9 Spalten)
@@ -6483,60 +6488,123 @@ function distFade(m, d0, d1) {
   m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|fade' + d0 + '_' + d1; };
   return m;
 }
-// Ferne Bäume als Bildtafeln: beim Laden wird jedes Baummodell (nah mit Laubflächen / fern einfach, je Laub- und Nadelbaum) aus 8 Richtungen gerendert –
-// mit dem Licht der Strecke. Ab 120 m zeigt jeder Baum die Ansicht seines eigenen Modells, die zu seiner Drehung passt, auf einer Tafel, die sich zur Kamera
-// dreht (4 Zeichenaufrufe für den ganzen Hintergrundwald). Zwischen 120 und 170 m teilen sich 3D-Baum und Tafel die Pixel per Punktraster.
+// Ferne Bäume als Bildtafeln: beim Laden wird jedes Baummodell aus 8 Richtungen aufgenommen – nur Farbe und Verschattung, OHNE Licht. Beleuchtet wird die Tafel
+// im Spiel mit demselben Laub-Licht wie der 3D-Baum (gewölbte Ersatznormale), deshalb passen Sonnenstand, Wetter und Nacht immer zusammen.
 let TREESPR = null; const TREESPR_RT = [], TREE_VIEWS = 8;
-// Bild eines Baums aus 8 Richtungen (je 45°) nebeneinander: die Tafel zeigt später die Ansicht, die zur Drehung des Baums passt – so deckt sie sich
-// beim Überblenden mit dem 3D-Baum. Licht immer von der Seite (wie beim 3D-Baum aus der Ferne), dafür dreht sich der Baum statt der Kamera.
-function treeImpostor(parts, W, H) {
-  const sc = new THREE.Scene(), tree = new THREE.Group(); for (const [g, m] of parts) { const o = new THREE.Mesh(g, m); o.frustumCulled = false; tree.add(o); } sc.add(tree);
-  let sd = new THREE.Vector3(1, 1, 0.3);
-  for (const l of scene.children.filter(o => o.isLight)) { const c = l.clone(); c.castShadow = false;
-    if (l.isDirectionalLight) { const d = l.position.clone().sub(l.target.position).normalize(); if (l === sun) sd = d.clone(); c.position.copy(d).multiplyScalar(60); c.target.position.set(0, 0, 0); sc.add(c.target); } sc.add(c); }
-  sc.environment = scene.environment; sc.fog = null; sc.background = null;
-  const cd = new THREE.Vector2(-sd.z, sd.x); if (cd.lengthSq() < 1e-4) cd.set(1, 0); cd.normalize(); const a0 = Math.atan2(cd.x, cd.y);   // Blick quer zur Sonne
-  const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H, 0, 0.1, 300); cam.position.set(cd.x * 80, 0, cd.y * 80); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
-  const cw = 288, ch = Math.min(1024, Math.round(cw * H / W / 8) * 8 || cw), n = TREE_VIEWS;
-  const rt = new THREE.WebGLRenderTarget(cw * n, ch, { samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace }); TREESPR_RT.push(rt);   // sRGB 8 bit: halber Speicher, keine Farbstufen
-  const prev = renderer.getRenderTarget(), cc0 = renderer.getClearColor(new THREE.Color()), ca0 = renderer.getClearAlpha(), sa = renderer.shadowMap.autoUpdate, bo = BAKE.u.bakeOn.value;
-  renderer.shadowMap.autoUpdate = false; BAKE.u.bakeOn.value = 0;   // keine gebackenen Schatten vom Weltursprung aufs Bild
-  renderer.setRenderTarget(rt); renderer.setClearColor(0x2c3a22, 0); renderer.clear();   // dunkelgrüne, unsichtbare Füllfarbe: kein schwarzer Rand in den Mip-Stufen
-  rt.scissorTest = true;
-  for (let k = 0; k < n; k++) { tree.rotation.y = a0 - k * 2 * Math.PI / n; tree.updateMatrixWorld(true); rt.viewport.set(k * cw, 0, cw, ch); rt.scissor.set(k * cw, 0, cw, ch); renderer.setRenderTarget(rt); renderer.render(sc, cam); }   // Ansicht k = Kamera unter dem Winkel k·45° im Baum-Koordinatensystem
-  rt.scissorTest = false; rt.viewport.set(0, 0, cw * n, ch); rt.scissor.set(0, 0, cw * n, ch);
-  renderer.setRenderTarget(prev); renderer.setClearColor(cc0, ca0); renderer.shadowMap.autoUpdate = sa; BAKE.u.bakeOn.value = bo;
-  return rt.texture;
+function treeImpostor(geo, W, H) {
+  const sc = new THREE.Scene(), bm = new THREE.MeshBasicMaterial({ map: treeAtlas(), vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, fog: false, toneMapped: false }), tree = new THREE.Mesh(geo, bm); tree.frustumCulled = false; sc.add(tree);
+  const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H, 0, 0.1, 300); cam.position.set(0, 0, 80); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+  const n = TREE_VIEWS, cw = isTouch ? 256 : 320, ch = Math.min(768, Math.round(cw * H / W / 8) * 8 || cw);
+  const rt = new THREE.WebGLRenderTarget(cw * n, ch, { samples: 4, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace });
+  const prev = renderer.getRenderTarget(), cc0 = renderer.getClearColor(new THREE.Color()), ca0 = renderer.getClearAlpha(), sa = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x4a5632, 0); renderer.clear(); rt.scissorTest = true;
+  for (let k = 0; k < n; k++) { tree.rotation.y = -k * 2 * Math.PI / n; tree.updateMatrixWorld(true); rt.viewport.set(k * cw, 0, cw, ch); rt.scissor.set(k * cw, 0, cw, ch); renderer.setRenderTarget(rt); renderer.render(sc, cam); }   // Ansicht k = Kamera unter dem Winkel k·45° im Baum-Koordinatensystem
+  const px = new Uint8Array(cw * n * ch * 4); renderer.readRenderTargetPixels(rt, 0, 0, cw * n, ch, px);   // in eine einfache Textur kopieren und das 4-fach-Ziel sofort freigeben (blieb vorher mit ~80 MB im Grafikspeicher liegen)
+  renderer.setRenderTarget(prev); renderer.setClearColor(cc0, ca0); renderer.shadowMap.autoUpdate = sa; rt.dispose(); bm.dispose();
+  const t = new THREE.DataTexture(px, cw * n, ch, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; t.needsUpdate = true; t.userData.fol = 1; t.userData.pw = cw; TREESPR_RT.push(t);
+  t.onUpdate = () => { t.image = { data: null, width: cw * n, height: ch }; };   // Hauptspeicher-Kopie nach dem Hochladen loslassen
+  return t;
 }
 function treeSprites() {
-  for (const rt of TREESPR_RT.splice(0)) rt.dispose();
+  for (const t of TREESPR_RT.splice(0)) t.dispose();
   const T = TREESPR; if (!T) return;
   const v = new THREE.Vector3(), sc = new THREE.Vector3(), q = new THREE.Quaternion(), m4 = new THREE.Matrix4(), n = TREE_VIEWS;
-  for (const kind of Object.keys(T.lists)) { const list = T.lists[kind]; if (!list.length) continue;
-    let r = 0, H = 0; for (const [g] of T.parts[kind]) { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { r = Math.max(r, Math.hypot(P.getX(i), P.getZ(i))); H = Math.max(H, P.getY(i)); } }
-    const W = 2 * r * 1.03; H *= 1.03; const tex = treeImpostor(T.parts[kind], W, H);
-    const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.42, alphaToCoverage: true, side: THREE.DoubleSide }); mat.userData.wxB = WX.on && !TH.night ? 1 : 0; WX.imps.push(mat);   /* Fernbäume sind mit dem Licht beim Bau gebacken: bei späterem Wetterwechsel gleicht applyWeather die Helligkeit an */
-    mat.onBeforeCompile = sh => {
-      sh.vertexShader = 'varying float vTD; varying float vTK;\n' + sh.vertexShader.replace('#include <project_vertex>', `
+  for (const kind of Object.keys(T.lists)) { const list = T.lists[kind]; if (!list.length) continue; const P = T.parts[kind].attributes.position;
+    let r = 0, H = 0; for (let i = 0; i < P.count; i++) { r = Math.max(r, Math.hypot(P.getX(i), P.getZ(i))); H = Math.max(H, P.getY(i)); }
+    const W = 2 * r * 1.02; H *= 1.02; const tex = treeImpostor(T.parts[kind], W, H), mat = lam({ map: tex, alphaTest: 0.42, side: THREE.DoubleSide, roughness: .9 }), prev = mat.onBeforeCompile, pk = mat.customProgramCacheKey;
+    mat.onBeforeCompile = function (sh, rr) { if (prev) prev.call(this, sh, rr);
+      sh.vertexShader = 'attribute float aNr; varying float vTD; varying float vTK; varying float vNr; varying vec3 vTR; varying vec3 vTF;\n' + sh.vertexShader.replace('#include <project_vertex>', `
         vec4 tcW = modelMatrix * instanceMatrix * vec4( 0.0, 0.0, 0.0, 1.0 ); float tsx = length( instanceMatrix[0].xyz ), tsy = length( instanceMatrix[1].xyz );
-        vec2 tcv = cameraPosition.xz - tcW.xz; vec2 trg = normalize( vec2( tcv.y, -tcv.x ) + 1e-5 ); vTD = length( cameraPosition - tcW.xyz );
+        vec2 tcv = cameraPosition.xz - tcW.xz; vec2 trg = normalize( vec2( tcv.y, -tcv.x ) + 1e-5 ); vTD = length( cameraPosition - tcW.xyz ); vNr = aNr;
+        vTR = vec3( trg.x, 0.0, trg.y ); vTF = vec3( -trg.y, 0.0, trg.x );
         vec2 tc0 = normalize( vec2( instanceMatrix[0].x, -instanceMatrix[0].z ) + 1e-6 );   // Drehung des Baums: (cos, sin)
-        float tla = atan( tc0.x * tcv.x - tc0.y * tcv.y, tc0.y * tcv.x + tc0.x * tcv.y );   // Blickrichtung zur Kamera im Baum-Koordinatensystem
-        vTK = mod( floor( tla / ${(2 * Math.PI / n).toFixed(6)} + 0.5 ), ${n.toFixed(1)} );
-        vec3 tw = tcW.xyz + vec3( trg.x, 0.0, trg.y ) * position.x * tsx + vec3( 0.0, position.y * tsy, 0.0 );
-        if ( vTD < ${T.D0.toFixed(1)} || vTD > ${(TRK.nos ? 1000 : 1e6).toFixed(1)} ) tw = tcW.xyz;   // nah (3D-Baum) bzw. Nordschleife jenseits 1 km (Waldkante): Tafel auf einen Punkt
+        vTK = mod( atan( tc0.x * tcv.x - tc0.y * tcv.y, tc0.y * tcv.x + tc0.x * tcv.y ) / ${(2 * Math.PI / n).toFixed(6)} + ${n.toFixed(1)}, ${n.toFixed(1)} );   // Blickrichtung im Baum-Koordinatensystem in Ansichten
+        vec3 tw = tcW.xyz + vTR * position.x * tsx + vec3( 0.0, position.y * tsy, 0.0 );
+        if ( ( aNr > 0.5 && vTD < ${T.D0.toFixed(1)} ) || vTD > ${(TRK.nos ? 1000 : 1e6).toFixed(1)} ) tw = tcW.xyz;   // nah (3D-Baum) bzw. Nordschleife jenseits 1 km (Waldkante): Tafel auf einen Punkt
         vec4 mvPosition = viewMatrix * vec4( tw, 1.0 ); gl_Position = projectionMatrix * mvPosition;`);
-      sh.fragmentShader = 'varying float vTD; varying float vTK;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
-        vec4 sampledDiffuseColor = texture2D( map, vec2( ( floor( vTK + 0.5 ) + clamp( vMapUv.x, 0.004, 0.996 ) ) / ${n.toFixed(1)}, vMapUv.y ) ); diffuseColor *= sampledDiffuseColor;`)
+      sh.fragmentShader = 'varying float vTD; varying float vTK; varying float vNr; varying vec3 vTR; varying vec3 vTF;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+        float tk0 = floor( vTK ), tkf = smoothstep( 0.3, 0.7, vTK - tk0 ); vec2 tdx = dFdx( vMapUv ) * vec2( ${(1 / n).toFixed(5)}, 1.0 ), tdy = dFdy( vMapUv ) * vec2( ${(1 / n).toFixed(5)}, 1.0 ); float tux = clamp( vMapUv.x, 0.006, 0.994 );   // zwei Nachbaransichten weich mischen: kein Umspringen beim Vorbeifahren
+        vec4 sampledDiffuseColor = mix( texture2DGradEXT( map, vec2( ( tk0 + tux ) / ${n.toFixed(1)}, vMapUv.y ), tdx, tdy ), texture2DGradEXT( map, vec2( ( mod( tk0 + 1.0, ${n.toFixed(1)} ) + tux ) / ${n.toFixed(1)}, vMapUv.y ), tdx, tdy ), tkf ); diffuseColor *= sampledDiffuseColor;`)
+        .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+        { float tnx = vMapUv.x * 2.0 - 1.0; normal = normalize( ( viewMatrix * vec4( vTR * tnx + vec3( 0.0, ( vMapUv.y - 0.5 ) * 1.1 + 0.3, 0.0 ) + vTF * 0.62, 0.0 ) ).xyz ); }`)
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        { float tsn = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( tsn < 1.0 - smoothstep( ${T.D0.toFixed(1)}, ${T.D1.toFixed(1)}, vTD ) ) discard; }`);   // genau die Punkte, die der 3D-Baum dort verwirft
-    };
-    mat.customProgramCacheKey = () => 'treeSpr' + n + '_' + T.D0 + '_' + T.D1 + (TRK.nos ? 'n' : '');
-    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(W, H).translate(0, H / 2, 0), mat, list.length);
+        if ( vNr > 0.5 ) { float tsn = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( tsn < 1.0 - smoothstep( ${T.D0.toFixed(1)}, ${T.D1.toFixed(1)}, vTD ) ) discard; }`); };   // genau die Punkte, die der 3D-Baum dort verwirft
+    mat.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tspr' + n + '_' + T.D0 + '_' + T.D1 + (TRK.nos ? 'n' : ''); }; cutAA(mat, tex.userData.pw);
+    const geo = new THREE.PlaneGeometry(W, H).translate(0, H / 2, 0); geo.setAttribute('aNr', new THREE.InstancedBufferAttribute(new Float32Array(list.map(x => x[2])), 1));
+    const im = new THREE.InstancedMesh(geo, mat, list.length);
     list.forEach(([M, c], k) => { M.decompose(v, q, sc); v.y += placeY(v.x, v.z); m4.compose(v, q, sc); im.setMatrixAt(k, m4); im.setColorAt(k, c); });
     im.computeBoundingSphere(); im.castShadow = im.receiveShadow = false; im.userData = { noChunk: true, treeSpr: true }; trackGroup.add(im);
   }
 }
+/* ======================= Bäume (v3.10) =======================
+   Ein Baum = EIN Netz mit EINEM Material: Stamm, Äste, dunkler Kronenkern und Zweigkarten teilen sich einen gemeinsamen Bildatlas (1024²).
+   Vorher waren es bis zu 7 Netze je Kachel (Kern, Laubkarten, Stamm, Fernstufen); dafür gibt es jetzt je zwei Wuchsformen für Laub- und Nadelbaum.
+   Licht: Normalen zeigen vom Kronenmittelpunkt weg (die Krone wird als EIN Körper beleuchtet), Verschattung innen/unten liegt als Eckpunktfarbe im Netz.
+   Bäume abseits der Strecke sind immer Bildtafeln (1 Rechteck), nahe Bäume wechseln zwischen D0 und D1 auf ihre Tafel. */
+const TREE_RND = s0 => { let a = s0 >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const TCELL = { leaf0: [0, 0, 512], leaf1: [512, 0, 512], frond: [0, 512, 512], tuft: [512, 512, 256], coreL: [768, 512, 128], coreN: [896, 512, 128], barkP: [768, 640, 128], bush: [512, 768, 256], bark: [768, 768, 256], date: [0, 0, 512], coco: [512, 0, 512], barkD: [0, 512, 512], bloom: [512, 512, 512] };   // Felder [x, y, Kante] in 1/1024 (date … bloom: Atlas „palme“)
+const TREE_ATLAS = {};
+// Foto-Atlas (Zweige, Nadeln, Rinde) als Textur; fehlt die Datei, bleibt ein einfarbiger Ersatz
+function treeAtlas(k = 'baum') { if (TREE_ATLAS[k]) return TREE_ATLAS[k]; const A = ACG[k] || [new Uint8Array(4 * 16).map((v, i) => [80, 96, 52, 255][i % 4]), 4], t = new THREE.DataTexture(A[0], A[1], A[1], THREE.RGBAFormat);
+  t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(4, maxAniso); t.needsUpdate = true; t.userData.fol = 1; return (TREE_ATLAS[k] = t); }
+// Sammler für Baumteile: Lage, Normale, UV im Atlas, Farbe (Verschattung), Rinden-Kennung (Rinde übernimmt die Laubfarbe der Instanz nicht)
+function treeSink() { const P = [], Nn = [], U = [], C = [], B = [];
+  return { v(p, n, k, u, v, c, bk = 0) { const [x, y, w] = TCELL[k]; P.push(p[0], p[1], p[2]); const l = Math.hypot(n[0], n[1], n[2]) || 1; Nn.push(n[0] / l, n[1] / l, n[2] / l); U.push((x + 4 + u * (w - 8)) / 1024, (y + 4 + v * (w - 8)) / 1024); if (c.length) C.push(c[0], c[1], c[2]); else C.push(c, c, c); B.push(bk); },
+    // verjüngtes Rohr ohne Deckel (Stamm, Ast)
+    tube(a, b, r0, r1, seg, c0, c1, bk = 'bark') { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), s = new THREE.Vector3(Math.abs(d.y) > 0.9 ? 1 : 0, Math.abs(d.y) > 0.9 ? 0 : 1, 0).cross(d).normalize(), t = new THREE.Vector3().crossVectors(d, s);
+      const q = (e, r, i) => { const w = i / seg * 6.2832, x = Math.cos(w), y = Math.sin(w), n = [s.x * x + t.x * y, s.y * x + t.y * y, s.z * x + t.z * y]; return [[e[0] + n[0] * r, e[1] + n[1] * r, e[2] + n[2] * r], n]; };
+      for (let i = 0; i < seg; i++) { const A = q(a, r0, i), B2 = q(a, r0, i + 1), C2 = q(b, r1, i), D = q(b, r1, i + 1), u0 = i / seg, u1 = (i + 1) / seg;
+        for (const [E, u, v, c] of [[A, u0, 1, c0], [C2, u0, 0, c1], [B2, u1, 1, c0], [B2, u1, 1, c0], [C2, u0, 0, c1], [D, u1, 0, c1]]) this.v(E[0], E[1], bk, u, v, c, 1); } },
+    geo() { const g = new THREE.BufferGeometry(); for (const [n, a, s] of [['position', P, 3], ['normal', Nn, 3], ['uv', U, 2], ['color', C, 3], ['aBk', B, 1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, s)); g.computeBoundingSphere(); g.userData.tree = true; return g; } }; }
+// Krone aus Kugel-"Wolken" (lobes) mit Zweigkarten auf der Außenhaut; flat < 1 = flache Schirme (Kiefer)
+function crownParts(S, lobes, n, sz, cells, core, R, flat = 1, coreC = 0.5) {
+  const L2 = lobes.map(l => [...l]); for (const l of lobes) for (let k = 0; k < 2; k++) { const a = R() * 6.283, e = (R() - .25) * 1.1; L2.push([l[0] + Math.cos(a) * Math.cos(e) * l[3] * 0.72, l[1] + Math.sin(e) * l[3] * 0.72 * flat, l[2] + Math.sin(a) * Math.cos(e) * l[3] * 0.72, l[3] * (0.38 + R() * 0.2)]); } for (let i = 1; i < lobes.length; i++) { const a = lobes[i - 1], b = lobes[i]; L2.push([(a[0] + b[0]) / 2 + (R() - .5), (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 + (R() - .5), Math.min(a[3], b[3]) * 0.86]); }   /* kleine Nebenwolken: unregelmäßiger Umriss */
+  let cx = 0, cy = 0, cz = 0, W = 0, y0 = 1e9, y1 = -1e9; for (const l of lobes) { const w = l[3] ** 2; cx += l[0] * w; cy += l[1] * w; cz += l[2] * w; W += w; y0 = Math.min(y0, l[1] - l[3] * flat); y1 = Math.max(y1, l[1] + l[3] * flat); } cx /= W; cy /= W; cz /= W;
+  const RR = Math.max(...lobes.map(l => Math.hypot(l[0] - cx, l[2] - cz) + l[3])), HH = Math.max(1, (y1 - y0) / 2);
+  const ao = p => { const r = Math.min(1.1, Math.hypot((p[0] - cx) / RR, (p[1] - cy) / HH, (p[2] - cz) / RR)), h = clamp((p[1] - y0) / (y1 - y0), 0, 1); return (0.5 + 0.5 * clamp((r - 0.3) / 0.65, 0, 1)) * (0.62 + 0.46 * h); };
+  const nrm = (p, d) => { const x = (p[0] - cx) / RR, y = (p[1] - cy) / HH + 0.12, z = (p[2] - cz) / RR, l = Math.hypot(x, y, z) || 1; return [x / l * 0.76 + d.x * 0.24, y / l * 0.76 + d.y * 0.24 + 0.12, z / l * 0.76 + d.z * 0.24]; };
+  const wt = L2.map(l => l[3] ** 2), ws = wt.reduce((a, b) => a + b, 0), X = new THREE.Vector3(), Y = new THREE.Vector3(), d = new THREE.Vector3(), f = new THREE.Vector3();
+  for (let k = 0; k < n; k++) { let p, l; for (let t = 0; t < 8; t++) { let q = ((k + R()) / n) * ws, i = 0; while (i < wt.length - 1 && q > wt[i]) q -= wt[i++]; l = L2[i]; const a = R() * 6.283, sy = R() * 1.75 - 0.75, cr = Math.sqrt(Math.max(0, 1 - sy * sy)); d.set(Math.cos(a) * cr, sy, Math.sin(a) * cr);
+      { const e = 0.7 + 0.42 * Math.sqrt(R()); p = [l[0] + d.x * l[3] * e, l[1] + d.y * l[3] * e * flat, l[2] + d.z * l[3] * e]; } if (!L2.some(m => m !== l && Math.hypot(m[0] - p[0], (m[1] - p[1]) / flat, m[2] - p[2]) < m[3] * 0.62)) break; }   /* nicht im Inneren einer anderen Wolke */
+    f.set(d.x + (R() - .5) * 1.5, d.y * 0.6 + (R() - .5) * 0.9, d.z + (R() - .5) * 1.5).normalize(); X.set(-f.z, 0, f.x); if (X.lengthSq() < 0.01) X.set(1, 0, 0); X.normalize(); Y.crossVectors(f, X).normalize(); if (Y.y < 0) Y.negate();
+    const ro = (R() - .5) * 1.9, c = Math.cos(ro), s = Math.sin(ro), h = sz * (0.72 + R() * 0.5) / 2, ce = cells[Math.floor(R() * cells.length)], mir = R() < .5, hu = 0.9 + R() * 0.24, br = 0.86 + R() * 0.26;
+    const cor = (a, b) => { const u = a * c - b * s, v = a * s + b * c, q = [p[0] + (X.x * u + Y.x * v) * h, p[1] + (X.y * u + Y.y * v) * h, p[2] + (X.z * u + Y.z * v) * h], o = ao(q) * br; return [q, nrm(q, d), mir ? (1 - a) / 2 : (a + 1) / 2, (1 - b) / 2, [o * hu, o, o * (1.9 - hu)]]; };
+    const q = [cor(-1, -1), cor(1, -1), cor(-1, 1), cor(1, 1)]; for (const i of [0, 1, 2, 2, 1, 3]) S.v(q[i][0], q[i][1], ce, q[i][2], q[i][3], q[i][4]); }
+  for (const l of lobes) { const g = new THREE.IcosahedronGeometry(1, 0).toNonIndexed(), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), q = [l[0] + x * l[3] * 0.6, l[1] + y * l[3] * 0.6 * flat, l[2] + z * l[3] * 0.6]; S.v(q, nrm(q, { x, y, z }), core, 0.5 + x * 0.48 * (z > 0 ? 1 : -1), 0.5 - (y * 0.75 + z * 0.25) * 0.48, coreC * 2.2 * (0.8 + 0.3 * y)); } g.dispose(); }   /* dunkler Kern: verdeckt den Himmel hinter den Karten */
+  return { cx, cy, cz };
+}
+function leafTree(LF, trH, vr) { const R = TREE_RND(1301 + vr * 77), S = treeSink(); let lob = LF.lobes;
+  if (vr) { const ym = lob.reduce((a, l) => a + l[1], 0) / lob.length; lob = lob.map((l, k) => [-l[2] * 0.9 + (R() - .5) * 0.8, ym + (l[1] - ym) * 1.35 + (k ? 0.5 : -0.2), l[0] * 0.9 + (R() - .5) * 0.8, l[3] * (k ? 0.92 : 0.86)]); }   /* zweite Wuchsform: gedreht, schlanker, höher */
+  const c = crownParts(S, lob, Math.round(LF.cards * 2.0), LF.sz * 0.78, ['leaf0', 'leaf1'], 'coreL', R), top = Math.min(trH, c.cy), bx = (R() - .5) * 0.5, bz = (R() - .5) * 0.5, k1 = [bx * 0.4, top * 0.45, bz * 0.4], k2 = [bx, top, bz];
+  S.tube([0, -0.25, 0], [0, 0.5, 0], 0.42, 0.27, 6, 0.62, 0.9); S.tube([0, 0.5, 0], k1, 0.27, 0.2, 6, 0.9, 0.85); S.tube(k1, k2, 0.2, 0.1, 5, 0.85, 0.5);
+  for (const l of lob.slice(0, 5)) { const t = 0.42 + R() * 0.22, a = [bx * t, top * t + 0.4, bz * t]; if (l[1] < a[1]) continue; S.tube(a, [l[0] * 0.92, l[1], l[2] * 0.92], 0.105, 0.03, 3, 0.8, 0.5); }   /* Äste bis in die Wolken: die Krone hängt sichtbar am Stamm */
+  return S.geo(); }
+function conTree(CN, trH, vr) { const R = TREE_RND(977 + vr * 131), S = treeSink(), pine = CN.kind === 'pine';
+  if (pine) { const y = (CN.y0 + CN.y1) / 2, r = CN.r * (vr ? 0.86 : 1), lob = [[0, CN.y1 + (vr ? 0.7 : 0), 0, r * 0.5]]; const n = vr ? 5 : 6; for (let k = 0; k < n; k++) { const a = k / n * 6.283 + R() * 0.7, d = r * (0.42 + R() * 0.2); lob.push([Math.cos(a) * d, y + (R() - .5) * (vr ? 2.2 : 1.1), Math.sin(a) * d, r * (0.36 + R() * 0.1)]); }
+    crownParts(S, lob, 84, r * 0.62, ['tuft'], 'coreN', R, 0.5, 0.62); const ink = 0.85, top = 0.7, m = [0.15, y * 0.55, 0.1];
+    S.tube([0, -0.25, 0], [0, 0.5, 0], 0.38, 0.25, 6, 0.6, ink, 'barkP'); S.tube([0, 0.5, 0], m, 0.25, 0.19, 6, ink, ink, 'barkP'); S.tube(m, [0, y, 0], 0.19, 0.12, 5, ink, top, 'barkP'); for (const l of lob.slice(1)) S.tube([0.05, y - 1.6 + R() * 0.6, 0.03], [l[0], l[1] - 0.2, l[2]], 0.09, 0.03, 3, ink, top, 'barkP'); return S.geo(); }
+  const H0 = CN.y0 * (vr ? 0.55 : 0.8), H1 = CN.y1, cH = H1 - H0, r0 = CN.r * (vr ? 0.84 : 1.04), T = Math.round(CN.tiers * 2.1), per = 6;
+  for (let t = 0; t < T; t++) { const f = t / (T - 1), y = H0 + cH * Math.pow(f, 0.94), r = r0 * (1 - 0.9 * Math.pow(f, 1.1)), np = f > 0.75 ? per - 1 : per;
+    for (let q = 0; q < np; q++) { const a = (q + (t % 2) * 0.5 + (R() - .5) * 0.7) / np * 6.283, jy = (R() - .5) * 1.1 * cH / T, ca = Math.cos(a), sa = Math.sin(a), rr = r * (0.7 + R() * 0.46), w = rr * 0.6 + 0.16, dr = CN.droop * (0.75 + R() * 0.5), yi = y + jy + rr * 0.12, yo = y + jy - dr * rr, hang = 0.34 * w, br = 0.88 + R() * 0.22, aoI = 0.5 + 0.2 * f, aoO = (0.95 + 0.25 * f) * br;
+      const pt = (u, s, dy) => [ca * u - sa * s, dy, sa * u + ca * s], nn = s => [ca * 0.62 - sa * s * 0.5, 0.62, sa * 0.62 + ca * s * 0.5];
+      const I = [pt(0.05, -w, yi - hang), pt(0.05, 0, yi), pt(0.05, w, yi - hang)], O = [pt(rr, -w, yo - hang), pt(rr, 0, yo), pt(rr, w, yo - hang)];   /* Zweig als flaches Dach: die Seiten hängen herunter – auch von der Seite gesehen Fläche statt Strich */
+      for (const j of [0, 1]) for (const [E, i, v, c] of [[I, j, 0, aoI], [O, j, 1, aoO], [I, j + 1, 0, aoI], [I, j + 1, 0, aoI], [O, j, 1, aoO], [O, j + 1, 1, aoO]]) S.v(E[i], nn(i - 1), 'frond', i / 2, v, c); } }
+  const sg = 6; for (let i = 0; i < sg; i++) { const q = k => { const a = k / sg * 6.283; return [Math.cos(a), Math.sin(a)]; }, A = q(i), B = q(i + 1), rb = r0 * 0.24, yb = H0 + 0.2, yt = H1 + r0 * 0.28; for (const [p, u, v, n, c] of [[[A[0] * rb, yb, A[1] * rb], i / sg, 1, A, 0.4], [[0, yt, 0], (i + .5) / sg, 0, [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], 0.85], [[B[0] * rb, yb, B[1] * rb], (i + 1) / sg, 1, B, 0.4]]) S.v(p, [n[0], 0.4, n[1]], 'coreN', u, v, c); }
+  S.tube([0, -0.25, 0], [0, H0 + 1.2, 0], 0.3, 0.2, 6, 0.55, 0.4); return S.geo(); }
+function bushGeo() { const S = treeSink(), R = TREE_RND(55); crownParts(S, [[0, 0.02, 0, 0.72], [0.42, -0.08, 0.2, 0.5], [-0.38, -0.1, -0.24, 0.52]], 20, 1.05, ['bush'], 'coreL', R, 0.9); return S.geo(); }
+// Kantenglättung für ausgestanzte Karten: three.js r160 setzt alpha bei nicht durchsichtigen Materialien auf 1, alphaToCoverage blieb dadurch wirkungslos.
+// Kante auf einen Bildpunkt schärfen und als Teildeckung an MSAA geben; in den Mip-Stufen alpha anheben, damit Kronen in der Ferne nicht ausdünnen.
+function cutAA(m, texPx = 1024) { const prev = m.onBeforeCompile, pk = m.customProgramCacheKey, aa = S.gfx !== 'low'; m.alphaToCoverage = aa;
+  m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', `{ vec2 cdx = dFdx( vMapUv ) * ${texPx.toFixed(1)}, cdy = dFdy( vMapUv ) * ${texPx.toFixed(1)}; float clod = clamp( 0.5 * log2( max( max( dot( cdx, cdx ), dot( cdy, cdy ) ), 1.0 ) ), 0.0, 5.0 ); diffuseColor.a *= 1.0 + 0.22 * clod; }
+      ${aa ? 'diffuseColor.a = clamp( ( diffuseColor.a - alphaTest ) / max( fwidth( diffuseColor.a ), 0.0001 ) + 0.5, 0.0, 1.0 ); if ( diffuseColor.a <= 0.0 ) discard;' : 'if ( diffuseColor.a < alphaTest ) discard; diffuseColor.a = 1.0;'}`)
+      .replace('#include <opaque_fragment>', 'gl_FragColor = vec4( outgoingLight, diffuseColor.a );'); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|cut' + (aa ? 1 : 0) + texPx; }; return m; }
+function treeMat(k) { const m = lam({ map: treeAtlas(k), alphaTest: 0.42, vertexColors: true, side: THREE.DoubleSide, roughness: .9 }), prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
+  m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+    sh.vertexShader = 'attribute float aBk;\n' + sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n vColor.xyz = mix( vColor.xyz, color, aBk );\n#endif');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize( vNormal );   // Rückseiten nicht umdrehen: Unterseiten der Karten waren sonst schwarz\n'); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tree1'; }; return cutAA(m, m.map.image.width); }
 // Plastischer Rasen: kleine Grasbüschel (zwei gekreuzte, halb durchsichtige Flächen mit Halmen) auf ALLEN Grasflächen innerhalb der Absperrung
 // (dicht in Fahrbahnnähe, nach außen lockerer). Je 40 m Strecke und Seite eine Instanz-Gruppe; blendet zwischen 40 und 68 m weich ein.
 function grassTufts() {
@@ -7538,10 +7606,10 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     // Büsche direkt hinter den Zäunen (Monza)
     if (TH.trees === 'forest') {
       const bu = []; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += 2) { if (Math.random() < 0.5 || (NOWALL[i] & (s < 0 ? 1 : 2)) || pitZone(i, s)) continue; const p = trackAt(i * DS, s * (W[i] + 3.6 + Math.random() * 4));   /* nicht auf die Boxengasse */ if ([[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].every(([u, v]) => trackFree(p.x + u, p.z + v, 1)) && !(TH.openInfield && Math.random() < .8)) bu.push([p.x, p.z]); }
-      const bg = new THREE.IcosahedronGeometry(1, 2); { const p = bg.attributes.position; for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), z = p.getZ(k), f = 1 + 0.13 * Math.sin(x * 3.1 + 1) * Math.sin(y * 3.7) * Math.sin(z * 2.9 + 2); p.setXYZ(k, x * f, y * f, z * f); } bg.computeVertexNormals(); }
+      const bg = bushGeo();
       bg.userData.tree = true; bg.userData.treeBase = -0.5;   /* snapTreesToGround: Büsche auf die gezeichnete Bodenfläche (Zandvoort: Wiese neben Start/Ziel liegt 3,6 m tiefer – Büsche schwebten) */
-      const ib2 = new THREE.InstancedMesh(bg, lam({ map: TEX.leaf, normalMap: TEX.leafN, normalScale: new THREE.Vector2(2, 2), roughness: .85 }), bu.length);
-      bu.forEach(([x, z], k) => { const s3 = 0.6 + Math.random() * 0.7; m4.compose(pv.set(x, s3 * 0.5, z), qq.setFromAxisAngle(_v2, Math.random() * 6), sc.set(s3 * 1.3, s3, s3 * 1.3)); ib2.setMatrixAt(k, m4); ib2.setColorAt(k, cc.setHSL(0.26 + Math.random() * .06, .5, .2 + Math.random() * .1)); }); sc.set(1, 1, 1);
+      const ib2 = new THREE.InstancedMesh(bg, treeMat(), bu.length);
+      bu.forEach(([x, z], k) => { const s3 = 0.6 + Math.random() * 0.7; m4.compose(pv.set(x, s3 * 0.5, z), qq.setFromAxisAngle(_v2, Math.random() * 6), sc.set(s3 * 1.3, s3, s3 * 1.3)); ib2.setMatrixAt(k, m4); ib2.setColorAt(k, cc.setHSL(0.2 + Math.random() * .08, .2, .7 + Math.random() * .2)); }); sc.set(1, 1, 1);
       trackGroup.add(ib2);
     }
   }
@@ -11035,72 +11103,25 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         for (const sg of [1, -1]) { const px = x + nx * 13 * sg, pz = z + nz * 13 * sg; if (inMarina(px, pz) || inMarina(x + nx * 4 * sg, z + nz * 4 * sg)) continue; if (trackFree(px, pz, 3) && !excl.some(e => (px - e[0]) ** 2 + (pz - e[1]) ** 2 < e[2] * e[2])) palmPl.push([px, pz]); } } }
     }
     if (TH.trees === 'forest') {
-      const blob = (r, cx, cy, cz, seed, det = 2) => { const g = new THREE.IcosahedronGeometry(r, det), p = g.attributes.position, nn = new Float32Array(p.count * 3);
-        for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), z = p.getZ(k), l = Math.hypot(x, y, z), d = 1 + 0.26 * Math.sin(x * 1.3 + seed) * Math.sin(y * 1.7 + seed * 1.7) * Math.sin(z * 1.2 + seed * .5) + 0.13 * Math.sin(x * 3.1 + y * 2.6 + z * 2.3 + seed) + 0.05 * Math.sin(x * 7.3 - y * 6.1 + z * 5.2 + seed * 2.3);   // große Ausbuchtungen + mittlere Büschel + feine Unruhe: keine Kugelform mehr
-          p.setXYZ(k, x * d + cx, y * d * 0.9 + cy, z * d + cz); nn.set([x / l, y / l, z / l], k * 3); }
-        g.setAttribute('normal', new THREE.BufferAttribute(nn, 3)); return g; };
-      const coneT = (r, h2, y, seg = 12, hs = 3) => { const g = new THREE.ConeGeometry(r, h2, seg, hs, true).translate(0, y, 0), p = g.attributes.position; for (let k = 0; k < p.count; k++) { const a = Math.atan2(p.getZ(k), p.getX(k)), f = 1 + 0.2 * Math.sin(a * 5 + y * 1.7) + 0.1 * Math.sin(a * 11 + y), low = Math.max(0, 1 - (p.getY(k) - (y - h2 / 2)) / (h2 * 0.4)); p.setX(k, p.getX(k) * f); p.setZ(k, p.getZ(k) * f); p.setY(k, p.getY(k) - low * 0.28 * (0.6 + 0.4 * Math.sin(a * 5 + y))); } g.computeVertexNormals(); return g; };   // gezackter, hängender Astkranz statt glattem Kegel
-      // ---- Baumarten je Strecke: Kronen aus Laub-/Zweigflächen um einen kleinen dunklen Kern (statt Kugeln und Kegeln) – weniger Dreiecke, aber echte Silhouette ----
-      const TS = TREE_STYLE[TRK.theme] || TREE_STYLE.def, LF = TS.leaf, CN = TS.con;
-      const blobE = (r, sy, cy, seed, det) => { const g = blob(r, 0, 0, 0, seed, det); g.scale(1, sy, 1); g.translate(0, cy, 0); return g; };
-      const leafMat = lam({ map: TEX.leaf, normalMap: TEX.leafN, normalScale: new THREE.Vector2(2.2, 2.2), roughness: .85, color: 0xffffff });
-      const needleMat = FOL.needle ? lam({ map: FOL.needle, normalMap: FOL.needleN, normalScale: new THREE.Vector2(2.2, 2.2), roughness: .9, color: 0xffffff }) : leafMat;
-      // Laubflächen: auf die Außenseite mehrerer Kronen-"Wolken" verteilt, jede zeigt vom Stamm weg -> unregelmäßige, durchbrochene Silhouette
-      const lobeCards = (lobes, n, sz) => { const parts = [], ax = new THREE.Vector3(0, lobes.reduce((q, l) => q + l[1], 0) / lobes.length - 1.2, 0);
-        for (let k = 0; k < n; k++) { const L2 = lobes[k % lobes.length], a = Math.random() * 6.28, el = Math.asin(Math.random() * 1.2 - 0.62), d = new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el));   /* Erhebung begrenzt: keine Flächen, die flach nach oben zeigen */
-          const pos = new THREE.Vector3(L2[0], L2[1], L2[2]).addScaledVector(d, L2[3] * (0.82 + Math.random() * 0.2)), nrm = pos.clone().sub(ax).normalize().lerp(d, 0.5), s2 = sz * (0.78 + Math.random() * 0.45); nrm.y = clamp(nrm.y, -0.3, 0.45); nrm.normalize();
-          const g = new THREE.PlaneGeometry(s2, s2); g.lookAt(nrm); g.translate(pos.x, pos.y, pos.z); const nr = g.attributes.normal; for (let v = 0; v < nr.count; v++) nr.setXYZ(v, nrm.x, nrm.y, nrm.z); parts.push([g, null]); }
-        return mergeParts(parts, true); };
-      // Nadelbaum: Astetagen aus hängenden Zweigflächen rund um den Stamm (Fichte: viele Etagen, spitz; Schirmkiefer: wenige, flach und breit)
-      const tierCards = (y0, y1, r0, tiers, per, droop, taper = 0.86) => { const P = [], U = [], Nn = [];
-        for (let t = 0; t < tiers; t++) { const f = tiers > 1 ? t / (tiers - 1) : 0, y = lerp(y0, y1, f), r = r0 * (1 - taper * f) * (0.9 + Math.random() * 0.2);
-          for (let q = 0; q < per; q++) { const a = (q + (t % 2) * 0.5 + (Math.random() - .5) * 0.5) / per * 6.283, ca = Math.cos(a), sa = Math.sin(a), w = r * 1.15, yi = y + r * 0.2, yo = y - droop * r * (0.8 + Math.random() * 0.5);
-            const iA = [ca * r * 0.06 - sa * w * 0.2, yi, sa * r * 0.06 + ca * w * 0.2], iB = [ca * r * 0.06 + sa * w * 0.2, yi, sa * r * 0.06 - ca * w * 0.2], oA = [ca * r - sa * w * 0.5, yo, sa * r + ca * w * 0.5], oB = [ca * r + sa * w * 0.5, yo, sa * r - ca * w * 0.5];
-            P.push(...iA, ...oA, ...iB, ...iB, ...oA, ...oB); U.push(0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0); const n = new THREE.Vector3(ca * 0.5, 0.86, sa * 0.5).normalize(); for (let v = 0; v < 6; v++) Nn.push(n.x, n.y, n.z); } }
-        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.computeBoundingSphere(); return g; };
-      // Laubbaum: Kern (kleine dunkle Wolken) + Laubflächen; einfache Stufen: eine Wolke in voller Kronengröße
-      const lcx = LF.lobes.reduce((q, l) => q + l[1], 0) / LF.lobes.length;
-      const ball = mergeParts(LF.lobes.map((l, k) => [blob(l[3] * 0.62, l[0], l[1], l[2], k + 1, k ? 0 : 1), null]), true);   /* Kern: Hauptwolke fein, Nebenwolken grob – sie liegen hinter den Laubflächen */
-      const cardB = FOL.card ? lobeCards(LF.lobes, Math.round(LF.cards * 0.72), LF.sz * 1.1) : null;   /* 28 % weniger Laubflächen, dafür etwas größer: gleiche Dichte, weniger Dreiecke */
-      const ballLo = mergeParts(LF.lobes.map((l, k) => [blob(l[3] * 0.66, l[0], l[1], l[2], k + 1, 0), null]), true), ballFar = blobE(LF.lo[0], LF.lo[1], LF.lo[2] ?? lcx, 5, 1);   /* mittlere Stufe: dieselben Wolken, nur gröber – die Silhouette bleibt, nur die Laubflächen entfallen (blenden vorher aus) */
-      // Nadelbaum
-      const pine = CN.kind === 'pine', cH = CN.y1 - CN.y0;
-      const cone = pine ? blobE(CN.r * 0.55, 0.32, (CN.y0 + CN.y1) / 2 + 0.2, 7, 1) : coneT(CN.r * 0.42, cH * 1.05, CN.y0 + cH * 0.55, 7, 1);
-      const cardC = FOL.cardC ? tierCards(CN.y0, CN.y1, CN.r, CN.tiers, CN.per, CN.droop, pine ? 0.3 : 0.86) : null;
-      const coneLo = pine ? blobE(CN.r * 0.95, 0.36, (CN.y0 + CN.y1) / 2 + 0.2, 7, 2) : mergeParts([0, 1, 2, 3].map(q => [coneT(CN.r * (1 - q * 0.26), cH * 0.36, CN.y0 + cH * (0.14 + q * 0.26), 8, 1), null]), true);
-      const coneFar = pine ? blobE(CN.r * 0.95, 0.36, (CN.y0 + CN.y1) / 2 + 0.2, 7, 1) : mergeParts([[coneT(CN.r * 0.95, cH * 0.55, CN.y0 + cH * 0.27, 7, 1), null], [coneT(CN.r * 0.62, cH * 0.55, CN.y0 + cH * 0.7, 7, 1), null]], true);
-      const trH = TS.trunkH || 6.4, trunk = new THREE.CylinderGeometry(0.2, 0.46, trH, 6, 1, true).translate(0, trH / 2, 0), trunkFar = new THREE.CylinderGeometry(0.2, 0.46, trH, 3, 1, true).translate(0, trH / 2, 0);   /* höherer, verjüngter Stamm: reicht bis in die Krone (Kiefer, Eukalyptus) */
-      for (const g of [ball, cone, cardB, cardC, ballLo, coneLo, trunk]) if (g) g.userData.tree = true;
-      for (const g of [cardB, cardC]) if (g) g.userData.lod = [[null, 130]];   /* Flächen verschwinden genau dann, wenn der Kern auf die einfache Stufe wechselt */
-      ball.userData.lod = [[ballLo, 130], [ballFar, 300]]; cone.userData.lod = [[coneLo, 130], [coneFar, 260]]; ballLo.userData.lod = [[ballFar, 300]]; coneLo.userData.lod = [[coneFar, 130]]; trunk.userData.lod = [[trunkFar, 90], [null, 450]];   /* Stufen wechseln früher: ab 130 m ist der Unterschied nicht mehr zu sehen */
-      if (TRK.nos) { for (const g of [ball, cone]) g.userData.lod.push([null, 1000]); for (const g of [ballLo, coneLo]) g.userData.lod.push([null, 1000]); trunk.userData.lod = [[trunkFar, 120], [null, 450]]; }   // Nordschleife: Waldkante übernimmt die Ferne
-      const SD0 = window.__treeD ? window.__treeD[0] : 120, SD1 = window.__treeD ? window.__treeD[1] : 170;   /* vorher 200/260 m: ab 120 m ist ein Baum nur noch ~50 Pixel hoch, die Tafel (288 Pixel breit, 8 Ansichten) ist dort nicht vom 3D-Baum zu unterscheiden – spart rund die Hälfte der Baum-Dreiecke */   // ab hier Bildtafeln statt 3D-Bäumen (Überblendung SD0..SD1 per Punktraster, siehe treeSprites)
-      const SPR = !window.__noTreeSpr;   // Testschalter: alte Darstellung (3D bis zum Horizont)
-      // Mit Bildtafeln: jeder Baum behält seine Form (nahe mit Laubflächen, ferne als einfache Krone) bis zur Tafel – nur EIN Übergang, kein Zwischenschritt
-      // (vorher: Laubflächen lösten sich bei 92–128 m auf – Himmel schien als helle Punkte durch – und danach wechselte die Krone zweimal die Form)
-      if (SPR) { for (const g of [cardB, cardC, ball, cone, ballLo, coneLo]) if (g) g.userData.lod = [[null, SD1]]; trunk.userData.lod = [[trunkFar, 90], [null, SD1]]; }
-      const ic = new THREE.InstancedMesh(cone, needleMat, place.length), ib = new THREE.InstancedMesh(ball, leafMat, place.length), it = new THREE.InstancedMesh(trunk, lam({ map: TEX.bark, normalMap: TEX.barkN, normalScale: new THREE.Vector2(1.3, 1.3), color: 0xffffff, roughness: .95 }), place.length);
-      const icL = new THREE.InstancedMesh(coneLo, needleMat, place.length), ibL = new THREE.InstancedMesh(ballLo, leafMat, place.length);
-      if (SPR) for (const mt of new Set([needleMat, leafMat, it.material])) distFade(mt, SD0, SD1);   /* 3D-Bäume lösen sich zwischen SD0 und SD1 auf, die Bildtafeln füllen genau diese Punkte */
-      const cardM = (t) => distFade(lam({ map: t, alphaTest: 0.42, alphaToCoverage: true, side: THREE.DoubleSide, roughness: .85, color: 0xffffff }), SPR ? SD0 : 92, SPR ? SD1 : 128);   /* Kantenglättung der Laubränder (wie beim Rasen): kein Himmel-Glitzern in einzelnen Pixeln */   /* Laubflächen: mit Tafeln erst beim Übergang zur Tafel */
-      const icS = cardC ? new THREE.InstancedMesh(cardC, cardM(FOL.cardC), place.length) : null, ibS = cardB ? new THREE.InstancedMesh(cardB, cardM(FOL.card), place.length) : null;
-      const SPL = { nc: [], nl: [], fc: [], fl: [] }, bark = it.material;   // Tafeln je Modell: nah (mit Laubflächen) / fern (einfache Krone), je Nadel-/Laubbaum
-      if (SPR) TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts: { nc: [[cone, needleMat], ...(icS ? [[cardC, icS.material]] : []), [trunk, bark]], nl: [[ball, leafMat], ...(ibS ? [[cardB, ibS.material]] : []), [trunk, bark]], fc: [[coneLo, needleMat], [trunk, bark]], fl: [[ballLo, leafMat], [trunk, bark]] } };
-      const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0, aL = 0, bL = 0;
-      const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(95, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 95);   /* die detaillierten Bäume gehen an die streckennächsten (vorher: an die ersten in der Liste) */
-      let a = 0, b = 0;
+      // ---- Baumarten je Strecke (TREE_STYLE): je zwei Wuchsformen Laub- und Nadelbaum, Modelle siehe leafTree/conTree ----
+      const TS = TREE_STYLE[TRK.theme] || TREE_STYLE.def, LF = TS.leaf, CN = TS.con, trH = TS.trunkH || 6.4, tM = treeMat();
+      const SD0 = window.__treeD ? window.__treeD[0] : 95, SD1 = window.__treeD ? window.__treeD[1] : 135;   /* zwischen SD0 und SD1 teilen sich 3D-Baum und Tafel die Pixel per Punktraster */
+      const parts = { l0: leafTree(LF, trH, 0), l1: leafTree(LF, trH, 1), c0: conTree(CN, trH, 0), c1: conTree(CN, trH, 1) }, kinds = Object.keys(parts), SPL = {}, near3 = {}; distFade(tM, SD0, SD1);
+      for (const k of kinds) { SPL[k] = []; near3[k] = []; parts[k].userData.lod = [[null, SD1]]; }
+      TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts };
+      const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0;
+      const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(70, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 70);   /* 3D-Bäume nur direkt an der Strecke (bis 70 m), dahinter immer Bildtafeln */
+      const farM = [];
       place.forEach(([x, z, sr], k) => {
         const near = nearN < nearCap && dTrk[k] < dCut; if (near) nearN++;
-        if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 2) { it.setMatrixAt(k, m4.makeScale(0, 0, 0)); return; }   /* ferne Bäume (Hintergrund) um 40 % ausgedünnt, die übrigen etwas größer: weniger Zeichenlast, Wald bleibt dicht */
-        const s = sr ? sr * (0.9 + Math.random() * 0.2) : (1.0 + Math.random() * 1.0) * (near ? 1 : 1.15); sc.set(s, s * (0.9 + Math.random() * 0.7), s); qq.setFromAxisAngle(_v2, Math.random() * 6.28); m4.compose(pv.set(x, 0, z), qq, sc);
-        it.setMatrixAt(k, m4);
-        const isCon = Math.random() < conF;
-        if (isCon) { const M2 = near ? ic : icL, n2 = near ? a++ : aL++; M2.setMatrixAt(n2, m4); M2.setColorAt(n2, cc.setHSL(CN.hsl[0] + Math.random() * .05, CN.hsl[1], CN.hsl[2] + Math.random() * .15)); if (near && icS) { icS.setMatrixAt(n2, m4); icS.setColorAt(n2, cc); } }
-        else { const M2 = near ? ib : ibL, n2 = near ? b++ : bL++; M2.setMatrixAt(n2, m4); M2.setColorAt(n2, cc.setHSL(LF.hsl[0] + Math.random() * .08, LF.hsl[1], LF.hsl[2] + Math.random() * .2)); if (near && ibS) { ibS.setMatrixAt(n2, m4); ibS.setColorAt(n2, cc); } }
-        SPL[(near ? 'n' : 'f') + (isCon ? 'c' : 'l')].push([m4.clone(), cc.clone()]);
+        if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 1) return;   /* ferne Bäume um ein Fünftel ausgedünnt (vorher zwei Fünftel: eine Tafel kostet nur noch 2 Dreiecke) */
+        const s = sr ? sr * (0.9 + Math.random() * 0.2) : (1.0 + Math.random() * 1.0) * (near ? 1 : 1.1); sc.set(s, s * (0.9 + Math.random() * 0.45), s); qq.setFromAxisAngle(_v2, Math.random() * 6.28); m4.compose(pv.set(x, 0, z), qq, sc);
+        const isCon = Math.random() < conF, kd = (isCon ? 'c' : 'l') + (Math.random() < .5 ? 0 : 1), HS = isCon ? CN.hsl : LF.hsl;
+        cc.setHSL(clamp(HS[0] + 0.02 + Math.random() * .12, 0.2, 0.42), 0.12 + HS[1] * 0.12 + Math.random() * .12, 0.7 + Math.random() * .2);   /* Fotolaub bringt seine Farbe mit – je Baum nur leichte Abweichung */
+        SPL[kd].push([m4.clone(), cc.clone(), near ? 1 : 0]); if (near) near3[kd].push([m4.clone(), cc.clone()]); else farM.push(m4.clone());
       });
-      ic.count = a; ib.count = b; icL.count = aL; ibL.count = bL; ic.castShadow = ib.castShadow = true; trackGroup.add(ic, ib, it, icL, ibL);
-      if (icS) { icS.count = a; if (a) trackGroup.add(icS); } if (ibS) { ibS.count = b; if (b) trackGroup.add(ibS); }
+      for (const k of kinds) { const L3 = near3[k]; if (!L3.length) continue; const im = new THREE.InstancedMesh(parts[k], tM, L3.length); L3.forEach(([M, c], i) => { im.setMatrixAt(i, M); im.setColorAt(i, c); }); im.castShadow = true; trackGroup.add(im); }
+      if (farM.length) { const bg = new THREE.IcosahedronGeometry(3.4, 0).translate(0, 7, 0); bg.userData.tree = true; const im = new THREE.InstancedMesh(bg, lam({ color: 0x334422 }), farM.length); farM.forEach((M, i) => im.setMatrixAt(i, M)); im.userData.noChunk = im.userData.bakeOnly = true; trackGroup.add(im); }   /* Stellvertreter der Tafel-Bäume: nur für Bodenhöhe (snapTreesToGround) und gebackene Schatten, danach entfernt */
       if (!TH.city) { // Waldkante am Horizont
         const R = Math.min(TH.camFar || 4000, (TH.fogFar || 4000) * 1.08 + 250) * 0.62, tl = TEX.treeline.clone(); tl.needsUpdate = true; tl.repeat.set(Math.round(R / 160), 1); tl.userData.own = true;   // wandert mit der Kamera wie der Himmel: nie abgeschnitten, kein Aufploppen
         const ring = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 90 * R / 2000, 96, 1, true), new THREE.MeshBasicMaterial({ map: tl, alphaTest: 0.4, side: THREE.BackSide, color: 0x9fb89a }));
@@ -11138,7 +11159,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   buildEnv(TH.night ? 0x141218 : TH.ground === 'grass' ? 0x44582c : 0x8a7658);
   applyLook();
   buildMapBase();
-  { const _bt1 = performance.now(); bakeShadows(); window.__btms = [Math.round(_bt1 - _bt0), Math.round(performance.now() - _bt1)]; }
+  { const _bt1 = performance.now(); bakeShadows(); for (const o of trackGroup.children.filter(c => c.userData.bakeOnly)) { trackGroup.remove(o); o.geometry.dispose(); o.dispose(); } window.__btms = [Math.round(_bt1 - _bt0), Math.round(performance.now() - _bt1)]; }
   WX.bid = -1; if (WX.on) applyWeather(WX.cur, true);   /* Regen: Stimmung, nasse Materialien, Lichtkarte für diese Strecke – VOR den Fernbaum-Bildern, die mit dem Licht der Szene gebacken werden */
   else { WX.bid = BID; if (WX.ssr) { WX.ssr = false; buildComposer(); resize(); } }   /* trocken: nur den Tiefenpuffer der Spiegelung wieder abgeben, falls das letzte Rennen nass war */
   try { treeSprites(); } catch (e) { console.warn('treeSprites', e); } TREESPR = null;
