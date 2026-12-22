@@ -2206,7 +2206,7 @@ const THEMES = {
     ads: ['MONZA', "GRAN PREMIO D'ITALIA", 'AUTODROMO', 'TEMPIO DELLA VELOCITÀ', 'PARABOLICA', 'LESMO', 'ASCARI'], adCols: ['#c8102e', '#ffffff', '#0b6e3a', '#111111', '#f2c200', '#0b3a8a'],
     trees: 'forest', kerb: [0xd42a1e, 0xf4f4f4], belt: ['#c8102e', '#f2f2f2'],
     flare: .8, look: { sh: [0.98, 0.96, 1.02], hi: [1.11, 1.03, 0.87], sat: 1.13, con: 1.09, vig: .3, tint: [1.04, 1.0, .93], lift: [.004, .002, 0], bloom: .35, thr: .95, rad: .4, warm: .38, fade: [.012, .008, 0], grain: .012 } },
-  yas: { asph: 'yas', phys: { turb: 12, ray: 3.4, mie: .0045, g: .962, gain: .4 }, sky: [0x0d1236, 0x46367a, 0xef8a4e], fog: 0xb07e6a, fogNear: 260, fogFar: 2300, haze: .62, hazeCol: 0xd8865e, fireworks: true, sunDir: [-0.75, 0.05, 0.45], sunCol: 0xff7a30, lightCol: 0xffbe86, sunI: 1.1, sunCos: 0.9999965, sunExp: 9000, clouds: [0.55, 0.58, 0.6, 0], cloudCol: 0xb06a8a,
+  yas: { asph: 'yas', phys: { turb: 12, ray: 3.4, mie: .0045, g: .962, gain: .4 }, sky: [0x0d1236, 0x46367a, 0xef8a4e], fog: 0xb07e6a, fogNear: 260, fogFar: 2300, haze: .62, hazeCol: 0xd8865e, fireworks: true, sunDir: [-0.75, 0.05, 0.45], sunCol: 0xff7a30, lightCol: 0xffbe86, sunI: 1.1, sunCos: 0.9999965, sunExp: 9000, clouds: [0.42, 0.58, 0.6, 0], cloudCol: 0x6f6672,
     hemi: [0xb4bcd8, 0x5a4a3c, 0.62], flood: 1.8, exposure: 1.0, ground: 'sand', wall: 11, runoff: 18, wallH: 1.2, wallKind: 'concrete', runoffKind: 'asphalt',
     ads: ['YAS MARINA', 'ABU DHABI GP', 'YAS ISLAND', 'TWILIGHT RACE', 'SAADIYAT', 'CORNICHE'], adCols: ['#0a3d91', '#d4af37', '#ffffff', '#c8102e', '#111111', '#00857c'],
     trees: 'palms', kerb: [0xd42a1e, 0xf4f4f4], belt: ['#1450b4', '#f2f2f2'], poles: true, tents: true, runoffCol: 0x2ec9cc, noBlue: true,
@@ -2227,7 +2227,7 @@ const THEMES = {
     look: { sh: [0.94, 1.0, 1.05], hi: [1.05, 1.0, 0.97], sat: 1.03, con: 1.05, vig: .31, tint: [0.99, 1.01, 1.02], lift: [.008, .011, .015], bloom: .31, thr: .95, rad: .42, warm: .05, fade: [.01, .013, .019], grain: .013 } },
   /*}@suz:theme*/
   /*@bhr:theme{*/
-  bhr: { asph: 'bhr', fireworks: true, phys: { turb: 5, ray: 1.6, mie: .004, g: .8, gain: .2 }, sky: [0x203a78, 0x7a5a92, 0xf29a5c], fog: 0x8a6a72, fogNear: 600, fogFar: 4200, sunDir: [-0.85, 0.07, 0.15], sunCol: 0xffa860, sunI: 1.1, clouds: [0.15, .6, 1, 0], cloudCol: 0x3a2a3a,   /* Sakhir zum Rennstart: blaue Stunde, im Westen glimmt noch der Abendhimmel über der Wüste, warmes Flutlicht */
+  bhr: { asph: 'bhr', fireworks: true, phys: { turb: 5, ray: 1.6, mie: .004, g: .8, gain: .2 }, sky: [0x203a78, 0x7a5a92, 0xf29a5c], fog: 0x8a6a72, fogNear: 600, fogFar: 4200, sunDir: [-0.85, 0.07, 0.15], sunCol: 0xffa860, sunI: 1.1, clouds: [0.15, .6, 1, 0], cloudCol: 0x35313b,   /* Sakhir zum Rennstart: blaue Stunde, im Westen glimmt noch der Abendhimmel über der Wüste, warmes Flutlicht */
     hemi: [0xb09ab8, 0x5a4636, 1.05], flood: 4.4, exposure: 1.3, ground: 'sand', groundTint: 0x4e463e, sandBands: true, wall: 9, runoff: 14, wallH: 1.1, wallKind: 'concrete', runoffKind: 'asphalt', noBlue: true, night: true, tents: true,
     ads: ['SAKHIR', 'BAHRAIN GP', 'KINGDOM OF BAHRAIN', 'DESERT NIGHT', 'MANAMA', 'AWALI', 'BIC'], adCols: ['#ce1126', '#ffffff', '#111111', '#d4af37', '#7a1020', '#1d1d24'],
     trees: 'oasis', kerb: [0xd42a1e, 0xf4f4f4], belt: ['#ce1126', '#f2f2f2'],
@@ -3689,7 +3689,7 @@ const cropTex = (im, x, y, w, h, o = {}) => { const t = canvasTex(o.w || w, o.h 
 const rawTex = ([d, w, h]) => { const o = new Uint8Array(d.length), q = w * 4; for (let y = 0; y < h; y++) o.set(d.subarray((h - 1 - y) * q, (h - y) * q), y * q); const t = new THREE.DataTexture(o, w, h, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = maxAniso; t.needsUpdate = true; return t; };
 if (ACG.bande && ACG.bande_n) { const B = (i, o) => cropTex(ACG.bande, 0, i * 256, 1024, 256, o), BN = i => cropTex(ACG.bande_n, 0, i * 256, 1024, 256, { lin: true });   // Banden aus Fotos: 4 m × 1 m je Kachel
   TEX.armcoP = B(0); TEX.armcoN = BN(0); TEX.concrete = B(1); TEX.concreteW = BN(1); TEX.tyreWall = B(2); TEX.tyreWallN = BN(2); TEX.tread = B(4); TEX.treadN = BN(4); TEX.bannerN = BN(3); }
-if (ACG.metall) ['trapez', 'plane', 'lkw', 'paneel'].forEach((k, i) => { TEX[k] = cropTex(ACG.metall, i * 512, 0, 512, 512); });
+if (ACG.metall) ['trapez', 'plane', 'lkw', 'paneel'].forEach((k, i) => { TEX[k] = cropTex(ACG.metall, i * 512, 0, 512, 512); TEX[k].userData.rel = [.09, .03, .03, .03][i]; });
 if (ACG.garage) { TEX.box = cropTex(ACG.garage, 0, 0, 2048, 1024); TEX.moni = cropTex(ACG.garage, 1536 + 84, 172, 344, 80);   // Boxen von innen (8 Bilder), Bildschirme für den Kommandostand
   const keys = Object.keys(TEAMS); TEX.boxSign = canvasTex(2048, 1024, (g, W, H) => { keys.slice(0, 16).forEach((k, i) => { const T = TEAMS[k], x = (i & 1) * 1024, y = (i >> 1) * 128, hell = T.body === 0xf0f0f0 || T.body === 0xc3c9ce || T.body === 0xa3a8ad; g.fillStyle = hex(uiCol(T)); g.fillRect(x, y, 1024, 128);
       g.fillStyle = hell ? '#15171b' : '#f6f7f8'; g.font = 'italic 900 74px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T.name.toUpperCase(), x + 512, y + 66, 940); });
@@ -3785,6 +3785,7 @@ function winTex(r) { if (HAUS.win[r]) return HAUS.win[r]; for (const k in HAUS.w
   if (A && B) for (let k = 0; k < 10; k++) { if (k < 8) g.drawImage(A, (R.w[k] % 8) * 256, (R.w[k] >> 3) * 512, 256, 512, 0, 0, w, h); else g.drawImage(B, R.s[k - 8] * 256, 0, 256, 256, 0, 0, w, h);
     const q = g.getImageData(0, 0, w, h).data, holz = k < 8 && [8, 9, 11, 12, 17, 19, 21].includes(R.w[k]); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const s = ((h - 1 - y) * w + x) * 4, o = ((k * h + y) * w + x) * 4, l = q[s] * .3 + q[s + 1] * .59 + q[s + 2] * .11; d[o] = q[s]; d[o + 1] = q[s + 1]; d[o + 2] = q[s + 2]; d[o + 3] = holz ? 0 : 255 * clamp(1 - (l - 118) / 40, 0, 1); } }
   return (HAUS.win[r] = stackTex(d, w, h, 10, true)); }
+const RELIEF_S = `vec3 reliefN(vec3 N, vec3 vp, float h, float k) { float d = length(vp); if (d > 60.0) return N; vec3 sx = dFdx(vp), sy = dFdy(vp), r1 = cross(sy, N), r2 = cross(N, sx); float dt = dot(sx, r1); vec2 dh = vec2(dFdx(h), dFdy(h)) * k * (1.0 - smoothstep(18.0, 60.0, d)); vec3 g = sign(dt) * (dh.x * r1 + dh.y * r2); float m = length(g), g0 = abs(dt) * 0.9; if (m > g0) g *= g0 / max(m, 1e-12); return normalize(abs(dt) * N - g); }\n`;
 const FAC_V = `uniform vec2 uCell; uniform float uSeed, uHmax, uBal; attribute float aRoof; attribute vec3 facUV; attribute vec3 aOff; attribute float aRise; attribute float aFlr;
 flat varying float vFk; flat varying float vFs; varying vec2 vFp; varying float vFh; vec3 facD;
 float facH(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -3805,7 +3806,7 @@ const FAC_UV = `#include <uv_vertex>
   if (vFk > 0.5) vFp += abs(normal.x) > 0.5 ? aOff.zy : aOff.xy; if (abs(normal.y) > 0.5) vFp = position.xz * fsc.xz + aOff.xz;
   if (vFk > 2.5 && vFk < 3.5) vFp = vec2(facUV.x * (abs(normal.x) > abs(normal.z) ? fsc.z : fsc.x), facUV.y * min(fsc.x, fsc.z) * 0.56);
   if (abs(facUV.z - 7.2) < 0.45) { vFp = facUV.xy; vFs = fract(uSeed + (facUV.z - 7.0) * 2.4); } }`;   // Kennwert 7 (+ Haus-Zufall): zusammengefügte Bauten mit vorab gespeicherten Metern
-const FAC_F = `precision highp sampler2DArray; uniform sampler2DArray uHaus, uFen; uniform vec2 uCell; uniform vec4 uWin; uniform vec3 uWall, uFrame, uRoof, uBalc, uGl0, uGl1, uPal[6], uShut[5], uLit, uWash; uniform float uWm, uRoofT, uLitP, uWarm, uShN, uPalN, uDeck, uRail, uShop;
+const FAC_F = `precision highp sampler2DArray; ${RELIEF_S} uniform sampler2DArray uHaus, uFen; uniform vec2 uCell; uniform vec4 uWin; uniform vec3 uWall, uFrame, uRoof, uBalc, uGl0, uGl1, uPal[6], uShut[5], uLit, uWash; uniform float uWm, uRoofT, uLitP, uWarm, uShN, uPalN, uDeck, uRail, uShop;
 flat varying float vFk; flat varying float vFs; varying vec2 vFp; varying float vFh;
 float facH(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
 float facR(vec2 q, vec2 a, vec2 b, vec2 w) { vec2 s = smoothstep(a - w, a + w, q) * (1.0 - smoothstep(b - w, b + w, q)); return s.x * s.y; }
@@ -3862,6 +3863,7 @@ const FAC_C = `#include <color_fragment>
       else if (uRail < 1.5) fCol = mix(wand, uFrame, 0.5) * fTint; else { fCol = uGl1 * 0.6; fGl = 0.7; } }
     else fCol = mix(uFrame, uBalc, 0.5) * (0.75 + 0.25 * stein);
     if (vFk > 2.5) { fN = normalize(cross(dFdx(-vViewPosition), dFdy(-vViewPosition))); }
+    fN = reliefN(fN, -vViewPosition, dot(fCol, vec3(0.33)) * (1.0 - fGl), vFk > 2.5 && vFk < 3.5 ? 0.1 : 0.045);
     diffuseColor.rgb = fCol;
 #ifndef FAC_GLAS
     { vec3 himmel = vec3(0.55, 0.66, 0.8);
@@ -3885,7 +3887,7 @@ function facadeMat(o) {
     sh.vertexShader = FAC_V + sh.vertexShader.replace('#include <uv_vertex>', FAC_UV).replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += facD;');
     let f = sh.fragmentShader; const k = f.indexOf('void main() {'); f = f.slice(0, k) + FAC_F + f.slice(k);
     sh.fragmentShader = f.replace('#include <color_fragment>', FAC_C).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  normal = fN;').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n  { roughnessFactor = mix(0.75, roughnessFactor, fGl); metalnessFactor *= mix(0.3, 1.0, fGl); }'); };
-  m.customProgramCacheKey = () => 'fac3' + (o.pbr ? 'P' : '') + (glas ? 'G' : ''); return m;
+  m.customProgramCacheKey = () => 'fac4' + (o.pbr ? 'P' : '') + (glas ? 'G' : ''); return m;
 }
 // Haus-Bausatz (Einheitswürfel + Meter-Versätze, siehe FAC_UV): Dachform, Traufe, Schornstein, Balkone, Dachaufbauten je nach Region. Fernstufe behält Dach und Umriss (kein Aufspringen).
 function houseKit(kind, deck = 4) {
@@ -6830,7 +6832,8 @@ function bauStruktur(m, art) { const tx = { value: hausTex() }; m.onBeforeCompil
     sh.vertexShader = 'varying vec3 vBp; varying vec3 vBn;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vBp = (modelMatrix * vec4(position, 1.0)).xyz; vBn = mat3(modelMatrix) * normal;');
     sh.fragmentShader = 'precision highp sampler2DArray; uniform sampler2DArray uHaus; varying vec3 vBp; varying vec3 vBn;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   { vec3 bn = abs(normalize(vBn)); vec2 bq = bn.y > 0.6 ? vBp.xz : bn.x > bn.z ? vBp.zy : vBp.xy; ${art ? `float bs = fract((bn.x + bn.z > 0.0 ? dot(vBp.xz, vec2(0.8, 0.6)) : vBp.x) / 0.33), bw = fwidth(bs); diffuseColor.rgb *= mix(0.8 + 0.3 * smoothstep(0.15, 0.3, bs) * (1.0 - smoothstep(0.7, 0.85, bs)), 0.95, smoothstep(0.2, 0.7, bw)); vec3 bt = texture(uHaus, vec3(bq * 0.06, 0.0)).rgb; diffuseColor.rgb *= mix(vec3(1.0), bt * 2.0, 0.35);` : `vec3 bt = texture(uHaus, vec3(bq / 3.6, 3.0)).rgb; bt = bt * bt * 3.97; float bf = texture(uHaus, vec3(bq * 0.07, 0.0)).g * 2.0; diffuseColor.rgb *= bt * mix(1.0, bf, 0.5);`} totalEmissiveRadiance += diffuseColor.rgb * ${TH.night ? '0.02' : '0.09'}; }`); };
-  m.customProgramCacheKey = () => 'bau' + art + (TH.night ? 1 : 0); return m; }
+  { const vor = m.onBeforeCompile; m.onBeforeCompile = sh => { vor(sh); const f = sh.fragmentShader, i = f.indexOf('uniform sampler2DArray uHaus;'); sh.fragmentShader = f.slice(0, i) + reliefHook(f.slice(i), .035); }; }
+  m.customProgramCacheKey = () => 'baur' + art + (TH.night ? 1 : 0); return m; }
 // Plastischer Rasen: kleine Grasbüschel (zwei gekreuzte, halb durchsichtige Flächen mit Halmen) auf ALLEN Grasflächen innerhalb der Absperrung
 // (dicht in Fahrbahnnähe, nach außen lockerer). Je 40 m Strecke und Seite eine Instanz-Gruppe; blendet zwischen 40 und 68 m weich ein.
 let STAPELB = null;
@@ -7192,7 +7195,12 @@ function vStrip(off, y0, y1, mat, opt = {}) {
 }
 /* (Getestet und verworfen: matte Flächen mit dem einfachen Lambert-Lichtmodell statt PBR – 805 Materialien umgestellt, Zeichenzeit auf Adreno X1 unverändert
    innerhalb der Messschwankung: Monza 4,6/4,9 ms, Spa 5,3/5,5 ms. Der Aufwand liegt nicht im Lichtmodell der matten Flächen.) */
-const lam = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .9, ...o }); return o && o.map && o.map.userData.fol ? foliageMat(m) : o && o.map && o.map.userData.gv ? groundVar(m, o.map.userData.gv) : o && o.map === TEX.runoff ? sheenMat(m, TH && TH.night ? 0.1 : 0.28) : m; };
+/* Relief aus dem Foto (v3.10): Helligkeit der ohnehin gelesenen Farbtextur dient als Höhe, die Normale wird aus den Bildschirm-Ableitungen gekippt – Tiefe wie mit Normal Map, ohne weiteren Texturzugriff und ohne
+   zusätzliche Bilder. k = Höhe in Metern zwischen Schwarz und Weiß; blendet zwischen 18 und 60 m aus (dort liegt die Struktur unter einem Pixel) */
+const RELIEF_F = RELIEF_S;
+const reliefHook = (f, k) => RELIEF_F + f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n  normal = reliefN(normal, -vViewPosition, dot(diffuseColor.rgb, vec3(0.33)), ${k.toFixed(4)});`);
+function reliefMat(m, k) { m.onBeforeCompile = sh => { sh.fragmentShader = reliefHook(sh.fragmentShader, k); }; m.customProgramCacheKey = () => 'rel' + k; return m; }
+const lam = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .9, ...o }); return o && o.map && o.map.userData.fol ? foliageMat(m) : o && o.map && o.map.userData.gv ? groundVar(m, o.map.userData.gv) : o && o.map === TEX.runoff ? sheenMat(m, TH && TH.night ? 0.1 : 0.28) : o && o.map && o.map.userData.rel && !o.normalMap ? reliefMat(m, o.map.userData.rel) : m; };
 // Bodenschichten (Fahrbahn, Linien, Curbs, Auslauf) nach vorn ziehen: neigungsabhängiger Anteil (factor) nur noch ein Viertel – er wächst bei flachem Blick
 // enorm (Helmkamera 0,9 m hoch: voller Wert = bei 50 m rund 8 m Versatz) und malte Asphalt und Linien über den Unterboden der Autos davor. Ganz ohne ihn
 // verschwanden exakt auf Fahrbahnhöhe liegende Markierungen (Startplätze); der feste Anteil (units) gleicht den Rest aus.
@@ -7831,21 +7839,31 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   // ---- Streckenrand-Details ----
   {
     const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), pv = new THREE.Vector3(), cc = new THREE.Color();
-    // 3D-Reifenstapel (Monza) bzw. Tecpro-Blöcke (Abu Dhabi) vor den Mauern in den Auslaufzonen
-    const spots = [];
-    for (const [W, s, big] of [[WL, -1, mL], [WR, 1, mR]]) for (let i = 0; i < N; i++) if (big[i] > 8 && W[i] > HW[i] + 6 && !(NOWALL[i] & (s < 0 ? 1 : 2))) for (const f of [0, 0.34, 0.67]) { const p = trackAt((i + f) * DS, s * (W[i] - 0.45)); spots.push([p.x, p.z, p.h, s]); }
-    { const kept = [], last = {}; for (const sp of spots) { const l = last[sp[3]]; if (l && Math.hypot(sp[0] - l[0], sp[1] - l[1]) < 0.7) continue; last[sp[3]] = sp; kept.push(sp); } spots.length = 0; spots.push(...kept); }   /* Reifen/Poller in engen Innenkurven nicht ineinander stapeln (Abstand mind. 0,7 m) */
-    if (spots.length) {
-      const tyres = TH.wallKind === 'armco';
-      const geo = tyres ? mergeParts([0.13, 0.39, 0.65].map(y => [TEX.tread ? new THREE.LatheGeometry([[0.2, -0.118], [0.3, -0.125], [0.33, -0.09], [0.33, 0.09], [0.3, 0.125], [0.2, 0.118]].map(q => new THREE.Vector2(...q)), 14).translate(0, y, 0) : new THREE.CylinderGeometry(0.33, 0.33, 0.25, 10).translate(0, y, 0), col(TEX.tread ? 0xb8b8b8 : 0x141414)]), !!TEX.tread) : mergeParts([[new THREE.CylinderGeometry(0.34, 0.34, 0.95, 16).translate(0, 0.475, 0), col(0xffffff)], [new THREE.CylinderGeometry(0.345, 0.345, 0.12, 16).translate(0, 0.85, 0), col(0x222222)]]);
-      geo.userData.lod = [[tyres ? mergeParts([[new THREE.CylinderGeometry(0.33, 0.33, 0.78, 6).translate(0, 0.39, 0), col(TEX.tread ? 0xb8b8b8 : 0x141414)]], !!TEX.tread) : mergeParts([[new THREE.CylinderGeometry(0.34, 0.34, 0.95, 6).translate(0, 0.475, 0), col(0xffffff)]]), 70]];   /* Reifenstapel/Poller: einfache Stufe schon ab 70 m (dort ~6 Pixel hoch) statt 130 m */
-      const belt = tyres ? new THREE.PlaneGeometry(0.66, 0.78).translate(0, 0.39, 0.34) : null;
-      const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, map: tyres && TEX.tread ? TEX.tread : null }), spots.length);
-      const ib = belt ? new THREE.InstancedMesh(belt, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, map: ACG.bande ? (STAPELB ||= cropTex(ACG.bande, 300, 768, 256, 256)) : null }), spots.length) : null;
-      const cols = tyres ? TH.belt.map(c => new THREE.Color(c)) : [new THREE.Color(0x1450b4), new THREE.Color(0xf2f2f2), new THREE.Color(0xd42a1e)];
-      spots.forEach(([x, z, h, s], k) => { qq.setFromAxisAngle(_v2, h + (s > 0 ? Math.PI / 2 : -Math.PI / 2)); m4.compose(pv.set(x, 0, z), qq, sc); im.setMatrixAt(k, m4); const cl = cols[Math.floor(k / 2) % cols.length]; if (ib) { ib.setMatrixAt(k, m4); ib.setColorAt(k, cl); } else im.setColorAt(k, cl); });
-      trackGroup.add(im); if (ib) trackGroup.add(ib);
-    }
+    // Aufprallschutz vor den Mauern der Auslaufzonen, als durchgehende Reihe entlang der Mauer:
+    // Stadt- und Golfstrecken: gesteckte Kunststoffblöcke (1,5 × 1,2 × 0,6 m, zwei Längsrillen, Spannbänder); klassische Strecken: zwei versetzte Reihen Reifenstapel hinter einem Gummiband
+    { const tyres = TH.wallKind === 'armco', LB = tyres ? 1.24 : 1.5, tief = tyres ? 1.1 : .6, spots = [];
+      for (const [W, s, big] of [[WL, -1, mL], [WR, 1, mR]]) { let A = null, rest = [], lauf = 0; for (let i = 0; i <= N; i++) { const q = i % N, ok = i < N && big[q] > 8 && W[q] > HW[q] + 6 && !(NOWALL[q] & (s < 0 ? 1 : 2)); if (!ok) { A = null; continue; }
+          for (const f of [0, .25, .5, .75]) { const w2 = lerp(W[q], W[(q + 1) % N], f), p = trackAt((q + f) * DS, s * (w2 - tief / 2 - .06)); if (!A) { A = p; lauf = 0; continue; } let dx = p.x - A.x, dz = p.z - A.z, l = Math.hypot(dx, dz); if (l < LB) continue; if (l > LB * 2.6) { A = p; continue; }
+            const h = Math.atan2(dx, dz), n = Math.max(1, Math.floor(l / LB)); for (let k = 0; k < n; k++) { const a = (k + .5) * LB; spots.push([A.x + dx / l * a, A.z + dz / l * a, h, s, Math.floor(lauf++)]); } A = { x: A.x + dx / l * n * LB, z: A.z + dz / l * n * LB }; } } }
+      const mp = (x, z) => { const [, j] = nearestDist(x, z); return [x, z, PX[j] - x, PZ[j] - z]; }; window.__modPos = {}; if (spots.length) { const q = spots[Math.floor(spots.length * .4)]; window.__modPos.stapel = mp(q[0], q[1]); }
+      if (spots.length) { const grau = col(0x15171a), kant = (w, h, d, x, y, z, f = .05) => { const g = new THREE.BoxGeometry(w, h, d, 1, 1, 1), P = g.attributes.position, Nn = g.attributes.normal; return g.translate(x, y, z); };
+        // lokal: z = entlang der Mauer, x = zur Strecke (+) hin
+        const prof = (P, L) => { const pos = [], nr = [], uv = []; let u = 0; for (let k = 0; k < P.length - 1; k++) { const [x0, y0] = P[k], [x1, y1] = P[k + 1], l = Math.hypot(x1 - x0, y1 - y0), nx = (y1 - y0) / l, ny = -(x1 - x0) / l; for (const [x, y, z, v] of [[x0, y0, L / 2, u], [x0, y0, -L / 2, u], [x1, y1, -L / 2, u + l], [x0, y0, L / 2, u], [x1, y1, -L / 2, u + l], [x1, y1, L / 2, u + l]]) { pos.push(x, y, z); nr.push(nx, ny, 0); uv.push(z * .5 + .5, v * .5); } u += l; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return g; };
+        let geoF, geoD, lodF, lodD;   // F: farbiger Teil (Blöcke bzw. Gummiband), D: dunkler Teil (Reifen bzw. Fugen und Spannbänder)
+        if (!tyres) { const P = [[.3, 0], [.3, .34], [.255, .37], [.255, .43], [.3, .46], [.3, .74], [.255, .77], [.255, .83], [.3, .86], [.3, 1.12], [.24, 1.2], [-.24, 1.2], [-.3, 1.12], [-.3, 0]];
+          geoF = mergeParts([[prof(P, LB - .05), null]], true); lodF = mergeParts([[prof([[.3, 0], [.3, 1.14], [.24, 1.2], [-.3, 1.2]], LB), null]], true);
+          geoD = mergeParts([[prof([[.24, 0], [.24, 1.12], [-.24, 1.12]], LB + .02), grau], ...[.4, .8].map(y => [new THREE.BoxGeometry(.02, .045, LB).translate(.262, y, 0), grau]), ...[-.4, .4].map(z => [new THREE.BoxGeometry(.05, .02, .1).translate(.27, .02, z), grau])]); lodD = mergeParts([[new THREE.BoxGeometry(.5, .04, .1).translate(0, 1.18, LB / 2), grau]]); }
+        else { const reif = (x, y, z, n) => new THREE.LatheGeometry([[.17, -.09], [.27, -.115], [.305, -.075], [.305, .075], [.27, .115], [.17, .09]].map(q => new THREE.Vector2(...q)), n).translate(x, y, z), saeule = (x, z, n) => new THREE.CylinderGeometry(.297, .297, .72, n, 1, true).translate(x, .36, z), T = [];
+          for (const z of [-.31, .31]) { T.push([reif(.2, .84, z, 14), grau], [saeule(.2, z, 10), grau]); for (const y of [.24, .48, .72]) T.push([new THREE.TorusGeometry(.262, .045, 4, 12).rotateX(Math.PI / 2).translate(.2, y - .115, z), col(0x08090a)]); }
+          for (const z of [0, .62]) T.push([reif(-.32, .84, z, 12), grau], [saeule(-.32, z, 8), grau]);
+          geoD = mergeParts(T); lodD = mergeParts([[new THREE.BoxGeometry(1.05, .95, LB).translate(-.04, .475, 0), grau]]);
+          geoF = mergeParts([[prof([[.515, .1], [.53, .3], [.53, .7], [.515, .9]], LB + .01), null], [prof([[.505, .9], [.505, .1]], LB + .01), null]], true); lodF = mergeParts([[prof([[.53, .1], [.53, .92]], LB + .01), null]], true); }
+        geoF.userData.lod = [[lodF, 75]]; geoD.userData.lod = [[lodD, 75]];
+        const fT = ACG.bande ? (STAPELB ||= cropTex(ACG.bande, 300, 768, 256, 256)) : null, iF = new THREE.InstancedMesh(geoF, new THREE.MeshLambertMaterial({ map: fT }), spots.length), iD = new THREE.InstancedMesh(geoD, bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0), spots.length);
+        // Farben: echte Anlagen sind überwiegend einfarbig hell, farbige Blöcke nur in Gruppen
+        const F1 = tyres ? [TH.belt[1 % TH.belt.length] === '#111111' ? '#e2e0da' : TH.belt[1 % TH.belt.length], TH.belt[0]].map(c => new THREE.Color(c)) : TH.tents ? [new THREE.Color(0xd9dcdd), new THREE.Color(0x1f5fa8)] : [new THREE.Color(0xc9ccce), new THREE.Color(0xb3261e)];
+        spots.forEach(([x, z, h, s, k], n) => { qq.setFromAxisAngle(_v2, h + (s > 0 ? 0 : Math.PI)); m4.compose(pv.set(x, 0, z), qq, sc); iF.setMatrixAt(n, m4); iD.setMatrixAt(n, m4); iF.setColorAt(n, cc.copy(F1[k % 10 < 7 ? 0 : 1]).multiplyScalar(.86 + .1 * Math.abs(Math.sin(k * 7.7)))); });
+        iF.castShadow = true; iF.receiveShadow = iD.receiveShadow = true; trackGroup.add(iF, iD); } }
     // Zaunpfosten
     if (S.gfx !== 'low') {
       const posts = []; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += 2) { if ((NOWALL[i] & (s < 0 ? 1 : 2)) || !fenceAt(i, s)) continue; const p = trackAt(i * DS, s * (W[i] + (ACG.zaun ? .11 : 0))); { const [, mj] = spiNear(p.x, p.z), lt = (p.x - PX[mj]) * RX[mj] + (p.z - PZ[mj]) * RZ[mj]; if (Math.abs(lt) < wallAt(mj, lt >= 0 ? 1 : -1) - 0.5) continue; } posts.push([p.x, p.z]); }   /* kein Pfosten, der in der Auslaufzone eines anderen Abschnitts steht */
@@ -7871,9 +7889,14 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       }
     }
     // TV-Kameratürme
-    { const geo = mergeParts([...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [box(0.12, 7, 0.12, a * 0.9, 3.5, b * 0.9), col(0x9aa1a8)]), [box(2.2, 0.15, 2.2, 0, 7, 0), col(0x6b7280)], [box(0.5, 0.5, 0.9, 0, 7.4, 0), col(0x111111)], [box(0.9, 1.6, 0.9, 0, 7.9, -0.5), col(0x1d4ed8)], [box(2.3, 0.1, 2.3, 0, 8.8, 0), col(0xe5e7eb)]]);
+    { const gz = col(0x9aa3ab), dk = col(0x2a2f35), T = [], rohr = (x0, y0, z0, x1, y1, z1, q) => { const d = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0), l = d.length(); T.push([new THREE.CylinderGeometry(q, q, l, 5, 1, true).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(_v2, d.normalize())).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), gz]); };
+      // Gerüstturm: vier Stiele, Riegel alle 2 m, Diagonalen, Bohlenbelag, Geländer, Kamera auf Stativ mit Regenhaube
+      for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) rohr(a, 0, b, a, 7, b, .035); for (const y of [.3, 2, 4, 6]) for (const q of [-1, 1]) { rohr(-1, y, q, 1, y, q, .028); rohr(q, y, -1, q, y, 1, .028); } for (const y of [.3, 2, 4]) for (const q of [-1, 1]) { const h = y < 1 ? 2 : y + 2; rohr(-1, y, q, 1, h, q, .022); rohr(q, y, 1, q, h, -1, .022); } for (const y of [6.55, 7]) for (const q of [-1, 1]) { rohr(-1, y, q, 1, y, q, .025); rohr(q, y, -1, q, y, 1, .025); }
+      for (let k = 0; k < 7; k++) T.push([box(2.04, .05, .27, 0, 6.05, -.87 + k * .29), col(k & 1 ? 0x8d8371 : 0x9a907d)]); for (const a of [0, 2.1, 4.2]) rohr(0, 6.08, 0, Math.cos(a) * .45, 7.1, Math.sin(a) * .45, .02); for (const a of [0, 2.1, 4.2]) T.push([box(.03, 1.1, .03, Math.cos(a) * .3, 6.6, Math.sin(a) * .3), dk]);
+      T.push([box(.3, .34, .75, 0, 7.35, 0), dk], [new THREE.CylinderGeometry(.13, .15, .5, 10).rotateX(Math.PI / 2).translate(0, 7.35, .6), col(0x14171a)], [box(.36, .05, .95, 0, 7.55, .05), col(0xd7dadd)]);
+      const geo = mergeParts(T);
       const tw = []; for (let i = 0; i < N; i += 7) { if (Math.abs(KS[i]) < 1 / 90 || tw.length >= 12) continue; const side = KS[i] > 0 ? -1 : 1, p = trackAt(i * DS, side * (wallAt(i, side) + 5)); if (trackFree(p.x, p.z, 3) && !mcAir(p.x, p.z, i) && !tw.some(t => (t[0] - p.x) ** 2 + (t[1] - p.z) ** 2 < 300 * 300)) tw.push([p.x, p.z, p.h]); }
-      const it = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), tw.length); tw.forEach(([x, z, h], k) => { qq.setFromAxisAngle(_v2, h); m4.compose(pv.set(x, 0, z), qq, sc); it.setMatrixAt(k, m4); }); it.castShadow = true; geo.userData.raeum = true; trackGroup.add(it);
+      const it = new THREE.InstancedMesh(geo, bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0), tw.length); tw.forEach(([x, z, h], k) => { qq.setFromAxisAngle(_v2, h); m4.compose(pv.set(x, 0, z), qq, sc); it.setMatrixAt(k, m4); }); it.castShadow = true; geo.userData.raeum = true; trackGroup.add(it); if (tw.length && window.__modPos) { const q = tw[tw.length >> 1], [, j] = nearestDist(q[0], q[1]); window.__modPos.turm = [q[0], q[1], PX[j] - q[0], PZ[j] - q[1]]; }
     }
     // Büsche direkt hinter den Zäunen (Monza)
     if (TH.trees === 'forest') {
@@ -7985,7 +8008,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     if (zwei) { const n1 = Math.max(4, Math.round((dep * .44 - x0) / 1.55)), d1 = (dep * .44 - x0) / n1; for (let k = 0; k < n1; k++) R.push([x0 + d1 * (k + .5), so + .72 * (k + 1), d1, .72, 0]); xL = x0 + d1 * n1; yL = so + .72 * n1;
       const n2 = Math.max(4, Math.round((dep * .9 - xL) / 1.6)), d2 = (dep * .9 - xL) / n2; for (let k = 0; k < n2; k++) R.push([xL + d2 * (k + .5), yL + 4.1 + 1.02 * (k + 1), d2, 1.02, yL + 3.6]); xb = xL + d2 * n2; top = yL + 4.1 + 1.02 * n2;
       // Logenband: dunkle Glasfront hinter einem Balkon, Pfosten, Deckenplatte des Oberrangs
-      add(xb - xL - 1.6, 3.6, len, (xL + 1.6 + xb) / 2, yL + 1.8, 0, col(0x2a3642)); add(1.9, .22, len, xL + .55, yL + .06, 0, betonC); add(1.5, .55, len, xL + .55, yL + 3.75, 0, betonC); add(.12, 1.05, len, xL - .25, yL + .7, 0, hell);
+      add(xb - xL - 1.6, 3.6, len, (xL + 1.6 + xb) / 2, yL + 1.8, 0, col(0x2a3642)); for (const q of [-1, 1]) add(xb - xL + .3, 4.2, .3, (xL + xb) / 2 + .1, yL + 1.95, q * (len / 2 - .1), betonC); add(1.9, .22, len, xL + .55, yL + .06, 0, betonC); add(1.5, .55, len, xL + .55, yL + 3.75, 0, betonC); add(.12, 1.05, len, xL - .25, yL + .7, 0, hell);
       for (let z = -len / 2 + .2; z <= len / 2; z += Math.max(3, (len - .4) / Math.round(len / 4))) { add(.3, 3.5, .3, xL + 1.55, yL + 1.8, z, betonC); }
       add(.2, 1.15, len, xL - .12, yL + 4.6, 0, betonC); add(.06, .06, len, xL - .12, yL + 5.35, 0, stahl);
       add(xb - xL, yL, len, (xL + xb) / 2, yL / 2 - .02, 0, betonC); }
@@ -8246,19 +8269,26 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   {
     const pts = [];
     for (let s = 120, k = 0; s < L - 60; s += 270, k++) { const side = k % 2 ? 1 : -1, p = trackAt(s, 0), w = wallAt(p.i, side), q = trackAt(s, side * (w + 3)); if (w > HW[p.i] + 14 || NOWALL[p.i] || (PAVEZ && PAVEZ[p.i])) continue; if (trackFree(q.x, q.z, 1.5) && !mcAir(q.x, q.z, p.i)) pts.push([q.x, q.z, q.h]); }
-    const postT = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#d9dde1'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff6a00'; g.fillRect(0, h * .78, w, h * .12); g.fillStyle = '#2b3540'; g.fillRect(w * .16, h * .22, w * .68, h * .36); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(w * .16, h * .22, w * .68, 6); g.fillStyle = '#9aa1a8'; g.fillRect(0, h * .94, w, h * .06); }); postT.userData.own = true;
-    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 2.6, 2.2).translate(0, 1.3, 0), lam({ map: postT }), pts.length);
-    const rf = new THREE.InstancedMesh(new THREE.BoxGeometry(2.8, 0.25, 2.8).translate(0, 2.7, 0), lam({ color: 0xf2f2f2 }), pts.length);
+    // Streckenposten: erhöhte Plattform auf Stahlstützen mit Treppe, Blechbrüstung zur Strecke, Geländer, Pultdach, Lichtsignaltafel und Feuerlöscher
+    const pT = [], st = col(0x7f878e), bl = col(0xe2e3e0), or = col(0xd9641a);
+    for (const [a, b] of [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]]) pT.push([box(.09, 3.15, .09, a, 1.575, b), st]);
+    pT.push([box(2.5, .1, 2.5, 0, .85, 0), col(0x5b6268)], [box(2.8, .08, 2.9, 0, 3.2, 0).rotateZ(.05), col(0xcfd2d3)], [box(.1, .16, 2.9, 1.4, 3.24, 0), st], [box(.1, .16, 2.9, -1.4, 3.1, 0), st]);
+    for (const q of [-1, 1]) { pT.push([box(.05, .95, 2.24, q * 1.12, 1.4, 0), bl], [box(.06, .14, 2.24, q * 1.125, 1.83, 0), or]); for (const y of [1.35, 1.85]) pT.push([box(2.2, .05, .05, 0, y, q * 1.12), st]); }
+    for (let k = 0; k < 4; k++) pT.push([box(.7, .05, .24, 0, .2 + k * .2, 2.1 - k * .26), col(0x6b7278)]); pT.push([box(.5, .5, .1, .85, 2.75, -1.2), col(0x16191c)], [box(.14, .42, .14, -.9, 1.11, -.9), col(0xb8221a)]);
+    const im = new THREE.InstancedMesh(mergeParts(pT), bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0), pts.length);
     const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), pv = new THREE.Vector3();
-    pts.forEach((p, k) => { qq.setFromAxisAngle(_v2, p[2]); m4.compose(pv.set(p[0], 0, p[1]), qq, one); im.setMatrixAt(k, m4); rf.setMatrixAt(k, m4); });
-    im.castShadow = true; trackGroup.add(im, rf);
+    pts.forEach((p, k) => { qq.setFromAxisAngle(_v2, p[2]); m4.compose(pv.set(p[0], 0, p[1]), qq, one); im.setMatrixAt(k, m4); });
+    im.castShadow = true; im.geometry.userData.raeum = true; trackGroup.add(im); if (pts.length && window.__modPos) { const q = pts[pts.length >> 1], [, j] = nearestDist(q[0], q[1]); window.__modPos.posten = [q[0], q[1], PX[j] - q[0], PZ[j] - q[1]]; }
     if (TH.poles) {
       const pp = [];
       for (let s = 20, k = 0; s < L; s += 46, k++) { const side = k % 2 ? 1 : -1, p = trackAt(s, 0), w = wallAt(p.i, side), q = trackAt(s, side * (w + 3.5)); if (trackFree(q.x, q.z, 1.5)) pp.push([q.x, q.z, q.h + (side > 0 ? Math.PI : 0)]); }
-      const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.28, 20, 6).translate(0, 10, 0), new THREE.MeshStandardMaterial({ color: 0x8a9098, roughness: .5, metalness: .7 }), pp.length);
-      const head = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 1.1, 3.4).translate(-1.2, 20, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff3d6).multiplyScalar(1.25) }), pp.length);   // so groß wie echte Paneele: bleibt auch in der Ferne sichtbar statt zu flimmern
+      // konischer Stahlmast mit Fußplatte, Traversen und zwei Reihen einzelner Strahler, zur Strecke geneigt
+      const mT = [[new THREE.CylinderGeometry(.13, .3, 20.6, 10).translate(0, 10.3, 0), col(0x8b9299)], [new THREE.CylinderGeometry(.5, .55, .35, 10).translate(0, .17, 0), col(0x8a8780)], [box(.35, .9, .25, .32, 1.3, 0), col(0x5e666d)]], lT = [];
+      for (const [y, x] of [[19.6, -.5], [20.5, -.35]]) { mT.push([box(.12, .12, 3.7, x + .1, y, 0), col(0x737b82)], [box(.5, .1, .1, x / 2, y, 0), col(0x737b82)]); for (let k = 0; k < 5; k++) { const z = -1.5 + k * .75; mT.push([box(.34, .52, .62, 0, 0, 0).rotateZ(-.5).translate(x - .3, y + .02, z), col(0x2c3136)]); lT.push([box(.03, .44, .54, -.18, 0, 0).rotateZ(-.5).translate(x - .3, y + .02, z), null]); } }
+      const pole = new THREE.InstancedMesh(mergeParts(mT), new THREE.MeshLambertMaterial({ vertexColors: true }), pp.length);
+      const head = new THREE.InstancedMesh(mergeParts(lT), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff3d6).multiplyScalar(TH.night || TH.asph === 'yas' ? 2.2 : 1) }), pp.length); head.userData.fixed = true;
       pp.forEach((p, k) => { qq.setFromAxisAngle(_v2, p[2] + Math.PI / 2); m4.compose(pv.set(p[0], 0, p[1]), qq, one); pole.setMatrixAt(k, m4); head.setMatrixAt(k, m4); });
-      trackGroup.add(pole, head);
+      pole.castShadow = true; trackGroup.add(pole, head);
       if (TH.night) { // Lichtkegel der Flutlichter auf dem Asphalt (weicher, warm-weißer Schein)
         const lt = canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,244,225,1)'); gr.addColorStop(.45, 'rgba(255,238,210,.55)'); gr.addColorStop(1, 'rgba(255,230,200,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); lt.userData.own = true;
         const poolM = new THREE.MeshBasicMaterial({ map: lt, color: new THREE.Color(0.3, 0.28, 0.25), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); trackGroup.add(poolMesh(pp.map(p => { const [, j] = nearestDist(p[0], p[1]); return [lerp(p[0], PX[j], 0.75), lerp(p[1], PZ[j], 0.75), Math.atan2(TX[j], TZ[j])]; }), 26, 34, poolM));
