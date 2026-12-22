@@ -3648,7 +3648,7 @@ const ACG = {};
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
     pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
-    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad', 'garage', 'metall', 'turm', 'gummi'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
+    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad', 'garage', 'metall', 'turm', 'gummi', 'stoffe'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
   ]);
 }
 // einzelne Teile aus den Atlanten (Raster: Blätter 3×2, Nadelzweige 3 Reihen, Halme 9 Spalten)
@@ -4188,18 +4188,21 @@ const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.45; }   // Flankenbeschriftung
 // Reifengummi (v3.10): matte, leicht raue Lauffläche mit Fahrspuren, glattere Flanke, staubiger Rand im Streiflicht – statt einer rein schwarzen Fläche
-const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 } };   // v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
-function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
-    sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uGu; uniform float uGv; float guM = 0.0, guL = 0.0, guHo = 0.0;
+const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glatt am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
+function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
+    sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uGu; uniform float uGv, uGw; float guM = 0.0, guL = 0.0, guHo = 0.0;
       float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
   { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.318, 0.345, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
     vec2 ga = vec2(dot(dx, t), dot(dy, t)) * k, gR = vec2(dot(dx, vWp.yz), dot(dy, vWp.yz)) / gr; float wi = 1.0 + uGv * 6.0;
     float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
-    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.021, 0.021, 0.022), vec3(0.046, 0.045, 0.045), guL);
-    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.6, 0.86, guL) - 0.3 * guHo; } }`)
+    // neu: glatter, leicht seidiger Slick; mit dem Verschleiß wächst die Körnung, zuerst an den Schultern der Lauffläche, dazu grobe Rillen (Graining)
+    float ax = abs(vWp.x), gz = guT(vec2(vWp.x * 1.3 + 0.37, a * 0.5), 0.0, vec2(dFdx(vWp.x) * 1.3, ga.x * wi * 0.5), vec2(dFdy(vWp.x) * 1.3, ga.y * wi * 0.5)), wz = clamp(uGw * 1.25 - 0.25 + 0.25 * smoothstep(0.02, 0.13, ax) * uGw + gz * 0.5 * uGw, 0.0, 1.0);
+    lauf = lauf * mix(0.1, 1.55, wz) + gz * 0.9 * wz;
+    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.021, 0.021, 0.022), mix(vec3(0.03, 0.03, 0.031), vec3(0.054, 0.052, 0.05), wz), guL);
+    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.6, mix(0.62, 0.94, wz), guL) - 0.3 * guHo; } }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.7 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi2'; return m; }
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.7 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi3'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -12974,6 +12977,9 @@ const SW = (() => {
   const HP = [[0, 0.1], [0.085, 0.1]], qb = (a, c, b, n = 8) => { for (let k = 1; k <= n; k++) { const t = k / n, u = 1 - t; HP.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } };
   HP.push([0.1, 0.1]); qb([0.1, 0.1], [0.124, 0.1], [0.124, 0.078]);   // runde obere Ecke direkt in die Schlitzkante (das Ohr bildet der Griffbogen, keine Plattenecke über dem Schlitz)
   HP.push([0.122, 0.055]); HP.push([0.119, -0.04]); HP.push([0.12, -0.068]); qb([0.12, -0.068], [0.119, -0.1], [0.09, -0.105]); HP.push([0.04, -0.108], [0, -0.108]);   // Schlitzkante, Kinn
+  // v3.10: Umriss, Knöpfe und Textur aus demselben Foto (textures/lenkrad.jpg), ein Maßstab für beide Richtungen: 4700 Bildpunkte je Meter, Bildschirmmitte (1357 | 364) = (0 | 0,0335).
+  const LF = !!ACG.lenkrad, FX = v => (v * 2 - 1357) / 4700, FY = v => 0.0335 - (v * 2 - 364) / 4700, OHR = ax => { const d = Math.max(0, ax - 0.126); return 0.31 * d * d / (d + 0.012); }, OHRs = ax => { const d = Math.max(0, ax - 0.126); return 0.31 * d * (d + 0.024) / ((d + 0.012) ** 2); };   /* OHR: das „Ohr“ neigt sich nach außen zum Fahrer hin, dort sitzt der Griff */
+  if (LF) HP.splice(0, HP.length, ...[[678.5, 24], [600, 25], [520, 29], [440, 34], [376, 40], [376, 240], [381, 252], [381, 450], [379, 485], [386, 512], [403, 539], [432, 565], [480, 586], [560, 600], [678.5, 605]].map(([x, y]) => [Math.max(0, -FX(x) - 0.004), FY(y) + (y < 100 ? -0.004 : y > 500 ? 0.004 : 0)]));   // minus Fase
   const OUT = HP.concat(HP.slice(1, -1).reverse().map(([x, y]) => [-x, y]));   // Umriss ohne Fase (Fase 6 mm kommt außen dazu)
   const sh = new THREE.Shape(OUT.map(([x, y]) => new THREE.Vector2(x, y)));
   const body = new THREE.ExtrudeGeometry(sh, { depth: 0.026, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 10 });
@@ -12994,13 +13000,20 @@ const SW = (() => {
         for (let j = 0; j <= k; j++) { const a = j / k * Math.PI * 2, N = fr.normals[i], B = fr.binormals[i]; pos.push(c.x + r * (Math.cos(a) * N.x + Math.sin(a) * B.x), c.y + r * (Math.cos(a) * N.y + Math.sin(a) * B.y), c.z + r * (Math.cos(a) * N.z + Math.sin(a) * B.z)); uv.push(a * r, u * Lp); } }
       for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) { const q = i * (k + 1) + j; idx.push(q, q + k + 1, q + 1, q + 1, q + k + 1, q + k + 2); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return { g, pts, rs }; };
+    // Ohr zwischen Mittelteil und Griff: Querschnitte zwischen Außen- und Innenkante des Fotos, Kanten gerundet; jeder Eckpunkt liegt im Foto genau dort, wo er im Modell liegt
+    const ohr = sd => { const A = [[380, 38], [300, 46], [250, 55], [223, 66], [204, 81], [186, 108], [175, 135], [168, 164]], I = [[380, 240], [366, 221], [345, 207], [320, 195], [296, 188], [277, 190], [268, 197], [262, 207]], mkC = T => new THREE.CatmullRomCurve3(T.map(([x, y]) => new V(-FX(x), FY(y), 0))), ca = mkC(A), ci = mkC(I), n = 36, m = 14, pos = [], uv = [], idx = [], TK = 0.034;
+      const ring = m * 2 + 2; for (let i = 0; i <= n; i++) { const o = ca.getPoint(i / n), q = ci.getPoint(i / n); for (let b = 0; b < 2; b++) for (let j = 0; j <= m; j++) { const v = (1 - Math.cos((b ? 1 - j / m : j / m) * Math.PI)) / 2, x = lerp(q.x, o.x, v), y = lerp(q.y, o.y, v), t = i / n, e = t < 0.5 ? 0 : (t - 0.5) / 0.5, es = e * e * (3 - 2 * e), br = Math.hypot(o.x - q.x, o.y - q.y), T2 = TK + (0.046 - TK) * es, rr = lerp(0.007, Math.min(br, T2) / 2, es), rand = Math.min(v, 1 - v) * br, w = 1 - (rand < rr ? (rr - Math.sqrt(Math.max(0, rr * rr - (rr - rand) ** 2))) / (T2 / 2) : 0),   /* Kanten mit 7 mm Rundung wie das Mittelteil, zum Griff hin ganz rund */
+          z = 0.032 + OHR(x) - TK / 2 + (b ? -1 : 1) * T2 / 2 * w; pos.push(sd * x, y, z); uv.push(0, 0); } }
+      for (let i = 0; i < n; i++) for (let j = 0; j < ring; j++) { const a = i * ring + j, b = i * ring + (j + 1) % ring, c = a + ring, d = b + ring; if (sd > 0) idx.push(a, b, c, b, d, c); else idx.push(a, c, b, b, c, d); }
+      const e0 = n * ring, c0 = pos.length / 3; let cx = 0, cy = 0, cz = 0; for (let j = 0; j < ring; j++) { cx += pos[(e0 + j) * 3]; cy += pos[(e0 + j) * 3 + 1]; cz += pos[(e0 + j) * 3 + 2]; } pos.push(cx / ring, cy / ring, cz / ring); uv.push(0, 0); for (let j = 0; j < ring; j++) { const a = e0 + j, b = e0 + (j + 1) % ring; if (sd > 0) idx.push(a, b, c0); else idx.push(a, c0, b); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); carb.push(g); };
     for (const s2 of [-1, 1]) {   // Griff (Vorbild Ferrari 2026): gerades Stück auf der Griffachse (Hand t −0,09…+0,09, r 2,65 cm), unten frei und rund (Ende nach innen-vorn, weg von der Stulpe), oben als Ohr nach innen in die Oberkante
-      const m = v => new V(v.x * s2, v.y, v.z), at = t => m(FC.clone().addScaledVector(FD, t)), E0 = at(-0.11).add(new V(-s2 * 0.024, 0, -0.034)), A0 = at(-0.09), A1 = at(0.09), T1 = new V(s2 * 0.104, 0.074, 0.013);   // Ende leicht nach innen-vorn, weg vom Handgelenk
-      const path = new THREE.CurvePath(); path.add(new THREE.QuadraticBezierCurve3(E0, at(-0.1), A0)); path.add(new THREE.LineCurve3(A0, A1)); path.add(new THREE.CubicBezierCurve3(A1, at(0.135), new V(s2 * 0.162, 0.122, 0.018), T1));   // Ohr: Griff biegt oben nach innen und läuft seitlich verjüngt ins Mittelteil
+      const m = v => new V(v.x * s2, v.y, v.z), at = t => m(FC.clone().addScaledVector(FD, t)), E0 = at(-0.11).add(new V(-s2 * 0.024, 0, -0.034)), A0 = at(-0.09), A1 = at(LF ? 0.045 : 0.09), T1 = LF ? new V(s2 * 0.1955, 0.0325, 0.0345) : new V(s2 * 0.104, 0.074, 0.013);   // Ende leicht nach innen-vorn, weg vom Handgelenk
+      const path = new THREE.CurvePath(); path.add(new THREE.QuadraticBezierCurve3(E0, at(-0.1), A0)); path.add(new THREE.LineCurve3(A0, A1)); path.add(LF ? new THREE.QuadraticBezierCurve3(A1, at(0.058), T1) : new THREE.CubicBezierCurve3(A1, at(0.135), new V(s2 * 0.162, 0.122, 0.018), T1));   // Ohr: Griff biegt oben nach innen und läuft seitlich verjüngt ins Mittelteil
       const L0 = path.curves[0].getLength(), L1 = A0.distanceTo(A1), Lt = path.getLength(), S = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
-      const rG = u => { const l = u * Lt; return l < L0 ? RG - 0.005 * S((L0 - l) / L0 * 1.4) : l < L0 + L1 ? RG : RG - 0.0095 * S(((l - L0 - L1) / (Lt - L0 - L1) - 0.35) / 0.65); };
+      const rG = u => { const l = u * Lt; return l < L0 ? RG - 0.005 * S((L0 - l) / L0 * 1.4) : l < L0 + L1 ? RG : RG - (LF ? 0.0022 : 0.0095) * S(((l - L0 - L1) / (Lt - L0 - L1) - 0.35) / 0.65); };
       const G = loft(path, rG), cap = (r, q) => { const g = new THREE.SphereGeometry(r, 18, 12), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * Math.PI * 2 * r, u.getY(i) * Math.PI * r); return g.translate(q.x, q.y, q.z); };
-      carb.push(G.g, cap(rG(0), E0), cap(rG(1), T1));   // Griffe aus demselben Carbon wie das Mittelteil
+      if (LF) { ohr(s2); const e = cap(rG(0) * .985, E0), e1 = cap(rG(1) * .985, T1); G.g.userData.griff = e.userData.griff = e1.userData.griff = true; carb.push(G.g, e, e1); } else carb.push(G.g, cap(rG(0), E0), cap(rG(1), T1));   // Griffe aus demselben Carbon wie das Mittelteil
       spec.push({ t: 'tube', pts: G.pts, rs: G.rs, r: RG });
       box(0.052, 0.068, 0.004, s2 * 0.099, 0.03, -0.017, cfk, s2 * 0.06);   // Schaltwippe hinter dem Mittelteil (endet vor den Fingerspitzen)
       box(0.046, 0.032, 0.004, s2 * 0.092, -0.045, -0.017, cfk, s2 * -0.05);   // Kupplungswippe
@@ -13009,17 +13022,18 @@ const SW = (() => {
       drum(s2 * 0.112, -0.046, [0xf2c418, 0xe8eaee, 0xf2c418], false);   /* gelbe Walzen unten */ }
     }
     cyl(0.026, 0.04, 0, -0.008, -0.026, blk, 24); cyl(0.03, 0.006, 0, -0.008, -0.009, aluL, 24);   // Nabe mit Schnellverschluss
-    box(0.164, 0.087, 0.006, 0, 0.0335, 0.0345, blk);   // Display-Rahmen
-    box(0.15, 0.013, 0.005, 0, 0.0885, 0.034, blk);   // Fassung der LED-Schaltleiste
+    if (!foto) box(0.164, 0.087, 0.006, 0, 0.0335, 0.0345, blk);   // Display-Rahmen
+    if (!foto) box(0.15, 0.013, 0.005, 0, 0.0885, 0.034, blk);   // Fassung der LED-Schaltleiste
     if (foto) {   // Tasten, Drehknöpfe und Rändelräder als erhabene Teile genau an ihrer Stelle im Foto; Farbe und Struktur kommen aus dem Foto (Projektion von vorn)
       // je Knopf: Rasterpunkt im Foto, dann Versatz und Radius von Sockelring und Kappe (am Foto vermessen). Jeder Eckpunkt bekommt seinen Fotopunkt direkt – Kappe und Ring haben im Foto leicht andere Mitten (Perspektive)
-      const kn = (px, py, q, [rx, ry, Ro], [cx, cy, Rc], h1, h, rk = null) => { const X = px * 5.3125, Y = py * 5.3125, A = [X + (rx - 125) / q, Y + (ry - 125) / q], B = [X + (cx - 125) / q, Y + (cy - 125) / q], ro = Ro / q, rc = Rc / q, M = 1 / 4850,
-          x = (A[0] - 1357) / 4700, y = 0.0335 - (A[1] - 364) / (A[1] < 364 ? 4317 : 5634), seg = rk ? 40 : 28, P = [], Nn = [], U = [], R = Math.min(ro * M, 0.0215), r2 = (rk ? rk[2] / q : rc) * M, K = rk ? [X + (rk[0] - 125) / q, Y + (rk[1] - 125) / q] : B, kr = rk ? rk[2] / q : rc;
+      const kn = (px, py, q, [rx, ry, Ro], [cx, cy, Rc], h1, h, rk = null) => { const X = px * 5.3125, Y = py * 5.3125, A = [X + (rx - 125) / q, Y + (ry - 125) / q], B = [X + (cx - 125) / q, Y + (cy - 125) / q], ro = Ro / q, rc = Rc / q, M = 1 / 4700,
+          x = (A[0] - 1357) / 4700, y = 0.0335 - (A[1] - 364) / 4700, ax = Math.abs(x), zO = OHR(ax), nq = Math.atan(OHRs(ax)) * -Math.sign(x), cn = Math.cos(nq), sq = Math.sin(nq), seg = rk ? 40 : 28, P = [], Nn = [], U = [], R = ro * M, r2 = (rk ? rk[2] / q : rc) * M, K = rk ? [X + (rk[0] - 125) / q, Y + (rk[1] - 125) / q] : B, kr = rk ? rk[2] / q : rc;
         const pr = [[R, 0, A, ro * .97], [R, h1 * .7, A, ro * .95], [R * .95, h1, A, ro * .9], [r2 * 1.04, h1, K, kr * 1.1], [r2, h1 * .9, K, kr * (rk ? .99 : .95)], [r2 * .97, h - .0012, rk ? B : B, rk ? rc * 1.02 : rc * .93], [r2 * .9, h, B, rc * .9], [0, h, B, 0]];
         for (let b = 0; b < pr.length - 1; b++) { const [r0, z0, C0, p0] = pr[b], [r1, z1, C1, p1] = pr[b + 1], l = Math.hypot(r1 - r0, z1 - z0) || 1, nr = (z1 - z0) / l, nz = (r0 - r1) / l;
-          for (let k = 0; k < seg; k++) { const v = (a, rr, z, C, pp) => { const c = Math.cos(a), sn = Math.sin(a); P.push(x + rr * c, y + rr * sn, .032 + z); Nn.push(nr * c, nr * sn, nz); U.push((C[0] + pp * c) / 2720, 1 - (C[1] - pp * sn) / 3072); }, a = k / seg * Math.PI * 2, e = (k + 1) / seg * Math.PI * 2;
+          for (let k = 0; k < seg; k++) { const v = (a, rr, z, C, pp) => { const c = Math.cos(a), sn = Math.sin(a); P.push(x + rr * c * cn + z * sq, y + rr * sn, .032 + zO - rr * c * sq + z * cn); Nn.push(nr * c * cn + nz * sq, nr * sn, -nr * c * sq + nz * cn); U.push((C[0] + pp * c) / 2720, 1 - (C[1] - pp * sn) / 3072); }, a = k / seg * Math.PI * 2, e = (k + 1) / seg * Math.PI * 2;
             v(a, r0, z0, C0, p0); v(e, r0, z0, C0, p0); v(e, r1, z1, C1, p1); v(a, r0, z0, C0, p0); v(e, r1, z1, C1, p1); v(a, r1, z1, C1, p1); } }
-        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.userData.foto = true; carb.push(g); spec.push({ t: 'cyl', x, y, z0: 0.032, z1: 0.032 + h, r: R }); };
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.userData.foto = true; carb.push(g); spec.push({ t: 'cyl', x, y, z0: 0.032 + zO, z1: 0.032 + zO + h, r: R }); };
+      kn(97, 37, 250 / 150, [125, 124, 104], [120, 133, 72], .003, .0062); kn(415, 37, 250 / 150, [125, 124, 104], [128, 133, 72], .003, .0062);
       const qB = 250 / 260, qK = 250 / 150;
       kn(205, 165, qB, [127, 118, 100], [117, 113, 68], .003, .016, [121, 116, 80]); kn(252, 163, qB, [139, 141, 110], [138, 129, 71], .003, .016, [138, 133, 82]); kn(300, 163, qB, [142, 130, 101], [144, 126, 69], .003, .016, [144, 129, 80]);
       for (const [a, b, c, d] of [[125, 45, [117, 147, 99], [110, 135, 61]], [145, 63, [125, 118, 97], [119, 107, 64]], [154, 104, [138, 132, 97], [131, 126, 63]], [366, 61, [114, 133, 98], [119, 127, 66]], [386, 43, [135, 160, 99], [138, 157, 66]], [352, 105, [137, 126, 100], [140, 120, 63]]]) kn(a, b, qK, c, d, .0045, .0095);
@@ -13042,16 +13056,17 @@ const SW = (() => {
     }
     mk(mergeParts(P), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .25 }), 61);
   }
-  { const L = carb.map(g => { const e = g.index ? g.toNonIndexed() : g; e.userData.foto = g.userData.foto; return e; }), isF = [], n = L.reduce((a, g) => a + g.attributes.position.count, 0), Pp = new Float32Array(n * 3), Nn = new Float32Array(n * 3), Uu = new Float32Array(n * 2); let o = 0;
+  { const L = carb.map(g => { const e = g.index ? g.toNonIndexed() : g; e.userData.foto = g.userData.foto; e.userData.griff = g.userData.griff; return e; }).filter(g => !g.userData.griff || !foto), isF = [], n = L.reduce((a, g) => a + g.attributes.position.count, 0), Pp = new Float32Array(n * 3), Nn = new Float32Array(n * 3), Uu = new Float32Array(n * 2); let o = 0;
     for (const g of L) { Pp.set(g.attributes.position.array, o * 3); Nn.set(g.attributes.normal.array, o * 3); Uu.set(g.attributes.uv.array, o * 2); if (g.userData.foto) isF.push([o, o + g.attributes.position.count]); o += g.attributes.position.count; }
-    if (foto) { for (let i = 0; i < n; i++) { if (isF.some(([a, b]) => i >= a && i < b)) continue; const y = Pp[i * 3 + 1]; Uu[i * 2] = (1357 + Pp[i * 3] * 4700) / 2720; Uu[i * 2 + 1] = .5 - (364 - (y - 0.0335) * (y > 0.0335 ? 4317 : 5634)) / 3072; }
+    if (foto) { for (let i = 0; i < n; i++) { if (isF.some(([a, b]) => i >= a && i < b)) continue; const y = Pp[i * 3 + 1]; Uu[i * 2] = (1357 + Pp[i * 3] * 4700) / 2720; Uu[i * 2 + 1] = .5 - (364 - (y - 0.0335) * 4700) / 3072; }
       const t = cropTex(ACG.lenkrad, 0, 0, 1360, 1536); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; Object.assign(bodyMat, { map: t, normalMap: null, roughness: .5, metalness: .15, emissiveMap: t, emissiveIntensity: .3 }); bodyMat.color.set(1.5, 1.5, 1.5); bodyMat.emissive.setHex(0xffffff); }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(Pp, 3)); mg.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(Uu, 2));
-    mk(mg, bodyMat, 60); }   // Mittelteil und Griffe: ein Netz, ein Carbon-Material
+    mk(mg, bodyMat, 60);
+    if (foto) { const T = cropTex(ACG.stoffe || ACG.lenkrad, 0, 0, 512, 512); for (const g of carb) if (g.userData.griff) { const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 14, u.getY(i) * 14); mk(g, new THREE.MeshStandardMaterial({ map: T, color: new THREE.Color(2.2, 2.2, 2.25), roughness: .95, metalness: 0 }), 60); } } }   // Mittelteil und Griffe: ein Netz, ein Carbon-Material
   const sc = document.createElement('canvas'); sc.width = 640; sc.height = 320; sc.getContext('2d', { willReadFrequently: true });   /* Leistung (v2.64): CPU-Leinwand. Eine GPU-Leinwand musste der Browser bei jedem Hochladen in WebGL erst von der Grafikkarte zurücklesen und darauf warten – im Cockpit und in der TV-Kamera ~25 ms Hänger alle 0,1 s (gemessen), das Ruckeln dort */ const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;   /* keine Mipmaps: sie wurden bei jeder Aktualisierung des Displays neu berechnet */
   { const dm = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), band = 40 / 320;   // Canvas: oben die Schaltlichter (bis y 40), darunter das Display
-    const pl = (w, h, y, v0, v1) => { const g = new THREE.PlaneGeometry(w, h).translate(0, y, 0.0378), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + (v1 - v0) * uv.getY(i)); return g; };
-    mk(pl(0.152, 0.0745, 0.0335, 0, 1 - band), dm, 63); mk(pl(0.142, 0.0085, 0.0885, 1 - band, 1), dm, 63); }
+    const pl = (w, h, y, v0, v1) => { const g = new THREE.PlaneGeometry(w, h).translate(0, y, LF ? 0.0328 : 0.0378), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + (v1 - v0) * uv.getY(i)); return g; };
+    mk(pl(0.152, LF ? 0.084 : 0.0745, 0.0335, 0, 1 - band), dm, 63); mk(pl(0.142, 0.0085, LF ? 0.0943 : 0.0885, 1 - band, 1), dm, 63); }
   return { g, sc, tex, t: 0, spec };
 })();
 // Roadster-Cockpit: funktionierende Instrumente und Navi mit mitdrehender 3D-Karte (nur in der Cockpit-Ansicht, ca. 15x pro Sekunde)
@@ -13226,6 +13241,7 @@ function cockpitInterior(on) {
   m.body.material = m.ckCut; m.matte.material = tp.cutMatte; m.tub.visible = true; cockOn = m;
   m.ckCut.transparent = tp.cutMatte.transparent = true; m.body.renderOrder = m.matte.renderOrder = COCK_RO; cockLast(m.tub, true); cockLast(SW.g, true); if (ARMS.f1) cockLast(ARMS.f1.g, true); }
 function drawWheel(dt) {
+  GUMMI.w.value = pl && raceState !== 'grid' && pl.lapsDone >= 0 ? clamp((pl.lapsDone + modL(pl.d) / L) / Math.max(1, S.laps), 0, 1) : 0;
   GUMMI.v.value = pl ? Math.min(1, Math.abs(pl.v || 0) / 45) : 0;
   if (cockOn && cockOn.tp.ckTop && !cockOn.tp.ckTop.done) ckTopDraw(cockOn.tp.ckTop);   // v3.06: Bild von oben, sobald die Lack-Textur da ist
   CKFILL.value = TH && TH.night ? CKFILL_NIGHT : 0;   /* Cockpit bei Nacht leicht aufgehellt (ckFill) */

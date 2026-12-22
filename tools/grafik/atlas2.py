@@ -54,7 +54,7 @@ k = ld('boden')[1090:2040, 10:1010]; m = blurx(blurx(k.mean(-1), 90, 1), 90, 0)[
 # --- Lenkrad: Frontfoto, Umgebung mit dunklem Carbon gefüllt, LED-Reihe und Display geschwärzt (zeichnet das Spiel) ---
 w = ld('lenkrad', 'RGBA'); al = w[..., 3:4] / 255; w = w[..., :3] * al + np.array([20, 21, 23]) * (1 - al); w[52:104, 1000:1722] = 14; w[122:606, 996:1730] = 8
 # oben das Foto (für die erhabenen Knöpfe), unten dieselbe Platte OHNE Knöpfe (sonst schauen die fotografierten Knöpfe unter den modellierten hervor)
-KN = [(205, 165, 2, -7, 105), (252, 163, 14, 16, 115), (300, 163, 17, 5, 106), (125, 45, -8, 22, 99), (145, 63, 0, -7, 97), (154, 104, 13, 7, 97), (366, 61, -11, 8, 98), (386, 43, 10, 35, 99), (352, 105, 12, 1, 100), (155, 174, 22, 1, 102), (184, 200, -2, 2, 106), (219, 205, 4, -9, 102), (255, 208, -5, 3, 105), (289, 206, 5, -17, 102), (325, 200, -3, 4, 106), (348, 175, 27, -9, 104)]
+KN = [(205, 165, 2, -7, 105), (252, 163, 14, 16, 115), (300, 163, 17, 5, 106), (125, 45, -8, 22, 99), (145, 63, 0, -7, 97), (154, 104, 13, 7, 97), (366, 61, -11, 8, 98), (386, 43, 10, 35, 99), (352, 105, 12, 1, 100), (155, 174, 22, 1, 102), (184, 200, -2, 2, 106), (219, 205, 4, -9, 102), (255, 208, -5, 3, 105), (289, 206, 5, -17, 102), (325, 200, -3, 4, 106), (348, 175, 27, -9, 104), (97, 37, 0, -1, 100), (415, 37, 0, -1, 100)]
 p = w.copy(); fl = np.tile(w[612:662, 1040:1690], (40, 6, 1))[:w.shape[0], :w.shape[1]]; yy, xx = np.mgrid[:w.shape[0], :w.shape[1]]
 for i, (x, y, dx, dy, r) in enumerate(KN):
     q = 250 / 260 if i < 3 else 250 / 150; d = np.hypot(xx - x * 5.3125 - dx / q, yy - y * 5.3125 - dy / q) / (r / q); f = np.clip((1.2 - d) / .1, 0, 1)[..., None]; p = p * (1 - f) + fl * .8 * f
@@ -82,3 +82,6 @@ for (y0, y1, x0, x1), r, hell in [((20, 1000, 20, 1000), 200, 176), ((540, 1000,
 sv(np.concatenate(out, 1), 'metall', 86)
 # --- Hochhausfassaden, 4 × 1024 als 2048×2048: Glas, Betonraster, Loggien, Bronze ---
 h = ld('hochhaus'); n = h.shape[0] // 2; sv(np.concatenate([np.concatenate([rs(h[a * n + 6:a * n + n - 6, b * n + 6:b * n + n - 6], 1024, 1024) for b in (0, 1)], 1) for a in (0, 1)]), 'turm', 84)
+# --- Griffleder des Lenkrads (Wildleder ohne Noppen, aus dem Lenkradfoto), kachelbar ---
+w = ld('lenkrad')[700:1000, 225:385].mean(-1, keepdims=True); f = blurx(blurx(w[..., 0], 25, 1), 25, 0)[..., None]; w = np.repeat(40 + np.clip(w / np.maximum(f, 1) - 1, -.22, .3) * 40, 3, 2)   # ohne Naht und Falten, neutral grau
+w = np.concatenate([w, w[:, ::-1]], 1); w = w[:300, :300]; sv(rs(wrap(wrap(w, 60), 60, 0), 512, 512), 'stoffe', 88)
