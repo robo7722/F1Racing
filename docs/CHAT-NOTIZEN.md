@@ -1,0 +1,48 @@
+# Chat-Notizen Grafik-Umbau (22.12.2026, gesamter Chat)
+
+Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dorthin erst nach ausdrücklichem Go. Aufgaben: [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md), Bauwerke: [WAHRZEICHEN.md](WAHRZEICHEN.md).
+
+## Was der Nutzer will
+- **Ziel:** durchgehend fotorealistisch, beeindruckend, aus einem Guss; flüssig auf dem Galaxy S26, nicht deutlich mehr Leistung, parallel Leistung sparen.
+- **Freie Hand** bei allen Modellen, Polygonen, Detailstufen, Shadern. Streckenverlauf und markante Gebäude bleiben an ihren Stellen.
+- **Alles mit Texturen:** nichts mehr per Code zeichnen, keine alten Texturen übernehmen, keine hässlichen Gratis-Texturen. ElevenLabs-Guthaben darf komplett genutzt werden, aber nicht unnötig; wenn es knapp wird, Bescheid sagen. Modelle selbst bauen.
+- **Von Grund auf neu modellieren**, nicht neue Bilder auf alte Klötze. Gilt für alle Wahrzeichen und alle Gebäude nahe der Strecke auf allen Strecken, mit derselben Sorgfalt wie beim Yas-Hotel. Sphere bleibt.
+- **Häuser und Bäume:** Häuser nicht flach, je Region verschieden, wenig Wiederholung; Bäume neu, gut aussehend und sparsam.
+- **Prüfen statt raten:** immer gegen echtes Foto und Luftbild, Unsicheres nachsehen, sich selbst hinterfragen. Der Nutzer will Offensichtliches nicht selbst melden müssen.
+- **Nichts klippt,** keine verschobenen Texturen, keine Lücken, keine Löcher im Boden, keine Büsche in Tribünen.
+- **Tribünen** wie in echt: Lage, Größe, Form, im Gelände sitzend, kein erfundener Erdwall.
+- **Durcharbeiten,** nicht mit Zwischenständen anhalten; Bots nebenher nutzen; Speicherplatz und Testprozesse aufräumen.
+- **Reihenfolge:** Wahrzeichen und nahe Gebäude → Autolack, Farben, Licht, Bäume → Monaco-Berg und übrige Punkte → Hände und Daumen ganz zum Schluss.
+
+## Verlauf
+1. **Start:** neueste Version (v3.09) geholt. Der alte Fable-Branch (Handschuhe schlecht, Gebäude falsch platziert, kein sichtbarer Gewinn) wird nicht verwendet.
+2. **Erste Texturrunde:** Bäume, Häuser, Banden, Zäune, Gras, Himmel, Asphalt, Reifen, Garagen, Zuschauer als Fotofiguren.
+3. **Lenkrad:** Textur saß nicht, Stufe, schiefe Knöpfe. Lösung: Körper direkt aus dem Umriss der Fotovorlage gebaut. Reifen glatt am Start, im Rennen rauer.
+4. **Tribünen:** Baukasten neu, Lage nach Karte und Luftbild; selbst erfundene schwarze Vierecke entfernt.
+5. **Yas-Hotel:** mehrfach beanstandet (Brücke, Naht, Klippen, Höhe, Glas). Ursache der falschen Wirkung: Die Brücke war spiegelverkehrt. Jetzt Nase am Turm, breiter Fuß am Hauptbau, dichte bläuliche Hülle; echte Glastexturen fehlen noch.
+6. **Regeln eingeführt:** Klipp-Prüfung, unabhängiger Kritiker, Wahrzeichen-Liste, Gelände-Kriterium, Foto-Vergleich, Aufräumen (alle in CLAUDE.md).
+7. **Las Vegas:** Riesenrad, Ballonschild, Eiffelturm, Campanile neu; Hotelbaukasten mit Relief, Strahlerlicht von unten und oben. Hoteltürme noch nicht gut genug.
+8. **Drei Bau-Bots** (A: Singapur, Monaco, Baku; B: Bahrain, Dschidda, Katar, Miami, Austin, Mexiko, Madrid; C: Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos) in eigenen Arbeitskopien `_bots/wzA…C`.
+9. **ElevenLabs:** seit dem Nachmittag offizielle Störung, bestellte Bilder hängen. Kein Wechsel zu anderem Anbieter; regelmäßig nachsehen.
+10. **Red Bull Ring:** Bulle als Skulptur, Tribüne Mitte (erst falsch mit Dach und Gegenrichtung, dann mit Erdwall, jetzt richtig als Keil auf Gerüst, Kritiker bestanden), echtes Gelände und Umgebung aus Karte.
+11. **Abu Dhabi:** Shams Tower und Ferrari World neu (fehlte ganz), Graskreise unter den Häusern durch Pflaster ersetzt.
+12. **Nordschleife:** Nürburg und Kaiser-Wilhelm-Turm neu, ferne Wälder mit fotografierten Baumreihen.
+13. **Rechner:** 345 alte Testprofile gelöscht, alle überflüssigen Edge-Prozesse beendet; jeder Testlauf räumt jetzt selbst auf.
+
+14. **Boxengassen (abends):** Nutzer bemängelt Stufen zwischen den Abschnitten und schlägt vor, sie schräg zum Boden zu setzen. Umgesetzt: Gebäude folgt der Steigung durchgehend, Wände senkrecht. „Keine Stufen“ ist jetzt Kriterium des Kritikers.
+15. **Sichern:** Zwischenschritte immer abspeichern, damit beim Komprimieren nichts verloren geht.
+
+## Lehren
+- Ausrichtung und Grundform zuerst klären, dann Details (Brücke, Tribüne).
+- Luftbilder können täuschen: blau-weiße Sitze sahen wie Dachbahnen aus. Immer zweite Ansicht (Streckenfoto) suchen.
+- Schattenlängen verraten Höhen; Kamerastandort und Steigungen lassen sich aus Fotos ausrechnen.
+- Höhenprofile im Spiel nicht blind glauben (Red Bull Ring war erfunden).
+- Bilder vor dem Ansehen auf ihre Uhrzeit prüfen, sonst beurteilt man alte Aufnahmen.
+- Zwei Netze dürfen sich keine Geometrie teilen, die ans Gelände angehoben wird (fliegende Tafeln).
+- Preis je Bildmodell vorher prüfen: Seedream 5.5 rund 82 Credits mit Rabatt, 5 Pro 409.
+- Nicht ankündigen, was noch nicht getan ist, und nicht vor Schluss aufhören.
+- 22.12. 20:55: „schaue nach, ob da wirklich Häuser hinter der Tribüne sind, weil ich glaube, das ist falsch“ (Barcelona) → stimmte, Wohnhäuser entfernt, Zweckbauten nach Luftbild.
+- 22.12. 21:00: Stadtgenerator um die Strecke entfernen, alles so platzieren, wie es sich gehört; im Hintergrund darf er bleiben, wenn es Sinn ergibt.
+- 22.12. 21:08: ElevenLabs regelmäßig versuchen; alles muss danach mit den richtigen Texturen noch einmal geprüft werden.
+
+- 22.12. 21:30: „Endlich können wir alle Texturen machen! … Alle Wahrzeichen mit Texturen checken lassen und alles texturieren.“ → Freigabe für alle nötigen ElevenLabs-Bilder; jedes Wahrzeichen nach dem Texturieren einzeln zum Kritiker; alles noch Gezeichnete ersetzen.

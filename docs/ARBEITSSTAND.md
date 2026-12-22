@@ -1,0 +1,53 @@
+# Arbeitsstand (wird nach jedem Teilschritt aktualisiert)
+
+**Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
+
+## Gerade in Arbeit (22.12.2026, abends)
+- Landschaft natürlich machen mit echtem Relief (`relief.json`, `fernRelief()`, `nahDem()`, `nahPassend()` gleicht das Raster großräumig an die Fahrbahn an). Angesehen und gut: rbr, bcn, bra, hun, zan, monza, sil, mad, suz, mex. Offen: Spa (Streckenprofil weicht stellenweise 34,7 m vom Höhenmodell ab, Messung `profvgl.js`), Austin mit neuem Boden ansehen, Montreal ansehen; Baku, Las Vegas, Melbourne ohne Kartendatei.
+- Trockenes Gras in Weltkoordinaten statt eingebrannter Flecken (`TH.dryGrass` = Anteil 0–1), kein Karomuster mehr.
+- Laub und Kiefern: `tools/baum/feiner.py` setzt aus den eigenen Aufnahmen feinere Büschel zusammen (Originale: Commit vor „Laub und Kiefern“).
+- Yas-Hotel: Luftbild (`python tools/gelaende/luftbild.py yas 60 215 160 19`, in Spielkoordinaten eingepasst) zeigt einen T-förmigen Grundriss: Hafenflügel 144 m quer zur Strecke, Hauptbau westlich. Komplett danach neu gebaut (Tabellen `HA_`, `HB_` = Hüllen, `UA`, `UB`, `US` = Baukörper und Sockel, `OEF` = ovale Dachöffnungen mit Pool, `marinaP` = echte Kaikante). Bilder prüfen (naht.js: e0–e9, e8 = von oben), dann Kritiker. Fotos: Scratchpad/kritik_foto_yas. Offen: Bootsstege, Wasser zu glatt.
+- Yas-Hotel: Kritiker Runde 4 (20:53) nur noch 2 örtliche A-Funde (Spalt am Hüllenübergang, Stützen), beide behoben, Runde 5 nötig (naht.js e0–e10). B offen: Netz an den Spitzen fächerförmig, Stümpfe der Geschossbänder, spitzes Ende des Vordachs, Sockelfugen, gezackte helle Streifen im Pflaster.
+- Tribünenabgleich fertig: yas, rbr, spa, hun (21 echte), bcn (G und N gebogen), zan und monza passen. Werkzeuge: `grund.sh`, `luftbild.py` (richtet sich an der OSM-Rennstrecke aus). `STAND_KARTE`: [x, z, Winkel, Länge, Tiefe, Art 1 offen / 2 rotes Dach].
+- Zandvoort: Dünen nach OSM und Luftbild (`relief.json` → `flaechen`, `flaechenLaden`, Maske im Boden-Shader `groundVar(..., fl)`, Teiche, Buschwerk). Verfahren auch für andere Strecken nutzbar (`tools/gelaende/wasser.py`).
+- Kritik Nürburg (docs/KRITIK-NUERBURG.md) → Bot D (wzD, Branch wahrzeichen-D). Kritik Las Vegas (docs/KRITIK-VEGAS.md) → Bot E (wzE, Branch wahrzeichen-E). A, B, C laufen noch. Probe-Zusammenführung: A, B ohne Konflikt, C eine Stelle.
+- **ElevenLabs läuft wieder (22.12. 21:24).** Angekommen und unter textures/ abgelegt: wz_mc, wz_nacht, wz_sgp, wz_baku, wz_vegas (je 82 Credits Listenpreis, Originale als PNG im Scratchpad/el). Einbau durch die Bots: A = mc, sgp, baku, nacht; E = vegas, nacht. Danach jedes betroffene Bauwerk neu rendern und Kritiker. Alte Bestellungen mit Fluss-Nummer tZOP7Ehg6tgewoQphfCV.
+- **Teiche:** Ufer entsteht jetzt aus dem Gelände (F.mulde in surfH, Wasserfläche reicht 13 m unter die Böschung); Suzuka-Seen hängen am selben Block. Zandvoort danach erneut ansehen.
+- **Zusammenführung 22.12. 21:25:** Zwischenstände der Bots A, B, C sind in grafik-modelle (Marke `vor-zusammenfuehrung` davor). Spätere Commits der Bots einfach erneut mergen. D (Nürburg) und E (Las Vegas) folgen. Durchlauf `umf.js` über alle Strecken läuft; Ausgabe: [Häuser, {clip, bld-Überlappungen}, ...].
+- **Fahrerlager** (`window.__lager` = [Lastzüge, Teamgebäude]): in Spa angesehen, gut. Steht nur auf Flächen, die die Bodenkarte als befestigt kennt.
+- Echte Gebäude (`umfeld.json`) jetzt für alle außer bra, mel, sgp, baku, mc, vegas (dort eigene OSM-Bauten der Bots prüfen); Generator beginnt erst hinter dem äußersten Kartenhaus (`r`).
+- **Bodenkarten** (`tools/gelaende/boden.py <strecke>` → Scratchpad/osm/boden_*.png, `boden_packen.py` → `boden.bin`): lernt aus OSM-Flächen die Farben des Luftbilds; Schotter, Wald, befestigt im Boden-Shader (`flaechenLaden(D, K)`), Bäume nur im echten Wald. Im Spiel angesehen: hun (sehr gut). Karten fertig: bcn hun monza rbr spa zan sil, übrige laufen. Danach packen und je Strecke ansehen.
+- Umgebung wie in echt: Zweckbauten statt Wohnhäusern auf dem Streckengelände; `umfeld.json` jetzt auch yas, mad (Flachdach-Stil). Generator nahe der Strecke aus, sobald eine Strecke in `umfeld.json` steht. Offen: mia jed bhr qat mel sgp baku mex bra chn suz sil cota mtl (nach dem Zusammenführen).
+- Höchstens 2 Browserläufe gleichzeitig (Arbeitsspeicher knapp). ElevenLabs-Wächter läuft im Hintergrund.
+- **Yas-Hotel: Kritiker Runde 6 BESTANDEN (22.12. 21:15).** Offene B: Netz an den Spitzen fächerförmig, Stümpfe der Geschossbänder an der Röhre, spitzes Ende von Vordach/Terrasse, Sockelfugen, helle Zacken im Pflaster, Wege im Umfeld ohne Anschluss; Flimmern in Bewegung ungeprüft. Vergleichsbild an den Nutzer geschickt (Scratchpad/yas_vergleich.jpg).
+- `luftbild.py` für ALLE Wahrzeichen nutzen: zeigt Fehler im Grundriss, die auf Fotos nicht auffallen (die drei Bots wissen Bescheid).
+- Monaco: ferne Berge mit Fels/Macchia aus Fototexturen (`bergHook` auf `mcMountains`) fertig. Offen: Felsblock vor der Rascasse grob gekachelt.
+- ElevenLabs: offizielle Störung seit 22.12. 15:44 Uhr (Bild, Flows, MCP nicht verfügbar). Vor einer Bestellung Status prüfen: `curl -s https://status.elevenlabs.io/api/v2/summary.json`. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden fehlen (Texte: `tools/texturen/bestellungen.json`).
+- ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
+
+## Zuletzt fertig
+- Las Vegas: Hoteltürme als Bauteile (`RIP`, `rippe()`), 117.000 Dreiecke; angesehen, wirkt nah am Foto, Kritiker steht aus.
+- Wege mit weichem Rand auf sechs Strecken.
+- Boxengasse: Bauten folgen dem Gefälle ohne Stufen (`boxenZone`, `elevStetig` in `applyElevation`), gilt für alle Strecken außer Monaco. In Spa angesehen; auf den übrigen Strecken noch ansehen.
+- Standardboxen mit Lounge-Geschoss (`boxOben`): Spa, Red Bull Ring, Las Vegas (zwei Geschosse).
+- Umgebung nach OpenStreetMap (`umfeld.json`, Werkzeuge in `tools/gelaende`): Red Bull Ring, Spa, Monza, Ungarn, Barcelona, Zandvoort.
+- Red Bull Ring: Tribüne Mitte, Bulle, echtes Gelände und Höhenprofil.
+- Nürburg, Kaiser-Wilhelm-Turm, fotografierte Waldränder an der Nordschleife (Kritiker steht aus).
+
+## ElevenLabs
+Störung seit dem Nachmittag des 22.12. Arbeitsfläche `tZOP7Ehg6tgewoQphfCV`, Testfläche `6qwrW3M8QjHbZX6inKgU`. Verbraucht 914 von 121.659 Credits.
+| Bild | Kennung | Stand |
+|---|---|---|
+| Monaco-Fassaden | uP7EBaMCptZ50h5qELeI | fehlgeschlagen, neu bestellen, wenn der Dienst läuft |
+| Yas-Glas (2 Fassungen) | eenJkO4Dblg8CEvaGR0j, LnsjOinpTFq2EnLWm8gt | hängt; Ziel `textures/yasglas.jpg` (1024: Brückenfenster, Hotelfassade, Glasscheibe, weiße Schale) |
+| Hochhäuser Nacht | 9Y8tXFb2oIzY76dVZs7R | hängt |
+| Singapur | e52B8ON56PgMwRXOo1fX | hängt |
+| Baku | iKzFxzal2cfuJEek1vuS | hängt |
+| Werbebanden | LRmpV9XIAwM7FSII8azA | hängt |
+| Las-Vegas-Hotels | pRpAsb0rl0HNiwPJLl1Z (Testfläche) | hängt |
+
+## Bots (eigene Arbeitskopien, Branches wahrzeichen-A/B/C)
+A Singapur, Monaco, Baku · B Bahrain, Dschidda, Katar, Miami, Austin, Mexiko, Madrid · C Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos. Bei Fertigmeldung: selbst gegen Fotos prüfen, dann zusammenführen.
+
+## Neue Dateien für die Liste in sw.js
+bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, später yasglas.jpg und wz_*.jpg der Bots.
