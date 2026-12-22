@@ -15,3 +15,5 @@ Fehlt ein Foto, steht hier „Foto fehlt“; dann gilt das Luftbild, und der Ver
 - [ ] (183, −770) kleine überdachte Tribüne gegenüber Raidillon, 1,6 m
 ## Übrige Strecken
 Liste läuft (hun rbr bcn zan monza sil suz bra cota mad mel mtl mex yas); Bot-Strecken melden die Bots.
+### Ungarn (22:45)
+- [ ] (−217, −135) 95 m, 3,6 m, bei 254 m · [ ] (556, −788) 67 m, 3,0 m · [ ] (−74, −16) 74 m, 2,6 m · [ ] (361, 320) 138 m, 2,1 m · [ ] (96, 100) 270 m, 1,7 m · weitere unter 2 m
