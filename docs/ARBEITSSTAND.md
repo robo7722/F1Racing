@@ -3,8 +3,11 @@
 **Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
 ## Gerade in Arbeit (22.12.2026, abends)
-- Landschaft natürlich machen mit echtem Relief: `relief.json` (`fern` = Berge bis 14 km, `nah` = Gelände an der Strecke), `fernRelief()`, `nahDem()`. `fern`: bcn bra cota hun mad mex monza mtl rbr sil spa suz zan; `nah`: bcn hun spa zan. Der mitwandernde Waldstreifen entfällt dort. Angesehen und gut: rbr, spa, bcn, bra. Noch ansehen: hun suz mex mad cota zan monza sil mtl. Baku, Las Vegas, Melbourne: keine Kartendatei für `relief.py` im Scratchpad. Schwarze Kästen (ungültige Lichtwerte im Leuchteffekt) behoben.
-- ElevenLabs nimmt seit 22.12. abends wieder Bestellungen an (Yas-Glas läuft, 82 Credits). Kommt das Bild an, die übrigen aus `tools/texturen/bestellungen.json` nachbestellen.
+- Landschaft natürlich machen mit echtem Relief (`relief.json`, `fernRelief()`, `nahDem()`, `nahPassend()` gleicht das Raster großräumig an die Fahrbahn an). Angesehen und gut: rbr, bcn, bra, hun, zan, monza, sil, mad, suz, mex. Offen: Spa (Streckenprofil weicht stellenweise 34,7 m vom Höhenmodell ab, Messung `profvgl.js`), Austin mit neuem Boden ansehen, Montreal ansehen; Baku, Las Vegas, Melbourne ohne Kartendatei.
+- Trockenes Gras in Weltkoordinaten statt eingebrannter Flecken (`TH.dryGrass` = Anteil 0–1), kein Karomuster mehr.
+- Laub und Kiefern: `tools/baum/feiner.py` setzt aus den eigenen Aufnahmen feinere Büschel zusammen (Originale: Commit vor „Laub und Kiefern“).
+- Yas-Hotel: `textures/yasglas.jpg` eingebaut, Kritiker läuft.
+- ElevenLabs: nimmt nur mit Aussetzern an. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden wurden abgelehnt. Immer erst EIN Bild versuchen (Texte: `tools/texturen/bestellungen.json`).
 - ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
 
 ## Zuletzt fertig
