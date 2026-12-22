@@ -3,9 +3,10 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const MIME = { html: 'text/html', js: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', bin: 'application/octet-stream', mp3: 'audio/mpeg', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', glb: 'model/gltf-binary', wav: 'audio/wav' };
-async function spiel({ w = 1280, h = 640, query = '', dpr = 1 } = {}) {   // dpr: Pixelverhältnis des Geräts (Handy 2–3) – wichtig für alles, was mit der Renderauflösung zu tun hat
+async function spiel({ w = 1280, h = 640, query = '', dpr = 1, handy = false, seed = 0 } = {}) {   // seed > 0: Math.random durch einen festen Zufallsgenerator ersetzen (gleiche Bäume, Wolken, Zuschauer in jedem Lauf – für Vorher/Nachher-Bilder aus getrennten Läufen)   // dpr: Pixelverhältnis des Geräts (Handy 2–3) – wichtig für alles, was mit der Renderauflösung zu tun hat · handy: Touch-Gerät vortäuschen (isTouch im Spiel: Pixelbudget, 2× MSAA, halbe Lack-Texturen)
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr }); p.setDefaultTimeout(600000);
+  const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, ...(handy ? { hasTouch: true, isMobile: true } : {}) }); p.setDefaultTimeout(600000);
+  if (seed) await p.addInitScript(s0 => { let a = s0 >>> 0; window.__reseed = () => { a = s0 >>> 0; }; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }, seed);
   p.on('pageerror', e => console.log('SEITENFEHLER', String(e).slice(0, 500)));
   p.on('console', m => { const t = m.text(); if (/THREE\.WebGLProgram|shader error|ERROR:/i.test(t)) console.log('SHADER', t.slice(0, 1500)); });
   await p.route('http://f1.test/**', async r => {
