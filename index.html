@@ -8367,45 +8367,47 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     const plan = (u0, u1, hw, n = 4) => { const P = [], uc = (u0 + u1) / 2, ur = (u1 - u0) / 2; for (let k = 0; k < 48; k++) { const a = k / 48 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a);
       P.push(W2(uc + ur * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), hw * Math.sign(sn) * Math.pow(Math.abs(sn), 2 / n), 0)); } return P; };
     const building = (P, y0, h2) => { const m = new THREE.Mesh(wallGeo(P, y0, h2), facM); m.castShadow = true; trackGroup.add(m, new THREE.Mesh(capGeo(P, h2), capM)); };
-    building(plan(0.05, 0.215, 15, 2.4), 6, 36);                                         // runder Turm unter dem Kopf
-    building(plan(0.37, 0.93, 16, 6), 7, 31);                                           // langer Hotelriegel
-    for (const [u0, u1, hw] of [[0.04, 0.225, 18], [0.35, 0.95, 21]]) { const P = plan(u0, u1, hw, u0 < 0.3 ? 2.4 : 6); trackGroup.add(new THREE.Mesh(wallGeo(P, 0, 7), podM), new THREE.Mesh(capGeo(P, 7), capM)); }
+    // Terrassengeschosse wie auf dem Foto: zurückgesetzte Glasfront (Foto), davor weiße Deckenkanten mit Glasbrüstung; unten Sockel mit verglastem Restaurant auf weißer Mauer
+    { const glasM = new THREE.MeshStandardMaterial({ map: ACG.turm ? cropTex(ACG.turm, 0, 0, 1024, 1024, { w: 512, h: 512 }) : fac, emissiveMap: facE, emissive: new THREE.Color(1.0, .8, .55), emissiveIntensity: .8, roughness: .12, metalness: .55, envMapIntensity: 1.4, side: THREE.DoubleSide }), deckM = lam({ color: 0xf1f2f1, roughness: .55, map: TEX.paint || null }), brM = new THREE.MeshStandardMaterial({ color: 0x9fb8bc, roughness: .08, metalness: .3, transparent: true, opacity: .38, side: THREE.DoubleSide, depthWrite: false });
+      const terr = (u0, u1, hw, n, y0, ge) => { const FH = 3.7; for (let f = 0; f < ge; f++) { const y = y0 + f * FH, e = f / ge * .012, Pg = plan(u0 + .006 + e, u1 - .006 - e, hw - 1.7, n), Pd = plan(u0 + e, u1 - e, hw, n); const w = new THREE.Mesh(wallGeo(Pg, y, y + FH), glasM); trackGroup.add(w);
+          const d = new THREE.Mesh(wallGeo(Pd, y - .28, y + .22), deckM); d.castShadow = true; trackGroup.add(d, new THREE.Mesh(capGeo(Pd, y + .22), deckM)); { const g = capGeo(Pd, y - .28); g.scale(1, 1, 1); const q = new THREE.Mesh(g, deckM); q.material.side = THREE.DoubleSide; trackGroup.add(q); } const b = new THREE.Mesh(wallGeo(Pd, y + .22, y + 1.2), brM); b.renderOrder = 1; trackGroup.add(b); }
+        const yt = y0 + ge * FH, P = plan(u0 + .008, u1 - .008, hw - 1, n); trackGroup.add(new THREE.Mesh(wallGeo(P, yt - .3, yt + .5), deckM), new THREE.Mesh(capGeo(P, yt + .5), deckM)); };
+      terr(.05, .215, 15.5, 2.4, 7.4, 8); terr(.37, .93, 16.5, 6, 7.4, 7);
+      for (const [u0, u1, hw, n] of [[.04, .225, 18, 2.4], [.35, .95, 21, 6]]) { const P = plan(u0, u1, hw, n), Pi = plan(u0 + .006, u1 - .006, hw - 1.6, n); trackGroup.add(new THREE.Mesh(wallGeo(P, 0, 1.6), deckM), new THREE.Mesh(capGeo(P, 1.6), deckM), new THREE.Mesh(wallGeo(Pi, 1.6, 6.2), podM), new THREE.Mesh(wallGeo(P, 6.2, 7.4), deckM), new THREE.Mesh(capGeo(P, 7.4), deckM)); const u = new THREE.Mesh(capGeo(P, 6.2), deckM); trackGroup.add(u); } }
     // niedrige Verbindungsbrücke über die Fahrbahn: weiße Röhre mit blauem Lichtband
     { const q0 = W2(0.16, 0, 0), q1 = W2(0.42, 0, 0), mx = (q0[0] + q1[0]) / 2, mz = (q0[2] + q1[2]) / 2, len = Math.hypot(q1[0] - q0[0], q1[2] - q0[2]), ang = Math.atan2(q1[0] - q0[0], q1[2] - q0[2]);
       const pod = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 16), new THREE.MeshStandardMaterial({ color: 0xf6f7f8, roughness: .25, metalness: .2 })); pod.scale.set(6, 4.2, len / 2); pod.position.set(mx, 9, mz); pod.rotation.y = ang; pod.castShadow = true; trackGroup.add(pod);
-      const scr = canvasTex(512, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#0b3d2e'); gr.addColorStop(.5, '#0f6a52'); gr.addColorStop(1, '#0b3d2e'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-        for (let k = 0; k < 220; k++) { g.fillStyle = `rgba(160,255,220,${Math.random() * .25})`; g.fillRect(Math.random() * w, Math.random() * h, 6, 6); } g.fillStyle = 'rgba(255,255,255,.85)'; g.font = 'italic 900 30px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('YAS MARINA', w / 2, 43); }); scr.userData.own = true;
-      for (const sd of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 8, sd > 0 ? 0 : Math.PI, Math.PI, Math.PI * 0.42, Math.PI * 0.16), new THREE.MeshBasicMaterial({ map: scr, color: new THREE.Color(1.6, 1.6, 1.6) }));
-        m.scale.set(6.05, 4.25, len / 2 * 0.8); m.position.set(mx, 9, mz); m.rotation.y = ang; trackGroup.add(m); } }
+      const fensM = new THREE.MeshStandardMaterial({ color: 0x1a2429, roughness: .06, metalness: .6, envMapIntensity: 1.6, emissive: new THREE.Color(.5, .36, .2), emissiveIntensity: .35 });   // großes Ovalfenster (Foto)
+      for (const sd of [-1, 1]) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 8, sd > 0 ? 0 : Math.PI, Math.PI, Math.PI * .40, Math.PI * .2), fensM);
+        m.scale.set(6.05, 4.25, len / 2 * 0.72); m.position.set(mx, 9, mz); m.rotation.y = ang; trackGroup.add(m); } }
     // --- Gitterdach: offene Hülle (Gewölbe quer zur Längsachse), Kopf hoch und bis zum Boden, Taille schmal, Körper lang ---
-    const nu = 110, nv = 34, pos = [], uvs = [], idx = []; let vacc = [];
-    for (let iu = 0; iu <= nu; iu++) { const u = iu / nu, [top, bot, hw] = tab(PROF, u), hgt = Math.max(0.5, top - bot); let arc = 0, prev = null;
-      for (let iv = 0; iv <= nv; iv++) { const f = (iv / nv) * Math.PI - Math.PI / 2, t = hw * Math.sin(f), y = bot + hgt * Math.cos(f), q = W2(u, t, y);
-        if (prev) arc += Math.hypot(t - prev[0], y - prev[1]); prev = [t, y]; pos.push(...q); vacc.push(arc); }
-      for (let iv = 0; iv <= nv; iv++) uvs.push(u * LEN * K / 1.9, vacc[iu * (nv + 1) + iv] / 1.9); }
-    for (let iu = 0; iu < nu; iu++) for (let iv = 0; iv < nv; iv++) { const i0 = iu * (nv + 1) + iv, i1 = i0 + nv + 1; idx.push(i0, i1, i0 + 1, i1, i1 + 1, i0 + 1); }
-    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); rg.setIndex(idx); rg.computeVertexNormals();
-    // Rauten-Glasfelder: schmale helle Stäbe, getöntes Glas, in jeder Raute ein leuchtender LED-Punkt
-    const gridT = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h);
-      const dia = (k, fill) => { g.beginPath(); g.moveTo(w / 2, h * k); g.lineTo(w * (1 - k), h / 2); g.lineTo(w / 2, h * (1 - k)); g.lineTo(w * k, h / 2); g.closePath(); g.fillStyle = fill; g.fill(); };
-      g.fillStyle = 'rgba(120,130,175,.55)'; g.fillRect(0, 0, w, h); dia(0.03, 'rgba(190,200,240,.92)'); { const gl = g.createLinearGradient(0, 0, w, h); gl.addColorStop(0, 'rgba(255,255,255,.35)'); gl.addColorStop(.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,.12)'); g.fillStyle = gl; dia(0.06, gl); }
-      for (const [x, y] of [[w / 2, 0], [w, h / 2], [w / 2, h], [0, h / 2]]) { const gr = g.createRadialGradient(x, y, 0, x, y, w * 0.13); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.4, 'rgba(255,235,250,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - w * 0.13, y - h * 0.13, w * 0.26, h * 0.26); }
-      g.strokeStyle = 'rgba(70,72,95,.9)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h); g.closePath(); g.stroke(); });
-    gridT.userData.own = true;
-    const roofM = new THREE.MeshBasicMaterial({ map: gridT, color: 0xffffff, transparent: true, depthWrite: false, side: THREE.DoubleSide });
-    // LED-Show: überwiegend violett wie auf dem Foto, langsam durch Magenta und Blau wandernd
-    roofM.onBeforeCompile = sh => { sh.uniforms.uT = HOTEL_T;
-      sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = (modelMatrix * vec4(position, 1.0)).xyz;');
-      sh.fragmentShader = 'uniform float uT; varying vec3 vWp;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-        float wv = sin(vWp.x * 0.03 + vWp.z * 0.025 - uT * 0.12) * 0.5 + 0.5, slow = sin(uT * 0.03) * 0.5 + 0.5;
-        vec3 led = mix(vec3(0.62, 0.32, 1.0), vec3(1.0, 0.38, 0.92), wv * 0.6) ;
-        led = mix(led, vec3(0.35, 0.45, 1.0), slow * 0.35);
-        diffuseColor.rgb *= led * 1.6;`); };
-    roofM.customProgramCacheKey = () => 'yasRoof2';
-    const roof = new THREE.Mesh(rg, roofM); roof.renderOrder = 2; trackGroup.add(roof); hotelRoof = roof;
+    // Unterkante läuft in Wellen (Foto): am Hauptbau hoch, mittig tief herunter, zur Taille wieder hoch; beide Seiten verschieden
+    const kante = (u, sd) => { const [, bot] = tab(PROF, u); if (u < UT + .06) return bot; const w = Math.sin((u - .36) / .58 * Math.PI * 2 + (sd > 0 ? .5 : 2.6)); return bot - 2 + 7.5 * w * Math.min(1, (u - UT - .06) / .12) * Math.min(1, (1.0 - u) / .1); };
+    const hull = (u, f) => { u = clamp(u, 0, 1); const [top, , hw] = tab(PROF, u), sn = Math.sin(f), b = kante(u, sn), h = Math.max(.5, top - b); return W2(u, hw * Math.sign(sn) * Math.pow(Math.abs(sn), .86), b + h * Math.pow(Math.cos(f), .92)); };
+    { const nu = S.gfx === 'low' ? 74 : 104, nv = S.gfx === 'low' ? 20 : 28, V3 = (u, v) => new THREE.Vector3(...hull(u / nu, (v / nv - .5) * Math.PI)), gp = [], gn = [], gc = [], sp = [], sn2 = [], A = new THREE.Vector3(), B = new THREE.Vector3(), Nn = new THREE.Vector3();
+      // Rauten: Knoten auf versetztem Raster; Scheibe etwas kleiner als das Feld und um 8–14° gekippt (Schuppen), Stäbe als flache Bänder nach außen
+      const band = (p, q, n, w) => { A.subVectors(q, p).normalize(); B.crossVectors(A, n).multiplyScalar(w); const o = n.clone().multiplyScalar(.12); const a = p.clone().add(B).add(o), b = p.clone().sub(B).add(o), c = q.clone().sub(B).add(o), d = q.clone().add(B).add(o); for (const x of [a, b, c, a, c, d]) { sp.push(x.x, x.y, x.z); sn2.push(n.x, n.y, n.z); } };
+      const mitte = new THREE.Vector3();
+      for (let i = 0; i <= nu; i++) for (let j = 0; j < nv; j++) { if ((i + j) & 1) continue; const L = V3(Math.max(0, i - 1), j), R0 = V3(Math.min(nu, i + 1), j), O = V3(i, Math.min(nv, j + 1)), U = V3(i, Math.max(0, j - 1)); mitte.copy(L).add(R0).add(O).add(U).multiplyScalar(.25);
+        Nn.crossVectors(A.subVectors(R0, L), B.subVectors(O, U)); if (Nn.lengthSq() < 1e-6) continue; Nn.normalize(); const ax = W2(clamp(i / nu, 0, 1), 0, mitte.y - 14); if ((mitte.x - ax[0]) * Nn.x + (mitte.y - ax[1]) * Nn.y + (mitte.z - ax[2]) * Nn.z < 0) Nn.negate();
+        const n = Nn.clone(), kipp = .32 * (1 + .4 * Math.sin(i * 1.7 + j * 2.3)), sch = .84, Q = [L, U, R0, O].map((q, k) => q.clone().sub(mitte).multiplyScalar(sch).add(mitte).addScaledVector(n, .25 + (k === 1 ? kipp : k === 3 ? -kipp * .4 : 0))); const pn = new THREE.Vector3().crossVectors(Q[2].clone().sub(Q[0]), Q[3].clone().sub(Q[1])).normalize(); if (pn.dot(n) < 0) pn.negate();
+        for (const k of [0, 1, 2, 0, 2, 3]) { gp.push(Q[k].x, Q[k].y, Q[k].z); gn.push(pn.x, pn.y, pn.z); gc.push(k === 1 ? 1 : k === 3 ? .1 : .45, Math.abs(Math.sin(i * 12.9 + j * 78.2) * 43758.5) % 1); }
+        band(L, U, n, .11); band(U, R0, n, .11); if (j === nv - 1 || i === 0 || i === nu) { band(R0, O, n, .11); band(O, L, n, .11); } else { band(R0, O, n, .11); band(O, L, n, .11); } }
+      // Randträger entlang der welligen Unterkante
+      const rand = []; for (const v of [0, nv]) for (let i = 0; i < nu; i++) { const p = V3(i, v), q = V3(i + 1, v); rand.push([rod([p.x, p.y, p.z], [q.x, q.y, q.z], .38, 6), null]); }
+      const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)); gg.setAttribute('normal', new THREE.Float32BufferAttribute(gn, 3)); gg.setAttribute('aL', new THREE.Float32BufferAttribute(gc, 2));
+      const gm = new THREE.MeshStandardMaterial({ color: 0x9db4ae, roughness: .1, metalness: .35, envMapIntensity: 1.7, transparent: true, opacity: .5, depthWrite: false, side: THREE.DoubleSide });
+      // LED-Leuchten sitzen an der unteren Spitze jeder Scheibe und streifen das Glas: weiches Weiß bis Violettblau, langsam wandernd, je Scheibe etwas anders
+      gm.onBeforeCompile = sh => { sh.uniforms.uT = HOTEL_T; sh.vertexShader = 'attribute vec2 aL; varying vec2 vL; varying vec3 vHp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vL = aL; vHp = position;');
+        sh.fragmentShader = 'uniform float uT; varying vec2 vL; varying vec3 vHp;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          { float w = 0.5 + 0.5 * sin(vHp.x * 0.024 + vHp.z * 0.02 - uT * 0.1), w2 = 0.5 + 0.5 * sin(vHp.y * 0.09 + uT * 0.05 + vHp.x * 0.01); vec3 led = mix(vec3(0.9, 0.93, 1.0), vec3(0.5, 0.36, 1.0), w * 0.85); led = mix(led, vec3(0.2, 0.55, 1.0), w2 * 0.35);
+            float g = 0.10 + 1.15 * pow(vL.x, 2.6); totalEmissiveRadiance += led * g * (0.45 + 0.55 * vL.y) * 0.62; diffuseColor.a = clamp(diffuseColor.a + g * 0.18, 0.0, 0.9); }`); }; gm.customProgramCacheKey = () => 'yasGlas3';
+      const roof = new THREE.Mesh(gg, gm); roof.renderOrder = 2; trackGroup.add(roof); hotelRoof = roof;
+      const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(sn2, 3)); const stahlM = lam({ color: 0xdfe4e6, roughness: .4, metalness: .35, side: THREE.DoubleSide }); const st = new THREE.Mesh(sg, stahlM); st.castShadow = true; trackGroup.add(st);
+      const rm = new THREE.Mesh(mergeParts(rand), stahlM); rm.castShadow = true; trackGroup.add(rm); }
     { const stM = new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: .35, metalness: .4 }), parts = [];
       for (const side of [-1, 1]) for (let u = 0.42; u <= 0.9; u += 0.07) { const [, bot, hw] = tab(PROF, u), [, , hw2] = tab(PROF, u + 0.035);
-        for (const du of [-0.02, 0.02]) { const A = W2(u, side * 20, 0), B = W2(u + du * 1.6, side * Math.min(hw, hw2) * 0.98, bot + 1); parts.push([rod(A, B, 0.35, 6), null]); } }
+        for (const du of [-0.02, 0.02]) { const A = W2(u, side * 20, 0), B = W2(u + du * 1.6, side * Math.min(hw, hw2) * 0.98, kante(u + du * 1.6, side) + .6); parts.push([rod(A, B, 0.35, 6), null]); } }
       const g = mergeParts(parts); const m = new THREE.Mesh(g, stM); m.castShadow = true; trackGroup.add(m); }
     for (let u = 0; u <= 1; u += 0.08) { if (Math.abs(u - UT) < 0.06) continue; const q = W2(u, 0, 0); excl.push([q[0], q[2], 32]); }
   }
