@@ -3796,18 +3796,18 @@ const ACG = {};
   const WZ_BILD = {
     mel: [],
     monza: [],
-    yas: [],
+    yas: ['nacht'],
     spa: [],
-    vegas: [],
-    sgp: [],
+    vegas: ['nacht'],
+    sgp: ['nacht'],
     nos: [],
     sil: [],
     mc: [],
     mtl: [],
     chn: [],
     suz: [],
-    bhr: [],
-    jed: [],
+    bhr: ['nacht'],
+    jed: ['nacht'],
     mia: [],
     bcn: [],
     hun: [],
@@ -3817,7 +3817,7 @@ const ACG = {};
     cota: [],
     mex: [],
     bra: [],
-    qat: [],
+    qat: ['nacht'],
     rbr: [],
   };
   await Promise.all([
@@ -3992,7 +3992,11 @@ const FAC_UV = `#include <uv_vertex>
   if (vFk > 0.5) vFp += abs(normal.x) > 0.5 ? aOff.zy : aOff.xy; if (abs(normal.y) > 0.5) vFp = position.xz * fsc.xz + aOff.xz;
   if (vFk > 2.5 && vFk < 3.5) vFp = vec2(facUV.x * (abs(normal.x) > abs(normal.z) ? fsc.z : fsc.x), facUV.y * min(fsc.x, fsc.z) * 0.56);
   if (abs(facUV.z - 7.2) < 0.45) { vFp = facUV.xy; vFs = fract(uSeed + (facUV.z - 7.0) * 2.4); } }`;   // Kennwert 7 (+ Haus-Zufall): zusammengefügte Bauten mit vorab gespeicherten Metern
-const FAC_F = `precision highp sampler2DArray; ${RELIEF_S} uniform sampler2DArray uHaus, uFen; uniform vec2 uCell; uniform vec4 uWin; uniform vec3 uWall, uFrame, uRoof, uBalc, uGl0, uGl1, uPal[6], uShut[5], uLit, uWash; uniform float uWm, uRoofT, uLitP, uWarm, uShN, uPalN, uDeck, uRail, uShop;
+const FAC_F = `precision highp sampler2DArray; ${RELIEF_S} 
+#ifdef FAC_NACHT
+  uniform sampler2D uNacht;
+#endif
+  uniform sampler2DArray uHaus, uFen; uniform vec2 uCell; uniform vec4 uWin; uniform vec3 uWall, uFrame, uRoof, uBalc, uGl0, uGl1, uPal[6], uShut[5], uLit, uWash; uniform float uWm, uRoofT, uLitP, uWarm, uShN, uPalN, uDeck, uRail, uShop;
 flat varying float vFk; flat varying float vFs; varying vec2 vFp; varying float vFh;
 float facH(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
 float facR(vec2 q, vec2 a, vec2 b, vec2 w) { vec2 s = smoothstep(a - w, a + w, q) * (1.0 - smoothstep(b - w, b + w, q)); return s.x * s.y; }
@@ -4008,7 +4012,12 @@ const FAC_C = `#include <color_fragment>
       vec2 id = floor(vFp / uCell), c = vFp - id * uCell; float hs = facH(vec2(vFs, 2.3));
       fCol = wand * fTint; if (vFp.y > -0.01) fCol *= mix(0.62, 1.0, smoothstep(0.0, 1.5, vFp.y + 0.5 * (stein.g - 1.0)));   // Spritzwasser am Sockel
       if (vFh > 0.0) fCol *= 1.0 - 0.38 * (1.0 - smoothstep(0.0, 1.1, vFh - vFp.y));   // Schatten unter der Traufe
-#ifdef FAC_GLAS
+#ifdef FAC_NACHT
+      { /* Glastürme bei Nacht aus vier fotografierten Fassaden (je 8 x 8 Felder); jedes Haus bekommt eine eigene, um ganze Felder versetzt */
+        vec2 np8 = (id * uCell + c) / (uCell * 8.0), nv = floor(vec2(facH(vec2(vFs, 3.1)), facH(vec2(vFs, 8.3))) * 8.0) / 8.0; float nq = floor(facH(vec2(vFs, 6.7)) * 3.999); vec2 nu = vec2(mod(nq, 2.0), nq < 1.5 ? 1.0 : 0.0) * 0.5 + 0.004 + fract(np8 + nv) * 0.492;
+        vec3 nt = textureGrad(uNacht, nu, dFdx(np8) * 0.5, dFdy(np8) * 0.5).rgb; float nl = dot(nt, vec3(0.3, 0.59, 0.11)), nh = smoothstep(0.10, 0.34, nl);
+        fCol = (nt * (1.0 - 0.7 * nh) + 0.012) * mix(vec3(1.0), fTint, 0.5); fGl = 0.55 * (1.0 - nh); fEm = nt * nh * 1.15; }
+#elif defined(FAC_GLAS)
       vec2 a = vec2(0.05, uCell.y * 0.08), b = vec2(uCell.x - 0.05, uCell.y * 0.86); float pf = abs(fract(c.x / uCell.x * 3.0) - 0.5) * uCell.x / 3.0; vec2 pid = vec2(id.x * 3.0 + floor(c.x / uCell.x * 3.0), id.y);
       float g = facR(c, a, b, fw) * mix(1.0, smoothstep(0.02, 0.02 + fw.x, 0.5 * uCell.x / 3.0 - pf), 1.0 - smoothstep(0.1, 0.5, fw.x));
       float r1 = facH(pid + vFs), run = facH(vec2(floor(id.x / 4.0) + vFs * 9.0, id.y)), an = step(run, uLitP * 1.15) * step(0.12, r1); vec3 gl = mix(uGl0, uGl1, clamp((c.y - a.y) / (b.y - a.y), 0.0, 1.0) * 0.7 + 0.15 * r1);
@@ -4060,6 +4069,7 @@ const FAC_C = `#include <color_fragment>
 #endif
     totalEmissiveRadiance += fEm * uLit + (vFk < 0.5 ? uWash : vec3(0.0)); }`.replace(/facUVy\(\)/g, 'fract(vFp.y / 1.0001)');
 const SWHITE = new THREE.Color(1, 1, 1);
+let _nachtT = null; const nachtTex = () => { const im = ACG.wz_nacht; if (_nachtT && _nachtT.image === im) return _nachtT; if (_nachtT) _nachtT.dispose(); const t = _nachtT = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; t.needsUpdate = true; return t; };
 function facadeMat(o) {
   const C = v => new THREE.Color(v), rg = region(), R = REG[rg], glas = o.style === 'curtain', abend = TH.night || TH.asph === 'yas';
   const wash = new THREE.Color(0, 0, 0); { const q = /rgba\(([\d.]+),([\d.]+),([\d.]+),([\d.]+)\)/.exec((o.wash || '').replace(/ /g, '')); if (q) wash.setRGB(q[1] / 255, q[2] / 255, q[3] / 255, THREE.SRGBColorSpace).multiplyScalar(q[4] * .6 * (o.emiI ?? 1)); else if (o.uplight) wash.setRGB(1, .55, .25).multiplyScalar(o.uplight * .3 * (o.emiI ?? 1)); }
@@ -4068,12 +4078,12 @@ function facadeMat(o) {
     uPal: { value: Array.from({ length: 6 }, (_, k) => C(pal ? pal[k % pal.length] : o.wall)) }, uPalN: { value: pal ? pal.length : 0 }, uShut: { value: Array.from({ length: 5 }, (_, k) => C(o.shutter ? o.shutter[k % o.shutter.length] : '#777')) }, uShN: { value: o.shutter ? Math.min(5, o.shutter.length) : 0 },
     uLit: { value: C(o.emi ?? 0xffffff).multiplyScalar(o.emiI ?? 1) }, uWash: { value: wash }, uWm: { value: o.wm ?? 0 }, uRoofT: { value: 0 }, uDeck: { value: o.deck ?? 7 }, uLitP: { value: abend ? (o.litP ?? .45) : 0 }, uWarm: { value: o.warmP ?? (glas ? .3 : .75) }, uRail: { value: o.rail ?? 1 }, uShop: { value: o.shop ? .5 + o.shop : 0 } };
   const mo = { color: o.tint ?? 0xffffff }, m = o.pbr ? new THREE.MeshStandardMaterial({ ...mo, roughness: o.rough ?? .3, metalness: o.metal ?? .45, envMapIntensity: 1.2 }) : new THREE.MeshLambertMaterial(mo);
-  if (o.side) m.side = o.side; m.userData.bay = o.bayM || 4; m.userData.flo = o.floorM || 3.5; m.userData.fac = ++HAUS.n; if (!glas && !(o.balcony && !o.kit)) { m.userData.rF = C(o.frame || '#efe6d4').getHex(); m.userData.rW = o.winW || .5; m.userData.rH = o.winH || .64; m.userData.rS = o.shop ? 1 : 0; m.userData.rL = o.shutter ? o.shutter.join('|') : ''; m.userData.rP = C(pal ? pal[0] : o.wall).getHex(); } m.defines = { ...(m.defines || {}), PROBE_I: '0.8' }; if (glas) m.defines.FAC_GLAS = 1;
+  if (o.side) m.side = o.side; m.userData.bay = o.bayM || 4; m.userData.flo = o.floorM || 3.5; m.userData.fac = ++HAUS.n; if (!glas && !(o.balcony && !o.kit)) { m.userData.rF = C(o.frame || '#efe6d4').getHex(); m.userData.rW = o.winW || .5; m.userData.rH = o.winH || .64; m.userData.rS = o.shop ? 1 : 0; m.userData.rL = o.shutter ? o.shutter.join('|') : ''; m.userData.rP = C(pal ? pal[0] : o.wall).getHex(); } m.defines = { ...(m.defines || {}), PROBE_I: '0.8' }; if (glas) m.defines.FAC_GLAS = 1; const nacht = glas && TH.night && ACG.wz_nacht && !o.eigen; if (nacht) { m.defines.FAC_NACHT = 1; U.uNacht = { value: nachtTex() }; }
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     sh.vertexShader = FAC_V + sh.vertexShader.replace('#include <uv_vertex>', FAC_UV).replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += facD;');
     let f = sh.fragmentShader; const k = f.indexOf('void main() {'); f = f.slice(0, k) + FAC_F + f.slice(k);
     sh.fragmentShader = f.replace('#include <color_fragment>', FAC_C).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  normal = fN;').replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n  { roughnessFactor = mix(0.75, roughnessFactor, fGl); metalnessFactor *= mix(0.3, 1.0, fGl); }'); };
-  m.customProgramCacheKey = () => 'fac4' + (o.pbr ? 'P' : '') + (glas ? 'G' : ''); return m;
+  m.customProgramCacheKey = () => 'fac5' + (o.pbr ? 'P' : '') + (glas ? 'G' : '') + (nacht ? 'N' : ''); return m;
 }
 // Haus-Bausatz (Einheitswürfel + Meter-Versätze, siehe FAC_UV): Dachform, Traufe, Schornstein, Balkone, Dachaufbauten je nach Region. Fernstufe behält Dach und Umriss (kein Aufspringen).
 function houseKit(kind, deck = 4) {
