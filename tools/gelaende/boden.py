@@ -1,6 +1,6 @@
 # boden.py strecke : Bodenbedeckung (rot = Schotter/Sand, grün = Wald, blau = Asphalt/Beton) aus der Farbe des Esri-Luftbilds, in Spielkoordinaten, 1024 x 1024 -> Scratchpad/osm/boden_<k>.png; danach boden_packen.py -> boden.bin fürs Spiel
 # Es wird nur die Klasse je Fläche abgeleitet, kein Bildinhalt übernommen
-import sys,os,math,json,io,urllib.request,numpy as np
+import sys,os,math,json,io,urllib.request,urllib.error,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 from scipy import ndimage as nd
@@ -35,7 +35,17 @@ W=W.crop((int(a[0]-i0*256),int(a[1]-j0*256),int(b[0]-i0*256),int(b[1]-j0*256))).
 import xml.etree.ElementTree as ET
 from PIL import ImageDraw
 g0,g1=G.min(0)-420,G.max(0)+420; geo=lambda x,y:((x-t0[0])/M0[0,0]+lo0,(y-t0[1])/M0[1,1]+la0); a,b=geo(g0[0],g1[1]),geo(g1[0],g0[1]); of=f'osmmap_{k}.xml'
-if not os.path.exists(of): open(of,'wb').write(urllib.request.urlopen(urllib.request.Request('https://api.openstreetmap.org/api/0.6/map?bbox=%.5f,%.5f,%.5f,%.5f'%(a[0],a[1],b[0],b[1]),headers={'User-Agent':'map-lookup/1.0'}),timeout=70).read())
+def karte(w_,s_,o_,n_,t=0):   # dichte Städte: Abfrage vierteln, bis der Server sie annimmt
+    try: return [ET.fromstring(urllib.request.urlopen(urllib.request.Request('https://api.openstreetmap.org/api/0.6/map?bbox=%.5f,%.5f,%.5f,%.5f'%(w_,s_,o_,n_),headers={'User-Agent':'map-lookup/1.0'}),timeout=70).read())]
+    except urllib.error.HTTPError as x:
+        if x.code!=400 or t>2: raise
+        u,v=(w_+o_)/2,(s_+n_)/2; return karte(w_,s_,u,v,t+1)+karte(u,s_,o_,v,t+1)+karte(w_,v,u,n_,t+1)+karte(u,v,o_,n_,t+1)
+if not os.path.exists(of):
+    W_=karte(a[0],a[1],b[0],b[1]); da=set(); X=ET.Element('osm')
+    for w_ in W_:
+        for q in w_:
+            if (q.tag,q.get('id')) not in da: da.add((q.tag,q.get('id'))); X.append(q)
+    ET.ElementTree(X).write(of)
 X=ET.parse(of).getroot(); nd_={q.get('id'):((float(q.get('lon'))-lo0)*M0[0,0]+t0[0],(float(q.get('lat'))-la0)*M0[1,1]+t0[1]) for q in X.iter('node')}; pix=lambda p:((p[0]-x0)/B*1024,(p[1]-z0)/B*1024); L={c:Image.new('L',(1024,1024)) for c in ('wald','fest','wiese','geb','wasser')}; Dr={c:ImageDraw.Draw(v) for c,v in L.items()}
 wp={w.get('id'):[pix(nd_[q.get('ref')]) for q in w.iter('nd') if q.get('ref') in nd_] for w in X.iter('way')}
 def art(t):
