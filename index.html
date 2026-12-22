@@ -2100,7 +2100,7 @@ const TRACKS = {
   sgp: { name: 'Singapur', full: 'Marina Bay Street Circuit', land: 'Singapur', km: '4,940 km', laps: 62, pts: TRACK_PTS['sg-2023'], hd: TRACK_HD['sg-2023'], theme: 'sgp', sgp: SG0, lake: [SG_BAY], bay: true, flyer: [558, 108], flyerRot: 0, city: [-560, 880], citySp: [330, 300], cityMul: 0.7, cityBelt: [-1000, 300, -1250, -620],
     parks: [[103.8519, 1.2915, 210, 130, 0.1], [103.8560, 1.2900, 260, 60, 0.15], [103.8652, 1.2826, 420, 300, 0.4], [103.8530, 1.2892, 120, 70, 0.1], [103.8618, 1.2905, 160, 110, 0]] },
   nos: { name: 'Nordschleife', full: 'Nürburgring Nordschleife', land: 'Deutschland', km: '20,832 km', laps: 3, pts: TRACK_PTS['ns-1927'], hd: TRACK_HD['ns-1927'], theme: 'nos', nos: NS_DATA, extra: true, noPit: true, noStands: true, bakeRes: 512, bakeCell: 256 },
-  rbr: { bull: [-70.1, 18.6], name: 'Red Bull Ring', full: 'Spielberg, Steiermark', land: 'Österreich', km: '4,318 km', laps: 71, pts: TRACK_PTS['at-1969'], hd: TRACK_HD['at-1969'], theme: 'rbr', bullU: [2380, 2740, 3120], stands: [[-380, 150, 'opp', 46], [240, 340, 'out', 40], [420, 900, 'L', 46], [3790, 3920, 'out', 40]] },   /* Kurve 3 (Schlossgold): dort gibt es keine Tribünen */
+  rbr: { bull: [-74, 14.3], name: 'Red Bull Ring', full: 'Spielberg, Steiermark', land: 'Österreich', km: '4,318 km', laps: 71, pts: TRACK_PTS['at-1969'], hd: TRACK_HD['at-1969'], theme: 'rbr', stands: [[-380, 150, 'opp', 46], [240, 340, 'out', 40], [420, 900, 'L', 46], [3790, 3920, 'out', 40]] },   /* Kurve 3 (Schlossgold): dort gibt es keine Tribünen */
   sil: { name: 'Silverstone', osm: OSM_LM.sil, full: 'Silverstone Circuit', land: 'Großbritannien', km: '5,891 km', laps: 52, pts: TRACK_HD['gb-1948'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['gb-1948'], theme: 'sil', wing: true, stands: [[-250, -50, 'opp', 44], [40, 230, 'opp', 44], [5440, 5540, 'out', 40], [5560, 5800, 'out', 40]] },
   mc: { name: 'Monaco', full: 'Circuit de Monaco', land: 'Monaco', km: '3,337 km', laps: 78, pts: TRACK_HD['mc-1929'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['mc-1929'], theme: 'mc', standDep: 12, stands: [[-160, 120, 'opp', 40], [2150, 2650, 'in', 40]], standSkip: [[2140, 2200]] /* Tribüne nach dem Tunnel (Tabac-Seite) steckte im Hang: entfernt */, mc: MC_LM, city: MC_LM.city, citySp: [520, 340], cityMul: 1.5, cityMinD: 26, cityH: [14, 34], resiTall: true, noTall: true },
   mtl: { name: 'Montréal', full: 'Circuit Gilles Villeneuve', land: 'Kanada', km: '4,361 km', laps: 70, pts: TRACK_HD['ca-1978'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['ca-1978'], theme: 'mtl', mtl: { hp: [-401, -1567], sa: [-214, -1086], sb: [-70, -452], c: [-275, -564], osm: OSM_LM.mtl } },
@@ -3677,6 +3677,7 @@ const ACG = {};
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
     pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
+    fetch('./bulle.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null).then(r => { ACG.bulle = r; }),   // Skulptur am Red Bull Ring (tools/bulle/bau_bulle.py)
     fetch('./lenkrad.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null).then(r => { ACG.lenkradG = r; }),   // Lenkradkörper aus dem Umriss der Fotovorlage (tools/lenkrad/bau_lenkrad.py)
     img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad', 'garage', 'metall', 'turm', 'gummi', 'natur', 'hotel', 'yasglas'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('horizont', 1360).then(r => { ACG.horizont = r; }), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
   ]);
@@ -9592,31 +9593,21 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   }
   // Red Bull Ring: „Der Bulle vom Spielberg“ (Lage aus OSM; Maße laut Wikipedia: Stier 14,6 m, mit Bogen 17,2 m; nach Foto: weißer Stahlbogen, darunter steigender rostbrauner Stier mit goldenen Hörnern, Blick zur Strecke)
   if (TRK.bull) { let [x, z] = TRK.bull, face = null;
-    if (TRK.bullU) { // mittig in der U-Form des Infields (Arm nach Kurve 3 – Scheitel – Arm zurück), auf der Achse vom Scheitel zur Öffnung, Blick in die Mitte des U
-      const [sa, sc2, sb] = TRK.bullU, A = trackAt(sa, 0), B = trackAt(sb, 0), C = trackAt(sc2, 0), mx = (A.x + B.x) / 2, mz = (A.z + B.z) / 2;
-      x = C.x + (mx - C.x) * 0.4; z = C.z + (mz - C.z) * 0.4; face = Math.atan2(C.x - x, C.z - z); }   /* Blick zum Scheitel des U (in die Kurve hinein) */
+    face = Math.atan2(-.595, .804);   /* Lage und Blickrichtung (Südwest) aus Karte und Luftbild; der Bogen steht quer dazu */
     for (let t = 0; t < 30 && !trackFree(x, z, 16); t++) { const [, j] = nearestDist(x, z), dx = x - PX[j], dz = z - PZ[j], l = Math.hypot(dx, dz) || 1; x += dx / l * 3; z += dz / l * 3; }
     const [, j] = nearestDist(x, z), g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face ?? Math.atan2(PX[j] - x, PZ[j] - z); trackGroup.add(g);
-    const archM = new THREE.MeshStandardMaterial({ color: 0xeef1f4, roughness: .35, metalness: .6 }), cor = new THREE.MeshStandardMaterial({ color: 0x7a3f24, roughness: .75, metalness: .35 }), goldM = new THREE.MeshStandardMaterial({ color: 0xd9b04a, roughness: .25, metalness: .95, emissive: new THREE.Color(0.2, 0.14, 0.03) });
-    const ap = []; for (let k = 0; k <= 32; k++) { const u = k / 32 * 2 - 1; ap.push(new THREE.Vector3(u * 15, 17.2 * (1 - u * u), -2)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ap), 64, 0.55, 10), archM));   // Bogen
-    const add = (geo, m, x2, y2, z2, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x2, y2, z2); o.rotation.set(rx, ry, rz); o.castShadow = true; g.add(o); return o; };
-    const ell = (a, b, c) => new THREE.SphereGeometry(1, 20, 14).scale(a, b, c);
-    // Stier im Angriff, frontal zur Strecke: waagerechter Rumpf mit Schulterbuckel, vier Beine, tief gesenkter Kopf, goldene Hörner nach vorn
-    add(ell(3.4, 3.6, 7.2), cor, 0, 8.6, -0.6, 0.06);                                // Rumpf
-    add(ell(3.9, 4.4, 3.8), cor, 0, 10.0, 3.4, -0.2);                                // Schulter/Nacken (Buckel)
-    add(ell(3.1, 3.2, 3.4), cor, 0, 8.4, -5.6);                                      // Hinterteil
-    add(ell(2.3, 2.6, 3.0), cor, 0, 7.0, 7.6, 0.55);                                 // Kopf, gesenkt
-    add(ell(1.6, 1.5, 1.7), cor, 0, 5.2, 9.4, 0.4);                                  // Maul
-    for (const sd of [-1, 1]) {
-      const horn = new THREE.CylinderGeometry(0.12, 0.6, 4.2, 10).translate(0, 2.1, 0);
-      add(horn, goldM, sd * 1.9, 8.4, 7.8, 0.9, 0, -sd * 1.05);                     // goldene Hörner: seitlich heraus, nach vorn gebogen
-      add(new THREE.CylinderGeometry(0.85, 0.6, 6.4, 10).translate(0, -3.2, 0), cor, sd * 2.0, 6.8, 4.4, -0.22);    // Vorderbeine, nach vorn gestreckt
-      add(new THREE.CylinderGeometry(0.95, 0.6, 6.2, 10).translate(0, -3.1, 0), cor, sd * 1.9, 6.6, -5.4, 0.25);    // Hinterbeine, abstoßend
-      add(ell(0.75, 0.5, 0.95), cor, sd * 2.0, 0.4, 5.8);                            // Hufe vorn
-      add(ell(0.75, 0.5, 0.95), cor, sd * 1.9, 0.4, -6.9);                           // Hufe hinten
-    }
-    add(new THREE.CylinderGeometry(0.15, 0.3, 5.5, 6).translate(0, -2.75, 0), cor, 0, 10.2, -8.6, 0.6);                   // Schwanz
-    excl.push([x, z, 20]); }
+    // Nach Foto: facettierter Stier aus rostigem Stahl mit ausgeschnittenen Durchbrüchen, springt auf den Hinterbeinen durch einen grauen, kantigen Bogen; Hörner vergoldet
+    const cor = bauStruktur(new THREE.MeshStandardMaterial({ color: 0x7d4028, roughness: .82, metalness: .25, side: THREE.DoubleSide }), 0), goldM = new THREE.MeshStandardMaterial({ color: 0xe0a92c, roughness: .24, metalness: .9, envMapIntensity: 1.4 }), archM = bauStruktur(new THREE.MeshStandardMaterial({ color: 0xa9adaf, roughness: .7, metalness: .1 }), 0), MS = 1.08;
+    const neu = (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+    if (ACG.bulle) { const n = new Uint32Array(ACG.bulle, 0, 1)[0], Q = new Int16Array(ACG.bulle, 4, n * 3), P = new Float32Array(n * 3); for (let k = 0; k < n; k++) { P[k * 3] = -Q[k * 3 + 2] / 2000 * MS; P[k * 3 + 1] = Q[k * 3 + 1] / 2000 * MS; P[k * 3 + 2] = Q[k * 3] / 2000 * MS; } const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(P, 3)); bg.computeVertexNormals(); neu(bg, cor); }
+    { const H = []; for (const sd of [-1, 1]) { const cv = new THREE.CatmullRomCurve3([[sd * .7, 9.1, 7.5], [sd * 2.0, 9.15, 7.7], [sd * 3.1, 8.8, 8.5], [sd * 3.3, 8.5, 9.9], [sd * 2.9, 8.75, 11.2]].map(v => new THREE.Vector3(...v).multiplyScalar(MS))), K = cv.getPoints(18); for (let k = 0; k < 18; k++) { const d = K[k + 1].clone().sub(K[k]), l = d.length(), q = t => .5 * Math.pow(1 - t, .75) + .03; H.push([new THREE.CylinderGeometry(q((k + 1) / 18), q(k / 18), l * 1.04, 14, 1, true).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(...K[k].clone().add(K[k + 1]).multiplyScalar(.5).toArray()), null]); } } neu(mergeParts(H), goldM); }
+    // Bogen: gekanteter Kastenquerschnitt, unten breit, zum Scheitel schlanker, Platten mit Fugen
+    { const P = [], NB = 26, C = u => [u * 18.6, 18.6 * (1 - Math.pow(Math.abs(u), 2.2)) - .9], ring = u => { const e = 1e-3, [ax, ay] = C(u - e), [bx, by] = C(u + e), l = Math.hypot(bx - ax, by - ay), tx = (bx - ax) / l, ty = (by - ay) / l, nx = -ty, ny = tx, w = .75 + .85 * Math.pow(Math.abs(u), 1.6), t = 1.0 + .8 * Math.pow(Math.abs(u), 1.5), [cx, cy] = C(u); return [[w, t * .72], [w * .55, t], [-w * .55, t], [-w, t * .72], [-w, -t * .72], [-w * .55, -t], [w * .55, -t], [w, -t * .72]].map(([a, d]) => [cx + nx * a, cy + ny * a, d - .4]); };
+      const us = [...Array(NB + 1)].map((_, k) => { const f = k / NB * 2 - 1; return Math.sign(f) * Math.pow(Math.abs(f), .62) * 1.0; }); for (let k = 0; k < NB; k++) { const d = us[k + 1] - us[k], A = ring(us[k] + d * .012), B = ring(us[k + 1] - d * .012); for (let q = 0; q < 8; q++) { const n = (q + 1) & 7; P.push(...A[q], ...A[n], ...B[n], ...A[q], ...B[n], ...B[q]); } }
+      const K2 = []; for (let k = 0; k < NB; k++) { const A = ring(us[k]), B = ring(us[k + 1]), inn = v => { const m = [0, 1, 2].map(c => v.reduce((a, q) => a + q[c], 0) / 8); return v.map(q => q.map((w, c) => m[c] + (w - m[c]) * .965)); }, a = inn(A), b = inn(B); for (let q = 0; q < 8; q++) { const n = (q + 1) & 7; K2.push(...a[q], ...a[n], ...b[n], ...a[q], ...b[n], ...b[q]); } }
+      for (const [Q, m] of [[P, archM], [K2, lam({ color: 0x2c2e30 })]]) { const ag = new THREE.BufferGeometry(); ag.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); ag.computeVertexNormals(); m.side = THREE.DoubleSide; neu(ag, m); } }
+    window.__bullPos = [x, z, g.rotation.y];
+    excl.push([x, z, 27]); }
   /* ===== Neue Strecken 2026: handgebaute Wahrzeichen (je Strecke ein Bereich) ===== */
   /*@chn:lm{*/
   if (TRK.chn) { const O = TRK.chn, pS = inSign, gS = -inSign;   // Shanghai: Boxenseite rechts (Innenseite), Haupttribüne gegenüber
