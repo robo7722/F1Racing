@@ -47,6 +47,8 @@ Stand: 22.12.2026, 21:55 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - ⬜ Danach JEDES Wahrzeichen neu rendern, neben das Foto legen, Kritiker
 - ⬜ Interlagos: Häuser aus der Karte holen; Wüstenboden Bahrain, Jeddah, Katar
 
+- 🔧 Bodentexturen und Übergänge (Gras, Asphalt, Kies, Sand, Erde): Ränder zu hart und fleckig, natürlicher Saum fehlt. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
+
 **B. Licht und Farbe** (alles offen)
 - ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · ⬜ Nachtlicht prüfen · ⬜ Himmel und Wolken · ⬜ Bäume und Büsche
 
