@@ -14,6 +14,7 @@ for t in range(4 if K else 8):
     fill=rgb*al; g=al.copy(); acc=fill.copy(); wt=g.copy()
     for s in (2,5,12,40,120):
         f2=np.stack([np.asarray(Image.fromarray(np.clip(fill[...,j],0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(s)),float) for j in range(3)],-1); g2=np.asarray(Image.fromarray((g[...,0]*255).astype('uint8')).filter(ImageFilter.GaussianBlur(s)),float)[...,None]/255; e=(1-np.clip(wt,0,1)); n=np.where(g2>.004,f2/np.maximum(g2,.004),0); acc+=n*e*np.clip(g2*20,0,1); wt+=e*np.clip(g2*20,0,1)
-    rgb=np.where(al>.6,rgb,acc/np.maximum(wt,.01)); m=al[...,0]>.8; mi=rgb[m].mean(0); rgb=rgb*(0.55*(ziel.mean()/mi.mean())+0.45*ziel/mi)*(1 if t<4 else 1.06)
+    m=al[...,0]>.8; mi=rgb[m].mean(0); rgb=np.where(al>.85,rgb,.3*acc/np.maximum(wt,.01)+.7*mi*.88)   # Rand in der mittleren Laubfarbe: kein heller Saum
+    rgb=rgb*(0.55*(ziel.mean()/mi.mean())+0.45*ziel/mi)*(1 if t<4 else 1.06)
     x,y=(X0+(t%2)*c,Y0+(t//2)*c) if K else ((t%4)*c,(t//4)*c); F.paste(Image.fromarray(np.clip(rgb,0,255).astype('uint8')),(x,y)); M.paste(Image.fromarray((np.clip((al[...,0]-.12)/.7,0,1)*255).astype('uint8')),(x,y)); print(t,'Deckung',round(float((al[...,0]>.5).mean()),2))
 F.save('textures/baum_farbe.jpg',quality=90); M.save('textures/baum_maske.jpg',quality=88)
