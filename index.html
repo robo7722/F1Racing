@@ -1792,6 +1792,11 @@ const isTouch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoin
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
+/* Entwürfe „Grafik“ (v3.10, noch NICHT abgenommen – im Normalbetrieb ist alles aus): sichtbare Verbesserungen liegen einzeln hinter Schaltern, bis sie freigegeben sind.
+   Ansehen: Adresse ?gx=autolicht,kanten (oder ?gx=alle); in Werkzeugen GX.name = 1 vor dem Streckenbau. Übersicht und Bilder: docs/GRAFIK-LEISTUNG-2026-12.md */
+const GX = (() => { const g = {}; try { const q = new URLSearchParams(location.search).get('gx'); if (q) for (const k of q.split(',')) g[k.trim()] = 1; } catch (e) {} return g; })();
+const gx = k => !!(GX.alle || GX[k]);
+
 /* ======================= Einstellungen ======================= */
 const S = { pace60: false, rmode: 'f1', level: true, songHist: [], rone: false, histFx: true, nos: false, perfHud: false, mode: 'race', ttBest: {}, song: 0, track: 'monza', driver: 'RUS', laps: 5, grid: 10, ctrl: 'touch', diff: 'mid', autogas: false, assist: false, sound: true, music: true, invert: false, cam: 0, gfx: 'high', wx: 'dry', line: 'off', champLaps: 3, volMusic: 0.7, volCar: 0.85 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('f1rennen') || '{}')); } catch (e) {}
@@ -2346,6 +2351,14 @@ THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace('gl_Frag
 	  fogC += fogColor * ( fgL / max( max( fgL.r, max( fgL.g, fgL.b ) ), 1e-3 ) ) * fgS * 0.5; }
 	#endif
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogC, fogFactor );`);
+// Entwurf „kanten“ (v3.10, Schalter GX.kanten – ohne Schalter unverändert): Kantenglättung für Ausstanz-Texturen (Laub, Baum-Tafeln, Grasbüschel, Zaunpfosten).
+// alphaToCoverage ist an diesen Materialien seit Langem gesetzt, wirkt in three.js r160 aber nicht: jedes deckende Material setzt Alpha auf 1 (OPAQUE), der Test ist ein
+// hartes discard – die Kantenglättung (MSAA) sieht nur Dreieckskanten, jede Blatt- und Zaunkante bleibt eine Treppe. Mit dem Define GX_A2C wird die Kante auf ein Pixel
+// geschärft und ihre Teildeckung an MSAA übergeben (so macht es three.js ab r163 selbst). Kostet eine fwidth-Rechnung je Kartenpixel, keinen Durchgang, keine Textur.
+THREE.ShaderChunk.alphatest_fragment = '#ifdef USE_ALPHATEST\n\t#ifdef GX_A2C\n\tdiffuseColor.a = clamp( ( diffuseColor.a - alphaTest ) / max( fwidth( diffuseColor.a ), 0.0001 ) + 0.5, 0.0, 1.0 );\n\tif ( diffuseColor.a <= 0.0 ) discard;\n\t#else\n\tif ( diffuseColor.a < alphaTest ) discard;\n\t#endif\n#endif';
+THREE.ShaderChunk.opaque_fragment = THREE.ShaderChunk.opaque_fragment.replace('#ifdef OPAQUE', '#if defined( OPAQUE ) && ! defined( GX_A2C )');
+function gxKanten(root) { const on = gx('kanten'); (root || scene).traverse(o => { if (!o.material) return; for (const m of [].concat(o.material)) { if (!(m.alphaTest > 0) || m.transparent || !m.alphaToCoverage) continue;
+  const has = !!(m.defines && 'GX_A2C' in m.defines); if (on !== has) { m.defines = m.defines || {}; if (on) m.defines.GX_A2C = ''; else delete m.defines.GX_A2C; m.needsUpdate = true; } } }); }
 // Laub: Blätter lassen Licht durch. Die sonnenabgewandte Seite der Krone säuft nicht mehr schwarz ab (weicher Lichtübergang),
 // und im Gegenlicht leuchtet das Laub gelbgrün auf.
 function foliageMat(m) {
@@ -2432,8 +2445,12 @@ function sheenMat(m, k = 0.34) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
       #ifdef USE_FOG
       { float shF = pow( 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 ), 5.0 ); reflectedLight.indirectSpecular += fogColor * shF * ${k.toFixed(2)}; }
-      #endif`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|sheen' + k; };
+      #endif` + (gx('fahrbahn') ? `
+      #if NUM_DIR_LIGHTS > 0
+      { vec3 gxV = normalize( vViewPosition ); float gxS = pow( max( dot( reflect( - gxV, normal ), directionalLights[ 0 ].direction ), 0.0001 ), 36.0 ), gxF = pow( 1.0 - clamp( dot( normal, gxV ), 0.0, 1.0 ), 5.0 );
+        reflectedLight.directSpecular += directionalLights[ 0 ].color * gxS * ( 0.05 + 0.95 * gxF ) * 0.8; }   /* Entwurf „fahrbahn“: Glanz zur Sonne – flach gesehen spiegelt die Körnung das Sonnenlicht (die Normalenkarte lässt es funkeln); der gebackene Schatten dämpft ihn danach wie jedes direkte Licht */
+      #endif` : '')); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|sheen' + k + (gx('fahrbahn') ? '|gxF' : ''); };
   return m;
 }
 const ENVP = { tex: null, on: false };
@@ -2481,10 +2498,10 @@ const FinishShader = {
   uniforms: { tDiffuse: { value: null }, uSpeed: { value: 0 }, uVig: { value: 0.38 }, uSat: { value: 1.12 }, uCon: { value: 1.08 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uLift: { value: new THREE.Vector3(0, 0, 0) },
     uSun: { value: new THREE.Vector2(0.5, 0.5) }, uSunOn: { value: 0 }, uAspect: { value: 1 }, uSunCol: { value: new THREE.Vector3(1, .9, .7) },
     tRays: { value: null }, uRays: { value: 0 }, uSh: { value: new THREE.Vector3(0.97, 0.99, 1.04) }, uHi: { value: new THREE.Vector3(1.03, 1.0, 0.96) }, tSunVis: { value: null }, uSharp: { value: 0 }, uTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) },
-    tBloom: { value: null }, uBloom: { value: 0 }, uTime: { value: 0 }, uWarm: { value: 0 }, uFade: { value: new THREE.Vector3(0, 0, 0) }, uGrain: { value: 0.012 }, uBoost: { value: 0 }, uEra: { value: 0 }, uDrop: { value: new THREE.Vector4(0, 0, 0, 0) }, uDropA: { value: 1 } },   // uEra: Bildfilter der Klassiker (HIST_CAR.fx) · uDrop: Regentropfen auf dem Visier (x Menge, y Fahrtwind, z Laufzeit, w zurückgelegter Weg zur Seite)
+    tBloom: { value: null }, uBloom: { value: 0 }, uTime: { value: 0 }, uGxT: { value: 0 }, uWarm: { value: 0 }, uFade: { value: new THREE.Vector3(0, 0, 0) }, uGrain: { value: 0.012 }, uBoost: { value: 0 }, uEra: { value: 0 }, uDrop: { value: new THREE.Vector4(0, 0, 0, 0) }, uDropA: { value: 1 } },   // uEra: Bildfilter der Klassiker (HIST_CAR.fx) · uDrop: Regentropfen auf dem Visier (x Menge, y Fahrtwind, z Laufzeit, w zurückgelegter Weg zur Seite)
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   // Ein einziger Vollbild-Durchgang: Bloom und Lichtstrahlen dazu, Tempo-Effekte, Farbgebung je Strecke, Vignette, Filmkorn
-  fragmentShader: `uniform sampler2D tDiffuse, tRays, tSunVis, tBloom; uniform float uSpeed, uVig, uSat, uCon, uSunOn, uAspect, uRays, uSharp, uBloom, uTime, uWarm, uGrain, uBoost, uEra; uniform vec3 uTint, uLift, uSunCol, uSh, uHi, uFade; uniform vec4 uDrop; uniform float uDropA; uniform vec2 uSun, uTexel; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse, tRays, tSunVis, tBloom; uniform float uSpeed, uVig, uSat, uCon, uSunOn, uAspect, uRays, uSharp, uBloom, uTime, uGxT, uWarm, uGrain, uBoost, uEra; uniform vec3 uTint, uLift, uSunCol, uSh, uHi, uFade; uniform vec4 uDrop; uniform float uDropA; uniform vec2 uSun, uTexel; varying vec2 vUv;
     float ghost(vec2 p, float size){ vec2 d = vUv - p; d.x *= uAspect; return smoothstep(size, size * 0.55, length(d)); }
     float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     // Regentropfen auf dem Visier (Helmansicht, v2.95/2.97): je Rasterzelle höchstens ein Tropfen mit eigenem Lebenslauf (entsteht, vergeht). Der Fahrtwind treibt die
@@ -2574,6 +2591,7 @@ const FinishShader = {
       col *= vec3(1.0 + uWarm * 0.07, 1.0 + uWarm * 0.01, 1.0 - uWarm * 0.08);
       float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
       col = mix(vec3(l), col, uSat);
+      if (uGxT > 0.5) col = 0.18 * pow(max(col, vec3(0.0001)) / 0.18, vec3(uCon)); else   /* Entwurf „tiefen“: Kontrast als Potenz um Mittelgrau – gleiche Mitten, aber dunkle Werte werden nicht mehr auf Schwarz abgeschnitten */
       col = max((col - 0.18) * uCon + 0.18, 0.0);
       col = col * uTint + uLift;
       float ll = dot(col, vec3(0.2126, 0.7152, 0.0722));
@@ -2721,6 +2739,7 @@ const seeThru = mt => !!mt && (mt.depthWrite === false || mt.colorWrite === fals
 let _seeN = 0;
 function carPass(cam, part) {
   const g = pl.mesh.g, gl = renderer.getContext();
+  { const al = gx('autolicht'); if (al !== carPass.al) { carPass.al = al; for (const l of [hemi, sun, flood, ENVP.probe]) for (const e of [SPLIT_L, SEE_L]) al ? l.layers.enable(e) : l.layers.disable(e); } }   /* Entwurf „autolicht“: Sonne, Himmelslicht, Flutlicht und Lichtsonde wirken auch im Auto-Durchgang (Helm-/TV-Kamera) – bisher bekam das eigene Auto dort nur die Umgebungsspiegelung (flache weiße Handschuhe, schwarze Wanne, kein Glanzlicht) */
   if (part === 1) { _seeN = 0; g.traverse(o => { if (o.userData.shpOnly) return; const m = o.material;   /* shpOnly: nur Schattenkarte (Klassiker) */ if (!m) { o.layers.enable(SPLIT_L); return; } if (Array.isArray(m)) m.forEach(fspMat); else fspMat(m);
     if (seeThru(Array.isArray(m) ? m[0] : m)) { o.layers.disable(SPLIT_L); o.layers.enable(SEE_L); if (o.visible) _seeN++; } else { o.layers.enable(SPLIT_L); o.layers.disable(SEE_L); } }); }
   else if (!_seeN) return;
@@ -2945,6 +2964,7 @@ function applyAtmo() {
   scene.fog = new THREE.Fog(TH.fog, TH.fogNear, TH.fogFar);
   hemi.color.setHex(TH.hemi[0]); hemi.groundColor.setHex(TH.hemi[1]); hemi.intensity = TH.hemi[2];
   sun.color.setHex(TH.lightCol ?? TH.sunCol); sun.intensity = TH.sunI;
+  { const gs = gx('sonne') && !TH.night && TH.sunI > 1.5; if (gs) sun.intensity = TH.sunI * 1.65; ENVP.probe.intensity = gs ? 0.92 : 1.5; }   /* Entwurf „sonne“: am Tag mehr Licht von der Sonne, weniger vom Himmel – Schatten bei rund einem Drittel der Sonnenhelligkeit statt der Hälfte (wie draußen), Gesamthelligkeit in der Sonne etwa gleich */
   flood.intensity = TH.flood;
   sun.castShadow = TH.flood === 0; flood.castShadow = TH.flood > 0; flood.visible = TH.flood > 0;   /* Licht mit Stärke 0 nicht mitrechnen (sonst wertet jeder Pixel ein zweites Sonnenlicht aus) */
   renderer.toneMappingExposure = TH.exposure;
@@ -3260,9 +3280,12 @@ function buildEnv(groundCol) {
   if (TH && TH.envSky) mk(new THREE.SphereGeometry(90, 20, 10), new THREE.Color(...TH.envSky), 0);   /* Regen am Tag: gleichmäßig graue Wolkendecke als Lichtquelle */
   mk(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), gc.clone().lerp(new THREE.Color(0x30332e), 0.35), -3);   // Umland (leicht entsättigt: flach gesehenes Gras ist nie knallgrün)
   // Das Auto steht immer auf Asphalt: direkt unter und neben ihm spiegelt sich grauer Belag statt Wiese (sonst wirken Lack und Unterboden grünlich)
-  mk(new THREE.CircleGeometry(11, 40).rotateX(-Math.PI / 2), night ? 0x0b0b0e : 0x39393c, -2.98);
+  mk(new THREE.CircleGeometry(gx('umgebung') && !night ? 16 : 11, 40).rotateX(-Math.PI / 2), night ? 0x0b0b0e : gx('umgebung') && !(TH && TH.envSky) ? 0x6e6f73 : 0x39393c, -2.98);   /* Entwurf „umgebung“: sonnenbeschienener Asphalt ist deutlich heller als 0x39 – Unterseiten von Flügeln, Reifen und Carbon spiegelten fast Schwarz */
   // Horizont: dunkles Band aus Bäumen/Bebauung statt einer harten Kante zwischen Boden und Himmel
   mk(new THREE.CylinderGeometry(60, 60, 9, 40, 1, true), night ? 0x08090c : TH && TH.trees === 'forest' ? 0x1b2614 : gc.clone().multiplyScalar(0.45).lerp(new THREE.Color(0x2a2c30), 0.5), 0.5);
+  if (gx('umgebung') && !night && !(TH && TH.envSky)) { const sd = new THREE.Vector3(...TH.sunDir).setY(0).normalize(), ang = Math.atan2(sd.x, sd.z), forest = TH.trees === 'forest';   /* Entwurf „umgebung“: Horizont mit Sonnenseite (die der Sonne zugewandten Bäume/Tribünen sind hell) und ein heller Streifen für Banden und Leitplanken */
+    const lit = mk(new THREE.CylinderGeometry(59.5, 59.5, 9, 24, 1, true, ang + Math.PI * 0.5, Math.PI), forest ? 0x4a5e2c : gc.clone().multiplyScalar(0.8).lerp(new THREE.Color(0x77787a), 0.5), 0.5); lit.rotation.y = 0;   /* Halbzylinder gegenüber der Sonne: von ihr beschienen */
+    mk(new THREE.CylinderGeometry(59, 59, 1.3, 40, 1, true), 0x9c9d9f, -2.3); }
   if (TH && TH.vegas) for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, c = new THREE.Color([0xff2bd6, 0x00e5ff, 0xffd400, 0x7c3aed, 0xff6a00][k % 5]).multiplyScalar(1.1), m = mk(new THREE.PlaneGeometry(8, 3 + (k % 3) * 2), c, 0); m.position.set(Math.cos(a) * 30, 2 + (k % 4) * 2.5, Math.sin(a) * 30); m.lookAt(0, 3, 0); }
   // Nachtrennen: Flutlichtbänke rund um die Strecke – sonst spiegelt der Lack nur schwarzen Himmel und das Auto wirkt wie eine Silhouette
   if (night) for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, m = mk(new THREE.PlaneGeometry(7, 2.2), new THREE.Color(5.5, 5.2, 4.7), 0); m.position.set(Math.cos(a) * 34, 15 + (k % 2) * 5, Math.sin(a) * 34); m.lookAt(0, 0, 0); }
@@ -5372,13 +5395,14 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
           if (uStyle > 0.5) diffuseColor.rgb = clamp(1.0 - (1.0 - diffuseColor.rgb) * (hiA ? 1.3 : 2.2), 0.0, 1.0);   // Falten/Schattierung der Vorlage kräftiger; Ärmel nur leicht: dort sind es bei 2 mm je Bildpunkt nur weiche Flecken (wirkten unscharf)
           gRough = mix(0.86, 0.8, clamp(knit, 0.0, 1.0));
         }
-        diffuseColor.rgb *= c; if (uStyle > 0.5) gEm = diffuseColor.rgb * (glove ? 0.32 : vReg > 0.5 && vReg < 1.5 ? 0.4 : 0.05); }`)   /* F1/F2: Aufhellung im Schatten (Streulicht im Cockpit) – im Gegenlicht sah man sonst nur schwarze Handrücken; Hände und Arme liegen in der Wanne im Schatten der Cockpitwand (wirkten in der Helmkamera schwarz) → Handschuhe 32 %, Arme 40 % */
+        diffuseColor.rgb *= c; if (uStyle > 0.5) gEm = diffuseColor.rgb * (glove ? ${gx('autolicht') ? '0.07' : '0.32'} : vReg > 0.5 && vReg < 1.5 ? ${gx('autolicht') ? '0.09' : '0.4'} : 0.05); }`)   /* F1/F2: Aufhellung im Schatten (Streulicht im Cockpit) – im Gegenlicht sah man sonst nur schwarze Handrücken; Hände und Arme liegen in der Wanne im Schatten der Cockpitwand (wirkten in der Helmkamera schwarz) → Handschuhe 32 %, Arme 40 % */
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = gRough;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += gEm;')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = gMetal;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;'); };
-  m.customProgramCacheKey = () => 'kartFahrer11';
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;');
+      if (gx('autolicht')) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { reflectedLight.directDiffuse *= 0.36; reflectedLight.directSpecular *= 0.36; reflectedLight.indirectDiffuse *= 0.75; }');   /* Entwurf „autolicht“: Arme und Hände sitzen in der Wanne im Halbschatten von Cockpitwand und Halo – ohne diese Dämpfung überstrahlen weiße Handschuhe in der Sonne (kein Selbstschatten im Auto-Durchgang) */ };
+  m.customProgramCacheKey = () => 'kartFahrer11' + (gx('autolicht') ? 'L' : '');
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
@@ -11142,6 +11166,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   WX.bid = -1; if (WX.on) applyWeather(WX.cur, true);   /* Regen: Stimmung, nasse Materialien, Lichtkarte für diese Strecke – VOR den Fernbaum-Bildern, die mit dem Licht der Szene gebacken werden */
   else { WX.bid = BID; if (WX.ssr) { WX.ssr = false; buildComposer(); resize(); } }   /* trocken: nur den Tiefenpuffer der Spiegelung wieder abgeben, falls das letzte Rennen nass war */
   try { treeSprites(); } catch (e) { console.warn('treeSprites', e); } TREESPR = null;
+  gxKanten(trackGroup);   /* Entwurf „kanten“: nur mit GX.kanten */
   trackGroup.traverse(o => { if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m.normalMap && m.normalMap.anisotropy > 4) { m.normalMap.anisotropy = 4; if (m.normalMap.image) m.normalMap.needsUpdate = true; } });   /* Reliefkarten: feine Struktur mittelt sich in der Ferne ohnehin aus – 4-fach reicht */
   buildEvict(trackGroup); for (const e of EVICT) e.m.userData.evRef = e;
   // feste Objekte (Bäume, Felsen, Absperrungen, Gebäude …): Positionen nur einmal beim Laden berechnen, nicht mehr in jedem Bild
@@ -12669,6 +12694,22 @@ function step(dt) {
   sortOrder();
   if (window.__trace) window.__trace(cars, pl, raceTime);
   if (pl.finished && !resultsShown && raceTime > resultsAt) showResults();
+}
+// Entwurf „kontakt“ (v3.10, Schalter GX.kontakt): weicher Kontaktschatten unter jedem Auto – ein einziger Zeichenaufruf für das ganze Feld (Instanzen), keine Textur.
+// Der Echtzeitschatten setzt wegen seines Versatzes erst ~10 cm über dem Boden an und fehlt im Baumschatten, nachts und im Regen ganz: die Autos „schweben“.
+// Der Fleck ist die Verdeckung des Himmelslichts unter dem Wagenboden (dunkler Kern unter dem Auto, weicher Auslauf), unabhängig vom Sonnenstand.
+const GXK = { m: null, n: 0, o: new THREE.Object3D(), up: new THREE.Vector3() };
+function gxKontaktTick() {
+  const on = gx('kontakt') && running && cars.length > 0; if (!on) { if (GXK.m) GXK.m.visible = false; return; }
+  if (!GXK.m) { const geo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+    const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: { uStr: { value: 0.62 } },
+      vertexShader: 'varying vec2 vP; varying float vD; void main(){ vP = uv * 2.0 - 1.0; vec4 mv = modelViewMatrix * instanceMatrix * vec4( position, 1.0 ); vD = - mv.z; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform float uStr; varying vec2 vP; varying float vD; void main(){ vec2 q = abs( vP ) - vec2( 0.50, 0.66 ); float d = length( max( q, 0.0 ) ); float a = 1.0 - smoothstep( 0.0, 0.46, d ); a *= a; float kern = 1.0 - smoothstep( 0.25, 0.95, abs( vP.x ) ); gl_FragColor = vec4( 0.0, 0.0, 0.0, a * uStr * ( 0.5 + 0.5 * kern ) * ( 1.0 - smoothstep( 110.0, 190.0, vD ) ) ); }' });
+    GXK.m = new THREE.InstancedMesh(geo, mat, 32); GXK.m.frustumCulled = false; GXK.m.renderOrder = 0.7; GXK.m.matrixAutoUpdate = false; scene.add(GXK.m); }
+  const M = GXK.m, o = GXK.o; let n = 0;
+  for (const c of cars) { const g = c.mesh && c.mesh.g; if (!g || !g.visible || n >= 32) continue; const hb = c.hb || { hw: 1, zf: 2.8, zr: -2.8 };   /* Größe aus dem Trefferkasten des Autos (Kart, F2, F1, Klassiker, Roadster) */
+    o.position.copy(g.position); o.rotation.copy(g.rotation); o.scale.set(hb.hw * 3.1, 1, (hb.zf - hb.zr) * 1.28); o.updateMatrix(); GXK.up.set(0, 0.03, (hb.zf + hb.zr) / 2).applyQuaternion(o.quaternion); o.matrix.elements[12] += GXK.up.x; o.matrix.elements[13] += GXK.up.y; o.matrix.elements[14] += GXK.up.z; M.setMatrixAt(n++, o.matrix); }
+  M.count = n; M.instanceMatrix.needsUpdate = true; M.visible = n > 0;
 }
 function updateMeshes(dt) {
   for (const c of cars) {
@@ -14210,6 +14251,7 @@ function tick(now, forced) {
     return; }
   if (running && !paused) { const n = dt > 0.025 ? 2 : 1; for (let k = 0; k < n; k++) step(dt / n); }
   if (!running || !paused) updateMeshes(running && !paused ? dt : 0);
+  gxKontaktTick();   /* Entwurf „kontakt“: nur mit GX.kontakt */
   pollPad(dt); updateCamera(dt); kartDispTick(dt);
   if (window.__camFix) { const f = window.__camFix; camera.position.set(...f.p); camera.lookAt(...f.t); camera.updateMatrixWorld(); }   // Testansicht (vor der Detailstufen-Wahl, damit sie zur Ansicht passt)
   lodTick(dt); wakeTick(dt); drawWheel(dt); if (running) updateLine(dt); updateHUD(dt); sphereTick(dt); vegasTick(dt); updateAudio(pl.thr || 0); musicTick();
@@ -14220,7 +14262,7 @@ function tick(now, forced) {
       if (d.x > 0) { let amb = 1; if (TH.night) { amb = WX.lamps.length ? 0 : 0.6; for (const l of WX.lamps) { const dx = l[3] - pl.x, dz = l[4] - pl.z, q = dx * dx + dz * dz; if (q < 1600) amb = Math.max(amb, 1 - Math.sqrt(q) / 40); } amb *= 0.3; }   /* Zusatzglanz der Tropfen: nachts nur, wo Flutlicht hinfällt (Lichtfleck je Mast, 40 m), und schwächer als am Tag */
         fu.uDropA.value += (amb - fu.uDropA.value) * Math.min(1, dt * 5); }
       if (d.x > 0 && !paused) { d.z = (d.z + dt * (1 + d.y * 2.6)) % 3600; d.w = (d.w + dt * Math.pow(d.y, 1.4) * 1.3) % 512; } }   /* w: Weg zur Seite in Bildhöhen – bei 100 km/h ~0,25 je Sekunde, bei 200 km/h ~0,8, bei 300 km/h ~1,3 (in unter einer Sekunde quer über die Visierhälfte); Umlauf bei 512, damit die Rechengenauigkeit im Shader auch nach Stunden reicht */
-    fu.uTime.value = now / 1000; fu.uBoost.value = running && !paused ? (pl.boostFx || 0) : 0; fu.uEra.value = running && pl.mesh && pl.mesh.H && S.histFx !== false ? pl.mesh.H.fx : 0;   // Klassiker: Bildfilter der Epoche
+    fu.uTime.value = now / 1000; fu.uGxT.value = gx('tiefen') ? 1 : 0; fu.uBoost.value = running && !paused ? (pl.boostFx || 0) : 0; fu.uEra.value = running && pl.mesh && pl.mesh.H && S.histFx !== false ? pl.mesh.H.fx : 0;   // Klassiker: Bildfilter der Epoche
     if (bloomPass) bloomPass.strength = (TH.look?.bloom ?? .5) + (pl.boostFx || 0) * 0.3; fu.uSat.value = (TH.look?.sat ?? 1.1) * TONE.sat * (1 - (pl.boostFx || 0) * 0.4); fu.uVig.value = (TH.look?.vig ?? .38) + clamp((pl.v - 65) / 30, 0, 1) * 0.32 + (pl.boostFx || 0) * 0.6;
     _sv.copy(skyMat.uniforms.sunDir.value).multiplyScalar(1000).add(camera.position).project(camera);
     camera.getWorldDirection(_cd);
@@ -14273,7 +14315,7 @@ window.__bench = (n = 30) => { const gl = renderer.getContext(), px = new Uint8A
 window.__view = (s, lat, h, s2, lat2, h2) => { const a = window.__tAt(s, lat), b = window.__tAt(s2, lat2); window.__camFix = { p: [a[0], a[1] + h, a[2]], t: [b[0], b[1] + h2, b[2]] }; };
 window.__shot = async () => { window.__frame(3); await W8(1200); window.__frame(3); };
 window.__gY = (x, z) => [+groundY(x, z).toFixed(2), !!(MC_SEA && MC_SEA(x, z)), +placeY(x, z).toFixed(2)];
-window.__fx = () => ({ composer, bloomPass, raysPass, finishPass, renderer, scene, BAKE }); window.__hands = () => ({ THREE, makeArms, poseArm, SW, roadSteeringWheel, hemi, sun });   /* Test: Hände isoliert ansehen */
+window.__fx = () => ({ composer, bloomPass, raysPass, finishPass, renderer, scene, BAKE }); window.__gx = GX; window.__gxApply = () => { applyAtmo(); buildEnv(TH.night ? 0x141218 : TH.ground === 'grass' ? 0x44582c : 0x8a7658); gxKanten(scene); scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); gxKontaktTick(); };   /* Entwürfe (GX) im laufenden Rennen umschalten: Licht, Spiegelumgebung und Materialien neu einrichten – für Vorher/Nachher-Bilder derselben Szene */ window.__hands = () => ({ THREE, makeArms, poseArm, SW, roadSteeringWheel, hemi, sun });   /* Test: Hände isoliert ansehen */
 window.__ri = () => { const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, geo: renderer.info.memory.geometries, tex: renderer.info.memory.textures, prog: renderer.info.programs.length, pr: renderer.getPixelRatio() }; }; window.__frame = (k = 3, ms = 40) => { let t = performance.now(); for (let i = 0; i < k; i++) tick(t += ms, true); last = performance.now(); };   /* Test: Bilder auch bei verstecktem Fenster zeichnen */
 window.__wAt = s2 => { const i = Math.floor(modL(s2) / DS) % N; return { hw: HW[i], wl: WL[i], wr: WR[i], k: KS[i] }; }; window.__tAt = (s2, lat = 0) => { const q = trackAt(s2, lat), e = FLAT ? 0 : ELEV[q.i] || 0; return [q.x, e, q.z, q.h]; };
 // Testhilfe: alle Objekte mit Bodenkontakt prüfen – liegt ein Bodenpunkt innerhalb der Absperrung (Fahrbahn/Auslauf), clippt das Objekt.
