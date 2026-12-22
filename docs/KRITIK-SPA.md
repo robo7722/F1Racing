@@ -20,7 +20,7 @@ Stand 22:16: neues Bild angesehen: geschlossener Wald, gegliederte Hallen, grün
 Bestanden: Gebäude/Boxen, Banden/Zäune, Licht/Himmel. Durchgefallen: Wahrzeichen, Tribünen, Boden, Landschaft.
 - [~] A1 (allg, Umrisse begradigt, Asphalt neutraler, ansehen) Asphalt und Gras in amöbenartigen Zungen, keine klaren gebauten Umrisse
 - [~] A2 gezackter Grasrand am Boxengebäude (geglättet, ansehen)
-- [ ] A3 Eau Rouge: Streifen enden abrupt, beiger Fleck; grüne Fläche fehlt
+- [~] A3 (gebaut nach Luftbild: links in der Senke, rechts bergauf, spitz auslaufend, grünes Band; ansehen) Eau Rouge: Streifen enden abrupt, beiger Fleck; grüne Fläche fehlt
 - [x] A4 Tribüne aus der Nähe geprüft (22:24): Keil = Laufgang mit Geländer, sitzt auf dem Boden, kein Fehler
 - [~] A5 (gebaut: mehr Bäume nach Waldanteil, weicher Saum) Hänge noch zu locker bewaldet, harte Grenze Waldboden/Wiese
 - [~] B6 (allg, gebaut: Bahnen, Fugen, Flicken) große graue Flächen ohne Fahrspuren, Fugen, Markierungen
