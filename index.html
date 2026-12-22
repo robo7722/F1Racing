@@ -11637,6 +11637,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       if (belt) { const B2 = TRK.cityBelt; cxp = B2[0] + Math.random() * (B2[1] - B2[0]); czp = B2[2] + Math.random() * (B2[3] - B2[2]); }
       const hug = TRK.cityMinD && !cbd && Math.random() < 0.5;   // Stadtkurs: Häuser reihen sich direkt hinter den Leitplanken
       if (hug) { const ii = Math.floor(Math.random() * N), sd = Math.random() < .5 ? -1 : 1, q = trackAt(ii * DS, sd * (wallAt(ii, sd) + 16 + Math.pow(Math.random(), 1.5) * 110)); cxp = q.x; czp = q.z; }
+      if (UK && (cxp > minX - 400 && cxp < maxX + 400 && czp > minZ - 400 && czp < maxZ + 400 || TRK === TRACKS.zan && (czp < 300 || cxp > 700))) continue;   /* wo die Karte alle Häuser kennt, keine Zufallsbauten; in den Dünen von Zandvoort stehen gar keine */
       if (TRK.mc && demH(cxp, czp) > 300) continue;   /* Monaco: Häuser nur bis ~300 m Höhe, darüber Macchia und Fels */
       const [d] = nearestDist(cxp, czp); if (d < (TRK.cityMinD ?? (TRK.city ? (cbd || belt ? 150 : 320) : 90)) || inMarina(cxp, czp)) continue;
       if (excl.some(e => (cxp - e[0]) ** 2 + (czp - e[1]) ** 2 < (e[2] + 30) ** 2)) continue;
