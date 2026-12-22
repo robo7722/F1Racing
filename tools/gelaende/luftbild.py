@@ -1,4 +1,4 @@
-# luftbild.py strecke x z halbe_breite [zoom]: Esri-Luftbild in Spielkoordinaten mit 20-m-Raster und Streckenlinie (nur zum Vermessen, nicht fürs Spiel)
+# luftbild.py strecke x z halbe_breite [zoom]: Esri-Luftbild in Spielkoordinaten mit 20-m-Raster und Streckenlinie und, falls vorhanden, den Tribünen aus dem Spiel (nur zum Vermessen, nicht fürs Spiel). ZIEL=<datei> setzt den Ausgabenamen
 import sys,os,math,json,io,urllib.request,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
@@ -20,4 +20,8 @@ with ThreadPoolExecutor(6) as ex:
 W=W.crop((int(a[0]-x0*256),int(a[1]-y0*256),int(b[0]-x0*256),int(b[1]-y0*256))).resize((1400,1400),Image.LANCZOS); d=ImageDraw.Draw(W); f=lambda x,y:((x-X+R)/2/R*1400,(y-Z+R)/2/R*1400)
 for g in range(int((X-R)//20)*20,int(X+R)+1,20): d.line([f(g,Z-R),f(g,Z+R)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((f(g,0)[0]+2,2),str(g),fill='yellow')
 for g in range(int((Z-R)//20)*20,int(Z+R)+1,20): d.line([f(X-R,g),f(X+R,g)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((2,f(0,g)[1]+2),str(g),fill='yellow')
-d.line([f(*p) for p in G],fill='red',width=2); W.save('../teil.jpg')
+d.line([f(*p) for p in G],fill='red',width=2)
+if os.path.exists(f'st_{k}.json') and os.path.getsize(f'st_{k}.json')>5:   # Tribünen aus dem Spiel (qc/grundrisse.js): Vorderkante gelb, Umriss magenta, Nummer
+    for i,(x,y,r,l,t) in enumerate(json.load(open(f'st_{k}.json'))):
+        c,s=math.cos(r),math.sin(r); q=[f(x+u*c+v*s,y-u*s+v*c) for u,v in ((0,-l/2),(0,l/2),(t,l/2),(t,-l/2))]; d.line(q+[q[0]],fill=(255,0,255),width=2); d.line(q[:2],fill=(255,230,0),width=4); d.text(((q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2),str(i),fill='cyan')
+W.save(os.environ.get('ZIEL','../teil.jpg'))
