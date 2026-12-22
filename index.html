@@ -2171,7 +2171,7 @@ const THEMES = {
     trees: 'forest', conifer: .25, treeMul: .9, treeMinD: 8, treeBand: 140, treeExt: 500, kerb: [0xd42a1e, 0xf4f4f4], belt: ['#d80621', '#f2f2f2'], flare: .8,
     look: { sh: [0.92, 1.0, 1.09], hi: [1.02, 1.04, 0.98], sat: 1.07, con: 1.06, vig: .28, tint: [.98, 1.02, 1.03], lift: [0, .004, .006], bloom: .32, thr: .95, rad: .4, warm: -.08, fade: [0, .003, .008], grain: .012 } },
   mel: { asph: 'mel', phys: { turb: 2.6, ray: 1.0, mie: .004, g: .8, gain: .5 }, sky: [0x2a6cc8, 0x8fc0ec, 0xe0ecf6], fog: 0xc9d8e6, fogNear: 450, fogFar: 6500, camFar: 9000, sunDir: [-0.45, 0.48, -0.6], sunCol: 0xfff1dc, sunI: 3.4, clouds: [0.55, 0.5, 0.85, 0], cloudCol: 0xf4f6fa,
-    hemi: [0xcfe0f5, 0x4a5a30, 0.38], flood: 0, exposure: 0.95, ground: 'grass', groundTint: 0xe6d8a2, dryGrass: true, wall: 9, runoff: 16, lakePalms: true, wallH: 1.1, wallKind: 'concrete', runoffKind: 'gravel',
+    hemi: [0xcfe0f5, 0x4a5a30, 0.38], flood: 0, exposure: 0.95, ground: 'grass', groundTint: 0xe6dcb4, dryGrass: .45, wall: 9, runoff: 16, lakePalms: true, wallH: 1.1, wallKind: 'concrete', runoffKind: 'gravel',
     ads: ['MELBOURNE', 'ALBERT PARK', 'AUSTRALIAN GP', 'VICTORIA', 'LAKESIDE', 'SOUTHBANK', 'DOWN UNDER'], adCols: ['#00843d', '#ffcd00', '#ffffff', '#0b3a8a', '#111111', '#c8102e'],
     trees: 'forest', conifer: .12, city: true, kerb: [0xd42a1e, 0xf4f4f4], belt: ['#00843d', '#ffcd00'], flare: .8,
     look: { sh: [0.96, 0.99, 1.07], hi: [1.09, 1.05, 0.88], sat: 1.09, con: 1.13, vig: .26, tint: [1.03, 1.01, .94], lift: [0, 0, 0], bloom: .32, thr: .95, rad: .4, warm: .14, fade: [.004, .004, 0], grain: .011 } },
@@ -2256,7 +2256,7 @@ const THEMES = {
   /*}@bcn:theme*/
   /*@hun:theme{*/
   hun: { asph: 'hun', phys: { turb: 4.0, ray: 1.05, mie: .0048, g: .8, gain: .55 }, sky: [0x3270c0, 0x94bce0, 0xe6e8e4], fog: 0xd2d6d2, fogNear: 450, fogFar: 5200, camFar: 9000, sunDir: [-0.42, 0.66, 0.42], sunCol: 0xfff0d0, sunI: 3.6, clouds: [0.25, 0.5, 0.9, 0], cloudCol: 0xf8f6f2,   /* heißer, dunstiger Sommernachmittag in der Pester Ebene: Sonne im Südwesten, kaum Wolken */
-    hemi: [0xdce4ee, 0x6a6040, 0.4], flood: 0, exposure: 0.97, ground: 'grass', groundTint: 0xeee6b8, dryGrass: true, wall: 12, runoff: 18, wallH: 1.0, wallKind: 'armco', runoffKind: 'gravel',
+    hemi: [0xdce4ee, 0x6a6040, 0.4], flood: 0, exposure: 0.97, ground: 'grass', groundTint: 0xeae6c2, dryGrass: .35, wall: 12, runoff: 18, wallH: 1.0, wallKind: 'armco', runoffKind: 'gravel',
     ads: ['HUNGARORING', 'MOGYORÓD', 'MAGYAR NAGYDÍJ', 'BUDAPEST', 'PEST MEGYE', 'BALATON', 'DUNA', 'GÖDÖLLŐ'], adCols: ['#ce2939', '#ffffff', '#477050', '#111111', '#f2c200', '#0b3a8a'],
     trees: 'forest', conifer: .14, treeMul: .55, treeMinD: 22, treeBand: 240, treeExt: 1100, kerb: [0xd42a1e, 0xf4f4f4], belt: ['#ce2939', '#477050'], flare: .9,
     look: { sh: [0.96, 0.97, 1.05], hi: [1.1, 1.04, 0.88], sat: 1.06, con: 1.06, vig: .3, tint: [1.04, 1.01, .94], lift: [.008, .006, .002], bloom: .36, thr: .94, rad: .42, warm: .32, fade: [.01, .008, .002], grain: .013 } },
@@ -2270,21 +2270,21 @@ const THEMES = {
   /*}@zan:theme*/
   /*@mad:theme{*/
   mad: { elevScale: 0.4, runoffCol: 0xc41f1a, asph: 'mad', phys: { turb: 2.3, ray: 1.02, mie: .0034, g: .8, gain: .56 }, sky: [0x1d60c0, 0x72acea, 0xd2e0ee], fog: 0xccd5dd, fogNear: 520, fogFar: 5600, camFar: 9000, sunDir: [-0.32, 0.72, 0.5], sunCol: 0xfff0d6, sunI: 3.6, clouds: [0.24, 0.5, 0.8, 0], cloudCol: 0xfbfbfa,
-    hemi: [0xd2e2f6, 0x84714a, 0.42], flood: 0, exposure: 0.98, ground: 'grass', groundTint: 0xe8c47c, dryGrass: true, wall: 9, runoff: 10, wallH: 1.1, wallKind: 'concrete', runoffKind: 'paved',
+    hemi: [0xd2e2f6, 0x84714a, 0.42], flood: 0, exposure: 0.98, ground: 'grass', groundTint: 0xddd3b4, dryGrass: .75, wall: 9, runoff: 10, wallH: 1.1, wallKind: 'concrete', runoffKind: 'paved',
     ads: ['MADRID', 'MADRING', 'GRAN PREMIO DE ESPAÑA', 'IFEMA', 'VALDEBEBAS', 'LA MONUMENTAL', 'CASTILLA', 'ESPAÑA'], adCols: ['#c8102e', '#f2c200', '#ffffff', '#0b2f6b', '#111111', '#e8590c'],
     trees: 'forest', conifer: .5, treeMul: .28, treeMinD: 14, treeBand: 150, treeExt: 800, city: true, kerb: [0xd42a1e, 0xf4f4f4], belt: ['#c8102e', '#f2c200'], flare: .85,
     look: { sh: [0.90, 0.96, 1.10], hi: [1.08, 1.03, 0.90], sat: 1.05, con: 1.11, vig: .3, tint: [1.012, 1.0, 0.965], lift: [.004, .003, .004], bloom: .38, thr: .93, rad: .42, warm: .13, fade: [.007, .005, .002], grain: .012 } },
   /*}@mad:theme*/
   /*@baku:theme{*/
   baku: { asph: 'baku', phys: { turb: 3.2, ray: 1.1, mie: .006, g: .78, gain: .45 }, sky: [0x3a74b6, 0x9fbfda, 0xe6d9bf], fog: 0xd6ccb8, fogNear: 420, fogFar: 6200, camFar: 9000, sunDir: [-0.62, 0.34, 0.5], sunCol: 0xffd8a0, sunI: 3.1, clouds: [0.3, 0.55, 0.9, 0], cloudCol: 0xf3ebdc,
-    hemi: [0xc8d6e6, 0x6a6048, 0.42], flood: 0, exposure: 0.98, ground: 'grass', dryGrass: true, groundTint: 0xd8cca0, wall: 8, runoff: 7, wallH: 1.2, wallKind: 'concrete', runoffKind: 'asphalt', city: true,
+    hemi: [0xc8d6e6, 0x6a6048, 0.42], flood: 0, exposure: 0.98, ground: 'grass', dryGrass: .4, groundTint: 0xd8d0ae, wall: 8, runoff: 7, wallH: 1.2, wallKind: 'concrete', runoffKind: 'asphalt', city: true,
     ads: ['BAKU', 'AZERBAIJAN', 'CASPIAN SEA', 'LAND OF FIRE', 'BOULEVARD', 'ICHERISHEHER', 'FLAME TOWERS'], adCols: ['#0092bc', '#ed2939', '#3f9c35', '#ffffff', '#111111', '#f2c200'],
     trees: 'forest', conifer: .1, kerb: [0xd42a1e, 0xf4f4f4], belt: ['#0092bc', '#ed2939'], flare: .9,
     look: { sh: [0.95, 0.98, 1.06], hi: [1.1, 1.03, 0.86], sat: 1.06, con: 1.12, vig: .3, tint: [1.04, 1.0, .93], lift: [.004, .002, 0], bloom: .3, thr: .92, rad: .42, warm: .2, fade: [.006, .005, .002], grain: .012 } },
   /*}@baku:theme*/
   /*@cota:theme{*/
   cota: { asph: 'cota', phys: { turb: 2.5, ray: 1.0, mie: .0038, g: .8, gain: .55 }, sky: [0x2264c4, 0x84bdee, 0xe2eef6], fog: 0xcfdbe4, fogNear: 700, fogFar: 7500, camFar: 9500, sunDir: [-0.42, 0.68, 0.58], sunCol: 0xfff2dc, sunI: 3.5, clouds: [0.35, 0.5, 0.85, 0], cloudCol: 0xfbfcfe,   /* Texas im Oktober, früher Nachmittag: Sonne im Südwesten, trockene klare Luft, wenige Wolken */
-    hemi: [0xd2e2f4, 0x6a6040, 0.4], flood: 0, exposure: 0.96, ground: 'grass', groundTint: 0xdccb8e, dryGrass: true, wall: 12, runoff: 22, wallH: 1.1, wallKind: 'concrete', runoffKind: 'paved',
+    hemi: [0xd2e2f4, 0x6a6040, 0.4], flood: 0, exposure: 0.96, ground: 'grass', groundTint: 0xdcd2ac, dryGrass: .45, wall: 12, runoff: 22, wallH: 1.1, wallKind: 'concrete', runoffKind: 'paved',
     ads: ['AUSTIN', 'TEXAS', 'CIRCUIT OF THE AMERICAS', 'BIG RED', 'LONE STAR', 'HILL COUNTRY', 'US GRAND PRIX'], adCols: ['#002868', '#bf0a30', '#ffffff', '#111111', '#c8102e', '#f2c200'],
     trees: 'forest', conifer: .22, treeMul: .32, treeMinD: 30, treeBand: 260, treeExt: 1300, openInfield: true, kerb: [0xd42a1e, 0xf4f4f4], belt: ['#002868', '#bf0a30'], flare: .85,
     look: { sh: [0.95, 0.97, 1.06], hi: [1.1, 1.04, 0.9], sat: 1.06, con: 1.1, vig: .28, tint: [1.03, 1.0, .95], lift: [.006, .004, 0], bloom: .32, thr: .95, rad: .4, warm: .24, fade: [.008, .006, 0], grain: .012 } },   /* trockenes, warmes Hügelland: goldene Lichter, leicht ausgeblichene Tiefen */
@@ -2408,7 +2408,7 @@ function rubberMat(m, k = 0.3) {
   return m;
 }
 // Gras und Kies: großflächige Farbunterschiede (frische/trockene Stellen, 7–28 m groß) aus Rauschen über die Weltkoordinaten – bricht das sichtbare Kacheln der Textur
-function groundVar(m, k = 1) {
+function groundVar(m, k = 1, tr = 0) {   /* tr: Anteil trockener, strohiger Stellen (15–90 m groß, in Weltkoordinaten – in die Kachel gebrannt ergab es ein Karomuster) */
   const prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
     sh.vertexShader = `varying vec2 vGW;
@@ -2422,8 +2422,8 @@ function groundVar(m, k = 1) {
       float gvh( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
       float gvn( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( gvh( i ), gvh( i + vec2( 1.0, 0.0 ) ), f.x ), mix( gvh( i + vec2( 0.0, 1.0 ) ), gvh( i + vec2( 1.0, 1.0 ) ), f.x ), f.y ); }
       ` + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-      { float gv = gvn( vGW * 0.036 ) * 0.6 + gvn( vGW * 0.143 + 17.0 ) * 0.4; diffuseColor.rgb *= mix( vec3( 1.0 ), mix( vec3( 0.74, 0.80, 0.62 ), vec3( 1.16, 1.12, 1.02 ), gv ), ${k.toFixed(2)} ); }`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|gvar' + k; };
+      { float gv = gvn( vGW * 0.036 ) * 0.6 + gvn( vGW * 0.143 + 17.0 ) * 0.4;${tr ? ` { float gt = smoothstep( ${(0.72 - tr * 0.7).toFixed(2)}, ${(1.02 - tr * 0.7).toFixed(2)}, gvn( vGW * 0.011 + 3.0 ) * 0.5 + gvn( vGW * 0.047 + 9.0 ) * 0.3 + gvn( vGW * 0.31 ) * 0.2 ), gl = dot( diffuseColor.rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, gl * vec3( 1.42, 1.22, 0.80 ), gt * 0.85 ); }` : ''} diffuseColor.rgb *= mix( vec3( 1.0 ), mix( vec3( 0.74, 0.80, 0.62 ), vec3( 1.16, 1.12, 1.02 ), gv ), ${k.toFixed(2)} ); }`); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|gvar' + k + 't' + tr; };
   return m;
 }
 function sheenMat(m, k = 0.34) {
@@ -7320,7 +7320,7 @@ function vStrip(off, y0, y1, mat, opt = {}) {
 const RELIEF_F = RELIEF_S;
 const reliefHook = (f, k) => RELIEF_F + f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n  normal = reliefN(normal, -vViewPosition, dot(diffuseColor.rgb, vec3(0.33)), ${k.toFixed(4)});`);
 function reliefMat(m, k) { m.onBeforeCompile = sh => { sh.fragmentShader = reliefHook(sh.fragmentShader, k); }; m.customProgramCacheKey = () => 'rel' + k; return m; }
-const lam = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .9, ...o }); return o && o.map && o.map.userData.fol ? foliageMat(m) : o && o.map && o.map.userData.gv ? groundVar(m, o.map.userData.gv) : o && o.map === TEX.runoff ? sheenMat(m, TH && TH.night ? 0.1 : 0.28) : o && o.map && o.map.userData.rel && !o.normalMap ? reliefMat(m, o.map.userData.rel) : m; };
+const lam = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .9, ...o }); return o && o.map && o.map.userData.fol ? foliageMat(m) : o && o.map && o.map.userData.gv ? groundVar(m, o.map.userData.gv, TH && TH.dryGrass && TEX.grassP && o.map.image === TEX.grassP.image ? +TH.dryGrass : 0) : o && o.map === TEX.runoff ? sheenMat(m, TH && TH.night ? 0.1 : 0.28) : o && o.map && o.map.userData.rel && !o.normalMap ? reliefMat(m, o.map.userData.rel) : m; };
 // Bodenschichten (Fahrbahn, Linien, Curbs, Auslauf) nach vorn ziehen: neigungsabhängiger Anteil (factor) nur noch ein Viertel – er wächst bei flachem Blick
 // enorm (Helmkamera 0,9 m hoch: voller Wert = bei 50 m rund 8 m Versatz) und malte Asphalt und Linien über den Unterboden der Autos davor. Ganz ohne ihn
 // verschwanden exakt auf Fahrbahnhöhe liegende Markierungen (Startplätze); der feste Anteil (units) gleicht den Rest aus.
@@ -7736,7 +7736,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   if (TRK === TRACKS.bra && !FLAT) { MC_PADS = MC_PADS || []; for (let s2 = 3900; s2 <= 4560; s2 += 44) for (const side of [-1, 1]) { const p = trackAt(modL(s2), 0), w = wallAt(p.i, side), q = trackAt(modL(s2), side * (w + 4)), rot = side < 0 ? q.h : q.h + Math.PI;
       MC_PADS.push({ x: q.x, z: q.z, c: Math.cos(rot), s: Math.sin(rot), dep: 75, len: 46, y: ELEV[p.i] - 0.3, r: 120 }); } }
   const gsz0 = Math.max(maxX - minX, maxZ - minZ) + 3200, gsz = FLAT ? gs : gsz0 + (TH.bigGround || 0), gRep = FLAT ? gs / 16 : gs / 16 * gsz / gsz0;
-  const gSeg = FLAT ? 90 : TH.bigGround ? 360 : 300, ground = new THREE.Mesh(new THREE.PlaneGeometry(gsz, gsz, gSeg, gSeg).rotateX(-Math.PI / 2), lam({ map: TH.bandStone ? STONE_T(gRep * 1.6) : texRep(TH.ground === 'grass' ? (TH.dryGrass ? DRY_GRASS() : TEX.grassP) : TH.ground === 'city' ? TEX.runoff : TEX.sand, gRep, gRep), color: TH.mainTint ?? 0xffffff, normalMap: texRep(TH.ground === 'grass' ? TEX.grassN : TH.ground === 'city' ? TEX.runoffN : TEX.sandN, gRep, gRep), normalScale: new THREE.Vector2(1.4, 1.4), color: TH.groundTint ?? 0xffffff, side: THREE.DoubleSide }));
+  const gSeg = FLAT ? 90 : TH.bigGround ? 360 : 300, ground = new THREE.Mesh(new THREE.PlaneGeometry(gsz, gsz, gSeg, gSeg).rotateX(-Math.PI / 2), lam({ map: TH.bandStone ? STONE_T(gRep * 1.6) : texRep(TH.ground === 'grass' ? TEX.grassP : TH.ground === 'city' ? TEX.runoff : TEX.sand, gRep, gRep), color: TH.mainTint ?? 0xffffff, normalMap: texRep(TH.ground === 'grass' ? TEX.grassN : TH.ground === 'city' ? TEX.runoffN : TEX.sandN, gRep, gRep), normalScale: new THREE.Vector2(1.4, 1.4), color: TH.groundTint ?? 0xffffff, side: THREE.DoubleSide }));
   ground.material.map.userData.own = true; ground.material.polygonOffset = true; ground.material.polygonOffsetFactor = 4; ground.material.polygonOffsetUnits = 4;
   ground.position.set(cx, -0.04, cz); ground.renderOrder = 0.5;   /* nach allen normalen Flächen zeichnen: verdeckte Bodenpixel (unter Fahrbahn, Auslauf, Gebäuden) fallen per Tiefentest weg; die Polygonverschiebung hält ihn weiter hinter allem Deckungsgleichen */ ground.receiveShadow = true; ground.userData.ground = true; trackGroup.add(ground);
   if (!FLAT) { // weite Ebene darunter bis zum Horizont
