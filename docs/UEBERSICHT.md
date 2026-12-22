@@ -79,8 +79,10 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 - 🔧 Bodentexturen und Übergänge (Gras, Asphalt, Kies, Sand, Erde): Ränder zu hart und fleckig, natürlicher Saum fehlt. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
-**B. Licht und Farbe** (alles offen)
-- ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · ⬜ Nachtlicht prüfen · ⬜ Himmel und Wolken · ⬜ Bäume und Büsche
+- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js), Ergebnis je Strecke beheben
+
+**B. Licht und Farbe**
+- ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · 🔶 Bäume (neue Kronenstücke, ansehen)
 
 **C. Übrige Flächen**
 - ✅ Boxen innen, Lack, Reifen, Banden, Zaun, Gras, Publikum haben Fototexturen (Endkontrolle offen)
@@ -92,4 +94,4 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - ⬜ Hände und Daumen · ⬜ Bodenlöcher · ⬜ Klipp-Prüfung aller Strecken · ⬜ Leistung (Galaxy S26, Regen, Nacht, niedrige Stufe) · ⬜ origin/main zusammenführen, Version, sw.js · ⬜ Notizen im Vault, Vorher/Nachher-Bilder, Freigabe
 
 ## ElevenLabs
-20 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.
+22 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.
