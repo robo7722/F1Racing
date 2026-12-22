@@ -21,10 +21,10 @@ Bestanden: Gebäude/Boxen, Banden/Zäune, Licht/Himmel. Durchgefallen: Wahrzeich
 - [~] A1 (allg, Umrisse begradigt, Asphalt neutraler, ansehen) Asphalt und Gras in amöbenartigen Zungen, keine klaren gebauten Umrisse
 - [~] A2 gezackter Grasrand am Boxengebäude (geglättet, ansehen)
 - [~] A3 (gebaut nach Luftbild: links in der Senke, rechts bergauf, spitz auslaufend, grünes Band; ansehen) Eau Rouge: Streifen enden abrupt, beiger Fleck; grüne Fläche fehlt
-- [x] A4 Tribüne aus der Nähe geprüft (22:24): Keil = Laufgang mit Geländer, sitzt auf dem Boden, kein Fehler
+- [x] A4 Tribüne aus der Nähe geprüft (gegen 22:22): Keil = Laufgang mit Geländer, sitzt auf dem Boden, kein Fehler
 - [~] A5 (gebaut: mehr Bäume nach Waldanteil, weicher Saum) Hänge noch zu locker bewaldet, harte Grenze Waldboden/Wiese
 - [~] B6 (allg, gebaut: Bahnen, Fugen, Flicken) große graue Flächen ohne Fahrspuren, Fugen, Markierungen
 - [ ] B7 Fahrerlager dichter; B8 Garagen ohne Raumtiefe; B9 Kommandostände wie weiße Kästen; B10 Erdwege ohne Fahrspuren; B11 Punktraster beim Baumwechsel
 Schwebeprüfung (erste gültige): 18 Rückseiten von Werbetafeln 16 bis 56 m über dem Boden, Ursache behoben (GEHOBEN); alle Strecken erneut prüfen.
 
-Raidillon-Tribüne (22:40): nach Foto vom 14.05.2023 (Wikimedia, „Circuit de Spa-Francorchamps 03/04“, Kopie in tools/vorlagen/spa) und Luftbild neu gebaut, neben dem Foto geprüft: Form, Bänder, Dach, Unterbau stimmen. Danach ergänzt: Wald dahinter, kleine Tribüne gegenüber gedreht (ansehen).
+Raidillon-Tribüne (gegen 22:33): nach Foto vom 14.05.2023 (Wikimedia, „Circuit de Spa-Francorchamps 03/04“, Kopie in tools/vorlagen/spa) und Luftbild neu gebaut, neben dem Foto geprüft: Form, Bänder, Dach, Unterbau stimmen. Danach ergänzt: Wald dahinter, kleine Tribüne gegenüber gedreht (ansehen).
