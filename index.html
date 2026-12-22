@@ -3720,7 +3720,8 @@ function palmFoto() { const coco = ['mia', 'sgp', 'bra', 'mel'].includes(TRK && 
   if (!FOL.palmT) { const [d, W] = ACG.palme, n = W / 2, m = Math.round(n * 0.03), q = n - 2 * m, o = new Uint8Array(q * q * 4); for (let y = 0; y < q; y++) { const i = ((n + m + y) * W + m) * 4; o.set(d.subarray(i, i + q * 4), y * q * 4); } for (let i = 3; i < o.length; i += 4) o[i] = 255;
     const t = FOL.palmT = new THREE.DataTexture(o, q, q, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(1, 5); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; }
   return { trunk, crown, trunkM: lam({ map: FOL.palmT, color: coco ? 0xcfc8bc : 0xffffff }), crownM: treeMat('palme') }; }
-function palmParts() { if (ACG.palme) return palmFoto();
+function palmParts() { const p = palmParts0(); for (const g of [p.trunk, p.crown]) if (g) g.userData.raeum = true; return p; }
+function palmParts0() { if (ACG.palme) return palmFoto();
   const trunk = new THREE.CylinderGeometry(0.24, 0.42, 11, 8, 6).translate(0, 5.5, 0), tp = trunk.attributes.position; for (let k = 0; k < tp.count; k++) { const y = tp.getY(k); tp.setX(k, tp.getX(k) + 0.012 * y * y); }
   const fr = [], NF = 13;
   for (let k = 0; k < NF + 4; k++) { const dead = k >= NF, g = new THREE.PlaneGeometry(FOL.frond ? 2.4 : 1.0, 5.0, 1, 6).translate(0, 2.5, 0), fp = g.attributes.position;
@@ -6995,6 +6996,16 @@ ROADTEX.bra = 'asphalt_03';
 /*@qat:top{*/
 ROADTEX.qat = 'asphalt_07';   // Lusail: dunkler Belag
 /*}@qat:top*/
+// Tribünen freihalten: Büsche, Bäume, Palmen, Kameratürme und Werbetafeln, die in einer Tribüne oder direkt davor stehen, entfernen
+function tribuenenFrei(root) {
+  const St = (window.__standGroups || []).filter(g => g.parent === root).map(g => { const [l, d] = g.userData.stand, r = g.rotation.y; return [g.position.x, g.position.z, Math.cos(r), Math.sin(r), l / 2, d, Math.hypot(l, d) + 20]; }), m4 = new THREE.Matrix4(), cc = new THREE.Color(); let n = 0;
+  const drin = (x, z, vorn, rand) => St.some(([sx, sz, c, s, h, d, R]) => { const dx = x - sx, dz = z - sz; if (dx * dx + dz * dz > R * R) return false; const lx = dx * c - dz * s, lz = dx * s + dz * c; return lx > -vorn && lx < d + rand && Math.abs(lz) < h + rand; });
+  if (St.length) for (const o of root.children) {
+    if (o.userData.tafeln) { const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i += 6) if (drin((P.getX(i) + P.getX(i + 1)) / 2, (P.getZ(i) + P.getZ(i + 1)) / 2, 14, 6)) { for (let k = 0; k < 6; k++) P.setXYZ(i + k, P.getX(i), -400, P.getZ(i)); n++; } continue; }
+    if (!o.isInstancedMesh || !(o.geometry.userData.tree || o.geometry.userData.raeum)) continue;
+    const vorn = o.userData.tafelPfosten ? 14 : 5, rd = o.userData.tafelPfosten ? 6 : 2.2;
+    for (let k = o.count - 1; k >= 0; k--) { o.getMatrixAt(k, m4); if (!drin(m4.elements[12], m4.elements[14], vorn, rd)) continue; const e = o.count - 1; if (k !== e) { o.getMatrixAt(e, m4); o.setMatrixAt(k, m4); if (o.instanceColor) { o.getColorAt(e, cc); o.setColorAt(k, cc); } } o.count--; n++; } }
+  window.__freiN = n; }
 function chunkInstances(root, cell = 260, minCount = 120) {
   const m4 = new THREE.Matrix4(), cc = new THREE.Color(); LODS = [];
   for (const ch of [...root.children]) {
@@ -7831,15 +7842,15 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       }
       if (pos.length) {
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
-        const at = adsTex(TH); at.userData.own = true; at.wrapS = THREE.ClampToEdgeWrapping; trackGroup.add(new THREE.Mesh(g, lam({ map: at, side: THREE.DoubleSide })));
+        const at = adsTex(TH); at.userData.own = true; at.wrapS = THREE.ClampToEdgeWrapping; { const tf = new THREE.Mesh(g, lam({ map: at, side: THREE.DoubleSide })); tf.userData.tafeln = true; trackGroup.add(tf); }
         const ipo = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 6.8, 0.25).translate(0, 3.4, 0), lam({ color: 0x555b62 }), postsP.length);
-        postsP.forEach(([x, z], k) => { m4.makeTranslation(x, 0, z); ipo.setMatrixAt(k, m4); }); trackGroup.add(ipo);
+        postsP.forEach(([x, z], k) => { m4.makeTranslation(x, 0, z); ipo.setMatrixAt(k, m4); }); ipo.geometry.userData.raeum = true; ipo.userData.tafelPfosten = true; trackGroup.add(ipo);
       }
     }
     // TV-Kameratürme
     { const geo = mergeParts([...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [box(0.12, 7, 0.12, a * 0.9, 3.5, b * 0.9), col(0x9aa1a8)]), [box(2.2, 0.15, 2.2, 0, 7, 0), col(0x6b7280)], [box(0.5, 0.5, 0.9, 0, 7.4, 0), col(0x111111)], [box(0.9, 1.6, 0.9, 0, 7.9, -0.5), col(0x1d4ed8)], [box(2.3, 0.1, 2.3, 0, 8.8, 0), col(0xe5e7eb)]]);
       const tw = []; for (let i = 0; i < N; i += 7) { if (Math.abs(KS[i]) < 1 / 90 || tw.length >= 12) continue; const side = KS[i] > 0 ? -1 : 1, p = trackAt(i * DS, side * (wallAt(i, side) + 5)); if (trackFree(p.x, p.z, 3) && !mcAir(p.x, p.z, i) && !tw.some(t => (t[0] - p.x) ** 2 + (t[1] - p.z) ** 2 < 300 * 300)) tw.push([p.x, p.z, p.h]); }
-      const it = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), tw.length); tw.forEach(([x, z, h], k) => { qq.setFromAxisAngle(_v2, h); m4.compose(pv.set(x, 0, z), qq, sc); it.setMatrixAt(k, m4); }); it.castShadow = true; trackGroup.add(it);
+      const it = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }), tw.length); tw.forEach(([x, z, h], k) => { qq.setFromAxisAngle(_v2, h); m4.compose(pv.set(x, 0, z), qq, sc); it.setMatrixAt(k, m4); }); it.castShadow = true; geo.userData.raeum = true; trackGroup.add(it);
     }
     // Büsche direkt hinter den Zäunen (Monza)
     if (TH.trees === 'forest') {
@@ -7928,55 +7939,69 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     }
   }
   // Tribünen – werden nur gebaut, wenn die komplette Grundfläche hinter den Mauern frei ist
-  const CROWD_W = 13, crowdM2 = crowdMat(TRK.crowdTint ? 0xff7a14 : 0), roofM = new THREE.MeshStandardMaterial({ color: 0xa4abb2, roughness: .85, metalness: 0, emissive: 0x3a3f45, emissiveIntensity: .35 }), concM = lam({ color: 0x9aa1a8 });
+  const CROWD_W = 13, crowdM2 = crowdMat(TRK.crowdTint ? 0xff7a14 : 0), roofM = new THREE.MeshStandardMaterial({ color: 0xa4abb2, roughness: .85, metalness: 0, emissive: 0x3a3f45, emissiveIntensity: .35 }), concM = new THREE.MeshLambertMaterial({ vertexColors: true });
+  // runder Stab zwischen zwei Punkten (Abspannungen, Streben)
+  const stab = (x0, y0, z0, x1, y1, z1, r) => { const a = new THREE.Vector3(x0, y0, z0), d = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0), l = d.length(); return new THREE.CylinderGeometry(r, r, l, 6, 1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); };
   const seatC = [col(0x8e969f), col(0x6f7781)], stepC = col(0xa9b0b8), standSolidM = bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0); bauStruktur(roofM, 1);
 /*@zan:x5{*/
   if (TRK.seatCol) { seatC[0] = col(TRK.seatCol[0]); seatC[1] = col(TRK.seatCol[1]); }   /* eigene Sitzfarben / Zuschauer-Tönung (Zandvoort: orange) */
 /*}@zan:x5*/
   // Tribüne in lokalen Koordinaten: x = weg von der Strecke, z = Länge; Stufen bis zum Boden, Zuschauer auf den Setzstufen, Sockel gegen Schweben am Hang
   /* Rückwand der Tribünen: Betonfassade mit Pfeilern, Geschossbändern und Lüftungsschlitzen statt einer glatten hellen Fläche (von hinten/außen gesehen) */
-  const standBackM = (() => { const ft = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#a39b8d'; g.fillRect(0, 0, w, h); g.fillStyle = '#bdb5a6'; for (let x = 0; x < w; x += 32) g.fillRect(x, 0, 5, h); g.fillStyle = '#7a7266'; g.fillRect(0, h - 5, w, 5); g.fillRect(0, 0, w, 3); g.fillStyle = '#403b35'; for (let x = 0; x < w; x += 32) g.fillRect(x + 9, 40, 16, 30); });
-    ft.userData.own = true; ft.wrapS = ft.wrapT = THREE.RepeatWrapping; return lam({ map: ft, side: THREE.DoubleSide }); })();
-  const buildStand = (grp, len, dep, hgt) => {
-    grp.userData.stand = [len, dep]; (window.__standGroups = window.__standGroups || []).push(grp);   /* für die QC-Prüfung 'schwebende Tribünen' */
-    const rows = Math.max(4, Math.round(dep * 0.8 / 1.7)), rd = dep * 0.8 / rows, rh = Math.min(1.25, (hgt * 0.62) / rows), x0 = 0.6, parts = [];
-    const stahl = col(0x5d666f), hell = col(0xc9ced3), xb = x0 + rd * rows, top = rh * rows, fein = S.gfx !== 'low';
-    parts.push([box(dep + 0.6, 6, len + 0.6, dep / 2, -3, 0), col(0x7d848c)]);
-    for (let k = 0; k < rows; k++) { parts.push([box(rd, rh * (k + 1), len, x0 + rd * (k + 0.5), rh * (k + 1) / 2, 0), k % 2 ? seatC[0] : seatC[1]]); }
-    parts.push([box(0.6, rh * rows + 1.4, len, xb + 0.3, (rh * rows + 1.4) / 2, 0), stepC]);
-    parts.push([box(0.4, 1.0, len, 0.2, 0.5, 0), col(0xe9ecef)]);
-    // Treppenaufgänge alle 12 m (genau in den Lücken der Zuschauerreihen), Zwischenstufen, Handlauf vorn und seitliche Wangen
-    if (fein) { for (let z = -len / 2 + 0.05; z < len / 2; z += CROWD_W) for (let k = 0; k < rows; k++) { const zz = Math.min(len / 2 - 0.5, Math.max(-len / 2 + 0.5, z)); parts.push([box(rd * 0.5, rh * 0.5, 0.95, x0 + rd * (k - 0.25) + 0.02, rh * (k + 0.25), zz), hell]); parts.push([box(0.06, 0.012, 0.95, x0 + rd * k + 0.05, rh * (k + 1) + 0.008, zz), col(0xe8c62c)]); }
-      parts.push([box(0.05, 0.05, len, 0.25, 1.95, 0), stahl], [box(0.04, 0.04, len, 0.25, 1.5, 0), stahl]); for (let z = -len / 2 + 0.1; z <= len / 2; z += 3) parts.push([box(0.05, 1, 0.05, 0.25, 1.45, z), stahl]);
-      for (const s of [-1, 1]) for (let k = 0; k < rows; k++) parts.push([box(rd + 0.02, rh + 0.95, 0.14, x0 + rd * (k + 0.5), rh * (k + 0.5) + 0.475, s * (len / 2 + 0.07)), stepC]); }
+  const standBackM = lam({ map: TEX.trapez || TEX.concrete, color: TH.tents ? 0xd8c8a8 : 0xb9bec2, side: THREE.DoubleSide });   // Trapezblech aus Foto, davor Betonpfeiler
+  const zelt = !!TH.tents, SAND = zelt ? col(0xcdbb9b) : null, betonC = SAND || stepC, sitzC = TRK.seatCol ? [seatC[0], seatC[1]] : zelt ? [col(0xc9b27c), col(0xb99f68)] : [col(TRK.sitz ? TRK.sitz[0] : 0x3e5f8f), col(TRK.sitz ? TRK.sitz[1] : 0x37537d)], stufC = SAND ? [col(0xbfae90), col(0xb3a284)] : [col(0xa7a9a8), col(0x9a9c9c)];
+  /* Tribüne (v3.10 neu): Sockelwand mit Umgang, Betonstufen mit Sitzreihen in Streckenfarbe, Treppenaufgänge, Brüstung, Pfeilerrückwand. Große Tribünen am Golf wie in Abu Dhabi:
+     zwei Ränge mit Logenband dazwischen und Membrandach aus aneinandergereihten Segeln mit Mastspitzen und Flutlicht darunter.
+     Reihenfolge der Kinder bleibt: [0] Baukörper, [1] Rückwand, [2] Zuschauer, danach Dach (roofM) und Tragwerk (concM) – Strecken mit eigenem Dach entfernen diese beiden */
+  const buildStand = (grp, len, dep, hgt, zwei = zelt && dep >= 18 && len >= 24) => {
+    grp.userData.stand = [len, dep]; (window.__standGroups = window.__standGroups || []).push(grp);   /* für die QC-Prüfung 'schwebende Tribünen' und tribuenenFrei */
+    const fein = S.gfx !== 'low', parts = [], stahl = col(0x5d666f), hell = col(0xc9ced3), dunkel = col(0x23282e), so = hgt > 8 ? (zwei ? 2.7 : 1.7) : .7, x0 = 1.5, R = [];
+    const add = (w, h, d, x, y, z, c) => parts.push([box(w, h, d, x, y, z), c]);
+    // Ränge: Reihe = [Mitte x, Trittfläche y, Tiefe, Stufenhöhe, Unterkante des Baukörpers]
+    let xb, top, xL = 0, yL = 0;
+    if (zwei) { const n1 = Math.max(4, Math.round((dep * .44 - x0) / 1.55)), d1 = (dep * .44 - x0) / n1; for (let k = 0; k < n1; k++) R.push([x0 + d1 * (k + .5), so + .72 * (k + 1), d1, .72, 0]); xL = x0 + d1 * n1; yL = so + .72 * n1;
+      const n2 = Math.max(4, Math.round((dep * .9 - xL) / 1.6)), d2 = (dep * .9 - xL) / n2; for (let k = 0; k < n2; k++) R.push([xL + d2 * (k + .5), yL + 4.1 + 1.02 * (k + 1), d2, 1.02, yL + 3.6]); xb = xL + d2 * n2; top = yL + 4.1 + 1.02 * n2;
+      // Logenband: dunkle Glasfront hinter einem Balkon, Pfosten, Deckenplatte des Oberrangs
+      add(xb - xL - 1.6, 3.6, len, (xL + 1.6 + xb) / 2, yL + 1.8, 0, col(0x2a3642)); add(1.9, .22, len, xL + .55, yL + .06, 0, betonC); add(1.5, .55, len, xL + .55, yL + 3.75, 0, betonC); add(.12, 1.05, len, xL - .25, yL + .7, 0, hell);
+      for (let z = -len / 2 + .2; z <= len / 2; z += Math.max(3, (len - .4) / Math.round(len / 4))) { add(.3, 3.5, .3, xL + 1.55, yL + 1.8, z, betonC); }
+      add(.2, 1.15, len, xL - .12, yL + 4.6, 0, betonC); add(.06, .06, len, xL - .12, yL + 5.35, 0, stahl);
+      add(xb - xL, yL, len, (xL + xb) / 2, yL / 2 - .02, 0, betonC); }
+    else { const rows = Math.max(4, Math.round((dep * .86 - x0) / 1.55)), rd = (dep * .86 - x0) / rows, rh = Math.min(.92, Math.max(.4, (hgt * .62 - so) / rows)); for (let k = 0; k < rows; k++) R.push([x0 + rd * (k + .5), so + rh * (k + 1), rd, rh, 0]); xb = x0 + rd * rows; top = so + rh * rows; }
+    add(dep + .6, 6, len + .6, dep / 2, -3, 0, col(0x7d848c));
+    // Sockel zur Strecke: Wand, Umgang mit Geländer, Lüftungsöffnungen
+    add(x0, so, len, x0 / 2, so / 2, 0, betonC); add(.14, .12, len + .1, -.02, so - .1, 0, hell);
+    for (const h of [.55, 1.05]) add(.05, .05, len, .12, so + h, 0, stahl); for (let z = -len / 2 + .1; z <= len / 2; z += 2.5) add(.05, 1.08, .05, .12, so + .54, z, stahl);
+    if (so > 1.5) for (let z = -len / 2 + 3; z < len / 2 - 2; z += 6.5) add(.06, so * .42, 2.4, -.02, so * .5, z, dunkel);
+    R.forEach(([x, y, d, h, u], k) => { add(d, y - u, len, x, (y + u) / 2, 0, stufC[k & 1]); if (fein || k & 1) { add(.42, .1, len, x + d * .12, y + .42, 0, sitzC[k & 1]); add(.09, .42, len, x + d * .12 + .24, y + .62, 0, sitzC[k & 1]); } });
+    // Treppen in den Lücken der Zuschauerreihen, Zwischenstufen, gelbe Kanten
+    if (fein) for (let z = -len / 2 + .05; z < len / 2; z += CROWD_W) for (const [x, y, d, h] of R) { const zz = Math.min(len / 2 - .55, Math.max(-len / 2 + .55, z)); add(d * .98, .56, 1.1, x + .01, y + .3, zz, stufC[1]); add(d * .5, h * .5, 1.1, x - d * .75, y - h * .25 + .3, zz, stufC[0]); add(.05, .012, 1.1, x - d * .47, y + .59, zz, col(0xd9b92c)); }
+    // seitliche Wangen, Rückwand mit Brüstung und Pfeilern
+    for (const q of [-1, 1]) for (const [x, y, d, h, u] of R) add(d + .02, y - u + 1.0, .16, x, (y + u + 1.0) / 2, q * (len / 2 + .08), betonC);
+    add(.5, top + 1.5, len, xb + .25, (top + 1.5) / 2, 0, betonC); for (let z = -len / 2 + .3; z <= len / 2; z += Math.max(4, (len - .6) / Math.max(1, Math.round(len / 6)))) add(.7, top + 1.5, .5, xb + .95, (top + 1.5) / 2, z, betonC); for (let y = 4; y < top; y += 4) add(.75, .3, len, xb + .9, y, 0, betonC);
     const steps = new THREE.Mesh(mergeParts(parts), standSolidM); steps.castShadow = steps.receiveShadow = true; grp.add(steps); grp.userData.merge = true;
-    { const rhh = rh * rows + 1.4 + 6, pg = new THREE.PlaneGeometry(len, rhh).rotateY(Math.PI / 2).translate(x0 + rd * rows + 0.66, rhh / 2 - 6, 0), uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len / 8, uv.getY(i) * rhh / 4);
-      grp.add(new THREE.Mesh(pg, standBackM)); }
-    // Zuschauer: Fotofiguren, je Stufe ein Streifen auf der Trittfläche (12 m × 2 m); drei Reihen, jede auch gespiegelt = sechs verschiedene Reihen übereinander
-    const pos = [], uv = [], nr = [], q0 = Math.floor(Math.abs(Math.sin(len * 7.3 + dep * 3.1 + grp.position.x)) * 6), hR = Math.min(2 * CROWD_W / 12, rh + 1.15);
-    for (let k = 0; k < rows; k++) { const x = x0 + rd * (k + 0.42), y0 = rh * (k + 1) - 0.03, y1 = y0 + hR, z0 = -len / 2, z1 = len / 2, w = (k + q0) % 6, f = w > 2, r = w % 3, u0 = f ? len / CROWD_W : 0, u1 = f ? 0 : len / CROWD_W, v0 = 1 - Math.min(1, (r + 1) * 341 / 1024) + 0.001, v1 = v0 + 0.331 * hR / (2 * CROWD_W / 12);
-      pos.push(x, y0, z0, x, y0, z1, x, y1, z0, x, y1, z0, x, y0, z1, x, y1, z1); uv.push(u0, v0, u1, v0, u0, v1, u0, v1, u1, v0, u1, v1); for (let i = 0; i < 6; i++) nr.push(-0.55, 0.83, 0); }
-    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); cg.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3));
-    grp.add(new THREE.Mesh(cg, crowdM2));
-    if (hgt > 8 && TH.tents) {   // weiße Membran-Zeltdächer mit Spitzen (Beduinenzelt-Stil), Reihe über die ganze Länge
-      const y0 = Math.max(top + 4, hgt), n = Math.max(1, Math.round(len / 12)), pz = [];
-      /* EIN Zeltdach- und EIN Pfosten-Material je Streckenbau (vorher je Tribüne bzw. je Pfosten ein eigenes): nur Netze mit demselben Material werden zusammengefasst –
-         in Abu Dhabi waren das 196 einzelne Pfosten = 196 Zeichenaufrufe für 4.700 Dreiecke (gemessene Ruckler bei 1.300–1.380 m) */
-      if (TENT_M.bid !== BID) { TENT_M.bid = BID; TENT_M.tm = new THREE.MeshStandardMaterial({ color: 0xf6f7f8, roughness: .55, metalness: 0, side: THREE.DoubleSide, emissive: new THREE.Color(TH.night ? 0.25 : 0.06, TH.night ? 0.25 : 0.06, TH.night ? 0.28 : 0.07) }); TENT_M.post = lam({ color: 0xe8eaec }); }
-      const tm = TENT_M.tm;
-      for (let k = 0; k < n; k++) { const z = -len / 2 + (k + 0.5) * len / n, g = new THREE.ConeGeometry(1, 1, 4, 3, true).rotateY(Math.PI / 4), P = g.attributes.position;
-        for (let v = 0; v < P.count; v++) { const y = P.getY(v) + 0.5, f = Math.pow(1 - y, 1.8); P.setX(v, P.getX(v) * (0.2 + 0.8 * f) / Math.SQRT1_2); P.setZ(v, P.getZ(v) * (0.2 + 0.8 * f) / Math.SQRT1_2); }
-        g.scale((dep + 3) / 2, 7, len / n / 2 + 0.3).translate(dep / 2 - 0.4, y0 + 3.5, z); g.computeVertexNormals(); pz.push([g, null]); }
-      const tg = new THREE.Mesh(mergeParts(pz), tm); tg.castShadow = true; grp.add(tg);
-      for (let k = 0; k <= n; k++) { const z = -len / 2 + k * len / n; for (const x of [-0.6, dep + 0.4]) { const pst = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, y0, 6), TENT_M.post); pst.position.set(x, y0 / 2, z); grp.add(pst); } } }
-    else if (hgt > 8) { const yD = Math.max(top + 4, hgt), rf = new THREE.Mesh(new THREE.BoxGeometry(dep + 2, 0.22, len + 1), roofM); rf.position.set(dep / 2 - 0.4, yD, 0); rf.rotation.z = -0.06; rf.castShadow = true; grp.add(rf);
-      // Tragwerk: Kragträger mit Voute über den Stützen, Pfetten, Blende an der Vorderkante, Schrägstützen nach hinten
-      const T2 = [], n = Math.max(2, Math.round(len / 9)), yAt = x => yD - 0.06 * (x - (dep / 2 - 0.4)), rot = g => g.rotateZ(-0.06).translate(dep / 2 - 0.4, yD, 0);
-      for (let k = 0; k <= n; k++) { const z = -len / 2 + 0.4 + k * (len - 0.8) / n; T2.push([rot(box(dep + 1.6, 0.42, 0.16, 0, -0.32, z)), stahl]); T2.push([box(0.36, yD - 0.4, 0.36, xb + 0.3, (yD - 0.4) / 2, z), hell]);
-        const L2 = dep * 0.42, a2 = Math.atan2(2.6, L2); T2.push([box(Math.hypot(2.6, L2), 0.22, 0.14, 0, 0, 0).rotateZ(-a2).translate(xb + 0.3 - L2 / 2, yAt(xb - L2 / 2) - 1.75, z), stahl]); }
-      if (fein) for (let k = 0; k < 5; k++) T2.push([rot(box(0.12, 0.18, len + 0.6, -dep / 2 + 0.4 + k * (dep / 4.4), -0.2, 0)), stahl]);
-      T2.push([rot(box(0.14, 0.75, len + 1.1, -dep / 2 - 1.02, -0.2, 0)), hell]);
-      const tw = new THREE.Mesh(mergeParts(T2), standSolidM); tw.castShadow = true; grp.add(tw); }
+    { const h = top + 1.5 + 6, pg = new THREE.PlaneGeometry(len, h).rotateY(Math.PI / 2).translate(xb + .53, h / 2 - 6, 0), uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len / 3, uv.getY(i) * h / 3); grp.add(new THREE.Mesh(pg, standBackM)); }
+    // Zuschauer: Fotofiguren, je Reihe ein Streifen (12 m × 2 m); drei Reihen, jede auch gespiegelt = sechs verschiedene übereinander
+    const pos = [], uv = [], nr = [], q0 = Math.floor(Math.abs(Math.sin(len * 7.3 + dep * 3.1 + grp.position.x)) * 6);
+    R.forEach(([x, y, d, h], k) => { const hR = Math.min(2 * CROWD_W / 12, h + 1.15), xx = x - d * .05, y0 = y - .03, y1 = y0 + hR, z0 = -len / 2, z1 = len / 2, w = (k + q0) % 6, f = w > 2, q = w % 3, u0 = f ? len / CROWD_W : 0, u1 = f ? 0 : len / CROWD_W, v0 = 1 - Math.min(1, (q + 1) * 341 / 1024) + .001, v1 = v0 + .331 * hR / (2 * CROWD_W / 12);
+      pos.push(xx, y0, z0, xx, y0, z1, xx, y1, z0, xx, y1, z0, xx, y0, z1, xx, y1, z1); uv.push(u0, v0, u1, v0, u0, v1, u0, v1, u1, v0, u1, v1); for (let i = 0; i < 6; i++) nr.push(-.55, .83, 0); });
+    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); cg.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); grp.add(new THREE.Mesh(cg, crowdM2));
+    if (hgt > 8 && zelt) {   // Membrandach nach Foto der Haupttribüne von Abu Dhabi: Segel an Segel, je eine Mastspitze im hinteren Drittel, Vorderkante zwischen den Spitzen eingezogen
+      if (TENT_M.bid !== BID) { TENT_M.bid = BID; TENT_M.tm = new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: .6, metalness: 0, side: THREE.DoubleSide, emissive: new THREE.Color(.95, .86, .68), emissiveIntensity: TH.night ? .34 : .2 }); TENT_M.li = new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .95, .82).multiplyScalar(TH.night ? 2.6 : 1.8) }); }
+      const y0 = zwei ? top + 4.2 : Math.max(top + 4.2, hgt), n = Math.max(1, Math.round(len / (zwei ? 15 : 12))), w = len / n / 2, xv = -2.2, xh = xb + 3.2, NU = fein ? 12 : 8, NV = fein ? 10 : 7, P = [], I = [], T2 = [], li = [];
+      const F = (u, v) => { const ax = v - .42, rr = Math.hypot(u * .85, ax * 1.5), sp = 5.2 * Math.exp(-3.4 * rr) * (1 - u ** 4 * .9), kl = 1 - u * u, x = xh + (xv - xh) * v + (v > .5 ? (v - .5) * 2 * 1.9 * kl : -(0.5 - v) * 2 * 1.5 * kl); return [x, y0 + 1.7 * v * v + sp - .55 * kl * (1 - Math.min(1, rr * 1.6)) * 0 - .35 * (1 - u * u) * Math.abs(ax), u]; };
+      for (let k = 0; k < n; k++) { const zc = -len / 2 + (2 * k + 1) * w, b = P.length / 3; for (let i = 0; i <= NV; i++) for (let j = 0; j <= NU; j++) { const [x, y, u] = F(j / NU * 2 - 1, i / NV); P.push(x, y, zc + u * w); } for (let i = 0; i < NV; i++) for (let j = 0; j < NU; j++) { const a = b + i * (NU + 1) + j; I.push(a, a + 1, a + NU + 1, a + 1, a + NU + 2, a + NU + 1); }
+        const yp = F(0, .42)[1], xp = F(0, .42)[0]; T2.push([new THREE.CylinderGeometry(.14, .2, yp - top + 1.2, 7).translate(xp, (yp + top) / 2 - .5, zc), hell]); for (const q of [-1, 1]) T2.push([stab(xp, yp - 1.6, zc, xv + 1.2, y0 + 1.1, zc + q * w * .96, .09), hell], [stab(xp, yp - 1.6, zc, xh - .6, y0 - .1, zc + q * w * .96, .09), hell]);
+        for (const q of [-.5, .5]) li.push([box(.5, .16, w * .62, xv + 4.2, y0 + .75, zc + q * w), null]); }
+      for (let k = 0; k <= n; k++) { const z = -len / 2 + k * len / n, zz = Math.max(-len / 2 + .2, Math.min(len / 2 - .2, z)); T2.push([stab(xh - .4, y0 - .1, zz, xb + 1, top - 3, zz, .17), hell], [stab(xb + .3, top + .6, zz, xv + 1.4, y0 + 1.15, zz, .15), hell], [stab(xb + .3, top + .6, zz, xb + .3, y0 + .3, zz, .17), hell]); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const tg = new THREE.Mesh(g.toNonIndexed(), TENT_M.tm); tg.castShadow = true; grp.add(tg);
+      const tw = new THREE.Mesh(mergeParts(T2), concM); tw.castShadow = true; grp.add(tw); const lm = new THREE.Mesh(mergeParts(li), TENT_M.li); grp.add(lm); }
+    else if (hgt > 8) { const yD = Math.max(top + 4.2, hgt), wR = xb + 3.4, cx = xb / 2 - .2, ng = -.06, rf = new THREE.Mesh(new THREE.BoxGeometry(wR, .22, len + 1), roofM); rf.position.set(cx, yD, 0); rf.rotation.z = ng; rf.castShadow = true; grp.add(rf);
+      // Tragwerk: Kragträger über den Stützen, Pfetten, Blende an der Vorderkante, Schrägstützen nach hinten
+      const T2 = [], n = Math.max(2, Math.round(len / 9)), yAt = x => yD + ng * (x - cx), rot = g => g.rotateZ(ng).translate(cx, yD, 0);
+      for (let k = 0; k <= n; k++) { const z = -len / 2 + .4 + k * (len - .8) / n; T2.push([rot(box(wR - .4, .42, .16, 0, -.32, z)), stahl]); T2.push([box(.36, yD - .4, .36, xb + .3, (yD - .4) / 2, z), hell]); T2.push([stab(xb + .3, yAt(xb) - 3, z, xb * .5, yAt(xb * .5) - .5, z, .11), stahl]); }
+      if (fein) for (let k = 0; k < 5; k++) T2.push([rot(box(.12, .18, len + .6, -wR / 2 + .4 + k * (wR - .8) / 4, -.2, 0)), stahl]);
+      T2.push([rot(box(.14, .8, len + 1.1, -wR / 2 - .02, -.2, 0)), hell]);
+      const tw = new THREE.Mesh(mergeParts(T2), concM); tw.castShadow = true; grp.add(tw); }
   };
   const standP = [];
   const stand = (s, side, len, chain = false) => {
@@ -7990,7 +8015,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     { const c = Math.cos(rot), sn = Math.sin(rot), fp = L2 => [[-0.5, -L2 / 2 - 0.5], [dep + 0.5, -L2 / 2 - 0.5], [dep + 0.5, L2 / 2 + 0.5], [-0.5, L2 / 2 + 0.5]].map(([lx, lz]) => [b.x + lx * c + lz * sn, b.z - lx * sn + lz * c]);   /* Tribünen stecken nie ineinander (enge Kurven) */
       let L3 = len; while (L3 >= len * 0.5 && standP.some(P => polyHit(P, fp(L3)))) L3 -= len * 0.125; if (L3 < len * 0.5) { window.__whyS = (window.__whyS || []).concat([[Math.round(s), side, 'stand']]); return false; } len = L3; standP.push(fp(len)); }
     const grp = new THREE.Group(); grp.position.set(b.x, 0, b.z); grp.rotation.y = rot; trackGroup.add(grp);
-    buildStand(grp, len, dep, TRK.standDep ? 15 : 13);
+    buildStand(grp, len + (chain ? 2.1 : 0), dep, TRK.standDep ? 15 : 13);   /* gerade Haupttribüne: ohne Lücken */
     const c = trackAt(s, side * (w + 14)), ex = [c.x, c.z, len / 2 + 14]; ex.st = true; excl.push(ex); return true;
   };
   if (TRK.ref) {
@@ -8086,7 +8111,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     const loop = []; for (let i = 0; i < N; i += 4) loop.push([PX[i], PZ[i]]);
     const pipL = (x, z) => { let c = false; for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) { const [xi, zi] = loop[i], [xj, zj] = loop[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
     const sideOf = (s2, sd) => { if (sd === 'opp') return -pitSide; if (sd === 'L') return -1; if (sd === 'R') return 1; /* positiver Seitenwert = rechts vom Fahrer */ const q = trackAt(s2, 40), inside = pipL(q.x, q.z) ? 1 : -1; return sd === 'in' ? inside : -inside; };
-    window.__stands = []; for (const [a, b, sd, len = 44] of TRK.stands) for (let s2 = a; s2 <= b + 0.1; s2 += len + 2) { if (TRK.standSkip && TRK.standSkip.some(([u, v]) => s2 >= u && s2 <= v)) continue; const sg = sideOf(s2, sd); window.__stands.push([Math.round(s2), sg, stand(s2, sg, len)]); }
+    window.__stands = []; for (const [a, b, sd, len = 44] of TRK.stands) for (let s2 = a; s2 <= b + 0.1; s2 += len + 2) { if (TRK.standSkip && TRK.standSkip.some(([u, v]) => s2 >= u && s2 <= v)) continue; const sg = sideOf(s2, sd); window.__stands.push([Math.round(s2), sg, stand(s2, sg, len, sd === 'opp')]); }
   } else if (!TRK.noStands) for (let s = -330; s <= 130; s += 50) stand(s, -pitSide, 46);
   if (!TRK.ref && !TRK.noStands && !TRK.stands) { // langsamste Kurven
     const mins = [];
@@ -9643,7 +9668,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     { const O = orient(B.gs.main); O.dep = Math.min(O.dep, 26);
       if (shiftFree(O, -0.5, O.dep + 6, O.len)) {
         const tt = TH.tents; TH.tents = false; const nSeg = Math.max(1, Math.round(O.len / 117)), sl = O.len / nSeg;
-        for (let k = 0; k < nSeg; k++) { const zc = -O.len / 2 + (k + 0.5) * sl, g = grpAt(O.fx + Math.sin(O.th) * zc, O.fz + Math.cos(O.th) * zc, O.th); buildStand(g, sl - 0.4, O.dep, 22); while (g.children.length > 2) g.remove(g.children[2]); }
+        for (let k = 0; k < nSeg; k++) { const zc = -O.len / 2 + (k + 0.5) * sl, g = grpAt(O.fx + Math.sin(O.th) * zc, O.fz + Math.cos(O.th) * zc, O.th); buildStand(g, sl - 0.4, O.dep, 22, false); while (g.children.length > 3) g.remove(g.children[3]); }
         TH.tents = tt;
         const G = grpAt(O.fx, O.fz, O.th), L2 = O.len / 2, D = O.dep;
         // Rückwand mit Spitzbögen (Arkaden, nachts warm erleuchtet)
@@ -11386,7 +11411,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   }
 
   // Licht & Himmel
-  applyAtmo();
+  applyAtmo(); try { tribuenenFrei(trackGroup); } catch (e) { console.warn('tribuenenFrei', e); }
   applyElevation(); for (const c of trackGroup.children) if (c.userData.afterElev) c.userData.afterElev(); try { snapTreesToGround(); } catch (e) { console.warn('snapTreesToGround', e); }
   try { HOLES = fillGroundHoles(); } catch (e) { console.warn('fillGroundHoles', e); }
   tileGround(trackGroup);
