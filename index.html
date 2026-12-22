@@ -2739,7 +2739,7 @@ const seeThru = mt => !!mt && (mt.depthWrite === false || mt.colorWrite === fals
 let _seeN = 0;
 function carPass(cam, part) {
   const g = pl.mesh.g, gl = renderer.getContext();
-  { const al = gx('autolicht'); if (al !== carPass.al) { carPass.al = al; for (const l of [hemi, sun, flood, ENVP.probe]) for (const e of [SPLIT_L, SEE_L]) al ? l.layers.enable(e) : l.layers.disable(e); } }   /* Entwurf „autolicht“: Sonne, Himmelslicht, Flutlicht und Lichtsonde wirken auch im Auto-Durchgang (Helm-/TV-Kamera) – bisher bekam das eigene Auto dort nur die Umgebungsspiegelung (flache weiße Handschuhe, schwarze Wanne, kein Glanzlicht) */
+  { const al = gx('autolicht'); if (al !== carPass.al) { carPass.al = al; for (const l of [hemi, sun, flood, ENVP.probe]) al ? l.layers.enable(SPLIT_L) : l.layers.disable(SPLIT_L); } }   /* nur die deckenden Teile (Ebene 6): der halbdurchsichtige Geister-Halo (Ebene 7) wurde mit Licht milchig-hell und bleibt wie bisher */   /* Entwurf „autolicht“: Sonne, Himmelslicht, Flutlicht und Lichtsonde wirken auch im Auto-Durchgang (Helm-/TV-Kamera) – bisher bekam das eigene Auto dort nur die Umgebungsspiegelung (flache weiße Handschuhe, schwarze Wanne, kein Glanzlicht) */
   if (part === 1) { _seeN = 0; g.traverse(o => { if (o.userData.shpOnly) return; const m = o.material;   /* shpOnly: nur Schattenkarte (Klassiker) */ if (!m) { o.layers.enable(SPLIT_L); return; } if (Array.isArray(m)) m.forEach(fspMat); else fspMat(m);
     if (seeThru(Array.isArray(m) ? m[0] : m)) { o.layers.disable(SPLIT_L); o.layers.enable(SEE_L); if (o.visible) _seeN++; } else { o.layers.enable(SPLIT_L); o.layers.disable(SEE_L); } }); }
   else if (!_seeN) return;
@@ -2964,7 +2964,7 @@ function applyAtmo() {
   scene.fog = new THREE.Fog(TH.fog, TH.fogNear, TH.fogFar);
   hemi.color.setHex(TH.hemi[0]); hemi.groundColor.setHex(TH.hemi[1]); hemi.intensity = TH.hemi[2];
   sun.color.setHex(TH.lightCol ?? TH.sunCol); sun.intensity = TH.sunI;
-  { const gs = gx('sonne') && !TH.night && TH.sunI > 1.5; if (gs) sun.intensity = TH.sunI * 1.65; ENVP.probe.intensity = gs ? 0.92 : 1.5; }   /* Entwurf „sonne“: am Tag mehr Licht von der Sonne, weniger vom Himmel – Schatten bei rund einem Drittel der Sonnenhelligkeit statt der Hälfte (wie draußen), Gesamthelligkeit in der Sonne etwa gleich */
+  { const gs = gx('sonne') && !TH.night && TH.sunI > 1.5; if (gs) sun.intensity = TH.sunI * 1.4; ENVP.probe.intensity = gs ? 1.2 : 1.5; }   /* Entwurf „sonne“: am Tag mehr Licht von der Sonne, weniger vom Himmel – Schatten bei rund 45 % der Sonnenhelligkeit statt knapp 60 % (draußen sind es 25–30 %; der erste Versuch mit 1,65/0,92 ließ Flächen im Tribünenschatten zu dunkel werden), Sonnenflächen etwas heller */
   flood.intensity = TH.flood;
   sun.castShadow = TH.flood === 0; flood.castShadow = TH.flood > 0; flood.visible = TH.flood > 0;   /* Licht mit Stärke 0 nicht mitrechnen (sonst wertet jeder Pixel ein zweites Sonnenlicht aus) */
   renderer.toneMappingExposure = TH.exposure;

@@ -1,0 +1,500 @@
+diff --git a/index.html b/index.html
+index 7e616c1..b754b01 100644
+--- a/index.html
++++ b/index.html
+@@ -2447,7 +2447,8 @@ Object.defineProperty(THREE.MeshStandardMaterial.prototype, 'envMap', {
+     if (this._envMap) return this._envMap;
+     if (!ENVP.on || !ENVP.tex) return null;
+     if (this.metalness >= 0.1 || this.roughness < 0.65 || this.userData.env) return ENVP.tex;
+-    const pi = this.envMapIntensity === 1 ? undefined : this.envMapIntensity.toFixed(3);
++    const ei = this.envMapIntensity; if (ei !== this._piN) { this._piN = ei; this._piS = ei === 1 ? undefined : ei.toFixed(3); }   /* v3.10: Text nur neu bilden, wenn sich die Stärke geändert hat – three.js ruft envMap je Zeichenaufruf ab, vorher entstand jedes Mal eine Zeichenkette (toFixed) */
++    const pi = this._piS;
+     if (this.defines && this.defines.PROBE_I !== pi) { if (pi === undefined) delete this.defines.PROBE_I; else this.defines.PROBE_I = pi; }
+     return null;
+   },
+@@ -3325,6 +3326,18 @@ function updateStreaks(dt) {
+ // Partikel (Funken, Staub, Rauch)
+ const PT_V = 'attribute float aSize; attribute vec4 aCol; varying vec4 vC; uniform float uScale; void main(){ vC = aCol; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = aSize * uScale / max(-mv.z, 0.1); gl_Position = projectionMatrix * mv; }';
+ const PT_F = 'varying vec4 vC; uniform float uSoft; void main(){ float d = length(gl_PointCoord - 0.5); float a = uSoft > 0.5 ? smoothstep(0.5, 0.0, d) : smoothstep(0.5, 0.12, d); if (a * vC.a < 0.005) discard; gl_FragColor = vec4(vC.rgb, vC.a * a); }';
++// v3.10: Nur den geänderten Teil eines Puffers hochladen (three.js r160: BufferAttribute.addUpdateRange → gl.bufferSubData je Teilstück). s = erstes Element, c = Anzahl
++// (Elemente, nicht Zahlen); läuft der Bereich über das Ende, entstehen zwei Teilstücke. Wird zwischendurch nicht gezeichnet (Pause, Messläufe), sammeln sich Teilstücke:
++// ab 8 wird einmal alles hochgeladen (upAll), bis three.js das Hochladen meldet (onUpload). Ein zu großer Bereich ist immer richtig – nur nie ein zu kleiner.
++function upDone() { this.upAll = false; this.clearUpdateRanges(); }
++function upPart(a, s, c) {
++  if (c <= 0) return; a.needsUpdate = true;
++  if (a.upAll === undefined) { a.upAll = false; a.onUpload(upDone); }
++  if (a.upAll) return;
++  const n = a.count, z = a.itemSize;
++  if (c >= n || a.updateRanges.length >= 8) { a.clearUpdateRanges(); a.upAll = true; return; }
++  if (s + c <= n) a.addUpdateRange(s * z, c * z); else { a.addUpdateRange(s * z, (n - s) * z); a.addUpdateRange(0, (s + c - n) * z); }
++}
+ class Particles {
+   constructor(n, additive, soft) {
+     this.n = n; this.i = 0; this.p = new Float32Array(n * 3); this.v = new Float32Array(n * 3); this.life = new Float32Array(n); this.max = new Float32Array(n);
+@@ -3332,18 +3345,24 @@ class Particles {
+     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1)); geo.setAttribute('aCol', new THREE.BufferAttribute(this.col, 4));
+     this.mat = new THREE.ShaderMaterial({ uniforms: { uScale: { value: 500 }, uSoft: { value: soft ? 1 : 0 } }, vertexShader: PT_V, fragmentShader: PT_F, transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
+     this.pts = new THREE.Points(geo, this.mat); this.pts.frustumCulled = false; this.pts.visible = false; this.live = false; scene.add(this.pts);
++    this.w = 0;   /* v3.10: Länge des Fensters hinter this.i (Ring), in dem noch lebende Partikel liegen können */
+   }
+   emit(x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, grav) {
+-    const i = this.i; this.i = (i + 1) % this.n; y += PFLOOR; this.fl[i] = PFLOOR; this.live = true;
++    const i = this.i; this.i = (i + 1) % this.n; y += PFLOOR; this.fl[i] = PFLOOR; this.live = true; if (this.w < this.n) this.w++;
+     const k3 = i * 3, k4 = i * 4; this.p[k3] = x; this.p[k3 + 1] = y; this.p[k3 + 2] = z; this.v[k3] = vx; this.v[k3 + 1] = vy; this.v[k3 + 2] = vz; this.life[i] = life; this.max[i] = life; this.s[i * 2] = s0; this.s[i * 2 + 1] = s1; this.c[k4] = r; this.c[k4 + 1] = g; this.c[k4 + 2] = b; this.c[k4 + 3] = a; this.g[i] = grav;
+   }
+   update(dt) {
+     // Ruht das System (kein Partikel lebt), wird nichts gerechnet, nichts hochgeladen und nichts gezeichnet. Vorher gingen in JEDEM Bild alle drei Felder
+     // aller Systeme (17.860 Partikel ≈ 570 KB) an die Grafikkarte – auch wenn gar nichts zu sehen war (das Feuerwerk mit 14.000 läuft nur am Rennende).
+     if (!this.live) { if (this.pts.visible) this.pts.visible = false; return; }
+-    let alive = 0;
+-    for (let i = 0; i < this.n; i++) {
++    // v3.10: Die Partikel liegen als Ring im Feld (emit schreibt fortlaufend bei this.i). Gerechnet, hochgeladen und gezeichnet wird nur das Fenster der zuletzt
++    // ausgestoßenen, in dem noch welche leben können (w Plätze vor this.i) – vorher alle n Plätze samt allen drei Feldern (Funken: 3600 Durchläufe und 115 KB je Bild,
++    // solange ein einziger Funke lebt). Plätze außerhalb des Fensters sind tot und stehen schon auf Größe 0 / Deckkraft 0. Testschalter window.__oldPt = alter Weg.
++    const n = this.n, old = !!window.__oldPt, w = old ? n : this.w, s0 = old ? 0 : (this.i - w + n) % n;
++    let alive = 0, first = -1;
++    for (let q = 0, i = s0; q < w; q++, i = i + 1 === n ? 0 : i + 1) {
+       if (this.life[i] <= 0) { this.size[i] = 0; this.col[i * 4 + 3] = 0; continue; }
++      if (first < 0) first = q;
+       alive++; this.life[i] -= dt; const t = 1 - Math.max(this.life[i], 0) / this.max[i];
+       const k = i * 3; this.v[k + 1] += this.g[i] * dt;
+       this.p[k] += this.v[k] * dt; this.p[k + 1] += this.v[k + 1] * dt; this.p[k + 2] += this.v[k + 2] * dt;
+@@ -3352,7 +3371,9 @@ class Particles {
+       this.size[i] = lerp(this.s[i * 2], this.s[i * 2 + 1], t);
+       this.col[i * 4] = this.c[i * 4]; this.col[i * 4 + 1] = this.c[i * 4 + 1]; this.col[i * 4 + 2] = this.c[i * 4 + 2]; this.col[i * 4 + 3] = this.c[i * 4 + 3] * (1 - t) * Math.min(1, t * 8 + 0.3);
+     }
+-    const a = this.pts.geometry.attributes; a.position.needsUpdate = a.aSize.needsUpdate = a.aCol.needsUpdate = true;
++    const a = this.pts.geometry.attributes, wrap = s0 + w > n; upPart(a.position, s0, w); upPart(a.aSize, s0, w); upPart(a.aCol, s0, w);
++    this.pts.geometry.setDrawRange(wrap ? 0 : s0, wrap ? n : w);   /* Fenster läuft über das Ringende: alles zeichnen (tote Plätze haben Größe 0) – die Reihenfolge im Puffer bleibt wie bisher */
++    if (!old) this.w = first < 0 ? 0 : w - first;   /* vorn schon erloschene Plätze fallen aus dem Fenster (sie sind in diesem Durchlauf geleert und hochgeladen worden) */
+     this.pts.visible = true; EVT.fx++; if (!alive) this.live = false;   /* dieses Bild lädt noch die geleerten Felder hoch, ab dem nächsten ruht das System */
+   }
+ }
+@@ -4521,8 +4542,13 @@ function updateLine(dt) {
+   const M = RLINE.mesh; if (!M || !M.visible) return; RLINE.t -= dt; if (RLINE.t > 0) return; RLINE.t = 0.08;
+   const n = RLINE.idx.length, prof = RLINE.prof, ps = modL(pl.d), v = Math.max(0, pl.v), onlyBrake = S.line === 'brake';
+   const k0 = Math.floor(ps / (L / n)), bm = pl.brkMul || 1, gm = Math.sqrt(pl.gripMul || 1);
++  // v3.10: Sichtbar sind höchstens 105 Pfeile voraus (kk <= 104). Nur dieses Fenster wird geschrieben; Pfeile, die seit dem letzten Mal herausgefallen sind, werden
++  // ausgeblendet, und nur der betroffene Bereich geht an die Grafikkarte. Vorher: alle Pfeile der Strecke (Monza ~1.160, Nordschleife ~4.160) alle 0,08 s neu
++  // geschrieben und alle vier Puffer ganz hochgeladen (Monza ~176 KB je Mal). Erster Durchlauf nach dem Streckenbau und window.__oldLine: alles wie bisher.
++  const O = RLINE.out, W = Math.min(105, n), kn = k0 % n, kp = window.__oldLine || M.userData.k0 === undefined ? -1 : M.userData.k0, nn = kp < 0 ? n : W;
++  if (kp >= 0) for (let kk = 0; kk < W; kk++) { const k = (kp + kk) % n; if ((k - kn + n) % n >= W) { M.setMatrixAt(k, _lz); O.setMatrixAt(k, _lz); } }
+   // Rot genau ab dem Punkt, an dem man mit voller Bremse gerade noch auf das Kurventempo kommt (aus derselben Physik wie das Auto)
+-  for (let kk = 0; kk < n; kk++) {
++  for (let kk = 0; kk < nn; kk++) {
+     const k = (k0 + kk) % n, i = RLINE.idx[k];
+     const r = kk < 90 ? v / (prof[i] * gm * (bm > 1 ? Math.sqrt(bm) : 1)) : 0;   // >= 1: zu schnell, um dort noch rechtzeitig zu verzögern
+     // Farbe fließend: Grün -> Gelb (ab 88 % des Limits) -> Rot (am Limit). Größe nimmt mit der Entfernung ab, hinter ~500 m endet die Linie.
+@@ -4532,7 +4558,9 @@ function updateLine(dt) {
+     if (hide) { M.setMatrixAt(k, _lz); RLINE.out.setMatrixAt(k, _lz); }
+     else { _ls.set(f, 1, f); M.setMatrixAt(k, _lm.copy(RLINE.base[k]).scale(_ls)); RLINE.out.setMatrixAt(k, _lm.copy(RLINE.obase[k]).scale(_ls)); }
+   }
+-  M.instanceColor.needsUpdate = true; M.instanceMatrix.needsUpdate = true; RLINE.out.instanceMatrix.needsUpdate = true; RLINE.out.instanceColor.needsUpdate = true;
++  M.userData.k0 = kn;
++  let us = 0, uc = n; if (kp >= 0) { const d = (kn - kp + n) % n; if (d <= n - d) { us = kp; uc = d + W; } else { us = kn; uc = n - d + W; } }   /* altes und neues Fenster als ein Bereich (vorwärts bzw. rückwärts gewandert) */
++  upPart(M.instanceColor, us, uc); upPart(M.instanceMatrix, us, uc); upPart(O.instanceMatrix, us, uc); upPart(O.instanceColor, us, uc);
+ }
+ const RLMAT = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 0.35, 0.15), toneMapped: true });
+ const shadowGeo = new THREE.PlaneGeometry(2.4, 6).rotateX(-Math.PI / 2);
+@@ -11313,57 +11341,74 @@ const BOOST_NAME = 'ERS AKTIV';
+ // Tacho im Stil der F1-TV-Halografik („Halo HUD“ der Onboard-Übertragung): halbtransparentes Band entlang des Halo-Bogens, oben ein runder Tacho (km/h + mph, Ring mit
+ // rotem Ende), links davon Bremse- und rechts Gas-Balken, rechts die Gänge N–8 mit Drehzahl-Linie, links Fahrername und Rundenzeit.
+ // Ein Zeichenverfahren für beide Fälle: o = Ellipse (cx, cy, rx, ry), Bandbreite t, Bogen th0..th1; full = mit Name/Zeit (TV-Ansicht über dem echten Halo).
+-function haloDraw(g, o) {
++function haloDraw(g, o, B) {
+   const { cx, cy, rx, ry, t, th0, th1, full, visL = th0, visR = th1 } = o, k = ry / rx, F = '"Titillium Web",system-ui,sans-serif', thC = Math.PI * 1.5;
+   const kmh = pl.v * 3.6, gi = gearP(kmh), pre = preGo(), f = clamp(pre ? 0.05 + 0.95 * (pl.rev || 0) : pl.v < 0.5 ? 0 : gi.f, 0, 1);
++  const curG = pl.v < 0.5 || pre ? 'N' : gi.g, pos = Math.max(1, order.indexOf(pl) + 1), lapN = clamp(pl.lapsDone + 1, 1, S.laps), nb = document.body.classList.contains('noBoost'), g0 = g; let sOn = true, dOn = true;   /* v3.10: sOn = Unveränderliches zeichnen, dOn = Veränderliches zeichnen (alter Weg: beides in einem Zug) */
+   const P = (th, d) => [cx + (rx - d) * Math.cos(th), cy + (ry - d * k) * Math.sin(th)], tan = th => Math.atan2(ry * Math.cos(th), -rx * Math.sin(th));
+   const txt = (s2, th, d, size, col, w = 700, al = 'center') => { const [x, y] = P(th, d); g.save(); g.translate(x, y); g.rotate(tan(th)); g.font = w + ' ' + size + 'px ' + F; g.fillStyle = col; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s2, 0, 0); g.restore(); };
+   const quad = (tA, tB, dA, dB, col) => { const a = P(tA, dA), b = P(tB, dA), c = P(tB, dB), d = P(tA, dB); g.fillStyle = col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); };
++  const paint = () => {
+   // Band: dunkles Glas mit heller Außenkante und feiner Innenlinie
+-  g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, th0, th1); g.ellipse(cx, cy, rx - t, ry - t * k, 0, th1, th0, true); g.closePath();
+-  { const gr = g.createLinearGradient(0, cy - ry, 0, cy - ry + t * 2.5); gr.addColorStop(0, 'rgba(22,40,66,.62)'); gr.addColorStop(1, 'rgba(8,16,30,.55)'); g.fillStyle = gr; } g.fill();
+-  g.lineWidth = 1.4; g.strokeStyle = 'rgba(150,205,255,.55)'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, th0, th1); g.stroke();
+-  g.lineWidth = 1; g.strokeStyle = 'rgba(150,205,255,.18)'; g.beginPath(); g.ellipse(cx, cy, rx - t, ry - t * k, 0, th0, th1); g.stroke();
++  if (sOn) { g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, th0, th1); g.ellipse(cx, cy, rx - t, ry - t * k, 0, th1, th0, true); g.closePath();
++    { const gr = g.createLinearGradient(0, cy - ry, 0, cy - ry + t * 2.5); gr.addColorStop(0, 'rgba(22,40,66,.62)'); gr.addColorStop(1, 'rgba(8,16,30,.55)'); g.fillStyle = gr; } g.fill();
++    g.lineWidth = 1.4; g.strokeStyle = 'rgba(150,205,255,.55)'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, th0, th1); g.stroke();
++    g.lineWidth = 1; g.strokeStyle = 'rgba(150,205,255,.18)'; g.beginPath(); g.ellipse(cx, cy, rx - t, ry - t * k, 0, th0, th1); g.stroke();
+   // feine Rasterlinien im Band (wie die Struktur der TV-Grafik)
+-  g.strokeStyle = 'rgba(150,205,255,.07)'; g.lineWidth = 1; for (let th = th0 + 0.03; th < th1; th += 0.035) { const a = P(th, 2), b = P(th, t - 2); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
++    g.strokeStyle = 'rgba(150,205,255,.07)'; g.lineWidth = 1; for (let th = th0 + 0.03; th < th1; th += 0.035) { const a = P(th, 2), b = P(th, t - 2); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
+   const r0 = t * 1.08, [gx, gy] = P(thC, t * 0.5), aw = r0 * 1.15 / rx;   // Tacho-Kreis
+   // Bremse (links) und Gas (rechts): schräge Balken im Band
+   const nB = 8, bs = 0.2, br = pre ? 0 : (pl.brk || 0), th2 = pre ? (pl.rev || 0) : (pl.thr || 0);
+-  for (let i = 0; i < nB; i++) { const w = bs / nB, tl = thC - aw - (i + 1) * w, tr = thC + aw + i * w, onB = (nB - i) / nB <= br + 0.001, onT = (i + 1) / nB <= th2 + 0.001;
++  if (dOn) for (let i = 0; i < nB; i++) { const w = bs / nB, tl = thC - aw - (i + 1) * w, tr = thC + aw + i * w, onB = (nB - i) / nB <= br + 0.001, onT = (i + 1) / nB <= th2 + 0.001;
+     quad(tl + w * 0.2, tl + w * 0.8, t * 0.2, t * 0.85, onB ? '#ff3b2f' : 'rgba(255,255,255,.12)'); quad(tr + w * 0.2, tr + w * 0.8, t * 0.2, t * 0.85, onT ? '#33e070' : 'rgba(255,255,255,.12)'); }
+-  txt('BRAKE', thC - aw - 0.02, t + t * 0.28, Math.max(7, t * 0.24), 'rgba(255,255,255,.8)', 600, 'right'); txt('THROTTLE', thC + aw + 0.02, t + t * 0.28, Math.max(7, t * 0.24), 'rgba(255,255,255,.8)', 600, 'left');   /* bündig neben dem Tacho-Kreis: mittig gesetzt verschwand das „T“ von THROTTLE hinter dem Kreis */
++  if (sOn) { txt('BRAKE', thC - aw - 0.02, t + t * 0.28, Math.max(7, t * 0.24), 'rgba(255,255,255,.8)', 600, 'right'); txt('THROTTLE', thC + aw + 0.02, t + t * 0.28, Math.max(7, t * 0.24), 'rgba(255,255,255,.8)', 600, 'left'); }   /* bündig neben dem Tacho-Kreis: mittig gesetzt verschwand das „T“ von THROTTLE hinter dem Kreis */
+   // Gänge + Drehzahl rechts
+-  { const n0 = thC + aw + bs + 0.07, n1 = Math.max(n0 + 0.2, Math.min(th1 - 0.06, visR - 0.07, n0 + 0.5)), G = ['N', ...Array.from({ length: gi.n || 8 }, (_, k) => k + 1)], cur = pl.v < 0.5 || pre ? 'N' : gi.g;
+-    G.forEach((v, i) => { const th = n0 + (n1 - n0) * i / (G.length - 1), on = String(v) === String(cur); txt(String(v), th, t * 0.36, on ? t * 0.62 : t * 0.34, on ? '#ffffff' : 'rgba(255,255,255,.55)', on ? 800 : 600); });
+-    txt('GEARS', n1 + 0.035, t * 0.36, Math.max(6, t * 0.2), 'rgba(255,255,255,.6)', 600, 'left');
+-    g.lineWidth = Math.max(1.5, t * 0.07); g.strokeStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.78, ry - t * 0.78 * k, 0, n0, n1); g.stroke();
+-    g.strokeStyle = f > 0.93 ? '#ff4a1a' : '#ffffff'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.78, ry - t * 0.78 * k, 0, n0, n0 + (n1 - n0) * f); g.stroke();
+-    txt('RPM x1000', (n0 + n1) / 2 + 0.05, t * 1.0, Math.max(6, t * 0.2), 'rgba(255,255,255,.55)', 600); }
++  { const n0 = thC + aw + bs + 0.07, n1 = Math.max(n0 + 0.2, Math.min(th1 - 0.06, visR - 0.07, n0 + 0.5)), cur = curG;
++    if (sOn) { const G = ['N', ...Array.from({ length: gi.n || 8 }, (_, k) => k + 1)]; G.forEach((v, i) => { const th = n0 + (n1 - n0) * i / (G.length - 1), on = String(v) === String(cur); txt(String(v), th, t * 0.36, on ? t * 0.62 : t * 0.34, on ? '#ffffff' : 'rgba(255,255,255,.55)', on ? 800 : 600); });
++      txt('GEARS', n1 + 0.035, t * 0.36, Math.max(6, t * 0.2), 'rgba(255,255,255,.6)', 600, 'left'); }
++    g.lineWidth = Math.max(1.5, t * 0.07); if (sOn) { g.strokeStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.78, ry - t * 0.78 * k, 0, n0, n1); g.stroke(); }
++    if (dOn) { g.strokeStyle = f > 0.93 ? '#ff4a1a' : '#ffffff'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.78, ry - t * 0.78 * k, 0, n0, n0 + (n1 - n0) * f); g.stroke(); }
++    if (dOn) txt('RPM x1000', (n0 + n1) / 2 + 0.05, t * 1.0, Math.max(6, t * 0.2), 'rgba(255,255,255,.55)', 600); }   /* v3.10: bleibt beim Veränderlichen – die Beschriftung liegt dicht unter der Drehzahl-Linie und wurde schon bisher NACH ihr gezeichnet (mit breiter Ersatzschrift berühren sich beide) */
+   // links: Position, Runde, Rundenzeit (ersetzt die Anzeigen oben in der Mitte und oben links) – in der TV-Ansicht zusätzlich der Fahrername
+-  { const n1 = thC - aw - bs - 0.07, n0 = Math.min(Math.max(th0 + 0.05, visL + 0.02), n1 - 0.2), pos = Math.max(1, order.indexOf(pl) + 1), cur = raceState === 'race' && pl.lapsDone >= 0 && !pl.finished ? raceTime - pl.lapStart : 0;   /* n0: erst ab dem sichtbaren Teil des Bogens – in der TV-Ansicht lag die Platzierung sonst außerhalb des Bildes bzw. unter den Lenktasten */
+-    g.save(); g.lineWidth = 1.4; g.strokeStyle = 'rgba(225,6,0,.9)'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.08, ry - t * 0.08 * k, 0, n0, n1); g.ellipse(cx, cy, rx - t * 0.92, ry - t * 0.92 * k, 0, n1, n0, true); g.closePath(); g.stroke();
+-    g.font = '800 ' + t * 0.44 + 'px ' + F; const pw = (g.measureText('P' + pos).width + t * 0.5) / (rx - t * 0.5), pe = n0 + pw;   // roter Block genau so breit wie „P16“ + Rand
+-    g.fillStyle = 'rgba(225,6,0,.9)'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.08, ry - t * 0.08 * k, 0, n0, pe); g.ellipse(cx, cy, rx - t * 0.92, ry - t * 0.92 * k, 0, pe, n0, true); g.closePath(); g.fill(); g.restore();
+-    txt('P' + pos, (n0 + pe) / 2, t * 0.5, t * 0.44, '#fff', 800);
+-    const mm = (pe + 0.02 + n1) / 2, nm = String(pl.name || '').split(' ').pop().toUpperCase(), lapS = 'RUNDE ' + clamp(pl.lapsDone + 1, 1, S.laps) + '/' + S.laps, av = (n1 - pe - 0.04) * (rx - t * 0.5);
++  { const n1 = thC - aw - bs - 0.07, n0 = Math.min(Math.max(th0 + 0.05, visL + 0.02), n1 - 0.2), cur = raceState === 'race' && pl.lapsDone >= 0 && !pl.finished ? raceTime - pl.lapStart : 0;   /* n0: erst ab dem sichtbaren Teil des Bogens – in der TV-Ansicht lag die Platzierung sonst außerhalb des Bildes bzw. unter den Lenktasten */
++    let pe; if (sOn) { g.save(); g.lineWidth = 1.4; g.strokeStyle = 'rgba(225,6,0,.9)'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.08, ry - t * 0.08 * k, 0, n0, n1); g.ellipse(cx, cy, rx - t * 0.92, ry - t * 0.92 * k, 0, n1, n0, true); g.closePath(); g.stroke();
++      g.font = '800 ' + t * 0.44 + 'px ' + F; const pw = (g.measureText('P' + pos).width + t * 0.5) / (rx - t * 0.5); pe = n0 + pw; if (B) B.pe = pe;   // roter Block genau so breit wie „P16“ + Rand
++      g.fillStyle = 'rgba(225,6,0,.9)'; g.beginPath(); g.ellipse(cx, cy, rx - t * 0.08, ry - t * 0.08 * k, 0, n0, pe); g.ellipse(cx, cy, rx - t * 0.92, ry - t * 0.92 * k, 0, pe, n0, true); g.closePath(); g.fill(); g.restore();
++      txt('P' + pos, (n0 + pe) / 2, t * 0.5, t * 0.44, '#fff', 800); } else pe = B.pe;   /* nur Veränderliches: Breite des roten Blocks aus dem Durchgang der Ebene (gleicher Platz, gleiche Schrift) */
++    const mm = (pe + 0.02 + n1) / 2, av = (n1 - pe - 0.04) * (rx - t * 0.5);
+     const fit = (str, size, w) => { g.font = w + ' ' + size + 'px ' + F; const m = g.measureText(str).width; return m > av ? size * av / m : size; };   // passt der Text nicht in den sichtbaren Abschnitt, wird er kleiner gesetzt
+-    g.font = '700 ' + t * 0.27 + 'px ' + F; const l1 = full && g.measureText(nm + '  ' + lapS).width <= av ? nm + '  ' + lapS : lapS, tm = cur ? fmt(cur) : pl.best ? fmt(pl.best) : '0:00.000';
+-    txt(l1, mm, t * 0.3, fit(l1, t * 0.27, 700), 'rgba(255,255,255,.75)', 700);
+-    txt(tm, mm, t * 0.68, fit(tm, t * 0.4, 800), '#fff', 800); }
++    if (sOn) { const nm = String(pl.name || '').split(' ').pop().toUpperCase(), lapS = 'RUNDE ' + lapN + '/' + S.laps; g.font = '700 ' + t * 0.27 + 'px ' + F; const l1 = full && g.measureText(nm + '  ' + lapS).width <= av ? nm + '  ' + lapS : lapS;
++      txt(l1, mm, t * 0.3, fit(l1, t * 0.27, 700), 'rgba(255,255,255,.75)', 700); }
++    if (dOn) { const tm = cur ? fmt(cur) : pl.best ? fmt(pl.best) : '0:00.000'; txt(tm, mm, t * 0.68, fit(tm, t * 0.4, 800), '#fff', 800); } }
+   // Tacho-Kreis oben
+-  g.fillStyle = 'rgba(10,16,28,.88)'; g.beginPath(); g.arc(gx, gy, r0, 0, Math.PI * 2); g.fill(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(150,205,255,.5)'; g.stroke();
++  if (sOn) { g.fillStyle = 'rgba(10,16,28,.88)'; g.beginPath(); g.arc(gx, gy, r0, 0, Math.PI * 2); g.fill(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(150,205,255,.5)'; g.stroke(); }
+   { const s0 = Math.PI * 0.75, s1 = Math.PI * 2.25, fr = clamp(kmh / 350, 0, 1), rr = r0 * 0.84; g.lineCap = 'round'; g.lineWidth = Math.max(2.5, r0 * 0.11);
+-    g.strokeStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.arc(gx, gy, rr, s0, s1); g.stroke();
+-    if (fr > 0.003) { const e = s0 + (s1 - s0) * fr, red = Math.max(s0, e - 0.5); g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(gx, gy, rr, s0, red); g.stroke(); g.strokeStyle = '#ff4a1a'; g.beginPath(); g.arc(gx, gy, rr, red, e); g.stroke(); }
++    if (sOn) { g.strokeStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.arc(gx, gy, rr, s0, s1); g.stroke(); }
++    if (dOn && fr > 0.003) { const e = s0 + (s1 - s0) * fr, red = Math.max(s0, e - 0.5); g.strokeStyle = '#ffffff'; g.beginPath(); g.arc(gx, gy, rr, s0, red); g.stroke(); g.strokeStyle = '#ff4a1a'; g.beginPath(); g.arc(gx, gy, rr, red, e); g.stroke(); }
+     g.lineCap = 'butt'; }
+-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '600 ' + r0 * 0.2 + 'px ' + F; g.fillText('KM/H', gx, gy - r0 * 0.5);
+-  g.fillStyle = '#fff'; g.font = '800 ' + r0 * 0.56 + 'px ' + F; g.fillText(Math.round(kmh), gx, gy - r0 * 0.07);
+-  g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(gx - r0 * 0.5, gy + r0 * 0.22, r0, 1);
+-  g.fillStyle = '#fff'; g.font = '700 ' + r0 * 0.34 + 'px ' + F; g.fillText(Math.round(kmh * 0.6214), gx, gy + r0 * 0.47); g.fillStyle = 'rgba(255,255,255,.65)'; g.font = '600 ' + r0 * 0.16 + 'px ' + F; g.fillText('MPH', gx, gy + r0 * 0.72);
++  g.textAlign = 'center'; g.textBaseline = 'middle'; if (sOn) { g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '600 ' + r0 * 0.2 + 'px ' + F; g.fillText('KM/H', gx, gy - r0 * 0.5); }
++  if (dOn) { g.fillStyle = '#fff'; g.font = '800 ' + r0 * 0.56 + 'px ' + F; g.fillText(Math.round(kmh), gx, gy - r0 * 0.07); }
++  if (sOn) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(gx - r0 * 0.5, gy + r0 * 0.22, r0, 1); }
++  if (dOn) { g.fillStyle = '#fff'; g.font = '700 ' + r0 * 0.34 + 'px ' + F; g.fillText(Math.round(kmh * 0.6214), gx, gy + r0 * 0.47); } if (sOn) { g.fillStyle = 'rgba(255,255,255,.65)'; g.font = '600 ' + r0 * 0.16 + 'px ' + F; g.fillText('MPH', gx, gy + r0 * 0.72); }
+   // ERS (nicht beim Kart): kleiner gelber Balken unter dem Tacho
+-  if (!document.body.classList.contains('noBoost')) { const w = r0 * 1.5, x0 = gx - w / 2, y = gy + r0 + 6, b2 = clamp(pl.bat || 0, 0, 1); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x0, y, w, 3); g.fillStyle = pl.boosting ? '#fff27a' : '#ffd400'; g.fillRect(x0, y, w * b2, 3);
+-    g.font = '700 ' + Math.max(6, r0 * 0.15) + 'px ' + F; g.fillStyle = 'rgba(255,212,0,.9)'; g.fillText(pl.boosting ? BOOST_NAME : 'ERS ' + Math.round(b2 * 100) + '%', gx, y + 9); }
+-}
++  if (!nb) { const w = r0 * 1.5, x0 = gx - w / 2, y = gy + r0 + 6, b2 = clamp(pl.bat || 0, 0, 1); if (sOn) { g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x0, y, w, 3); } if (dOn) { g.fillStyle = pl.boosting ? '#fff27a' : '#ffd400'; g.fillRect(x0, y, w * b2, 3);
++    g.font = '700 ' + Math.max(6, r0 * 0.15) + 'px ' + F; g.fillStyle = 'rgba(255,212,0,.9)'; g.fillText(pl.boosting ? BOOST_NAME : 'ERS ' + Math.round(b2 * 100) + '%', gx, y + 9); } }
++  };
++  // v3.10 (Leistung): Band, Raster, Beschriftungen, Gänge, Platz, Runde und Tacho-Kreis ändern sich selten – sie liegen fertig gezeichnet in einer zweiten Leinwand (B.cv) und werden
++  // je Bild nur kopiert; neu gezeichnet werden nur Balken, Drehzahl-Linie samt Beschriftung, Rundenzeit, Tempo und ERS. Vorher: 30× je Sekunde ~65 Rasterlinien, ~21 Texte, 4 Textmessungen, 1 Verlauf.
++  // Die Ebene entsteht neu, wenn sich Gang, Platz, Runde, Name, Lage (o.k, visL/visR), Klasse oder die geladenen Schriften ändern – und vorsorglich einmal je Sekunde
++  // (falls der Browser die Leinwand verwirft). Reihenfolge geprüft (Byte für Byte gegen den alten Weg): Kein veränderliches Teil liegt unter einem unveränderlichen.
++  // Wer hier ein Teil ergänzt oder verschiebt, muss das wieder prüfen. Testschalter window.__oldHalo = alter Weg.
++  if (!B) { paint(); return; }
++  const kv = [o.k, visL, visR, curG, pos, full ? pl.name : 0, lapN, S.laps, gi.n || 8, nb, HALOF.n]; let same = B.n-- > 0; for (let i = 0; i < kv.length; i++) if (B.kv[i] !== kv[i]) { B.kv[i] = kv[i]; same = false; }
++  const tf = o.tf;
++  if (!same) { const c = g0.canvas; if (!B.cv) { B.cv = document.createElement('canvas'); B.g = B.cv.getContext('2d'); } if (B.cv.width !== c.width || B.cv.height !== c.height) { B.cv.width = c.width; B.cv.height = c.height; }
++    g = B.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(tf[0], tf[1], tf[2], tf[3], tf[4], tf[5]); dOn = false; paint(); g = g0; B.n = 30; B.rb++; }
++  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(B.cv, 0, 0); g.setTransform(tf[0], tf[1], tf[2], tf[3], tf[4], tf[5]);   /* 1:1 kopiert (gleiche Größe, keine Skalierung) */
++  sOn = false; dOn = true; paint();
++}
++const HALOF = { n: 0 }; if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { HALOF.n++; });   /* v3.10: Spielschrift nachgeladen → Ebenen neu zeichnen */
++const HALOB = { g: { cv: null, g: null, kv: [], n: 0, pe: 0, rb: 0 }, tv: { cv: null, g: null, kv: [], n: 0, pe: 0, rb: 0 } };   /* v3.10: unveränderliche Ebene je Ziel (Tacho unten, TV-Band); rb zählt das Neuzeichnen der Ebene */
+ // Klassiker (v2.69): Tacho im Stil der Zeit statt der heutigen Halo-Grafik – Zeichenfläche 320 × 120 (logisch), 30× je Sekunde wie drawGauge.
+ // Stil nach HIST_CAR.gauge (nicht nach dem Bildfilter fx): 1 auch Ferrari 312, 3 auch MP4/13 und RB8.
+ // 1 Lotus 1970: Armaturenbrett (Schrumpflack, Nieten) mit großem Drehzahlmesser, Öl- und Wasseranzeige, Schreibmaschinenschrift
+@@ -11375,6 +11420,7 @@ function histGauge(g, H) {
+   const lap = clamp(pl.lapsDone + 1, 1, S.laps), cur = raceState === 'race' && pl.lapsDone >= 0 && !pl.finished ? raceTime - pl.lapStart : 0, tm = cur ? fmt(cur) : pl.best ? fmt(pl.best) : '0:00.000';
+   const gear = pl.v < 0.5 || pre ? 'N' : String(gi.g), thr = pre ? (pl.rev || 0) : (pl.thr || 0);
+   HGV.oil += ((0.35 + thr * 0.45 + rpm / H.rpm[1] * 0.15) - HGV.oil) * 0.05; HGV.wat += ((0.45 + Math.min(1, raceTime / 120) * 0.25) - HGV.wat) * 0.01;
++  if (!g) return;   /* v3.10: Tacho ausgeblendet – nur die Zeiger weiterführen (gleicher Stand wie bisher beim Zurückschalten) */
+   const dial = (cx, cy, r, a0, a1, f, o) => {   // Rundinstrument: Gehäuse, Skala, Zeiger
+     const bez = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r); bez.addColorStop(0, o.b0); bez.addColorStop(0.5, o.b1); bez.addColorStop(1, o.b0);
+     g.fillStyle = bez; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = o.face; g.beginPath(); g.arc(cx, cy, r * 0.88, 0, 7); g.fill();
+@@ -11424,7 +11470,10 @@ function histGauge(g, H) {
+     for (const [x, y, c] of [[34, 52, '#ffd400'], [34, 82, '#d81e1e'], [286, 52, '#2a62d8'], [286, 82, '#f2f2f2']]) { g.fillStyle = '#050506'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(x - 2, y - 2, 2.2, 0, 7); g.fill(); }
+   }
+ }
+-function drawGauge() { const g = gG; g.clearRect(0, 0, 640, 240); g.save(); g.scale(2, 2); if (pl && pl.mesh && pl.mesh.H) { histGauge(g, pl.mesh.H); g.restore(); return; } haloDraw(g, { cx: 160, cy: 150, rx: 152, ry: 100, t: 26, th0: Math.PI + 0.42, th1: Math.PI * 2 - 0.42, full: false });   /* flacher Bogen: Schrift links steht fast waagerecht */ g.restore(); }
++const GAUGE_O = { cx: 160, cy: 150, rx: 152, ry: 100, t: 26, th0: Math.PI + 0.42, th1: Math.PI * 2 - 0.42, full: false, k: 'g', tf: [2, 0, 0, 2, 0, 0] };   /* flacher Bogen: Schrift links steht fast waagerecht */
++function drawGauge(hid) {   /* v3.10: hid = Tacho ist ausgeblendet (Cockpit, TV-Kamera) → nichts zeichnen; vorher 30 unsichtbare Komplett-Zeichnungen je Sekunde. Klassiker führen nur die Glättung der Öl-/Wasser-Zeiger weiter */
++  if (hid) { if (pl && pl.mesh && pl.mesh.H) histGauge(null, pl.mesh.H); return; }
++  const g = gG; g.clearRect(0, 0, 640, 240); g.save(); g.scale(2, 2); if (pl && pl.mesh && pl.mesh.H) { histGauge(g, pl.mesh.H); g.restore(); return; } haloDraw(g, GAUGE_O, window.__oldHalo ? null : HALOB.g); g.restore(); }
+ // TV-Ansicht: die Grafik liegt auf dem echten Halo – drei Punkte des Halo-Bogens werden auf den Bildschirm projiziert, daraus die Ellipse
+ const HHC = $('#haloHud'), HHG = HHC.getContext('2d'), _hv = new THREE.Vector3();
+ // Helmrand in der Cockpitansicht (wie Need for Speed Shift): unscharfe Polsterung und Visierkante an den Bildrändern. Einmal als SVG gebaut (Unschärfe im SVG-Filter, statisch).
+@@ -11485,11 +11534,11 @@ function drawHaloHud() {
+     { const r0 = t * 1.08, gx = cx, gy = cy - (ry - t * 0.5 * k); add(gx - r0 * 1.2, gy - r0); add(gx + r0 * 1.2, gy + r0 + 26); }   /* Tacho-Kreis mit ERS-Balken darunter */
+     const P = 8; x0 = Math.max(0, Math.floor(x0 - P)); y0 = Math.max(0, Math.floor(y0 - P)); x1 = Math.min(W, Math.ceil(x1 + P)); y1 = Math.min(H, Math.ceil(y1 + P));
+     HH.bb = x1 > x0 + 8 && y1 > y0 + 8 ? [x0, y0, x1 - x0, y1 - y0] : [0, 0, W, H]; const [bx, by, bw, bh] = HH.bb, st = HHC.style;
+-    st.left = bx + 'px'; st.top = by + 'px'; st.width = bw + 'px'; st.height = bh + 'px'; st.right = st.bottom = 'auto'; HHC.width = Math.round(bw * dpr); HHC.height = Math.round(bh * dpr); }
++    st.left = bx + 'px'; st.top = by + 'px'; st.width = bw + 'px'; st.height = bh + 'px'; st.right = st.bottom = 'auto'; HHC.width = Math.round(bw * dpr); HHC.height = Math.round(bh * dpr); HH.tf = [dpr, 0, 0, dpr, -bx * dpr, -by * dpr]; }
+   { const [bx, by, bw, bh] = HH.bb; HHG.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr); HHG.clearRect(bx, by, bw, bh); }
+   const seen = th => { const x = cx + (rx - t * 0.5) * Math.cos(th), y = cy + (ry - t * 0.5 * k) * Math.sin(th); return x > 8 && x < W - 8 && y < H - 8 && !HH.obst.some(r => x > r.left - 6 && x < r.right + 6 && y > r.top - 6 && y < r.bottom + 6); };
+   let visL = th0, visR = th1; while (visL < Math.PI * 1.4 && !seen(visL)) visL += 0.01; while (visR > Math.PI * 1.6 && !seen(visR)) visR -= 0.01;   // Bogen nur dort beschriften, wo er im Bild und nicht unter den Tasten liegt
+-  haloDraw(HHG, { cx, cy, rx, ry, t, th0, th1, full: true, visL, visR });
++  haloDraw(HHG, { cx, cy, rx, ry, t, th0, th1, full: true, visL, visR, k: HH.bbKey, tf: HH.tf }, window.__oldHalo ? null : HALOB.tv);
+ }
+ 
+ /* ======================= Eingabe ======================= */
+@@ -11704,23 +11753,29 @@ function sndLoad(url) { if (!ac || SNDB[url] !== undefined) return; SNDB[url] =
+   fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej))).then(buf => { SNDB[url] = buf; }).catch(() => { SNDB[url] = null; }); }
+ const sndBuf = url => (SNDB[url] && typeof SNDB[url] === 'object' ? SNDB[url] : null);
+ function sndPreload() { for (const k in SND_ENG) { if (SND_ENG[k].lazy) continue; for (const l of SND_ENG[k].loops) sndLoad(l[0]); sndLoad(SND_ENG[k].schub[0]); if (SND_ENG[k].alt) sndLoad(SND_ENG[k].alt[0]); for (const b of SND_ENG[k].blips || []) sndLoad(b); for (const q of (SND_ENG[k].gran || {}).quellen || []) sndLoad(q.file); } for (const c in SND_CRASH) for (const k in SND_CRASH[c]) sndLoad(SND_CRASH[c][k]); for (const k in SND_FX) sndLoad(SND_FX[k]); }
++// v3.10: Audio-Parameter im Takt nur setzen, wenn sich Zielwert oder Zeitkonstante geändert haben. Ein erneutes setTargetAtTime mit gleichem Ziel und gleicher
++// Zeitkonstante ändert den Verlauf nicht (der Wert läuft ohnehin exponentiell auf dieses Ziel zu), kostet aber je Aufruf einen Eintrag in der Ereignisliste des
++// Parameters. Schwelle bewusst 0: übersprungen wird nur bei exakt gleichen Werten, der Klang bleibt rechnerisch derselbe. Gemerkt wird am Parameter selbst
++// (geht das Merkfeld verloren, wird einfach wieder gesetzt). Nur für Parameter, die ausschließlich hier gesetzt werden. Testschalter window.__oldSnd = jedes Bild setzen.
++let SND_ALL = false;
++const sTA = (p, v, t, tc) => { if (p._tv === v && p._tc === tc && !SND_ALL) return; p._tv = v; p._tc = tc; p.setTargetAtTime(v, t, tc); };
+ // Motor-Aufnahmen abspielen: gibt true zurück, wenn die Aufnahme läuft (dann schweigt der synthetische Motor)
+ function sndEngine(E, cls, on, load, t) {
+   const M = E.smp; if (!M) return false;
+-  const D = cls && SND_ENG[cls], bufs = D ? D.loops.map(l => sndBuf(l[0])) : [], bS = D ? sndBuf(D.schub[0]) : null;
+-  if (!D || bufs.some(b => !b)) { if (M.cls) { for (const v of M.v) { try { v.src.stop(); } catch (e) {} } if (M.s) { try { M.s.src.stop(); } catch (e) {} } M.v = []; M.s = null; M.cls = null; M.out.gain.setTargetAtTime(0, t, 0.05); } return false; }   // erst wenn alle Stufen geladen sind (sonst Lücken im Drehzahlband)
++  const D = cls && SND_ENG[cls], bS = D ? sndBuf(D.schub[0]) : null; let rdy = !!D; if (D) for (let i = 0; i < D.loops.length; i++) if (!sndBuf(D.loops[i][0])) { rdy = false; break; }   /* v3.10: ohne Wegwerf-Feld je Bild */
++  if (!rdy) { if (M.cls) { for (const v of M.v) { try { v.src.stop(); } catch (e) {} } if (M.s) { try { M.s.src.stop(); } catch (e) {} } M.v = []; M.s = null; M.cls = null; sTA(M.out.gain, 0, t, 0.05); } return false; }   // erst wenn alle Stufen geladen sind (sonst Lücken im Drehzahlband)
+   const key = cls + (bS ? 'S' : '');
+-  if (M.cls !== key) { for (const v of M.v) { try { v.src.stop(t + 0.05); } catch (e) {} } if (M.s) { try { M.s.src.stop(t + 0.05); } catch (e) {} } M.v = []; M.s = null; M.gr = null; M.cls = key;
++  if (M.cls !== key) { for (const v of M.v) { try { v.src.stop(t + 0.05); } catch (e) {} } if (M.s) { try { M.s.src.stop(t + 0.05); } catch (e) {} } M.v = []; M.s = null; M.gr = null; M.cls = key; const bufs = D.loops.map(l => sndBuf(l[0]));
+     D.loops.forEach(([, base], i) => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = bufs[i]; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(M.lp); src.start(t, Math.random() * bufs[i].duration); M.v.push({ src, g, base }); });
+     if (bS) { const g = ac.createGain(); g.gain.value = 0; g.connect(M.out); M.s = { src: null, g, base: D.schub[1], on: false }; } }
+   const fq = E.rpm / 60 * D.cyl, V = M.v, n = V.length;   // echte Zündfrequenz
+   let gw = 0; if (D.gran && D.gran.quellen.every(q => sndBuf(q.file))) { gw = clamp((E.rpm - D.gran.von) / (D.gran.bis - D.gran.von), 0, 1); if (D.gran.aus) gw *= 1 - clamp((E.rpm - D.gran.aus[0]) / (D.gran.aus[1] - D.gran.aus[0]), 0, 1); gw = gw * gw * (3 - 2 * gw); }   // v2.14: aus = Drehzahl-Bereich, in dem die Stufen-Schleifen wieder übernehmen   // Anteil der Granular-Wiedergabe
+   // die zwei Stufen, die fq einschließen: gleich laut (Kosinus/Sinus) im logarithmischen Abstand überblenden – beide auf dieselbe Tonhöhe gestimmt, also kein Schweben
+-  if (n === 1) { V[0].g.gain.setTargetAtTime(Math.cos(gw * Math.PI / 2), t, 0.03);   /* gleich laut überblenden (linear sackte die Mitte ab) */ V[0].src.playbackRate.setTargetAtTime(clamp(fq / V[0].base, 0.4, 2.2), t, 0.015); } else {
++  if (n === 1) { sTA(V[0].g.gain, Math.cos(gw * Math.PI / 2), t, 0.03);   /* gleich laut überblenden (linear sackte die Mitte ab) */ sTA(V[0].src.playbackRate, clamp(fq / V[0].base, 0.4, 2.2), t, 0.015); } else {
+   let i = 0; while (i < n - 2 && fq > V[i + 1].base) i++;
+   let x = clamp(Math.log(fq / V[i].base) / Math.log(V[i + 1].base / V[i].base), 0, 1); const XF = D.loops[i][2] || D.xf || [0.38, 0.24]; x = clamp((x - XF[0]) / XF[1], 0, 1); x = x * x * (3 - 2 * x);   // v2.01: nur im mittleren Viertel überblenden – zwei Aufnahmen gleicher Tonhöhe dauerhaft gemischt ergaben ein „wellenartiges“ Schweben (z. B. F1 bei Vmax)
+   V.forEach((v, k) => { const w = k === i ? Math.cos(x * Math.PI / 2) : k === i + 1 ? Math.sin(x * Math.PI / 2) : 0;
+-    v.g.gain.setTargetAtTime(w * Math.cos(gw * Math.PI / 2), t, 0.03); if (w > 0.001 || v.g.gain.value > 0.001) v.src.playbackRate.setTargetAtTime(clamp(fq / v.base, 0.4, 2.2), t, 0.015); }); }
++    sTA(v.g.gain, w * Math.cos(gw * Math.PI / 2), t, 0.03); if (w > 0.001 || v.g.gain.value > 0.001) sTA(v.src.playbackRate, clamp(fq / v.base, 0.4, 2.2), t, 0.015); }); }
+   M.gw = gw; if (D.gran && on && gw > 0) { const G = D.gran; let x2 = G.quellen.length > 1 ? clamp((E.rpm - (G.wechsel - G.xf)) / (2 * G.xf), 0, 1) : 0; x2 = x2 * x2 * (3 - 2 * x2);   // Übergabe Durchzug 1 → 2
+     const a = Math.sin(gw * Math.PI / 2); M.gr ||= []; G.quellen.forEach((q, i) => { const w = a * (i === 0 ? Math.cos(x2 * Math.PI / 2) : Math.sin(x2 * Math.PI / 2)); granTick(M, q, E.rpm, t, w, i); }); }
+   // Gas weg: Schub-Loop (Knallen/Blubbern) bei hoher Drehzahl, bei jedem Lupfen an zufälliger Stelle neu gestartet (sonst hört man die Wiederholung)
+@@ -11728,8 +11783,8 @@ function sndEngine(E, cls, on, load, t) {
+   if (M.s) { const S = M.s;
+     if (sAmt > 0.05 && !S.on) { S.on = true; try { S.src && S.src.stop(t + 0.1); } catch (e) {} const src = ac.createBufferSource(); src.buffer = bS; src.loop = true; src.connect(S.g); src.start(t, Math.random() * bS.duration); S.src = src; }
+     else if (sAmt < 0.01 && S.on && S.g.gain.value < 0.01) { S.on = false; try { S.src.stop(t + 0.05); } catch (e) {} S.src = null; }
+-    if (S.src) S.src.playbackRate.setTargetAtTime(clamp(fq / S.base, 0.5, 1.8), t, 0.03);
+-    S.g.gain.setTargetAtTime(sAmt * D.schub[2] * D.vol, t, sAmt > S.g.gain.value ? 0.03 : 0.12); }
++    if (S.src) sTA(S.src.playbackRate, clamp(fq / S.base, 0.5, 1.8), t, 0.03);
++    sTA(S.g.gain, sAmt * D.schub[2] * D.vol, t, sAmt > S.g.gain.value ? 0.03 : 0.12); }
+   // v2.07: Gasstoß im Stand = echte Aufnahme (Roadster). Schleifen konstanter Drehzahl klingen schnell hoch- und runtergezogen wie eine Sirene;
+   // ein echter Gasstoß hat Ansaugen, Knall beim Hochdrehen und Nachblubbern. Bei Gas-Antippen im Stand läuft einer von drei echten Gasstößen,
+   // die Schleifen schweigen solange. Wird das Gas nach dem Hochdrehen gehalten, blendet der Gasstoß aus und die Schleifen übernehmen.
+@@ -11740,10 +11795,10 @@ function sndEngine(E, cls, on, load, t) {
+         g.gain.value = 1; src.connect(g); g.connect(sfxBus()); src.start(t);   /* Leerlauf-Anteil so laut wie die Leerlauf-Schleife (Stand v2.07d) */ M.bl = { src, g, peak: t + 0.3, end: t + b.duration / src.playbackRate.value }; } }
+     else if (B && (t > B.end - 0.3 || !on || !still || (load > 0.5 && t > B.peak))) { B.g.gain.setTargetAtTime(0, t, load > 0.5 ? 0.05 : 0.08);   /* v2.15: Gas gehalten → schon an der Spitze ausblenden (sonst hört man den Abfall unter dem gehaltenen Ton) */   /* 0,3 s vor dem Ende: Gasstoß blendet aus, während die Schleife einblendet (Stand v2.07d) */ try { B.src.stop(t + 0.5); } catch (e) {} M.bl = null; M.blRel = t + 0.4; }
+   }
+-  M.lp.frequency.setTargetAtTime(1500 + load * 10500, t, 0.05);   // Gas weg: dumpfer (Schub), Vollgas: offen
++  sTA(M.lp.frequency, 1500 + load * 10500, t, 0.05);   // Gas weg: dumpfer (Schub), Vollgas: offen
+   const cut = E.cut > 0 ? D.cut[1] : 1;
+   const gv = on && !M.bl ? D.vol * cut * (0.5 + 0.5 * load) * (1 - 0.35 * sAmt) : 0;
+-  M.out.gain.setTargetAtTime(gv, t, M.bl ? 0.02 : M.blRel && t < M.blRel ? 0.08 : E.cut > 0 ? 0.008 : D.gran && gv > M.out.gain.value ? 0.14 : 0.04);   // Roadster: Gasgeben blendet weich ein (~0,4 s), Gas weg bleibt schnell   // während eines echten Gasstoßes schweigen die Schleifen
++  sTA(M.out.gain, gv, t, M.bl ? 0.02 : M.blRel && t < M.blRel ? 0.08 : E.cut > 0 ? 0.008 : D.gran && gv > M.out.gain.value ? 0.14 : 0.04);   // Roadster: Gasgeben blendet weich ein (~0,4 s), Gas weg bleibt schnell   // während eines echten Gasstoßes schweigen die Schleifen
+   return true;
+ }
+ // ===== Granular-Wiedergabe (v2.08) =====
+@@ -11810,9 +11865,10 @@ function initAudio() {
+ const RATIO = [0, 420, 332, 272, 226, 190, 162, 140, 118], RATIO_F2 = [0, 245, 195, 160, 134, 113, 96];
+ function gearInfo(kmh, f2 = SER === 'f2') { const v = kmh / 3.6, R = f2 ? RATIO_F2 : RATIO, n = R.length - 1, up = f2 ? 8600 : 11600, top = f2 ? 8750 : 12000;
+   let g = 1; while (g < n && v * R[g] > up) g++; const r0 = v * R[g], rpm = clamp(r0, 4000, top); return { g, n, f: clamp((rpm - 4000) / (top - 4000), 0, 1), rpm, over: r0 > top }; }   // v2.88: nie über den Begrenzer (vorher bis +1.200 U/min – klang bei Vollgas falsch)
++const NEAR_D = [0, 0, 0, 0], NEAR_C = [null, null, null, null];
+ function updateAudio(thr) {
+   if (!ac || !ENG || (typeof OfflineAudioContext !== 'undefined' && ac instanceof OfflineAudioContext)) return;   // __bumpTest rendert gerade offline
+-  const E = ENG, on = S.sound && running && !paused && !resultsShown, t = ac.currentTime, gi = gearP(pl.v * 3.6);
++  const E = ENG, on = S.sound && running && !paused && !resultsShown, t = ac.currentTime, gi = gearP(pl.v * 3.6); SND_ALL = !!window.__oldSnd;
+   const road = !!(pl.mesh && pl.mesh.road);   // Roadster: MX-5 ND2, 2,0-l-Reihenvierzylinder, Begrenzer ~7.500 U/min
+   const kart = !!(pl.mesh && pl.mesh.kart), f2 = SER === 'f2' && !road && !kart;   // Kart: hoher Einzylinder-Zweitakter (direkt, ohne Getriebe) · F2: rauer V6-Turbo bis ~10.500 U/min, kein ERS
+   const rev = pl.rev || 0, lim = rev > 0.93 ? (Math.random() - .5) * 700 : 0;   // Begrenzer flattert oben
+@@ -11830,18 +11886,18 @@ function updateAudio(thr) {
+   E.rpm += (target - E.rpm) * 0.35; const jit = 1 + (Math.random() - .5) * 0.006;
+   if (!isFinite(E.rpm)) E.rpm = 4000;   /* nie NaN an die Audio-Parameter geben (wirft sonst jedes Bild) */
+   const f = E.rpm / 60 * (kart ? 1 : road ? 2 : 3), load = preGo() ? 0.2 + 0.8 * (pl.rev || 0) : thr;   // V6: 3 Zündungen pro Umdrehung · Roadster-Vierzylinder: 2 · Zweitakt-Kart: 1
+-  if (kart) { E.o1.frequency.setTargetAtTime(f * jit, t, 0.012); E.o2.frequency.setTargetAtTime(f * 2.01, t, 0.012); E.o3.frequency.setTargetAtTime(f * 0.5, t, 0.012); E.o4.frequency.setTargetAtTime(f * 3.02, t, 0.012); }
+-  else if (f2) { E.o1.frequency.setTargetAtTime(f * jit, t, 0.012); E.o2.frequency.setTargetAtTime(f * 1.503, t, 0.012); E.o3.frequency.setTargetAtTime(f * 0.5, t, 0.012); E.o4.frequency.setTargetAtTime(f * 0.75 * 1.004, t, 0.012); }
+-  else if (road) { /* MX-5-Vierzylinder: f = Zündfrequenz (2. Motorordnung); 1,5·f = 3. Ordnung, 0,5·f = Kurbelwelle (1.), 0,25·f = Arbeitsspiel (½) */ E.o1.frequency.setTargetAtTime(f * jit, t, 0.02); E.o2.frequency.setTargetAtTime(f * 1.5, t, 0.02); E.o3.frequency.setTargetAtTime(f * 0.5, t, 0.02); E.o4.frequency.setTargetAtTime(f * 0.25 * 1.003, t, 0.02); }
+-  else { E.o1.frequency.setTargetAtTime(f * jit, t, 0.012); E.o2.frequency.setTargetAtTime(f * 2.005, t, 0.012); E.o3.frequency.setTargetAtTime(f * 0.5, t, 0.012); E.o4.frequency.setTargetAtTime(f * 1.5, t, 0.012); }
+-  E.nbp.frequency.setTargetAtTime(f * (kart ? 4 : 2.5), t, 0.02); E.ng.gain.setTargetAtTime(kart ? 0.1 + load * 0.2 : f2 ? 0.16 + load * 0.26 : 0.12 + load * 0.22, t, 0.05);
+-  E.lp.frequency.setTargetAtTime(kart ? Math.min(5200, 1300 + load * 2700 + (E.rpm / 14000) * 1500) : f2 ? Math.min(3300, 450 + load * 2000 + (E.rpm / 10500) * 1000) : road ? Math.min(1900, 260 + load * 900 + (E.rpm / 7300) * 700) : Math.min(4200, 500 + load * 2600 + (E.rpm / 12000) * 1300), t, 0.03);
++  if (kart) { sTA(E.o1.frequency, f * jit, t, 0.012); sTA(E.o2.frequency, f * 2.01, t, 0.012); sTA(E.o3.frequency, f * 0.5, t, 0.012); sTA(E.o4.frequency, f * 3.02, t, 0.012); }
++  else if (f2) { sTA(E.o1.frequency, f * jit, t, 0.012); sTA(E.o2.frequency, f * 1.503, t, 0.012); sTA(E.o3.frequency, f * 0.5, t, 0.012); sTA(E.o4.frequency, f * 0.75 * 1.004, t, 0.012); }
++  else if (road) { /* MX-5-Vierzylinder: f = Zündfrequenz (2. Motorordnung); 1,5·f = 3. Ordnung, 0,5·f = Kurbelwelle (1.), 0,25·f = Arbeitsspiel (½) */ sTA(E.o1.frequency, f * jit, t, 0.02); sTA(E.o2.frequency, f * 1.5, t, 0.02); sTA(E.o3.frequency, f * 0.5, t, 0.02); sTA(E.o4.frequency, f * 0.25 * 1.003, t, 0.02); }
++  else { sTA(E.o1.frequency, f * jit, t, 0.012); sTA(E.o2.frequency, f * 2.005, t, 0.012); sTA(E.o3.frequency, f * 0.5, t, 0.012); sTA(E.o4.frequency, f * 1.5, t, 0.012); }
++  sTA(E.nbp.frequency, f * (kart ? 4 : 2.5), t, 0.02); sTA(E.ng.gain, kart ? 0.1 + load * 0.2 : f2 ? 0.16 + load * 0.26 : 0.12 + load * 0.22, t, 0.05);
++  sTA(E.lp.frequency, kart ? Math.min(5200, 1300 + load * 2700 + (E.rpm / 14000) * 1500) : f2 ? Math.min(3300, 450 + load * 2000 + (E.rpm / 10500) * 1000) : road ? Math.min(1900, 260 + load * 900 + (E.rpm / 7300) * 700) : Math.min(4200, 500 + load * 2600 + (E.rpm / 12000) * 1300), t, 0.03);
+   const rec = sndEngine(E, pl.mesh && pl.mesh.H ? pl.mesh.H.snd : road ? null : kart ? 'kart' : f2 ? 'f2' : 'f1', on, load, t);   // v2.17: Roadster wieder SYNTHETISCH (Wunsch des Nutzers) – Aufnahmen aus; Synthesizer jetzt als Vierzylinder (2 Zündungen/Umdrehung, vor v2.00 fälschlich 3 wie ein Sechszylinder)   // Aufnahme läuft → synthetischer Motor still (Turbo-Pfeifen, ERS und Fehlzündungen bleiben)
+   const vol = on && !rec ? (E.cut > 0 ? 0.03 : (kart ? 0.055 + load * 0.065 : f2 ? 0.075 + load * 0.085 : road ? 0.09 + load * 0.09 : 0.07 + load * 0.08)) : 0;
+-  E.out.gain.setTargetAtTime(vol, t, E.cut > 0 ? 0.01 : 0.04);
+-  E.turbo.frequency.setTargetAtTime(2600 + (E.rpm / 12000) * 2600, t, 0.05); E.tg.gain.setTargetAtTime(on && !road && !kart ? load * (f2 ? 0.006 : 0.012) : 0, t, 0.1);
+-  const ef = 380 + pl.v * 22; E.ers.frequency.setTargetAtTime(ef, t, 0.04); E.ers2.frequency.setTargetAtTime(ef * 2, t, 0.04); E.ers3.frequency.setTargetAtTime(ef * 3.01, t, 0.04); E.ebp.frequency.setTargetAtTime(ef * 2.2, t, 0.05);
+-  E.eg.gain.setTargetAtTime(on && pl.boosting ? 0.09 : on && !kart && !f2 && !road && pl.v > 6 ? 0.018 * clamp((thr - 0.5) / 0.5, 0, 1) : 0, t, pl.boosting ? 0.06 : 0.15);   // F1 2026: MGU-K (350 kW) heult beim Beschleunigen leise mit, beim Boost kräftig
++  sTA(E.out.gain, vol, t, E.cut > 0 ? 0.01 : 0.04);
++  sTA(E.turbo.frequency, 2600 + (E.rpm / 12000) * 2600, t, 0.05); sTA(E.tg.gain, on && !road && !kart ? load * (f2 ? 0.006 : 0.012) : 0, t, 0.1);
++  const ef = 380 + pl.v * 22; sTA(E.ers.frequency, ef, t, 0.04); sTA(E.ers2.frequency, ef * 2, t, 0.04); sTA(E.ers3.frequency, ef * 3.01, t, 0.04); sTA(E.ebp.frequency, ef * 2.2, t, 0.05);
++  sTA(E.eg.gain, on && pl.boosting ? 0.09 : on && !kart && !f2 && !road && pl.v > 6 ? 0.018 * clamp((thr - 0.5) / 0.5, 0, 1) : 0, t, pl.boosting ? 0.06 : 0.15);   // F1 2026: MGU-K (350 kW) heult beim Beschleunigen leise mit, beim Boost kräftig
+   if (on && pl.boosting && !E.wasBoost) { // Zisch beim Zuschalten
+     const s2 = ac.createBufferSource(), g2 = ac.createGain(), f2 = ac.createBiquadFilter(); s2.buffer = E.nb; f2.type = 'bandpass'; f2.Q.value = 1.5; f2.frequency.setValueAtTime(600, t); f2.frequency.exponentialRampToValueAtTime(7000, t + 0.45);
+     s2.connect(f2); f2.connect(g2); g2.connect(sfxBus()); g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.25, t + 0.12); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); s2.start(t); s2.stop(t + 0.65);
+@@ -11850,15 +11906,17 @@ function updateAudio(thr) {
+   { // Curb-Rattern: sobald ein Rad auf den Randsteinen rollt (Rauschen, im Takt der Streifen moduliert – Rate steigt mit dem Tempo)
+     if (!E.kr && E.nb) { const n = ac.createBufferSource(), bp = ac.createBiquadFilter(), am = ac.createGain(), lfo = ac.createOscillator(), ld = ac.createGain(), g = ac.createGain(); n.buffer = E.nb; n.loop = true; bp.type = 'bandpass'; bp.frequency.value = 240; bp.Q.value = 0.7; am.gain.value = 0.5; lfo.type = 'triangle'; lfo.frequency.value = 30; ld.gain.value = 0.5; g.gain.value = 0;
+       n.connect(bp); bp.connect(am); am.connect(g); lfo.connect(ld); ld.connect(am.gain); g.connect(sfxBus()); n.start(); lfo.start(); E.kr = { g, lfo }; }
+-    if (E.kr) { const kv = on && pl.kerbW ? clamp(pl.v / 45, 0.3, 1) * 0.5 : 0; E.kr.g.gain.setTargetAtTime(kv, t, kv > 0 ? 0.012 : 0.05); E.kr.lfo.frequency.setTargetAtTime(clamp(pl.v * 1.1, 10, 60), t, 0.05); } }
++    if (E.kr) { const kv = on && pl.kerbW ? clamp(pl.v / 45, 0.3, 1) * 0.5 : 0; sTA(E.kr.g.gain, kv, t, kv > 0 ? 0.012 : 0.05); sTA(E.kr.lfo.frequency, clamp(pl.v * 1.1, 10, 60), t, 0.05); } }
+   // Fehlzündungen beim Gaswegnehmen
+   if (on && !road && !kart && thr < 0.2 && E.rpm > (f2 ? 7200 : 8500) && Math.random() < 0.06) { const s = ac.createBufferSource(), g = ac.createGain(), fl = ac.createBiquadFilter(); s.buffer = E.nb; fl.type = 'lowpass'; fl.frequency.value = 900; s.connect(fl); fl.connect(g); g.connect(E.out); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05); s.start(t, Math.random() * 0.5); s.stop(t + 0.06); }
+   fxTick(t, on, kart ? 'kart' : road ? 'road' : 'cf');
+   // die 4 nächsten Autos, mit Doppler-Effekt und Stereo-Position
+-  const near = ais.map(c => [Math.hypot(c.x - pl.x, c.z - pl.z), c]).sort((a, b) => a[0] - b[0]).slice(0, 4);
++  let nNear = 0;   /* v3.10: feste 4er-Liste statt map/sort/slice (je Bild ~24 Wegwerf-Felder); gleiche Reihenfolge wie die stabile Sortierung: bei gleichem Abstand zuerst das Auto, das in ais vorn steht */
++  for (let j = 0; j < ais.length; j++) { const c = ais[j], d = Math.hypot(c.x - pl.x, c.z - pl.z); if (nNear === 4 && !(d < NEAR_D[3])) continue; let q = nNear < 4 ? nNear++ : 3; while (q > 0 && d < NEAR_D[q - 1]) { NEAR_D[q] = NEAR_D[q - 1]; NEAR_C[q] = NEAR_C[q - 1]; q--; } NEAR_D[q] = d; NEAR_C[q] = c; }
++  for (let j = nNear; j < 4; j++) NEAR_C[j] = null;
+   E.others.forEach((O, k) => {
+-    const nd = near[k] ? near[k][0] : 1e9, c = near[k] && near[k][1];
+-    if (!c || !on || nd > 140) { O.fg.gain.setTargetAtTime(0, t, 0.1); return; }
++    const c = NEAR_C[k], nd = c ? NEAR_D[k] : 1e9;
++    if (!c || !on || nd > 140) { sTA(O.fg.gain, 0, t, 0.1); return; }
+     const dx = c.x - pl.x, dz = c.z - pl.z, dl = nd || 1, vr = ((Math.sin(c.h) * c.v - Math.sin(pl.h) * pl.v) * dx + (Math.cos(c.h) * c.v - Math.cos(pl.h) * pl.v) * dz) / dl;
+     const oc = carCls(c) === 'kart' ? 'kart' : carCls(c) === 'stahl' ? 'road' : f2 ? 'f2' : 'f1';   // Art des Gegners (v2.00: auch Roadster)
+     const oRpm = oc === 'kart' ? Math.max(5000, Math.min(15500, 14000 * c.v / (VTOP * SERPH.top))) : oc === 'road' ? 1100 + gearInfo(c.v * 3.6, false).rpm / 12000 * 6200 : gearInfo(c.v * 3.6, f2).rpm;   // wie beim eigenen Auto
+@@ -11867,11 +11925,11 @@ function updateAudio(thr) {
+     const LS = SND_ENG[oc].loops, L = k % 2 && SND_ENG[oc].alt ? SND_ENG[oc].alt : LS[k % 2 ? (SND_FERN[oc] + 1 < LS.length ? SND_FERN[oc] + 1 : SND_FERN[oc] - 1) : SND_FERN[oc]], ob2 = sndBuf(L[0]);   // v2.01: Nachbar-Stimmen abwechselnd aus zwei Aufnahmen (gleiche Aufnahme mehrfach = Flanger-„Wellen“)
+     if (ob2 && (!O.smp || O.smp.url !== L[0])) { try { O.smp && O.smp.src.stop(); } catch (e) {} const src = ac.createBufferSource(); src.buffer = ob2; src.loop = true; src.connect(O.fl); src.start(t, Math.random() * ob2.duration); O.smp = { src, url: L[0], base: L[1] }; }
+     else if (!ob2 && O.smp) { try { O.smp.src.stop(); } catch (e) {} O.smp = null; }
+-    if (O.smp) O.smp.src.playbackRate.setTargetAtTime(clamp(fn / O.smp.base, 0.4, 2.2), t, 0.03);
+-    O.sg.gain.setTargetAtTime(O.smp ? 0 : 1, t, 0.05);
+-    O.fo.frequency.setTargetAtTime(fn, t, 0.03); O.fo2.frequency.setTargetAtTime(fn * 0.5, t, 0.03); O.fl.frequency.setTargetAtTime((O.smp ? 1400 + (c.thr || 0) * 3600 : 700 + (c.thr || 0) * 1600) * (1 - 0.5 * nd / 140), t, 0.05);   // weiter weg: dumpfer
+-    O.fg.gain.setTargetAtTime((O.smp ? 0.1 : 0.04) * clamp(c.v / 20, 0.2, 1) * Math.pow(1 - nd / 140, 2) * (0.5 + 0.5 * (c.thr || 0)), t, 0.05);   // v2.15: halb so laut, im Stand/langsam 5× leiser – an der Startaufstellung waren die Gegner so laut wie der eigene Motor („Dopplung“)
+-    if (O.pan) { const side = (dx * Math.cos(pl.h) - dz * Math.sin(pl.h)) / dl; O.pan.pan.setTargetAtTime(clamp(side, -0.9, 0.9), t, 0.05); }
++    if (O.smp) sTA(O.smp.src.playbackRate, clamp(fn / O.smp.base, 0.4, 2.2), t, 0.03);
++    sTA(O.sg.gain, O.smp ? 0 : 1, t, 0.05);
++    sTA(O.fo.frequency, fn, t, 0.03); sTA(O.fo2.frequency, fn * 0.5, t, 0.03); sTA(O.fl.frequency, (O.smp ? 1400 + (c.thr || 0) * 3600 : 700 + (c.thr || 0) * 1600) * (1 - 0.5 * nd / 140), t, 0.05);   // weiter weg: dumpfer
++    sTA(O.fg.gain, (O.smp ? 0.1 : 0.04) * clamp(c.v / 20, 0.2, 1) * Math.pow(1 - nd / 140, 2) * (0.5 + 0.5 * (c.thr || 0)), t, 0.05);   // v2.15: halb so laut, im Stand/langsam 5× leiser – an der Startaufstellung waren die Gegner so laut wie der eigene Motor („Dopplung“)
++    if (O.pan) { const side = (dx * Math.cos(pl.h) - dz * Math.sin(pl.h)) / dl; sTA(O.pan.pan, clamp(side, -0.9, 0.9), t, 0.05); }
+   });
+ }
+ // ===== Fahr-Geräusche (v2.00, ElevenLabs): Untergrund, Reifenquietschen, Schaben an Bande und Auto, Fahrtwind =====
+@@ -11885,12 +11943,12 @@ function wxSound(t, on) {
+     const mk = (type, f, q) => { const sc = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); sc.buffer = b; sc.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = 0; sc.connect(fl); fl.connect(g); g.connect(fxBus()); sc.start(t, Math.random() * 2); WXS.src.push(sc); return g; };
+     WXS.src = []; WXS.g = mk('bandpass', 2400, 0.4); WXS.h = mk('highpass', 2600, 0.6); WXS.ctx = ac; }
+   const v = on ? pl.v : 0, road = pl.surf === 'road' || pl.surf === 'kerb' || pl.surf === 'runoff';
+-  WXS.g.gain.setTargetAtTime(on ? 0.035 + 0.06 * WX.rain : 0, t, 0.3); WXS.h.gain.setTargetAtTime(on && road ? (0.1 + 0.08 * (pl.pud || 0)) * WX.wet * Math.pow(clamp(v / 85, 0, 1.1), 1.6) : 0, t, 0.08);
++  sTA(WXS.g.gain, on ? 0.035 + 0.06 * WX.rain : 0, t, 0.3); sTA(WXS.h.gain, on && road ? (0.1 + 0.08 * (pl.pud || 0)) * WX.wet * Math.pow(clamp(v / 85, 0, 1.1), 1.6) : 0, t, 0.08);
+ }
+ function fxLoop(k, gain, rate, t) {
+   let L = FXL[k]; const b = sndBuf(SND_FX[k]); if (!b) return;
+   if (!L) { if (gain < 0.003) return; const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(fxBus()); src.start(t, Math.random() * b.duration); L = FXL[k] = { src, g }; }
+-  L.g.gain.setTargetAtTime(gain, t, gain > L.g.gain.value ? 0.04 : 0.12); L.src.playbackRate.setTargetAtTime(rate, t, 0.05);
++  sTA(L.g.gain, gain, t, gain > L.g.gain.value ? 0.04 : 0.12); sTA(L.src.playbackRate, rate, t, 0.05);
+   if (gain < 0.003 && L.g.gain.value < 0.004) { try { L.src.stop(); } catch (e) {} delete FXL[k]; }
+ }
+ function fxShot(k, gain, t) { const b = sndBuf(SND_FX[k]); if (!b || gain < 0.01) return; const n = ac.createBufferSource(), g = ac.createGain(); n.buffer = b; n.playbackRate.value = 0.93 + Math.random() * 0.14; g.gain.value = gain; n.connect(g); g.connect(fxBus()); n.start(t); }
+@@ -12774,7 +12832,7 @@ const SW = (() => {
+   { const dm = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), band = 40 / 320;   // Canvas: oben die Schaltlichter (bis y 40), darunter das Display
+     const pl = (w, h, y, v0, v1) => { const g = new THREE.PlaneGeometry(w, h).translate(0, y, 0.0378), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, v0 + (v1 - v0) * uv.getY(i)); return g; };
+     mk(pl(0.152, 0.0745, 0.0335, 0, 1 - band), dm, 63); mk(pl(0.142, 0.0085, 0.0885, 1 - band, 1), dm, 63); }
+-  return { g, sc, tex, t: 0, spec };
++  return { g, sc, tex, t: 0, spec, sig: [] };
+ })();
+ // Roadster-Cockpit: funktionierende Instrumente und Navi mit mitdrehender 3D-Karte (nur in der Cockpit-Ansicht, ca. 15x pro Sekunde)
+ function roadDashTick(dt) {
+@@ -12964,11 +13022,17 @@ function drawWheel(dt) {
+   SW.g.rotation.set(0.45, Math.PI, -(pl.steer || 0) * SW_ROT);
+   SW.t -= dt; if (SW.t > 0) return; SW.t = 0.1;
+   const g = SW.sc.getContext('2d'), w = 640, h = 320, kmh = Math.round(pl.v * 3.6), gi = gearInfo(kmh), F = 'system-ui,sans-serif';
++  const gf = preGo() ? 0.35 + 0.63 * (pl.rev || 0) : gi.f, lit = Math.round(clamp((gf - 0.35) / 0.58, 0, 1) * 15), blink = gf > 0.95 && (performance.now() / 90 | 0) % 2;   // F1-Lenkrad-LEDs auch beim Hochdrehen
++  // v3.10: Hat sich seit dem letzten Zeichnen keiner der angezeigten Werte geändert (Stand an der Startaufstellung, Pause, nach dem Ziel im Stand), wird weder neu gezeichnet
++  // noch hochgeladen – vorher alle 0,1 s das ganze Display (Software-Zeichner, 102 Rasterlinien, ~20 Texte) und 640×320×4 = 819 KB an die Grafikkarte. Verglichen werden
++  // genau die Eingangswerte der Zeichnung unten: Tempo (auch Gang und Reifen), Schaltlichter, Rundenzeit, Bestzeit, Rundenanteil (Delta), Batterie, ERS-Modus, Platz, Runde.
++  // In der Fahrt ändert sich die Rundenzeit jedes Mal – dort bleibt alles wie bisher. Testschalter window.__oldSW = immer zeichnen.
++  { const best = pl.best || 0, sg = [pl.v, lit, blink ? 1 : 0, raceState === 'race' && pl.lapsDone >= 0 && !pl.finished ? raceTime - (pl.lapStart || 0) : 0, best, best ? clamp(modL(pl.d) / L, 0, 1) : 0, pl.bat || 0, !!pl.boosting, order.indexOf(pl), pl.lapsDone ?? 0, S.laps];
++    let same = !window.__oldSW; for (let i = 0; i < sg.length; i++) if (SW.sig[i] !== sg[i]) { SW.sig[i] = sg[i]; same = false; } if (same) return; }
+   // Rahmen + Display-Hintergrund mit leichtem Raster
+   g.fillStyle = '#020305'; g.fillRect(0, 0, w, h); g.fillStyle = '#07090d'; g.fillRect(14, 44, w - 28, h - 58);
+   g.strokeStyle = 'rgba(120,140,160,.12)'; g.lineWidth = 1; for (let x = 14; x < w - 14; x += 6) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x, h - 14); g.stroke(); }
+   // Schaltlichter: 15 kleine LEDs mit Glanz
+-  const gf = preGo() ? 0.35 + 0.63 * (pl.rev || 0) : gi.f, lit = Math.round(clamp((gf - 0.35) / 0.58, 0, 1) * 15), blink = gf > 0.95 && (performance.now() / 90 | 0) % 2;   // F1-Lenkrad-LEDs auch beim Hochdrehen
+   for (let k = 0; k < 15; k++) { const on = k < lit && !blink, cx = 48 + k * 39, col = k < 5 ? '#22e06a' : k < 10 ? '#ff2a10' : '#4d7cff';
+     g.fillStyle = '#11151b'; g.beginPath(); g.arc(cx, 22, 11, 0, 7); g.fill(); g.fillStyle = on ? col : '#1d232b'; g.beginPath(); g.arc(cx, 22, 8, 0, 7); g.fill();
+     if (on) { g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(cx - 2.5, 19, 2.5, 0, 7); g.fill(); } }
+@@ -13078,41 +13142,51 @@ const _fd = new THREE.Vector3(0.25, 1, 0.3).normalize(), _ht = new THREE.Vector3
+ /* ======================= HUD ======================= */
+ function fmt(t) { if (!t) return '–'; const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(3); }
+ function showMsg(t, dur) { const el = $('#msg'); el.textContent = t; el.classList.add('show'); msgT = dur; }
+-let gaugeT = 0, hudBat = -1, hudBoost = null;
+-const HUDC = {};
+-const HUDD = { h: 0, v: 0, la: 0, ax: 0 };
++let gaugeT = 0, gaugeHid = false, hudBoost = null;
++// Positionsturm: Führender, zwei davor, Spieler, zwei dahinter – Abstand jeweils zum Vordermann (wie „Interval“ in der TV-Grafik).
++// v3.10: Die Zeilen bleiben stehen; geschrieben werden nur Zellen, deren Inhalt sich ändert. Vorher entstand bei jeder Abstandsänderung um 0,1 s (~8× je Sekunde)
++// das ganze HTML neu (~25 Knoten verwerfen und neu anlegen). Aufbau und Klassen wie bisher: .th, .tw[.me][.cut] > span.p, i, span, span.g
++const TWR = { el: null, hd: null, hdT: null, rows: [], n: 0, on: false };
++function towerTick(pos) {
++  const el = TWR.el || (TWR.el = $('#tower'));
++  if (!(cars.length > 1 && !QL)) { if (TWR.on) { TWR.on = false; el.textContent = ''; EVT.hud++; } return; }
++  let ch = false;
++  if (!TWR.on) { TWR.on = true; el.textContent = ''; TWR.hd = document.createElement('div'); TWR.hd.className = 'th'; TWR.hdT = null; el.appendChild(TWR.hd); TWR.n = 0; }
++  const hd = 'RUNDE ' + clamp(pl.lapsDone + 1, 1, S.laps) + '/' + S.laps; if (hd !== TWR.hdT) { TWR.hdT = hd; TWR.hd.textContent = hd; ch = true; }
++  const me = pos - 1; let n = 0, prev = -1;
++  for (let q = 0; q < 6; q++) { const i = q ? me - 3 + q : 0; if (i < 0 || i >= order.length || i <= prev) continue;   /* 0, me-2 … me+2 – ohne Doppelte, wie bisher */
++    const c = order[i], a = order[i - 1]; let gp = '';
++    if (i === 0) gp = 'Leader'; else if (c.finished && a.finished) gp = c.finishLaps === a.finishLaps ? '+' + (c.finishTime - a.finishTime).toFixed(1) : '+' + (a.finishLaps - c.finishLaps) + ' RD';
++    else if (raceState === 'race') { const dd = kd(a) - kd(c); gp = dd >= L ? '+' + Math.floor(dd / L) + ' RD' : '+' + (Math.max(0, dd) / Math.max(c.v || 0, 25)).toFixed(1); }
++    const cls = 'tw' + (c === pl ? ' me' : '') + (n > 0 && i - prev > 1 ? ' cut' : '');
++    let r = TWR.rows[n]; if (!r) { const d = document.createElement('div'), p = document.createElement('span'), ic = document.createElement('i'), cd = document.createElement('span'), g = document.createElement('span'); p.className = 'p'; g.className = 'g'; d.append(p, ic, cd, g); r = TWR.rows[n] = { d, p, ic, cd, g, cls: null, pos: -1, car: null, gp: null }; }
++    if (n >= TWR.n) { el.appendChild(r.d); ch = true; }
++    if (r.cls !== cls) { r.cls = cls; r.d.className = cls; ch = true; }
++    if (r.pos !== i) { r.pos = i; r.p.textContent = i + 1; ch = true; }
++    if (r.car !== c) { r.car = c; r.ic.style.background = hex(uiCol(TEAMS[c.team])); r.cd.textContent = c.code; ch = true; }
++    if (r.gp !== gp) { r.gp = gp; r.g.textContent = gp; ch = true; }
++    n++; prev = i; }
++  for (let j = n; j < TWR.n; j++) { TWR.rows[j].d.remove(); ch = true; } TWR.n = n;
++  if (ch) EVT.hud++;
++}
++const HUDD = { h: 0, v: 0, la: 0, ax: 0, tr: null, el: null };
+ function updateHUD(dt) {
+   drawHaloHud();
+   if (running && pl) {   // Tacho in der Außenansicht leicht dynamisch: neigt sich mit der Fliehkraft, rutscht beim Bremsen/Beschleunigen ein paar Pixel
+-    const sp = $('#speedo'), base = document.body.classList.contains('touchUI') ? 'translateX(-50%) ' : '';
+     if (S.cam < 2 && dt > 0 && !paused) { const yr = wrapA(pl.h - HUDD.h) / dt, ac = (pl.v - HUDD.v) / dt; HUDD.la += (clamp(yr * pl.v / 45, -1, 1) - HUDD.la) * Math.min(1, dt * 3); HUDD.ax += (clamp(ac / 30, -1, 1) - HUDD.ax) * Math.min(1, dt * 3);
+-      sp.style.setProperty('transform', base + 'translate(' + (-HUDD.la * 7).toFixed(1) + 'px,' + (HUDD.ax * 4).toFixed(1) + 'px) rotate(' + (HUDD.la * 2.2).toFixed(2) + 'deg)', 'important'); }
++      const tr = (document.body.classList.contains('touchUI') ? 'translateX(-50%) ' : '') + 'translate(' + (-HUDD.la * 7).toFixed(1) + 'px,' + (HUDD.ax * 4).toFixed(1) + 'px) rotate(' + (HUDD.la * 2.2).toFixed(2) + 'deg)';
++      if (tr !== HUDD.tr) { HUDD.tr = tr; (HUDD.el || (HUDD.el = $('#speedo'))).style.setProperty('transform', tr, 'important'); } }   /* v3.10: nur schreiben, wenn sich der Text ändert – auf Geraden bei gleichem Tempo bleibt er gleich (vorher jedes Bild ein Stil-Schreibzugriff) */
+     HUDD.h = pl.h; HUDD.v = pl.v; }
+   if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('#msg').classList.remove('show'); }
+   if (!running) return;
+-  gaugeT -= dt; if (gaugeT <= 0) { gaugeT = 1 / 30; drawGauge(); EVT.gauge++; }
+-  { const bp = Math.round((pl.bat || 0) * 100), bo = !!pl.boosting; if (bp !== hudBat || bo !== hudBoost) { hudBat = bp; hudBoost = bo; $('#batFill').style.height = bp + '%'; $('#batTxt').textContent = bp + '%'; $('#bat').classList.toggle('on', bo); $('#bBoost').classList.toggle('on', bo); } }
++  { const hid = !window.__oldHalo && (S.cam === 2 || HH.on === true); if (!hid && gaugeHid) gaugeT = 0;   /* v3.10: im Cockpit (body.cockpit) und in der TV-Kamera (body.tvcam) ist #speedo ausgeblendet – dann nicht zeichnen; beim Wiedereinblenden sofort */
++    gaugeHid = hid; gaugeT -= dt; if (gaugeT <= 0) { gaugeT = 1 / 30; drawGauge(hid); if (!hid) EVT.gauge++; } }
++  { const bo = !!pl.boosting; if (bo !== hudBoost) { hudBoost = bo; $('#bBoost').classList.toggle('on', bo); } }   /* v3.10: #bat ist dauerhaft ausgeblendet (display:none!important, „HUD schlank“) – Füllstand, Text und Leuchten wurden bei jedem Prozent Ladestand umsonst geschrieben; der Stand steht im Tacho */
+   if (pl.wrongT > 1 && msgT <= 0) showMsg('FALSCHE RICHTUNG', 0.5);
+   hudT -= dt; if (hudT > 0) return; hudT = 0.12;
+-  const pos = order.indexOf(pl) + 1;
+-  const setH = (id, v) => { if (HUDC[id] !== v) { HUDC[id] = v; $(id).innerHTML = v; EVT.hud++; } }, setT = (id, v) => { if (HUDC[id] !== v) { HUDC[id] = v; $(id).textContent = v; EVT.hud++; } };   // nur ändern, was sich ändert (spart Layout-Arbeit)
+-  setH('#pos', 'P' + pos + '<span>/' + cars.length + '</span>');
+-  setT('#lap', 'Runde ' + clamp(pl.lapsDone + 1, 1, S.laps) + '/' + S.laps);
+-  const cur = raceState === 'race' && pl.lapsDone >= 0 && !pl.finished ? raceTime - pl.lapStart : 0;
+-  setT('#ltime', cur ? fmt(cur) : '0:00.000');
+-  setT('#lsub', 'Letzte ' + fmt(pl.last) + ' · Beste ' + fmt(pl.best));
+-  const ahead = order[pos - 2], behind = order[pos];
+-  let gh = '';
+-  if (ahead && !ahead.finished) gh += '▲ ' + ahead.code + ' +' + (Math.abs(ahead.d - pl.d) / Math.max(pl.v, 25)).toFixed(1) + 's<br>';
+-  if (behind) gh += '▼ ' + behind.code + ' −' + (Math.abs(pl.d - behind.d) / Math.max(behind.v, 25)).toFixed(1) + 's';
+-  setH('#gaps', raceState === 'race' ? gh : '');
+-  { let th = '';   // Positionsturm: Führender, zwei davor, Spieler, zwei dahinter – Abstand jeweils zum Vordermann (wie „Interval“ in der TV-Grafik)
+-    if (cars.length > 1 && !QL) { const me = pos - 1, show = [...new Set([0, me - 2, me - 1, me, me + 1, me + 2].filter(i => i >= 0 && i < order.length))];
+-      th = '<div class="th">RUNDE ' + clamp(pl.lapsDone + 1, 1, S.laps) + '/' + S.laps + '</div>' + show.map((i, n) => { const c = order[i], a = order[i - 1]; let gp = '';
+-        if (i === 0) gp = 'Leader'; else if (c.finished && a.finished) gp = c.finishLaps === a.finishLaps ? '+' + (c.finishTime - a.finishTime).toFixed(1) : '+' + (a.finishLaps - c.finishLaps) + ' RD';
+-        else if (raceState === 'race') { const dd = kd(a) - kd(c); gp = dd >= L ? '+' + Math.floor(dd / L) + ' RD' : '+' + (Math.max(0, dd) / Math.max(c.v || 0, 25)).toFixed(1); }
+-        return '<div class="tw' + (c === pl ? ' me' : '') + (n > 0 && i - show[n - 1] > 1 ? ' cut' : '') + '"><span class="p">' + (i + 1) + '</span><i style="background:' + hex(uiCol(TEAMS[c.team])) + '"></i><span>' + c.code + '</span><span class="g">' + gp + '</span></div>'; }).join(''); }
+-    setH('#tower', th); }
++  // v3.10: #pos, #lap, #ltime, #lsub und #gaps sind dauerhaft ausgeblendet (display:none!important – Platz, Runde und Zeit stehen im Tacho bzw. auf dem Lenkrad).
++  // Sie wurden trotzdem alle 0,12 s beschrieben (die laufende Rundenzeit ändert sich jedes Mal). Entfallen; sichtbar bleibt nur der Positionsturm.
++  towerTick(order.indexOf(pl) + 1);
+   drawMap(); EVT.map++;
+ }
+ function showResults() {
