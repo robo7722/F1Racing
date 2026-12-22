@@ -1,0 +1,3 @@
+const ev = window.__stkEval, KEY = window.__K; ev(`window.__wxForce='dry'; window.__noWarm=true; S.sound=false; S.music=false; 1`); await window.__race(window.__build(KEY), 'f1'); await new Promise(r => setTimeout(r, 700));
+ev(`raceState='race'; raceTime=20; SG.go=true; document.querySelector('#hud').style.visibility='hidden'; document.querySelector('#controls').style.visibility='hidden'; S.cam=0; window.__norender=true; window.__frame(5,33); window.__norender=false; 1`);
+let n = 0; for (const [s, lat, h, s2, lat2, h2] of window.__ST) { window.__view(s, lat, h, s2, lat2, h2); await shot(KEY + '_st' + n); await shot(KEY + '_st' + n); n++; } return JSON.stringify([ev('window.__lager') || 0, ev('window.__lagerNein') || 0]);

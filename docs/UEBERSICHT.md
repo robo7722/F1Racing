@@ -1,0 +1,95 @@
+# Übersicht Grafik-Umbau: was erledigt ist, was ansteht
+
+**Zuerst lesen.** Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, gegen 21:45: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
+Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
+Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
+
+## Je Strecke
+| Strecke | Gelände/Boden | Echte Häuser | Fahrerlager | Fotoblatt da | Fotoblatt eingebaut | Kritiker bestanden | Zuständig |
+|---|---|---|---|---|---|---|---|
+| Spa | ✅ | ✅ | ✅ | – | – | ⬜ | ich |
+| Barcelona | ✅ | ✅ | 🔧 | – | – | ⬜ | ich |
+| Ungarn | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
+| Spielberg | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
+| Monza | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
+| Zandvoort | 🔶 Teichufer neu | ✅ | 🔧 Ziellinie 125 m vor | – | – | ⬜ | ich |
+| Abu Dhabi | ✅ | ✅ | – | ✅ yasglas | ✅ | Hotel ✅, Rest ⬜ | ich |
+| Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔧 | ⬜ | Bot A |
+| Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔧 | ⬜ | Bot A |
+| Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔧 | ⬜ | Bot A |
+| Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔧 | ⬜ | Bot B |
+| Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔧 | ⬜ | Bot B |
+| Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔧 | ⬜ | Bot B |
+| Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔧 | ⬜ | Bot B |
+| Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔧 | Haupttribüne ✅ | Bot B |
+| Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔧 | ⬜ | Bot B |
+| Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔧 | ⬜ | Bot B |
+| Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔧 | ⬜ | Bot C |
+| Shanghai | 🔶 Klipp-Funde | ✅ | – | ✅ wz_chn | 🔧 | ⬜ | Bot C |
+| Montréal | 🔧 echter Inselumriss | ✅ | 🔶 | ✅ wz_mtl | 🔧 | ⬜ | Bot C |
+| Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔧 | ⬜ | Bot C |
+| Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔧 | ⬜ | Bot C |
+| Interlagos | ✅ | ⬜ Kartendaten fehlen | 🔶 | ✅ wz_bra | 🔧 | ⬜ | Bot C |
+| Nürburgring | 🔧 Laserscan-Gelände | ⬜ | – | – | – | ⬜ | Bot D |
+| Las Vegas | ⬜ | OSM der Bots | – | ✅ wz_vegas, wz_nacht | 🔧 (eingesetzt) | High Roller ✅ | Bot E, Sphere bleibt |
+
+## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
+| Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
+|---|---|---|---|---|---|---|---|
+| Spa | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
+| Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Spielberg | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Monaco | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Singapur | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Baku | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bahrain | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Jeddah | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Katar | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Miami | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Austin | ❌ (Tribüne ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Mexiko | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Madrid | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Silverstone | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Shanghai | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Montréal | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Suzuka | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Melbourne | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Interlagos | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Nürburgring | ❌ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Las Vegas | ❌ (High Roller ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| **Überall gleich** | Autos ⬜ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
+
+## Je Thema
+**A. Umgebung und Wahrzeichen**
+- ✅ Stadtgenerator nahe der Strecke aus, echte Häuser aus der Karte (18 Strecken)
+- ✅ 18 Fassadenblätter und 1 Landschaftsblatt von ElevenLabs
+- ✅ Fassadenbilder werden nur für die gewählte Strecke geladen
+- 🔶 Normal Maps aus den Fassadenfotos (Monaco, Singapur, Baku; Monaco-Bilder laufen gerade)
+- 🔶 Glastürme bei Nacht aus Fotos
+- 🔧 Ferne Berge und Landschaft mit Luftbild-Textur (landschaft.jpg) statt kahler Farbe
+- 🔧 Einfarbige Bauteile (Boxen, Tribünen) bekommen automatisch Fotostruktur
+- ⬜ Normal Maps auch für die Bauten der Bots B und C und für Las Vegas
+- ⬜ Stände der Bots A bis E endgültig zusammenführen
+- ⬜ Danach JEDES Wahrzeichen neu rendern, neben das Foto legen, Kritiker
+- ⬜ Interlagos: Häuser aus der Karte holen; Wüstenboden Bahrain, Jeddah, Katar
+
+- 🔧 Bodentexturen und Übergänge (Gras, Asphalt, Kies, Sand, Erde): Ränder zu hart und fleckig, natürlicher Saum fehlt. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
+
+**B. Licht und Farbe** (alles offen)
+- ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · ⬜ Nachtlicht prüfen · ⬜ Himmel und Wolken · ⬜ Bäume und Büsche
+
+**C. Übrige Flächen**
+- ✅ Boxen innen, Lack, Reifen, Banden, Zaun, Gras, Publikum haben Fototexturen (Endkontrolle offen)
+- ⬜ Restliche gezeichnete Flächen (Messung `tools/pruefen/tex.js`): Schilder, Werbeplanen, Yachten, VIP-Brücke Barcelona
+- ⬜ Monaco: Felsblock vor der Rascasse, Gesamteindruck
+- ⬜ Endkontrolle: Banden, Reifenstapel, Zuschauer, Boxengasse, Fahrer, Reifen, Lenkrad, Cockpit
+
+**D. Zum Schluss**
+- ⬜ Hände und Daumen · ⬜ Bodenlöcher · ⬜ Klipp-Prüfung aller Strecken · ⬜ Leistung (Galaxy S26, Regen, Nacht, niedrige Stufe) · ⬜ origin/main zusammenführen, Version, sw.js · ⬜ Notizen im Vault, Vorher/Nachher-Bilder, Freigabe
+
+## ElevenLabs
+20 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.

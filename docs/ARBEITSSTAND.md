@@ -1,18 +1,35 @@
 # Arbeitsstand (wird nach jedem Teilschritt aktualisiert)
 
-**Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
+**Nach einem Komprimieren zuerst lesen:** `UEBERSICHT.md` (Status je Strecke und Thema), diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
 ## Gerade in Arbeit (22.12.2026, abends)
 - Landschaft natürlich machen mit echtem Relief (`relief.json`, `fernRelief()`, `nahDem()`, `nahPassend()` gleicht das Raster großräumig an die Fahrbahn an). Angesehen und gut: rbr, bcn, bra, hun, zan, monza, sil, mad, suz, mex. Offen: Spa (Streckenprofil weicht stellenweise 34,7 m vom Höhenmodell ab, Messung `profvgl.js`), Austin mit neuem Boden ansehen, Montreal ansehen; Baku, Las Vegas, Melbourne ohne Kartendatei.
 - Trockenes Gras in Weltkoordinaten statt eingebrannter Flecken (`TH.dryGrass` = Anteil 0–1), kein Karomuster mehr.
 - Laub und Kiefern: `tools/baum/feiner.py` setzt aus den eigenen Aufnahmen feinere Büschel zusammen (Originale: Commit vor „Laub und Kiefern“).
 - Yas-Hotel: Luftbild (`python tools/gelaende/luftbild.py yas 60 215 160 19`, in Spielkoordinaten eingepasst) zeigt einen T-förmigen Grundriss: Hafenflügel 144 m quer zur Strecke, Hauptbau westlich. Komplett danach neu gebaut (Tabellen `HA_`, `HB_` = Hüllen, `UA`, `UB`, `US` = Baukörper und Sockel, `OEF` = ovale Dachöffnungen mit Pool, `marinaP` = echte Kaikante). Bilder prüfen (naht.js: e0–e9, e8 = von oben), dann Kritiker. Fotos: Scratchpad/kritik_foto_yas. Offen: Bootsstege, Wasser zu glatt.
-- Yas-Hotel Kritiker Runde 2 (20:33): durchgefallen mit 3 A-Funden (Hüllen durchdrangen sich, Brückenenden, kantige Lichtknoten), alle behoben; Runde 3 mit neuen Bildern (naht.js e0–e10) noch nötig.
-- Tribünenabgleich: `bash <Scratchpad>/grund.sh PORT strecken...` schreibt die Tribünen aus dem Spiel (qc/grundrisse.js), `luftbild.py <strecke>` zeichnet sie über das Luftbild. Geprüft: yas (stimmt), rbr (4 erfundene entfernt), spa (neu nach Luftbild, erfundene weg). Offen: monza hun bcn zan. `STAND_KARTE`-Einträge: [x, z, Winkel, Länge, Tiefe, Art] (Art 1 = offen, 2 = rotes Dach); Strecken in `nurK` bekommen keine automatischen Tribünen mehr.
-- Kritiker für Las Vegas (Bilder krit_vegas) und Nürburgring (krit_nos) laufen seit 20:32.
+- Yas-Hotel: Kritiker Runde 4 (20:53) nur noch 2 örtliche A-Funde (Spalt am Hüllenübergang, Stützen), beide behoben, Runde 5 nötig (naht.js e0–e10). B offen: Netz an den Spitzen fächerförmig, Stümpfe der Geschossbänder, spitzes Ende des Vordachs, Sockelfugen, gezackte helle Streifen im Pflaster.
+- Tribünenabgleich fertig: yas, rbr, spa, hun (21 echte), bcn (G und N gebogen), zan und monza passen. Werkzeuge: `grund.sh`, `luftbild.py` (richtet sich an der OSM-Rennstrecke aus). `STAND_KARTE`: [x, z, Winkel, Länge, Tiefe, Art 1 offen / 2 rotes Dach].
+- Zandvoort: Dünen nach OSM und Luftbild (`relief.json` → `flaechen`, `flaechenLaden`, Maske im Boden-Shader `groundVar(..., fl)`, Teiche, Buschwerk). Verfahren auch für andere Strecken nutzbar (`tools/gelaende/wasser.py`).
+- Kritik Nürburg (docs/KRITIK-NUERBURG.md) → Bot D (wzD, Branch wahrzeichen-D). Kritik Las Vegas (docs/KRITIK-VEGAS.md) → Bot E (wzE, Branch wahrzeichen-E). A, B, C laufen noch. Probe-Zusammenführung: A, B ohne Konflikt, C eine Stelle.
+- **ElevenLabs läuft wieder (22.12. 21:24).** Angekommen und unter textures/ abgelegt: wz_mc, wz_nacht, wz_sgp, wz_baku, wz_vegas (je 82 Credits Listenpreis, Originale als PNG im Scratchpad/el). Einbau durch die Bots: A = mc, sgp, baku, nacht; E = vegas, nacht. Danach jedes betroffene Bauwerk neu rendern und Kritiker. Alte Bestellungen mit Fluss-Nummer tZOP7Ehg6tgewoQphfCV.
+- **Fassadenblätter komplett (22.12. 21:38):** textures/wz_{mc,sgp,baku,nacht,vegas,sil_wing,bhr,jed,qat,mia,cota,mex,mad,chn,mtl,suz,mel,bra}.jpg, 18 Stück zu 82 Credits Listenpreis; gemessen nach den ersten fünf: 410 Credits (kein Rabatt sichtbar). Hinweise zu verzerrten Feldern stehen in den Nachrichten an die Bots: mia 3, mex 3, suz 1 und suz 3 nicht als Ganzes verwenden.
+- **Laden je Strecke:** `wzLaden(key)`; ein Blatt muss in WZ_BILD bei jeder Strecke stehen, die es nutzt. `__build` ist jetzt async (Skripte: await).
+- **Nachtfassaden:** FAC_NACHT im Stadt-Shader (Glastürme bei TH.night). Noch ansehen: sgp, jed, vegas.
+- **Prüfskript** `tex.js`: listet je Strecke, welche Flächen gezeichnet (GEZ) oder einfarbig sind, nach Quadratmetern.
+- **Zandvoort:** Boxengebäude an der Zielgeraden fehlt (Luftbild: 70 bis 290 m vor Start/Ziel, rechts), Ursache wird gemessen (`boxd.js`).
+- **Testläufe:** run.sh hat eine faire Warteschlange (Ordner warte/), Läufe des Hauptbaums zuerst, zwei Plätze (drei waren zu viel für den Speicher).
+- **Testbrowser:** Aufräumen läuft jetzt vor der Freigabe des Platzes (vorher im Hintergrund: ließ Browser hängen und beendete vermutlich Läufe am selben Port, daher die stillen Abbrüche). `waisen.ps1` schließt nur Testbrowser ohne laufendes probe.py; bei wenig freiem Speicher aufrufen.
+- **Teiche:** Ufer entsteht jetzt aus dem Gelände (F.mulde in surfH, Wasserfläche reicht 13 m unter die Böschung); Suzuka-Seen hängen am selben Block. Zandvoort danach erneut ansehen.
+- **Zusammenführung 22.12. 21:25:** Zwischenstände der Bots A, B, C sind in grafik-modelle (Marke `vor-zusammenfuehrung` davor). Spätere Commits der Bots einfach erneut mergen. D (Nürburg) und E (Las Vegas) folgen. Durchlauf `umf.js` über alle Strecken läuft; Ausgabe: [Häuser, {clip, bld-Überlappungen}, ...].
+- **Fahrerlager** (`window.__lager` = [Lastzüge, Teamgebäude]): in Spa angesehen, gut. Steht nur auf Flächen, die die Bodenkarte als befestigt kennt.
+- Echte Gebäude (`umfeld.json`) jetzt für alle außer bra, mel, sgp, baku, mc, vegas (dort eigene OSM-Bauten der Bots prüfen); Generator beginnt erst hinter dem äußersten Kartenhaus (`r`).
+- **Bodenkarten** (`tools/gelaende/boden.py <strecke>` → Scratchpad/osm/boden_*.png, `boden_packen.py` → `boden.bin`): lernt aus OSM-Flächen die Farben des Luftbilds; Schotter, Wald, befestigt im Boden-Shader (`flaechenLaden(D, K)`), Bäume nur im echten Wald. Im Spiel angesehen: hun (sehr gut). Karten fertig: bcn hun monza rbr spa zan sil, übrige laufen. Danach packen und je Strecke ansehen.
+- Umgebung wie in echt: Zweckbauten statt Wohnhäusern auf dem Streckengelände; `umfeld.json` jetzt auch yas, mad (Flachdach-Stil). Generator nahe der Strecke aus, sobald eine Strecke in `umfeld.json` steht. Offen: mia jed bhr qat mel sgp baku mex bra chn suz sil cota mtl (nach dem Zusammenführen).
+- Höchstens 2 Browserläufe gleichzeitig (Arbeitsspeicher knapp). ElevenLabs-Wächter läuft im Hintergrund.
+- **Yas-Hotel: Kritiker Runde 6 BESTANDEN (22.12. 21:15).** Offene B: Netz an den Spitzen fächerförmig, Stümpfe der Geschossbänder an der Röhre, spitzes Ende von Vordach/Terrasse, Sockelfugen, helle Zacken im Pflaster, Wege im Umfeld ohne Anschluss; Flimmern in Bewegung ungeprüft. Vergleichsbild an den Nutzer geschickt (Scratchpad/yas_vergleich.jpg).
 - `luftbild.py` für ALLE Wahrzeichen nutzen: zeigt Fehler im Grundriss, die auf Fotos nicht auffallen (die drei Bots wissen Bescheid).
 - Monaco: ferne Berge mit Fels/Macchia aus Fototexturen (`bergHook` auf `mcMountains`) fertig. Offen: Felsblock vor der Rascasse grob gekachelt.
-- ElevenLabs: nimmt nur mit Aussetzern an. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden wurden abgelehnt. Immer erst EIN Bild versuchen (Texte: `tools/texturen/bestellungen.json`).
+- ElevenLabs: offizielle Störung seit 22.12. 15:44 Uhr (Bild, Flows, MCP nicht verfügbar). Vor einer Bestellung Status prüfen: `curl -s https://status.elevenlabs.io/api/v2/summary.json`. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden fehlen (Texte: `tools/texturen/bestellungen.json`).
 - ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
 
 ## Zuletzt fertig
