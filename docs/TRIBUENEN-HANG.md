@@ -16,6 +16,7 @@ Fehlt ein Foto, steht hier „Foto fehlt“; dann gilt das Luftbild, und der Ver
 ## Übrige Strecken
 Liste läuft (hun rbr bcn zan monza sil suz bra cota mad mel mtl mex yas); Bot-Strecken melden die Bots.
 ### Ungarn (gemessen gegen 22:35)
+Luftbild verglichen (22:47): alle Reihen offen, ohne Dach, deckungsgleich; zwei fehlende Blöcke bei (590, −762) und (624, −725) ergänzt. Ansehen offen.
 - [ ] (−217, −135) 95 m, 3,6 m, bei 254 m · [ ] (556, −788) 67 m, 3,0 m · [ ] (−74, −16) 74 m, 2,6 m · [ ] (361, 320) 138 m, 2,1 m · [ ] (96, 100) 270 m, 1,7 m · weitere unter 2 m
 ### Red Bull Ring (gemessen gegen 22:37)
 - [ ] (−242, 275) 4 Abschnitte, 235 m, 8,4 m, bei 568 m · [ ] (666, 95) 59 m, 5,9 m, bei 3738 m · [ ] (−350, 114) 191 m, 4,9 m, bei 756 m · [ ] (85, 430) 208 m, 2,8 m (Start-Ziel) · [ ] (668, 154) 35 m, 2,4 m · [ ] (335, 363) 182 m, 2,3 m · [ ] (686, 222) 104 m, 2,0 m · [ ] (301, −263) 94 m, 1,5 m
