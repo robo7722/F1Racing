@@ -26,7 +26,7 @@ def neu(box,sc,n,radial=1.):
     P.sort(key=lambda q:(-np.hypot(q[0]-W/2,(q[1]-H*.42)) if radial==1 else q[1])+rng.uniform(-W*.14,W*.14))
     for i,(x,y) in enumerate(P):
         tf,tm=T[rng.integers(len(T))]; g=rng.uniform(.8,1.25)*sc; gw,gh=max(8,int(tf.size[0]*g)),max(8,int(tf.size[1]*g)); d=np.hypot(x-W/2,y-H*.5)/(W*.5); r=-np.degrees(np.arctan2(x-W/2,H*.62-y))*radial+rng.uniform(-38,38)
-        a1=ImageEnhance.Brightness(tf.resize((gw,gh),Image.LANCZOS)).enhance((.78+.34*(1-min(1,d)))*rng.uniform(.8,1.2)*(1.1-.28*y/H)); b1=tm.resize((gw,gh),Image.LANCZOS)
+        a1=ImageEnhance.Brightness(tf.resize((gw,gh),Image.LANCZOS)).enhance((.92+.36*(1-min(1,d)))*rng.uniform(.8,1.2)*(1.1-.28*y/H)); b1=tm.resize((gw,gh),Image.LANCZOS)
         a1=a1.rotate(r,Image.BICUBIC,expand=True); b1=b1.rotate(r,Image.BICUBIC,expand=True); p=(int(x-a1.size[0]/2),int(y-a1.size[1]/2)); C.paste(a1,p,b1); K.paste(255,p,b1)
     # Rand mit Laubfarbe füllen, damit beim Verkleinern kein heller Saum entsteht
     k=np.asarray(K,float)[...,None]/255; c=np.asarray(C,float); b=c*k; g=k.copy()
