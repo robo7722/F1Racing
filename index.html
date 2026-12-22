@@ -3821,7 +3821,7 @@ const ACG = {};
     rbr: [],
   };
   await Promise.all([
-    ...Object.values(WZ_BILD).flat().map(k => img(`textures/wz_${k}.jpg`).then(r => { ACG['wz_' + k] = r; })),
+    wzLaden(S.track, WZ_BILD),
     Promise.all(['Color', 'NormalGL'].map(m => new THREE.TextureLoader().loadAsync(`textures/acg_Grass004_${m}.jpg`).catch(() => null))).then(([d, n]) => { if (!d || !n) return;
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
@@ -7590,6 +7590,10 @@ function ropeLine(lat, LIM) {
 }
 // Bereich der Boxengasse (wird in buildTrack ab Mauer +0,2 m bis +11 m gebaut, s = −300 … +160): dort keine Geländebänder, Büsche o. Ä.
 function pitZone(i, side) { if (TRK.noPit || side !== (TRK.pitOut ? -inSign : inSign)) return false; return i >= Math.round(modL(-310) / DS) || i <= Math.round(170 / DS); }
+// Fassadenfotos nur für die Strecke laden, die gerade gebaut wird (je Blatt ~16 MB im Arbeitsspeicher; alle zusammen wären für Handys zu viel)
+var WZ_LISTE;   /* var: das Laden beginnt vor dieser Zeile */ 
+async function wzLaden(key, liste) { if (liste) WZ_LISTE = liste; const L = (WZ_LISTE || {})[key] || []; for (const k in ACG) if (k.startsWith('wz_') && !L.includes(k.slice(3))) delete ACG[k];
+  await Promise.all(L.filter(k => !ACG['wz_' + k]).map(k => new Promise(ok => { const i = new Image(); i.onload = () => { ACG['wz_' + k] = i; ok(); }; i.onerror = () => ok(); i.src = `textures/wz_${k}.jpg`; }))); }
 function buildTrack(key) { BID++;
   const _bt0 = performance.now(); TRK = TRACKS[key]; TH = THEMES[TRK.theme]; WX.th0 = TH; WX.lamps.length = 0; WX.imps.length = 0; LOWER = ['chn', 'bhr', 'jed', 'mia', 'bcn', 'hun', 'zan', 'mad', 'baku', 'cota', 'mex', 'bra', 'qat'].includes(key) ? 1.2 : 4;   /* neue Strecken: Gelände hinter der Wand nur 1,2 m statt 4 m absenken – wo das Geländeband fehlt, schwebten sonst Bäume über einer 4-m-Senke */
   trackGroup.traverse(o => {
@@ -14719,7 +14723,7 @@ function setupCareerRace(laps) {
   S.grid = QL ? 1 : (CHP.qpos || fieldSize()); applyPM();
   ['#results', '#pause'].forEach(x => $(x).classList.add('hidden'));
   const go = () => { placeOnGrid(); $('#go').click(); };
-  if (TRK !== TRACKS[S.track]) { loading(true); setTimeout(() => { try { wxPreset(); buildTrack(S.track); placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30); } else go();
+  if (TRK !== TRACKS[S.track]) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();
 }
 function careerStartQuali() { if (!CHP || CHP.round >= CAL.length) return; QL = true; CHP.phase = 'quali'; setupCareerRace(1); }
 const LEN_LAPS = { s: 3, m: 5, l: 8 }, LEN_NAME = { s: 'Kurz', m: 'Mittel', l: 'Lang' };   // Rennlänge in der Karriere: wählbar auf dem Saison-Bildschirm
@@ -14907,7 +14911,7 @@ function menuNext() {
   if (k === 'series') { setSeries(SER, true); MENU.team = (byCode(S.driver) || ALL[0]).team; return showScreen('team'); }
   if (k === 'track') {
     const go = () => showScreen('race');
-    if (TRK !== TRACKS[S.track]) { loading(true); setTimeout(() => { try { wxPreset(); buildTrack(S.track); placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30); } else go();   /* Strecke bauen UND fürs Rennen vorwärmen in einer Ladezeit */
+    if (TRK !== TRACKS[S.track]) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();   /* Strecke bauen UND fürs Rennen vorwärmen in einer Ladezeit */
     return;
   }
   if (k === 'team') { if (!teamOpen(MENU.team)) return; const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } return showScreen('driver'); }
@@ -15664,8 +15668,8 @@ window.__go = async (name, ser) => { if (running) { location.reload(); return; }
   for (let k = 0; k < 6 && q('#menu').dataset.scr !== 'track'; k++) { q('#mNext').click(); await W8(600); }   // Klasse -> Team -> Fahrer -> Strecke
   const cards = [...document.querySelectorAll('#tracks .tcard')], t = cards.find(e => e.querySelector('.tn') && new RegExp('^' + name + '$', 'i').test(e.querySelector('.tn').textContent.trim())) || cards.find(e => new RegExp(name, 'i').test(e.textContent));   /* zuerst genau nach dem Kartentitel – „Spa“ traf sonst „Spanien“ auf der Barcelona-Karte */ if (t) { t.click(); await W8(200); } q('#mNext').click();
   for (let k = 0; k < 180 && q('#menu').dataset.scr !== 'race'; k++) await W8(500); };   // wartet, bis die Strecke gebaut ist
-window.__race = async (name, ser) => { await window.__go(name, ser); for (let k = 0; k < 12 && !running; k++) { document.querySelector('#mNext').click(); await W8(700); } return running; };
-window.__build = k => { buildTrack(k); return TRK.name; };
+window.__race = async (name, ser) => { name = await name; await window.__go(name, ser); for (let k = 0; k < 12 && !running; k++) { document.querySelector('#mNext').click(); await W8(700); } return running; };
+window.__build = async k => { await wzLaden(k); buildTrack(k); return TRK.name; };
 window.__pace = () => { const out = { trk: TRK.name, L: Math.round(L) }, sv = SERPH;   /* Test: geschätzte Rundenzeiten je Klasse – Spieler am Limit (ideal) und KI je Schwierigkeit */
   for (const ser of Object.keys(SERIES)) { const ph = SERIES[ser] && SERIES[ser].ph; if (!ph) continue; const o = out[ser] = {}; o.ideal = +lapEst(buildProfile(GRIP * ph.grip, VTOP * ph.top, BRAKE * ph.brk, KR), ph.acc, VTOP * ph.top).toFixed(2);
     for (const d of Object.keys(DIFF)) { const dd = DIFF[d], vm = VTOP * Math.max(1, dd.top) * ph.top; o[d] = +lapEst(buildProfile(dd.aLat * ph.grip, vm, dd.brake * ph.brk, KR), ph.acc * (dd.acc || 1), vm).toFixed(2); } }
