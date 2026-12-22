@@ -8,7 +8,7 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Alle Gebäude am Streckenrand neu, nicht nur Wahrzeichen
 - [ ] Yas-Hotel: Dachglas, Brückenschale, Fenster mit echten Texturen, bläuliches Leuchten in der Dämmerung, Brücke ohne Klippen
 - [ ] Las Vegas: Hoteltürme wirklich modellieren, Schilder und Schriften als Texturen, Sockelbauten
-- [ ] Boxengebäude aller Strecken nach den echten Gebäuden
+- [ ] Boxengebäude aller Strecken nach den echten Gebäuden, ohne Stufen im Gefälle (Technik fertig, Kontrolle je Strecke)
 - [ ] Tribünen aller Strecken: Lage, Form, Größe, Dach, Blickrichtung mit Luftbild abgleichen; sitzen im Gelände; keine Büsche darin; besonders Abu Dhabi
 - [ ] Ungeklärt: Miami eine Tribüne evtl. auf Auslauffläche, Katar zwei echte Tribünen fehlen
 - [ ] Höhenprofile und Neigung: Red Bull Ring ersetzt, Fahrgefühl und Rundenzeiten dort testen; übrige Strecken nachmessen (Singapur, Baku, Melbourne, Bahrain, Las Vegas noch offen)
@@ -20,6 +20,8 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Nachtstrecken: keine Textur leuchtet von selbst, nur echte Lichtquellen
 - [ ] Bäume neu, Büsche; Waldflächen an der Nordschleife (große Blatt-Klumpen), Kreismuster in den Kiefern
 - [ ] Himmel und Wolken
+- [ ] Unnatürliche Landschaft ersetzen: runde Grashügel in Zandvoort, klumpige Berge und schwarzer Horizontstreifen in Barcelona und Ungarn, sägezahnartige Hügelkette in Spa, Berge am Red Bull Ring
+- [ ] Beleuchtung je Strecke mit Originalfoto derselben Tageszeit abgleichen
 
 ## C. Übrige Flächen und Modelle
 - [ ] Monaco: grüner Berg, Häuser im Hintergrund schlauer lösen, Gesamteindruck hochwertiger, Steinmauer ohne Versatz

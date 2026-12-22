@@ -3,10 +3,12 @@
 **Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
 ## Gerade in Arbeit (22.12.2026, abends)
-- Las Vegas: Hoteltürme als Bauteile (`RIP`, `rippe()` im Vegas-Block: Zimmer hinter Glas, Pfeiler, Brüstungen, Balkone, Strahlerlicht). Erster Bildlauf steht aus, Dreieckszahl prüfen (`window.__ripN`).
-- Zandvoort: Umgebung nach Karte noch nicht angesehen.
+- Landschaft natürlich machen: Zandvoort-Hügel, Horizonte (Barcelona, Ungarn, Spa, Red Bull Ring).
+- ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Yas-Glas als Test neu bestellt.
 
 ## Zuletzt fertig
+- Las Vegas: Hoteltürme als Bauteile (`RIP`, `rippe()`), 117.000 Dreiecke; angesehen, wirkt nah am Foto, Kritiker steht aus.
+- Wege mit weichem Rand auf sechs Strecken.
 - Boxengasse: Bauten folgen dem Gefälle ohne Stufen (`boxenZone`, `elevStetig` in `applyElevation`), gilt für alle Strecken außer Monaco. In Spa angesehen; auf den übrigen Strecken noch ansehen.
 - Standardboxen mit Lounge-Geschoss (`boxOben`): Spa, Red Bull Ring, Las Vegas (zwei Geschosse).
 - Umgebung nach OpenStreetMap (`umfeld.json`, Werkzeuge in `tools/gelaende`): Red Bull Ring, Spa, Monza, Ungarn, Barcelona, Zandvoort.
