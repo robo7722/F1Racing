@@ -66,10 +66,10 @@ def loch(A, B, C, gross):   # Dreieck mit unregelmäßigem Loch
     for (X, Y), (U, W) in zip(((A, B), (B, C), (C, A)), ((I[0], I[1]), (I[1], I[2]), (I[2], I[0]))): O.extend([X, Y, W, X, W, U])
 def teil(A, B, C, tief):
     l = max(np.linalg.norm(A - B), np.linalg.norm(B - C), np.linalg.norm(C - A))
-    if l < .62 or tief > 2:
+    if l < .85 or tief > 2:
         w = rng.random(); voll = (A[1] + B[1] + C[1]) / 3 < 2.2 or ((A[0] + B[0] + C[0]) / 3 > 6.0)
-        if voll or w < .3 or l < .3: O.extend([A, B, C])
-        else: loch(A, B, C, rand_(.42, .68))
+        if voll or w < .16 or l < .3: O.extend([A, B, C])
+        else: loch(A, B, C, rand_(.62, .84))
         return
     L = [np.linalg.norm(A - B), np.linalg.norm(B - C), np.linalg.norm(C - A)]; k = int(np.argmax(L)); A, B, C = ((A, B, C), (B, C, A), (C, A, B))[k]; M = A + (B - A) * rand_(.38, .62); teil(A, M, C, tief + 1); teil(M, B, C, tief + 1)
 for q in gr.values(): teil(*[P[i] for i in q], 0)
