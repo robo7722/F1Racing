@@ -8454,6 +8454,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       while (shift <= 30 && !footprintFree(fx, fz, rot, -0.5, dep + 0.8, len + 1, 1.5)) { fx += ux * 3; fz += uz * 3; shift += 3; }
       if (shift > 30) continue;
       const grp = new THREE.Group(); grp.position.set(fx, 0, fz); grp.rotation.y = rot; trackGroup.add(grp);
+      if (TRK === TRACKS.bcn && jn * DS > 300 && jn * DS < L - 300) grp.userData.ohneDach = grp.userData.sockel = true;   /* Luftbild: nur die Haupttribüne an der Zielgeraden ist überdacht */
       buildStand(grp, len, dep, hgt);
       excl.push([st.c[0], st.c[1], Math.max(len, dep) / 2 + 4]);
       { const dd = Math.hypot(fx - PX[jn], fz - PZ[jn]); for (let t = 0; t <= dd; t += 6) for (const o of [-len / 3, 0, len / 3]) excl.push([fx - ux * t - uz * o, fz - uz * t + ux * o, len / 3 + 4]); }   // Sichtachse zur Strecke frei von Bäumen

@@ -19,3 +19,8 @@ Liste läuft (hun rbr bcn zan monza sil suz bra cota mad mel mtl mex yas); Bot-S
 - [ ] (−217, −135) 95 m, 3,6 m, bei 254 m · [ ] (556, −788) 67 m, 3,0 m · [ ] (−74, −16) 74 m, 2,6 m · [ ] (361, 320) 138 m, 2,1 m · [ ] (96, 100) 270 m, 1,7 m · weitere unter 2 m
 ### Red Bull Ring (gemessen gegen 22:37)
 - [ ] (−242, 275) 4 Abschnitte, 235 m, 8,4 m, bei 568 m · [ ] (666, 95) 59 m, 5,9 m, bei 3738 m · [ ] (−350, 114) 191 m, 4,9 m, bei 756 m · [ ] (85, 430) 208 m, 2,8 m (Start-Ziel) · [ ] (668, 154) 35 m, 2,4 m · [ ] (335, 363) 182 m, 2,3 m · [ ] (686, 222) 104 m, 2,0 m · [ ] (301, −263) 94 m, 1,5 m
+- Rechte Reihe (668/676, 95–257) und Hang nach Kurve 1 (−199…−392): offene Ränge ohne Dach (Foto Red Bull Ring 2022, Luftbild), umgebaut 22:43; Tribüne im Kiesbett (679, 95) hinter die Reifenwand versetzt. Ansehen offen.
+### Barcelona (gemessen gegen 22:39)
+- [~] (−197, −297) 3 versetzte Blöcke, 110 m, 5,2 m · (165, −477) 97 m, 4,2 m · (−166, 302) 132 m, 2,8 m · (−53, −552) 50 m, 2,7 m · (−202, −444) Bogen 170 m, 1,7 m · weitere unter 2,2 m. Luftbild: außer der Haupttribüne alles offen, ohne Dach → umgebaut. Ansehen offen.
+### Zandvoort: nur (685, −91) 80 m, 1,4 m – unauffällig
+### Monza, Silverstone: im Spiel eben, keine Hangstufen möglich
