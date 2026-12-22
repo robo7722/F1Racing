@@ -111,3 +111,7 @@ for y0, y1 in [(146, 398), (574, 896), (1137, 1300)]:
     z = np.concatenate([rgb, al * 255], -1); z = wrap(z, 200); h = round((y1 - y0) / 2); col = rs(z[..., :3], 1360, h); m = rs(np.repeat(z[..., 3:], 3, 2), 1360, h); lu = col.mean(-1, keepdims=True); col = lu + (col - lu) * 1.05
     P = np.zeros((192, 1360, 3)) + inn; Q = np.zeros((192, 1360, 3)); P[192 - h:] = col; Q[192 - h:] = m; F.append(P); Mk.append(Q)
 sv(np.concatenate(F), 'horizont_farbe', 84); sv(np.concatenate(Mk), 'horizont_maske', 80)
+# --- Hotelfassaden (2x2 à 512): Stuck mit Lisenen (6 Achsen x 3 Geschosse), Arkaden (5 Bögen), klassizistisch (4 Achsenpaare x 2 Geschosse), weiße Bänder mit Goldglas (5 Geschosse) ---
+ht = ld('hotel')
+def hf(x0, y0, x1, y1, bx=0, by=0): c = ht[2 * y0:2 * y1, 2 * x0:2 * x1]; m = c.mean(-1); f = blurx(blurx(m, 260, 1), 260, 0); return rs(c * (m.mean() / np.maximum(f, 1))[..., None], 512, 512)
+sv(np.concatenate([np.concatenate([hf(12, 64, 498, 322), hf(513, 2, 1022, 511)], 1), np.concatenate([hf(10, 760, 498, 924), hf(560, 538, 1010, 888)], 1)]), 'hotel', 86)

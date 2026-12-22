@@ -1,0 +1,149 @@
+# Wahrzeichen – Abhakliste
+
+Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[x]` erst nach Vergleich aus der Nähe, aus Fahrersicht und nach der Klipp-Prüfung.
+
+## yas
+- [x] Yas-Hotel mit Brücke
+- [ ] Ferrari World
+- [ ] Zeitenturm (`tower`)
+- [x] Marina mit Jachten
+- [ ] Boxengebäude
+
+## vegas
+- [ ] Hoteltürme am Strip
+- [x] Eiffelturm-Nachbau
+- [ ] Campanile
+- [ ] Ballonschild
+- [ ] Riesenrad High Roller
+- [ ] Bellagio-See
+- [ ] Casino-Sockelbauten
+- [ ] Boxengebäude (Sphere bleibt)
+
+## mc
+- [ ] Casino de Monte-Carlo
+- [ ] Hôtel de Paris
+- [ ] Fairmont und Tunnel
+- [ ] Fürstenpalast und Felsen
+- [ ] Yacht Club
+- [ ] Schwimmbad Rainier III
+- [ ] Hafen
+- [ ] Häuser am Hang
+- [ ] Berg
+- [ ] Boxenanlage
+
+## sgp
+- [ ] Marina Bay Sands
+- [ ] Singapore Flyer
+- [ ] Esplanade
+- [ ] Fullerton/Anderson Bridge
+- [ ] Supreme Court/City Hall
+- [ ] ArtScience Museum
+- [ ] Boxengebäude
+
+## baku
+- [ ] Flame Towers
+- [ ] Altstadtmauer mit Maiden Tower
+- [ ] Regierungsgebäude
+- [ ] Boulevard-Bauten
+
+## jed
+- [ ] Jeddah Tower/Uferturm
+- [ ] Riesenrad
+- [ ] Moschee
+- [ ] Uferbauten
+
+## bhr
+- [ ] Sakhir-Turm
+- [ ] Haupttribüne mit Windtürmen
+- [ ] Boxengebäude
+
+## qat
+- [ ] Boxengebäude mit Kontrollturm
+- [ ] Zeitenturm
+- [ ] Titelbrücke
+
+## mia
+- [ ] Hard Rock Stadium
+- [ ] künstliche Marina
+- [ ] Seilbahn/Brücken
+
+## sil
+- [ ] The Wing
+- [ ] BRDC-Bauten
+- [ ] Brücken
+
+## chn
+- [ ] Haupttribüne und Boxen mit Flügelbrücken
+- [ ] Pavillons im See
+
+## suz
+- [ ] Riesenrad
+- [ ] Haupttribüne
+- [ ] Hotel
+- [ ] Kreuzungsbauwerk
+
+## mtl
+- [ ] Biosphère
+- [ ] Casino
+- [ ] Habitat 67
+- [ ] Jacques-Cartier-Brücke
+- [ ] Boxengebäude
+
+## mel
+- [ ] Skyline
+- [ ] See
+- [ ] Boxengebäude
+
+## cota
+- [ ] Aussichtsturm
+- [ ] Amphitheater
+- [ ] Haupttribüne
+- [ ] Boxengebäude
+
+## mex
+- [ ] Foro Sol
+- [ ] Boxengebäude
+- [ ] Haupttribüne
+
+## bra
+- [ ] Boxengebäude
+- [ ] Tribünen A–M
+- [ ] Torre
+
+## mad
+- [ ] IFEMA-Hallen
+- [ ] Cuatro Torres
+- [ ] Steilkurve La Monumental
+
+## bcn
+- [ ] Haupttribüne
+- [ ] Boxengebäude
+- [ ] Turm
+
+## hun
+- [ ] neues Haupt- und Boxengebäude
+
+## zan
+- [ ] Boxengebäude
+- [ ] Dünen und Meer
+- [ ] Leuchtturm/Ort
+
+## rbr
+- [ ] Bulle
+- [ ] Red Bull Wing
+- [ ] Boxengebäude
+
+## spa
+- [ ] Raidillon-Bauten
+- [ ] Boxengebäude
+- [ ] La-Source-Hotel
+
+## monza
+- [ ] Steilkurve
+- [ ] Boxengebäude
+- [ ] Podiumsbrücke
+
+## nos
+- [ ] Nürburg
+- [ ] Aussichtsturm Hohe Acht
+- [ ] Hotel
