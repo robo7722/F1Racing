@@ -97,3 +97,17 @@ h = ld('hochhaus'); n = h.shape[0] // 2; sv(np.concatenate([np.concatenate([rs(h
 # --- Griffleder des Lenkrads (Wildleder ohne Noppen, aus dem Lenkradfoto), kachelbar ---
 w = ld('lenkrad')[700:1000, 225:385].mean(-1, keepdims=True); f = blurx(blurx(w[..., 0], 25, 1), 25, 0)[..., None]; w = np.repeat(40 + np.clip(w / np.maximum(f, 1) - 1, -.22, .3) * 40, 3, 2)   # ohne Naht und Falten, neutral grau
 w = np.concatenate([w, w[:, ::-1]], 1); w = w[:300, :300]; sv(rs(wrap(wrap(w, 60), 60, 0), 512, 512), 'stoffe', 88)
+# --- Natur und Mauerwerk: 4x2 à 512: Wald von oben, Fels, Pflaster, Fels mit Macchia (Poly Haven aerial_rocks_02, CC0) | Kalksteinmauer (Poly Haven yellow_stone_wall, CC0), deren Normal Map, Meer, Waldrand frei ---
+import os
+def glatt2(c, k=1.0, r=90):   # Lichtverlauf heraus, kachelbar
+    m = c.mean(-1); f = blurx(blurx(m, r, 1), r, 0); c = c * (1 + k * (m.mean() / np.maximum(f, 1) - 1))[..., None]; return rs(wrap(wrap(c, 110), 110, 0), 512, 512)
+_ph = os.path.join(sys.argv[1], '..', 'ph'); pk = lambda n: np.asarray(Image.open(os.path.join(_ph, n + '.jpg')).convert('RGB').resize((512, 512), Image.LANCZOS)).astype(float)
+nt = ld('natur'); wa, fe = nt[1040:2040, 8:1016], nt[8:1016, 1040:2040]; pf = nt[1200:2000, 1040:2040]; me = nt[8:1016, 8:1016]
+sv(np.concatenate([np.concatenate([glatt2(wa), glatt2(fe, .8), glatt2(pf, .9), pk('aerial_rocks_02_diff')], 1), np.concatenate([pk('yellow_stone_wall_diff'), pk('yellow_stone_wall_nor_gl'), glatt2(me), np.zeros((512, 512, 3))], 1)]), 'natur', 86)
+# --- Horizont: drei Streifen (Laubwald, Fichten, Ort) à 1360x160, Farbe + Maske ---
+hz = np.asarray(Image.open(os.path.join(sys.argv[1], 'horizont.png')).convert('RGBA')).astype(float); F = []; Mk = []
+for y0, y1 in [(146, 398), (574, 896), (1137, 1300)]:
+    c = hz[y0:y1]; al = np.clip((c[..., 3:] - 60) / 160, 0, 1); rgb = c[..., :3]; inn = np.where(al > .9, rgb, 0).sum((0, 1)) / max(1, (al > .9).sum()); rgb = rgb * al + inn * (1 - al)   # heller Freistellrand weg
+    z = np.concatenate([rgb, al * 255], -1); z = wrap(z, 200); h = round((y1 - y0) / 2); col = rs(z[..., :3], 1360, h); m = rs(np.repeat(z[..., 3:], 3, 2), 1360, h); lu = col.mean(-1, keepdims=True); col = lu + (col - lu) * 1.05
+    P = np.zeros((192, 1360, 3)) + inn; Q = np.zeros((192, 1360, 3)); P[192 - h:] = col; Q[192 - h:] = m; F.append(P); Mk.append(Q)
+sv(np.concatenate(F), 'horizont_farbe', 84); sv(np.concatenate(Mk), 'horizont_maske', 80)
