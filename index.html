@@ -9883,6 +9883,61 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         const m = new THREE.Mesh(mergeParts(P2), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false })); m.userData.fixed = true; trackGroup.add(m); } }
   }
   /*}@suz:lm*/
+  /*@wzB:kit{*/
+  // ===== Bausatz (wzB…) für die Wahrzeichen in Bahrain, Dschidda, Katar, Miami, Austin, Mexiko-Stadt und Madrid: Zeltmembranen, Fachwerke, Spitzbögen, Glaswände, Geländer – alles als Geometrie =====
+  window.__wzT = 0; const wzBN = !!TH.night, wzBc = h => new THREE.Color(h), wzBmat = {};
+  const wzBQ = (name, qx, qy, rx = 1, ry = 1) => { const im = ACG['wz_' + name]; if (!im) return null; const q = im.width / 2, t = cropTex(im, qx * q + 3, qy * q + 3, q - 6, q - 6, { w: 512, h: 512 }); t.repeat.set(rx, ry); t.userData.own = true; return t; };
+  // Baustoff mit Eckfarben: Sichtbeton/Putz mit Fotostruktur in Weltmetern – ein Material für alle massiven Teile
+  const wzBPutz = (m, lage = 0, mass = 3.1) => { bauStruktur(m, 0); const vor = m.onBeforeCompile; m.onBeforeCompile = sh => { vor(sh); sh.fragmentShader = sh.fragmentShader.replace('vec3(bq / 3.6, 3.0)', `vec3(bq / ${mass.toFixed(2)}, ${lage.toFixed(1)})`); }; m.customProgramCacheKey = () => 'wzBputz' + lage + '|' + mass; m.name = 'wzBputz' + lage + '|' + mass; return m; };   // glatter Putz (Foto) statt Schalungsbeton
+  const wzBBau = () => wzBmat.bau || (wzBmat.bau = wzBPutz(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+  const wzBStahl = () => wzBmat.stahl || (wzBmat.stahl = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: .35, side: THREE.DoubleSide }));
+  const wzBGlas = (breit = 4, hoch = 3.7, licht = .4) => { const k = 'g' + breit + '|' + hoch + '|' + licht; if (wzBmat[k]) return wzBmat[k]; const m = zimmerGlas({ breit, hoch, licht }), vor = m.onBeforeCompile;
+    /* dunkles Sonnenschutzglas: unbeleuchtete Räume und Vorhänge fast schwarz, schlanke dunkle Pfosten */
+    m.onBeforeCompile = sh => { vor(sh); sh.fragmentShader = sh.fragmentShader.replace('vec3(0.05, 0.06, 0.065)', 'vec3(0.016, 0.019, 0.021)').replace('vec3(0.075, 0.085, 0.088)', 'vec3(0.012, 0.014, 0.015)').replace('vec3(0.80, 0.78, 0.73) * fa', 'vec3(0.42, 0.36, 0.28) * fa').replace('0.12 + 0.26 * h3', '0.03 + 0.13 * h3').replace('1.0 - 0.10 - 0.22 * h2', '1.0 - 0.02 - 0.10 * h2').replace('vec3(0.78, 1.0, 0.93)', 'vec3(1.0, 0.92, 0.80)').replace('vec3(0.34, 0.36, 0.36), zPf', 'vec3(0.10, 0.10, 0.10), zPf'); }; m.customProgramCacheKey = () => 'wzBzimmer'; m.roughness = .07 + Object.keys(wzBmat).length * 1e-3;   /* eigene Kennung: gleiche Materialwerte würden beim Zusammenfassen der Gruppen zu EINEM Glas */ return wzBmat[k] = m; };
+  const wzBLicht = () => wzBmat.licht || (wzBmat.licht = new THREE.MeshBasicMaterial({ vertexColors: true }));
+  const wzBMesh = (parts, mat, uv = false) => { const m = new THREE.Mesh(mergeParts(parts.map(p => Array.isArray(p) ? p : [p, wzBc(0xffffff)]), uv), mat); m.castShadow = m.receiveShadow = mat !== wzBmat.licht; window.__wzT = (window.__wzT || 0) + m.geometry.attributes.position.count / 3; return m; };
+  const wzBStab = (a, b, r, n = 5) => { const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), l = d.length(); return new THREE.CylinderGeometry(r, r, l, n, 1, true).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); };
+  const wzBGeo = (P, I, uv) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); if (uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); if (I) g.setIndex(I); g.computeVertexNormals(); return g; };
+  // Wand entlang eines Linienzugs [[x,z],…]; UV in Metern für zimmerGlas (Geschossraster beginnt bei yB) bzw. für Fototexturen mit Kachelmaß tw × th; neig = Versatz der Oberkante nach außen
+  const wzBWand = (R, y0, y1, o = {}) => { const P = [], U = [], n = o.zu ? R.length : R.length - 1, tw = o.tw || 18, th = o.th || 14.4, yB = o.yB ?? y0, off = o.tw ? 0 : 7.4, R2 = o.neig ? o.neig : R; let acc = o.u0 || 0;
+    for (let i = 0; i < n; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % R.length], [cx, cz] = R2[i], [dx, dz] = R2[(i + 1) % R.length], l = Math.hypot(bx - ax, bz - az), u0 = acc / tw, u1 = (acc + l) / tw, v0 = (y0 - yB + off) / th, v1 = (y1 - yB + off) / th; acc += l;
+      P.push(ax, y0, az, bx, y0, bz, dx, y1, dz, ax, y0, az, dx, y1, dz, cx, y1, cz); U.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1); } return wzBGeo(P, null, U); };
+  const wzBKreis = (r, n, ox = 0, oz = 0, a0 = 0) => Array.from({ length: n }, (_, k) => [ox + Math.cos(a0 - k / n * Math.PI * 2) * r, oz + Math.sin(a0 - k / n * Math.PI * 2) * r]);
+  // Ringband zwischen zwei Kreisen (Lamellen, Brüstungsholme, Plattenränder)
+  const wzBRing = (r0, y0, r1, y1, n = 48, ox = 0, oz = 0) => new THREE.CylinderGeometry(r1, r0, 1, n, 1, true).applyMatrix4(new THREE.Matrix4().set(1, 0, 0, ox, 0, y1 - y0 || 1e-4, 0, (y0 + y1) / 2, 0, 0, 1, oz, 0, 0, 0, 1));
+  const wzBScheibe = (r, h, n, ox, y, oz) => new THREE.CylinderGeometry(r, r, h, n).translate(ox, y, oz);
+  // Zeltmembran: vom Mastring zu einem Rand aus Eckpunkten, dazwischen eingezogene Seilkanten. E = [[x,y,z],…] im Umlauf, zug = Einzug je Kante [m], hang = Durchhang je Kante [m]
+  const wzBZelt = (o) => { const { mast: [mx, my, mz], E, r0 = .5, rn = 9, sn = 12, hoch = 2.6 } = o, B = [], nE = E.length;
+    for (let e = 0; e < nE; e++) { const a = E[e], b = E[(e + 1) % nE], zug = Array.isArray(o.zug) ? o.zug[e] : o.zug || 0, hang = Array.isArray(o.hang) ? o.hang[e] : o.hang || 0; for (let k = 0; k < sn; k++) { const t = k / sn, s = 4 * t * (1 - t), cx = a[0] + (b[0] - a[0]) * t, cz = a[2] + (b[2] - a[2]) * t, dx = mx - cx, dz = mz - cz, d = Math.hypot(dx, dz) || 1; B.push([cx + dx / d * zug * s, a[1] + (b[1] - a[1]) * t - hang * s, cz + dz / d * zug * s]); } }
+    const nB = B.length, P = [], U = [], I = [], at = (b, t) => { const dx = b[0] - mx, dz = b[2] - mz, d = Math.hypot(dx, dz) || 1, rr = r0 + (d - r0) * t; return [mx + dx / d * rr, b[1] + (my - b[1]) * Math.pow(1 - t, hoch), mz + dz / d * rr]; };
+    for (let j = 0; j <= rn; j++) { const t = Math.pow(j / rn, 1.35); for (let i = 0; i <= nB; i++) { const b = B[i % nB], q = at(b, t); P.push(...q); U.push(i / nB * (o.bahnen || nE * 2), Math.hypot(b[0] - mx, b[2] - mz) * t / 6); } }
+    let sg = 0; for (let i = 0; i < nB; i++) { const a = B[i], b = B[(i + 1) % nB]; sg += (a[0] - mx) * (b[2] - mz) - (b[0] - mx) * (a[2] - mz); }
+    for (let j = 0; j < rn; j++) for (let i = 0; i < nB; i++) { const a = j * (nB + 1) + i, b = a + nB + 1; if (sg > 0) I.push(a, a + 1, b, a + 1, b + 1, b); else I.push(a, b, a + 1, a + 1, b, b + 1); }
+    const g = wzBGeo(P, I, U); g.userData.rand = B;
+    // Höhe der Membran über einem Punkt (für Fachwerke, die darunter bleiben)
+    g.userData.y = (x, z) => { const dx = x - mx, dz = z - mz, d = Math.hypot(dx, dz); if (d < r0) return my; let best = null; for (let i = 0; i < nB; i++) { const a = B[i], b = B[(i + 1) % nB], ax = a[0] - mx, az = a[2] - mz, bx = b[0] - mx, bz = b[2] - mz, den = dx * (bz - az) - dz * (bx - ax); if (Math.abs(den) < 1e-9) continue; const s = (ax * (bz - az) - az * (bx - ax)) / den, u = (ax * dz - az * dx) / den; if (s <= 0 || u < -1e-6 || u > 1 + 1e-6) continue; best = [s * d, a[1] + (b[1] - a[1]) * u]; break; }
+      if (!best) return null; const t = Math.min(1, (d - r0) / Math.max(.01, best[0] - r0)); return best[1] + (my - best[1]) * Math.pow(1 - t, hoch); };
+    return g; };
+  // Membran als Außenhaut (nimmt nur Szenenlicht an) und Unterseite (von Strahlern unter dem Dach warm beleuchtet, Helligkeit fällt nach außen ab)
+  const wzBHaut = () => wzBmat.haut || (wzBmat.haut = new THREE.MeshStandardMaterial({ color: 0xefe7d6, map: wzBQ('golf', 1, 0) || TEX.plane || null, roughness: .62, envMapIntensity: .7, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide }));
+  // Unterseite einer Membran als eigene Haut 6 cm darunter: von Strahlern an (lx, lz) warm beleuchtet, Helligkeit fällt mit der Entfernung (weite) ab
+  const wzBUnter = (mem, lx, lz, weite, staerke = 1, f = [1.25, .62, .16]) => { const u = mem.clone().toNonIndexed(), P = u.attributes.position, N3 = u.attributes.normal, C = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = staerke * (.12 + .9 / (1 + (Math.hypot(x - lx, z - lz) / weite) ** 2)); C[i * 3] = f[0] * a; C[i * 3 + 1] = f[1] * a; C[i * 3 + 2] = f[2] * a; P.setXYZ(i, x - N3.getX(i) * .06, y - Math.abs(N3.getY(i)) * .07, z - N3.getZ(i) * .06); } u.setAttribute('color', new THREE.BufferAttribute(C, 3)); return [u, null]; };
+  const wzBUnterM = () => wzBmat.unter || (wzBmat.unter = wzBN ? new THREE.MeshBasicMaterial({ vertexColors: true, map: wzBHaut().map, side: THREE.BackSide }) : wzBHaut());
+  // Fachwerkträger A→B: Obergurt folgt oben(t), Bauchhöhe tief; Diagonalen im Zickzack
+  const wzBTraeger = (A, B, n, tief, r, oben = null) => { const L = [], o = [], u = []; for (let k = 0; k <= n; k++) { const t = k / n, p = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t]; if (oben) { const y = oben(p[0], p[2]); if (y !== null) p[1] = y; } o.push(p); u.push([p[0], p[1] - tief * (.18 + .82 * Math.sin(Math.PI * Math.min(1, Math.max(0, t)))), p[2]]); }
+    for (let k = 0; k < n; k++) { L.push(wzBStab(o[k], o[k + 1], r, 4), wzBStab(u[k], u[k + 1], r, 4)); L.push(k & 1 ? wzBStab(o[k], u[k + 1], r * .55, 3) : wzBStab(u[k], o[k + 1], r * .55, 3)); } return L; };
+  // Geländer entlang [[x,z],…] auf Höhe y: Pfosten und drei Holme
+  const wzBGel = (R, y, c = 0xd8d4c8, h = 1.1, ab = 2.4) => { const L = [], C = wzBc(c); for (let i = 0; i < R.length - 1; i++) { const [ax, az] = R[i], [bx, bz] = R[i + 1], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(l / ab)); for (const q of [h, h * .66, h * .33]) L.push([wzBStab([ax, y + q, az], [bx, y + q, bz], q === h ? .045 : .022, 4), C]); for (let k = i ? 1 : 0; k <= n; k++) { const t = k / n; L.push([wzBStab([ax + (bx - ax) * t, y, az + (bz - az) * t], [ax + (bx - ax) * t, y + h, az + (bz - az) * t], .035, 4), C]); } } return L; };
+  // Wandscheibe (Ebene z/y, Dicke t in x) mit Öffnungen; spitz = Spitzbogen: Öffnung von y0 bis Scheitel
+  const wzBBogenwand = (b, h, t, oeff, x = 0, y = 0, z = 0) => { const sh = new THREE.Shape(); sh.moveTo(-b / 2, 0); sh.lineTo(b / 2, 0); sh.lineTo(b / 2, h); sh.lineTo(-b / 2, h); sh.closePath();
+    for (const [m, w, u, k, s] of oeff) { const p = new THREE.Path(); p.moveTo(m - w / 2, u); p.lineTo(m + w / 2, u); p.lineTo(m + w / 2, k); p.quadraticCurveTo(m + w / 2, k + (s - k) * .72, m, s); p.quadraticCurveTo(m - w / 2, k + (s - k) * .72, m - w / 2, k); p.closePath(); sh.holes.push(p); }
+    return new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 5 }).rotateY(-Math.PI / 2).translate(x + t / 2, y, z); };
+  // Flagge als gewelltes Tuch aus zwei Farben mit Zackenkante (Bahrain fünf, Katar neun Zacken)
+  const wzBFlagge = (x, y, z, b, h, zack, rot, weiss = 0xf2f2f2, a0 = 0) => { const P = [], C = [], cr = wzBc(rot), cw = wzBc(weiss), w = u => Math.sin(u * 7) * b * .045 * (0.3 + u), q = (u, v) => [x + Math.cos(a0) * u * b - Math.sin(a0) * w(u), y - v * h - u * u * h * .1, z - Math.sin(a0) * u * b - Math.cos(a0) * w(u)];
+    const tri = (a, b2, c2, co) => { P.push(...a, ...b2, ...c2); for (let i = 0; i < 3; i++) C.push(co.r, co.g, co.b); }, feld = (l0, l1, v0, v1, r0, r1, n, co) => { for (let k = 0; k < n; k++) { const f = k / n, g = (k + 1) / n, a = q(l0 + (r0 - l0) * f, v0), b2 = q(l0 + (r0 - l0) * g, v0), c2 = q(l1 + (r1 - l1) * g, v1), d = q(l1 + (r1 - l1) * f, v1); tri(a, d, b2, co); tri(b2, d, c2, co); } };
+    for (let k = 0; k < zack * 2; k++) { const s0 = k & 1 ? .42 : .3, s1 = k & 1 ? .3 : .42; feld(0, 0, k / zack / 2, (k + 1) / zack / 2, s0, s1, 4, cw); feld(s0, s1, k / zack / 2, (k + 1) / zack / 2, 1, 1, 8, cr); }
+    const g = wzBGeo(P); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return g; };
+  /*}@wzB:kit*/
   /*@bhr:lm{*/
   if (TRK === TRACKS.bhr) {   // Bahrain International Circuit (Sakhir): Haupttribüne mit Segeldächern und Gitter-Windtürmen, Sakhir-Turm, Boxengebäude, Tribünen nach OSM, Flutlichtmasten
     const B = TRK.bhr, hiQ = S.gfx !== 'low', night = !!TH.night;
@@ -9903,45 +9958,60 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       g.scale(r, h, r).translate(x, y + h / 2, z); g.computeVertexNormals(); return g; };
     const mergeG = (list, uv = false) => { const m = mergeParts(list.map(g => [g, null]), uv); m.deleteAttribute('color'); return m; };
 
-    // ---------- Haupttribüne: Sandstein-Bau mit Spitzbögen, Sitzreihen, Segeldach zwischen hohen Gitter-Windtürmen ----------
-    { const O = orient(B.gs.main); O.dep = Math.min(O.dep, 26);
-      if (shiftFree(O, -0.5, O.dep + 6, O.len)) {
-        const tt = TH.tents; TH.tents = false; const nSeg = Math.max(1, Math.round(O.len / 117)), sl = O.len / nSeg;
-        for (let k = 0; k < nSeg; k++) { const zc = -O.len / 2 + (k + 0.5) * sl, g = grpAt(O.fx + Math.sin(O.th) * zc, O.fz + Math.cos(O.th) * zc, O.th); buildStand(g, sl - 0.4, O.dep, 22, false); while (g.children.length > 3) g.remove(g.children[3]); }
-        TH.tents = tt;
-        const G = grpAt(O.fx, O.fz, O.th), L2 = O.len / 2, D = O.dep;
-        // Rückwand mit Spitzbögen (Arkaden, nachts warm erleuchtet)
-        const arcT = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#cdbfa6'; g.fillRect(0, 0, w, h); for (let k = 0; k < 4; k++) { const x = k * 128 + 24, top = 60;
-          g.fillStyle = night ? '#d9c39c' : '#3a3026'; g.beginPath(); g.moveTo(x, h - 30); g.lineTo(x, top + 40); g.quadraticCurveTo(x, top, x + 40, top - 20); g.quadraticCurveTo(x + 80, top, x + 80, top + 40); g.lineTo(x + 80, h - 30); g.closePath(); g.fill();
-          g.strokeStyle = '#b9a580'; g.lineWidth = 5; g.stroke(); } g.fillStyle = '#c4b18c'; g.fillRect(0, h - 30, w, 30); g.fillRect(0, 0, w, 14); });
-        arcT.userData.own = true; arcT.repeat.set(O.len / 40, 1);
-        const rear = new THREE.Mesh(new THREE.BoxGeometry(1.2, 16, O.len).translate(D + 2.2, 8, 0), lam({ map: arcT, emissiveMap: night ? arcT : null, emissive: new THREE.Color(night ? 0x4a4030 : 0x000000) })); rear.castShadow = true; G.add(rear);
-        const deck = new THREE.Mesh(new THREE.BoxGeometry(D * 0.45, 1.2, O.len).translate(D * 0.78, 15.4, 0), sandM); G.add(deck);   // Logenreihe über den oberen Sitzreihen
-        const lodge = new THREE.Mesh(new THREE.BoxGeometry(D * 0.4, 3.4, O.len - 6).translate(D * 0.8, 17.6, 0), new THREE.MeshStandardMaterial({ color: 0x2a3440, roughness: .1, metalness: .6, emissive: new THREE.Color(night ? 0x705838 : 0) })); G.add(lodge);
-        // Windtürme: quadratische Gittertürme mit Spitzbögen (oben ein offener Laternen-Aufsatz), nachts violett angestrahlt
-        const latT = canvasTex(128, 512, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out';
-          for (let r = 0; r < 4; r++) { const y0 = 20 + r * 124, hh = 100; for (const x0 of [14, 70]) { g.beginPath(); g.moveTo(x0, y0 + hh); g.lineTo(x0, y0 + 34); g.quadraticCurveTo(x0, y0 + 4, x0 + 22, y0 - 8); g.quadraticCurveTo(x0 + 44, y0 + 4, x0 + 44, y0 + 34); g.lineTo(x0 + 44, y0 + hh); g.closePath(); g.fill(); } }
-          g.globalCompositeOperation = 'source-over'; }); latT.userData.own = true;
-        const latE = canvasTex(128, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); if (!night) return; g.strokeStyle = '#b24cff'; g.lineWidth = 5;
-          for (let r = 0; r < 4; r++) { const y0 = 20 + r * 124, hh = 100; for (const x0 of [14, 70]) { g.beginPath(); g.moveTo(x0, y0 + hh); g.lineTo(x0, y0 + 34); g.quadraticCurveTo(x0, y0 + 4, x0 + 22, y0 - 8); g.quadraticCurveTo(x0 + 44, y0 + 4, x0 + 44, y0 + 34); g.lineTo(x0 + 44, y0 + hh); g.stroke(); } } }); latE.userData.own = true;
-        const latM = new THREE.MeshStandardMaterial({ map: latT, emissiveMap: latE, emissive: new THREE.Color(night ? 0xffffff : 0), alphaTest: .5, side: THREE.DoubleSide, roughness: .6 });
-        const nP = Math.max(3, Math.round(O.len / 38)), pz = []; for (let k = 0; k <= nP; k++) pz.push(-L2 + k * O.len / nP);
-        const tw = [], tws = []; for (const z of pz) { const xb = D + 5;
-          const sides = new THREE.CylinderGeometry(4.2, 4.0, 44, 4, 1, true).rotateY(Math.PI / 4).translate(xb, 22, z); tw.push(sides);
-          tws.push(box(5.6, 0.7, 5.6, xb, 15, z), box(5.6, 0.7, 5.6, xb, 30, z), box(6.6, 0.8, 6.6, xb, 44.2, z), box(0.5, 44, 0.5, xb - 4.1, 22, z - 4.1), box(0.5, 44, 0.5, xb + 4.1, 22, z - 4.1), box(0.5, 44, 0.5, xb - 4.1, 22, z + 4.1), box(0.5, 44, 0.5, xb + 4.1, 22, z + 4.1)); }
-        latT.repeat.set(1, 2); latE.repeat.set(1, 2); const twM = new THREE.Mesh(mergeG(tw, true), latM); G.add(twM);
-        G.add(new THREE.Mesh(mergeG(tws), steelW));
-        // Segeldach: je Feld zwischen zwei Türmen eine gespannte Membran (an den Türmen hoch, in Feldmitte durchhängend, vorn tiefer)
-        const pos = [], idx = []; const NU = 10, NV = 7;
-        for (let k = 0; k < nP; k++) { const z0 = pz[k], z1 = pz[k + 1], base = pos.length / 3;
-          for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) { const u = i / NU, v = j / NV, pk = Math.pow(Math.cos(Math.PI * u), 2), x = D + 4 - (D + 9) * v + 3.5 * (1 - pk) * v, y = 22 + 6 * (1 - v) + 7 * pk * (1 - 0.6 * v) - 2.2 * (1 - pk) * v; pos.push(x, y, z0 + (z1 - z0) * u); }
-          for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const a = base + i * (NV + 1) + j, b = a + NV + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); } }
-        const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sg.setIndex(idx); sg.computeVertexNormals();
-        const sail = new THREE.Mesh(sg, sailM); sail.castShadow = true; G.add(sail);
-        // Stahlbögen unter dem Dach (vom Turm zur Vorderkante)
-        const arcs = []; for (const z of pz) { let p0 = [D + 5, 30, z]; for (let j = 1; j <= 6; j++) { const v = j / 6, p1 = [D + 4 - (D + 9) * v, 22 + 6 * (1 - v) + 7 * (1 - 0.6 * v) - 0.8, z]; arcs.push(rod(p0, p1, 0.35, 6)); p0 = p1; } }
-        G.add(new THREE.Mesh(mergeG(arcs), steelW));
-        excl.push([O.fx + O.ux * D / 2, O.fz + O.uz * D / 2, O.len / 2 + 8]);
+    // ---------- Haupttribüne (nach Fotos): acht Felder; Betonunterbau mit Umgängen und Spitzbögen, ein Sitzrang, darüber zweigeschossige verglaste Logen zwischen den Turmachsen, Zeltmembran je Feld am quadratischen Windturm ----------
+    { const O = orient(B.gs.main), DT = 34; O.dep = 26;
+      if (shiftFree(O, -0.5, DT, O.len)) {
+        const nF = 8, W = O.len / nF, G = grpAt(O.fx, O.fz, O.th), SA = wzBc(0xd2c9b6), SH = wzBc(0xbdb3a0), HE = wzBc(0xe9e6de), DK = wzBc(0x34302a), WS = wzBc(0xf0ede4), bau = [], stahl = [], viol = [], licht = [], glasV = [], glasH = [], oben = [], unten = [], XM = 22, blau = [wzBc(0x30508a), wzBc(0x3c62a4), wzBc(0xc98f4a)];
+        for (let k = 0; k < nF; k++) { const zc = -O.len / 2 + (k + .5) * W, g = grpAt(O.fx + Math.sin(O.th) * zc, O.fz + Math.cos(O.th) * zc, O.th); const tt = TH.tents; TH.tents = false; buildStand(g, W - .02, 18, 22, false); TH.tents = tt; while (g.children.length > 3) g.remove(g.children[3]);
+          { const ca = g.children[0].geometry.attributes.color, s0 = col(0xc9b27c), s1 = col(0xb99f68); for (let v = 0; v < ca.count; v += 36) { const r = ca.getX(v), q = Math.abs(r - s0.r) < 1e-3 ? 0 : Math.abs(r - s1.r) < 1e-3 ? 1 : -1; if (q < 0) continue; const c = blau[v % 5 === 3 ? 2 : q]; for (let j = 0; j < 36; j++) ca.setXYZ(v + j, c.r, c.g, c.b); } }   // Sitzschalen blau, vereinzelt orange
+          const L0 = k ? zc : -O.len / 2 + 1, z0 = k ? zc - W / 2 : -O.len / 2, z1 = zc + W / 2;
+          // Membran: Mast im Windturm, vordere und hintere Zipfel an den Feldgrenzen, Kanten dazwischen eingezogen
+          const vz = -2.6, E = [[vz, 23.4, z0], [vz, 23.4, z1], [DT, 20.6, z1], [DT, 20.6, z0]], mem = wzBZelt({ mast: [XM, 34.6, zc], E, zug: [5.2, k === nF - 1 ? 3 : 0, 3.6, k ? 0 : 3], hang: [1.8, 1.6, 1.2, 1.6], r0: 1.15, rn: 8, sn: 9, hoch: 2.7, bahnen: 24 }), yM = mem.userData.y; oben.push([mem, null]);
+          // Unterseite: Strahler an den Turmsäulen färben die Membran warm, nach außen dunkler
+          unten.push(wzBUnter(mem, 15, zc, 15, .95));
+          // Windturm: vier runde Stützen durch das Dach, unterer Ringbalken, oben Bogenkranz mit Mittelpfosten, waagerechte Stäbe
+          for (const a of [-4, 4]) for (const b of [-4, 4]) { stahl.push([new THREE.CylinderGeometry(.46, .52, 42.5, 10).translate(XM + a, 21.25, zc + b), WS], [new THREE.CylinderGeometry(.54, .54, .25, 10).translate(XM + a, 42.6, zc + b), WS]); const yh = yM(XM + a, zc + b); if (yh) stahl.push([new THREE.TorusGeometry(.74, .1, 4, 12).rotateX(Math.PI / 2).translate(XM + a, yh + .1, zc + b), WS]); }
+          for (let s = 0; s < 4; s++) { const dreh = g2 => g2.rotateY(s * Math.PI / 2).translate(XM, 0, zc); stahl.push([dreh(box(.5, .9, 7.2, 4, 31, 0)), WS]); viol.push(dreh(wzBStab([4, 31.4, 0], [4, 40.6, 0], .2, 6)));
+            for (let q = 0; q < 5; q++) viol.push(dreh(wzBStab([4, 32.6 + q * 1.35, -3.7], [4, 32.6 + q * 1.35, 3.7], .075, 4)));
+            const sh = new THREE.Shape(); sh.moveTo(-3.7, 38.2); sh.lineTo(-3.7, 42); sh.lineTo(3.7, 42); sh.lineTo(3.7, 38.2); sh.lineTo(3.45, 38.2); sh.quadraticCurveTo(3.4, 40.9, 1.8, 41); sh.quadraticCurveTo(.25, 40.9, .2, 38.2); sh.lineTo(-.2, 38.2); sh.quadraticCurveTo(-.25, 40.9, -1.8, 41); sh.quadraticCurveTo(-3.4, 40.9, -3.45, 38.2); sh.closePath();
+            viol.push(dreh(new THREE.ExtrudeGeometry(sh, { depth: .4, bevelEnabled: false, curveSegments: 6 }).rotateY(-Math.PI / 2).translate(4.2, 0, 0))); }
+          stahl.push([new THREE.CylinderGeometry(.35, .8, 4.2, 10).translate(XM, 34.9, zc), WS]); for (const s of [0, 1, 2, 3]) stahl.push([wzBStab([XM, 35.6, zc], [XM + (s & 1 ? 4 : -4), 31, zc + (s & 2 ? 4 : -4)], .09, 4), WS]);
+          // Abspannseile von den Turmköpfen zu den vorderen Zipfeln
+          stahl.push([wzBStab([XM - 4, 41.8, zc - 4], [vz, 23.5, z0], .04, 3), DK], [wzBStab([XM - 4, 41.8, zc + 4], [vz, 23.5, z1], .04, 3), DK]);
+          // Fachwerke unter der Membran: schräg von den Turmstützen in die vier Zipfel, dazwischen Bogenträger längs der Strecke
+          for (const q of [-1, 1]) { const ez = zc + q * W / 2, uM = (x, z) => { const y = yM(x, z); return y === null ? null : y - .42; };
+            for (const t of wzBTraeger([XM - 4, 20, zc + q * 4], [vz + .3, 22.9, ez - q * .25], 9, 2.1, .15, uM)) stahl.push([t, WS]); for (const t of wzBTraeger([XM + 4, 20, zc + q * 4], [DT - .3, 20.1, ez - q * .25], 7, 1.6, .13, uM)) stahl.push([t, WS]); }
+          { const xb = 5.2, dz = (XM - 4 - xb) / (XM - 4 - vz) * (W / 2 - 4) + 4; for (const t of wzBTraeger([xb, 21, zc - dz], [xb, 21, zc + dz], 12, 1.7, .13, (x, z) => { const y = yM(x, z); return y === null ? null : y - .5; })) stahl.push([t, WS]); }
+          for (const q of [-.55, -.18, .18, .55]) { const z = zc + q * W * .8, y = yM(4.4, z); if (y) { stahl.push([box(.5, .5, 1.5, 4.4, y - 1.15, z), DK]); licht.push([box(.06, .36, 1.3, 4.12, y - 1.25, z, 0, 0, -.5), wzBc(0xfff4dc).multiplyScalar(wzBN ? 2.6 : 1)]); } }
+          // Unterbau: zwei Umgänge, Stützen, Rückwand mit Spitzbögen je Achse, Brüstungsband
+          bau.push([box(17, .5, W, 25.4, 5.05, zc), SA], [box(16.9, .5, W, 25.2, 11.2, zc), SA], [box(.35, 1, W, 33.95, 4.6, zc), SH]);
+          const nA = 5, wA = W / nA; bau.push([wzBBogenwand(W, 5.65, .55, Array.from({ length: nA }, (_, i) => [-W / 2 + (i + .5) * wA, wA * .62, .05, 2.6, 4.7]), 30.2, 5.3, zc), HE]);
+          for (let i = 0; i < nA; i++) { const z = zc - W / 2 + (i + .5) * wA; bau.push([box(.9, 5, .9, 32.6, 2.4, z - wA / 2 + .5), SA], [box(.7, 4.8, .7, 25, 2.4, z), SA]); }
+          bau.push([box(1.1, 18.9, 1.1, 30.2, 9.45, z0 + .56), HE], [box(1.1, 18.9, 1.1, 30.2, 9.45, z1 - .56), HE]);
+          for (const p of wzBGel([[33.95, z0], [33.95, z1]], 5.3)) stahl.push(p); for (const p of wzBGel([[33.4, z0], [33.4, z1]], 11.45)) stahl.push(p);
+          // verglaste Läden/Eingänge unter den Umgängen
+          glasH.push(wzBWand([[27.6, z0 + .6], [27.6, z1 - .6]], 0, 4.8, { yB: 0, u0: zc }), wzBWand([[27.6, z0 + .6], [27.6, z1 - .6]], 5.3, 10.95, { yB: 5.3, u0: 90 + zc }));
+          // Kern mit Treppen in der Turmachse, geschlossene Wand hinter dem Rang
+          bau.push([box(6.5, 7.2, 8.9, 25.2, 15, zc), HE], [box(.4, 2.3, 1.2, 21.9, 12.6, zc - 2), DK], [box(.4, 2.3, 1.2, 21.9, 12.6, zc + 2), DK]);
+          for (const p of wzBGel([[17, zc - 5], [17, zc + 5]], 11.45)) stahl.push(p); }
+        // Logen: zwischen den Turmachsen zwei verglaste Geschosse, das obere kragt mit geneigter Scheibe vor
+        const loge = (za, zb) => { const l = zb - za, zm = (za + zb) / 2; bau.push([box(10.4, .4, l, 22.1, 14.7, zm), WS], [box(11.6, .45, l + .3, 22, 18.25, zm), WS], [wzBBogenwand(l, 7, .3, Array.from({ length: Math.max(1, Math.floor(l / 5.6)) }, (_, i, n = Math.max(1, Math.floor(l / 5.6))) => [-l / 2 + (i + .5) * l / n, 3.2, .06, 2.85, 2.9]), 27.2, 11.45, zm), HE], [box(10, 6.8, .3, 22.1, 14.8, za + .15), HE], [box(10, 6.8, .3, 22.1, 14.8, zb - .15), HE], [box(.25, .7, l, 16.9, 14.8, zm), WS]);
+          glasV.push(wzBWand([[18.3, za + .3], [18.3, zb - .3]], 11.45, 14.5, { yB: 11.45, u0: za }), wzBWand([[26.9, za + .4], [26.9, zb - .4]], 11.45, 14.4, { yB: 11.45 }), wzBWand([[17.6, za + .3], [17.6, zb - .3]], 14.9, 18.03, { yB: 14.9, u0: 61 + za, neig: [[16.7, za + .3], [16.7, zb - .3]] }));
+          for (let k = 0, n = Math.round(l / 3); k <= n; k++) { const z = za + .3 + k * (l - .6) / n; stahl.push([wzBStab([17.55, 14.9, z], [16.62, 18.05, z], .07, 4), WS]); if (k % 2 === 0) bau.push([box(.35, 3.1, .35, 18.1, 13, z), HE]); }
+          for (const p of wzBGel([[16.9, za], [16.9, zb]], 11.45)) stahl.push(p); };
+        loge(-O.len / 2 + .4, -O.len / 2 + W / 2 - 4.7); for (let k = 0; k < nF - 1; k++) loge(-O.len / 2 + (k + .5) * W + 4.7, -O.len / 2 + (k + 1.5) * W - 4.7); loge(O.len / 2 - W / 2 + 4.7, O.len / 2 - .4);
+        // Stirnseiten: Treppenläufe von den Umgängen hinab, Brüstung
+        for (const q of [-1, 1]) { const z = q * (O.len / 2 + 1.7), sh = new THREE.Shape(); sh.moveTo(31, 11.4); sh.lineTo(31, 10.7); sh.lineTo(24.6, 5.0); sh.lineTo(22.2, 5.0); sh.lineTo(16, -.4); sh.lineTo(15.2, 0);
+          for (let k = 0; k < 14; k++) { const y0 = k * 5.3 / 14, x0 = 15.2 + k * 6.6 / 14; sh.lineTo(x0, y0 + 5.3 / 14); sh.lineTo(x0 + 6.6 / 14, y0 + 5.3 / 14); } sh.lineTo(24.2, 5.3); for (let k = 0; k < 16; k++) { const y0 = 5.3 + k * 6.1 / 16, x0 = 24.2 + k * 6.8 / 16; sh.lineTo(x0, y0 + 6.1 / 16); sh.lineTo(x0 + 6.8 / 16, y0 + 6.1 / 16); }
+          bau.push([new THREE.ExtrudeGeometry(sh, { depth: 3, bevelEnabled: false }).translate(0, 0, z - 1.5), SH]); for (const d of [-1.45, 1.45]) { stahl.push([wzBStab([15.2, 1.1, z + d], [21.8, 6.4, z + d], .05, 4), WS], [wzBStab([21.8, 6.4, z + d], [24.2, 6.4, z + d], .05, 4), WS], [wzBStab([24.2, 6.4, z + d], [31, 12.5, z + d], .05, 4), WS]); for (let k = 0; k < 9; k++) { const t = k / 8, x = 15.2 + t * 15.8, yb = x < 21.8 ? (x - 15.2) / 6.6 * 5.3 : x < 24.2 ? 5.3 : 5.3 + (x - 24.2) / 6.8 * 6.1; stahl.push([wzBStab([x, yb, z + d], [x, yb + 1.1, z + d], .035, 4), WS]); } }
+          bau.push([box(1, 11, 1, 30.5, 5.5, z + q), SA], [box(1, 5, 1, 23.2, 2.5, z + q), SA], [box(3, .5, 3.4, 32.4, 11.2, z), SA]); }
+        G.add(wzBMesh(bau, wzBBau()), wzBMesh(stahl, wzBStahl()), wzBMesh(viol, new THREE.MeshLambertMaterial({ color: 0xf0ede4, emissive: wzBc(wzBN ? 0x9a35ff : 0), emissiveIntensity: .55, side: THREE.DoubleSide })), wzBMesh(licht, wzBLicht()));
+        const gv = wzBMesh(glasV, wzBGlas(4.2, 3.4, .75), true), gh = wzBMesh(glasH, wzBGlas(4.4, 5.3, .7), true); gv.castShadow = gh.castShadow = false; G.add(gv, gh);
+        const hm = wzBMesh(oben, wzBHaut(), true); G.add(hm); const um = new THREE.Mesh(mergeParts(unten, true), wzBUnterM()); G.add(um);
+        // Fanmeile dahinter: spitze Pavillonzelte, weiß und rot
+        { const zw = [], zr = [], fu = []; for (let k = 0; k < 15; k++) { const z = -O.len / 2 + 14 + k * (O.len - 28) / 14, x = 41 + (k % 3) * 1.6, r = 2.9, wx = O.fx + x * Math.cos(O.th) + z * Math.sin(O.th), wz = O.fz - x * Math.sin(O.th) + z * Math.cos(O.th); if (!trackFree(wx, wz, 5)) continue; (k % 4 === 1 ? zr : zw).push([wzBZelt({ mast: [x, 7.4, z], E: [[x - r, 2.7, z - r], [x - r, 2.7, z + r], [x + r, 2.7, z + r], [x + r, 2.7, z - r]], zug: .25, hang: -.1, r0: .06, rn: 5, sn: 2, hoch: 2.1 }), null]); for (const a of [-r, r]) for (const b of [-r, r]) fu.push([wzBStab([x + a, 0, z + b], [x + a, 2.7, z + b], .06, 5), WS]); }
+          if (zw.length) G.add(wzBMesh(zw, wzBHaut(), true), wzBMesh(fu, wzBStahl())); if (zr.length) G.add(wzBMesh(zr, new THREE.MeshStandardMaterial({ color: 0xc2382c, map: wzBHaut().map, roughness: .7, side: THREE.DoubleSide }), true)); }
+        excl.push([O.fx + O.ux * 17, O.fz + O.uz * 17, O.len / 2 + 8]);
       } }
 
     // ---------- weitere Tribünen nach OSM (Kurve 1, Batelco im Innenfeld, University an Kurve 4, Victory an Kurve 13/14): Zeltdächer ----------
@@ -9950,60 +10020,61 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       for (let q = 0; q < nSeg; q++) { const zc = -O.len / 2 + (q + 0.5) * sl, g = grpAt(O.fx + Math.sin(O.th) * zc, O.fz + Math.cos(O.th) * zc, O.th); buildStand(g, sl - 0.4, O.dep, 14); }
       excl.push([O.fx + O.ux * O.dep / 2, O.fz + O.uz * O.dep / 2, O.len / 2 + 6]); }
 
-    // ---------- Sakhir-Turm: runder VIP-Turm, acht versetzte Geschosse mit Balkonringen und weißen Lamellen, oben ein Kranz aus Zeltspitzen ----------
-    { const [tx, tz, tr] = B.tower, G = grpAt(tx, tz, 0.3), R0 = Math.min(tr, 19) - 2.5;
-      const glassT = canvasTex(512, 64, (g, w, h) => { g.fillStyle = '#1a2229'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { const lit = night && Math.random() < .55; g.fillStyle = lit ? `rgba(255,${200 + Math.random() * 40 | 0},${140 + Math.random() * 60 | 0},${.6 + Math.random() * .35})` : 'rgba(90,120,140,.35)'; g.fillRect(x + 1, 6, 14, h - 12); }
-        g.fillStyle = '#9aa3aa'; for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 1.5, h); }); glassT.userData.own = true; glassT.repeat.set(3, 1);
-      const glassM = new THREE.MeshStandardMaterial({ map: glassT, emissiveMap: glassT, emissive: new THREE.Color(night ? 0xffffff : 0), emissiveIntensity: night ? .9 : 0, roughness: .12, metalness: .5 });
-      const railT = canvasTex(256, 32, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#e8eaec'; g.fillRect(0, 0, w, 4); g.fillRect(0, h - 3, w, 3); for (let x = 0; x < w; x += 6) g.fillRect(x, 0, 1.6, h); }); railT.userData.own = true; railT.repeat.set(40, 1);
-      const railM = new THREE.MeshStandardMaterial({ map: railT, alphaTest: .5, side: THREE.DoubleSide, roughness: .4, metalness: .6 });
-      const slabs = [], louv = [], rails = [], glass = [], leds = [], FH = 4.4, NF = 8, y0 = 6.5;
-      glass.push(new THREE.CylinderGeometry(R0 - 2, R0 - 2.4, y0, 28, 1, true).translate(0, y0 / 2, 0));
-      for (let k = 0; k < NF; k++) { const y = y0 + k * FH, r = R0 - 1.2 + k * 0.42, ox = Math.cos(k * 1.3) * 0.9, oz = Math.sin(k * 1.3) * 0.9;   // Geschosse leicht gegeneinander versetzt und nach oben breiter
-        slabs.push(new THREE.CylinderGeometry(r + 2.6, r + 2.4, 0.5, 40).translate(ox, y, oz));
-        louv.push(new THREE.CylinderGeometry(r + 2.75, r + 2.7, 0.9, 40, 1, true).translate(ox, y - 0.7, oz));
-        rails.push(new THREE.CylinderGeometry(r + 2.5, r + 2.5, 1.1, 40, 1, true).translate(ox, y + 0.8, oz));
-        glass.push(new THREE.CylinderGeometry(r, r, FH - 0.5, 28, 1, true).translate(ox * 0.4, y + FH / 2, oz * 0.4));
-        leds.push(new THREE.CylinderGeometry(r + 2.78, r + 2.78, 0.22, 40, 1, true).translate(ox, y - 0.45, oz)); }
-      const yt = y0 + NF * FH;
-      slabs.push(new THREE.CylinderGeometry(R0 + 4.6, R0 + 4.2, 0.6, 40).translate(0, yt, 0));
-      G.add(new THREE.Mesh(mergeG(slabs), sandM), new THREE.Mesh(mergeG(louv), steelW), new THREE.Mesh(mergeG(rails, true), railM), new THREE.Mesh(mergeG(glass, true), glassM));
-      if (night) G.add(new THREE.Mesh(mergeG(leds), glowM(0xffe6c0, 1.2)));   // LED-Bänder an den Balkonbrüstungen
-      // Zeltkranz auf dem Dach: acht Spitzen im Ring, eine in der Mitte, dazu dünne Masten
-      const tents = [], masts = []; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, x = Math.cos(a) * (R0 - 3), z = Math.sin(a) * (R0 - 3); tents.push(tentGeo(7.5, 7.5, x, yt + 3.2, z, 4)); masts.push(rod([x, yt, z], [x, yt + 14.5, z], 0.14, 5)); }
-      tents.push(tentGeo(7, 8.5, 0, yt + 4, 0, 4)); masts.push(rod([0, yt, 0], [0, yt + 16, 0], 0.16, 5));
-      G.add(new THREE.Mesh(mergeG(tents), tentM), new THREE.Mesh(mergeG(masts), steelW));
-      // Zelt am Eingang
-      G.add(new THREE.Mesh(mergeG([tentGeo(9, 7, -R0 - 6, 3.5, 0, 4), tentGeo(9, 7, -R0 - 6, 3.5, 13, 4)]), tentM));
-      // Fahnenmast mit Landesflagge (Rot mit weißem Zackenband am Mast, fünf Spitzen)
-      const fl = canvasTex(128, 80, (g, w, h) => { g.fillStyle = '#ce1126'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w * .25, 0); for (let k = 0; k < 5; k++) { g.lineTo(w * .4, (k + .5) * h / 5); g.lineTo(w * .25, (k + 1) * h / 5); } g.lineTo(0, h); g.closePath(); g.fill(); }); fl.userData.own = true;
-      G.add(new THREE.Mesh(rod([4, yt, 4], [4, yt + 20, 4], 0.18, 6), steelW));
-      const flag = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.75).translate(3, yt + 18, 4), lam({ map: fl, side: THREE.DoubleSide, emissive: new THREE.Color(night ? 0x401010 : 0) })); G.add(flag);
-      G.traverse(o => { if (o.isMesh) o.castShadow = true; });
-      excl.push([tx, tz, 36]); }
+    // ---------- Sakhir-Turm (nach Fotos): sieben Balkongeschosse, nach oben breiter, jedes mit Sonnenblende aus vier Lamellen auf Konsolen und Stabgeländer, dunkles Raumglas; oben zwölf Zeltspitzen mit Schirmgestänge ----------
+    { const [tx, tz, tr] = B.tower, G = grpAt(tx, tz, 0.3), FH = 4.15, NF = 8, y0 = 6.9, RT = Math.min(tr, 19), bau = [], stahl = [], glas = [], licht = [], ST = wzBc(0xc9c3b4), ALU = wzBc(0xdedcd4), GEL = wzBc(0x9c9684), DK = wzBc(0x2a2b2c);
+      const rG = y => 14.4 + (y - y0) * .062;   // Glasradius wächst nach oben
+      glas.push(wzBWand(wzBKreis(13.6, 36), .25, y0 - .4, { zu: 1, yB: .25 })); bau.push([wzBScheibe(15.2, .25, 48, 0, .125, 0), ST], [box(9, 6.4, 7, 9.6, 3.3, 6.5, 0, -.6), ST], [wzBScheibe(4.5, y0 + NF * FH - 1, 16, 0, (y0 + NF * FH) / 2, 0), wzBc(0x6b6459)]);
+      for (let k = 0; k < NF; k++) { const y = y0 + k * FH, r = rG(y), dach = k === NF - 1, a = k * 2.4, ox = Math.cos(a) * .75, oz = Math.sin(a) * .75, rA = r + 2.35;
+        bau.push([wzBScheibe(rA, .34, 44, ox, y - .17, oz), ST]);
+        if (!dach) glas.push(wzBWand(wzBKreis(rG(y + FH), 44).map(([x, z]) => [x, z]), y, y + FH - .34, { zu: 1, yB: y0 }));
+        // Sonnenblende: vier schräge Lamellen, nach außen fallend
+        for (let l = 0; l < 4; l++) { const r1 = rA + .12 + l * .34, yy = y - .3 - l * .2; stahl.push([wzBRing(r1, yy, r1 + .26, yy - .13, 44, ox, oz), ALU]); }
+        for (let b = 0; b < 24; b++) { const w = b / 24 * Math.PI * 2, c = Math.cos(w), s = Math.sin(w); stahl.push([wzBStab([ox + c * (rA - .6), y - .34, oz + s * (rA - .6)], [ox + c * (rA + 1.42), y - 1.0, oz + s * (rA + 1.42)], .055, 4), ALU], [wzBStab([ox + c * (rA - .9), y - 1.15, oz + s * (rA - .9)], [ox + c * (rA + .9), y - .72, oz + s * (rA + .9)], .04, 4), GEL]); }
+        // Geländer: Pfosten, Handlauf, fünf Stäbe
+        for (let q = 0; q < 4; q++) stahl.push([wzBRing(rA - .12, y + .2 + q * .29, rA - .12, y + .2 + q * .29 + (q === 3 ? .07 : .03), 44, ox, oz), GEL]);
+        for (let b = 0; b < 32; b++) { const w = b / 32 * Math.PI * 2; stahl.push([wzBStab([ox + Math.cos(w) * (rA - .12), y, oz + Math.sin(w) * (rA - .12)], [ox + Math.cos(w) * (rA - .12), y + 1.15, oz + Math.sin(w) * (rA - .12)], .035, 4), GEL]); }
+        // Leuchtband unter der Platte (Wandfluter der Balkone)
+        if (wzBN) licht.push([wzBRing(r + .5, y - .37, r + .72, y - .37, 48, ox * .3, oz * .3), wzBc(0xffd9a0).multiplyScalar(1.15)]); }
+      const yt = y0 + (NF - 1) * FH;
+      // Dachgarten: Technikaufbau, Fahnenmast; Zeltkranz aus zwölf Schirmen, je mit Mast, Spitze, Schirmstreben und Randseil
+      bau.push([wzBScheibe(6.5, 3.4, 24, 0, yt + 1.7, 0), wzBc(0x8f8a80)], [box(5, 2.2, 3, -2, yt + 4.4, 1), wzBc(0xa49c8c)]);
+      const nZ = 12, zelt = [], unten = [], Ri = 8.6, Ra = rG(yt) + 3.5, rm = (Ri + Ra) / 2 + .7; for (let k = 0; k < nZ; k++) { const w = k / nZ * Math.PI * 2, d = Math.PI / nZ, p = (r, a, y) => [Math.cos(a) * r, y, Math.sin(a) * r], ye = yt + 4.3, E = [p(Ra, w - d, ye + .2), p(Ra, w + d, ye + .2), p(Ri, w + d, ye - .1), p(Ri, w - d, ye - .1)], [mx, , mz] = p(rm, w, 0);
+        { const q = wzBZelt({ mast: [mx, yt + 9.2, mz], E, zug: [1.5, 0, .8, 0], hang: [-.25, -.5, 0, -.5], r0: .2, rn: 5, sn: 5, hoch: 2.3, bahnen: 12 }); zelt.push([q, null]); unten.push(wzBUnter(q, mx, mz, 4, .5, [1, .74, .46])); }
+        stahl.push([new THREE.CylinderGeometry(.16, .2, 9.2, 8).translate(mx, yt + 4.6, mz), ALU], [new THREE.CylinderGeometry(.03, .24, 3.6, 8).translate(mx, yt + 11, mz), ALU], [new THREE.CylinderGeometry(.3, .3, .16, 8).translate(mx, yt + 9.2, mz), ALU]);
+        for (const e of E) stahl.push([wzBStab([mx, yt + 3.1, mz], [mx + (e[0] - mx) * .93, ye - .15, mz + (e[2] - mz) * .93], .06, 4), ALU]); for (const [a, b] of [[E[0], E[1]], [E[2], E[3]]]) stahl.push([wzBStab([mx, yt + 3.9, mz], [(a[0] + b[0]) / 2 * .97, ye + .1, (a[2] + b[2]) / 2 * .97], .05, 4), ALU]); }
+      // Vorzelt am Eingang: zwei Spitzen, schräge Stützen, Abspannung
+      { const X = -RT - 4.5; for (const q of [-1, 1]) { const zc = q * 7.2; zelt.push([wzBZelt({ mast: [X, 13.2, zc], E: [[X - 7.5, 4.4, zc - q * 7.2], [X - 7.2, 4.9, zc + q * 7.6], [X + 7, 4.9, zc + q * 7.2], [X + 7.4, 4.6, zc - q * 7.2]], zug: [1.5, 1.7, 1.2, 0], hang: [-.3, -.3, 0, -1.6], r0: .22, rn: 9, sn: 8, hoch: 2.5, bahnen: 16 }), null]); unten.push(wzBUnter(zelt[zelt.length - 1][0], X, zc, 6, .7, [1, .78, .52])); stahl.push([new THREE.CylinderGeometry(.17, .2, 13.2, 8).translate(X, 6.6, zc), ALU], [new THREE.CylinderGeometry(.03, .22, 1.6, 8).translate(X, 13.9, zc), ALU]);
+          for (const [ex, ez, y] of [[X - 7.2, zc + q * 7.6, 4.9], [X + 7, zc + q * 7.2, 4.9]]) stahl.push([wzBStab([ex + (ex < X ? 1.6 : -1.6), 0, ez - q * 1.6], [ex, y, ez], .15, 6), ALU]); } stahl.push([wzBStab([X - 6, 0, 0], [X - 7.5, 4.4, 0], .15, 6), ALU]); }
+      stahl.push([new THREE.CylinderGeometry(.1, .2, 22, 8).translate(3, yt + 11, -2), ALU]);
+      const fl = new THREE.Mesh(wzBFlagge(3.1, yt + 21.6, -2, 7.4, 4.5, 5, 0xce1126, 0xf4f4f4, 2.6), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); G.add(fl);
+      const gm = wzBMesh(glas, wzBGlas(4.6, FH, .2), true); gm.castShadow = false; G.add(gm, wzBMesh(bau, wzBBau()), wzBMesh(stahl, wzBStahl()), wzBMesh(zelt, wzBHaut(), true), new THREE.Mesh(mergeParts(unten, true), wzBUnterM())); if (licht.length) G.add(wzBMesh(licht, wzBLicht()));
+      excl.push([tx, tz, 38]); }
 
-    // ---------- Boxengebäude nach OSM (402 m): Garagen unten, darüber zwei Geschosse Sandstein mit Bogenfenstern, auf dem Dach Zeltreihe der Paddock-Lounge ----------
+    // ---------- Boxengebäude nach OSM (402 m): Garagen unten, darüber Dachterrassengeschoss mit dunkler Glasfront hinter Brüstung, auf dem Dach je Feld ein weißes Mastzelt (Foto „Sakhir view“) ----------
     { const [px, pz] = B.pit, [, jp] = nearestDist(px, pz), sc = jp * DS, sA = sc - B.pit[3] / 2, sB = sc + B.pit[3] / 2, nT = Object.keys(TEAMS).length;
-      const facT = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#d6c4a0'; g.fillRect(0, 0, w, h); g.fillStyle = '#c3ae86'; g.fillRect(0, h * .47, w, 8); g.fillRect(0, 0, w, 10);
-        for (let k = 0; k < 8; k++) { const x = k * 64 + 12; g.fillStyle = night ? '#e4d3b4' : '#2c3a46'; g.fillRect(x, h * .14, 40, h * .26); g.beginPath(); g.arc(x + 20, h * .14, 20, Math.PI, 0); g.fill();
-          g.fillStyle = night ? '#ffe2b0' : '#33424e'; g.fillRect(x - 6, h * .58, 52, h * .3); } }); facT.userData.own = true;
-      const facM = lam({ map: facT, emissiveMap: night ? facT : null, emissive: new THREE.Color(night ? 0x453c2c : 0) }), garM = lam({ map: TEX.garages }), roofM = lam({ color: 0xbdb3a0 });
-      const pwM = lam({ color: 0x2b3138 }), pwR = lam({ color: 0xf2f2f2 }), tents = []; let gk = 0, boxM = null;
+      const garM = lam({ map: TEX.garages }), roofM = lam({ color: 0xbdb3a0 }), SA = wzBc(0xd2c9b6), HE = wzBc(0xe6e2d8), WS = wzBc(0xf0ede4);
+      const pwM = lam({ color: 0x2b3138 }), pwR = lam({ color: 0xf2f2f2 }); let gk = 0, boxM = null;
       for (let s = sA + 12.5; s <= sB - 12.4; s += 25) { const w0 = wallAt(Math.floor(modL(s - 12.5) / DS) % N, pitSide), w1 = wallAt(Math.floor(modL(s + 12.5) / DS) % N, pitSide);
-        const pzA = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 11, w0 + 39, w1 + 11, w1 + 39, 7.8), pzB = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 13, w0 + 39, w1 + 13, w1 + 39, 9, 7.8);
-        const okA = [[0, 0]].every(() => pzA.poly.every(([x, z]) => trackFree(x, z, 0.3))); if (!okA) continue;
+        const pzA = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 11, w0 + 39, w1 + 11, w1 + 39, 7.8);
+        if (!pzA.poly.every(([x, z]) => trackFree(x, z, 0.3))) continue;
         const a = new THREE.Mesh(pzA.g, roofM); a.position.set(pzA.cx, 0, pzA.cz); a.castShadow = a.receiveShadow = true; trackGroup.add(asMerge(a));
-        { const uv = pzB.g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setX(k, uv.getX(k) * 2); }   // 25 m = zwei Fensterachsen-Kacheln
-        const b = new THREE.Mesh(pzB.g, facM); b.position.set(pzB.cx, 0, pzB.cz); b.castShadow = true; trackGroup.add(asMerge(b));
-        const w = wallAt(Math.floor(modL(s) / DS) % N, pitSide), f = trackAt(s, pitSide * (w + 10.95)), fg = new THREE.PlaneGeometry(25.2, 7.6), fu = fg.attributes.uv, u0 = ((gk++ * 2) % nT) / nT;
-        for (let k = 0; k < fu.count; k++) fu.setX(k, fu.getX(k) * 2 / nT + u0);
-        if (TEX.box) { boxM = boxM || boxMats(); setMerge(boxFront(25, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); if (s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } }
-        else { const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp)); }
-        if (!TEX.box && s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), pwM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
-          const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), pwR); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr)); }
-        const tp = trackAt(s, pitSide * (w + 28)); tents.push(tentGeo(9, 6.5, tp.x, 16.8, tp.z, 4));
-        excl.push([tp.x, tp.z, 20]); }
-      if (tents.length) { const tg = mergeG(tents); tg.computeBoundingSphere(); const c = tg.boundingSphere.center.clone(); tg.translate(-c.x, 0, -c.z); const m = new THREE.Mesh(tg, tentM); m.position.set(c.x, 0, c.z); m.castShadow = true; trackGroup.add(asMerge(m)); }
+        const w = wallAt(Math.floor(modL(s) / DS) % N, pitSide), f = trackAt(s, pitSide * (w + 10.95));
+        if (TEX.box) { boxM = boxM || boxMats(); gk++; setMerge(boxFront(25, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); if (s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } }
+        else { const fg = new THREE.PlaneGeometry(25.2, 7.6), fu = fg.attributes.uv, u0 = ((gk++ * 2) % nT) / nT; for (let k = 0; k < fu.count; k++) fu.setX(k, fu.getX(k) * 2 / nT + u0); const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp)); }
+        if (!TEX.box && s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), pwM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st)); const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), pwR); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr)); }
+        // Obergeschoss in lokalen Koordinaten: z = von der Strecke weg, x = längs
+        const m0 = trackAt(s, pitSide * (w + 11)), G = grpAt(m0.x, m0.z, m0.h + pitSide * Math.PI / 2 + Math.PI), bau = [], stahl = [], glas = [], zelt = [], D = 28, H1 = 7.8, H2 = 12.6, LL = 25;
+        bau.push([box(LL, .46, D + .5, 0, H1 + .28, D / 2 - .1), HE], [box(LL, .55, D - 3.4, 0, H2 + .1, D / 2 + 1.3), HE], [box(LL, .95, .35, 0, H2 + .3, 3.2), WS], [box(LL, H2 - H1, .4, 0, (H1 + H2) / 2, D - .3), SA]);
+        glas.push(wzBWand([[-LL / 2, 4.6], [LL / 2, 4.6]], H1 + .5, H2 - .17, { yB: H1 + .5, u0: s }));
+        for (let k = 0; k <= 4; k++) bau.push([box(.7, H2 - H1 - .6, .8, -LL / 2 + (k + .0) * LL / 4 + (k ? k === 4 ? -.36 : 0 : .36), (H1 + H2) / 2 + .2, 4.2), HE]);
+        for (const p of wzBGel([[-LL / 2, .05], [LL / 2, .05]], H1 + .5)) stahl.push(p);
+        const zm = 14.5; zelt.push([wzBZelt({ mast: [0, H2 + 10.2, zm], E: [[-LL / 2, H2 + 3.3, .2], [LL / 2, H2 + 3.3, .2], [LL / 2, H2 + 3.0, D - .6], [-LL / 2, H2 + 3.0, D - .6]], zug: [2.2, 0, 2, 0], hang: [-.5, 0, -.4, 0], r0: .35, rn: 7, sn: 7, hoch: 2.4, bahnen: 24 }), null]); const um = new THREE.Mesh(mergeParts([wzBUnter(zelt[0][0], 0, 9, 9, .55, [1, .72, .42])], true), wzBUnterM()); G.add(um);
+        stahl.push([new THREE.CylinderGeometry(.22, .26, 9.9, 8).translate(0, H2 + 5.2, zm), WS], [new THREE.CylinderGeometry(.04, .32, 3.4, 8).translate(0, H2 + 11.8, zm), WS]);
+        for (const x of [-LL / 2 + .15, LL / 2 - .15]) for (const z of [3.4, D - 1]) stahl.push([wzBStab([x, H2 + .3, z], [x, H2 + 3.05, z < 9 ? z - 2.9 : z + .3], .13, 6), WS]);
+        glas.push(wzBWand([[-LL / 2, 6.2], [LL / 2, 6.2]], H2 + .4, H2 + 3.4, { yB: H2 + .4, u0: s + 41 }));
+        for (const q of [-1, 1]) { const o = trackAt(s + q * 25, pitSide * (wallAt(Math.floor(modL(s + q * 25) / DS) % N, pitSide) + 11)), end = q > 0 ? s + 25 > sB - 12.4 : s - 25 < sA + 12.4; if (!end) continue; const ds = Math.sign((o.x - m0.x) * Math.cos(G.rotation.y) - (o.z - m0.z) * Math.sin(G.rotation.y)) || 1, sh = new THREE.Shape([[.4, 0], [D + .4, 0], [D + .4, H2 + 2.6], [D * .5, H2 + 4.6], [3.2, H2 + 3], [.4, H1 + .4]].map(([a, b]) => new THREE.Vector2(-a, b))); bau.push([new THREE.ExtrudeGeometry(sh, { depth: .5, bevelEnabled: false }).rotateY(Math.PI / 2).translate(ds * (LL / 2 + .28) - .25, 0, 0), SA]); }   // geschlossene Stirnwand mit gewölbter Oberkante
+        G.add(wzBMesh(bau, wzBBau()), wzBMesh(stahl, wzBStahl()), wzBMesh(zelt, wzBHaut(), true)); const gm = wzBMesh(glas, wzBGlas(4.2, 4.2, .55), true); gm.castShadow = false; G.add(gm);
+        excl.push([m0.x, m0.z, 30]); }
       // Boxengasse über die echte Länge (die Standard-Boxengasse reicht nur bis +160 m)
       const W = pitSide > 0 ? WR : WL, i0 = Math.floor(modL(160) / DS), i1 = Math.floor(modL(sB + 5) / DS);
       if (i1 > i0) hStrip(i => pitSide * (W[i] + 0.2), i => pitSide * (W[i] + 11), .05, .05, lam({ map: TEX.runoff, ...po(-2) }), { mask: i => i > i0 && i < i1, uScale: 12, vScale: 12 }); }
