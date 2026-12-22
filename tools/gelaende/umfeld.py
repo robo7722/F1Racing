@@ -7,7 +7,17 @@ for Q,t in St:
         if len(x['geometry'])==len(Q) and x['tags']==t: Y=np.array([[p['lon']-lo0,p['lat']-la0] for p in x['geometry']]); C.append((Y,np.array(Q,float),(np.array(Q)-Y@M0).mean(0)))
 T0=np.array([c[2] for c in C]); w=max(range(len(T0)),key=lambda i:(np.hypot(*(T0-T0[i]).T)<40).sum()); C=[c for c in C if np.hypot(*(c[2]-T0[w]))<40]; M=np.linalg.lstsq(np.concatenate([np.c_[c[0],np.ones(len(c[0]))] for c in C]),np.concatenate([c[1] for c in C]),rcond=None)[0]; f=lambda lo,la:(np.array([lo-lo0,la-la0,1])@M).round(1).tolist()
 I=np.linalg.inv(np.array([[*M[0],0],[*M[1],0],[*M[2],1]])); G=np.array(G,float); g0,g1=G.min(0)-420,G.max(0)+420; ec=[(np.array([a,b,1.])@I)[:2]+[lo0,la0] for a in (g0[0],g1[0]) for b in (g0[1],g1[1])]; ec=np.array(ec); BB='%.5f,%.5f,%.5f,%.5f'%(ec[:,0].min(),ec[:,1].min(),ec[:,0].max(),ec[:,1].max()); print('bbox',BB)
-r=urllib.request.urlopen(urllib.request.Request('https://api.openstreetmap.org/api/0.6/map?bbox='+BB+'',headers={'User-Agent':'map-lookup/1.0'}),timeout=60).read(); X=ET.fromstring(r); nd={n.get('id'):(float(n.get('lon')),float(n.get('lat'))) for n in X.iter('node')}; geb=[];weg=[];flaeche=[]; 
+def _hol(a,b,c,d,t=0):   # dicht bebaute Orte: zu viele Punkte (HTTP 400) -> Gebiet vierteln
+    try: return [ET.fromstring(urllib.request.urlopen(urllib.request.Request('https://api.openstreetmap.org/api/0.6/map?bbox=%.5f,%.5f,%.5f,%.5f'%(a,b,c,d),headers={'User-Agent':'map-lookup/1.0'}),timeout=60).read())]
+    except urllib.error.HTTPError as e:
+        if e.code!=400 or t>3: raise
+        u,v=(a+c)/2,(b+d)/2; return sum([_hol(*q,t+1) for q in ((a,b,u,v),(u,b,c,v),(a,v,u,d),(u,v,c,d))],[])
+import urllib.error; _T=_hol(*map(float,BB.split(','))); X=ET.Element('osm'); _s=set()
+for _x in _T:
+    for _e in _x:
+        k=(_e.tag,_e.get('id'))
+        if k not in _s: _s.add(k); X.append(_e)
+nd={n.get('id'):(float(n.get('lon')),float(n.get('lat'))) for n in X.iter('node')}; geb=[];weg=[];flaeche=[]; 
 for w in X.iter('way'):
     t={k.get('k'):k.get('v') for k in w.iter('tag')}; P=[f(*nd[n.get('ref')]) for n in w.iter('nd') if n.get('ref') in nd]
     if len(P)<2: continue
