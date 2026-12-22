@@ -1,6 +1,6 @@
 # umfeld_<strecke>.json (umfeld.py) -> umfeld.json fürs Spiel: Gebäude [x,z,Winkel,Länge,Breite] und Wege [Breite,[Punkte]]
 import json,math,sys,numpy as np
-S=sys.argv[1]; out={}
+S=sys.argv[1]; out=json.load(open('umfeld.json'))   # vorhandene Strecken bleiben, genannte werden ersetzt
 def rect(P):
     P=np.array(P); P=P[:-1] if np.allclose(P[0],P[-1]) else P; best=None
     for a,b in zip(P,np.roll(P,-1,0)):
@@ -13,7 +13,7 @@ WEG=('Box','Boxes','Palazzina Box','Pitgebouw','Stand F1','Hungaroring','Hoofdtr
 for k in sys.argv[2:]:
     U=json.load(open(f'{S}/umfeld_{k}.json')); G=[]; W=[]
     for n,b,h,d,P in sorted(U['geb'],key=lambda g:g[3]):
-        if b=='grandstand' or n in WEG or n.startswith(('Tribun','Grandstand','Graderia')) or d<(58 if k=='rbr' else 24) or d>(900 if k=='rbr' else 620): continue
+        if b=='grandstand' or n in WEG or n.startswith(('Tribun','Grandstand','Graderia')) or 'Grandstand' in n or 'otel' in n and k=='yas' or n in ('Media Center','Control Tower','Ferrari World') or d<(58 if k=='rbr' else 24) or d>(900 if k=='rbr' else 620): continue
         r=rect(P); ar=r[3]*r[4]
         if ar<26 or (k=='rbr' and math.hypot(r[0]+74,r[1]-14)<30): continue
         G.append(r)
