@@ -3,8 +3,8 @@
 **Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
 ## Gerade in Arbeit (22.12.2026, abends)
-- Landschaft natürlich machen: Zandvoort-Hügel, Horizonte (Barcelona, Ungarn, Spa, Red Bull Ring).
-- ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Yas-Glas als Test neu bestellt.
+- Landschaft natürlich machen mit echtem Relief: `relief.json` (`fern` = Berge bis 14 km, `nah` = Gelände an der Strecke), Funktionen `fernRelief()`, `nahDem()`. Red Bull Ring fertig und angesehen. Daten für Spa, Barcelona, Ungarn, Suzuka, Mexiko, Interlagos, Madrid, Austin, Zandvoort laufen (`python tools/gelaende/relief.py ...`, danach `python tools/gelaende/relief_packen.py <Scratchpad>/osm`). Danach je Strecke ansehen; `nah` für Zandvoort noch holen (Dünen), dann fallen die Kugelhügel automatisch weg.
+- ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
 
 ## Zuletzt fertig
 - Las Vegas: Hoteltürme als Bauteile (`RIP`, `rippe()`), 117.000 Dreiecke; angesehen, wirkt nah am Foto, Kritiker steht aus.
@@ -31,4 +31,4 @@ Störung seit dem Nachmittag des 22.12. Arbeitsfläche `tZOP7Ehg6tgewoQphfCV`, T
 A Singapur, Monaco, Baku · B Bahrain, Dschidda, Katar, Miami, Austin, Mexiko, Madrid · C Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos. Bei Fertigmeldung: selbst gegen Fotos prüfen, dann zusammenführen.
 
 ## Neue Dateien für die Liste in sw.js
-bulle.bin, umfeld.json, lenkrad.bin, textures/*.jpg des Umbaus, später yasglas.jpg und wz_*.jpg der Bots.
+bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, später yasglas.jpg und wz_*.jpg der Bots.
