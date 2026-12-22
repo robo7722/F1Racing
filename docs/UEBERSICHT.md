@@ -37,7 +37,7 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
 | Spa | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Barcelona | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Spielberg | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
