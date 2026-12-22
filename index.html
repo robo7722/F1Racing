@@ -6671,6 +6671,21 @@ function boxFront(L, k, M, hoch = 7.6) { const g = new THREE.Group(), n = Math.m
   W.box(x0, -x0, 4.4, 5.75, 0, t, 5, 'Z'); Kt.box(x0, -x0, 5.75, 6.12, 0, t + 1.3, 5, 'XxYyZ');
   if (hoch > 7) { W.box(x0, -x0, 5.95, 6.2, 0, .5, 5, 'YZ'); G.q([x0, 6.2, .3], [-x0, 6.2, .3], [-x0, hoch - .25, .3], [x0, hoch - .25, .3], [0, 0, 1], [[0, .02], [L / 9, .02], [L / 9, .98], [0, .98]]); W.box(x0, -x0, hoch - .25, hoch, 0, .55, 5, 'XxyYZ'); for (let i = 0; i <= n; i++) { const x = x0 + i * b; W.box(Math.max(x0, x - .12), Math.min(-x0, x + .12), 6.2, hoch - .25, .3, .48, 5, 'XxZ'); } }
   I.mesh(M.innen, g); W.mesh(M.wand, g, true); Kt.mesh(M.kante, g, true); Sg.mesh(M.schild, g); G.mesh(M.glas, g); D.mesh(M.dunkel, g); return g; }
+// Obergeschosse der Standardboxen: verglaste Lounge (Räume hinter Glas) mit Terrasse und Glasbrüstung, auskragendes Flachdach auf schlanken Stützen, Dachtechnik; Rückseite mit Fensterband, Türen und Treppen
+// Ursprung wie boxFront (x längs, +z zur Strecke), Baukörper 14 m tief, 9 m hoch; ge = Zahl der Lounge-Geschosse
+function boxOben(L, k, M, ge = 1) { const g = new THREE.Group(), W = geoSink(), Kt = geoSink(), D = geoSink(), Gl = geoSink(), Br = geoSink(), x0 = -L / 2, hz = q => Math.abs(Math.sin((k * 31 + q) * 12.9898) * 43758.5453) % 1; let y = 9.0;
+  if (!M.lounge) { M.lounge = zimmerGlas({ breit: 5, hoch: 3.4, licht: .62 }); M.brust = new THREE.MeshStandardMaterial({ color: 0xa8c0c4, roughness: .08, metalness: .25, transparent: true, opacity: .32, side: THREE.DoubleSide, depthWrite: false }); }
+  for (let f = 0; f < ge; f++) { const vz = -2.6 - f * 1.2, u = v => (v + 400) / 18; W.box(x0, -x0, y, y + .22, -14.8, .9 - f * 1.2, 5, 'XxYyZz'); const a = y + .22, b = y + 3.5, uv = (p, q) => [[u(p) + k * .7, (a - y + 7.18) / 14.4], [u(q) + k * .7, (a - y + 7.18) / 14.4], [u(q) + k * .7, (b - y + 7.18) / 14.4], [u(p) + k * .7, (b - y + 7.18) / 14.4]];
+    Gl.q([x0, a, vz], [-x0, a, vz], [-x0, b, vz], [x0, b, vz], [0, 0, 1], uv(x0, -x0)); Gl.q([-x0, a, -13.6], [x0, a, -13.6], [x0, b, -13.6], [-x0, b, -13.6], [0, 0, -1], uv(x0, -x0)); W.box(x0, x0 + .25, a, b, -13.7, vz + .1, 5); W.box(-x0 - .25, -x0, a, b, -13.7, vz + .1, 5);
+    for (let x = x0 + 2.5; x < -x0; x += 5) { D.box(x - .06, x + .06, a, b, vz, vz + .1, 5, 'XxZ'); Kt.box(x - .09, x + .09, a, b, .45 - f * 1.2, .63 - f * 1.2, 5, 'XxZz'); }
+    Br.q([x0, a, .84 - f * 1.2], [-x0, a, .84 - f * 1.2], [-x0, a + 1.05, .84 - f * 1.2], [x0, a + 1.05, .84 - f * 1.2], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]); Kt.box(x0, -x0, a + 1.05, a + 1.12, .8 - f * 1.2, .88 - f * 1.2, 5); for (let x = x0 + 1.25; x < -x0; x += 2.5) Kt.box(x - .03, x + .03, a, a + 1.05, .81 - f * 1.2, .87 - f * 1.2, 5, 'XxZ');
+    y = b; }
+  W.box(x0, -x0, y, y + .5, -15.1, 1.7 - (ge - 1) * 1.2, 5); Kt.box(x0, -x0, y + .06, y + .44, 1.7 - (ge - 1) * 1.2, 1.76 - (ge - 1) * 1.2, 5, 'Z'); const d = y + .5;
+  for (let q = 0; q < 3; q++) { const x = x0 + (q + .5) * L / 3 + (hz(q) - .5) * 4, z = -5 - hz(q + 9) * 6, w = 1 + hz(q + 3) * 1.1; D.box(x - w, x + w, d, d + .18, z - .9, z + .9, 5); W.box(x - w + .1, x + w - .1, d + .18, d + 1.25 + hz(q) * .5, z - .8, z + .8, 5, 'XxYZz'); D.box(x - w + .3, x - .1, d + .45, d + 1.05, z + .8, z + .84, 5, 'Z'); D.box(x + .1, x + w - .3, d + .45, d + 1.05, z + .8, z + .84, 5, 'Z'); }
+  for (let x = x0 + 3; x < -x0 - 1; x += 6) { D.box(x - 1.1, x + 1.1, d, d + .24, -12.6, -11.4, 5); }
+  // Rückseite: eigene Wandscheibe (der gekrümmte Baukörper liegt dahinter), Tore, Fensterband, Fallrohre
+  W.box(x0, -x0, 0, 9.02, -14.75, -14.45, 5, 'XxYz'); for (let x = x0 + 2.5; x < -x0 - 1; x += 5) { D.box(x - 1.5, x + 1.5, .05, 3.3, -14.8, -14.75, 5, 'z'); Kt.box(x - 1.65, x + 1.65, 3.3, 3.5, -14.95, -14.75, 5); D.box(x - 2.1, x + 2.1, 5.4, 7.2, -14.79, -14.75, 5, 'z'); Kt.box(x - 2.2, x + 2.2, 5.25, 5.4, -14.9, -14.75, 5); Kt.box(x + 2.38, x + 2.48, 0, 9, -14.9, -14.76, 5, 'Xxz'); }
+  W.mesh(M.wand, g, true); Kt.mesh(M.kante, g); D.mesh(M.dunkel, g); Gl.mesh(M.lounge, g); Br.mesh(M.brust, g); return g; }
 // Kommandostand an der Boxenmauer: Podest, Bildschirmwand zur Strecke, Hocker, Dach auf Stützen (Länge 7 m entlang z)
 function boxStand(M) { const g = new THREE.Group(), W = geoSink(), D = geoSink(), B = geoSink(); W.box(-1.2, 1.2, 0, .35, -3.5, 3.5, 5, 'XxYZz'); W.box(-1.5, 1.5, 2.72, 2.92, -3.8, 3.8, 5);
   for (const s of [-1, 1]) { const x = s * .12; D.box(Math.min(x, s * .2), Math.max(x, s * .2), 1.25, 2.15, -3.2, 3.2, 5); const f = s * .24, uv = [[0, .02], [2, .02], [2, .98], [0, .98]]; if (s > 0) B.q([f, 1.3, 3.15], [f, 1.3, -3.15], [f, 2.1, -3.15], [f, 2.1, 3.15], [1, 0, 0], uv); else B.q([f, 1.3, -3.15], [f, 1.3, 3.15], [f, 2.1, 3.15], [f, 2.1, -3.15], [-1, 0, 0], uv);
@@ -8033,6 +8048,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     const W = pitSide > 0 ? WR : WL;
     hStrip(i => pitSide * (W[i] + 0.2), i => pitSide * (W[i] + 11), .015, .015, lam({ map: TEX.runoff, ...po(-1) }), { mask: inPit, uScale: 12, vScale: 12 });
     hStrip(i => pitSide * (W[i] + 5.4), i => pitSide * (W[i] + 5.6), .02, .02, white, { mask: inPit });
+    const UK0 = Object.keys(TRACKS).find(k => TRACKS[k] === TRK), BOX_OBEN = { spa: 1, rbr: 1, vegas: 2 };   /* Strecken mit Standardboxen: Zahl der Lounge-Geschosse */
     const bMat = lam({ color: 0xeef1f4 }); let gk = 0, boxM = null; const pitP = [];
     const nT = Object.keys(TEAMS).length, garM = lam({ map: TEX.garages }), standM = lam({ color: 0x2b3138 }), standRM = lam({ color: 0xf2f2f2 }), pitRoofM = new THREE.MeshStandardMaterial({ color: 0xf6f8fa, roughness: .35, metalness: .3 });   /* gemeinsame Materialien: alle Abschnitte einer Kachel werden zu einem Netz */
     for (let s = -290; s <= 150 && !TRK.ref && !TRK.wing; s += 30) {
@@ -8047,7 +8063,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const b = new THREE.Mesh(pz.g, bMat); b.position.set(pz.cx, 0, pz.cz); b.castShadow = b.receiveShadow = true; trackGroup.add(asMerge(b));
       const f = trackAt(s, pitSide * (w + 10.95)), fg = new THREE.PlaneGeometry(30.5, 7.6), fu = fg.attributes.uv, u0 = ((gk++ * 2) % nT) / nT;   // Ausschnitt der Garagentextur direkt in die UVs (statt eigener Textur-Kopie je Abschnitt)
       for (let k = 0; k < fu.count; k++) fu.setX(k, fu.getX(k) * 2 / nT + u0);
-      if (TEX.box) { boxM = boxM || boxMats(); setMerge(boxFront(30, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } else {
+      if (TEX.box) { boxM = boxM || boxMats(); setMerge(boxFront(30, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); if (BOX_OBEN[UK0]) setMerge(boxOben(30, gk - 1, boxM, BOX_OBEN[UK0]), f.x, f.z, f.h + pitSide * Math.PI / 2); const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } else {
       const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp));
       const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), standM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
       const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), standRM); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr)); }
