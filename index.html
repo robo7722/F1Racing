@@ -2268,7 +2268,7 @@ const TRACKS = {
   mia: { name: 'Miami', full: 'Miami International Autodrome', land: 'USA', km: '5,412 km', laps: 57, pts: TRACK_HD['us-2022'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['us-2022'], theme: 'mia', pitOut: true, mia: MIA_LM, stands: [[-260, 110, 'opp', 44], [190, 310, 'out', 40], [1180, 1330, 'out', 40], [1440, 1560, 'out', 40], [2930, 3030, 'out', 40], [3250, 3370, 'out', 36], [4690, 4800, 'out', 44], [4830, 4920, 'out', 40]], noTall: true, cityH: [8, 26], cityMul: 0.55 },   /* Stadion-Kurs um das Hard Rock Stadium; Boxen rechts der Start-Ziel-Geraden (Stadionseite = Außenseite der Runde) */
   /*}@mia:track*/
   /*@bcn:track{*/
-  bcn: { name: 'Barcelona', full: 'Circuit de Barcelona-Catalunya', land: 'Spanien', km: '4,657 km', laps: 66, pts: TRACK_HD['es-2023'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['es-2023'], theme: 'bcn', bcn: OSM_BCN, stands: [] },
+  bcn: { sitz: [0xd8cba8, 0xa2646c], name: 'Barcelona', full: 'Circuit de Barcelona-Catalunya', land: 'Spanien', km: '4,657 km', laps: 66, pts: TRACK_HD['es-2023'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['es-2023'], theme: 'bcn', bcn: OSM_BCN, stands: [] },
   /*}@bcn:track*/
   /*@hun:track{*/
   hun: { name: 'Hungaroring', full: 'Hungaroring', land: 'Ungarn', km: '4,381 km', laps: 70, pts: TRACK_HD['hu-1986'].pts.filter((_, k) => k % 3 === 0), hd: TRACK_HD['hu-1986'], theme: 'hun', hun: OSM_HUN, stands: [] },
@@ -8045,7 +8045,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   hStrip(i => HW[i], i => HW[i] + 0.25, .03, .075, km, { mask: i => KERBR[i], color: kerbCol, ...kU }); hStrip(i => HW[i] + 0.25, i => HW[i] + 1.0, .075, .075, km, { mask: i => KERBR[i], color: kerbCol, ...kU }); hStrip(i => HW[i] + 1.0, i => HW[i] + 1.5, .075, .02, km, { mask: i => KERBR[i], color: kerbCol, ...kU });
   hStrip(i => -HW[i] - 0.25, i => -HW[i], .075, .03, km, { mask: i => KERBL[i], color: kerbCol, ...kU }); hStrip(i => -HW[i] - 1.0, i => -HW[i] - 0.25, .075, .075, km, { mask: i => KERBL[i], color: kerbCol, ...kU }); hStrip(i => -HW[i] - 1.5, i => -HW[i] - 1.0, .02, .075, km, { mask: i => KERBL[i], color: kerbCol, ...kU });
   if (TH.runoffKind === 'gravel' || TRK === TRACKS.rbr) { const KB0 = TRK === TRACKS.rbr ? .7 : 1.5;   /* Abstand des Kiesbetts von der Linie: in Spielberg reicht es laut Luftbild fast bis an den Randstein */
-    const gm = lam({ map: TEX.gravel, color: new THREE.Color(...(({ bcn: [.82, .98, 1.55], hun: [.85, .99, 1.4], monza: [.86, 1, 1.42], sil: [.92, 1.01, 1.28], rbr: [1.05, 1.34, 2.15], spa: [.86, 1, 1.4] })[TRK.theme] || [.88, .99, 1.28])),   /* heller graubeiger Kies wie im Luftbild statt sandgelb */ normalMap: TEX.gravelN, normalScale: new THREE.Vector2(1.2, 1.2), roughness: .95, ...po(-1) });
+    const gm = lam({ map: TEX.gravel, color: new THREE.Color(...(({ bcn: [.80, 1.02, 1.62], hun: [.85, .99, 1.4], monza: [.86, 1, 1.42], sil: [.92, 1.01, 1.28], rbr: [1.05, 1.34, 2.15], spa: [.86, 1, 1.4] })[TRK.theme] || [.88, .99, 1.28])),   /* heller graubeiger Kies wie im Luftbild statt sandgelb */ normalMap: TEX.gravelN, normalScale: new THREE.Vector2(1.2, 1.2), roughness: .95, ...po(-1) });
     hStrip(i => -Math.max(HW[i] + 2, GOL ? Math.min(WL[i] - 1.2, GOL[i]) : WL[i] - 1.2), i => -HW[i] - (PAVEZ[i] ? Math.min(13, WL[i] - HW[i] - 1.5) : KB0), .015, .015, gm, { mask: i => GRL[i] && !PAVEZ[i] && !(POCK[i] & 1), uScale: 10, vScale: 10, conform: true });
     const pvm = lam({ map: TEX.runoff, normalMap: TEX.runoffN, roughness: .85, ...po(-1) });
     for (const P of POCKETS) pocketFill(P, lam({ map: texRep(TEX.runoff, 1, 1), normalMap: texRep(TEX.runoffN, 1, 1), roughness: .85, ...po(-3) }));
@@ -11487,16 +11487,15 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const c = Math.cos(rot), sn = Math.sin(rot), fp = [[-0.5, -len / 2 - 0.5], [dep + 0.5, -len / 2 - 0.5], [dep + 0.5, len / 2 + 0.5], [-0.5, len / 2 + 0.5]].map(([lx, lz]) => [fx + lx * c + lz * sn, fz - lx * sn + lz * c]);
       if (standP.some(P => polyHit(P, fp))) { window.__bcnSkip.push(st.n + ' (Überlappung)'); return; } standP.push(fp);
       const grp = new THREE.Group(); grp.position.set(fx, 0, fz); grp.rotation.y = rot; trackGroup.add(grp);
-      buildStand(grp, len, dep, sp[0]);
+      buildStand(grp, len, dep, sp[0], sp[1] === 'main' ? true : undefined);
       if (sp[1] !== 1) grp.children.filter(m => m.material === roofM || m.material === concM).forEach(m => grp.remove(m));   // offene Tribüne: Standarddach entfernen
-      if (sp[1] === 'main') {   // Haupttribüne: weit auskragendes weißes Dach auf Stützen hinter der letzten Reihe, Fachwerkbinder, rote Blende mit Schriftzug
-        const H = sp[0] + 4, parts = [], n = Math.max(2, Math.round(len / 16));
-        parts.push([box(dep + 6, 0.5, len + 2, dep / 2 - 2, H + 1.2, 0, 0, 0, 0.08), null]);
-        for (let k = 0; k <= n; k++) { const z = -len / 2 + k * len / n; parts.push([box(0.9, H + 3.2, 0.9, dep + 1.2, (H + 3.2) / 2, z), null], [rod([dep + 1.2, H + 3.2, z], [-4.6, H + 0.6, z], 0.32, 6), null], [rod([dep + 1.2, H + 0.4, z], [-4.6, H + 0.4, z], 0.22, 6), null], [rod([dep + 1.2, H + 0.4, z], [dep / 2, H + 3.0, z], 0.16, 6), null]); }
-        const rf = new THREE.Mesh(mergeParts(parts), trussM); rf.castShadow = true; grp.add(rf);
-        const rs = new THREE.Mesh(box(dep + 6, 0.35, len + 2, dep / 2 - 2, H + 1.55, 0, 0, 0, 0.08), roofW); rs.castShadow = true; grp.add(rs);
-        const fs = new THREE.Mesh(new THREE.PlaneGeometry(len + 2, 1.6), fasM); fs.position.set(-5.05, H + 0.95, 0); fs.rotation.y = -Math.PI / 2; grp.add(fs);
-        fasT.wrapS = THREE.RepeatWrapping; fasT.repeat.set(Math.max(1, Math.round(len / 90)), 1); }
+      if (sp[1] === 'main') {   // Haupttribüne nach Fotos 2021/2022: zwei Ränge, darüber ein durchgehendes Glasgeschoss und ein weit auskragendes dunkelgraues Metalldach mit runder Vorderkante
+        const H = sp[0] + 5, T = [], G = [], dg = col(0x6b7176), dk = col(0x43484d), hl = col(0xb9bec1), be = col(0xa7aaa8);
+        const sh = new THREE.Shape(); sh.moveTo(-10.6, H + .4); sh.quadraticCurveTo(-11.4, H + 1.1, -10.4, H + 1.6); sh.quadraticCurveTo(-2, H + 5.2, dep * .5, H + 6.2); sh.lineTo(dep + 2.6, H + 5.4); sh.quadraticCurveTo(dep + 4.2, H + 4.6, dep + 3.8, H + 2.4); sh.lineTo(dep + 2.4, H + 2.2); sh.lineTo(dep * .35, H + 1.7); sh.closePath();
+        T.push([new THREE.ExtrudeGeometry(sh, { depth: len + 5, bevelEnabled: false, curveSegments: 5 }).translate(0, 0, -len / 2 - 2.5), dg]);
+        const n = Math.max(2, Math.round(len / 12)); for (let k = 0; k <= n; k++) { const z = -len / 2 + k * len / n; T.push([box(1.1, H + 3, .9, dep + 1.7, (H + 3) / 2, z), be], [rod([dep * .62, H - 4.2, z], [-3.5, H + 1.2, z], .26, 6), hl]); } for (let k = 0; k < Math.round(len / 3); k++) T.push([box(dep + 9, .12, .1, dep / 2 - 3, H + 1.05, -len / 2 + 1.5 + k * 3, 0, 0, .045), dk]);
+        T.push([box(dep * .46, .45, len, dep * .8, H - 4.4, 0), hl], [box(1.6, .3, len, dep * .54, H - 4.3, 0), hl], [box(.12, 1.05, len, dep * .52, H - 3.7, 0), dk], [box(dep * .4, 5.6, len - .4, dep * .84, H - 1.5, 0), dk]); G.push([box(.12, 4.6, len - .6, dep * .625, H - 1.7, 0), null]); for (const q of [-1, 1]) { G.push([box(dep * .38, 3.4, .12, dep * .84, H - 1.6, q * (len / 2 - .1)), null]); T.push([box(dep * .5, H - 3, .5, dep * .84, (H - 3) / 2, q * (len / 2 + .2)), be]); }
+        const f = l => l.map(([g, c]) => [g.index ? g.toNonIndexed() : g, c]), rf = new THREE.Mesh(mergeParts(f(T)), standSolidM); rf.castShadow = rf.receiveShadow = true; grp.add(rf); grp.add(new THREE.Mesh(mergeParts(f(G)), new THREE.MeshStandardMaterial({ color: 0x33424b, roughness: .07, metalness: .4, envMapIntensity: 1.5 }))); }
       excl.push([o.cx, o.cz, Math.max(len, dep) / 2 + 6]); { const dd = Math.hypot(fx - PX[jn], fz - PZ[jn]); for (let t = 0; t <= dd; t += 6) for (const q of [-len / 3, 0, len / 3]) excl.push([fx - ax * t - az * q, fz - az * t + ax * q, len / 3 + 4]); } };
     for (const st of B.stands) osmStand(st);
     // --- Boxengebäude: über den Garagen ein verglastes Hospitality-Geschoss mit weißem Flachdach (Abschnitte wie die Garagen der Automatik) ---
