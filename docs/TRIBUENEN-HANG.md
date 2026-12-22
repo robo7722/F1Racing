@@ -4,7 +4,7 @@ Fehlt ein Foto, steht hier „Foto fehlt“; dann gilt das Luftbild, und der Ver
 
 ## Spa (22:41)
 - [x] Raidillon (290, −710): nach Foto 14.05.2023 gebaut, waagerecht auf Unterbau
-- [~] Endurance-Tribüne: nach Fotos 2022/2023 und Luftbild neu gebaut (97 m, waagerecht, überdacht), hangaufwärts offener Rang stufenlos im Gefälle; ansehen
+- [~] Endurance-Tribüne: nach Fotos 2022/2023 und Luftbild neu gebaut (97 m, waagerecht, überdacht), hangaufwärts offener Rang stufenlos im Gefälle; angesehen 22:50, neben dem Foto stimmig, Kritiker läuft
 - [x] (81, −1068): gibt es nicht (Luftbild: weiße Halle), entfernt
 - [ ] (58, −1004) 79 m, 3,9 m, bei 774 m
 - [ ] (245, −810) und (228, −842) blaue offene Sitzblöcke am Raidillon, 3,7 und 2,7 m
