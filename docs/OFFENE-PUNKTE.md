@@ -46,3 +46,21 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 
 ## Dauerregeln
 Immer neben dem Originalfoto prüfen, nichts schätzen; Kritiker vor jedem Bild; nichts klippt; Testdaten nach jedem Lauf löschen; regelmäßig ElevenLabs prüfen; bei Credit-Bedarf Bescheid geben.
+
+# Umsetzungsideen je Punkt
+(Z = dem Nutzer im Chat so zugesagt; N = am 22.12. abends ergänzt)
+
+- **Monaco (Z):** nahe der Strecke echte, detaillierte Häuser; dahinter am Hang gestaffelte Häusergruppen mit Foto-Fassaden statt vieler einzelner Klötze; der Berg mit Fels, Macchia und Terrassenmauern aus Fototexturen auf dem echten Geländeverlauf; etwas Dunst für die Tiefe. Vorher Entwurf als Bild zeigen. Technik: `bergHook` ist geschrieben, muss noch auf das Bergmaterial (`mcMountains`).
+- **Autolack (Z):** echte Klarlackschicht mit weichen Spiegelungen von Himmel und Strecke, weniger grelle Farben, sichtbares Carbon, dunklere Fugen, leichter Schmutz. Nur beim eigenen Auto die volle Stufe, Gegner einfacher (N).
+- **Hände und Daumen (Z):** Daumen mit Ballen, Gelenken und Kuppe, liegt richtig am Griff an, die ganze Hand umfasst das Lenkrad glaubwürdig; passend zum neuen Griff und Quersteg.
+- **Boxengebäude (Z):** Baukörper und Lage bleiben wie das echte Gebäude, Fronten, Farben, Obergeschoss und Dach nach Fotos; nichts verbiegen, nur damit eine Textur passt.
+- **Tiefe ohne viel Leistung (Z):** Normal Maps aus den Fototexturen; Räume hinter Glas im Shader statt Modell (`zimmerGlas`, am Yas-Hotel im Einsatz), auch für Hochhäuser und Boxen nutzen.
+- **Gelände (N):** echtes Höhenraster wie am Red Bull Ring (`tools/gelaende/raster.py`) auch für Spa, Nordschleife-Umgebung, Austin, Ungarn, Interlagos, Suzuka; Umgebung (Häuser, Wege, Wälder) aus der Karte wie in Spielberg.
+- **Bäume und Wälder (N):** nah weiter 3D, fern fotografierte Waldränder und Luftbild-Kronen statt Blatt-Klumpen; Kronen auflockern, Helligkeit an das Licht der Strecke angleichen.
+- **Farben und Licht (N):** je Strecke Belichtung und Farbton an einem Originalfoto ausrichten (Spielbild und Foto nebeneinander, mittlere Helligkeit messen).
+- **Nachtlicht (Z):** nur Fenster, LEDs, Leuchtschilder leuchten; alle übrigen Texturen nehmen nur Szenenlicht an; Kontrolle auf jeder Nachtstrecke, Schwarzwert messen (N).
+- **Tribünen (Z/N):** Umriss aus der Karte, Dach und Blickrichtung aus dem Luftbild, Höhe aus Schattenlänge oder Foto-Kamera (`kamera.py`), Sitzfarben aus dem Foto.
+- **Zuschauer (Z):** 2D-Fotofiguren, sechs Reihenvarianten; auf leeren Plätzen Sitzfarben sichtbar lassen (N).
+- **Straßen und Boden um Zufallshäuser (N):** Pflaster und Straßenzüge je Region statt frei stehender Klötze.
+- **Leistung (Z):** Kleinteile zusammenfassen, ferne Bauten vereinfachen, Autoteile mit weniger Materialkopien (in Monza rund 420 von 522 Materialien sind Kopien); alt gegen neu je Strecke einzeln messen.
+- **Texturen (Z):** Atlanten mit vier frontalen Aufnahmen je Bild, eigene Fassaden je Region; keine Gratis-Texturen, die schlecht aussehen.
