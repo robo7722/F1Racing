@@ -63,3 +63,9 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Hangtribünen: Spielberg fertig, Ungarn/Barcelona umgebaut, Spa neu (Endurance-Boxen, Boden nach Luftbild), Liste `docs/TRIBUENEN-HANG.md`.
 - Neue Regel des Nutzers: Banden, Reifenstapel, Absperrungen ohne Stufen. Reifenstapel/Kunststoffblöcke werden geschert, `window.__bandenStufe` misst (hang.js); Bots sind informiert.
 - Läuft: Messung aller Strecken, Barcelona „weißer Block“ (wer.js).
+
+## Stand 23:07
+- Spielberg Runde 2 beim Kritiker durchgefallen, danach gebaut: Glasbau Haupttribüne, Bäume nach Bodenkarte, Hangränge ohne Mauer, Wege Asphalt, Inseln unregelmäßig (Render läuft).
+- Spa: Fahrerlager aus Luftbild, Kartbahn, grüne Farbfläche. Barcelona: Lackflächen, Hallen, nur Haupttribüne überdacht. Ungarn/Barcelona: Boxendächer mit Technik, Solarfelder.
+- Neue Werkzeuge: zelte.py, wer.js, BODEN_KORR, MALFL, ZELTE, dachTechnik.
+- Bots B, C, D, E zusammengeführt bis hier.
