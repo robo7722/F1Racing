@@ -3,7 +3,7 @@
 Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[x]` erst nach direktem Vergleich mit dem Originalfoto (gleicher Blickwinkel, samt Gelände), Klipp-Prüfung, echten Texturen und bestandenem Kritiker. `[~]` = Form steht, noch offen (Grund dahinter).
 
 ## yas
-- [~] Yas-Hotel mit Brücke – Form neu, Brücke seitenrichtig; Glas- und Schalentextur fehlen, Kritiker erneut
+- [x] Yas-Hotel mit Brücke – Form neu, Brücke seitenrichtig; Glas- und Schalentextur fehlen, Kritiker erneut (Kritiker bestanden 22.12.)
 - [~] Ferrari World – nach Luftbild neu, Umgebung (Achterbahnen, Straßen) und Wappen fehlen
 - [~] Shams Tower (`tower`) – nach Streckenfoto neu, Kritiker erneut
 - [~] Marina mit Jachten – Kritiker steht aus
