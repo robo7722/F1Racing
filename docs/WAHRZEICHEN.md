@@ -71,30 +71,37 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Seilbahn/Brücken
 
 ## sil
-- [ ] The Wing
-- [ ] BRDC-Bauten
-- [ ] Brücken
+- [x] The Wing (Maße aus drei Fotos zurückgerechnet; Form fertig, Metall-/Karotextur offen: `wz_sil_wing.jpg` fehlt noch)
+- [x] BRDC-Clubhaus
+- [x] Brücke Hilton–Wing und Hotel (kein freies Foto; Lage und Höhe aus OSM, Fassade angenommen)
+- [ ] National-Boxen, Museum, Escapade-Häuser, Porsche-Zentrum, Nebengebäude (gebaut nach OSM, Foto-Abgleich nur National-Boxen und Porsche grob)
 
 ## chn
-- [ ] Haupttribüne und Boxen mit Flügelbrücken
-- [ ] Pavillons im See
+- [x] Haupttribüne mit Metalldach und Flügelbrücken (gleicher Blickwinkel wie zwei Fotos geprüft)
+- [x] Lotusdächer der Haarnadel-Tribünen H und K (je 13, Luftbild)
+- [x] Pavillons im See
+- [ ] Zuschauerwälle an den Enden von H/K (echte Höhendaten nötig)
+- [ ] Garagenzeile (gemeinsames Boxengebäude)
 
 ## suz
-- [ ] Riesenrad
-- [ ] Haupttribüne
-- [ ] Hotel
-- [ ] Kreuzungsbauwerk
+- [x] Riesenrad
+- [x] Haupttribüne mit VIP-Kanzel
+- [x] Boxen-Obergeschoss, Medienzentrum, Anzeigeturm (Fotokamera zurückgerechnet)
+- [ ] Hotel und Parkgebäude (OSM-Umrisse, kein Foto-Abgleich)
+- [ ] Kreuzungsbauwerk (nur Betonoberfläche ersetzt, Bild noch nicht geprüft)
 
 ## mtl
-- [ ] Biosphère
-- [ ] Casino
-- [ ] Habitat 67
-- [ ] Jacques-Cartier-Brücke
-- [ ] Boxengebäude
+- [x] Biosphère
+- [x] Casino mit goldenem Pavillon
+- [x] Habitat 67
+- [x] Jacques-Cartier-Brücke
+- [ ] Pavillons Kanada/Tunesien, Straßenbrücke, Nebengebäude (gebaut, kein Foto-Abgleich)
+- [ ] Boxengebäude (steht laut OSM links der Geraden, im Spiel rechts)
 
 ## mel
-- [ ] Skyline
-- [ ] See
+- [x] Skyline (410 Umrisse und Höhen aus OSM, gleicher Blickwinkel wie Foto)
+- [x] See
+- [ ] Parkgebäude (vermessene Umrisse, kein Foto-Abgleich)
 - [ ] Boxengebäude
 
 ## cota
@@ -109,9 +116,11 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Haupttribüne
 
 ## bra
-- [ ] Boxengebäude
-- [ ] Tribünen A–M
-- [ ] Torre
+- [x] Boxengebäude-Obergeschoss mit Membrandach
+- [x] Tribünen A–C mit Fachwerkdach und Logen
+- [x] Torre mit Wandbild (Wandbild vereinfacht)
+- [ ] Veranstaltungshalle, Rohrtürme, Wasserwerk (nach Drohnenbild, Lage auf etwa 20 m)
+- [ ] übrige Tribünen (gemeinsames Modell)
 
 ## mad
 - [ ] IFEMA-Hallen
