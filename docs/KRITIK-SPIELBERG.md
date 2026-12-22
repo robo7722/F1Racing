@@ -25,9 +25,9 @@ Bestanden: Wahrzeichen (eingeschränkt), Tribünen (eingeschränkt), Banden/Zäu
 - [ ] B9 breiter Asphaltstreifen vor dem Kies · B10 Bandenwechsel hart · B11 Zuschauer Haupttribüne lückenhaft · B12 Teich ohne Ufer, Busch auf dem Weg
 
 # Runde 3 (23:16): bestanden: Hangtribünen (offen, auf Grashang, ohne Stufen), Banden/Reifenstapel/Zäune ohne Stufen, Bäume, Zuschauer, Himmel/Licht. Durchgefallen: Mittelbau, Gebäude, Boden, Berge
-- [ ] A1 Mittelbau fast fensterlos; flaches weißes Dach davor gibt es nicht
-- [ ] A2 sandfarbener Flicken hinter dem Kiesbett
-- [ ] A3 Asphaltzungen im Gras · A4 Gras einfarbig, Wege beige
+- [~] (Seitenfenster, falsches Dach weg, 23:31 angesehen: noch grau und schlicht) A1 Mittelbau fast fensterlos; flaches weißes Dach davor gibt es nicht
+- [x] (23:31 angesehen) A2 sandfarbener Flicken hinter dem Kiesbett
+- [~] (Grashang, trockenes Gras, graue Wege gebaut, ansehen) A3 Asphaltzungen im Gras · A4 Gras einfarbig, Wege beige
 - [ ] A5 Berge glatte Kuppen ohne erkennbaren Wald, heller Streifen am Fuß
-- [ ] A6 Häuser mit rotem Satteldach im Infield, echt flache Hallen
+- [x] (23:31 angesehen) A6 Häuser mit rotem Satteldach im Infield, echt flache Hallen
 - [ ] B8 Bandenwechsel · B9 Keilwand der zweiten Hangtribüne · B10 Laub zu hell · B11 Zuschauer Konfetti · C12 Fahrbahn zu dunkel/bläulich
