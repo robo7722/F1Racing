@@ -8476,7 +8476,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const deck = new THREE.Mesh(new THREE.BoxGeometry(span, 0.5, 3.4), steel); deck.position.y = yb; deck.castShadow = true; grp.add(deck);
       const t2 = brAd.clone(); t2.needsUpdate = true; t2.repeat.set(Math.max(1, Math.round(span / 8)) / 8, 1); t2.userData.own = true;
       for (const sz of [-1.75, 1.75]) { const ad = new THREE.Mesh(new THREE.PlaneGeometry(span, 1.6), lam({ map: t2, side: THREE.DoubleSide })); ad.position.set(0, yb + 1.05, sz); grp.add(ad); }
-      const roofB = new THREE.Mesh(new THREE.BoxGeometry(span, 0.25, 3.8), steel); roofB.position.y = yb + 2.9; grp.add(roofB);
+      const bcR = TRK === TRACKS.bcn, roofB = new THREE.Mesh(new THREE.BoxGeometry(span, 0.25, bcR ? 4.4 : 3.8), bcR ? lam({ color: 0xb5332f, roughness: .55 }) : steel); roofB.position.y = yb + 2.9; grp.add(roofB); if (bcR) { /* Luftbild: rotes Dach mit weißem Mittelstreifen, rote Brüstung */ const w = lam({ color: 0xe6e6e3, roughness: .6 }), o = new THREE.Mesh(new THREE.BoxGeometry(span - 1, .06, 1.5), w); o.position.y = yb + 3.06; grp.add(o); for (const z of [-2.1, 2.1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(span, .5, .12), roofB.material); b.position.set(0, yb + 2.6, z); grp.add(b); } }
       for (const sx of [-span / 2 + 1, span / 2 - 1]) for (const sz of [-1.5, 1.5]) { const p2 = new THREE.Mesh(new THREE.BoxGeometry(0.5, yb + 2.9, 0.5), steel); p2.position.set(sx, (yb + 2.9) / 2, sz); p2.castShadow = true; grp.add(p2); }
     }
     // Hecken und Paddock-Lkw
