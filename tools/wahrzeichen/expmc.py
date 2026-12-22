@@ -58,6 +58,8 @@ for _i in range(len(_p)):
     for sg,w in((-1,3),(1,4)): _q.append(Polygon([(b[0],b[1]),(b[0]+n0[0]*sg*(b[w]+.45),b[1]+n0[1]*sg*(b[w]+.45)),(c[0]+n1[0]*sg*(c[w]+.45),c[1]+n1[1]*sg*(c[w]+.45)),(c[0],c[1])]).buffer(.02))
 KW=unary_union(_q)   # Fahrbahn bis genau hinter die Absperrung
 qi=Polygon([(q[0],q[1]) for q in px(k)['p']]).buffer(0).intersection(box(-360,70,-150,450)).difference(KW); N['quai']=R(max(teil(qi),key=lambda g:g.area),.3); print('Quai',round(max(teil(qi),key=lambda g:g.area).area),max(teil(qi),key=lambda g:g.area).bounds)
+_n=lambda q:unary_union([Polygon([(z[i]/10,z[i+1]/10) for i in range(0,len(z),2)]).buffer(0) for z in (q if isinstance(q[0],list) else [q])])
+tz=Polygon([(205,-172),(222,-126),(262,-150),(300,-186),(317,-215),(322,-262),(326,-300),(312,-322),(296,-322)]).difference(KO.buffer(1.5)).difference(_n(N['cas']).buffer(-.6)).difference(unary_union([_n(N[q]).buffer(1) for q in ('faiF','faiG','aud','star') if N.get(q)])); g=max(teil(tz),key=lambda g:g.area); N['terr']=R(g,.4); print('Terrasse',round(g.area),g.bounds,len(teil(tz)))
 N['rock']=[round(q*10) for pt in list(rock.exterior.coords)[:-1] for q in pt]
 js='/* Gebäude um den Circuit de Monaco: Grundrisse und Geschosse aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), Dezimeter; [Bauart, Spielart, Geschosse, Umriss] */\nconst WZA_MC = '+json.dumps(dict(T=out,N=N),separators=(',',':'))+';'
 open('wzA_src/data_mc.js','w').write(js); print(len(out),sum(len(q[3])//2 for q in out),len(js),weg,{a:len(N[a])//2 if isinstance(N[a][0],int) else [len(q)//2 for q in N[a]] for a in N}); from collections import Counter; print(Counter(q[0] for q in out))
