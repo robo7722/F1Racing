@@ -6898,7 +6898,7 @@ const STAND_KARTE = {"yas":[[64.8,-815.5,1.469,63.4,24],[71.2,-752.4,1.469,63.4,
 const STAND_WEG = {"cota":[[-303,-213],[271,-588],[210,-568],[-52,-415],[-115,-447]],"mex":[[-179,-359]],"spa":[[-205,-1196],[-172,-1173],[-139,-1147],[-109,-1120],[-80,-1091],[98,-867]],"mtl":[[-539,-929],[-512,-957]],"zan":[[66,-66],[62,-60],[92,10],[35,-60]]};
 const BOX_ECHT = { sgp: [0xd4dad6, 0x7fcbb0], mex: [0xd3c7b0, 0xe9bd1c], mtl: [0xeeeeea, 0x7a563a], cota: [0xdfdfda, 0x3f444b], chn: [0xe6e6e2, 0xb9222a], mc: [0x9ba1a7, 0xb8232b], bra: [0xd6cfbe, 0xecebe6], hun: [0xeeede9, 0xcf7420], suz: [0xc9cfd1, 0x2b7a72], bcn: [0xe2ddd3, 0xa62a2a], bhr: [0xd6c09b, 0x74222d] };
 function boxMats() { const nacht = TH.night || TH.asph === 'yas', E = BOX_ECHT[Object.keys(BOX_ECHT).find(k => TRACKS[k] === TRK)] || [0xe6e8ea, 0xe6e8ea], tn = h => { const c = new THREE.Color(h); return nacht ? c.multiplyScalar(.82) : c; }, w = { color: tn(E[0]), roughness: .55, map: TEX.paneel || null };
-  return { innen: lam({ map: TEX.box, emissiveMap: TEX.box, emissive: 0xffffff, emissiveIntensity: nacht ? .75 : .38 }), wand: lam(w), kante: lam({ color: tn(E[1]), roughness: .5 }), schild: lam({ map: TEX.boxSign, emissiveMap: TEX.boxSign, emissive: 0xffffff, emissiveIntensity: nacht ? .55 : .06 }), dunkel: lam({ color: 0x23272d, roughness: .6 }),
+  return { innen: lam({ map: TEX.box, emissiveMap: TEX.box, emissive: 0xffffff, emissiveIntensity: nacht ? .75 : .38 }), wand: lam(w), kante: lam({ color: tn(E[1]), roughness: .5 }), schild: lam({ map: TEX.boxSign, emissiveMap: TEX.boxSign, emissive: 0xffffff, emissiveIntensity: nacht ? .55 : .06 }), dunkel: lam({ color: 0x23272d, roughness: .6 }), dach: bauStruktur(new THREE.MeshStandardMaterial({ color: nacht ? 0x5f6466 : 0x8d9395, roughness: .9 }), 0),
     glas: new THREE.MeshStandardMaterial({ map: ACG.turm ? (TEX.turmBand = TEX.turmBand || cropTex(ACG.turm, 0, 0, 1024, 170)) : null, color: 0xffffff, roughness: .18, metalness: .35, envMapIntensity: 1.2 }), moni: new THREE.MeshBasicMaterial({ map: TEX.moni || null, color: nacht ? 0xffffff : 0xc8c8c8 }) }; }
 function geoSink() { const P = [], Nn = [], U = []; const q = (a, b, c, d, n, uv) => { for (const i of [0, 1, 2, 0, 2, 3]) { const v = [a, b, c, d][i]; P.push(...v); Nn.push(...n); U.push(...uv[i]); } };
   return { q, box(x0, x1, y0, y1, z0, z1, t = 5, seiten = 'XxYyZz') { const u = (a, b, c, d) => [[a / t, b / t], [c / t, b / t], [c / t, d / t], [a / t, d / t]];
@@ -6915,21 +6915,21 @@ function boxFront(L, k, M, hoch = 7.6) { const g = new THREE.Group(), n = Math.m
   I.mesh(M.innen, g); W.mesh(M.wand, g, true); Kt.mesh(M.kante, g, true); Sg.mesh(M.schild, g); G.mesh(M.glas, g); D.mesh(M.dunkel, g); return g; }
 // Obergeschosse der Standardboxen: verglaste Lounge (Räume hinter Glas) mit Terrasse und Glasbrüstung, auskragendes Flachdach auf schlanken Stützen, Dachtechnik; Rückseite mit Fensterband, Türen und Treppen
 // Ursprung wie boxFront (x längs, +z zur Strecke), Baukörper 14 m tief, 9 m hoch; ge = Zahl der Lounge-Geschosse
-function boxOben(L, k, M, ge = 1) { const g = new THREE.Group(), W = geoSink(), Kt = geoSink(), D = geoSink(), Gl = geoSink(), Br = geoSink(), x0 = -L / 2, hz = q => Math.abs(Math.sin((k * 31 + q) * 12.9898) * 43758.5453) % 1; let y = 9.0, d = 0;
+function boxOben(L, k, M, ge = 1) { const g = new THREE.Group(), W = geoSink(), Kt = geoSink(), D = geoSink(), Gl = geoSink(), Br = geoSink(), Da = geoSink(), x0 = -L / 2, hz = q => Math.abs(Math.sin((k * 31 + q) * 12.9898) * 43758.5453) % 1; let y = 9.0, d = 0;
   if (!M.lounge) { M.lounge = zimmerGlas({ breit: 5, hoch: 3.4, licht: .62 }); M.brust = new THREE.MeshStandardMaterial({ color: 0xa8c0c4, roughness: .08, metalness: .25, transparent: true, opacity: .32, side: THREE.DoubleSide, depthWrite: false }); }
   for (let f = 0; f < ge; f++) { const vz = -2.6 - f * 1.2, u = v => (v + 400) / 18; W.box(x0, -x0, y, y + .22, -14.8, .9 - f * 1.2, 5, 'XxYyZz'); const a = y + .22, b = y + 3.5, uv = (p, q) => [[u(p) + k * .7, (a - y + 7.18) / 14.4], [u(q) + k * .7, (a - y + 7.18) / 14.4], [u(q) + k * .7, (b - y + 7.18) / 14.4], [u(p) + k * .7, (b - y + 7.18) / 14.4]];
     Gl.q([x0, a, vz], [-x0, a, vz], [-x0, b, vz], [x0, b, vz], [0, 0, 1], uv(x0, -x0)); Gl.q([-x0, a, -13.6], [x0, a, -13.6], [x0, b, -13.6], [-x0, b, -13.6], [0, 0, -1], uv(x0, -x0)); W.box(x0, x0 + .25, a, b, -13.7, vz + .1, 5); W.box(-x0 - .25, -x0, a, b, -13.7, vz + .1, 5);
     for (let x = x0 + 2.5; x < -x0; x += 5) { D.box(x - .06, x + .06, a, b, vz, vz + .1, 5, 'XxZ'); Kt.box(x - .09, x + .09, a, b, .45 - f * 1.2, .63 - f * 1.2, 5, 'XxZz'); }
     Br.q([x0, a, .84 - f * 1.2], [-x0, a, .84 - f * 1.2], [-x0, a + 1.05, .84 - f * 1.2], [x0, a + 1.05, .84 - f * 1.2], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]); Kt.box(x0, -x0, a + 1.05, a + 1.12, .8 - f * 1.2, .88 - f * 1.2, 5); for (let x = x0 + 1.25; x < -x0; x += 2.5) Kt.box(x - .03, x + .03, a, a + 1.05, .81 - f * 1.2, .87 - f * 1.2, 5, 'XxZ');
     y = b; }
-  if (ge) { W.box(x0, -x0, y, y + .5, -15.1, 1.7 - (ge - 1) * 1.2, 5); Kt.box(x0, -x0, y + .06, y + .44, 1.7 - (ge - 1) * 1.2, 1.76 - (ge - 1) * 1.2, 5, 'Z'); d = y + .5;
+  if (ge) { W.box(x0, -x0, y, y + .5, -15.1, 1.7 - (ge - 1) * 1.2, 5, 'XxyZz'); Da.box(x0, -x0, y + .3, y + .5, -15.08, 1.68 - (ge - 1) * 1.2, 5, 'Y'); W.box(x0, -x0, y + .5, y + .68, 1.45 - (ge - 1) * 1.2, 1.7 - (ge - 1) * 1.2, 5, 'YZz'); W.box(x0, -x0, y + .5, y + .68, -15.1, -14.85, 5, 'YZz');   /* Attika */ Kt.box(x0, -x0, y + .06, y + .44, 1.7 - (ge - 1) * 1.2, 1.76 - (ge - 1) * 1.2, 5, 'Z'); d = y + .5;
   for (let q = 0; q < 3; q++) { const x = x0 + (q + .5) * L / 3 + (hz(q) - .5) * 4, z = -5 - hz(q + 9) * 6, w = 1 + hz(q + 3) * 1.1; D.box(x - w, x + w, d, d + .18, z - .9, z + .9, 5); W.box(x - w + .1, x + w - .1, d + .18, d + 1.25 + hz(q) * .5, z - .8, z + .8, 5, 'XxYZz'); D.box(x - w + .3, x - .1, d + .45, d + 1.05, z + .8, z + .84, 5, 'Z'); D.box(x + .1, x + w - .3, d + .45, d + 1.05, z + .8, z + .84, 5, 'Z'); }
   for (let x = x0 + 3; x < -x0 - 1; x += 6) { D.box(x - 1.1, x + 1.1, d, d + .24, -12.6, -11.4, 5); } }   /* ge = 0: nur die Rückseite (Strecken mit eigenem Obergeschoss) */
   // Rückseite: eigene Wandscheibe (der gekrümmte Baukörper liegt dahinter), Tore, Fensterband, Fallrohre
   W.box(x0, -x0, 0, 9.02, -14.75, -14.45, 5, 'XxYz'); for (let x = x0 + 2.5; x < -x0 - 1; x += 5) { D.box(x - 1.5, x + 1.5, .05, 3.3, -14.8, -14.75, 5, 'z'); Kt.box(x - 1.65, x + 1.65, 3.3, 3.5, -14.95, -14.75, 5); D.box(x - 2.1, x + 2.1, 5.4, 7.2, -14.79, -14.75, 5, 'z'); Kt.box(x - 2.2, x + 2.2, 5.25, 5.4, -14.9, -14.75, 5); Kt.box(x + 2.38, x + 2.48, 0, 9, -14.9, -14.76, 5, 'Xxz'); }
-  W.mesh(M.wand, g, true); Kt.mesh(M.kante, g); D.mesh(M.dunkel, g); if (ge) { Gl.mesh(M.lounge, g); Br.mesh(M.brust, g); } return g; }
+  W.mesh(M.wand, g, true); Da.mesh(M.dach, g); Kt.mesh(M.kante, g); D.mesh(M.dunkel, g); if (ge) { Gl.mesh(M.lounge, g); Br.mesh(M.brust, g); } return g; }
 // Kommandostand an der Boxenmauer: Podest, Bildschirmwand zur Strecke, Hocker, Dach auf Stützen (Länge 7 m entlang z)
-function boxStand(M) { const g = new THREE.Group(), W = geoSink(), D = geoSink(), B = geoSink(); W.box(-1.2, 1.2, 0, .35, -3.5, 3.5, 5, 'XxYZz'); W.box(-1.5, 1.5, 2.72, 2.92, -3.8, 3.8, 5);
+function boxStand(M) { const g = new THREE.Group(), W = geoSink(), D = geoSink(), B = geoSink(); D.box(-1.2, 1.2, 0, .35, -3.5, 3.5, 5, 'XxYZz'); W.box(-1.45, 1.45, 2.78, 2.88, -3.7, 3.7, 5); D.box(-1.4, 1.4, 2.7, 2.78, -3.65, 3.65, 5); for (const z of [-2.7, 0, 2.7]) { D.box(-.03, .03, 2.88, 3.9 + .3 * Math.abs(z) / 2.7, z - .03, z + .03, 5, 'XxZz'); D.box(-.35, .35, 2.88, 3.0, z + .5, z + 1.1, 5); }
   for (const s of [-1, 1]) { const x = s * .12; D.box(Math.min(x, s * .2), Math.max(x, s * .2), 1.25, 2.15, -3.2, 3.2, 5); const f = s * .24, uv = [[0, .02], [2, .02], [2, .98], [0, .98]]; if (s > 0) B.q([f, 1.3, 3.15], [f, 1.3, -3.15], [f, 2.1, -3.15], [f, 2.1, 3.15], [1, 0, 0], uv); else B.q([f, 1.3, -3.15], [f, 1.3, 3.15], [f, 2.1, 3.15], [f, 2.1, -3.15], [-1, 0, 0], uv);
     D.box(Math.min(s * .2, s * .62), Math.max(s * .2, s * .62), 1.12, 1.2, -3.2, 3.2, 5); for (let k = 0; k < 5; k++) { const z = -2.6 + k * 1.3; D.box(s * .95 - .2, s * .95 + .2, .92, 1.0, z - .2, z + .2, 5); D.box(s * .95 - .04, s * .95 + .04, .35, .92, z - .04, z + .04, 5, 'XxZz'); } }
   for (const z of [-3.4, 3.3]) for (const x of [-.05]) W.box(x, x + .12, .35, 2.72, z, z + .12, 5, 'XxZz');
@@ -8345,8 +8345,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     hStrip(i => pitSide * (W[i] + 0.2), i => pitSide * (W[i] + 11), .015, .015, lam({ map: TEX.runoff, ...po(-1) }), { mask: inPit, uScale: 12, vScale: 12 });
     hStrip(i => pitSide * (W[i] + 5.4), i => pitSide * (W[i] + 5.6), .02, .02, white, { mask: inPit });
     const UK0 = Object.keys(TRACKS).find(k => TRACKS[k] === TRK), BOX_OBEN = { spa: 1, rbr: 1, vegas: 2, bcn: 0, hun: 0 };   /* Strecken mit Standardboxen: Zahl der Lounge-Geschosse */
-    const bMat = lam({ color: 0xeef1f4 }); let gk = 0, boxM = null; const pitP = [];
-    const nT = Object.keys(TEAMS).length, garM = lam({ map: TEX.garages }), standM = lam({ color: 0x2b3138 }), standRM = lam({ color: 0xf2f2f2 }), pitRoofM = new THREE.MeshStandardMaterial({ color: 0xf6f8fa, roughness: .35, metalness: .3 });   /* gemeinsame Materialien: alle Abschnitte einer Kachel werden zu einem Netz */
+    const bMat = lam({ color: 0xb4b9bc }); let gk = 0, boxM = null; const pitP = [];
+    const nT = Object.keys(TEAMS).length, garM = lam({ map: TEX.garages }), standM = lam({ color: 0x2b3138 }), standRM = lam({ color: 0xf2f2f2 }), pitRoofM = new THREE.MeshStandardMaterial({ color: 0xb9bfc2, roughness: .35, metalness: .3 });   /* gemeinsame Materialien: alle Abschnitte einer Kachel werden zu einem Netz */
     for (let s = PIT0 + 10; s <= 150 && !TRK.ref && !TRK.wing; s += 30) {
       /*@bhr:x3{*/
       if (TRK.ownPit) break;   /* Boxengebäude nach echtem Grundriss im Wahrzeichen-Block der Strecke (Bahrain, Lusail) */
@@ -11500,7 +11500,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       excl.push([o.cx, o.cz, Math.max(len, dep) / 2 + 6]); { const dd = Math.hypot(fx - PX[jn], fz - PZ[jn]); for (let t = 0; t <= dd; t += 6) for (const q of [-len / 3, 0, len / 3]) excl.push([fx - ax * t - az * q, fz - az * t + ax * q, len / 3 + 4]); } };
     for (const st of B.stands) osmStand(st);
     // --- Boxengebäude: über den Garagen ein verglastes Hospitality-Geschoss mit weißem Flachdach (Abschnitte wie die Garagen der Automatik) ---
-    if (pitOK) { const glassM = zimmerGlas({ breit: 5, hoch: 2.6, licht: .5 }), slabM = lam({ color: 0xf4f6f7 });
+    if (pitOK) { const glassM = zimmerGlas({ breit: 5, hoch: 2.6, licht: .5 }), slabM = lam({ color: 0xcdd1d3 });
       for (let s = -290; s <= 150; s += 30) {
         const p = trackAt(s, 0), w = wallAt(p.i, pitSide), q = trackAt(s, pitSide * (w + 18));
         { let kmax = 0; for (let ds = -15; ds <= 15; ds += 3) kmax = Math.max(kmax, Math.abs(KS[Math.floor(modL(s + ds) / DS) % N])); if (kmax > 1 / (w + 60)) continue; }
@@ -11599,7 +11599,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       for (const [x, z] of R) { const a = x * ux + z * uz, b = -x * uz + z * ux; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
       const A = (a1 - a0) * (b1 - b0); if (!best || A < best.A) best = { A, cx: ux * (a0 + a1) / 2 - uz * (b0 + b1) / 2, cz: uz * (a0 + a1) / 2 + ux * (b0 + b1) / 2, l: a1 - a0, w: b1 - b0, ux, uz }; } return best; };
     const signTex = (txt, bg, fg, w = 1024, h = 96) => { const t = canvasTex(w, h, (g, W, H2) => { g.fillStyle = bg; g.fillRect(0, 0, W, H2); g.fillStyle = fg; g.font = `italic 900 ${Math.round(H2 * 0.56)}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2, H2 / 2 + 2, W - 30); }); t.userData.own = true; return t; };
-    const slabM = lam({ color: 0xf2f3f4 }), trussM = lam({ color: 0xdfe3e6, metalness: .45, roughness: .4 }), roofW = new THREE.MeshStandardMaterial({ color: 0xc6cacc, roughness: .5, metalness: .3 });
+    const slabM = lam({ color: 0xcdd1d3 }), trussM = lam({ color: 0xdfe3e6, metalness: .45, roughness: .4 }), roofW = new THREE.MeshStandardMaterial({ color: 0xc6cacc, roughness: .5, metalness: .3 });
     window.__hunSkip = [];
     // --- Haupttribüne (OSM-Grundriss, gegenüber den Boxen) mit weit auskragendem Dach und Schriftzug ---
     for (const st of H.stands) { const o = obbR(st.r); if (!o) continue;
@@ -12833,7 +12833,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
     if (TH.trees === 'forest') {
       // ---- Baumarten je Strecke (TREE_STYLE): je zwei Wuchsformen Laub- und Nadelbaum, Modelle siehe leafTree/conTree ----
       const TS = TREE_STYLE[TRK.theme] || TREE_STYLE.def, LF = TS.leaf, CN = TS.con, trH = TS.trunkH || 6.4, tM = treeMat();
-      const SD0 = window.__treeD ? window.__treeD[0] : 95, SD1 = window.__treeD ? window.__treeD[1] : 135;   /* zwischen SD0 und SD1 teilen sich 3D-Baum und Tafel die Pixel per Punktraster */
+      const SD0 = window.__treeD ? window.__treeD[0] : 108, SD1 = window.__treeD ? window.__treeD[1] : 118;   /* zwischen SD0 und SD1 teilen sich 3D-Baum und Tafel die Pixel per Punktraster */
       const parts = { l0: leafTree(LF, trH, 0), l1: leafTree(LF, trH, 1), c0: conTree(CN, trH, 0), c1: conTree(CN, trH, 1) }, kinds = Object.keys(parts), SPL = {}, near3 = {}; distFade(tM, SD0, SD1);
       for (const k of kinds) { SPL[k] = []; near3[k] = []; parts[k].userData.lod = [[null, SD1]]; }
       TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts };
