@@ -79,7 +79,7 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 - 🔶 Bodentexturen und Übergänge: Saum, entrümpelte Bodenkarte, Gras nur auf Wiese, Fahrphysik passend; in Spa und Barcelona angesehen. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
-- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:15 Uhr gelten nicht (Prüfung war fehlerhaft)
+- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:12 Uhr gelten nicht (Prüfung war fehlerhaft)
 
 **B. Licht und Farbe**
 - 🔧 Autolack (Wolken in der Spiegelung eingebaut, ansehen) · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · ✅ Laubkronen aus Fotos (Spa angesehen, sehr gut), 🔶 Unterholz am Waldrand
@@ -94,4 +94,4 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - ⬜ Hände und Daumen · ⬜ Bodenlöcher · ⬜ Klipp-Prüfung aller Strecken · ⬜ Leistung (Galaxy S26, Regen, Nacht, niedrige Stufe) · ⬜ origin/main zusammenführen, Version, sw.js · ⬜ Notizen im Vault, Vorher/Nachher-Bilder, Freigabe
 
 ## ElevenLabs
-23 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.
+22 Blätter am 22.12. ab 21:24 bestellt und erhalten. Gemessen um 22:13: 1.804 Credits, also 82 je Blatt (Rabatt nicht wirksam); rund 119.500 frei.
