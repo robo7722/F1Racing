@@ -2699,7 +2699,7 @@ function drawOwnCar(cam = camera) {
   // Alles außer dem eigenen Auto und den Lichtern kurz ausblenden: der zweite Durchgang muss sonst die ganze Strecke (Tausende Objekte) noch einmal
   // durchlaufen, nur um festzustellen, dass nichts davon auf Ebene 6 liegt. Matrizen sind aus dem Welt-Durchgang dieses Bildes schon aktuell.
   let top = g; while (top.parent && top.parent !== scene) top = top.parent;
-  for (const o of scene.children) if (o !== top && o.visible && !o.isLight) { o.visible = false; _hid.push(o); }
+  for (const o of scene.children) if (o.isLight) { o.layers.enable(SPLIT_L); o.layers.enable(SEE_L); } else if (o !== top && o.visible) { o.visible = false; _hid.push(o); }   /* v3.10: Lichter auch auf die Auto-Ebenen – Three.js lässt Lichter aus, die nicht auf den Ebenen der Kamera liegen: das eigene Auto bekam in Helm-/TV-Kamera weder Sonne noch Himmelslicht */
   renderer.autoClear = false; renderer.shadowMap.autoUpdate = false; scene.background = null; cam.layers.set(SPLIT_L); scene.matrixWorldAutoUpdate = false; if (!old) renderer.setTransparentSort(carSort);
   try { renderer.clearDepth(); renderer.render(scene, cam); }
   finally { for (const o of _hid) o.visible = true; _hid.length = 0; renderer.setTransparentSort(null); scene.matrixWorldAutoUpdate = mu;
@@ -2727,7 +2727,7 @@ function carPass(cam, part) {
   const bg = scene.background, sa = renderer.shadowMap.autoUpdate, ac = renderer.autoClear, mask = cam.layers.mask, mu = scene.matrixWorldAutoUpdate;
   let top = g; while (top.parent && top.parent !== scene) top = top.parent;
   if (part === 1) { top.updateMatrixWorld(); cam.updateMatrixWorld(); }   /* läuft vor dem Welt-Durchgang: Auto und Kamera für dieses Bild auf Stand bringen */
-  for (const o of scene.children) if (o !== top && o.visible && !o.isLight) { o.visible = false; _hid.push(o); }
+  for (const o of scene.children) if (o.isLight) { o.layers.enable(SPLIT_L); o.layers.enable(SEE_L); } else if (o !== top && o.visible) { o.visible = false; _hid.push(o); }   /* v3.10: Lichter auch auf die Auto-Ebenen – Three.js lässt Lichter aus, die nicht auf den Ebenen der Kamera liegen: das eigene Auto bekam in Helm-/TV-Kamera weder Sonne noch Himmelslicht */
   renderer.autoClear = false; renderer.shadowMap.autoUpdate = false; scene.background = null; cam.layers.set(part === 1 ? SPLIT_L : SEE_L); scene.matrixWorldAutoUpdate = false; renderer.setTransparentSort(carSort);
   gl.depthRange(0, CAR_DR);
   try { renderer.render(scene, cam); }
@@ -3648,7 +3648,7 @@ const ACG = {};
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
     pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
-    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
+    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
   ]);
 }
 // einzelne Teile aus den Atlanten (Raster: Blätter 3×2, Nadelzweige 3 Reihen, Halme 9 Spalten)
@@ -5402,9 +5402,9 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
   if (KFMAT[tk]) return KFMAT[tk];
   if (!KFMAT.tex) { const ld = (u, srgb, rep) => { const t = new THREE.TextureLoader().load(u); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
     KFMAT.tex = ld('textures/kart_fahrer.jpg', true); KFMAT.weave = ld('textures/kart_stoff.jpg', false, true); }
-  if (des && !KFMAT.arm) { KFMAT.arm = new THREE.TextureLoader().load('textures/f1_arm_stoff.jpg'); KFMAT.arm.anisotropy = 8; KFMAT.arm.wrapS = KFMAT.arm.wrapT = THREE.RepeatWrapping; }   // F1/F2: eigene hochauflösende Stofftextur nur für die Ärmel (tools/fahrer/arm_stoff.py)
+  if (des && !KFMAT.arm) { KFMAT.arm = new THREE.TextureLoader().load('textures/f1_arm_stoff.jpg'); KFMAT.arm.anisotropy = 8; KFMAT.arm.wrapS = KFMAT.arm.wrapT = THREE.RepeatWrapping; KFMAT.gl = new THREE.TextureLoader().load('textures/handschuh.jpg'); KFMAT.gl.anisotropy = 8; }   // F1/F2: eigene hochauflösende Stofftextur nur für die Ärmel (tools/fahrer/arm_stoff.py)
   const dark = suit.clone().multiplyScalar(0.28).lerp(col(0x101114), 0.5);
-  const U = { uSuit: { value: suit }, uAcc: { value: acc }, uDark: { value: dark }, uSec: { value: des ? des.sec : suit.clone() }, uGlove: { value: des && des.glove ? des.glove : acc }, uStyle: { value: des ? des.style : 0 }, uCut: { value: 0 }, uShoe: { value: col(0x141518) }, uPatch: { value: col(0xf2f2ee) }, uWeave: { value: KFMAT.weave }, uArmT: { value: des ? KFMAT.arm : KFMAT.weave },
+  const U = { uSuit: { value: suit }, uAcc: { value: acc }, uDark: { value: dark }, uSec: { value: des ? des.sec : suit.clone() }, uGlove: { value: des && des.glove ? des.glove : acc }, uStyle: { value: des ? des.style : 0 }, uCut: { value: 0 }, uShoe: { value: col(0x141518) }, uPatch: { value: col(0xf2f2ee) }, uWeave: { value: KFMAT.weave }, uArmT: { value: des ? KFMAT.arm : KFMAT.weave }, uGlT: { value: KFMAT.gl || KFMAT.weave },
     uBone: { value: Array.from({ length: 7 }, () => new THREE.Matrix4()) } };   // Arm-Knochen: je Kart vor dem Zeichnen gesetzt (kartArmsIK in onBeforeRender)
   const m = new THREE.MeshPhysicalMaterial({ map: KFMAT.tex, roughness: .85, metalness: 0, sheen: 1, sheenRoughness: .45, sheenColor: 0xffffff, side: THREE.DoubleSide });
   m.userData.U = U;
@@ -5414,7 +5414,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       uniform mat4 uBone[7];
       ` + sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 skM = uBone[int(aBi.x)] * aBw.x + uBone[int(aBi.y)] * aBw.y + uBone[int(aBi.z)] * aBw.z + uBone[int(aBi.w)] * aBw.w; objectNormal = normalize(mat3(skM) * objectNormal);')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (skM * vec4(transformed, 1.0)).xyz; vReg = aReg; vRy = aRy; vRest = aRest; vRN = aRN;');
-    sh.fragmentShader = `uniform vec3 uSuit, uAcc, uDark, uShoe, uPatch, uSec, uGlove; uniform float uStyle, uCut; uniform sampler2D uWeave, uArmT; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN;
+    sh.fragmentShader = `uniform vec3 uSuit, uAcc, uDark, uShoe, uPatch, uSec, uGlove; uniform float uStyle, uCut; uniform sampler2D uWeave, uArmT, uGlT; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN;
       float gH = 0.0, gRough = 0.85, gMetal = 0.0, gSheen = 1.0, gBump = 1.0; vec3 gEm = vec3(0.0);
       float bnd(float x, float a, float b, float w) { return smoothstep(a - w, a, x) * (1.0 - smoothstep(b, b + w, x)); }
       float ln(float x, float a, float w) { return 1.0 - smoothstep(0.0, w, abs(x - a)); }
@@ -5456,11 +5456,11 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             float strap = has * smoothstep(0.024 - fwc, 0.024 + fwc, cw) * (1.0 - smoothstep(0.036 - fwc, 0.036 + fwc, cw));   // Klettband an der Stulpe
             float sm = has * (1.0 - smoothstep(0.0, 1.5 * fwg + 0.02, abs(gx - 0.38)));    // Naht an der Grenze Rücken/Grifffläche
             float sc = has * ((1.0 - smoothstep(0.0, 1.5 * fwc + 0.0012, abs(cw - 0.024))) + (1.0 - smoothstep(0.0, 1.5 * fwc + 0.0012, abs(cw - 0.036))));   // Kanten des Bands
-            float gr = mix(0.5, vn(vec3(vMapUv * 260.0, 0.5)) * 0.65 + vn(vec3(vMapUv * 700.0, 3.1)) * 0.35, 1.0 - smoothstep(0.25, 0.7, fwidth(vMapUv.x * 260.0)));   // feine Wildleder-/Textilnarbung (unregelmäßig, vorher Korbgeflecht), blendet aus bevor sie flimmert
+            vec2 gq = vMapUv * 9.0, gx1 = dFdx(gq), gy1 = dFdy(gq); vec2 hf = vec2(0.5, 1.0); float gk = textureGrad(uGlT, vec2(0.004 + fract(gq.x) * 0.492, gq.y), gx1 * hf, gy1 * hf).r, gl = textureGrad(uGlT, vec2(0.504 + fract(gq.x * 0.8) * 0.492, gq.y * 0.8), gx1 * hf, gy1 * hf).r, gr = mix(gk, gl, pad);   // Foto: Strick am Handrücken, Wildleder mit Noppen an den Griffflächen
             c = mix(uGlove, mix(vec3(0.075), uGlove * 0.25, 0.35), pad);                    // Rücken in Handschuhfarbe, Griffflächen dunkles Wildleder
             c = mix(c, mix(uGlove, gd, 0.55) * 0.85, strap);   /* Klettband schmal (1,2 cm) und halb in Handschuhfarbe – vorher 2,6 cm in dunkler Anzugfarbe: wirkte am Handgelenk wie ein schwarzer Klotz */ c *= 1.0 - 0.35 * clamp(sm + sc, 0.0, 1.0);
-            diffuseColor.rgb = vec3(0.96 + 0.16 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
-            gH = (gr - 0.5) * 0.3 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
+            diffuseColor.rgb = vec3(0.86 + 0.9 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
+            gH = (gr - 0.5) * 0.9 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
         else if (shoe) { c = uShoe; gRough = 0.38; gSheen = 0.0; gBump = 0.15;
           c = mix(c, uAcc, bnd(p.y, 0.052, 0.062, 0.001)); if (p.y < 0.006) { c = vec3(0.07); gRough = 0.8; } }
         else {
@@ -5521,13 +5521,14 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
           if (uStyle > 0.5) diffuseColor.rgb = clamp(1.0 - (1.0 - diffuseColor.rgb) * (hiA ? 1.3 : 2.2), 0.0, 1.0);   // Falten/Schattierung der Vorlage kräftiger; Ärmel nur leicht: dort sind es bei 2 mm je Bildpunkt nur weiche Flecken (wirkten unscharf)
           gRough = mix(0.86, 0.8, clamp(knit, 0.0, 1.0));
         }
-        diffuseColor.rgb *= c; if (uStyle > 0.5) gEm = diffuseColor.rgb * (glove ? 0.32 : vReg > 0.5 && vReg < 1.5 ? 0.4 : 0.05); }`)   /* F1/F2: Aufhellung im Schatten (Streulicht im Cockpit) – im Gegenlicht sah man sonst nur schwarze Handrücken; Hände und Arme liegen in der Wanne im Schatten der Cockpitwand (wirkten in der Helmkamera schwarz) → Handschuhe 32 %, Arme 40 % */
+        diffuseColor.rgb *= c; if (uStyle > 0.5) gEm = diffuseColor.rgb * (glove ? 0.02 : vReg > 0.5 && vReg < 1.5 ? 0.03 : 0.02); }`)   /* F1/F2: Aufhellung im Schatten (Streulicht im Cockpit) – im Gegenlicht sah man sonst nur schwarze Handrücken; Hände und Arme liegen in der Wanne im Schatten der Cockpitwand (wirkten in der Helmkamera schwarz) → Handschuhe 32 %, Arme 40 % */
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = gRough;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += gEm;')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = gMetal;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;'); };
-  m.customProgramCacheKey = () => 'kartFahrer11';
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;')
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; }'); };   /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
+  m.customProgramCacheKey = () => 'kartFahrer12';
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
@@ -12922,7 +12923,7 @@ const SW = (() => {
   const body = new THREE.ExtrudeGeometry(sh, { depth: 0.026, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 10 });
   spec.push({ t: 'ext', pts: OUT, z0: 0, z1: 0.026, r: 0.006 });
   const cTex = TEX.carbon.clone(); cTex.repeat.set(44, 44); cTex.needsUpdate = true; const cNrm = TEX.carbonN.clone(); cNrm.repeat.set(44, 44); cNrm.needsUpdate = true;
-  const bodyMat = new THREE.MeshStandardMaterial({ map: cTex, normalMap: cNrm, normalScale: new THREE.Vector2(.2, .2), color: 0x2c2f35, roughness: .42, metalness: .35 }), carb = [body];   // carb: Mittelteil + Griffe (ein Netz, ein Material)
+  const bodyMat = new THREE.MeshStandardMaterial({ map: cTex, normalMap: cNrm, normalScale: new THREE.Vector2(.2, .2), color: 0x2c2f35, roughness: .42, metalness: .35 }), carb = [body], foto = !!ACG.lenkrad;   // carb: Mittelteil + Griffe (ein Netz, ein Material)
   { const P = [], rub = col(0x17181b), alu = col(0x3b3f46), aluL = col(0x9aa1ab), blk = col(0x0c0d0f), wht = col(0xe8eaee), cfk = col(0x1d2025), org = col(0xe8862a), yel = col(0xf2c418);
     const cyl = (r, h, x, y, z, c, seg = 20, r2 = r) => { P.push([new THREE.CylinderGeometry(r2, r, h, seg).rotateX(Math.PI / 2).translate(x, y, z), c]); spec.push({ t: 'cyl', x, y, z0: z - h / 2, z1: z + h / 2, r: Math.max(r, r2) }); };
     const box = (w, h, d, x, y, z, c, rz = 0) => { const g = new THREE.BoxGeometry(w, h, d); if (rz) g.rotateZ(rz); g.translate(x, y, z); P.push([g, c]); spec.push({ t: 'box', c: [x, y, z], h: [w / 2, h / 2, d / 2], rz }); };
@@ -12948,12 +12949,18 @@ const SW = (() => {
       box(0.052, 0.068, 0.004, s2 * 0.099, 0.03, -0.017, cfk, s2 * 0.06);   // Schaltwippe hinter dem Mittelteil (endet vor den Fingerspitzen)
       box(0.046, 0.032, 0.004, s2 * 0.092, -0.045, -0.017, cfk, s2 * -0.05);   // Kupplungswippe
       box(0.012, 0.03, 0.012, s2 * 0.072, 0.03, -0.011, blk); box(0.012, 0.022, 0.012, s2 * 0.07, -0.045, -0.011, blk);   // Lager der Wippen
-      drum(s2 * 0.112, 0.012, [0xe8eaee, 0xe8eaee, 0xffffff, 0xe8eaee], false);   // BMIG / BBAL
-      drum(s2 * 0.112, -0.046, [0xf2c418, 0xe8eaee, 0xf2c418], false);   // gelbe Walzen unten
+      if (!foto) { drum(s2 * 0.112, 0.012, [0xe8eaee, 0xe8eaee, 0xffffff, 0xe8eaee], false);   /* BMIG / BBAL */
+      drum(s2 * 0.112, -0.046, [0xf2c418, 0xe8eaee, 0xf2c418], false);   /* gelbe Walzen unten */ }
     }
     cyl(0.026, 0.04, 0, -0.008, -0.026, blk, 24); cyl(0.03, 0.006, 0, -0.008, -0.009, aluL, 24);   // Nabe mit Schnellverschluss
     box(0.164, 0.087, 0.006, 0, 0.0335, 0.0345, blk);   // Display-Rahmen
     box(0.15, 0.013, 0.005, 0, 0.0885, 0.034, blk);   // Fassung der LED-Schaltleiste
+    if (foto) {   // Tasten, Drehknöpfe und Rändelräder als erhabene Teile genau an ihrer Stelle im Foto; Farbe und Struktur kommen aus dem Foto (Projektion von vorn)
+      const kn = (px, py, r, h, r2 = r * .93) => { const x = (px * 5.3125 - 1357) / 4700, q = py * 5.3125, y = 0.0335 - (q - 364) / (q < 364 ? 4317 : 5634), seg = r > .012 ? 28 : 18;
+        carb.push(new THREE.LatheGeometry([[r * 1.18, 0], [r * 1.18, h * .3], [r, h * .34], [r2, h * .9], [r2 * .86, h], [0, h]].map(v => new THREE.Vector2(...v)), seg).rotateX(Math.PI / 2).translate(x, y, 0.032)); spec.push({ t: 'cyl', x, y, z0: 0.032, z1: 0.032 + h, r: r * 1.18 }); };
+      for (const [x, y] of [[205, 165], [252, 163], [300, 163]]) kn(x, y, .0185, .017);
+      for (const [x, y, r] of [[125, 45, .0095], [145, 63, .0095], [154, 104, .0095], [366, 61, .0095], [386, 43, .0095], [352, 105, .0095], [155, 174, .008], [184, 200, .0088], [219, 205, .008], [255, 208, .0088], [289, 206, .008], [325, 200, .0088], [348, 175, .008]]) kn(x, y, r, .009);
+    } else {
     box(0.012, 0.004, 0.003, 0, 0.1015, 0.033, col(0xffd400));   // Mittenmarkierung (12 Uhr)
     const btn = (x, y, c, r = 0.0075) => { cyl(r + 0.0026, 0.006, x, y, 0.0345, alu, 16); cyl(r, 0.01, x, y, 0.039, col(c), 16, r * 0.9); };
     btn(-0.104, 0.046, 0x3fb44a, 0.0095); btn(0.104, 0.046, 0xd6263a, 0.0095);   // N (grün), P (rot)
@@ -12968,10 +12975,13 @@ const SW = (() => {
     ring(-0.064, -0.058, 0.027, [0xe8eaee, 0xd8dbe0, 0xe23a3a, 0xe8eaee, 0xd8dbe0, 0xe8862a, 0xe8eaee, 0xd8dbe0, 0x2fb4e8, 0xe8eaee]); knebel(-0.064, -0.058);
     ring(0, -0.058, 0.027, [0xe23a3a, 0xff8a1a, 0xffd400, 0x9ad03a, 0x2fd07a, 0x2fb4e8, 0x2f6fd0, 0x8a5bf0, 0xc23ab8, 0xe8eaee]); cyl(0.013, 0.008, 0, -0.058, 0.04, yel, 20); box(0.003, 0.012, 0.002, 0, -0.058, 0.045, blk);
     ring(0.064, -0.058, 0.027, [0xe23a3a, 0xff8a1a, 0xffd400, 0x9ad03a, 0x2fd07a, 0x2fb4e8, 0x2f6fd0, 0x8a5bf0, 0xc23ab8, 0xe23a3a, 0xff8a1a, 0xffd400]); knebel(0.064, -0.058);
+    }
     mk(mergeParts(P), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .25 }), 61);
   }
   { const L = carb.map(g => g.index ? g.toNonIndexed() : g), n = L.reduce((a, g) => a + g.attributes.position.count, 0), Pp = new Float32Array(n * 3), Nn = new Float32Array(n * 3), Uu = new Float32Array(n * 2); let o = 0;
     for (const g of L) { Pp.set(g.attributes.position.array, o * 3); Nn.set(g.attributes.normal.array, o * 3); Uu.set(g.attributes.uv.array, o * 2); o += g.attributes.position.count; }
+    if (foto) { for (let i = 0; i < n; i++) { const y = Pp[i * 3 + 1]; Uu[i * 2] = (1357 + Pp[i * 3] * 4700) / 2720; Uu[i * 2 + 1] = 1 - (364 - (y - 0.0335) * (y > 0.0335 ? 4317 : 5634)) / 1536; }
+      const t = cropTex(ACG.lenkrad, 0, 0, 1360, 768); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; Object.assign(bodyMat, { map: t, normalMap: null, roughness: .5, metalness: .15, emissiveMap: t, emissiveIntensity: .3 }); bodyMat.color.set(1.5, 1.5, 1.5); bodyMat.emissive.setHex(0xffffff); }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(Pp, 3)); mg.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(Uu, 2));
     mk(mg, bodyMat, 60); }   // Mittelteil und Griffe: ein Netz, ein Carbon-Material
   const sc = document.createElement('canvas'); sc.width = 640; sc.height = 320; sc.getContext('2d', { willReadFrequently: true });   /* Leistung (v2.64): CPU-Leinwand. Eine GPU-Leinwand musste der Browser bei jedem Hochladen in WebGL erst von der Grafikkarte zurücklesen und darauf warten – im Cockpit und in der TV-Kamera ~25 ms Hänger alle 0,1 s (gemessen), das Ruckeln dort */ const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;   /* keine Mipmaps: sie wurden bei jeder Aktualisierung des Displays neu berechnet */

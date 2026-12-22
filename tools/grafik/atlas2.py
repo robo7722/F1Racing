@@ -51,3 +51,10 @@ z = wrap(z[:, best[1]:best[2] + 14], 14); al = z[..., 3:4] / 255; mean = (z[...,
 sv(z[..., :3], 'zaun_farbe', 84); sv(z[..., 3] * 1.15, 'zaun_maske', 84)
 # --- Kerb-Lack: weiß, mit Abplatzern und Gummispuren (Farbe kommt aus dem Spiel), 3 m × 3 m ---
 k = ld('boden')[1090:2040, 10:1010]; m = blurx(blurx(k.mean(-1), 90, 1), 90, 0)[..., None]; k = wrap(wrap(k / np.maximum(m, 1) * 226, 130), 130, 0); sv(226 + (rs(k, 512, 512) - 226) * .8, 'lack', 84)
+# --- Lenkrad: Frontfoto, Umgebung mit dunklem Carbon gefüllt, LED-Reihe und Display geschwärzt (zeichnet das Spiel) ---
+w = ld('lenkrad', 'RGBA'); al = w[..., 3:4] / 255; w = w[..., :3] * al + np.array([20, 21, 23]) * (1 - al); w[52:104, 1000:1722] = 14; w[122:606, 996:1730] = 8; sv(rs(w, 1360, 768), 'lenkrad', 88)
+# --- Handschuh: links Strick, rechts Wildleder mit Noppen, auf Mittelwert 128 ---
+t = ld('stoff'); out = []
+for c, k in [(t[20:1000, 20:1000], 1.5), (t[330:800, 1060:1530], 1.2)]:
+    g = c.mean(-1); m = blurx(blurx(g, 60, 1), 60, 0); g = wrap(wrap(128 + (g / m - 1) * 128 * k, 70), 70, 0); out.append(rs(g, 512, 512))
+sv(np.concatenate(out, 1), 'handschuh', 86)
