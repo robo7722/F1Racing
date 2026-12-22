@@ -12,6 +12,16 @@ def block(a,z,b):   # von a (einschl.) bis z (ausschl.)
 rep('function horizonRing(',rd('kit.js')+'function horizonRing(')
 # --- Singapur ---
 bay=json.load(open('wzA_bay.json'))
+import math
+def rund(P,r=5):   # Uferknicke ausrunden (Bogen statt Ecke), Lage der Kante bleibt
+    o=[]; n=len(P)
+    for i in range(n):
+        a,p,c=P[i-1],P[i],P[(i+1)%n]; u=(a[0]-p[0],a[1]-p[1]); v=(c[0]-p[0],c[1]-p[1]); lu=math.hypot(*u) or 1; lv=math.hypot(*v) or 1; w=math.degrees(math.acos(max(-1,min(1,-(u[0]*v[0]+u[1]*v[1])/lu/lv)))); d=min(r,lu*.4,lv*.4)
+        if w<14 or d<.8: o.append(p); continue
+        A=(p[0]+u[0]/lu*d,p[1]+u[1]/lu*d); B=(p[0]+v[0]/lv*d,p[1]+v[1]/lv*d)
+        for t in ((0,1) if w<35 else (0,.33,.67,1)): o.append([round((1-t)**2*A[0]+2*t*(1-t)*p[0]+t*t*B[0],1),round((1-t)**2*A[1]+2*t*(1-t)*p[1]+t*t*B[1],1)])
+    return o
+bay=rund(bay); print('Ufer',len(bay))
 block('const SG_BAY = [','// Kartbahnen: Streckenverlauf','const SG_BAY = '+json.dumps(bay,separators=(',',':'))+';   // Marina Reservoir (OSM, © OpenStreetMap-Mitwirkende, ODbL), um Strecke und schwimmende Plattform beschnitten\n')
 rep("TRK.lake[0].map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'centripetal'), P = cv.getPoints(260).slice(0, -1).map(v => [v.x, v.z]);","TRK.lake[0].map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'centripetal'), P = TRK.lake[0]; void cv;")
 rep('  const cv = new THREE.CatmullRomCurve3(TRK.lake[0].map(([x, z]) => new THREE.Vector3(x, 0, z)), true, \'centripetal\'), P = TRK.lake[0]; void cv;','  const P = TRK.lake[0];')
@@ -20,6 +30,8 @@ i=s.index("      qp.push(ax - nx * w, 0.6, az - nz * w,"); j=s.index("      acc 
 s=s[:i]+"      { const k = (i + 1) % P.length, [a0, a1, b0, b1] = [KA[i], KA[k], KB[i], KB[k]]; qp.push(a0[0], .6, a0[1], a1[0], .6, a1[1], b0[0], .6, b0[1], b0[0], .6, b0[1], a1[0], .6, a1[1], b1[0], .6, b1[1]); for (const [u, v] of [[a0, a1], [b0, b1]]) kw.push(u[0], 0, u[1], v[0], 0, v[1], u[0], .6, u[1], u[0], .6, u[1], v[0], 0, v[1], v[0], .6, v[1]); void nx; void nz; void w; }\n"+s[j:]
 rep("    const qp = [], kw = [], lampsP = []; let acc = 0;","    const KA = offsetPoly(P, 1.2), KB = offsetPoly(P, -1.2), qp = [], kw = [], lampsP = []; let acc = 0;")
 i=s.index("    const sp = []; for (let k = 0; k < 900; k++)"); j=s.index("  else if (TRK.marina || TRK.lake)",i); s=s[:i]+"  }\n"+s[j:]
+rep('lam({ color: 0xb8b2a6, side: THREE.DoubleSide })','lam({ map: TEX.pflaster || null, color: 0x6f6c66, side: THREE.DoubleSide })'); rep('lam({ color: 0x8a8478, side: THREE.DoubleSide })','lam({ color: 0x4f4c47, side: THREE.DoubleSide })')
+rep("qg.setAttribute('position', new THREE.Float32BufferAttribute(qp, 3)); qg.computeVertexNormals();\n    trackGroup.add(new THREE.Mesh(qg, lam({ map","qg.setAttribute('position', new THREE.Float32BufferAttribute(qp, 3)); { const u = []; for (let i = 0; i < qp.length; i += 3) u.push(qp[i] / 3, qp[i + 2] / 3); qg.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); } qg.computeVertexNormals();\n    trackGroup.add(new THREE.Mesh(qg, lam({ map")
 block("    // nur bauen, wenn die ganze Grundfläche (Kreis) frei von Strecke und Mauern ist\n","    // Sterne (wenige, Stadthimmel)\n",rd('sgp.js'))
 rep("TRK.sgp, D2M = 111194.93;\n","TRK.sgp, D2M = 111194.93;\n")
 block('    const grp = (x, z, rot = 0, merge = true) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; if (merge) g.userData.merge = true; trackGroup.add(g); return g; };\n    // verschiebt','    // =====','') if '    // verschiebt' in s else None
@@ -28,13 +40,11 @@ for k in ('mc','baku'):
     if os.path.exists(Q+k+'.py'): exec(rd(k+'.py'))
 rep("camera.lookAt(...f.t); camera.updateMatrixWorld(); }   // Testansicht","camera.lookAt(...f.t); if (f.fov) { camera.fov = f.fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(); }   // Testansicht")
 # Drei-Wege-Zusammenführung: gemeinsamer Stand (GM) + meine Änderungen seit dem letzten gemeinsamen Stand (GB)
-GB,GM=open('wzA_stand.txt').read().split(); alt=lambda c:subprocess.run(['git','show',c+':index.html'],cwd=R,capture_output=True).stdout.decode('utf8').replace('\r\n','\n')
-for n,t in (('n',s),('b',alt(GB)),('m',alt(GM))): open(f'wzA_3{n}.tmp','w',encoding='utf8',newline='').write(t)
+import sys
+if len(sys.argv)>1: open('wzA_schnapp.txt','w',encoding='utf8',newline='').write(s); print('Schnappschuss'); sys.exit()   # nach jedem Merge einmal: Stand meiner Quellen im gemeinsamen Stand
+GM=open('wzA_stand.txt').read().split()[-1]; alt=lambda c:subprocess.run(['git','show',c+':index.html'],cwd=R,capture_output=True).stdout.decode('utf8').replace('\r\n','\n')
+for n,t in (('n',s),('b',open('wzA_schnapp.txt',encoding='utf8',newline='').read()),('m',alt(GM))): open(f'wzA_3{n}.tmp','w',encoding='utf8',newline='').write(t)
 z=subprocess.run(['git','merge-file','-p','wzA_3m.tmp','wzA_3b.tmp','wzA_3n.tmp'],capture_output=True); s=z.stdout.decode('utf8')
 for n in 'nbm': os.remove(f'wzA_3{n}.tmp')
 print('Konflikte',z.returncode)
-for k,v in (('mc',"'mc'"),('sgp',"'sgp', 'nacht'"),('baku',"'baku'")):
-    a='\n    '+k+': [],'
-    if s.count(a)==1: s=s.replace(a,'\n    '+k+': ['+v+'],')
-    else: print('WZ_BILD',k,s.count(a))
 open(R+'/index.html','w',encoding='utf8',newline='').write(s.replace('\n','\r\n')); print('ok',len(s))
