@@ -4121,7 +4121,7 @@ function ringParts(hw, segs, RT) {
   return { pos, nrm, uv, idx };
 }
 function wheelGeoM(g, hw, comp, segs, cover) {
-  const cTy = new THREE.Color(0x141414), cRim = new THREE.Color(0x2b2e33), cc = new THREE.Color(COMPOUNDS_[comp]);
+  const cTy = new THREE.Color(0x242527), cRim = new THREE.Color(0x3b3e45), cc = new THREE.Color(COMPOUNDS_[comp]);
   const base = paintGeo(g, (k, x, y, z, o) => o.copy(k === 5 ? cTy : cRim)); let RT = 0; { const q = g.attributes.position.array; for (let i = 0; i < q.length; i += 3) RT = Math.max(RT, Math.hypot(q[i + 1], q[i + 2])); } const R = ringParts(hw, segs, RT);
   // Markierung auf die Reifenflanke legen: je Seite und Radius die tatsächliche Flankenposition aus dem Modell lesen (vorher fest bei ±hw – die Flanke wölbt sich nach innen, die Linie schwebte daneben)
   { const gp = g.attributes.position.array, side = (sd, r) => { let m = -1; for (let i = 0; i < gp.length; i += 3) { const rr = Math.hypot(gp[i + 1], gp[i + 2]); if (Math.abs(rr - r) < 0.008 && sd * gp[i] > m) m = sd * gp[i]; } return m; }, cache = new Map();
@@ -4156,6 +4156,13 @@ const MODELS = { f1: CARM ? { C: CARM, W: WHEELM, helm: [0.79, 0.18], rl: [0.315
 const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.45; }   // Flankenbeschriftung
+// Reifengummi (v3.10): matte, leicht raue Lauffläche mit Fahrspuren, glattere Flanke, staubiger Rand im Streiflicht – statt einer rein schwarzen Fläche
+function gummi(m) { m.onBeforeCompile = sh => { sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
+    sh.fragmentShader = 'varying vec3 vWp;\nfloat guH(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\n' + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+  { float gu = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03) * step(vColor.r, 0.03); float gr = length(vWp.yz), lf = smoothstep(0.325, 0.345, gr), fw = fwidth(vWp.x) * 220.0; vec2 gz = vec2(vWp.x * 220.0, atan(vWp.y, vWp.z) * 26.0);
+    float gn = mix(guH(floor(gz)) * 0.6 + guH(vec2(floor(gz.x * 0.35), 3.0)) * 0.4, 0.5, smoothstep(0.4, 1.2, fw)); diffuseColor.rgb *= 1.0 + gu * (lf * (0.75 * gn + 0.15) - 0.1); roughnessFactor = mix(roughnessFactor, mix(0.62, 0.92, lf), gu); }`)
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.9 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi1'; return m; }
+gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
   MER: (c, K) => { K.disc(1, '#17191c'); for (const r of [0.93, 0.8, 0.67, 0.54]) K.ring(r, 0.035, '#8f969e'); K.disc(0.42, '#0c0d0f'); K.spokes(5, 0.4, 0.07, '#2a2d31'); K.hub('#d9e021'); },
@@ -4183,10 +4190,10 @@ function wheelMat(tk) {
     text: (t, r, h, a, col) => { c.fillStyle = col; c.font = `900 ${Math.round(h * R)}px Arial, system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const ws = [...t].map(ch => c.measureText(ch).width + h * R * 0.08), tot = ws.reduce((x, y) => x + y, 0); let d = -tot / 2;
       for (let i = 0; i < t.length; i++) { const an = a + (d + ws[i] / 2) / (r * R); c.save(); c.rotate(an); c.translate(0, -r * R); c.fillText(t[i], 0, 0); c.restore(); d += ws[i]; } } };
   c.save(); c.translate(N / 2, N / 2); WHEEL_COVER[tk](c, K); c.restore();
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = WMAT.clone(); m.map = t; m.roughness = 0.6; return (WHEEL_MATS[tk] = m);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = gummi(WMAT.clone()); m.map = t; m.roughness = 0.6; return (WHEEL_MATS[tk] = m);
 }
 const MIRMAT = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0x86bfee, metalness: 0, roughness: 1, envMapIntensity: 0, side: THREE.DoubleSide });   /* Spiegelglas in der Himmelsfarbe der Strecke (nachts dunkel) – als Spiegel der Umgebung zeigte es Gras und Tribünen und wirkte grün */   // Spiegelglas: spiegelt die Umgebung (vorher eine einfarbig hellblaue, selbstleuchtende Fläche – im Cockpit ein weißer Klotz)
-const MATTE = new THREE.MeshStandardMaterial({ vertexColors: true, map: TEX.carbon, normalMap: TEX.carbonN, normalScale: new THREE.Vector2(.5, .5), roughness: .42, metalness: .35, side: THREE.DoubleSide });
+const MATTE = new THREE.MeshStandardMaterial({ vertexColors: true, map: TEX.carbon, normalMap: TEX.carbonN, normalScale: new THREE.Vector2(.5, .5), roughness: .36, metalness: .35, envMapIntensity: 1.3, side: THREE.DoubleSide });
 const col = h => new THREE.Color(h);
 function wheelGeo(w, comp) {
   const r = 0.36, pr = [[0.22, -w / 2], [r - 0.035, -w / 2], [r, -w / 2 + 0.05], [r, w / 2 - 0.05], [r - 0.035, w / 2], [0.22, w / 2]].map(p => new THREE.Vector2(p[0], p[1]));
@@ -4507,12 +4514,16 @@ function numDecalTex(ser, num) { const k = ser + '_' + num; if (NUM_TEX[k]) retu
 function numMat(tp, tk, num) { const N = NUMS[tk]; if (!N || num === undefined || !tp.glossMat.livHook) return tp.glossMat; const nm = tp.nm || (tp.nm = {}); if (nm[num]) return nm[num];
   const base = tp.glossMat, m = base.clone(), tex = numDecalTex(LIVMAN[tk].kind, num), cl = new THREE.Color(N.color || '#ffffff');
   const hook = base.livHook; m.onBeforeCompile = (sh, r) => { hook(sh, r); sh.uniforms.uNum = { value: tex }; sh.uniforms.uNumOn = { value: 1 }; sh.uniforms.uNumCol = { value: cl }; }; m.customProgramCacheKey = base.customProgramCacheKey; return (nm[num] = m); }
+// Lack (v3.10): zum Unterboden hin dunkler (Umgebungsverdeckung), feine Metallic-Körnung aus der Nähe
+function lackPlus(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+  { diffuseColor.rgb *= mix(0.45, 1.0, smoothstep(0.0, 0.42, vLP.y)); vec3 fq = floor(vLP * 420.0); float fh = fract(sin(dot(fq, vec3(12.9898, 78.233, 37.719))) * 43758.5453), fd = 1.0 - smoothstep(0.25, 0.9, length(fwidth(vLP)) * 420.0); diffuseColor.rgb *= 1.0 + 0.3 * (fh - 0.5) * fd; roughnessFactor *= 1.0 + 0.7 * (fh - 0.5) * fd; }`); }
 function liveryMat(tk, gloss) { const code = LIVERY[tk]; if (!code) return gloss;
   const dec = hasDecal(tk) ? decalGLSL(tk) : '', bk = baked(tk), hc = LIVMAN[tk] && LIVMAN[tk].halo ? lc(parseInt(String(LIVMAN[tk].halo).replace('#', ''), 16)) : null;   // hc: Halo einfarbig in der echten Farbe (tools/sticker/halo.json), ohne Logos
   gloss.onBeforeCompile = sh => {
     sh.vertexShader = 'attribute float aCls; varying float vCls; varying vec3 vLP; varying vec3 vLN;\n' + (bk ? 'attribute vec2 uvB; varying vec2 vBUV;\n' : '') + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLP = position; vCls = aCls; vLN = normal;' + (bk ? ' vBUV = uvB;' : ''));
     sh.fragmentShader = 'uniform vec3 uMir; varying float vCls; varying vec3 vLP;\n' + (bk ? 'uniform sampler2D uBake; uniform float uBakeOn; varying vec2 vBUV;\n' : '') + (dec ? DECAL_HEAD : '') + LIV_COMMON + '\nvec3 livery(vec3 p, float c) {\n' + code + '\n}\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if (vCls < 2.5 || vCls > 6.5) { diffuseColor.rgb = ' + (bk ? 'vCls < 2.5 && uBakeOn > 0.5 ? texture2D(uBake, vBUV).rgb : ' : '')   /* v3.00: solange die Lack-Textur nicht geladen ist (langsames Netz, Ladefehler), den berechneten Lack zeigen statt einer leeren Textur = schwarzes Auto */ + (hc ? 'vCls > 6.5 ? ' + hc + ' : ' : '') + 'livery(vLP, vCls);' + (dec ? ' if (vCls < 2.5) {' + dec + ' }' : '') + ' }\n vec3 gN = normalize(cross(dFdx(vLP), dFdy(vLP))); float mirF = 0.0;   /* Spiegelglas ist jetzt ein eigenes Teil im Modell (Chunk mirror) */ if (mirF > 0.5) diffuseColor.rgb = vec3(0.0);' /* Spiegelglas (F1): die nach hinten zeigende Fläche der Spiegelgehäuse – im Modell kein eigenes Teil – zeigt die Himmelsfarbe der Strecke */ + cockGLSL('f1')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n if (mirF > 0.5) totalEmissiveRadiance = uMir;'); sh.uniforms.uMir = { value: MIRMAT.emissive }; if (dec || bk) Object.assign(sh.uniforms, decalUniforms(tk));
   };
+  { const h0 = gloss.onBeforeCompile; gloss.onBeforeCompile = (sh, r) => { h0(sh, r); lackPlus(sh); }; }
   gloss.livHook = gloss.onBeforeCompile;   /* unveränderte Fassung für die Nummern-Materialien (numMat) – andere Stellen hängen sich später an onBeforeCompile an */
   gloss.customProgramCacheKey = () => 'livery-' + tk + (dec ? '-d' : '') + (bk ? '-t' : ''); return gloss; }
 function teamTemplate(tk) {
@@ -4527,7 +4538,7 @@ function teamTemplate(tk) {
       const dec = hasDecal(tk) ? decalGLSL(tk) : '', code = LIVERY[tk];   // Aufkleber und (falls in liveries.json hinterlegt) eigenes Lack-Programm
       gloss.onBeforeCompile = sh => { viewFacing(sh);
         sh.vertexShader = 'attribute float aCls; varying float vCls; varying vec3 vLP; varying vec3 vLN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLP = position; vCls = aCls; vLN = normal;');
-        sh.fragmentShader = 'varying float vCls; varying vec3 vLP;\n' + (dec ? DECAL_HEAD : 'varying vec3 vLN;\n') + (code ? LIV_COMMON + '\nvec3 livery(vec3 p, float c) {\n' + code + '\n}\n' : '') + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if (vCls < 0.5) { diffuseColor.rgb = vLP.z > 2.55 ? ' + v3(cT) + ' : ((vLP.z > 2.15 && vLP.y < 0.36) || (vLP.z < -1.9 && vLP.y > 0.6)) ? ' + v3(cA) + ' : ' + (T.low !== undefined ? 'vLP.y < ' + T.split.toFixed(3) + ' ? ' + v3(cLow) + ' : ' : '') + v3(cB) + ';' + (code ? ' diffuseColor.rgb = livery(vLP, vCls);' : '') + dec + ' }' + cockGLSL('f2')); if (dec) Object.assign(sh.uniforms, decalUniforms(tk)); };
+        sh.fragmentShader = 'varying float vCls; varying vec3 vLP;\n' + (dec ? DECAL_HEAD : 'varying vec3 vLN;\n') + (code ? LIV_COMMON + '\nvec3 livery(vec3 p, float c) {\n' + code + '\n}\n' : '') + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if (vCls < 0.5) { diffuseColor.rgb = vLP.z > 2.55 ? ' + v3(cT) + ' : ((vLP.z > 2.15 && vLP.y < 0.36) || (vLP.z < -1.9 && vLP.y > 0.6)) ? ' + v3(cA) + ' : ' + (T.low !== undefined ? 'vLP.y < ' + T.split.toFixed(3) + ' ? ' + v3(cLow) + ' : ' : '') + v3(cB) + ';' + (code ? ' diffuseColor.rgb = livery(vLP, vCls);' : '') + dec + ' }' + cockGLSL('f2')); if (dec) Object.assign(sh.uniforms, decalUniforms(tk)); lackPlus(sh); };
       gloss.livHook = gloss.onBeforeCompile;
       gloss.customProgramCacheKey = () => 'f2paint-' + tk + (LIVERY[tk] ? '-l' : '') + (hasDecal(tk) ? '-d' : ''); }   /* F2: weicher Klarlack – der scharfe Klarlack spiegelte Asphalt und Schatten als schwarze Flecken */   /* F2 auf F1-Niveau: die dunkle Umgebung (Asphalt, Horizontband) spiegelt sich weich statt schwarz */   // F2: unscharfe, schwache Spiegelung – scharfe Umgebungsspiegelung (Gras/Tribünen) wirkte fleckig-grün
     const haloMat = gloss.clone();   // Halo in der TV-Kamera: einfarbig in der Fahrzeugfarbe, ohne Lackierungs-Verlauf (Material vor dem Livery-Shader kopieren)
@@ -6039,6 +6050,17 @@ function shadowSwap(on) {
 }
 for (const l of [sun, flood]) { const um = l.shadow.updateMatrices; l.shadow.updateMatrices = function (light) { shadowSwap(true); if (OWNH) OWNH.visible = true; um.call(this, light); }; }
 scene.onAfterRender = () => shadowSwap(false);
+// Kontaktschatten (v3.10): weicher dunkler Fleck unter jedem Auto und jedem Rad – ein Zeichenaufruf für das ganze Feld. Ohne ihn schwebten die Autos im Baumschatten und bei Bewölkung.
+const KSH = (() => { const w = 64, h = 128, d = new Uint8Array(w * h * 4), bx = (x, y, cx, cy, a, b, r) => { const q = Math.max(0, Math.hypot(Math.max(0, Math.abs(x - cx) - a), Math.max(0, Math.abs(y - cy) - b)) / r); return Math.max(0, 1 - q) ** 2; };
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = (i + .5) / w * 2 - 1, y = (j + .5) / h * 2 - 1; let a = 0.8 * bx(x, y, 0, -0.05, 0.42, 0.62, 0.36); for (const sx of [-1, 1]) for (const sy of [-0.68, 0.62]) a = Math.max(a, 0.95 * bx(x, y, sx * 0.72, sy, 0.1, 0.05, 0.2)); d[(j * w + i) * 4 + 3] = 255 * Math.min(1, a) * Math.min(1, (1 - Math.max(Math.abs(x), Math.abs(y))) * 12); }
+  const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
+  const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).scale(1, 1, -1), new THREE.MeshBasicMaterial({ map: t, color: 0x000000, transparent: true, opacity: .8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide }), 40);
+  m.frustumCulled = false; m.renderOrder = 1; m.count = 0; m.userData.clipSkip = true; scene.add(m); return m; })();
+{ const a = new THREE.Matrix4(), b = new THREE.Matrix4(), v0 = new THREE.Vector3(), qI = new THREE.Quaternion(), vs = new THREE.Vector3();
+  scene.onBeforeRender = (r, sc, cam) => { if (r.getRenderTarget() === null && KSH.stamp === r.info.render.frame) return; KSH.stamp = r.info.render.frame; let n = 0;
+    for (const c of cars) { const g = c.mesh && c.mesh.g; if (!g || !c.hb || n >= 40 || (!g.visible && c !== pl)) continue; if (cam.position.distanceToSquared(g.position) > 25600) continue;
+      const h = c.hb; b.compose(v0.set(0, 0.03, (h.zf + h.zr) / 2), qI, vs.set(h.hw * 2.35, 1, (h.zf - h.zr) * 1.06)); KSH.setMatrixAt(n++, a.multiplyMatrices(g.matrixWorld, b)); }
+    KSH.count = n; KSH.visible = n > 0; KSH.instanceMatrix.needsUpdate = true; }; }
 
 /* ======================= Strecke bauen ======================= */
 let ZONEH = [], ZWALL = [], CHIC_HULL = null, CUTZ = [];   // CUTZ: Schikanen [von, bis] (Streckenindex), deren Abkürzen 5 s Strafe kostet   // ZWALL: Linienzüge [[x, z], …] der Leitplanke um die Kies-Zonen (v1.99)
@@ -11251,7 +11273,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 1) return;   /* ferne Bäume um ein Fünftel ausgedünnt (vorher zwei Fünftel: eine Tafel kostet nur noch 2 Dreiecke) */
         const s = sr ? sr * (0.9 + Math.random() * 0.2) : (1.0 + Math.random() * 1.0) * (near ? 1 : 1.1); sc.set(s, s * (0.9 + Math.random() * 0.45), s); qq.setFromAxisAngle(_v2, Math.random() * 6.28); m4.compose(pv.set(x, 0, z), qq, sc);
         const isCon = Math.random() < conF, kd = (isCon ? 'c' : 'l') + (Math.random() < .5 ? 0 : 1), HS = isCon ? CN.hsl : LF.hsl;
-        cc.setHSL(clamp(HS[0] + 0.02 + Math.random() * .12, 0.2, 0.42), 0.12 + HS[1] * 0.12 + Math.random() * .12, 0.7 + Math.random() * .2);   /* Fotolaub bringt seine Farbe mit – je Baum nur leichte Abweichung */
+        cc.setHSL(clamp(HS[0] + 0.07 + Math.random() * .1, 0.26, 0.42), 0.12 + HS[1] * 0.12 + Math.random() * .12, 0.7 + Math.random() * .2);   /* Fotolaub bringt seine Farbe mit – je Baum nur leichte Abweichung */
         SPL[kd].push([m4.clone(), cc.clone(), near ? 1 : 0]); if (near) near3[kd].push([m4.clone(), cc.clone()]); else farM.push(m4.clone());
       });
       for (const k of kinds) { const L3 = near3[k]; if (!L3.length) continue; const im = new THREE.InstancedMesh(parts[k], tM, L3.length); L3.forEach(([M, c], i) => { im.setMatrixAt(i, M); im.setColorAt(i, c); }); im.castShadow = true; trackGroup.add(im); }
