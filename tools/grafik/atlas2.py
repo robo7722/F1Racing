@@ -49,3 +49,5 @@ z = ld('zaun', 'RGBA'); r = z[:960, :, 3].mean(1); ys = np.flatnonzero(r > 12); 
 best = min(((np.abs(z[:, x0:x0 + 14] - z[:, x1:x1 + 14]).mean(), x0, x1) for x0 in range(4, 120, 2) for x1 in range(1900, 2030, 2)))
 z = wrap(z[:, best[1]:best[2] + 14], 14); al = z[..., 3:4] / 255; mean = (z[..., :3] * al).sum((0, 1)) / al.sum(); z[..., :3] = z[..., :3] * al + mean * (1 - al); z = rs(z, 1024, 448); print('Zaun Naht', best)
 sv(z[..., :3], 'zaun_farbe', 84); sv(z[..., 3] * 1.15, 'zaun_maske', 84)
+# --- Kerb-Lack: weiß, mit Abplatzern und Gummispuren (Farbe kommt aus dem Spiel), 3 m × 3 m ---
+k = ld('boden')[1090:2040, 10:1010]; m = blurx(blurx(k.mean(-1), 90, 1), 90, 0)[..., None]; k = wrap(wrap(k / np.maximum(m, 1) * 226, 130), 130, 0); sv(226 + (rs(k, 512, 512) - 226) * .8, 'lack', 84)
