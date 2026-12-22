@@ -29,6 +29,9 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 12. **Nordschleife:** Nürburg und Kaiser-Wilhelm-Turm neu, ferne Wälder mit fotografierten Baumreihen.
 13. **Rechner:** 345 alte Testprofile gelöscht, alle überflüssigen Edge-Prozesse beendet; jeder Testlauf räumt jetzt selbst auf.
 
+14. **Boxengassen (abends):** Nutzer bemängelt Stufen zwischen den Abschnitten und schlägt vor, sie schräg zum Boden zu setzen. Umgesetzt: Gebäude folgt der Steigung durchgehend, Wände senkrecht. „Keine Stufen“ ist jetzt Kriterium des Kritikers.
+15. **Sichern:** Zwischenschritte immer abspeichern, damit beim Komprimieren nichts verloren geht.
+
 ## Lehren
 - Ausrichtung und Grundform zuerst klären, dann Details (Brücke, Tribüne).
 - Luftbilder können täuschen: blau-weiße Sitze sahen wie Dachbahnen aus. Immer zweite Ansicht (Streckenfoto) suchen.
