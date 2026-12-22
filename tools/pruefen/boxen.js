@@ -1,0 +1,3 @@
+const ev = window.__stkEval, KEY = window.__K; ev(`window.__wxForce='dry'; window.__noWarm=true; S.sound=false; S.music=false; 1`); await window.__race(window.__build(KEY), 'f1'); await new Promise(r => setTimeout(r, 700));
+ev(`raceState='race'; raceTime=20; SG.go=true; document.querySelector('#hud').style.visibility='hidden'; document.querySelector('#controls').style.visibility='hidden'; S.cam=0; window.__norender=true; window.__frame(5,33); window.__norender=false; 1`);
+const ps = ev('pitSideDbg'); let n = 0; for (const [s, l, h, s2, l2, h2] of [[-150, -3, 2.2, -90, 26, 7], [-70, 6, 12, -40, 30, 8], [-60, 75, 14, -20, 30, 6]]) { window.__view(s, ps * l, h, s2, ps * l2, h2); await shot(KEY + '_bx' + n); await shot(KEY + '_bx' + n); n++; } return 'ok';
