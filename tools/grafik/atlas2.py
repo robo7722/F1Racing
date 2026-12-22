@@ -52,7 +52,18 @@ sv(z[..., :3], 'zaun_farbe', 84); sv(z[..., 3] * 1.15, 'zaun_maske', 84)
 # --- Kerb-Lack: weiß, mit Abplatzern und Gummispuren (Farbe kommt aus dem Spiel), 3 m × 3 m ---
 k = ld('boden')[1090:2040, 10:1010]; m = blurx(blurx(k.mean(-1), 90, 1), 90, 0)[..., None]; k = wrap(wrap(k / np.maximum(m, 1) * 226, 130), 130, 0); sv(226 + (rs(k, 512, 512) - 226) * .8, 'lack', 84)
 # --- Lenkrad: Frontfoto, Umgebung mit dunklem Carbon gefüllt, LED-Reihe und Display geschwärzt (zeichnet das Spiel) ---
-w = ld('lenkrad', 'RGBA'); al = w[..., 3:4] / 255; w = w[..., :3] * al + np.array([20, 21, 23]) * (1 - al); w[52:104, 1000:1722] = 14; w[122:606, 996:1730] = 8; sv(rs(w, 1360, 768), 'lenkrad', 88)
+w = ld('lenkrad', 'RGBA'); al = w[..., 3:4] / 255; w = w[..., :3] * al + np.array([20, 21, 23]) * (1 - al); w[52:104, 1000:1722] = 14; w[122:606, 996:1730] = 8
+# oben das Foto (für die erhabenen Knöpfe), unten dieselbe Platte OHNE Knöpfe (sonst schauen die fotografierten Knöpfe unter den modellierten hervor)
+KN = [(205, 165, 2, -7, 105), (252, 163, 14, 16, 115), (300, 163, 17, 5, 106), (125, 45, -8, 22, 99), (145, 63, 0, -7, 97), (154, 104, 13, 7, 97), (366, 61, -11, 8, 98), (386, 43, 10, 35, 99), (352, 105, 12, 1, 100), (155, 174, 22, 1, 102), (184, 200, -2, 2, 106), (219, 205, 4, -9, 102), (255, 208, -5, 3, 105), (289, 206, 5, -17, 102), (325, 200, -3, 4, 106), (348, 175, 27, -9, 104)]
+p = w.copy(); fl = np.tile(w[612:662, 1040:1690], (40, 6, 1))[:w.shape[0], :w.shape[1]]; yy, xx = np.mgrid[:w.shape[0], :w.shape[1]]
+for i, (x, y, dx, dy, r) in enumerate(KN):
+    q = 250 / 260 if i < 3 else 250 / 150; d = np.hypot(xx - x * 5.3125 - dx / q, yy - y * 5.3125 - dy / q) / (r / q); f = np.clip((1.2 - d) / .1, 0, 1)[..., None]; p = p * (1 - f) + fl * .8 * f
+sv(np.concatenate([rs(w, 1360, 768), rs(p, 1360, 768)]), 'lenkrad', 88)
+# --- Reifengummi: links Lauffläche mit Körnung, rechts Flanke; Lichtverlauf heraus, Mittel 128, kachelbar ---
+g = ld('gummi'); out = []
+for c, k in [(g[120:1000, 420:1640], 1.0), (g[1060:1960, 420:1640], 1.0)]:
+    m = c.mean(-1); f = blurx(blurx(m, 70, 1), 70, 0); m = 128 + (m / f - 1) * 128 * k; out.append(rs(wrap(wrap(m, 110), 110, 0), 512, 512))
+sv(np.concatenate(out, 1), 'gummi', 86)
 # --- Handschuh: links Strick, rechts Wildleder mit Noppen, auf Mittelwert 128 ---
 t = ld('stoff'); out = []
 for c, k in [(t[20:1000, 20:1000], 1.5), (t[330:800, 1060:1530], 1.2)]:

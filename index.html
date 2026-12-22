@@ -3648,7 +3648,7 @@ const ACG = {};
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
     pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
-    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad', 'garage', 'metall', 'turm'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
+    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad', 'garage', 'metall', 'turm', 'gummi'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
   ]);
 }
 // einzelne Teile aus den Atlanten (Raster: Blätter 3×2, Nadelzweige 3 Reihen, Halme 9 Spalten)
@@ -3928,7 +3928,16 @@ function adsTex(TH) {   // Werbeplanen: Schrift scharf (64 Bildpunkte je Meter),
   const low = S.gfx === 'low', W0 = low ? 2048 : 4096;
   return canvasTex(W0, W0 / 32, (g, w, h) => {
     const n = 8, pw = w / n, k = h / 64;
-    for (let i = 0; i < n; i++) {
+    // Marken: fünf erfundene Sponsoren im Stil echter Streckenwerbung, dazu drei Tafeln der Strecke
+    const Mk = [['KAIROS', '#0d3b2b', '#e6d9b0', '600', 'Georgia,serif', .2, 'krone'], [TH.ads[0], '#eceae4', '#16181c', '800 italic', 'system-ui,sans-serif', .02, 0], ['VELOCE', '#b5161b', '#f3f1ec', '900 italic', '"Arial Black",system-ui,sans-serif', 0, 'streif'], ['nordbank', '#0d2f5e', '#eef1f4', '700', 'system-ui,sans-serif', -.01, 'kreis'],
+      [TH.ads[1 % TH.ads.length], '#15171b', '#eceae4', '800 italic', 'system-ui,sans-serif', .02, 0], ['AERIS', '#e9e7e1', '#0e6a78', '300', 'system-ui,sans-serif', .34, 'drei'], ['HELIOS', '#d9a514', '#17181b', '900', '"Arial Black",system-ui,sans-serif', .04, 'sonne'], [TH.ads[2 % TH.ads.length], TH.adCols[0] === '#ffffff' ? '#0b3a8a' : TH.adCols[0], '#f3f1ec', '800', 'system-ui,sans-serif', .06, 0]];
+    if (ACG.bande) Mk.forEach(([t, bg, fg, st, fo, ls, lo], i) => { const x0 = i * pw; g.save(); g.beginPath(); g.rect(x0, 0, pw, h); g.clip(); g.fillStyle = bg; g.fillRect(x0, 0, pw, h); g.fillStyle = g.strokeStyle = fg; const fs = 35 * k, it = st.includes('italic'); g.font = `${it ? 'italic ' : ''}${st.replace(' italic', '')} ${fs}px ${fo}`; g.textBaseline = 'middle'; g.textAlign = 'left'; try { g.letterSpacing = (ls * fs).toFixed(1) + 'px'; } catch (e) {}
+      const lw = lo ? 46 * k : 0, q = Math.min(1, (pw - 60 * k - lw) / g.measureText(t).width), tw = g.measureText(t).width * q, x = x0 + (pw - tw - lw) / 2, cy = h / 2, R = 15 * k, cx = x + R;
+      if (lo === 'kreis') { g.lineWidth = 5 * k; g.beginPath(); g.arc(cx, cy, R - 3 * k, .6, 5.2); g.stroke(); g.beginPath(); g.arc(cx, cy, 4 * k, 0, 7); g.fill(); } else if (lo === 'streif') { for (let b = 0; b < 3; b++) { g.beginPath(); g.moveTo(x + b * 10 * k + 10 * k, cy - R); g.lineTo(x + b * 10 * k + 16 * k, cy - R); g.lineTo(x + b * 10 * k + 6 * k, cy + R); g.lineTo(x + b * 10 * k, cy + R); g.fill(); } }
+      else if (lo === 'sonne') { g.beginPath(); g.arc(cx, cy, 7 * k, 0, 7); g.fill(); g.lineWidth = 3 * k; for (let b = 0; b < 12; b++) { const a = b * Math.PI / 6; g.beginPath(); g.moveTo(cx + Math.cos(a) * 10 * k, cy + Math.sin(a) * 10 * k); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.stroke(); } } else if (lo === 'krone') { g.beginPath(); g.moveTo(cx - R, cy + 10 * k); g.lineTo(cx - R, cy - 8 * k); g.lineTo(cx - R / 2, cy + 1 * k); g.lineTo(cx, cy - 13 * k); g.lineTo(cx + R / 2, cy + 1 * k); g.lineTo(cx + R, cy - 8 * k); g.lineTo(cx + R, cy + 10 * k); g.fill(); }
+      else if (lo === 'drei') { g.lineWidth = 4 * k; g.beginPath(); g.moveTo(cx - R, cy + 11 * k); g.lineTo(cx, cy - 12 * k); g.lineTo(cx + R, cy + 11 * k); g.stroke(); }
+      g.translate(x + lw, cy + 2 * k); g.scale(q, 1); g.fillText(t, 0, 0); g.restore(); try { g.letterSpacing = '0px'; } catch (e) {} g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(x0, 0, 2 * k, h); });
+    else for (let i = 0; i < n; i++) {
       const bg = TH.adCols[i % TH.adCols.length], txt = TH.ads[i % TH.ads.length];
       g.fillStyle = bg; g.fillRect(i * pw, 0, pw, h);
       const light = ['#ffffff', '#f2c200', '#d4af37'].includes(bg);
@@ -4179,11 +4188,18 @@ const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.45; }   // Flankenbeschriftung
 // Reifengummi (v3.10): matte, leicht raue Lauffläche mit Fahrspuren, glattere Flanke, staubiger Rand im Streiflicht – statt einer rein schwarzen Fläche
-function gummi(m) { m.onBeforeCompile = sh => { sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
-    sh.fragmentShader = 'varying vec3 vWp;\nfloat guH(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\n' + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-  { float gu = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03) * step(vColor.r, 0.03); float gr = length(vWp.yz), lf = smoothstep(0.325, 0.345, gr), fw = fwidth(vWp.x) * 220.0; vec2 gz = vec2(vWp.x * 220.0, atan(vWp.y, vWp.z) * 26.0);
-    float gn = mix(guH(floor(gz)) * 0.6 + guH(vec2(floor(gz.x * 0.35), 3.0)) * 0.4, 0.5, smoothstep(0.4, 1.2, fw)); diffuseColor.rgb *= 1.0 + gu * (lf * (0.75 * gn + 0.15) - 0.1); roughnessFactor = mix(roughnessFactor, mix(0.62, 0.92, lf), gu); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.9 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi1'; return m; }
+const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 } };   // v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
+function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
+    sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uGu; uniform float uGv; float guM = 0.0, guL = 0.0, guHo = 0.0;
+      float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.318, 0.345, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
+    vec2 ga = vec2(dot(dx, t), dot(dy, t)) * k, gR = vec2(dot(dx, vWp.yz), dot(dy, vWp.yz)) / gr; float wi = 1.0 + uGv * 6.0;
+    float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
+    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.021, 0.021, 0.022), vec3(0.046, 0.045, 0.045), guL);
+    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.6, 0.86, guL) - 0.3 * guHo; } }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+  if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.7 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi2'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -4415,7 +4431,8 @@ function cockNew(tp, k, bodyCol, base = tp.glossMat, bodyGeo = null, bodyMatte =
   const G = CK[k], S = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, hC1 = ckTab(G.hC, G.z1), yBk = G.fl - 0.06;
   const zs = []; for (let i = 0; i < 26; i++) zs.push(lerp(G.zB, G.z1 - G.rc, i / 26)); for (let i = 0; i <= 14; i++) zs.push(G.z1 - G.rc * Math.cos(i / 14 * Math.PI / 2)); const nTub = zs.length;
   zs.push(G.z1 + 0.0005); for (let i = 1; i <= 30; i++) zs.push(lerp(G.z1, G.zF, i / 30));
-  const SD = [0, 0.045, 0.09, 0.125, 0.14, 0.2, 0.35, 0.55, 0.72, 0.79, 0.81, 0.87, 0.94, 1], NA = 3, NBw = 4, NC = 2, ND = SD.length - 1,   /* SD: Punktreihen dicht an den beiden Kanten der Schulter */ NE = 3, NF = 2, cols = NA + NBw + NC + ND + NE + NF + 1, P = [], UV = [], I = [], ICb = [];
+  const SD = [0, 0.045, 0.09, 0.125, 0.14, 0.2, 0.35, 0.55, 0.72, 0.79, 0.81, 0.87, 0.94, 1], NA = 3, NBw = 4, NC = 2, NW = 4,   /* NW (v3.10): die steile Innenflanke der Schulter gehört zum Carbon – der von oben projizierte Lack zog sich dort zu senkrechten Schlieren */
+     ND = SD.length - 1,   /* SD: Punktreihen dicht an den beiden Kanten der Schulter */ NE = 3, NF = 2, cols = NA + NBw + NC + ND + NE + NF + 1, P = [], UV = [], I = [], ICb = [];
   for (const sd of [-1, 1]) { const base = P.length / 3;
     zs.forEach((z, r) => { const tub = r < nTub, u = z > G.z1 - G.rc ? clamp((z - (G.z1 - G.rc)) / G.rc, 0, 1) : 0, shr = 0.015 * S((z - G.zCut) / (G.zF - G.zCut - 0.04)), hw = ckTab(G.hw, z) + 0.006 - shr, hC = ckTab(G.hC, Math.max(z, G.z1)) - shr;
       const wo = tub ? Math.max(0.04, ckWo(G, z) * Math.pow(Math.max(0, 1 - u * u * u), 1 / 3)) : 0,   /* vorn rund mit kurzem geradem Stück (keine Spitze/Kerbe in der Mitte) */ yRim = G.yR + (hC1 - G.yR) * S(u), rise = lerp(0.065, hC1 - G.yR, S((z - 0.25) / (G.z1 - 0.25))) * (1 - S(u)), yB = tub ? yBk : lerp(yBk, G.yLo, S((z - G.z1) / 0.25));
@@ -4425,10 +4442,10 @@ function cockNew(tp, k, bodyCol, base = tp.glossMat, bodyGeo = null, bodyMatte =
         for (let j = 0; j < NBw; j++) { const t = j / NBw; push(lerp(wo + 0.03, wo, t), lerp(G.fl, yRim, t), true); }          // Innenwand
         for (let j = 0; j < NC; j++) push(wo + 0.022 * j / NC, yRim + 0.004 * j / NC); }                                // Carbon-Einfassung
       else { const n0 = NA + NBw + NC; for (let j = 0; j < n0; j++) { const x = 0.022 * j / n0; push(x, top(x)); } }      // vor der Öffnung: dieselben Punktreihen liegen auf dem Deck
-      for (let j = 0; j <= ND; j++) { const x = lerp(wo + 0.022, hw, SD[j]); push(x, top(x)); }                         // Schulter bzw. Deck bis zur Kante
+      for (let j = 0; j <= ND; j++) { const x = lerp(wo + 0.022, hw, SD[j]); push(x, top(x), tub && j <= NW); }                         // Schulter bzw. Deck bis zur Kante
       for (let j = 1; j <= NE; j++) push(hw, lerp(top(hw), yB, j / NE));                                               // Flanke
       for (let j = 1; j <= NF; j++) push(hw * (1 - j / NF), yB); });                                                    // Unterseite
-    for (let r = 0; r < zs.length - 1; r++) for (let j = 0; j < cols - 1; j++) { const a = base + r * cols + j, b2 = a + 1, d = a + cols, e = d + 1, carbon = j < NA + NBw + NC && (r < nTub - 1 || (r === nTub - 1 && j < NA + NBw)), T = carbon ? ICb : I; if (sd === 1) T.push(a, d, b2, b2, d, e); else T.push(a, b2, d, b2, e, d); }
+    for (let r = 0; r < zs.length - 1; r++) for (let j = 0; j < cols - 1; j++) { const a = base + r * cols + j, b2 = a + 1, d = a + cols, e = d + 1, carbon = j < NA + NBw + NC + NW && (r < nTub - 1 || (r === nTub - 1 && j < NA + NBw)), T = carbon ? ICb : I; if (sd === 1) T.push(a, d, b2, b2, d, e); else T.push(a, b2, d, b2, e, d); }
     { const r0 = base, rN = base + (zs.length - 1) * cols, c0 = P.length / 3; P.push(0, yBk + 0.2, zs[0], 0, ckTab(G.hC, G.zF) - 0.1, G.zF); UV.push(0, 0, 0, 0);   // Abschluss hinten und vorn (Fächer)
       for (let j = NA + NBw; j < cols - 1; j++) { if (sd === 1) I.push(c0, r0 + j + 1, r0 + j); else I.push(c0, r0 + j, r0 + j + 1); }
       for (let j = 0; j < cols - 1; j++) { if (sd === 1) I.push(c0 + 1, rN + j, rN + j + 1); else I.push(c0 + 1, rN + j + 1, rN + j); } } }
@@ -5415,11 +5432,11 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
   m.userData.U = U;
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     // Arme mit Skelett (Skinning): Knochen 0 Rumpf (fest), 1–3 Ober-/Unterarm/Hand rechts, 4–6 links. Die Matrizen rechnet kartArmsIK je Bild.
-    sh.vertexShader = `attribute float aReg; attribute float aRy; attribute vec3 aRest; attribute vec3 aRN; attribute vec4 aBi; attribute vec4 aBw; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN;
+    sh.vertexShader = `attribute float aReg; attribute float aRy; attribute vec3 aRest; attribute vec3 aRN; attribute vec4 aBi; attribute vec4 aBw; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN; varying vec3 vBP; varying vec3 vBN;
       uniform mat4 uBone[7];
       ` + sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 skM = uBone[int(aBi.x)] * aBw.x + uBone[int(aBi.y)] * aBw.y + uBone[int(aBi.z)] * aBw.z + uBone[int(aBi.w)] * aBw.w; objectNormal = normalize(mat3(skM) * objectNormal);')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (skM * vec4(transformed, 1.0)).xyz; vReg = aReg; vRy = aRy; vRest = aRest; vRN = aRN;');
-    sh.fragmentShader = `uniform vec3 uSuit, uAcc, uDark, uShoe, uPatch, uSec, uGlove; uniform float uStyle, uCut; uniform sampler2D uWeave, uArmT, uGlT; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN;
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed = (skM * vec4(transformed, 1.0)).xyz; vReg = aReg; vRy = aRy; vRest = aRest; vRN = aRN; vBP = position; vBN = normal;');
+    sh.fragmentShader = `uniform vec3 uSuit, uAcc, uDark, uShoe, uPatch, uSec, uGlove; uniform float uStyle, uCut; uniform sampler2D uWeave, uArmT, uGlT; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN; varying vec3 vBP; varying vec3 vBN;
       float gH = 0.0, gRough = 0.85, gMetal = 0.0, gSheen = 1.0, gBump = 1.0; vec3 gEm = vec3(0.0);
       float bnd(float x, float a, float b, float w) { return smoothstep(a - w, a, x) * (1.0 - smoothstep(b, b + w, x)); }
       float ln(float x, float a, float w) { return 1.0 - smoothstep(0.0, w, abs(x - a)); }
@@ -5439,6 +5456,9 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       // F1/F2-Ärmel: Stofftextur 1024² je 4 cm (256 Bildpunkte je cm statt 4,8 im Atlas), dreiseitig auf die Ruhe-Position; R Köper, G Melierung, B Flusen
       vec3 armStoff(vec3 p, vec3 n) { vec3 b = pow(abs(n), vec3(4.0)); b /= max(b.x + b.y + b.z, 1e-4); p *= 25.0;
         return texture2D(uArmT, p.yz).rgb * b.x + texture2D(uArmT, p.xz + 0.37).rgb * b.y + texture2D(uArmT, p.xy + 0.71).rgb * b.z; }
+      // Handschuh-Foto dreiseitig auf die Modellposition (Meter): überall gleich groß, nichts gestreckt; o = Spalte im Bild (Strick / Wildleder)
+      float gloT(vec2 q, float o) { return textureGrad(uGlT, vec2(o + fract(q.x) * 0.492, q.y), dFdx(q) * vec2(0.5, 1.0), dFdy(q) * vec2(0.5, 1.0)).r; }
+      float gloFoto(vec3 p, vec3 n, float o) { vec3 b = pow(abs(normalize(n)), vec3(5.0)); b /= max(b.x + b.y + b.z, 1e-4); return gloT(p.zy, o) * b.x + gloT(p.xz + 0.37, o) * b.y + gloT(p.xy + 0.71, o) * b.z; }
       vec3 bumpN(vec3 pos, vec3 n, vec2 d, float fd) { vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1) * fd;
         return normalize(abs(det) * n - sign(det) * (d.x * r1 + d.y * r2)); }
       ` + sh.fragmentShader
@@ -5461,11 +5481,11 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             float strap = has * smoothstep(0.024 - fwc, 0.024 + fwc, cw) * (1.0 - smoothstep(0.036 - fwc, 0.036 + fwc, cw));   // Klettband an der Stulpe
             float sm = has * (1.0 - smoothstep(0.0, 1.5 * fwg + 0.02, abs(gx - 0.38)));    // Naht an der Grenze Rücken/Grifffläche
             float sc = has * ((1.0 - smoothstep(0.0, 1.5 * fwc + 0.0012, abs(cw - 0.024))) + (1.0 - smoothstep(0.0, 1.5 * fwc + 0.0012, abs(cw - 0.036))));   // Kanten des Bands
-            vec2 gq = vMapUv * 9.0, gx1 = dFdx(gq), gy1 = dFdy(gq); vec2 hf = vec2(0.5, 1.0); float gk = textureGrad(uGlT, vec2(0.004 + fract(gq.x) * 0.492, gq.y), gx1 * hf, gy1 * hf).r, gl = textureGrad(uGlT, vec2(0.504 + fract(gq.x * 0.8) * 0.492, gq.y * 0.8), gx1 * hf, gy1 * hf).r, gr = mix(gk, gl, pad);   // Foto: Strick am Handrücken, Wildleder mit Noppen an den Griffflächen
+            float gr = mix(gloFoto(vBP * 20.0, vBN, 0.004), gloFoto(vBP * 22.0, vBN, 0.504), pad);   // Foto: Strick am Handrücken, Wildleder mit Noppen an den Griffflächen
             c = mix(uGlove, mix(vec3(0.075), uGlove * 0.25, 0.35), pad);                    // Rücken in Handschuhfarbe, Griffflächen dunkles Wildleder
             c = mix(c, mix(uGlove, gd, 0.55) * 0.85, strap);   /* Klettband schmal (1,2 cm) und halb in Handschuhfarbe – vorher 2,6 cm in dunkler Anzugfarbe: wirkte am Handgelenk wie ein schwarzer Klotz */ c *= 1.0 - 0.35 * clamp(sm + sc, 0.0, 1.0);
-            diffuseColor.rgb = vec3(0.86 + 0.9 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
-            gH = (gr - 0.5) * 0.9 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
+            diffuseColor.rgb = vec3(0.84 + 0.6 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
+            gH = (gr - 0.5) * 0.22 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
         else if (shoe) { c = uShoe; gRough = 0.38; gSheen = 0.0; gBump = 0.15;
           c = mix(c, uAcc, bnd(p.y, 0.052, 0.062, 0.001)); if (p.y < 0.006) { c = vec3(0.07); gRough = 0.8; } }
         else {
@@ -5518,7 +5538,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
           float mo = 0.5, tw = 0.5; if (uStyle > 0.5 && !hiA) { float f1 = 1.0 - smoothstep(0.006, 0.016, fw), f2 = 1.0 - smoothstep(0.0015, 0.005, fw), f3 = 1.0 - smoothstep(0.00035, 0.0009, fw);
             mo = 0.5 + (vn(p * 110.0) - 0.5) * f1 * 0.55 + (vn(p * vec3(420.0, 160.0, 420.0) + 7.3) - 0.5) * f2 * 0.45;
             tw = 0.5 + 0.5 * sin((p.x + p.y * 0.7 + p.z) * 4500.0 + vn(p * 300.0) * 3.0) * f3; }
-          if (hiA) { vec3 at = armStoff(p, n) - 0.5;   // Köpergrat als Relief, Melierung und Flusen als Farbe – Mipmaps blenden das Gewebe mit der Entfernung sauber aus
+          if (hiA) { vec3 at = armStoff(vBP, normalize(vBN)) - 0.5;   // Köpergrat als Relief, Melierung und Flusen als Farbe – Mipmaps blenden das Gewebe mit der Entfernung sauber aus
             gH = at.r * 1.4 + at.g * 0.35 + at.b * 0.3 - clamp(seam, 0.0, 1.0) * 0.9;
             c *= 1.0 - 0.45 * clamp(seam, 0.0, 1.0); c *= 1.0 + 0.5 * at.g + 0.22 * at.r + 0.3 * at.b; }
           else { gH = mix(wv, rib, clamp(knit, 0.0, 1.0)) * (uStyle > 0.5 ? 0.35 : 0.6) * mix(0.15, 1.0, wvFade) - clamp(seam, 0.0, 1.0) * 0.9;
@@ -5533,7 +5553,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; }'); };   /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
-  m.customProgramCacheKey = () => 'kartFahrer12';
+  m.customProgramCacheKey = () => 'kartFahrer13';
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
@@ -7116,7 +7136,7 @@ function vStrip(off, y0, y1, mat, opt = {}) {
     for (let i = 0; i < N; i++) if (!mk(i)) { k0 = i; break; }
     if (k0 < 0) { for (let i = 0; i < N; i++) { uA[i] = i * DS / vs; uB[i] = (i + 1) * DS / vs; } }
     else { let rc = 0, t = 1; while (t <= N) { if (!mk((k0 + t) % N)) { t++; continue; } const t0 = t; while (t <= N && mk((k0 + t) % N)) t++; const len = t - t0, n = Math.max(1, Math.round(len * DS / pw)), off = (rc * 3) % 8;
-        for (let q = 0; q < len; q++) { const idx = (k0 + t0 + q) % N; uA[idx] = (off + q / len * n) / 8; uB[idx] = (off + (q + 1) / len * n) / 8; } rc++; } }
+        for (let q = 0; q < len; q++) { const idx = (k0 + t0 + q) % N, p = Math.min(n - 1, Math.floor(q * n / len)), d = (off + Math.floor(p / 4)) % 8;   /* je Marke vier gleiche Tafeln hintereinander */ uA[idx] = (d + clamp(q / len * n - p, 0, 1)) / 8; uB[idx] = (d + clamp((q + 1) / len * n - p, 0, 1)) / 8; } rc++; } }
   }
   for (let i = 0; i < N; i++) {
     if (opt.mask && !opt.mask(i)) continue;
@@ -7509,6 +7529,9 @@ function buildTrack(key) { BID++;
     for (const [GR, GO] of [[GRL, GOL], [GRR, GOR]]) { const t2 = filt(GO, 3, 'max'), t3 = filt(GR, 2, 'max'); for (let i = 0; i < N; i++) { GO[i] = t2[i]; GR[i] = t3[i] > 0.5 ? 1 : 0; } }
   }
   const adMask = new Uint8Array(N); for (let i = 0; i < N; i++) adMask[i] = !TH.plainWalls && Math.abs(KS[i]) < 1 / 700 && (!TRK.nos || i * DS < 450 || i * DS > L - 450 || (i * DS % 2600) < 90) ? 1 : 0;
+  // Tafeln sind genau 4 Abschnitte lang und beginnen an einem Zaunpfosten (jeder 2. Abschnitt); Werbung wie in der Formel 1 blockweise (Start/Ziel und Anbremszonen), dazwischen blanke Leitplanke
+  for (let b = 0; b < N; b += 4) { let ok = b + 4 <= N; for (let k = b; k < b + 4 && ok; k++) ok = !!adMask[k]; const sm = Math.min(b * DS, L - b * DS), gr = Math.floor(b / 48), h = Math.abs(Math.sin(gr * 12.9898 + 4.1) * 43758.5453) % 1; let brems = false; for (let k = 20; k < 60 && !brems; k += 8) brems = Math.abs(KS[(b + k) % N]) > 1 / 160;
+    if (ok && sm > 330 && !brems && h > .3) ok = false; for (let k = b; k < Math.min(N, b + 4); k++) adMask[k] = ok ? 1 : 0; }
   const inTunMC = i => !!(TRK.mc && TRK.mc.tun) && i * DS > TRK.mc.tun[0] * L - 15 && i * DS < TRK.mc.tun[1] * L + 15;   /* Monaco-Tunnel: keine Fangzäune, keine Randsteine */
 const inChicMC = i => !!MC_CHIC && (i - MC_CHIC[0] + N) % N <= (MC_CHIC[1] - MC_CHIC[0] + N) % N;   /* Monaco: Nouvelle Chicane */
 const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos || i * DS < 320 || i * DS > L - 320 || (Math.abs(i * DS - TRK.nos.hotel) < 220 && TRK.nos[s < 0 ? 'fl' : 'fr'].charCodeAt(MJ[i]) === 49));   // Nordschleife: Fangzäune nur an Start/Ziel und am Hotel (wie in echt)
@@ -7785,7 +7808,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     }
     // Zaunpfosten
     if (S.gfx !== 'low') {
-      const posts = []; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += 2) { if ((NOWALL[i] & (s < 0 ? 1 : 2)) || !fenceAt(i, s)) continue; const p = trackAt(i * DS, s * W[i]); { const [, mj] = spiNear(p.x, p.z), lt = (p.x - PX[mj]) * RX[mj] + (p.z - PZ[mj]) * RZ[mj]; if (Math.abs(lt) < wallAt(mj, lt >= 0 ? 1 : -1) - 0.5) continue; } posts.push([p.x, p.z]); }   /* kein Pfosten, der in der Auslaufzone eines anderen Abschnitts steht */
+      const posts = []; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += 2) { if ((NOWALL[i] & (s < 0 ? 1 : 2)) || !fenceAt(i, s)) continue; const p = trackAt(i * DS, s * (W[i] + (ACG.zaun ? .11 : 0))); { const [, mj] = spiNear(p.x, p.z), lt = (p.x - PX[mj]) * RX[mj] + (p.z - PZ[mj]) * RZ[mj]; if (Math.abs(lt) < wallAt(mj, lt >= 0 ? 1 : -1) - 0.5) continue; } posts.push([p.x, p.z]); }   /* kein Pfosten, der in der Auslaufzone eines anderen Abschnitts steht */
       const ip = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, TH.wallH + 3.3, 0.09).translate(0, (TH.wallH + 3.3) / 2, 0), lam(ACG.zaun ? { color: 0x8d959c, metalness: .55, roughness: .5 } : { color: 0x3a4048 }), posts.length);
       posts.forEach(([x, z], k) => { m4.makeTranslation(x, 0, z); ip.setMatrixAt(k, m4); }); trackGroup.add(ip);
     }
@@ -12950,7 +12973,7 @@ const SW = (() => {
   const spec = [], V = THREE.Vector3;
   const HP = [[0, 0.1], [0.085, 0.1]], qb = (a, c, b, n = 8) => { for (let k = 1; k <= n; k++) { const t = k / n, u = 1 - t; HP.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]); } };
   HP.push([0.1, 0.1]); qb([0.1, 0.1], [0.124, 0.1], [0.124, 0.078]);   // runde obere Ecke direkt in die Schlitzkante (das Ohr bildet der Griffbogen, keine Plattenecke über dem Schlitz)
-  HP.push([0.122, 0.055]); HP.push([0.118, -0.04]); qb([0.118, -0.04], [0.116, -0.085], [0.085, -0.1]); HP.push([0.04, -0.108], [0, -0.108]);   // Schlitzkante, Kinn
+  HP.push([0.122, 0.055]); HP.push([0.119, -0.04]); HP.push([0.12, -0.068]); qb([0.12, -0.068], [0.119, -0.1], [0.09, -0.105]); HP.push([0.04, -0.108], [0, -0.108]);   // Schlitzkante, Kinn
   const OUT = HP.concat(HP.slice(1, -1).reverse().map(([x, y]) => [-x, y]));   // Umriss ohne Fase (Fase 6 mm kommt außen dazu)
   const sh = new THREE.Shape(OUT.map(([x, y]) => new THREE.Vector2(x, y)));
   const body = new THREE.ExtrudeGeometry(sh, { depth: 0.026, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 10 });
@@ -12989,10 +13012,18 @@ const SW = (() => {
     box(0.164, 0.087, 0.006, 0, 0.0335, 0.0345, blk);   // Display-Rahmen
     box(0.15, 0.013, 0.005, 0, 0.0885, 0.034, blk);   // Fassung der LED-Schaltleiste
     if (foto) {   // Tasten, Drehknöpfe und Rändelräder als erhabene Teile genau an ihrer Stelle im Foto; Farbe und Struktur kommen aus dem Foto (Projektion von vorn)
-      const kn = (px, py, r, h, r2 = r * .93) => { const x = (px * 5.3125 - 1357) / 4700, q = py * 5.3125, y = 0.0335 - (q - 364) / (q < 364 ? 4317 : 5634), seg = r > .012 ? 28 : 18;
-        carb.push(new THREE.LatheGeometry([[r * 1.18, 0], [r * 1.18, h * .3], [r, h * .34], [r2, h * .9], [r2 * .86, h], [0, h]].map(v => new THREE.Vector2(...v)), seg).rotateX(Math.PI / 2).translate(x, y, 0.032)); spec.push({ t: 'cyl', x, y, z0: 0.032, z1: 0.032 + h, r: r * 1.18 }); };
-      for (const [x, y] of [[205, 165], [252, 163], [300, 163]]) kn(x, y, .0185, .017);
-      for (const [x, y, r] of [[125, 45, .0095], [145, 63, .0095], [154, 104, .0095], [366, 61, .0095], [386, 43, .0095], [352, 105, .0095], [155, 174, .008], [184, 200, .0088], [219, 205, .008], [255, 208, .0088], [289, 206, .008], [325, 200, .0088], [348, 175, .008]]) kn(x, y, r, .009);
+      // je Knopf: Rasterpunkt im Foto, dann Versatz und Radius von Sockelring und Kappe (am Foto vermessen). Jeder Eckpunkt bekommt seinen Fotopunkt direkt – Kappe und Ring haben im Foto leicht andere Mitten (Perspektive)
+      const kn = (px, py, q, [rx, ry, Ro], [cx, cy, Rc], h1, h, rk = null) => { const X = px * 5.3125, Y = py * 5.3125, A = [X + (rx - 125) / q, Y + (ry - 125) / q], B = [X + (cx - 125) / q, Y + (cy - 125) / q], ro = Ro / q, rc = Rc / q, M = 1 / 4850,
+          x = (A[0] - 1357) / 4700, y = 0.0335 - (A[1] - 364) / (A[1] < 364 ? 4317 : 5634), seg = rk ? 40 : 28, P = [], Nn = [], U = [], R = Math.min(ro * M, 0.0215), r2 = (rk ? rk[2] / q : rc) * M, K = rk ? [X + (rk[0] - 125) / q, Y + (rk[1] - 125) / q] : B, kr = rk ? rk[2] / q : rc;
+        const pr = [[R, 0, A, ro * .97], [R, h1 * .7, A, ro * .95], [R * .95, h1, A, ro * .9], [r2 * 1.04, h1, K, kr * 1.1], [r2, h1 * .9, K, kr * (rk ? .99 : .95)], [r2 * .97, h - .0012, rk ? B : B, rk ? rc * 1.02 : rc * .93], [r2 * .9, h, B, rc * .9], [0, h, B, 0]];
+        for (let b = 0; b < pr.length - 1; b++) { const [r0, z0, C0, p0] = pr[b], [r1, z1, C1, p1] = pr[b + 1], l = Math.hypot(r1 - r0, z1 - z0) || 1, nr = (z1 - z0) / l, nz = (r0 - r1) / l;
+          for (let k = 0; k < seg; k++) { const v = (a, rr, z, C, pp) => { const c = Math.cos(a), sn = Math.sin(a); P.push(x + rr * c, y + rr * sn, .032 + z); Nn.push(nr * c, nr * sn, nz); U.push((C[0] + pp * c) / 2720, 1 - (C[1] - pp * sn) / 3072); }, a = k / seg * Math.PI * 2, e = (k + 1) / seg * Math.PI * 2;
+            v(a, r0, z0, C0, p0); v(e, r0, z0, C0, p0); v(e, r1, z1, C1, p1); v(a, r0, z0, C0, p0); v(e, r1, z1, C1, p1); v(a, r1, z1, C1, p1); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.userData.foto = true; carb.push(g); spec.push({ t: 'cyl', x, y, z0: 0.032, z1: 0.032 + h, r: R }); };
+      const qB = 250 / 260, qK = 250 / 150;
+      kn(205, 165, qB, [127, 118, 100], [117, 113, 68], .003, .016, [121, 116, 80]); kn(252, 163, qB, [139, 141, 110], [138, 129, 71], .003, .016, [138, 133, 82]); kn(300, 163, qB, [142, 130, 101], [144, 126, 69], .003, .016, [144, 129, 80]);
+      for (const [a, b, c, d] of [[125, 45, [117, 147, 99], [110, 135, 61]], [145, 63, [125, 118, 97], [119, 107, 64]], [154, 104, [138, 132, 97], [131, 126, 63]], [366, 61, [114, 133, 98], [119, 127, 66]], [386, 43, [135, 160, 99], [138, 157, 66]], [352, 105, [137, 126, 100], [140, 120, 63]]]) kn(a, b, qK, c, d, .0045, .0095);
+      for (const [a, b, c, d, h] of [[155, 174, [147, 126, 101], [140, 125, 64], .0036], [184, 200, [123, 127, 105], [117, 123, 66], .0075], [219, 205, [129, 116, 101], [120, 116, 74], .0036], [255, 208, [120, 128, 104], [119, 125, 68], .0075], [289, 206, [130, 108, 101], [126, 108, 74], .0036], [325, 200, [122, 129, 105], [125, 125, 68], .0075], [348, 175, [152, 116, 103], [158, 115, 64], .0036]]) kn(a, b, qK, c, d, .0045, h);
     } else {
     box(0.012, 0.004, 0.003, 0, 0.1015, 0.033, col(0xffd400));   // Mittenmarkierung (12 Uhr)
     const btn = (x, y, c, r = 0.0075) => { cyl(r + 0.0026, 0.006, x, y, 0.0345, alu, 16); cyl(r, 0.01, x, y, 0.039, col(c), 16, r * 0.9); };
@@ -13011,10 +13042,10 @@ const SW = (() => {
     }
     mk(mergeParts(P), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .25 }), 61);
   }
-  { const L = carb.map(g => g.index ? g.toNonIndexed() : g), n = L.reduce((a, g) => a + g.attributes.position.count, 0), Pp = new Float32Array(n * 3), Nn = new Float32Array(n * 3), Uu = new Float32Array(n * 2); let o = 0;
-    for (const g of L) { Pp.set(g.attributes.position.array, o * 3); Nn.set(g.attributes.normal.array, o * 3); Uu.set(g.attributes.uv.array, o * 2); o += g.attributes.position.count; }
-    if (foto) { for (let i = 0; i < n; i++) { const y = Pp[i * 3 + 1]; Uu[i * 2] = (1357 + Pp[i * 3] * 4700) / 2720; Uu[i * 2 + 1] = 1 - (364 - (y - 0.0335) * (y > 0.0335 ? 4317 : 5634)) / 1536; }
-      const t = cropTex(ACG.lenkrad, 0, 0, 1360, 768); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; Object.assign(bodyMat, { map: t, normalMap: null, roughness: .5, metalness: .15, emissiveMap: t, emissiveIntensity: .3 }); bodyMat.color.set(1.5, 1.5, 1.5); bodyMat.emissive.setHex(0xffffff); }
+  { const L = carb.map(g => { const e = g.index ? g.toNonIndexed() : g; e.userData.foto = g.userData.foto; return e; }), isF = [], n = L.reduce((a, g) => a + g.attributes.position.count, 0), Pp = new Float32Array(n * 3), Nn = new Float32Array(n * 3), Uu = new Float32Array(n * 2); let o = 0;
+    for (const g of L) { Pp.set(g.attributes.position.array, o * 3); Nn.set(g.attributes.normal.array, o * 3); Uu.set(g.attributes.uv.array, o * 2); if (g.userData.foto) isF.push([o, o + g.attributes.position.count]); o += g.attributes.position.count; }
+    if (foto) { for (let i = 0; i < n; i++) { if (isF.some(([a, b]) => i >= a && i < b)) continue; const y = Pp[i * 3 + 1]; Uu[i * 2] = (1357 + Pp[i * 3] * 4700) / 2720; Uu[i * 2 + 1] = .5 - (364 - (y - 0.0335) * (y > 0.0335 ? 4317 : 5634)) / 3072; }
+      const t = cropTex(ACG.lenkrad, 0, 0, 1360, 1536); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; Object.assign(bodyMat, { map: t, normalMap: null, roughness: .5, metalness: .15, emissiveMap: t, emissiveIntensity: .3 }); bodyMat.color.set(1.5, 1.5, 1.5); bodyMat.emissive.setHex(0xffffff); }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(Pp, 3)); mg.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(Uu, 2));
     mk(mg, bodyMat, 60); }   // Mittelteil und Griffe: ein Netz, ein Carbon-Material
   const sc = document.createElement('canvas'); sc.width = 640; sc.height = 320; sc.getContext('2d', { willReadFrequently: true });   /* Leistung (v2.64): CPU-Leinwand. Eine GPU-Leinwand musste der Browser bei jedem Hochladen in WebGL erst von der Grafikkarte zurücklesen und darauf warten – im Cockpit und in der TV-Kamera ~25 ms Hänger alle 0,1 s (gemessen), das Ruckeln dort */ const tex = new THREE.CanvasTexture(sc); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;   /* keine Mipmaps: sie wurden bei jeder Aktualisierung des Displays neu berechnet */
