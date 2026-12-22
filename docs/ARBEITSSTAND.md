@@ -7,7 +7,10 @@
 - Trockenes Gras in Weltkoordinaten statt eingebrannter Flecken (`TH.dryGrass` = Anteil 0–1), kein Karomuster mehr.
 - Laub und Kiefern: `tools/baum/feiner.py` setzt aus den eigenen Aufnahmen feinere Büschel zusammen (Originale: Commit vor „Laub und Kiefern“).
 - Yas-Hotel: Luftbild (`python tools/gelaende/luftbild.py yas 60 215 160 19`, in Spielkoordinaten eingepasst) zeigt einen T-förmigen Grundriss: Hafenflügel 144 m quer zur Strecke, Hauptbau westlich. Komplett danach neu gebaut (Tabellen `HA_`, `HB_` = Hüllen, `UA`, `UB`, `US` = Baukörper und Sockel, `OEF` = ovale Dachöffnungen mit Pool, `marinaP` = echte Kaikante). Bilder prüfen (naht.js: e0–e9, e8 = von oben), dann Kritiker. Fotos: Scratchpad/kritik_foto_yas. Offen: Bootsstege, Wasser zu glatt.
-- `luftbild.py` für ALLE Wahrzeichen nutzen: zeigt Fehler im Grundriss, die auf Fotos nicht auffallen.
+- Yas-Hotel Kritiker Runde 2 (20:33): durchgefallen mit 3 A-Funden (Hüllen durchdrangen sich, Brückenenden, kantige Lichtknoten), alle behoben; Runde 3 mit neuen Bildern (naht.js e0–e10) noch nötig.
+- Tribünenabgleich: `bash <Scratchpad>/grund.sh PORT strecken...` schreibt die Tribünen aus dem Spiel (qc/grundrisse.js), `luftbild.py <strecke>` zeichnet sie über das Luftbild. Geprüft: yas (stimmt), rbr (4 erfundene entfernt), spa (neu nach Luftbild, erfundene weg). Offen: monza hun bcn zan. `STAND_KARTE`-Einträge: [x, z, Winkel, Länge, Tiefe, Art] (Art 1 = offen, 2 = rotes Dach); Strecken in `nurK` bekommen keine automatischen Tribünen mehr.
+- Kritiker für Las Vegas (Bilder krit_vegas) und Nürburgring (krit_nos) laufen seit 20:32.
+- `luftbild.py` für ALLE Wahrzeichen nutzen: zeigt Fehler im Grundriss, die auf Fotos nicht auffallen (die drei Bots wissen Bescheid).
 - Monaco: ferne Berge mit Fels/Macchia aus Fototexturen (`bergHook` auf `mcMountains`) fertig. Offen: Felsblock vor der Rascasse grob gekachelt.
 - ElevenLabs: nimmt nur mit Aussetzern an. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden wurden abgelehnt. Immer erst EIN Bild versuchen (Texte: `tools/texturen/bestellungen.json`).
 - ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
