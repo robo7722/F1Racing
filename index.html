@@ -6379,6 +6379,8 @@ function yachtModel() {
   hi.userData.lod = [[lo, 170], [null, 1400]];   // nah: Modell, ab 170 m drei Quader, ab 1,4 km ausgeblendet
   return { geo: hi, mat: new THREE.MeshStandardMaterial({ map: atlas, roughness: .38, metalness: .1, envMapIntensity: 0.9 }) };
 }
+// Glasfront für zimmerGlas(): uv in Metern entlang der Wand und über der Unterkante y0 (u beginnt bei s, damit Nachbarstücke nicht gleich aussehen)
+function glasUV(g, y0, s = 0) { if (g.index) g = g.toNonIndexed(); g.computeVertexNormals(); const P = g.attributes.position, n = g.attributes.normal, U = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { U[i * 2] = (P.getX(i) * n.getZ(i) - P.getZ(i) * n.getX(i) + s + 400) / 18; U[i * 2 + 1] = (P.getY(i) - y0 + 7.4) / 14.4; } g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); return g; }
 function trackPrism(sA, sB, sd, oA0, oA1, oB0, oB1, h, y0 = 0) {
   const A0 = trackAt(sA, sd * oA0), A1 = trackAt(sA, sd * oA1), B0 = trackAt(sB, sd * oB0), B1 = trackAt(sB, sd * oB1), cx = (A0.x + A1.x + B0.x + B1.x) / 4, cz = (A0.z + A1.z + B0.z + B1.z) / 4;
   const P = [[A0, y0], [A1, y0], [B1, y0], [B0, y0], [A0, y0 + h], [A1, y0 + h], [B1, y0 + h], [B0, y0 + h]].map(([t, y]) => [t.x - cx, y, t.z - cz]), F = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]], pa = [], uv = [];
@@ -10563,16 +10565,14 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       excl.push([o.cx, o.cz, Math.max(len, dep) / 2 + 6]); { const dd = Math.hypot(fx - PX[jn], fz - PZ[jn]); for (let t = 0; t <= dd; t += 6) for (const q of [-len / 3, 0, len / 3]) excl.push([fx - ax * t - az * q, fz - az * t + ax * q, len / 3 + 4]); } };
     for (const st of B.stands) osmStand(st);
     // --- Boxengebäude: über den Garagen ein verglastes Hospitality-Geschoss mit weißem Flachdach (Abschnitte wie die Garagen der Automatik) ---
-    if (pitOK) { const gT = canvasTex(512, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8fb3cc'); gr.addColorStop(.5, '#2c4256'); gr.addColorStop(1, '#1a2733'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-        g.fillStyle = '#e8ecef'; for (let x = 0; x < w; x += w / 10) g.fillRect(x, 0, 5, h); g.fillRect(0, 0, w, 8); g.fillRect(0, h * .55, w, 4); g.fillStyle = 'rgba(255,240,210,.35)'; for (let k = 0; k < 6; k++) g.fillRect(Math.random() * w, h * .6, 30, h * .3); });
-      gT.userData.own = true; const glassM = new THREE.MeshStandardMaterial({ map: gT, roughness: .15, metalness: .5, envMapIntensity: 1.3 }), slabM = lam({ color: 0xf4f6f7 });
+    if (pitOK) { const glassM = zimmerGlas({ breit: 5, hoch: 2.6, licht: .5 }), slabM = lam({ color: 0xf4f6f7 });
       for (let s = -290; s <= 150; s += 30) {
         const p = trackAt(s, 0), w = wallAt(p.i, pitSide), q = trackAt(s, pitSide * (w + 18));
         { let kmax = 0; for (let ds = -15; ds <= 15; ds += 3) kmax = Math.max(kmax, Math.abs(KS[Math.floor(modL(s + ds) / DS) % N])); if (kmax > 1 / (w + 60)) continue; }
         if (!footprintFree(q.x, q.z, q.h, -7, 7, 30, 0.5)) continue;
         const wA = wallAt(Math.floor(modL(s - 15) / DS) % N, pitSide), wB = wallAt(Math.floor(modL(s + 15) / DS) % N, pitSide);
         const up = trackPrism(s - 15, s + 15, pitSide, wA + 13, wA + 25, wB + 13, wB + 25, 5.2, 9); if (!convexPoly(up.poly)) continue;
-        const m1 = new THREE.Mesh(up.g, glassM); m1.position.set(up.cx, 0, up.cz); m1.castShadow = true; trackGroup.add(asMerge(m1));
+        const m1 = new THREE.Mesh(glasUV(up.g, 9, s), glassM); m1.position.set(up.cx, 0, up.cz); m1.castShadow = true; trackGroup.add(asMerge(m1));
         const rf = trackPrism(s - 15, s + 15, pitSide, wA + 8.5, wA + 27, wB + 8.5, wB + 27, 0.7, 14.2); const m2 = new THREE.Mesh(rf.g, slabM); m2.position.set(rf.cx, 0, rf.cz); m2.castShadow = true; trackGroup.add(asMerge(m2)); } }
     // --- Kontrollturm (Rennleitung, VIP- und Panoramasaal, Dachterrasse mit Blick auf Kurve 1) am Ende der Boxen, Seite Kurve 1 ---
     { const s0 = 185, p = trackAt(s0, 0), w = wallAt(p.i, pitSide); let off = w + 26, q = trackAt(s0, pitSide * off); for (let t = 0; t < 12 && !footprintFree(q.x, q.z, q.h, -10, 10, 20, 2); t++) { off += 4; q = trackAt(s0, pitSide * off); }
@@ -10683,13 +10683,12 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const fs = new THREE.Mesh(new THREE.PlaneGeometry(len + 2, 1.6), lam({ map: ft })); fs.position.set(-5.8, Hh + 1.0, 0); fs.rotation.y = -Math.PI / 2; grp.add(fs);
       excl.push([o.cx, o.cz, Math.max(len, dep) / 2 + 6]); { const dd = Math.hypot(fx - PX[jn], fz - PZ[jn]); for (let t = 0; t <= dd; t += 6) for (const q of [-len / 3, 0, len / 3]) excl.push([fx - ax * t - az * q, fz - az * t + ax * q, len / 3 + 4]); } }
     // --- Boxengebäude: Obergeschoss mit Glasfront und Flachdach über den Garagen; Kontrollturm mit verglaster Rennleitung an der Boxeneinfahrt ---
-    if (pitOK) { const gT = canvasTex(512, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#a0bccf'); gr.addColorStop(.5, '#34495a'); gr.addColorStop(1, '#1e2a34'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#eceff1'; for (let x = 0; x < w; x += w / 12) g.fillRect(x, 0, 4, h); g.fillRect(0, 0, w, 10); });
-      gT.userData.own = true; const glassM = new THREE.MeshStandardMaterial({ map: gT, roughness: .15, metalness: .5, envMapIntensity: 1.3 });
+    if (pitOK) { const glassM = zimmerGlas({ breit: 5, hoch: 4.6, licht: .5 });
       for (let s = -290; s <= 150; s += 30) { const p = trackAt(s, 0), w = wallAt(p.i, pitSide), q = trackAt(s, pitSide * (w + 18));
         { let kmax = 0; for (let ds = -15; ds <= 15; ds += 3) kmax = Math.max(kmax, Math.abs(KS[Math.floor(modL(s + ds) / DS) % N])); if (kmax > 1 / (w + 60)) continue; }
         if (!footprintFree(q.x, q.z, q.h, -7, 7, 30, 0.5)) continue;
         const wA = wallAt(Math.floor(modL(s - 15) / DS) % N, pitSide), wB = wallAt(Math.floor(modL(s + 15) / DS) % N, pitSide), up = trackPrism(s - 15, s + 15, pitSide, wA + 13, wA + 25, wB + 13, wB + 25, 4.6, 9); if (!convexPoly(up.poly)) continue;
-        const m1 = new THREE.Mesh(up.g, glassM); m1.position.set(up.cx, 0, up.cz); m1.castShadow = true; trackGroup.add(asMerge(m1));
+        const m1 = new THREE.Mesh(glasUV(up.g, 9, s), glassM); m1.position.set(up.cx, 0, up.cz); m1.castShadow = true; trackGroup.add(asMerge(m1));
         const rf = trackPrism(s - 15, s + 15, pitSide, wA + 9, wA + 26.5, wB + 9, wB + 26.5, 0.6, 13.6); const m2 = new THREE.Mesh(rf.g, slabM); m2.position.set(rf.cx, 0, rf.cz); m2.castShadow = true; trackGroup.add(asMerge(m2)); } }
     { const s0 = -320, p = trackAt(s0, 0), w = wallAt(p.i, pitSide); let off = w + 24, q = trackAt(s0, pitSide * off); for (let t = 0; t < 14 && !footprintFree(q.x, q.z, q.h, -9, 9, 18, 2); t++) { off += 4; q = trackAt(s0, pitSide * off); }
       if (footprintFree(q.x, q.z, q.h, -9, 9, 18, 2)) { const g = new THREE.Group(); g.position.set(q.x, 0, q.z); g.rotation.y = q.h; g.userData.merge = true; trackGroup.add(g);
