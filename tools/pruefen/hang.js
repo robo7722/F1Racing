@@ -1,1 +1,1 @@
-const ev = window.__stkEval, KEY = window.__K; ev(`window.__noWarm=true; S.sound=false; S.music=false; S.gfx='low'; 1`); await window.__build(KEY); return ev(`JSON.stringify([window.__standKetten || 0, window.__standHang || 0])`);
+const ev = window.__stkEval, KEY = window.__K; ev(`window.__noWarm=true; S.sound=false; S.music=false; S.gfx='low'; 1`); await window.__build(KEY); return ev(`JSON.stringify([window.__standKetten || 0, window.__standHang || 0, window.__bandenStufe || 0])`);
