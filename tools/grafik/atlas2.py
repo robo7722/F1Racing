@@ -58,3 +58,16 @@ t = ld('stoff'); out = []
 for c, k in [(t[20:1000, 20:1000], 1.5), (t[330:800, 1060:1530], 1.2)]:
     g = c.mean(-1); m = blurx(blurx(g, 60, 1), 60, 0); g = wrap(wrap(128 + (g / m - 1) * 128 * k, 70), 70, 0); out.append(rs(g, 512, 512))
 sv(np.concatenate(out, 1), 'handschuh', 86)
+# --- Boxen: 8 Garagenöffnungen (4×2 à 512), nur das Innere, Rahmen baut das Spiel als Geometrie ---
+g = ld('garage'); out = np.zeros((1024, 2048, 3), np.float32)
+for i, (x0, x1, y0, y1) in enumerate([(20, 318, 48, 324), (360, 658, 48, 324), (704, 998, 54, 324), (1044, 1341, 64, 324), (22, 316, 436, 707), (362, 654, 450, 697), (706, 998, 441, 701), (1046, 1338, 446, 711)]):
+    out[i // 4 * 512:i // 4 * 512 + 512, i % 4 * 512:i % 4 * 512 + 512] = rs(g[y0 * 2:y1 * 2, x0 * 2:x1 * 2], 512, 512)
+sv(out, 'garage', 84)
+# --- Metall und Planen, 4 × 512 nebeneinander: Trapezblech 3 m, Zeltplane 6 m, Lkw-Wand 3 m, Paneele 5 m; Lichtverlauf herausgerechnet, kachelbar ---
+m = ld('metall'); out = []
+for (y0, y1, x0, x1), r, hell in [((20, 1000, 20, 1000), 200, 176), ((540, 1000, 1220, 1820), 160, 222), ((1090, 1960, 40, 1000), 220, 226), ((1272, 1792, 1118, 1958), 40, 205)]:
+    c = m[y0:y1, x0:x1]; f = blurx(blurx(c.mean(-1), min(r, (x1 - x0) // 3), 1), min(r, (y1 - y0) // 3), 0)[..., None]; g = c.mean(-1, keepdims=True); c = (g * .8 + c * .2) / np.maximum(f, 1) * hell
+    b = (y1 - y0) // 9; out.append(rs(wrap(wrap(c, b), b, 0), 512, 512))
+sv(np.concatenate(out, 1), 'metall', 86)
+# --- Hochhausfassaden, 4 × 1024 als 2048×2048: Glas, Betonraster, Loggien, Bronze ---
+h = ld('hochhaus'); n = h.shape[0] // 2; sv(np.concatenate([np.concatenate([rs(h[a * n + 6:a * n + n - 6, b * n + 6:b * n + n - 6], 1024, 1024) for b in (0, 1)], 1) for a in (0, 1)]), 'turm', 84)

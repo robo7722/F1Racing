@@ -3648,7 +3648,7 @@ const ACG = {};
       for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace; ACG.grass = { d, n }; }),
     ...['LeafSet004', 'LeafSet019', 'Foliage001'].map(k => Promise.all([img(`textures/acg_${k}_Color.jpg`), img(`textures/acg_${k}_Opacity.jpg`)]).then(([c, o]) => { if (c && o) ACG[k] = cut(c, o); })),
     pair('baum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.baum = r; }), pair('palme', 1024).then(r => { ACG.palme = r; }),
-    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
+    img('textures/haus_material.jpg').then(r => { ACG.haus = r; }), ...['wolken_a', 'wolken_b', 'bande', 'bande_n', 'lack', 'lenkrad', 'garage', 'metall', 'turm'].map(k => img(`textures/${k}.jpg`).then(r => { ACG[k] = r; })), pair('gras', 1024).then(r => { ACG.gras = r; }), pair('zaun', 1024).then(r => { ACG.zaun = r; }), img('textures/haus_fenster.jpg').then(r => { ACG.fenster = r; }), img('textures/haus_laden.jpg').then(r => { ACG.laden = r; }), pair('publikum', S.gfx === 'low' ? 1024 : 2048).then(r => { ACG.publikum = r; }),
   ]);
 }
 // einzelne Teile aus den Atlanten (Raster: Blätter 3×2, Nadelzweige 3 Reihen, Halme 9 Spalten)
@@ -3688,6 +3688,11 @@ const cropTex = (im, x, y, w, h, o = {}) => { const t = canvasTex(o.w || w, o.h 
 const rawTex = ([d, w, h]) => { const o = new Uint8Array(d.length), q = w * 4; for (let y = 0; y < h; y++) o.set(d.subarray((h - 1 - y) * q, (h - y) * q), y * q); const t = new THREE.DataTexture(o, w, h, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = maxAniso; t.needsUpdate = true; return t; };
 if (ACG.bande && ACG.bande_n) { const B = (i, o) => cropTex(ACG.bande, 0, i * 256, 1024, 256, o), BN = i => cropTex(ACG.bande_n, 0, i * 256, 1024, 256, { lin: true });   // Banden aus Fotos: 4 m × 1 m je Kachel
   TEX.armcoP = B(0); TEX.armcoN = BN(0); TEX.concrete = B(1); TEX.concreteW = BN(1); TEX.tyreWall = B(2); TEX.tyreWallN = BN(2); TEX.tread = B(4); TEX.treadN = BN(4); TEX.bannerN = BN(3); }
+if (ACG.metall) ['trapez', 'plane', 'lkw', 'paneel'].forEach((k, i) => { TEX[k] = cropTex(ACG.metall, i * 512, 0, 512, 512); });
+if (ACG.garage) { TEX.box = cropTex(ACG.garage, 0, 0, 2048, 1024); TEX.moni = cropTex(ACG.garage, 1536 + 84, 172, 344, 80);   // Boxen von innen (8 Bilder), Bildschirme für den Kommandostand
+  const keys = Object.keys(TEAMS); TEX.boxSign = canvasTex(2048, 1024, (g, W, H) => { keys.slice(0, 16).forEach((k, i) => { const T = TEAMS[k], x = (i & 1) * 1024, y = (i >> 1) * 128, hell = T.body === 0xf0f0f0 || T.body === 0xc3c9ce || T.body === 0xa3a8ad; g.fillStyle = hex(uiCol(T)); g.fillRect(x, y, 1024, 128);
+      g.fillStyle = hell ? '#15171b' : '#f6f7f8'; g.font = 'italic 900 74px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T.name.toUpperCase(), x + 512, y + 66, 940); });
+    if (ACG.metall) { g.globalCompositeOperation = 'multiply'; for (let x = 0; x < 2048; x += 512) for (let y = 0; y < 1024; y += 128) g.drawImage(ACG.metall, 1024, 40, 512, 110, x, y, 512, 128); g.globalCompositeOperation = 'source-over'; } }); }
 if (ACG.lack) TEX.paint = cropTex(ACG.lack, 0, 0, 512, 512);
 if (ACG.zaun) { TEX.fence = rawTex(ACG.zaun); TEX.fence.repeat.set(1, 2); }
 if (ACG.grass) { TEX.grassP = ACG.grass.d; TEX.grassN = ACG.grass.n; _dryG = null; }
@@ -6555,6 +6560,30 @@ function chunkStrips(root, segLen = 900) {
   }
 }
 // einzelnes, unbewegtes Netz für mergeGroups vormerken: Hülle steht an seiner Stelle (richtige Kachel, gleiche Höhenanpassung wie das Netz allein)
+// Boxenfront mit echter Tiefe: zurückliegende Garagen (Foto), Pfeiler, Teamschild, Vordach, Fensterband. Mitte unten im Ursprung, +z zur Boxengasse. L: Länge, k: laufende Nummer (Teams)
+function boxMats() { const nacht = TH.night || TH.asph === 'yas', w = { color: nacht ? 0xc4c8cc : 0xe6e8ea, roughness: .55, map: TEX.paneel || null };
+  return { innen: lam({ map: TEX.box, emissiveMap: TEX.box, emissive: 0xffffff, emissiveIntensity: nacht ? .75 : .38 }), wand: lam(w), schild: lam({ map: TEX.boxSign, emissiveMap: TEX.boxSign, emissive: 0xffffff, emissiveIntensity: nacht ? .55 : .06 }), dunkel: lam({ color: 0x23272d, roughness: .6 }),
+    glas: new THREE.MeshStandardMaterial({ map: ACG.turm ? (TEX.turmBand = TEX.turmBand || cropTex(ACG.turm, 0, 0, 1024, 170)) : null, color: 0xffffff, roughness: .18, metalness: .35, envMapIntensity: 1.2 }), moni: new THREE.MeshBasicMaterial({ map: TEX.moni || null, color: nacht ? 0xffffff : 0xc8c8c8 }) }; }
+function geoSink() { const P = [], Nn = [], U = []; const q = (a, b, c, d, n, uv) => { for (const i of [0, 1, 2, 0, 2, 3]) { const v = [a, b, c, d][i]; P.push(...v); Nn.push(...n); U.push(...uv[i]); } };
+  return { q, box(x0, x1, y0, y1, z0, z1, t = 5, seiten = 'XxYyZz') { const u = (a, b, c, d) => [[a / t, b / t], [c / t, b / t], [c / t, d / t], [a / t, d / t]];
+      if (seiten.includes('Z')) q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], u(x0, y0, x1, y1)); if (seiten.includes('z')) q([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1], u(x0, y0, x1, y1));
+      if (seiten.includes('X')) q([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], u(z0, y0, z1, y1)); if (seiten.includes('x')) q([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], u(z0, y0, z1, y1));
+      if (seiten.includes('Y')) q([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0], u(x0, z0, x1, z1)); if (seiten.includes('y')) q([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [0, -1, 0], u(x0, z0, x1, z1)); },
+    mesh(m, g, cast) { if (!P.length) return; const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); o.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); const e = new THREE.Mesh(o, m); e.castShadow = !!cast; e.receiveShadow = true; e.userData.clipSkip = true; g.add(e); } }; }
+function boxFront(L, k, M, hoch = 7.6) { const g = new THREE.Group(), n = Math.max(3, Math.round(L / 15) * 3), b = L / n, x0 = -L / 2, nT = Object.keys(TEAMS).length, I = geoSink(), W = geoSink(), Sg = geoSink(), G = geoSink(), D = geoSink(), t = 0.85, reihe = [0, 1, 3, 4, 2, 7, 3, 1, 6, 0, 5];
+  for (let i = 0; i < n; i++) { const a = x0 + i * b + .22, e = a + b - .44, c = reihe[(k * n + i) % reihe.length], u = (c % 4) / 4 + .002, v = c < 4 ? .502 : .002; I.q([a, 0, .03], [e, 0, .03], [e, 4.15, .03], [a, 4.15, .03], [0, 0, 1], [[u, v], [u + .246, v], [u + .246, v + .496], [u, v + .496]]); }
+  for (let i = 0; i <= n; i++) { const x = x0 + i * b, h = i % 3 ? .22 : .34; W.box(Math.max(x0, x - h), Math.min(-x0, x + h), 0, 4.15, 0, t, 5, 'XxZ'); D.box(Math.max(x0, x - h - .015), Math.min(-x0, x + h + .015), 0, .28, 0, t + .02, 5, 'XxZY'); }
+  W.box(x0, -x0, 4.15, 4.4, 0, t, 5, 'yZ'); for (let i = 0; i < n / 3; i++) { const a = x0 + i * 3 * b + .12, e = a + 3 * b - .24, q = (k * n / 3 + i) % nT, u = (q & 1) / 2, v = 1 - ((q >> 1) + 1) / 8; Sg.q([a, 4.4, t + .06], [e, 4.4, t + .06], [e, 5.75, t + .06], [a, 5.75, t + .06], [0, 0, 1], [[u + .002, v + .003], [u + .498, v + .003], [u + .498, v + .122], [u + .002, v + .122]]); }
+  W.box(x0, -x0, 4.4, 5.75, 0, t, 5, 'Z'); W.box(x0, -x0, 5.75, 5.95, 0, t + 1.3, 5, 'XxYyZ');
+  if (hoch > 7) { W.box(x0, -x0, 5.95, 6.2, 0, .5, 5, 'YZ'); G.q([x0, 6.2, .3], [-x0, 6.2, .3], [-x0, hoch - .25, .3], [x0, hoch - .25, .3], [0, 0, 1], [[0, .02], [L / 9, .02], [L / 9, .98], [0, .98]]); W.box(x0, -x0, hoch - .25, hoch, 0, .55, 5, 'XxyYZ'); for (let i = 0; i <= n; i++) { const x = x0 + i * b; W.box(Math.max(x0, x - .12), Math.min(-x0, x + .12), 6.2, hoch - .25, .3, .48, 5, 'XxZ'); } }
+  I.mesh(M.innen, g); W.mesh(M.wand, g, true); Sg.mesh(M.schild, g); G.mesh(M.glas, g); D.mesh(M.dunkel, g); return g; }
+// Kommandostand an der Boxenmauer: Podest, Bildschirmwand zur Strecke, Hocker, Dach auf Stützen (Länge 7 m entlang z)
+function boxStand(M) { const g = new THREE.Group(), W = geoSink(), D = geoSink(), B = geoSink(); W.box(-1.2, 1.2, 0, .35, -3.5, 3.5, 5, 'XxYZz'); W.box(-1.5, 1.5, 2.72, 2.92, -3.8, 3.8, 5);
+  for (const s of [-1, 1]) { const x = s * .12; D.box(Math.min(x, s * .2), Math.max(x, s * .2), 1.25, 2.15, -3.2, 3.2, 5); const f = s * .21, uv = [[0, .02], [2, .02], [2, .98], [0, .98]]; if (s > 0) B.q([f, 1.3, 3.15], [f, 1.3, -3.15], [f, 2.1, -3.15], [f, 2.1, 3.15], [1, 0, 0], uv); else B.q([f, 1.3, -3.15], [f, 1.3, 3.15], [f, 2.1, 3.15], [f, 2.1, -3.15], [-1, 0, 0], uv);
+    D.box(Math.min(s * .2, s * .62), Math.max(s * .2, s * .62), 1.12, 1.2, -3.2, 3.2, 5); for (let k = 0; k < 5; k++) { const z = -2.6 + k * 1.3; D.box(s * .95 - .2, s * .95 + .2, .92, 1.0, z - .2, z + .2, 5); D.box(s * .95 - .04, s * .95 + .04, .35, .92, z - .04, z + .04, 5, 'XxZz'); } }
+  for (const z of [-3.4, 3.3]) for (const x of [-.05]) W.box(x, x + .12, .35, 2.72, z, z + .12, 5, 'XxZz');
+  W.mesh(M.wand, g, true); D.mesh(M.dunkel, g); B.mesh(M.moni, g); return g; }
+function setMerge(g, x, z, h) { g.position.set(x, 0, z); g.rotation.y = h; g.userData.merge = true; g.userData.span = true; trackGroup.add(g); return g; }
 function asMerge(m) { const g = new THREE.Group(); g.position.set(m.position.x, 0, m.position.z); m.position.x = m.position.z = 0; g.add(m); g.userData.merge = true; g.userData.span = true; return g; }
 // statische Gruppen (Tribünen, Gebäude, Brücken, Tafeln) je Material und 350-m-Kachel zu einem Mesh verschmelzen -> viel weniger Zeichenaufrufe
 // Kennung eines Materials aus seinen Eigenschaften: zwei Materialien mit gleicher Kennung sehen gleich aus und dürfen zu einem Netz zusammengefasst werden.
@@ -7831,7 +7860,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     const W = pitSide > 0 ? WR : WL;
     hStrip(i => pitSide * (W[i] + 0.2), i => pitSide * (W[i] + 11), .015, .015, lam({ map: TEX.runoff, ...po(-1) }), { mask: inPit, uScale: 12, vScale: 12 });
     hStrip(i => pitSide * (W[i] + 5.4), i => pitSide * (W[i] + 5.6), .02, .02, white, { mask: inPit });
-    const bMat = lam({ color: 0xeef1f4 }); let gk = 0; const pitP = [];
+    const bMat = lam({ color: 0xeef1f4 }); let gk = 0, boxM = null; const pitP = [];
     const nT = Object.keys(TEAMS).length, garM = lam({ map: TEX.garages }), standM = lam({ color: 0x2b3138 }), standRM = lam({ color: 0xf2f2f2 }), pitRoofM = new THREE.MeshStandardMaterial({ color: 0xf6f8fa, roughness: .35, metalness: .3 });   /* gemeinsame Materialien: alle Abschnitte einer Kachel werden zu einem Netz */
     for (let s = -290; s <= 150 && !TRK.ref && !TRK.wing; s += 30) {
       /*@bhr:x3{*/
@@ -7845,9 +7874,10 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const b = new THREE.Mesh(pz.g, bMat); b.position.set(pz.cx, 0, pz.cz); b.castShadow = b.receiveShadow = true; trackGroup.add(asMerge(b));
       const f = trackAt(s, pitSide * (w + 10.95)), fg = new THREE.PlaneGeometry(30.5, 7.6), fu = fg.attributes.uv, u0 = ((gk++ * 2) % nT) / nT;   // Ausschnitt der Garagentextur direkt in die UVs (statt eigener Textur-Kopie je Abschnitt)
       for (let k = 0; k < fu.count; k++) fu.setX(k, fu.getX(k) * 2 / nT + u0);
+      if (TEX.box) { boxM = boxM || boxMats(); setMerge(boxFront(30, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } else {
       const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp));
       const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), standM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
-      const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), standRM); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr));
+      const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), standRM); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr)); }
       if (TH.poles) { const r = new THREE.Mesh(new THREE.BoxGeometry(26, 0.6, 29.6), pitRoofM); r.position.set(q.x, 10.6 + (gk % 2) * 0.05, q.z); r.rotation.y = q.h; r.rotateZ(-pitSide * 0.12); r.castShadow = true; trackGroup.add(asMerge(r)); }
       excl.push([q.x, q.z, 26]);
     }
@@ -7861,7 +7891,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const [ux, uz] = refFacing(bx.c[0], bx.c[1], bx.a), rot = Math.atan2(-uz, ux), grp = new THREE.Group(); grp.position.set(bx.c[0], 0, bx.c[1]); grp.rotation.y = rot; grp.userData.merge = true; trackGroup.add(grp);
       const body = new THREE.Mesh(new THREE.BoxGeometry(bx.w, bx.h, bx.l), facadeMat({ wall: '#e9edf0', frame: '#f4f6f8', balcony: '#f4f6f8', glass: '#3e5568', glassTop: '#9fb6c8', litP: .06, emiI: .3, roof: '#9a9fa5', seed: 21, bays: 16, floors: 24, bayM: 3.6, floorM: 4.2 })); body.position.y = bx.h / 2; body.castShadow = body.receiveShadow = true; grp.add(body);
       const nT = Object.keys(TEAMS).length, gt = TEX.garages.clone(); gt.needsUpdate = true; gt.repeat.set(bx.l / 34, 1); gt.userData.own = true;
-      const fp = new THREE.Mesh(new THREE.PlaneGeometry(bx.l, 7.6), lam({ map: gt })); fp.position.set(-bx.w / 2 - 0.05, 3.8, 0); fp.rotation.y = -Math.PI / 2; grp.add(fp);
+      if (TEX.box) { const M = boxMats(), n = Math.max(1, Math.round(bx.l / 30)); for (let k = 0; k < n; k++) { const b = boxFront(bx.l / n, k, M); b.position.set(-bx.w / 2 - .02, 0, (k + .5 - n / 2) * bx.l / n); b.rotation.y = -Math.PI / 2; grp.add(b); } } else {
+      const fp = new THREE.Mesh(new THREE.PlaneGeometry(bx.l, 7.6), lam({ map: gt })); fp.position.set(-bx.w / 2 - 0.05, 3.8, 0); fp.rotation.y = -Math.PI / 2; grp.add(fp); }
       const glass = new THREE.Mesh(new THREE.BoxGeometry(0.3, bx.h - 8.2, bx.l - 2), new THREE.MeshStandardMaterial({ color: 0x29323c, roughness: .08, metalness: .6, envMapIntensity: 1.4 })); glass.position.set(-bx.w / 2, 8 + (bx.h - 8.2) / 2, 0); grp.add(glass);
       const roof = new THREE.Mesh(new THREE.BoxGeometry(bx.w + 4, 0.6, bx.l + 2), new THREE.MeshStandardMaterial({ color: 0x6e757c, roughness: .5, metalness: .25 })); roof.position.set(-1.5, bx.h + 0.3, 0); roof.castShadow = true; grp.add(roof);
       void nT; excl.push([bx.c[0], bx.c[1], bx.l / 2 + 10]);
@@ -9664,7 +9695,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         for (let k = 0; k < 8; k++) { const x = k * 64 + 12; g.fillStyle = night ? '#e4d3b4' : '#2c3a46'; g.fillRect(x, h * .14, 40, h * .26); g.beginPath(); g.arc(x + 20, h * .14, 20, Math.PI, 0); g.fill();
           g.fillStyle = night ? '#ffe2b0' : '#33424e'; g.fillRect(x - 6, h * .58, 52, h * .3); } }); facT.userData.own = true;
       const facM = lam({ map: facT, emissiveMap: night ? facT : null, emissive: new THREE.Color(night ? 0x453c2c : 0) }), garM = lam({ map: TEX.garages }), roofM = lam({ color: 0xbdb3a0 });
-      const pwM = lam({ color: 0x2b3138 }), pwR = lam({ color: 0xf2f2f2 }), tents = []; let gk = 0;
+      const pwM = lam({ color: 0x2b3138 }), pwR = lam({ color: 0xf2f2f2 }), tents = []; let gk = 0, boxM = null;
       for (let s = sA + 12.5; s <= sB - 12.4; s += 25) { const w0 = wallAt(Math.floor(modL(s - 12.5) / DS) % N, pitSide), w1 = wallAt(Math.floor(modL(s + 12.5) / DS) % N, pitSide);
         const pzA = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 11, w0 + 39, w1 + 11, w1 + 39, 7.8), pzB = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 13, w0 + 39, w1 + 13, w1 + 39, 9, 7.8);
         const okA = [[0, 0]].every(() => pzA.poly.every(([x, z]) => trackFree(x, z, 0.3))); if (!okA) continue;
@@ -9673,8 +9704,9 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         const b = new THREE.Mesh(pzB.g, facM); b.position.set(pzB.cx, 0, pzB.cz); b.castShadow = true; trackGroup.add(asMerge(b));
         const w = wallAt(Math.floor(modL(s) / DS) % N, pitSide), f = trackAt(s, pitSide * (w + 10.95)), fg = new THREE.PlaneGeometry(25.2, 7.6), fu = fg.attributes.uv, u0 = ((gk++ * 2) % nT) / nT;
         for (let k = 0; k < fu.count; k++) fu.setX(k, fu.getX(k) * 2 / nT + u0);
-        const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp));
-        if (s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), pwM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
+        if (TEX.box) { boxM = boxM || boxMats(); setMerge(boxFront(25, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); if (s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } }
+        else { const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp)); }
+        if (!TEX.box && s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), pwM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
           const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), pwR); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr)); }
         const tp = trackAt(s, pitSide * (w + 28)); tents.push(tentGeo(9, 6.5, tp.x, 16.8, tp.z, 4));
         excl.push([tp.x, tp.z, 20]); }
@@ -10968,7 +11000,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         for (let k = 0; k < 4; k++) { const x = k * 128 + 6; g.fillStyle = night ? '#d6e6fa' : '#27323c'; g.fillRect(x, h * .12, 116, h * .3); g.fillStyle = '#e8eaed'; for (let m = 0; m < 5; m++) g.fillRect(x + m * 29, h * .12, 3, h * .3);
           g.fillStyle = night ? '#9fb8d6' : '#33414d'; g.fillRect(x, h * .58, 116, h * .3); g.fillStyle = '#d9dbde'; g.fillRect(x - 3, h * .5, 5, h * .5); } }); facT.userData.own = true;
       const facM = lam({ map: facT, emissiveMap: night ? facT : null, emissive: new THREE.Color(night ? 0x5a6068 : 0) }), garM = lam({ map: TEX.garages }), roofM = lam({ color: 0xcfd2d6 });
-      const pwM = lam({ color: 0x2b3138 }), pwR = lam({ color: 0xf2f2f2 }), blocks = []; let gk = 0;
+      const pwM = lam({ color: 0x2b3138 }), pwR = lam({ color: 0xf2f2f2 }), blocks = []; let gk = 0, boxM = null;
       for (let s = sA + 12.5; s <= sB - 12.4; s += 25) { const w0 = wallAt(Math.floor(modL(s - 12.5) / DS) % N, pitSide), w1 = wallAt(Math.floor(modL(s + 12.5) / DS) % N, pitSide);
         const pzA = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 11, w0 + 39, w1 + 11, w1 + 39, 7.8), pzB = trackPrism(s - 12.5, s + 12.5, pitSide, w0 + 13, w0 + 39, w1 + 13, w1 + 39, 9, 7.8);
         if (!pzA.poly.every(([x, z]) => trackFree(x, z, 0.3))) continue;
@@ -10977,8 +11009,9 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         const b = new THREE.Mesh(pzB.g, facM); b.position.set(pzB.cx, 0, pzB.cz); b.castShadow = true; trackGroup.add(asMerge(b));
         const w = wallAt(Math.floor(modL(s) / DS) % N, pitSide), f = trackAt(s, pitSide * (w + 10.95)), fg = new THREE.PlaneGeometry(25.2, 7.6), fu = fg.attributes.uv, u0 = ((gk++ * 2) % nT) / nT;
         for (let k = 0; k < fu.count; k++) fu.setX(k, fu.getX(k) * 2 / nT + u0);
-        const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp));
-        if (s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), pwM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
+        if (TEX.box) { boxM = boxM || boxMats(); setMerge(boxFront(25, gk - 1, boxM), f.x, f.z, f.h + pitSide * Math.PI / 2); if (s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)); setMerge(boxStand(boxM), pw.x, pw.z, pw.h); } }
+        else { const fp = new THREE.Mesh(fg, garM); fp.userData.clipSkip = true; fp.position.set(f.x, 3.8, f.z); fp.rotation.y = f.h + pitSide * Math.PI / 2; trackGroup.add(asMerge(fp)); }
+        if (!TEX.box && s > -300 && s < 160) { const pw = trackAt(s + 8, pitSide * (w + 1.6)), st = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 7), pwM); st.position.set(pw.x, 1.3, pw.z); st.rotation.y = pw.h; trackGroup.add(asMerge(st));
           const sr = new THREE.Mesh(new THREE.BoxGeometry(3, 0.25, 7.6), pwR); sr.position.set(pw.x, 2.75, pw.z); sr.rotation.y = pw.h; trackGroup.add(asMerge(sr)); }
         if (gk % 4 === 0) { const tp = trackAt(s, pitSide * (w + 44)); if (trackFree(tp.x, tp.z, 8)) { const g = new THREE.BoxGeometry(18, 15, 18); g.rotateY(tp.h); g.translate(tp.x, 7.5, tp.z); blocks.push(g); excl.push([tp.x, tp.z, 14]); } } }
       if (blocks.length) { const m = new THREE.Mesh(mergeG(blocks), concM); m.castShadow = true; trackGroup.add(asMerge(m)); }
