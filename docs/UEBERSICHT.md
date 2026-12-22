@@ -33,6 +33,36 @@ Stand: 22.12.2026, 21:55 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Nürburgring | 🔧 Laserscan-Gelände | ⬜ | – | – | – | ⬜ | Bot D |
 | Las Vegas | ⬜ | OSM der Bots | – | ✅ wz_vegas, wz_nacht | 🔧 (eingesetzt) | High Roller ✅ | Bot E, Sphere bleibt |
 
+## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
+| Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
+|---|---|---|---|---|---|---|---|
+| Spa | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Barcelona | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Spielberg | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Monaco | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Singapur | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Baku | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Bahrain | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Jeddah | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Katar | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Miami | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Austin | ❌ (Tribüne ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Mexiko | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Madrid | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Silverstone | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Shanghai | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Montréal | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Suzuka | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Melbourne | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Interlagos | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Nürburgring | ❌ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Las Vegas | ❌ (High Roller ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| **Überall gleich** | Autos ⬜ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
+
 ## Je Thema
 **A. Umgebung und Wahrzeichen**
 - ✅ Stadtgenerator nahe der Strecke aus, echte Häuser aus der Karte (18 Strecken)
