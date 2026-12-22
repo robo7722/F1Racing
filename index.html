@@ -2415,9 +2415,10 @@ function wellen(m, h = 1) { const alt = m.onBeforeCompile, k0 = m.customProgramC
       { vec2 p = vWw.xz, g = vec2(0.0); float e = length(vWw - cameraPosition), a = 0.034, f = 0.42; vec2 d = vec2(0.8, 0.6), w = vec2(0.0); for (int i = 0; i < 7; i++) { float px = f * e * 0.0035, st = 1.0 - smoothstep(0.35, 1.1, px); float c = cos(dot(p + w, d) * f + uWz * sqrt(f) * 1.9 + float(i) * 1.7); g += d * c * a * st; w += d.yx * c * 0.5 / f; d = mat2(-0.37, 0.93, -0.93, -0.37) * d; f *= 1.55; a *= 0.86; }
         normal = normalize(normal + (viewMatrix * vec4(-g.x, 0.0, -g.y, 0.0)).xyz * ${h.toFixed(2)} * (0.35 + 0.65 * exp(-e * 0.004))); }`); };
   m.customProgramCacheKey = function () { return (k0 ? k0.call(this) : '') + '|welle' + h; }; return m; }
-function groundVar(m, k = 1, tr = 0) {   /* tr: Anteil trockener, strohiger Stellen (15–90 m groß, in Weltkoordinaten – in die Kachel gebrannt ergab es ein Karomuster) */
+function groundVar(m, k = 1, tr = 0, fl = null) {   /* tr: Anteil trockener, strohiger Stellen (15–90 m groß, in Weltkoordinaten – in die Kachel gebrannt ergab es ein Karomuster) */
   const prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+    if (fl) { sh.uniforms.uFm = { value: fl.maske }; sh.uniforms.uFs = { value: TEX.sand }; sh.uniforms.uFl = { value: new THREE.Vector4(fl.x0, fl.z0, fl.b, fl.h) }; }
     sh.vertexShader = `varying vec2 vGW;
 ` + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       { vec4 gwp = vec4( transformed, 1.0 );
@@ -2425,12 +2426,12 @@ function groundVar(m, k = 1, tr = 0) {   /* tr: Anteil trockener, strohiger Stel
         gwp = instanceMatrix * gwp;
       #endif
       vGW = ( modelMatrix * gwp ).xz; }`);
-    sh.fragmentShader = `varying vec2 vGW;
+    sh.fragmentShader = `${fl ? 'uniform sampler2D uFm, uFs; uniform vec4 uFl; ' : ''}varying vec2 vGW;
       float gvh( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
       float gvn( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( gvh( i ), gvh( i + vec2( 1.0, 0.0 ) ), f.x ), mix( gvh( i + vec2( 0.0, 1.0 ) ), gvh( i + vec2( 1.0, 1.0 ) ), f.x ), f.y ); }
       ` + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-      { float gv = gvn( vGW * 0.036 ) * 0.6 + gvn( vGW * 0.143 + 17.0 ) * 0.4;${tr ? ` { float gt = smoothstep( ${(0.72 - tr * 0.7).toFixed(2)}, ${(1.02 - tr * 0.7).toFixed(2)}, gvn( vGW * 0.011 + 3.0 ) * 0.5 + gvn( vGW * 0.047 + 9.0 ) * 0.3 + gvn( vGW * 0.31 ) * 0.2 ), gl = dot( diffuseColor.rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, gl * vec3( 1.42, 1.22, 0.80 ), gt * 0.85 ); }` : ''} diffuseColor.rgb *= mix( vec3( 1.0 ), mix( vec3( 0.74, 0.80, 0.62 ), vec3( 1.16, 1.12, 1.02 ), gv ), ${k.toFixed(2)} ); }`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|gvar' + k + 't' + tr; };
+      { float gv = gvn( vGW * 0.036 ) * 0.6 + gvn( vGW * 0.143 + 17.0 ) * 0.4;${tr ? ` { float gt = smoothstep( ${(0.72 - tr * 0.7).toFixed(2)}, ${(1.02 - tr * 0.7).toFixed(2)}, gvn( vGW * 0.011 + 3.0 ) * 0.5 + gvn( vGW * 0.047 + 9.0 ) * 0.3 + gvn( vGW * 0.31 ) * 0.2 ), gl = dot( diffuseColor.rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, gl * vec3( 1.42, 1.22, 0.80 ), gt * 0.85 ); }` : ''}${fl ? ` { vec2 fu = ( vGW - uFl.xy ) / uFl.zw; if ( fu.x > 0.0 && fu.x < 1.0 && fu.y > 0.0 && fu.y < 1.0 ) { vec2 fm = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rg; float fr = gvn( vGW * 0.21 ) * 0.5 + gvn( vGW * 0.9 ) * 0.3 + gvn( vGW * 0.05 ) * 0.2, sa = smoothstep( 0.42, 0.62, fm.r * 0.75 + fr * 0.5 - fm.g * 0.35 + smoothstep( 0.62, 0.8, gvn( vGW * 0.035 + 31.0 ) ) * 0.3 ), bu = smoothstep( 0.3, 0.7, fm.g * 0.8 + fr * 0.35 - 0.1 ) * ( 1.0 - sa ); diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 0.52, 0.56, 0.50 ), bu * 0.8 ); diffuseColor.rgb = mix( diffuseColor.rgb, texture2D( uFs, vGW / 5.0 ).rgb * vec3( 1.02, 0.98, 0.90 ), sa * 0.94 ); } }` : ''} diffuseColor.rgb *= mix( vec3( 1.0 ), mix( vec3( 0.74, 0.80, 0.62 ), vec3( 1.16, 1.12, 1.02 ), gv ), ${k.toFixed(2)} ); }`); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|gvar' + k + 't' + tr + (fl ? 'f' : ''); };
   return m;
 }
 function sheenMat(m, k = 0.34) {
@@ -6246,7 +6247,7 @@ rubberLine = function (mesh) { rubberLine0x(mesh); if (!mesh || !RL || !TRK || !
   for (let k = 0; k < P.count; k++) { const x = P.getX(k), z = P.getZ(k); if (!xcOn(x, z)) continue; const j = xcNear3(x, P.getY(k), z).j; A.array[k * 2] = (RL[j] + HW[j]) / (2 * HW[j]); A.array[k * 2 + 1] = HW[j]; } A.needsUpdate = true; };
 /*}@suz:x2*/
 let POCK = null, POCKETS = [];   // asphaltierte Notausgänge (Schikanen): Seiten-Bits je Streckenpunkt + Flächen zum Füllen
-let HOTEL_LAND = null, FERN = null, NAH = null; let pitSideDbg = 0, LOWER = 4, ROAD_WAIT = null, HOLES = 0, MC_CHIC = null, MC_DEM = null, MC_TERR = [], MC_PADS = null, BANDW = null, HORIZ = null, BANDS = [], MC_SEA = null, MC_ISL = null, MJ = null, SPI = null, PAVEZ = null, KERBL = null, KERBR = null, REFNW = null, WTL = null, WTR = null, GOL = null, GOR = null, HILLW = null, RISE = null, ELEV, SLOPE, FLAT = true, ELMEAN = 0, HG = null, HW, NOWALL, TRK, TH, N, L, DS, PX, PZ, TX, TZ, RX, RZ, KS, KP, KR, RL, profBot = null, WL, WR, GRL, GRR, PVBL = null, PVBR = null, KERB, profP, profAI, inSign = 1, poleSide = 1, hotelRoof = null;
+let HOTEL_LAND = null, FERN = null, NAH = null, FLA = null; let pitSideDbg = 0, LOWER = 4, ROAD_WAIT = null, HOLES = 0, MC_CHIC = null, MC_DEM = null, MC_TERR = [], MC_PADS = null, BANDW = null, HORIZ = null, BANDS = [], MC_SEA = null, MC_ISL = null, MJ = null, SPI = null, PAVEZ = null, KERBL = null, KERBR = null, REFNW = null, WTL = null, WTR = null, GOL = null, GOR = null, HILLW = null, RISE = null, ELEV, SLOPE, FLAT = true, ELMEAN = 0, HG = null, HW, NOWALL, TRK, TH, N, L, DS, PX, PZ, TX, TZ, RX, RZ, KS, KP, KR, RL, profBot = null, WL, WR, GRL, GRR, PVBL = null, PVBR = null, KERB, profP, profAI, inSign = 1, poleSide = 1, hotelRoof = null;
 const trackGroup = new THREE.Group(); scene.add(trackGroup);
 const wrapL = x => x - L * Math.round(x / L);
 const modL = x => ((x % L) + L) % L;
@@ -6492,12 +6493,22 @@ function sideW(t, x, z) { const j = t.j, lat = (x - PX[j]) * RX[j] + (z - PZ[j])
 function mcBase(x, z, fb) { const px = PX, pz = PZ, elev = ELEV, spi = SPI; const cx = Math.floor(x / 32), cz = Math.floor(z / 32); let ws = 0, hs = 0; for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { const L2 = spi.get((cx + a + 4096) * 8192 + cz + b + 4096); if (!L2) continue; for (const j of L2) { const dx = x - px[j], dz = z - pz[j], d2 = dx * dx + dz * dz + 4, w = 1 / (d2 * d2); ws += w; hs += w * elev[j]; } } return ws ? hs / ws : fb; }
 // Monaco: echtes Geländeraster (EU-DEM, 200 m) – Hang und Berge hinter der Stadt; einmal aus Base64 entpackt, Catmull-Rom-Interpolation (keine Knicke an den Rasterlinien)
 function mcDem() { if (!MC_DEM && typeof MC_DEMD !== 'undefined') { const b = atob(MC_DEMD.b64), A = new Float32Array(b.length / 2); for (let k = 0; k < A.length; k++) { const v = b.charCodeAt(2 * k) | (b.charCodeAt(2 * k + 1) << 8); A[k] = v > 32767 ? v - 65536 : v; } MC_DEM = { ...MC_DEMD, a: A }; } return MC_DEM; }
+// Flächen aus der Karte (OpenStreetMap, tools/gelaende/wasser.py): Teiche t, offener Sand s, Buschwerk b, Wald w. Der Boden bekommt eine Maske (rot = Sand, grün = Busch), Teiche liegen als Wasser in einer flachen Mulde
+function flaechenLaden(D) { if (!D || !NAH) return null; const F = { D, x0: NAH.x0, z0: NAH.z0, b: NAH.c * (NAH.w - 1), h: NAH.c * (NAH.h - 1) }, in_ = (P, x, z) => { let e = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) e = !e; return e; };
+  const mitBox = L => L.map(P => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const [x, z] of P) { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, z); d = Math.max(d, z); } return { P, a, b, c, d }; }), T = mitBox(D.t), B = mitBox([...D.b, ...D.w]), hit = (L, x, z, m = 0) => L.find(q => x > q.a - m && x < q.b + m && z > q.c - m && z < q.d + m && (m || in_(q.P, x, z)));
+  F.teiche = T; F.busch = (x, z) => !!hit(B, x, z); F.wasser = (x, z) => !!hit(T, x, z);
+  F.tiefe = (q, x, z) => { let m = 1e9; const P = q.P; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const ax = P[j][0], az = P[j][1], bx = P[i][0] - ax, bz = P[i][1] - az, t = clamp(((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz || 1), 0, 1); m = Math.min(m, Math.hypot(x - ax - bx * t, z - az - bz * t)); } return in_(P, x, z) ? m : -m; };
+  F.mulde = (x, z, h) => { for (const q of T) if (q.y !== undefined && x > q.a - 26 && x < q.b + 26 && z > q.c - 26 && z < q.d + 26) { const t = F.tiefe(q, x, z); if (t > -26) h = lerp(h, q.y - 1.6, sst01(clamp((t + 22) / 26, 0, 1))); } return h; };
+  F.maske = canvasTex(1024, 1024, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.filter = 'blur(2px)'; for (const [L, c] of [[D.s, '#f00'], [D.b, '#0c0'], [D.w, '#0f0']]) { g.fillStyle = c; for (const P of L) { g.beginPath(); P.forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo']((x - F.x0) / F.b * w, (z - F.z0) / F.h * h)); g.fill(); } } });
+  F.maske.colorSpace = THREE.NoColorSpace; F.maske.userData.own = true; return F; }
+const sst01 = t => t * t * (3 - 2 * t);
 // echtes Nahgelände (Raster in Spielkoordinaten, Dezimeter über Start/Ziel), weich interpoliert
 // Das Streckenprofil und das 25-m-Höhenmodell weichen stellenweise um etliche Meter ab (Bäume, Dämme, Einschnitte). Das Raster wird einmal je Strecke großräumig (rund 300 m) an die Fahrbahnhöhe
 // angeglichen – sonst entstünde direkt hinter der Leitplanke eine steile Wand
 function nahPassend() { const D = NAH; if (D.fuer === ELEV) return; D.fuer = ELEV; const roh = D.roh || (D.roh = D.d); D.d = roh; const T = []; let mx = 0; for (let i = 0; i < N; i += Math.max(1, Math.round(18 / DS))) { D.fuer = ELEV; const v = ELEV[i] - nahDem(PX[i], PZ[i]); T.push([PX[i], PZ[i], v]); mx = Math.max(mx, Math.abs(v)); }
-  const neu = new Float32Array(roh.length); for (let k = 0; k < D.h; k++) for (let i = 0; i < D.w; i++) { const x = D.x0 + i * D.c, z = D.z0 + k * D.c; let a = 0, b = 0, m = 1e12; for (const [tx, tz, v] of T) { const q = (tx - x) ** 2 + (tz - z) ** 2, w = 1 / ((q + 500) * (q + 500)); a += w * v; b += w; if (q < m) m = q; } neu[k * D.w + i] = roh[k * D.w + i] + 10 * a / b * Math.exp(-m / 78000); } D.d = neu; window.__nahAbw = +mx.toFixed(1); }
-function nahDem(x, z) { nahPassend(); const D = NAH, fx = clamp((x - D.x0) / D.c, 0, D.w - 1.001), fz = clamp((z - D.z0) / D.c, 0, D.h - 1.001), i = Math.floor(fx), k = Math.floor(fz), u0 = fx - i, v0 = fz - k, u = u0 * u0 * (3 - 2 * u0) * .5 + u0 * .5, v = v0 * v0 * (3 - 2 * v0) * .5 + v0 * .5, a = D.d, n = k * D.w + i; return ((a[n] * (1 - u) + a[n + 1] * u) * (1 - v) + (a[n + D.w] * (1 - u) + a[n + D.w + 1] * u) * v) / 10 + ELEV[0]; }
+  const neu = new Float32Array(roh.length); for (let k = 0; k < D.h; k++) for (let i = 0; i < D.w; i++) { const x = D.x0 + i * D.c, z = D.z0 + k * D.c; let a = 0, b = 0, m = 1e12; for (const [tx, tz, v] of T) { const q = (tx - x) ** 2 + (tz - z) ** 2, w = 1 / ((q + 500) * (q + 500)); a += w * v; b += w; if (q < m) m = q; } neu[k * D.w + i] = roh[k * D.w + i] + 10 * a / b * Math.exp(-m / 78000); } D.d = neu; if (FLA) for (const q of FLA.teiche) { delete q.y; } if (FLA) for (const q of FLA.teiche) { let m = 1e9; for (const [x, z] of q.P) m = Math.min(m, nahDemRoh(x, z)); q.y = m - .25; } window.__nahAbw = +mx.toFixed(1); }
+function nahDemRoh(x, z) { const F = FLA; FLA = null; const y = nahDem(x, z); FLA = F; return y; }
+function nahDem(x, z) { nahPassend(); const D = NAH, fx = clamp((x - D.x0) / D.c, 0, D.w - 1.001), fz = clamp((z - D.z0) / D.c, 0, D.h - 1.001), i = Math.floor(fx), k = Math.floor(fz), u0 = fx - i, v0 = fz - k, u = u0 * u0 * (3 - 2 * u0) * .5 + u0 * .5, v = v0 * v0 * (3 - 2 * v0) * .5 + v0 * .5, a = D.d, n = k * D.w + i; const y = ((a[n] * (1 - u) + a[n + 1] * u) * (1 - v) + (a[n + D.w] * (1 - u) + a[n + D.w + 1] * u) * v) / 10 + ELEV[0]; return FLA ? FLA.mulde(x, z, y) : y; }
 // Fernrelief: echte Berge und Täler bis rund 14 km. Entfernungen werden vor der Sichtgrenze gestaucht (Höhe im selben Verhältnis), die Silhouette bleibt dadurch wie in echt. Dunst nimmt mit der Entfernung zu
 function fernRelief() { const F = FERN, na = F.na, nr = F.r.length, SA = S.gfx === 'low' ? 192 : 384, SR = (nr - 1) * (S.gfx === 'low' ? 2 : 3) + 1, rm = Math.min(TH.camFar || 6000, 9500) * .9, y0 = ELMEAN + 4, P = [], C = [], U = [], I = [], fc = new THREE.Color(TH.fog), wald = new THREE.Color(0x24391f), feld = [0x6f7f42, 0x8a8a4e, 0x5e7a3a, 0x97925c].map(c => new THREE.Color(c)), fels = new THREE.Color(0x8b8880), t = new THREE.Color();
   const g = (a, q) => F.d[Math.min(nr - 1, q) * na + ((a % na) + na) % na], cr = (p, a, b, n, f) => a + .5 * f * (b - p + f * (2 * p - 5 * a + 4 * b - n + f * (3 * (a - b) + n - p))), H = (fa, fr) => { const i = Math.floor(fa), q = Math.min(nr - 2, Math.floor(fr)), u = fa - i, w = fr - q, z = k => cr(g(i - 1, k), g(i, k), g(i + 1, k), g(i + 2, k), u); return z(q) * (1 - w) + z(q + 1) * w; };
@@ -7335,7 +7346,7 @@ function vStrip(off, y0, y1, mat, opt = {}) {
 const RELIEF_F = RELIEF_S;
 const reliefHook = (f, k) => RELIEF_F + f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n  normal = reliefN(normal, -vViewPosition, dot(diffuseColor.rgb, vec3(0.33)), ${k.toFixed(4)});`);
 function reliefMat(m, k) { m.onBeforeCompile = sh => { sh.fragmentShader = reliefHook(sh.fragmentShader, k); }; m.customProgramCacheKey = () => 'rel' + k; return m; }
-const lam = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .9, ...o }); return o && o.map && o.map.userData.fol ? foliageMat(m) : o && o.map && o.map.userData.gv ? groundVar(m, o.map.userData.gv, TH && TH.dryGrass && TEX.grassP && o.map.image === TEX.grassP.image ? +TH.dryGrass : 0) : o && o.map === TEX.runoff ? sheenMat(m, TH && TH.night ? 0.1 : 0.28) : o && o.map && o.map.userData.rel && !o.normalMap ? reliefMat(m, o.map.userData.rel) : m; };
+const lam = (o) => { const m = new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, envMapIntensity: .9, ...o }); return o && o.map && o.map.userData.fol ? foliageMat(m) : o && o.map && o.map.userData.gv ? groundVar(m, o.map.userData.gv, TH && TH.dryGrass && TEX.grassP && o.map.image === TEX.grassP.image ? +TH.dryGrass : 0, FLA && TEX.grassP && o.map.image === TEX.grassP.image ? FLA : null) : o && o.map === TEX.runoff ? sheenMat(m, TH && TH.night ? 0.1 : 0.28) : o && o.map && o.map.userData.rel && !o.normalMap ? reliefMat(m, o.map.userData.rel) : m; };
 // Bodenschichten (Fahrbahn, Linien, Curbs, Auslauf) nach vorn ziehen: neigungsabhängiger Anteil (factor) nur noch ein Viertel – er wächst bei flachem Blick
 // enorm (Helmkamera 0,9 m hoch: voller Wert = bei 50 m rund 8 m Versatz) und malte Asphalt und Linien über den Unterboden der Autos davor. Ganz ohne ihn
 // verschwanden exakt auf Fahrbahnhöhe liegende Markierungen (Startplätze); der feste Anteil (units) gleicht den Rest aus.
@@ -7439,7 +7450,7 @@ function buildTrack(key) { BID++;
     if (o.geometry) o.geometry.dispose();
     if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.userData.own) m.map.dispose(); m.dispose(); });
   });
-  trackGroup.clear(); hotelRoof = null; HOTEL_LAND = null; { const k = Object.keys(TRACKS).find(q => TRACKS[q] === TRK), Q = ACG.relief || {}; FERN = Q.fern && Q.fern[k] || null; NAH = Q.nah && Q.nah[k] || null; } window.__standGroups = []; window.__raeumRechteck = [];
+  trackGroup.clear(); hotelRoof = null; HOTEL_LAND = null; { const k = Object.keys(TRACKS).find(q => TRACKS[q] === TRK), Q = ACG.relief || {}; FERN = Q.fern && Q.fern[k] || null; NAH = Q.nah && Q.nah[k] || null; FLA = flaechenLaden(Q.flaechen && Q.flaechen[k]); } window.__standGroups = []; window.__raeumRechteck = [];
 
   const curve = new THREE.CatmullRomCurve3(TRK.hd.pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'centripetal');
   { // Linie leicht glätten (Messpunkte haben kleine Dellen) und gleichmäßig neu abtasten
@@ -11738,6 +11749,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
     else ring(ext * 0.5 + 1300, 700, 0, 0, 8, 360, false);
   }
 
+  if (FLA) { const wm = wellen(new THREE.MeshStandardMaterial({ color: 0x2c3a34, roughness: .1, metalness: .25, envMapIntensity: 1.1 }), .45); nahDem(PX[0], PZ[0]); for (const q of FLA.teiche) { const w = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(offsetPoly(q.P, 2.5).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2).translate(0, q.y, 0), wm); w.userData.fixed = w.userData.noMerge = true; w.userData.clipSkip = true; w.receiveShadow = true; trackGroup.add(w); } }   // Dünenteiche
   // Bäume / Palmen
   {
     const ul = S.gfx === 'ultra' ? 1.4 : 1, nT = Math.round((TH.trees === 'forest' ? (hi ? 9000 : 3500) * (TH.treeMul ?? 1) : (hi ? 520 : 240)) * ul);
@@ -11751,7 +11763,8 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
       if (excl.some(e => (x - e[0]) ** 2 + (z - e[1]) ** 2 < e[2] * e[2]) || inMarina(x, z) || inBld(x, z)) continue;
       place.push([x, z, clamp(h / 12.5, 0.9, 2.3)]);
     }
-    while (!TRK.refFull && !TRK.refTrees && place.length < nT && tries < nT * 12) {
+    if (FLA) { const ziel = Math.round((hi ? 2600 : 1100) * ul); for (let q = 0; q < ziel * 14 && place.length < ziel; q++) { const x = FLA.x0 + Math.random() * FLA.b, z = FLA.z0 + Math.random() * FLA.h; if (!FLA.busch(x, z) || FLA.wasser(x, z)) continue; const [d, j] = nearestDist(x, z); if (d < Math.max(WL[j], WR[j]) + 5 || d > 900 && Math.random() < .5) continue; if (excl.some(e => (x - e[0]) ** 2 + (z - e[1]) ** 2 < e[2] * e[2]) || inMarina(x, z) || inBld(x, z)) continue; place.push([x, z]); } }   /* Dünen: Bewuchs nach der Karte statt gleichmäßig verstreut */
+    while (!FLA && !TRK.refFull && !TRK.refTrees && place.length < nT && tries < nT * 12) {
       tries++;
       const ext = TH.treeExt || (TH.trees === 'forest' ? 650 : 300); let x = minX - ext + Math.random() * (maxX - minX + 2 * ext), z = minZ - ext + Math.random() * (maxZ - minZ + 2 * ext);
       if (TH.trees === 'forest' && Math.random() < (TRK.nos ? 0.82 : 0.65)) { const ii = Math.floor(Math.random() * N), sd = Math.random() < .5 ? -1 : 1, q = trackAt(ii * DS, sd * (wallAt(ii, sd) + (TH.treeMinD || 6) + Math.pow(Math.random(), 1.6) * (TH.treeBand || 220))); x = q.x; z = q.z;
