@@ -9,7 +9,7 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer, Banden/Zäune, Licht/Himm
 - [ ] B7 Kartbahn bei (-430, 270) fehlt
 - [ ] B8 (allg) Tribüne: Zuschauer enden unten in gezackter Kante über kahler Fläche
 - [ ] B9 (allg) Streifen hinter Leitplanke graugrünes Gemisch
-- [ ] B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
+- [~] (gebaut, ansehen) B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
 - [ ] B11 (allg) Kronen lösen sich beim Stufenwechsel in Punktraster auf
 - [ ] C12 (allg) Kies ohne Steine/Staub auf Randstein und Asphalt
 Nicht geprüft: La Source, Eau Rouge aus Fahrersicht, Rückseiten; Bodenfotos nachholen.
@@ -32,7 +32,7 @@ Raidillon-Tribüne (gegen 22:33): nach Foto vom 14.05.2023 (Wikimedia, „Circui
 ## Kritiker: Tribünen Raidillon und Endurance (22:39) – beide DURCHGEFALLEN
 Bestanden: keine Stufen, nichts schwebt, Licht.
 ### Raidillon
-- [ ] A Auslauf vor der Tribüne: Gras statt Asphalt mit breiter grüner Farbfläche
+- [~] (gebaut, ansehen) A Auslauf vor der Tribüne: Gras statt Asphalt mit breiter grüner Farbfläche
 - [~] (Wiese da, zweite Fahrbahn fehlt) A Kurveninnenseite: graue Fläche statt Rasenstreifen und schmaler zweiter Fahrbahn
 - [x] A Kiesflächen links und rechts der Senke ohne Vorbild
 - [x] A Schmalseite geschlossen und schwarz; echt: offenes Dreieck, schräger Träger, freie Stützen
@@ -45,7 +45,7 @@ Bestanden: keine Stufen, nichts schwebt, Licht.
 - [~] (neu gebaut, ansehen) B kleine Zelttribüne gegenüber: Sockel und Stufenwand, echt Stahlgerüst mit Pfosten
 - [x] (am Luftbild nachgemessen: stimmt) C Vorderkante evtl. 10–15 m zu weit hinten (Vermutung; Luftbildumriss war der alte Stand)
 ### Endurance
-- [ ] A Böschung und Terrassen unter dem Bau fehlen (Wiese läuft an die Front)
+- [~] (gebaut, ansehen) A Böschung und Terrassen unter dem Bau fehlen (Wiese läuft an die Front)
 - [ ] A Asphaltinseln mit weichem Rand in der Wiese
 - [x] A Kiesbett ohne Vorbild, echt durchgehend Rasen
 - [ ] A Dach über offenen Rängen / zweites Dach mit anderer Höhe (nachsehen: Raidillon-Dach im Hintergrund?)
