@@ -1,10 +1,10 @@
-# luftbild.py strecke x z halbe_breite [zoom]: Esri-Luftbild in Spielkoordinaten mit 20-m-Raster und Streckenlinie und, falls vorhanden, den Tribünen aus dem Spiel (nur zum Vermessen, nicht fürs Spiel). ZIEL=<datei> setzt den Ausgabenamen
+# luftbild.py strecke [x z halbe_breite [zoom]] (ohne Maße: ganze Strecke): Esri-Luftbild in Spielkoordinaten mit 20-m-Raster und Streckenlinie und, falls vorhanden, den Tribünen aus dem Spiel (nur zum Vermessen, nicht fürs Spiel). ZIEL=<datei> setzt den Ausgabenamen
 import sys,os,math,json,io,urllib.request,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
-S='C:/Users/robo7/AppData/Local/Temp/claude/s/280417928614/scratchpad/osm/'; os.chdir(S); sys.path.insert(0,S); k,X,Z,R=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]); z=int(sys.argv[5]) if len(sys.argv)>5 else 19; sys.argv=['x','mapzen','0']
+S='C:/Users/robo7/AppData/Local/Temp/claude/s/280417928614/scratchpad/osm/'; os.chdir(S); sys.path.insert(0,S); k=sys.argv[1]; ganz=len(sys.argv)<5; X,Z,R=(0,0,0) if ganz else map(float,sys.argv[2:5]); z=int(sys.argv[5]) if len(sys.argv)>5 else 19; sys.argv=['x','mapzen','0']
 import reg as m
-D,G,St,q=m.reg(k); e=json.load(open(k+'.json'))['elements']; la0=np.mean([p['lat'] for x in e for p in x['geometry']]); lo0=np.mean([p['lon'] for x in e for p in x['geometry']]); M0=np.array([[111320*math.cos(math.radians(la0)),0],[0,-110574]]); C=[]
+D,G,St,q=m.reg(k); X,Z,R,z=(X,Z,R,z) if not ganz else ((min(p[0] for p in G)+max(p[0] for p in G))/2,(min(p[1] for p in G)+max(p[1] for p in G))/2,max(max(p[0] for p in G)-min(p[0] for p in G),max(p[1] for p in G)-min(p[1] for p in G))/2+90,17); e=json.load(open(k+'.json'))['elements']; la0=np.mean([p['lat'] for x in e for p in x['geometry']]); lo0=np.mean([p['lon'] for x in e for p in x['geometry']]); M0=np.array([[111320*math.cos(math.radians(la0)),0],[0,-110574]]); C=[]
 for Q,t in St:
     for x in e:
         if len(x['geometry'])==len(Q) and x['tags']==t: C.append((np.array(Q)-np.array([[p['lon']-lo0,p['lat']-la0] for p in x['geometry']])@M0).mean(0))
@@ -18,8 +18,9 @@ with ThreadPoolExecutor(6) as ex:
     for t,i in ex.map(h,[(i,j) for i in range(nx) for j in range(ny)]):
         if i: W.paste(i,(t[0]*256,t[1]*256))
 W=W.crop((int(a[0]-x0*256),int(a[1]-y0*256),int(b[0]-x0*256),int(b[1]-y0*256))).resize((1400,1400),Image.LANCZOS); d=ImageDraw.Draw(W); f=lambda x,y:((x-X+R)/2/R*1400,(y-Z+R)/2/R*1400)
-for g in range(int((X-R)//20)*20,int(X+R)+1,20): d.line([f(g,Z-R),f(g,Z+R)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((f(g,0)[0]+2,2),str(g),fill='yellow')
-for g in range(int((Z-R)//20)*20,int(Z+R)+1,20): d.line([f(X-R,g),f(X+R,g)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((2,f(0,g)[1]+2),str(g),fill='yellow')
+ST=20 if R<400 else 200
+for g in range(int((X-R)//ST)*ST,int(X+R)+1,ST): d.line([f(g,Z-R),f(g,Z+R)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((f(g,0)[0]+2,2),str(g),fill='yellow')
+for g in range(int((Z-R)//ST)*ST,int(Z+R)+1,ST): d.line([f(X-R,g),f(X+R,g)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((2,f(0,g)[1]+2),str(g),fill='yellow')
 d.line([f(*p) for p in G],fill='red',width=2)
 if os.path.exists(f'st_{k}.json') and os.path.getsize(f'st_{k}.json')>5:   # Tribünen aus dem Spiel (qc/grundrisse.js): Vorderkante gelb, Umriss magenta, Nummer
     for i,(x,y,r,l,t) in enumerate(json.load(open(f'st_{k}.json'))):
