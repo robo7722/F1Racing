@@ -11,6 +11,38 @@ Siehe auch [[LEISTUNG-ANLEITUNG]], [[LEISTUNG-IPHONE]], [[LEISTUNG-BELEUCHTUNG-F
 Dreiecke, Puffer-/Texturgrößen, Shader-Zahl und Pixelvergleiche. **Millisekunden und Bilder je Sekunde auf dem Handy wurden nicht
 gemessen** – dafür gibt es die neuen Schritte im Lasttest des Debug-Menüs (Abschnitt 6).
 
+
+## 0. Zuerst lesen: Fazit der Sitzung (22.12.2026)
+
+> **Vorgabe des Nutzers: Für diese Aufgabe (Grafik/Leistung am F1-Spiel) nie wieder mit Claude Fable 5.2 arbeiten.**
+> Anlass: zwei volle 5-Stunden-Kontingente verbraucht, nichts davon im Spiel angekommen, Entwürfe ohne erkennbaren Unterschied.
+> Urteil des Nutzers: „komplette Zeitverschwendung“.
+
+**Stand:** Das Spiel ist unverändert v3.09. Nichts aus dieser Sitzung ist eingebaut.
+
+**Was brauchbar ist:** `docs/grafik/welle1-zwischenstand/zusammen-4-pakete.patch` (Puffer, Speicher, Autos, Strecke; passt auf v3.09:
+`git apply <Datei>`). Danach in Monza und Singapur einmal gelaufen, ohne Seiten- oder Shader-Fehler. Gemessen gegen v3.09:
+
+| | v3.09 | mit Patch |
+|---|---|---|
+| Zeichenaufrufe Monza (6 Ansichten) | 120–226 | 106–203 (je Ansicht −14 bis −26, etwa 8–12 %) |
+| Zeichenaufrufe Singapur (3 Ansichten) | 192–260 | 180–249 (−8 bis −12, etwa 4–6 %) |
+| Dreiecke gesamt | 324–612 Tsd. | 300–593 Tsd. (−1 bis −8 %) |
+| Dreiecke Schattenkarte, Außenansichten | 53–55 Tsd. | 28–31 Tsd. (−44 bis −47 %) |
+
+Kein Unterschied im Aussehen aufgefallen (Sichtvergleich von drei Ansichten). **Nicht** pixelgleich nachgewiesen: Bäume und Häuser
+standen in den Vergleichsläufen anders. Bildrate auf dem Handy: nie gemessen, ein spürbarer Gewinn ist nicht belegt.
+
+**Vor einem Einbau noch offen:** Kart (Genk), Regen (Spa) und Streckenwechsel (Freigabe von Texturen, größtes Risiko). Der Kurztest
+dazu wurde abgebrochen, es gibt kein Ergebnis. Danach `VERSION` und `CACHE` in `sw.js` erhöhen.
+
+**Nicht verwenden:** `cpu.patch` (überschneidet sich mit den anderen, ungeprüft) und die Entwürfe E1–E4 (dem Nutzer zu unauffällig;
+nur auf dem Branch `claude/trusting-heisenberg-y9iua3` hinter `GX`).
+
+**Für den nächsten Anlauf:** einen Punkt nach dem anderen, ohne Agenten-Schwarm, kurze Tests. Bei der Grafik nur große, sofort
+sichtbare Dinge: Bäume/Laub, Zuschauer, Fassaden, Lack und Reifen, Asphalt (Kennungen im Anhang).
+Abschnitt 4 unten beschreibt den Stand davor; die Umsetzer wurden gestoppt und lieferten keine Abschlussberichte.
+
 ---
 
 ## 1. Vorgehen
