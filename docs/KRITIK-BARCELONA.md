@@ -4,7 +4,7 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer (mit B), Licht/Himmel (mit
 - [~] A2 (allg) schmale verwaschene Bänder aus der Bodenkarte entfernt, Wege graubraun (erneut prüfen)
 - [ ] A3 (allg) Gras zwischen Kiesflächen mit gerader harter Kante; Kiesbett endet abrupt quer; Grasstreifen zum Asphalt fleckig
 - [ ] A4 Boxen: Gasse und Boxenmauer aus Fahrersicht nicht erkennbar, Gras vor der Bande
-- [ ] A5 Kontrollturm: Schaft wie flache Kacheltextur; Nebengebäude fast fensterlose weiße Quader
+- [~] (Anzeigeturm und Haupttribüne nach Fotos 2019–2022 neu, ansehen; Kontrollturm offen) A5 Kontrollturm: Schaft wie flache Kacheltextur; Nebengebäude fast fensterlose weiße Quader
 - [~] A6 (allg) neue Kronen aus fotografierten Aststücken (ansehen); kahle Stammreihen offen
 - [~] A7 (allg) Banden: Werbung endet jetzt vor der Reifenreihe auf ganzen Tafeln (gebaut, ansehen)
 - [~] (gebaut, ansehen) B8 Lackierte Auslaufzonen (grün, rot) fehlen; Kies zu gelb (echt: helles Graubeige)
