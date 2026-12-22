@@ -53,3 +53,5 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 22.12. gegen 21:54: Cloud-Auslagerung besprochen und vom Nutzer verworfen („dann lass ich dich weiter arbeiten ohne die Cloud“). Repository ist öffentlich, Branch grafik-modelle NICHT hochladen.
 - 22.12. gegen 21:57: „Das Gras neben der Strecke ist jetzt falsch, wenn da Asphalt ist.“ → Büschel nur auf Wiese; Fahrphysik muss zum sichtbaren Belag passen.
 - 22.12. gegen 22:08: „und keine schwebenden Gebäude auch“ → automatische Schwebeprüfung in umf.js, Punkt in der Übersicht.
+- 22.12. gegen 22:27: „die Tribünen sollen keine Stufen mehr haben!“ → standSchief(): Ketten von Tribünen folgen stufenlos dem Gefälle; auf allen Strecken prüfen.
+- 22.12. gegen 22:30: „Schau dir an, wie Eau Rouge in echt aussieht, also die Tribüne dort.“ → Fotos holen, Tribünen links am Raidillon danach bauen (Luftbild: lange überdachte Tribüne mit weißen Trägern bei x 262–325, z −780 bis −650; davor zwei offene bei (235,−848) und (258,−812)).

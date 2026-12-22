@@ -39,7 +39,7 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Spa (Runde 2, KRITIK-SPA.md) | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ | ✅ |
 | Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Spielberg | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Spielberg (Runde 1, KRITIK-SPIELBERG.md) | ✅ (eingeschränkt) | ❌ | ✅ (eingeschränkt) | ❌ | ❌ | ✅ | ✅ |
 | Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -61,7 +61,7 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Interlagos | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Nürburgring | ❌ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Las Vegas | ❌ (High Roller ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| **Überall gleich** | Autos ⬜ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
+| **Überall gleich** | Autos ❌ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
 
 ## Je Thema
 **A. Umgebung und Wahrzeichen**
@@ -80,6 +80,10 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - 🔶 Bodentexturen und Übergänge: Saum, entrümpelte Bodenkarte, Gras nur auf Wiese, Fahrphysik passend; in Spa und Barcelona angesehen. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
 - 🔧 (erster Fund behoben: Tafelrückseiten in Spa bis 56 m hoch) Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:12 Uhr gelten nicht (Prüfung war fehlerhaft)
+
+- 🔧 Tribünen ohne Stufen (Nutzer, dringend): gebaut, auf allen Strecken ansehen
+- 🔧 Tribünen an Eau Rouge nach Originalfoto
+- 🔧 Boxenanlage Zandvoort (fehlte ganz, weil die Haarnadel im Weg war)
 
 **B. Licht und Farbe**
 - 🔧 Autolack (Wolken in der Spiegelung eingebaut, ansehen) · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · ✅ Laubkronen aus Fotos (Spa angesehen, sehr gut), 🔶 Unterholz am Waldrand
