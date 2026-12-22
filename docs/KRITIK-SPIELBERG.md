@@ -1,0 +1,33 @@
+# Kritik Red Bull Ring + Autos, Runde 1 (22.12.2026, gegen 22:28, Vergleich nur Luftbild)
+Bestanden: Wahrzeichen (eingeschränkt), Tribünen (eingeschränkt), Banden/Zäune, Licht/Himmel. Durchgefallen: Gebäude, Boden, Landschaft, Autos.
+- [x] (23:01 angesehen) A1 Außenseite der Kurve um die Mitteltribüne: echt helle Kiesbetten, im Spiel dunkles Asphaltband
+- [x] (23:01 angesehen) A2 Infield hinter den Boxen: echt Kartbahn mit Grüninseln, im Spiel nur Parkplatz
+- [ ] A3 (allg) Gras/Asphalt in rundlichen Klecksen; eckige Hell-Dunkel-Felder im Grau
+- [ ] A4 Haus im Infield: rotes und graues Dach stecken schräg ineinander; Haus im Luftbild nicht vorhanden
+- [ ] A5 kleines Haus auf grauer Scheibe in der Hangwiese
+- [~] A6 (allg) Wege ohne Fahrspuren (gebaut, ansehen); Weg endet stumpf vor dem Zaun
+- [~] A7 Autos parken auf steiler Böschung (gebaut: nur noch flach, ansehen)
+- [~] A8 (Gewebe dreimal feiner, ansehen) Auto: Heckteil mit zu grobem Karomuster (Carbon), klotzig
+- [x] A9 Auto: bunte Radabdeckung am McLaren ist echt (Google-Chrome-Farben), kein Fehler
+- [ ] B10 (allg) Zuschauer flach; unterste Stufen leer
+- [~] B11 dunkle Ovale auf der Wiese (behoben, ansehen)
+- [ ] B12 Auto: Kanten Frontflügel/Nase gezackt, Radabdeckung nur Ringe
+
+# Runde 2 (23:04): durchgefallen; bestanden: Bäume, Himmel/Licht; Hangränge ohne Dach und ohne Stufen bestätigt
+- [~] (umgebaut, ansehen) A1 ferne Berge kahle graugrüne Buckel (Wald danach verdichtet, neu ansehen); Kämme direkt hinter der Strecke zu flach
+- [~] (umgebaut, ansehen) A2 Driving Center: zu perfekte Ellipsen, Randsteine zu breit, Fahrspuren fehlen
+- [~] (umgebaut, ansehen) A3 Waldboden ohne Bäume im Infield
+- [~] (umgebaut, ansehen) A4 Hangränge: 2-m-Betonwand unter erster Reihe, echt Grashang; grauer Fleck im Gras davor
+- [~] (umgebaut, ansehen) A5 Haupttribüne: Mittelbau echt höherer Glasbau mit eigenem Dach (voestalpine Wing)
+- [~] (umgebaut, ansehen) A6 Boxengebäude zu gleichförmig (Obergeschoss nur teilweise, Dachterrasse, Galerie)
+- [~] (umgebaut, ansehen) A7 rot-weißer Auslauf Kurve 1 verwaschen
+- [~] (umgebaut, ansehen) A8 Wege sandbraun statt grauer Asphalt, enden im Nichts; Gras zu grell
+- [ ] B9 breiter Asphaltstreifen vor dem Kies · B10 Bandenwechsel hart · B11 Zuschauer Haupttribüne lückenhaft · B12 Teich ohne Ufer, Busch auf dem Weg
+
+# Runde 3 (23:16): bestanden: Hangtribünen (offen, auf Grashang, ohne Stufen), Banden/Reifenstapel/Zäune ohne Stufen, Bäume, Zuschauer, Himmel/Licht. Durchgefallen: Mittelbau, Gebäude, Boden, Berge
+- [ ] A1 Mittelbau fast fensterlos; flaches weißes Dach davor gibt es nicht
+- [ ] A2 sandfarbener Flicken hinter dem Kiesbett
+- [ ] A3 Asphaltzungen im Gras · A4 Gras einfarbig, Wege beige
+- [ ] A5 Berge glatte Kuppen ohne erkennbaren Wald, heller Streifen am Fuß
+- [ ] A6 Häuser mit rotem Satteldach im Infield, echt flache Hallen
+- [ ] B8 Bandenwechsel · B9 Keilwand der zweiten Hangtribüne · B10 Laub zu hell · B11 Zuschauer Konfetti · C12 Fahrbahn zu dunkel/bläulich

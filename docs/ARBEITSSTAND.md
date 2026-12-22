@@ -58,3 +58,19 @@ A Singapur, Monaco, Baku · B Bahrain, Dschidda, Katar, Miami, Austin, Mexiko, M
 
 ## Neue Dateien für die Liste in sw.js
 bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, später yasglas.jpg und wz_*.jpg der Bots.
+
+## Stand 22:49
+- Hangtribünen: Spielberg fertig, Ungarn/Barcelona umgebaut, Spa neu (Endurance-Boxen, Boden nach Luftbild), Liste `docs/TRIBUENEN-HANG.md`.
+- Neue Regel des Nutzers: Banden, Reifenstapel, Absperrungen ohne Stufen. Reifenstapel/Kunststoffblöcke werden geschert, `window.__bandenStufe` misst (hang.js); Bots sind informiert.
+- Läuft: Messung aller Strecken, Barcelona „weißer Block“ (wer.js).
+
+## Stand 23:07
+- Spielberg Runde 2 beim Kritiker durchgefallen, danach gebaut: Glasbau Haupttribüne, Bäume nach Bodenkarte, Hangränge ohne Mauer, Wege Asphalt, Inseln unregelmäßig (Render läuft).
+- Spa: Fahrerlager aus Luftbild, Kartbahn, grüne Farbfläche. Barcelona: Lackflächen, Hallen, nur Haupttribüne überdacht. Ungarn/Barcelona: Boxendächer mit Technik, Solarfelder.
+- Neue Werkzeuge: zelte.py, wer.js, BODEN_KORR, MALFL, ZELTE, dachTechnik.
+- Bots B, C, D, E zusammengeführt bis hier.
+
+## Stand 23:18
+- Läuft: `bnbsrpdy9` (stelle.js spa, rbr), `bekvel35f` (Ungarn-Tribünen, danach umf.js Schwebeprüfung hun rbr spa bcn), `bchmifgo2` (hang.js mex, yas).
+- Danach: Bilder ansehen, Schwebeprüfung auswerten, Kritiker Spa Runde 5, Spielberg Runde 4, Ungarn und Barcelona neu; Streckenmeter der Kartbahn Spa finden (Ort −430/270) und ansehen; Banden der übrigen Strecken messen.
+- Warteschlange ohne Vorrang (Bot C verhungerte). pruef.sh prüft jetzt auch Zugriffe vor der Anlage.

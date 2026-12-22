@@ -7,8 +7,8 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer (mit B), Licht/Himmel (mit
 - [ ] A5 Kontrollturm: Schaft wie flache Kacheltextur; Nebengebäude fast fensterlose weiße Quader
 - [~] A6 (allg) neue Kronen aus fotografierten Aststücken (ansehen); kahle Stammreihen offen
 - [~] A7 (allg) Banden: Werbung endet jetzt vor der Reifenreihe auf ganzen Tafeln (gebaut, ansehen)
-- [ ] B8 Lackierte Auslaufzonen (grün, rot) fehlen; Kies zu gelb (echt: helles Graubeige)
-- [ ] B9 Streckenbrücke weißer Block statt rot-weiß; zweite Brücke vor der Kehre fehlt evtl.
+- [~] (gebaut, ansehen) B8 Lackierte Auslaufzonen (grün, rot) fehlen; Kies zu gelb (echt: helles Graubeige)
+- [~] (rot-weiß gebaut, ansehen) B9 Streckenbrücke weißer Block statt rot-weiß; zweite Brücke vor der Kehre fehlt evtl.
 - [ ] B10 (allg) Weiße Dächer/Wände überstrahlt; Lichtmast fast schwarz
 - [ ] B11 (allg) Zuschauer wie flache Karten, weiße/orange Vierecke; eine Tribüne ohne Zuschauer
-- [ ] B12 Ferne Hügel kahl/wüstenhaft (echt: dichter Wald); heller Streifen am Horizont wie Wasser
+- [~] (Wald dichter, ansehen) B12 Ferne Hügel kahl/wüstenhaft (echt: dichter Wald); heller Streifen am Horizont wie Wasser
