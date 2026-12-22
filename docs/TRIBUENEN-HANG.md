@@ -16,7 +16,7 @@ Fehlt ein Foto, steht hier „Foto fehlt“; dann gilt das Luftbild, und der Ver
 ## Übrige Strecken
 Liste läuft (hun rbr bcn zan monza sil suz bra cota mad mel mtl mex yas); Bot-Strecken melden die Bots.
 ### Ungarn (gemessen gegen 22:35)
-Luftbild verglichen (22:47): alle Reihen offen, ohne Dach, deckungsgleich; zwei fehlende Blöcke bei (590, −762) und (624, −725) ergänzt. Ansehen offen.
+Luftbild verglichen (22:45): alle Reihen offen, ohne Dach, deckungsgleich; zwei fehlende Blöcke bei (590, −762) und (624, −725) ergänzt. Ansehen offen.
 - [ ] (−217, −135) 95 m, 3,6 m, bei 254 m · [ ] (556, −788) 67 m, 3,0 m · [ ] (−74, −16) 74 m, 2,6 m · [ ] (361, 320) 138 m, 2,1 m · [ ] (96, 100) 270 m, 1,7 m · weitere unter 2 m
 ### Red Bull Ring (gemessen gegen 22:37)
 - [ ] (−242, 275) 4 Abschnitte, 235 m, 8,4 m, bei 568 m · [ ] (666, 95) 59 m, 5,9 m, bei 3738 m · [ ] (−350, 114) 191 m, 4,9 m, bei 756 m · [ ] (85, 430) 208 m, 2,8 m (Start-Ziel) · [ ] (668, 154) 35 m, 2,4 m · [ ] (335, 363) 182 m, 2,3 m · [ ] (686, 222) 104 m, 2,0 m · [ ] (301, −263) 94 m, 1,5 m
@@ -25,3 +25,7 @@ Luftbild verglichen (22:47): alle Reihen offen, ohne Dach, deckungsgleich; zwei 
 - [~] (−197, −297) 3 versetzte Blöcke, 110 m, 5,2 m · (165, −477) 97 m, 4,2 m · (−166, 302) 132 m, 2,8 m · (−53, −552) 50 m, 2,7 m · (−202, −444) Bogen 170 m, 1,7 m · weitere unter 2,2 m. Luftbild: außer der Haupttribüne alles offen, ohne Dach → umgebaut. Ansehen offen.
 ### Zandvoort: nur (685, −91) 80 m, 1,4 m – unauffällig
 ### Monza, Silverstone: im Spiel eben, keine Hangstufen möglich
+### Suzuka (128 Abschnitte, 28 Ketten) – mit Bot C abgleichen
+- [ ] (−846, −229) 93 m, 9,6 m · (−638, −72) 265 m, 8,8 m · (−214, 204) 263 m, 8,8 m · (−727, −46) 94 m, 6,8 m · (17, −11) 289 m, 6,5 m (Start-Ziel) · (−818, −88) 107 m, 6,3 m · (190, 552) 338 m, 5,4 m · (−216, −253) 98 m, 5,0 m · (197, 208) 91 m, 4,2 m · weitere unter 4 m
+### Interlagos
+- [ ] (345, 177) 9 Abschnitte, 396 m, 10,1 m, bei 1084 m · (−239, −164) 254 m, 3,8 m · (−160, 490) 163 m, 3,3 m · (36, 580) 40 m, 3 m · weitere unter 2,2 m
