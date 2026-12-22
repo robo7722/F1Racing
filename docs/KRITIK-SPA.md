@@ -25,4 +25,4 @@ Bestanden: Gebäude/Boxen, Banden/Zäune, Licht/Himmel. Durchgefallen: Wahrzeich
 - [ ] A5 Hänge noch zu locker bewaldet, harte Grenze Waldboden/Wiese
 - [ ] B6 (allg) große graue Flächen ohne Fahrspuren, Fugen, Markierungen
 - [ ] B7 Fahrerlager dichter; B8 Garagen ohne Raumtiefe; B9 Kommandostände wie weiße Kästen; B10 Erdwege ohne Fahrspuren; B11 Punktraster beim Baumwechsel
-Schwebeprüfung (erste gültige): 18 Bauteile 16 bis 56 m über dem Boden, Farbe 8d9499.
+Schwebeprüfung (erste gültige): 18 Rückseiten von Werbetafeln 16 bis 56 m über dem Boden, Ursache behoben (GEHOBEN); alle Strecken erneut prüfen.

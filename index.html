@@ -7412,6 +7412,7 @@ function snapTreesToGround() {
 // Streckenhöhe an der Stelle (x, z), stetig zwischen den Stützpunkten
 function elevStetig(x, z) { const [, j] = nearestDist(x, z), a = (j - 1 + N) % N, b = (j + 1) % N; let tx = PX[b] - PX[a], tz = PZ[b] - PZ[a]; const l = Math.hypot(tx, tz) || 1; const t = clamp(((x - PX[j]) * tx + (z - PZ[j]) * tz) / l / (l / 2), -1, 1); return t >= 0 ? ELEV[j] + (ELEV[b] - ELEV[j]) * t : ELEV[j] + (ELEV[a] - ELEV[j]) * -t; }
 function boxenZone(x, z) { const [d, j] = nearestDist(x, z), s = j * DS, lat = (x - PX[j]) * RX[j] + (z - PZ[j]) * RZ[j]; if (TRK.noPit || (s > 200 && s < L - 340)) return false; return Math.sign(lat) === Math.sign(pitSideDbg) && d < wallAt(j, pitSideDbg) + 45; }
+const GEHOBEN = new WeakSet();
 function applyElevation() {
   if (FLAT) return;
   const m4 = new THREE.Matrix4(), v = new THREE.Vector3();
@@ -7442,7 +7443,7 @@ function applyElevation() {
     }
     if (ch.geometry && ch.position.lengthSq() < 1) {
       if (!ch.geometry.boundingSphere) ch.geometry.computeBoundingSphere();
-      if (ch.geometry.boundingSphere.radius > 30) { if (ch.geometry.userData.gehoben) continue; ch.geometry.userData.gehoben = true; /* mehrere Netze können sich eine Geometrie teilen */ const p = ch.geometry.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, p.getY(k) + placeY(p.getX(k), p.getZ(k))); p.needsUpdate = true; ch.geometry.computeBoundingSphere(); continue; }
+      if (ch.geometry.boundingSphere.radius > 30) { if (GEHOBEN.has(ch.geometry)) continue; GEHOBEN.add(ch.geometry);   /* Merker je Geometrie, nicht in userData: clone() teilt userData mit dem Original – die Rückseiten der Werbetafeln blieben dadurch auf Starthöhe und schwebten in Spa bis 56 m über dem Boden */ /* mehrere Netze können sich eine Geometrie teilen */ const p = ch.geometry.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, p.getY(k) + placeY(p.getX(k), p.getZ(k))); p.needsUpdate = true; ch.geometry.computeBoundingSphere(); continue; }
     }
     if (ch.isGroup && ch.userData.gx === undefined && ch.position.lengthSq() < 1 && ch.children.length && ch.children.every(c => c.isMesh && !c.isInstancedMesh && c.geometry && c.position.lengthSq() < 1) && ['chn', 'bhr', 'jed', 'mia', 'bcn', 'hun', 'zan', 'mad', 'baku', 'cota', 'mex', 'bra', 'qat', 'suz'].some(k => TRK === TRACKS[k])) {
       /* Gruppe am Ursprung mit Weltgeometrie (asMerge): wurde komplett um placeY(0,0) = Höhe von Start/Ziel gehoben – Dächer, Tribünen und Gebäude schwebten oder versanken an Hängen. Jetzt je Netz: große Netze Punkt für Punkt auf das Gelände, kleine auf ihren tiefsten Eckpunkt */
