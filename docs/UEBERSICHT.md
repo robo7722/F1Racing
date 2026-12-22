@@ -77,12 +77,12 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - ⬜ Danach JEDES Wahrzeichen neu rendern, neben das Foto legen, Kritiker
 - ⬜ Interlagos: Häuser aus der Karte holen; Wüstenboden Bahrain, Jeddah, Katar
 
-- 🔧 Bodentexturen und Übergänge (Gras, Asphalt, Kies, Sand, Erde): Ränder zu hart und fleckig, natürlicher Saum fehlt. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
+- 🔶 Bodentexturen und Übergänge: Saum, entrümpelte Bodenkarte, Gras nur auf Wiese, Fahrphysik passend; in Spa und Barcelona angesehen. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
 - 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js), Ergebnis je Strecke beheben
 
 **B. Licht und Farbe**
-- ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · 🔶 Bäume (neue Kronenstücke, ansehen)
+- 🔧 Autolack (Wolken in der Spiegelung eingebaut, ansehen) · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · ✅ Laubkronen aus Fotos (Spa angesehen, sehr gut), 🔶 Unterholz am Waldrand
 
 **C. Übrige Flächen**
 - ✅ Boxen innen, Lack, Reifen, Banden, Zaun, Gras, Publikum haben Fototexturen (Endkontrolle offen)
