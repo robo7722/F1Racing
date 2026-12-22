@@ -64,8 +64,8 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | **Überall gleich** | Autos ❌ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
 
 ## Ohne Stufen (Nutzer 22.12.2026: Tribünen, Banden, Reifenstapel, Absperrungen)
-- Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg · 🔶 Spa, Barcelona, Ungarn umgebaut · ⬜ Suzuka, Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
-- Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos, Suzuka, Austin, Madrid; Montréal, Monza, Silverstone, Melbourne im Spiel eben; Mexiko und Abu Dhabi laufen, Nordschleife, Monaco, Singapur, Baku, Las Vegas und Golfstrecken noch zu messen
+- Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg, Ungarn (23:26 angesehen) · 🔶 Spa, Barcelona umgebaut · ⬜ Suzuka, Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
+- Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos, Suzuka, Austin, Madrid; Montréal, Monza, Silverstone, Melbourne im Spiel eben; Mexiko und Abu Dhabi ebenfalls 0,000 m; Nordschleife, Monaco, Singapur, Baku, Las Vegas und Golfstrecken noch zu messen
 - Leitplanken, Mauern, Zäune: durchgehende Linienzüge, bauartbedingt stufenlos
 
 ## Je Thema

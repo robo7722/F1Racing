@@ -56,11 +56,11 @@ Bestanden: keine Stufen, nichts schwebt, Licht.
 - [x] (am Luftbild nachgemessen: stimmt) C rechtes Ende reicht über weiße Terrasse
 
 ## Runde 4 (23:15): durchgefallen; bestanden: Banden/Reifenstapel ohne Stufen, bemalte Ausläufe, Bäume, Zuschauer, Himmel/Licht
-- [ ] A1 Zeltdachtribüne: graue Wand und Wellblech an der Seite
-- [ ] A2 drei offene Blöcke rechts der Geraden stehen auf eigener Höhe
-- [ ] A3 Dach über dem offenen Rang hinter der Endurance-Tribüne
-- [ ] A4 Boxenhäuser zu breit, Dächer hell, Fronten schwarz; Turm mehr Glas und helle Bänder
+- [x] (23:26 angesehen) A1 Zeltdachtribüne: graue Wand und Wellblech an der Seite
+- [~] (gemeinsame Flucht, ansehen) A2 drei offene Blöcke rechts der Geraden stehen auf eigener Höhe
+- [x] (23:26 angesehen) A3 Dach über dem offenen Rang hinter der Endurance-Tribüne
+- [~] (schmaler, dunkle Dächer) A4 Boxenhäuser zu breit, Dächer hell, Fronten schwarz; Turm mehr Glas und helle Bänder
 - [ ] A5 Fahrerlager: Boxengebäude endlos gleich, zwei Ebenen und Baumgruppen fehlen
 - [ ] A6 harte Bodenränder; A7 Umfeld graue Fläche, gleichförmige Büsche
-- [ ] A8 Boxenausfahrt endet, eigene Spur neben Eau Rouge fehlt
-- [ ] B11 Reifenreihe und Randsteine auf der Geraden gibt es nicht · B12 Punktraster in Kronen · B10 weiße Würfel
+- [~] (Spur gebaut, Anschluss oben fehlt) A8 Boxenausfahrt endet, eigene Spur neben Eau Rouge fehlt
+- [~] (Reifenreihe weg, Randsteine vor 400 m und nach 800 m prüfen) B11 Reifenreihe und Randsteine auf der Geraden gibt es nicht · B12 Punktraster in Kronen · B10 weiße Würfel

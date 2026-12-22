@@ -74,3 +74,7 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Läuft: `bnbsrpdy9` (stelle.js spa, rbr), `bekvel35f` (Ungarn-Tribünen, danach umf.js Schwebeprüfung hun rbr spa bcn), `bchmifgo2` (hang.js mex, yas).
 - Danach: Bilder ansehen, Schwebeprüfung auswerten, Kritiker Spa Runde 5, Spielberg Runde 4, Ungarn und Barcelona neu; Streckenmeter der Kartbahn Spa finden (Ort −430/270) und ansehen; Banden der übrigen Strecken messen.
 - Warteschlange ohne Vorrang (Bot C verhungerte). pruef.sh prüft jetzt auch Zugriffe vor der Anlage.
+
+## Stand 23:26
+- Bot E (Las Vegas) fertig und übernommen (LAS-VEGAS.md), Kritiker Runde 2 läuft. Himmel zu violett, Boden zu schwarz fällt schon mir auf.
+- Ungarn: Tribünen ohne Stufe und in einer Flucht angesehen.
