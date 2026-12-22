@@ -1,6 +1,6 @@
 # Arbeitsstand (wird nach jedem Teilschritt aktualisiert)
 
-**Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
+**Nach einem Komprimieren zuerst lesen:** `UEBERSICHT.md` (Status je Strecke und Thema), diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
 ## Gerade in Arbeit (22.12.2026, abends)
 - Landschaft natürlich machen mit echtem Relief (`relief.json`, `fernRelief()`, `nahDem()`, `nahPassend()` gleicht das Raster großräumig an die Fahrbahn an). Angesehen und gut: rbr, bcn, bra, hun, zan, monza, sil, mad, suz, mex. Offen: Spa (Streckenprofil weicht stellenweise 34,7 m vom Höhenmodell ab, Messung `profvgl.js`), Austin mit neuem Boden ansehen, Montreal ansehen; Baku, Las Vegas, Melbourne ohne Kartendatei.
@@ -17,7 +17,7 @@
 - **Nachtfassaden:** FAC_NACHT im Stadt-Shader (Glastürme bei TH.night). Noch ansehen: sgp, jed, vegas.
 - **Prüfskript** `tex.js`: listet je Strecke, welche Flächen gezeichnet (GEZ) oder einfarbig sind, nach Quadratmetern.
 - **Zandvoort:** Boxengebäude an der Zielgeraden fehlt (Luftbild: 70 bis 290 m vor Start/Ziel, rechts), Ursache wird gemessen (`boxd.js`).
-- **Testläufe:** run.sh hat eine faire Warteschlange (Ordner warte/), Läufe des Hauptbaums zuerst, drei Plätze.
+- **Testläufe:** run.sh hat eine faire Warteschlange (Ordner warte/), Läufe des Hauptbaums zuerst, zwei Plätze (drei waren zu viel für den Speicher).
 - **Teiche:** Ufer entsteht jetzt aus dem Gelände (F.mulde in surfH, Wasserfläche reicht 13 m unter die Böschung); Suzuka-Seen hängen am selben Block. Zandvoort danach erneut ansehen.
 - **Zusammenführung 22.12. 21:25:** Zwischenstände der Bots A, B, C sind in grafik-modelle (Marke `vor-zusammenfuehrung` davor). Spätere Commits der Bots einfach erneut mergen. D (Nürburg) und E (Las Vegas) folgen. Durchlauf `umf.js` über alle Strecken läuft; Ausgabe: [Häuser, {clip, bld-Überlappungen}, ...].
 - **Fahrerlager** (`window.__lager` = [Lastzüge, Teamgebäude]): in Spa angesehen, gut. Steht nur auf Flächen, die die Bodenkarte als befestigt kennt.
