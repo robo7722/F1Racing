@@ -3880,7 +3880,7 @@ function facadeMat(o) {
     uPal: { value: Array.from({ length: 6 }, (_, k) => C(pal ? pal[k % pal.length] : o.wall)) }, uPalN: { value: pal ? pal.length : 0 }, uShut: { value: Array.from({ length: 5 }, (_, k) => C(o.shutter ? o.shutter[k % o.shutter.length] : '#777')) }, uShN: { value: o.shutter ? Math.min(5, o.shutter.length) : 0 },
     uLit: { value: C(o.emi ?? 0xffffff).multiplyScalar(o.emiI ?? 1) }, uWash: { value: wash }, uWm: { value: o.wm ?? 0 }, uRoofT: { value: 0 }, uDeck: { value: o.deck ?? 7 }, uLitP: { value: abend ? (o.litP ?? .45) : 0 }, uWarm: { value: o.warmP ?? (glas ? .3 : .75) }, uRail: { value: o.rail ?? 1 }, uShop: { value: o.shop ? .5 + o.shop : 0 } };
   const mo = { color: o.tint ?? 0xffffff }, m = o.pbr ? new THREE.MeshStandardMaterial({ ...mo, roughness: o.rough ?? .3, metalness: o.metal ?? .45, envMapIntensity: 1.2 }) : new THREE.MeshLambertMaterial(mo);
-  if (o.side) m.side = o.side; m.userData.bay = o.bayM || 4; m.userData.flo = o.floorM || 3.5; m.userData.fac = ++HAUS.n; m.defines = { ...(m.defines || {}), PROBE_I: '0.8' }; if (glas) m.defines.FAC_GLAS = 1;
+  if (o.side) m.side = o.side; m.userData.bay = o.bayM || 4; m.userData.flo = o.floorM || 3.5; m.userData.fac = ++HAUS.n; if (!glas && !(o.balcony && !o.kit)) { m.userData.rF = C(o.frame || '#efe6d4').getHex(); m.userData.rW = o.winW || .5; m.userData.rH = o.winH || .64; m.userData.rS = o.shop ? 1 : 0; m.userData.rL = o.shutter ? o.shutter.join('|') : ''; m.userData.rP = C(pal ? pal[0] : o.wall).getHex(); } m.defines = { ...(m.defines || {}), PROBE_I: '0.8' }; if (glas) m.defines.FAC_GLAS = 1;
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     sh.vertexShader = FAC_V + sh.vertexShader.replace('#include <uv_vertex>', FAC_UV).replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += facD;');
     let f = sh.fragmentShader; const k = f.indexOf('void main() {'); f = f.slice(0, k) + FAC_F + f.slice(k);
@@ -6996,6 +6996,29 @@ ROADTEX.bra = 'asphalt_03';
 /*@qat:top{*/
 ROADTEX.qat = 'asphalt_07';   // Lusail: dunkler Belag
 /*}@qat:top*/
+// Echte Fassadenteile an Häusern nahe der Strecke (v3.10): Fensterbank, Sturz mit Gesims, Gewände, aufgeklappte Läden, Sockel, Geschossgesims und Ecklisenen als Geometrie,
+// genau im Fensterraster des Fassadenshaders. Nur Wände, die zur Strecke zeigen und höchstens 80 m entfernt sind; ab 150 m ausgeblendet (dort reicht die Fassadentextur)
+function hausRelief(root) {
+  if (S.gfx === 'low') return; const m4 = new THREE.Matrix4(), M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), Sc = new THREE.Vector3(), q2 = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), one = new THREE.Vector3(), cc = new THREE.Color(), B = new Map(), kast = [];
+  const kiste = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d).translate(x, y, z + d / 2); g.setIndex([...g.index.array].filter((_, i) => Math.floor(i / 6) !== 5)); return g; };   // ohne Rückseite
+  for (const o of [...root.children]) { const u = o.isInstancedMesh && o.material.userData; if (!u || u.rF === undefined || !o.geometry.attributes.aRoof) continue; const bay = u.bay, flo = u.flo, key = [u.rF, u.rW, u.rH, bay, flo, u.rL].join(); let ww = u.rW * bay; const wh = u.rH * flo, y0 = flo * (.86 - u.rH), np = Math.max(1, Math.floor(ww / (wh * .62) + .3)); if (np < 1.5) ww = Math.min(ww, wh * .66);
+    const shut = u.rL && np < 1.5 ? u.rL.split('|') : null; let e = B.get(key); if (!e) B.set(key, e = { u, ww, wh, y0, shut, sw: Math.min(ww * .5, (bay - ww) * .5 - .1), w: [], l: [], lc: [] });
+    for (let k = 0; k < o.count; k++) { o.getMatrixAt(k, m4); m4.decompose(P, Q, Sc); if (Sc.y < 3) continue; const [d, j] = nearestDist(P.x, P.z), hr = Math.hypot(Sc.x, Sc.z) / 2; if (d > 80 + hr) continue; const fy = Math.max(1, Math.floor(Sc.y / flo + .5)), ch = Math.abs(Math.sin(P.x * 3.7 + P.z * 1.3) * 43758.5) % 1;
+      for (let f = 0; f < 4; f++) { const inX = f & 1, br = inX ? Sc.z : Sc.x, ti = (inX ? Sc.x : Sc.z) / 2; q2.setFromAxisAngle(up, f * Math.PI / 2).premultiply(Q); v.set(0, 0, 1).applyQuaternion(q2); const nx = v.x, nz = v.z, tx = nz, tz = -nx, cx = P.x + nx * ti, cz = P.z + nz * ti, dx = PX[j] - cx, dz = PZ[j] - cz, l = Math.hypot(dx, dz) || 1; if ((dx * nx + dz * nz) / l < .08 || l > 85) continue;
+        const nb = Math.max(1, Math.floor(br / bay + .5)), kx = br / (nb * bay), ky = Sc.y / (fy * flo), gr = surfOK(cx, cz) - P.y;
+        const setz = (L, sx, y, w, h, t) => { M.compose(v.set(cx + tx * sx, P.y + y, cz + tz * sx), q2, one.set(w, h, t)); L.push(M.clone()); };
+        for (let a = 0; a < fy; a++) { if (a === 0 && u.rS) continue; if (a * flo * ky < gr + .3) continue; for (let b = 0; b < nb; b++) { const sx = -br / 2 + (b + .5) * br / nb; setz(e.w, sx, a * flo * ky, kx, ky, 1); if (shut) { setz(e.l, sx, a * flo * ky, kx, ky, 1); e.lc.push(shut[Math.floor(ch * shut.length) % shut.length]); } } }
+        (window.__reliefAt = window.__reliefAt || []).push([cx, P.y + gr, cz, nx, nz, l, Sc.y, br]); const y1 = Math.max(0, gr); if (y1 < Sc.y - 3) { kast.push([setzM(cx, P.y + y1, cz, q2, br + .2, .55, .13), u.rP, .72]); if (fy > 1 && flo * ky > gr) kast.push([setzM(cx, P.y + flo * ky - .12, cz, q2, br + .3, .22, .2), u.rF, .95]);
+          for (const q of [-1, 1]) kast.push([setzM(cx + tx * q * (br / 2 - .22), P.y + y1, cz + tz * q * (br / 2 - .22), q2, .5, Sc.y - y1 - .3, .09), u.rF, .9]); } } } }
+  function setzM(x, y, z, q, w, h, t) { return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q.clone(), new THREE.Vector3(w, h, t)); }
+  function surfOK(x, z) { try { return FLAT ? 0 : placeY(x, z); } catch (e) { return -1e3; } }
+  let n = 0; const rein = (g, m, L, col) => { if (!L.length) return; g.userData.lod = [[null, 150]]; const im = new THREE.InstancedMesh(g, m, L.length); L.forEach((M2, i) => { im.setMatrixAt(i, M2); if (col) im.setColorAt(i, col(i)); }); im.receiveShadow = true; im.userData.clipSkip = true; root.add(im); n += L.length; };
+  for (const e of B.values()) { const { ww, wh, y0, sw } = e, x = ww / 2;
+    rein(mergeParts([[kiste(ww + .38, .09, .24, 0, y0 - .09, 0), null], [kiste(ww + .24, .06, .15, 0, y0 - .165, 0), null], [kiste(ww + .3, .15, .1, 0, y0 + wh + .075, 0), null], [kiste(ww + .46, .07, .2, 0, y0 + wh + .185, 0), null], ...(e.shut ? [] : [-1, 1].map(q => [kiste(.13, wh, .07, q * (x + .065), y0 + wh / 2, 0), null]))]), bauStruktur(new THREE.MeshLambertMaterial({ color: e.u.rF }), 0), e.w);
+    if (e.shut && sw > .15) { const g = mergeParts([-1, 1].map(q => [kiste(sw, wh, .055, q * (x + .05 + sw / 2), y0 + wh / 2, .02), null]), true), U = g.attributes.uv, Pg = g.attributes.position; if (U) for (let i = 0; i < U.count; i++) U.setXY(i, Pg.getY(i) * 1.5, Pg.getX(i) * .02);
+      rein(g, lam({ map: TEX.trapez || null, color: 0xffffff }), e.l, i => cc.set(e.lc[i]).multiplyScalar(1.5)); } }
+  rein(kiste(1, 1, 1, 0, .5, 0), bauStruktur(new THREE.MeshLambertMaterial({ color: 0xffffff }), 0), kast.map(k => k[0]), i => cc.setHex(kast[i][1]).multiplyScalar(kast[i][2]));
+  window.__reliefN = n; }
 // Tribünen freihalten: Büsche, Bäume, Palmen, Kameratürme und Werbetafeln, die in einer Tribüne oder direkt davor stehen, entfernen
 function tribuenenFrei(root) {
   const St = (window.__standGroups || []).filter(g => g.parent === root).map(g => { const [l, d] = g.userData.stand, r = g.rotation.y; return [g.position.x, g.position.z, Math.cos(r), Math.sin(r), l / 2, d, Math.hypot(l, d) + 20]; }), m4 = new THREE.Matrix4(), cc = new THREE.Color(); let n = 0;
@@ -7955,7 +7978,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
      Reihenfolge der Kinder bleibt: [0] Baukörper, [1] Rückwand, [2] Zuschauer, danach Dach (roofM) und Tragwerk (concM) – Strecken mit eigenem Dach entfernen diese beiden */
   const buildStand = (grp, len, dep, hgt, zwei = zelt && dep >= 18 && len >= 24) => {
     grp.userData.stand = [len, dep]; (window.__standGroups = window.__standGroups || []).push(grp);   /* für die QC-Prüfung 'schwebende Tribünen' und tribuenenFrei */
-    const fein = S.gfx !== 'low', parts = [], stahl = col(0x5d666f), hell = col(0xc9ced3), dunkel = col(0x23282e), so = hgt > 8 ? (zwei ? 2.7 : 1.7) : .7, x0 = 1.5, R = [];
+    const fein = S.gfx !== 'low', parts = [], stahl = col(0x5d666f), hell = col(0xc9ced3), so = hgt > 8 ? (zwei ? 2.7 : 1.7) : .7, x0 = 1.5, R = [];
     const add = (w, h, d, x, y, z, c) => parts.push([box(w, h, d, x, y, z), c]);
     // Ränge: Reihe = [Mitte x, Trittfläche y, Tiefe, Stufenhöhe, Unterkante des Baukörpers]
     let xb, top, xL = 0, yL = 0;
@@ -7968,13 +7991,12 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       add(xb - xL, yL, len, (xL + xb) / 2, yL / 2 - .02, 0, betonC); }
     else { const rows = Math.max(4, Math.round((dep * .86 - x0) / 1.55)), rd = (dep * .86 - x0) / rows, rh = Math.min(.92, Math.max(.4, (hgt * .62 - so) / rows)); for (let k = 0; k < rows; k++) R.push([x0 + rd * (k + .5), so + rh * (k + 1), rd, rh, 0]); xb = x0 + rd * rows; top = so + rh * rows; }
     add(dep + .6, 6, len + .6, dep / 2, -3, 0, col(0x7d848c));
-    // Sockel zur Strecke: Wand, Umgang mit Geländer, Lüftungsöffnungen
+    // Sockel zur Strecke: glatte Wand, Umgang mit Geländer
     add(x0, so, len, x0 / 2, so / 2, 0, betonC); add(.14, .12, len + .1, -.02, so - .1, 0, hell);
     for (const h of [.55, 1.05]) add(.05, .05, len, .12, so + h, 0, stahl); for (let z = -len / 2 + .1; z <= len / 2; z += 2.5) add(.05, 1.08, .05, .12, so + .54, z, stahl);
-    if (so > 1.5) for (let z = -len / 2 + 3; z < len / 2 - 2; z += 6.5) add(.06, so * .42, 2.4, -.02, so * .5, z, dunkel);
     R.forEach(([x, y, d, h, u], k) => { add(d, y - u, len, x, (y + u) / 2, 0, stufC[k & 1]); if (fein || k & 1) { add(.42, .1, len, x + d * .12, y + .42, 0, sitzC[k & 1]); add(.09, .42, len, x + d * .12 + .24, y + .62, 0, sitzC[k & 1]); } });
     // Treppen in den Lücken der Zuschauerreihen, Zwischenstufen, gelbe Kanten
-    if (fein) for (let z = -len / 2 + .05; z < len / 2; z += CROWD_W) for (const [x, y, d, h] of R) { const zz = Math.min(len / 2 - .55, Math.max(-len / 2 + .55, z)); add(d * .98, .56, 1.1, x + .01, y + .3, zz, stufC[1]); add(d * .5, h * .5, 1.1, x - d * .75, y - h * .25 + .3, zz, stufC[0]); add(.05, .012, 1.1, x - d * .47, y + .59, zz, col(0xd9b92c)); }
+    if (fein) for (let z = -len / 2 + .05; z < len / 2; z += CROWD_W) for (const [k, [x, y, d, h, u]] of R.entries()) { const erst = !k || R[k - 1][4] !== u, zz = Math.min(len / 2 - .55, Math.max(-len / 2 + .55, z)); add(d * .98, .56, 1.1, x + .01, y + .3, zz, stufC[1]); if (!erst) add(d * .5, h * .5, 1.1, x - d * .75, y - h * .25 + .3, zz, stufC[0]); add(.05, .012, 1.1, x - d * .47, y + .59, zz, col(0xd9b92c)); }
     // seitliche Wangen, Rückwand mit Brüstung und Pfeilern
     for (const q of [-1, 1]) for (const [x, y, d, h, u] of R) add(d + .02, y - u + 1.0, .16, x, (y + u + 1.0) / 2, q * (len / 2 + .08), betonC);
     add(.5, top + 1.5, len, xb + .25, (top + 1.5) / 2, 0, betonC); for (let z = -len / 2 + .3; z <= len / 2; z += Math.max(4, (len - .6) / Math.max(1, Math.round(len / 6)))) add(.7, top + 1.5, .5, xb + .95, (top + 1.5) / 2, z, betonC); for (let y = 4; y < top; y += 4) add(.75, .3, len, xb + .9, y, 0, betonC);
@@ -7985,6 +8007,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     R.forEach(([x, y, d, h], k) => { const hR = Math.min(2 * CROWD_W / 12, h + 1.15), xx = x - d * .05, y0 = y - .03, y1 = y0 + hR, z0 = -len / 2, z1 = len / 2, w = (k + q0) % 6, f = w > 2, q = w % 3, u0 = f ? len / CROWD_W : 0, u1 = f ? 0 : len / CROWD_W, v0 = 1 - Math.min(1, (q + 1) * 341 / 1024) + .001, v1 = v0 + .331 * hR / (2 * CROWD_W / 12);
       pos.push(xx, y0, z0, xx, y0, z1, xx, y1, z0, xx, y1, z0, xx, y0, z1, xx, y1, z1); uv.push(u0, v0, u1, v0, u0, v1, u0, v1, u1, v0, u1, v1); for (let i = 0; i < 6; i++) nr.push(-.55, .83, 0); });
     const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); cg.setAttribute('normal', new THREE.Float32BufferAttribute(nr, 3)); grp.add(new THREE.Mesh(cg, crowdM2));
+    if (zwei) { LOGE_M.id !== BID && (LOGE_M.id = BID, LOGE_M.m = lam({ map: TEX.box || null, color: TEX.box ? 0xffffff : 0x8a8f94, emissiveMap: TEX.turmBand0(), emissive: 0xffe2b8, emissiveIntensity: .5 }), LOGE_M.m.map = TEX.turmBand0());   /* Logen: verglaste Räume mit warmem Innenlicht (Foto) */
+      const n = Math.max(1, Math.round(len / 9)), g = new THREE.PlaneGeometry(len, 2.75).rotateY(-Math.PI / 2).translate(xL + 1.58, yL + 1.95, 0), U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setX(i, U.getX(i) * n); grp.add(new THREE.Mesh(g, LOGE_M.m)); }
     if (hgt > 8 && zelt) {   // Membrandach nach Foto der Haupttribüne von Abu Dhabi: Segel an Segel, je eine Mastspitze im hinteren Drittel, Vorderkante zwischen den Spitzen eingezogen
       if (TENT_M.bid !== BID) { TENT_M.bid = BID; TENT_M.tm = new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: .6, metalness: 0, side: THREE.DoubleSide, emissive: new THREE.Color(.95, .86, .68), emissiveIntensity: TH.night ? .34 : .2 }); TENT_M.li = new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .95, .82).multiplyScalar(TH.night ? 2.6 : 1.8) }); }
       const y0 = zwei ? top + 4.2 : Math.max(top + 4.2, hgt), n = Math.max(1, Math.round(len / (zwei ? 15 : 12))), w = len / n / 2, xv = -2.2, xh = xb + 3.2, NU = fein ? 12 : 8, NV = fein ? 10 : 7, P = [], I = [], T2 = [], li = [];
@@ -11418,6 +11442,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   mergeGroups(trackGroup, TRK.nos ? 1000 : 350);   /* Nordschleife (v2.64): größere Kacheln – an der schwersten Stelle lagen ~20–29 Kleinteil-Netze je Material im Bild */
   chunkStrips(trackGroup, TRK.nos ? 1800 : 900);   /* Nordschleife: Streifen in 1800-m-Stücken – halb so viele Zeichenaufrufe (an der schwersten Stelle ~110 weniger) */
   try { bldOverlap(80, true); } catch (e) { console.warn('bldOverlap', e); } for (const c of trackGroup.children) if (c.userData.afterBld) c.userData.afterBld();   // Füll-Gebäude, die in ein gestaltetes Gebäude ragen, entfernen (Monaco hatte 12 solche Stellen)
+  try { hausRelief(trackGroup); } catch (e) { console.warn('hausRelief', e); }
   chunkInstances(trackGroup, TRK.nos ? 480 : 360);   /* größere Kacheln: weniger Zeichenaufrufe */
   try { grassTufts(); } catch (e) { console.warn('grassTufts', e); }
   if (TRK.nos) for (const ch of trackGroup.children) if (ch.userData.part && ch.geometry.boundingSphere) { ch.boundingSphere = ch.geometry.boundingSphere; ch.userData.lodHi = ch.geometry; ch.userData.lodSteps = [[null, 1800]]; LODS.push(ch); }   // lange Strecke: weit entfernte Streckenteile (hinter Wald und Hügeln) nicht zeichnen
@@ -12494,7 +12519,7 @@ function placeOnGrid() {
 const WARM = { rt: null };
 // Vorwärmen: Geometrie-Puffer und Texturen ALLER Objekte (auch der Detailstufen) werden einmal pro Streckenbau auf die Grafikkarte geladen – in einem winzigen Bild (8×8).
 // Sonst lädt der Treiber jedes Teil erst, wenn es zum ersten Mal in Sicht kommt: auf langen Strecken (Spa) ruckelt es dann während der Fahrt.
-let BID = 0, WARM_ID = -1; const TENT_M = { bid: -1, tm: null, post: null };
+let BID = 0, WARM_ID = -1; const LOGE_M = { id: -1, m: null }; TEX.turmBand0 = () => ACG.turm ? (TEX.turmBand = TEX.turmBand || cropTex(ACG.turm, 0, 0, 1024, 170)) : null; const TENT_M = { bid: -1, tm: null, post: null };
 function warmUpTrack() {
   if (WARM_ID === BID || window.__noWarm) return; WARM_ID = BID; const t0 = performance.now();
   try { const rt = new THREE.WebGLRenderTarget(8, 8), prev = renderer.getRenderTarget(), objs = []; scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) objs.push([o, o.visible, o.frustumCulled, o.geometry]); });
