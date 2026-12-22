@@ -29,3 +29,7 @@ Luftbild verglichen (22:45): alle Reihen offen, ohne Dach, deckungsgleich; zwei 
 - [ ] (−846, −229) 93 m, 9,6 m · (−638, −72) 265 m, 8,8 m · (−214, 204) 263 m, 8,8 m · (−727, −46) 94 m, 6,8 m · (17, −11) 289 m, 6,5 m (Start-Ziel) · (−818, −88) 107 m, 6,3 m · (190, 552) 338 m, 5,4 m · (−216, −253) 98 m, 5,0 m · (197, 208) 91 m, 4,2 m · weitere unter 4 m
 ### Interlagos
 - [ ] (345, 177) 9 Abschnitte, 396 m, 10,1 m, bei 1084 m · (−239, −164) 254 m, 3,8 m · (−160, 490) 163 m, 3,3 m · (36, 580) 40 m, 3 m · weitere unter 2,2 m
+### Madrid – Bot B
+- [ ] (38, −19) 502 m, 3,4 m · (−571, −1759) 463 m, 2,6 m · (−574, −1715) 251 m, 2,3 m · (−701, −541) 200 m, 2,1 m · (2, −728) 120 m, 1,8 m; größte Neigung 2,4 %
+### Melbourne, Montréal: im Spiel eben, keine Hangstufen möglich
+### Austin, Mexiko, Abu Dhabi: Messung läuft (bchmifgo2)
