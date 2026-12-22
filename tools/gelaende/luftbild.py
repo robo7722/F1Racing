@@ -30,7 +30,9 @@ def h(t):
 with ThreadPoolExecutor(6) as ex:
     for t,i in ex.map(h,[(i,j) for i in range(nx) for j in range(ny)]):
         if i: W.paste(i,(t[0]*256,t[1]*256))
-W=W.crop((int(a[0]-x0*256),int(a[1]-y0*256),int(b[0]-x0*256),int(b[1]-y0*256))).resize((1400,1400),Image.LANCZOS); d=ImageDraw.Draw(W); f=lambda x,y:((x-X+R)/2/R*1400,(y-Z+R)/2/R*1400)
+W=W.crop((int(a[0]-x0*256),int(a[1]-y0*256),int(b[0]-x0*256),int(b[1]-y0*256))).resize((1400,1400),Image.LANCZOS)
+if os.environ.get('ROH'): W.save(os.environ['ROH']); json.dump([X,Z,R],open(os.environ['ROH']+'.json','w'))   # ohne Raster, für zelte.py
+d=ImageDraw.Draw(W); f=lambda x,y:((x-X+R)/2/R*1400,(y-Z+R)/2/R*1400)
 ST=20 if R<400 else 200
 for g in range(int((X-R)//ST)*ST,int(X+R)+1,ST): d.line([f(g,Z-R),f(g,Z+R)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((f(g,0)[0]+2,2),str(g),fill='yellow')
 for g in range(int((Z-R)//ST)*ST,int(Z+R)+1,ST): d.line([f(X-R,g),f(X+R,g)],fill=(255,255,0) if g%100==0 else (120,120,60),width=1); d.text((2,f(0,g)[1]+2),str(g),fill='yellow')
