@@ -79,6 +79,8 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 - 🔧 Bodentexturen und Übergänge (Gras, Asphalt, Kies, Sand, Erde): Ränder zu hart und fleckig, natürlicher Saum fehlt. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
+- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js), Ergebnis je Strecke beheben
+
 **B. Licht und Farbe** (alles offen)
 - ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · ⬜ Nachtlicht prüfen · ⬜ Himmel und Wolken · ⬜ Bäume und Büsche
 
