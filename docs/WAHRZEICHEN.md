@@ -1,20 +1,20 @@
 # Wahrzeichen – Abhakliste
 
-Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[x]` erst nach Vergleich aus der Nähe, aus Fahrersicht und nach der Klipp-Prüfung.
+Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[x]` erst nach direktem Vergleich mit dem Originalfoto (gleicher Blickwinkel, samt Gelände), Klipp-Prüfung, echten Texturen und bestandenem Kritiker. `[~]` = Form steht, noch offen (Grund dahinter).
 
 ## yas
-- [x] Yas-Hotel mit Brücke
-- [ ] Ferrari World
-- [ ] Zeitenturm (`tower`)
-- [x] Marina mit Jachten
+- [~] Yas-Hotel mit Brücke – Form neu, Brücke seitenrichtig; Glas- und Schalentextur fehlen, Kritiker erneut
+- [~] Ferrari World – nach Luftbild neu, Umgebung (Achterbahnen, Straßen) und Wappen fehlen
+- [~] Shams Tower (`tower`) – nach Streckenfoto neu, Kritiker erneut
+- [~] Marina mit Jachten – Kritiker steht aus
 - [ ] Boxengebäude
 
 ## vegas
-- [ ] Hoteltürme am Strip
-- [x] Eiffelturm-Nachbau
-- [ ] Campanile
-- [ ] Ballonschild
-- [ ] Riesenrad High Roller
+- [~] Hoteltürme am Strip – Baukasten mit Relief, eigene Fassadenfotos fehlen
+- [~] Eiffelturm-Nachbau – Kritiker steht aus
+- [~] Campanile – Kritiker steht aus
+- [~] Ballonschild – Schriftzug und vollständiges Vorbildfoto fehlen
+- [~] Riesenrad High Roller – Umgebung (Promenade) fehlt, Kritiker erneut
 - [ ] Bellagio-See
 - [ ] Casino-Sockelbauten
 - [ ] Boxengebäude (Sphere bleibt)
@@ -129,7 +129,9 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Leuchtturm/Ort
 
 ## rbr
-- [ ] Bulle
+- [~] Bulle mit Bogen – Skulptur nach Foto, Lage nach Luftbild
+- [~] Tribüne Mitte – Keil auf Gerüst, Hang aus dem Foto zurückgerechnet; Rückseite ohne Vorbild
+- [ ] Umfeld: Fahrweg, Hallen, Stadl, Kirche
 - [ ] Red Bull Wing
 - [ ] Boxengebäude
 
@@ -144,6 +146,6 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Podiumsbrücke
 
 ## nos
-- [ ] Nürburg
-- [ ] Aussichtsturm Hohe Acht
+- [~] Nürburg – nach Grundriss und Luftbild neu, bewaldeter Burgberg und Dorf fehlen
+- [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, Kritiker steht aus
 - [ ] Hotel
