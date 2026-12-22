@@ -12,6 +12,12 @@
 - Zandvoort: Dünen nach OSM und Luftbild (`relief.json` → `flaechen`, `flaechenLaden`, Maske im Boden-Shader `groundVar(..., fl)`, Teiche, Buschwerk). Verfahren auch für andere Strecken nutzbar (`tools/gelaende/wasser.py`).
 - Kritik Nürburg (docs/KRITIK-NUERBURG.md) → Bot D (wzD, Branch wahrzeichen-D). Kritik Las Vegas (docs/KRITIK-VEGAS.md) → Bot E (wzE, Branch wahrzeichen-E). A, B, C laufen noch. Probe-Zusammenführung: A, B ohne Konflikt, C eine Stelle.
 - **ElevenLabs läuft wieder (22.12. 21:24).** Angekommen und unter textures/ abgelegt: wz_mc, wz_nacht, wz_sgp, wz_baku, wz_vegas (je 82 Credits Listenpreis, Originale als PNG im Scratchpad/el). Einbau durch die Bots: A = mc, sgp, baku, nacht; E = vegas, nacht. Danach jedes betroffene Bauwerk neu rendern und Kritiker. Alte Bestellungen mit Fluss-Nummer tZOP7Ehg6tgewoQphfCV.
+- **Fassadenblätter komplett (22.12. 21:38):** textures/wz_{mc,sgp,baku,nacht,vegas,sil_wing,bhr,jed,qat,mia,cota,mex,mad,chn,mtl,suz,mel,bra}.jpg, 18 Stück zu 82 Credits Listenpreis; gemessen nach den ersten fünf: 410 Credits (kein Rabatt sichtbar). Hinweise zu verzerrten Feldern stehen in den Nachrichten an die Bots: mia 3, mex 3, suz 1 und suz 3 nicht als Ganzes verwenden.
+- **Laden je Strecke:** `wzLaden(key)`; ein Blatt muss in WZ_BILD bei jeder Strecke stehen, die es nutzt. `__build` ist jetzt async (Skripte: await).
+- **Nachtfassaden:** FAC_NACHT im Stadt-Shader (Glastürme bei TH.night). Noch ansehen: sgp, jed, vegas.
+- **Prüfskript** `tex.js`: listet je Strecke, welche Flächen gezeichnet (GEZ) oder einfarbig sind, nach Quadratmetern.
+- **Zandvoort:** Boxengebäude an der Zielgeraden fehlt (Luftbild: 70 bis 290 m vor Start/Ziel, rechts), Ursache wird gemessen (`boxd.js`).
+- **Testläufe:** run.sh hat eine faire Warteschlange (Ordner warte/), Läufe des Hauptbaums zuerst, drei Plätze.
 - **Teiche:** Ufer entsteht jetzt aus dem Gelände (F.mulde in surfH, Wasserfläche reicht 13 m unter die Böschung); Suzuka-Seen hängen am selben Block. Zandvoort danach erneut ansehen.
 - **Zusammenführung 22.12. 21:25:** Zwischenstände der Bots A, B, C sind in grafik-modelle (Marke `vor-zusammenfuehrung` davor). Spätere Commits der Bots einfach erneut mergen. D (Nürburg) und E (Las Vegas) folgen. Durchlauf `umf.js` über alle Strecken läuft; Ausgabe: [Häuser, {clip, bld-Überlappungen}, ...].
 - **Fahrerlager** (`window.__lager` = [Lastzüge, Teamgebäude]): in Spa angesehen, gut. Steht nur auf Flächen, die die Bodenkarte als befestigt kennt.
