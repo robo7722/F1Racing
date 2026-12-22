@@ -28,3 +28,29 @@ Bestanden: Gebäude/Boxen, Banden/Zäune, Licht/Himmel. Durchgefallen: Wahrzeich
 Schwebeprüfung (erste gültige): 18 Rückseiten von Werbetafeln 16 bis 56 m über dem Boden, Ursache behoben (GEHOBEN); alle Strecken erneut prüfen.
 
 Raidillon-Tribüne (gegen 22:33): nach Foto vom 14.05.2023 (Wikimedia, „Circuit de Spa-Francorchamps 03/04“, Kopie in tools/vorlagen/spa) und Luftbild neu gebaut, neben dem Foto geprüft: Form, Bänder, Dach, Unterbau stimmen. Danach ergänzt: Wald dahinter, kleine Tribüne gegenüber gedreht (ansehen).
+
+## Kritiker: Tribünen Raidillon und Endurance (22:39) – beide DURCHGEFALLEN
+Bestanden: keine Stufen, nichts schwebt, Licht.
+### Raidillon
+- [ ] A Auslauf vor der Tribüne: Gras statt Asphalt mit breiter grüner Farbfläche
+- [ ] A Kurveninnenseite: graue Fläche statt Rasenstreifen und schmaler zweiter Fahrbahn
+- [ ] A Kiesflächen links und rechts der Senke ohne Vorbild
+- [ ] A Schmalseite geschlossen und schwarz; echt: offenes Dreieck, schräger Träger, freie Stützen
+- [ ] B Untergeschosse zu dunkel/flach (zwei helle Betondecken, Glas zurückgesetzt, Geländer)
+- [ ] B Dachuntersicht zu schwarz, Rippen zu grob, helle Vorderkante
+- [ ] B Erd-/Felsböschung mit grünem Netz unter der vorderen Ecke fehlt
+- [ ] B Grasflecken im Asphalt links daneben
+- [ ] B Farbstreifen zu gleichmäßig, echt breite auseinanderlaufende Flächen
+- [ ] B Wald dahinter: dunkle Fichten statt heller Laubbäume
+- [ ] B kleine Zelttribüne gegenüber: Sockel und Stufenwand, echt Stahlgerüst mit Pfosten
+- [ ] C Vorderkante evtl. 10–15 m zu weit hinten (Vermutung; Luftbildumriss war der alte Stand)
+### Endurance
+- [ ] A Böschung und Terrassen unter dem Bau fehlen (Wiese läuft an die Front)
+- [ ] A Asphaltinseln mit weichem Rand in der Wiese
+- [ ] A Kiesbett ohne Vorbild, echt durchgehend Rasen
+- [ ] A Dach über offenen Rängen / zweites Dach mit anderer Höhe (nachsehen: Raidillon-Dach im Hintergrund?)
+- [ ] A Gegenseite: Boxengasse, Mauer, Endurance-Boxen mit Turm fehlen
+- [ ] B Schmalseite geschlossen, Material zu dunkel, unteres Band im Gras
+- [ ] B Hang dahinter braun/gerodet statt leuchtend grün
+- [ ] B Asphalt mit Fugenraster und großen Flecken, wirkt wie Betonplatten
+- [ ] C rechtes Ende reicht über weiße Terrasse
