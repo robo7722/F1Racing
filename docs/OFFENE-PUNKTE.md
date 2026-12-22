@@ -10,6 +10,8 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Las Vegas: Hoteltürme wirklich modellieren, Schilder und Schriften als Texturen, Sockelbauten
 - [ ] Boxengebäude aller Strecken nach den echten Gebäuden, ohne Stufen im Gefälle (Technik fertig, Kontrolle je Strecke)
 - [ ] Tribünen aller Strecken: Lage, Form, Größe, Dach, Blickrichtung mit Luftbild abgleichen; sitzen im Gelände; keine Büsche darin; besonders Abu Dhabi
+- [ ] Fahrerlager hinter den Boxen (Barcelona, Ungarn, Spa, Monza, Spielberg, Zandvoort): Asphalt, Lastzüge, Motorhomes statt Wiese mit Häuschen; Höfe/Lastzüge von Bot B nach dem Zusammenführen übernehmen
+- [ ] Boxen Barcelona/Ungarn: Form der Obergeschosse noch mit Fotos abgleichen (Glasräume und Rückwand fertig)
 - [ ] Ungeklärt: Miami eine Tribüne evtl. auf Auslauffläche, Katar zwei echte Tribünen fehlen
 - [ ] Höhenprofile und Neigung: Red Bull Ring ersetzt, Fahrgefühl und Rundenzeiten dort testen; übrige Strecken nachmessen (Singapur, Baku, Melbourne, Bahrain, Las Vegas noch offen)
 - [ ] Arbeit der drei Bots prüfen und zusammenführen
