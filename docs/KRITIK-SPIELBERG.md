@@ -7,8 +7,8 @@ Bestanden: Wahrzeichen (eingeschränkt), Tribünen (eingeschränkt), Banden/Zäu
 - [ ] A5 kleines Haus auf grauer Scheibe in der Hangwiese
 - [~] A6 (allg) Wege ohne Fahrspuren (gebaut, ansehen); Weg endet stumpf vor dem Zaun
 - [~] A7 Autos parken auf steiler Böschung (gebaut: nur noch flach, ansehen)
-- [ ] A8 Auto: Heckteil mit zu grobem Karomuster (Carbon), klotzig
-- [ ] A9 Auto: Radabdeckung des orangen Autos in Regenbogenfarben
+- [~] A8 (Gewebe dreimal feiner, ansehen) Auto: Heckteil mit zu grobem Karomuster (Carbon), klotzig
+- [x] A9 Auto: bunte Radabdeckung am McLaren ist echt (Google-Chrome-Farben), kein Fehler
 - [ ] B10 (allg) Zuschauer flach; unterste Stufen leer
 - [~] B11 dunkle Ovale auf der Wiese (behoben, ansehen)
 - [ ] B12 Auto: Kanten Frontflügel/Nase gezackt, Radabdeckung nur Ringe

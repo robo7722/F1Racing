@@ -3730,7 +3730,7 @@ TEX.grass = canvasTex(256, 256, (g, w, h) => { grain(g, w, h, [74, 104, 48], 24,
   const S2 = 64, hh = new Float32Array(S2 * S2);
   for (let y = 0; y < S2; y++) for (let x = 0; x < S2; x++) { const cx = Math.floor(x / 8), cy = Math.floor(y / 8), dir = ((cx + cy) % 2), fx = (x % 8) / 8, fy = (y % 8) / 8; hh[y * S2 + x] = dir ? Math.sin(fx * Math.PI) : Math.sin(fy * Math.PI); }
   TEX.carbon = canvasTex(S2, S2, (g, w, h) => { const img = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { const v = 90 + hh[i] * 110, p = i * 4; img.data[p] = v; img.data[p + 1] = v; img.data[p + 2] = v + 6; img.data[p + 3] = 255; } g.putImageData(img, 0, 0); });
-  TEX.carbon.repeat.set(3, 3); TEX.carbonN = normalTex(hh, S2, 1.5, 3);
+  TEX.carbon.repeat.set(10, 10); TEX.carbonN = normalTex(hh, S2, 1.5, 3); TEX.carbonN.repeat.set(10, 10);   /* Gewebe in echter Größe (wenige Millimeter) statt zentimetergroßer Karos am Heck */
   // Laub
   const LS = 256, lh = document.createElement('canvas'); lh.width = lh.height = LS; const lg = lh.getContext('2d'); lg.fillStyle = '#111'; lg.fillRect(0, 0, LS, LS);
   TEX.leaf = canvasTex(LS, LS, (g, w, h) => { g.fillStyle = '#2f4a22'; g.fillRect(0, 0, w, h);
@@ -4458,7 +4458,7 @@ function wheelMat(tk) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = gummi(WMAT.clone()); m.map = t; m.roughness = 0.6; return (WHEEL_MATS[tk] = m);
 }
 const MIRMAT = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0x86bfee, metalness: 0, roughness: 1, envMapIntensity: 0, side: THREE.DoubleSide });   /* Spiegelglas in der Himmelsfarbe der Strecke (nachts dunkel) – als Spiegel der Umgebung zeigte es Gras und Tribünen und wirkte grün */   // Spiegelglas: spiegelt die Umgebung (vorher eine einfarbig hellblaue, selbstleuchtende Fläche – im Cockpit ein weißer Klotz)
-const MATTE = new THREE.MeshStandardMaterial({ vertexColors: true, map: TEX.carbon, normalMap: TEX.carbonN, normalScale: new THREE.Vector2(.5, .5), roughness: .36, metalness: .35, envMapIntensity: 1.3, side: THREE.DoubleSide });
+const MATTE = new THREE.MeshStandardMaterial({ vertexColors: true, map: TEX.carbon, normalMap: TEX.carbonN, normalScale: new THREE.Vector2(.3, .3), roughness: .33, metalness: .35, envMapIntensity: 1.3, side: THREE.DoubleSide });
 const col = h => new THREE.Color(h);
 function wheelGeo(w, comp) {
   const r = 0.36, pr = [[0.22, -w / 2], [r - 0.035, -w / 2], [r, -w / 2 + 0.05], [r, w / 2 - 0.05], [r - 0.035, w / 2], [0.22, w / 2]].map(p => new THREE.Vector2(p[0], p[1]));
