@@ -58,3 +58,8 @@ A Singapur, Monaco, Baku · B Bahrain, Dschidda, Katar, Miami, Austin, Mexiko, M
 
 ## Neue Dateien für die Liste in sw.js
 bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, später yasglas.jpg und wz_*.jpg der Bots.
+
+## Stand 22:49
+- Hangtribünen: Spielberg fertig, Ungarn/Barcelona umgebaut, Spa neu (Endurance-Boxen, Boden nach Luftbild), Liste `docs/TRIBUENEN-HANG.md`.
+- Neue Regel des Nutzers: Banden, Reifenstapel, Absperrungen ohne Stufen. Reifenstapel/Kunststoffblöcke werden geschert, `window.__bandenStufe` misst (hang.js); Bots sind informiert.
+- Läuft: Messung aller Strecken, Barcelona „weißer Block“ (wer.js).
