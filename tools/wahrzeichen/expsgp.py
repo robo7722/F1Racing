@@ -1,7 +1,7 @@
 from wzA_ex import *
 k='sgp'; X,KO,LI=teile(k,V[k]); by={x['i']:x for x in X}; E=osm(k)
 from shapely.geometry import Point
-KO=KO.union(Point(128,-65).buffer(8)).union(Point(26,-142).buffer(8))   # dort stehen Werbetafeln der Strecke
+for q in ((128,-65),(26,-142)): KO=KO.union(LineString([q,LI.interpolate(LI.project(Point(*q))).coords[0]]).buffer(6))   # dort stehen Werbetafeln der Strecke
 SKIP={75,76,1914,1915,1916,817,818,108,109,346,347,46,1042,1045,1387,48,242,853,854,855,857,859,860,861,862,863,865,197,1396,1397,1407,1410,1411,26,27,1907,972,1837,1082,1083,235,365,1288,1480,1653,1765,816,1162,811,1364,229,82,1903,1919,1578,1579,296,298,1682,1683,601,1468,1514,243,240,239,236,682}|set(range(1547,1578))|set(range(1607,1628))
 O={}
 def s(st,*ii,c=None,h=None):
