@@ -20,31 +20,34 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Boxengebäude (Sphere bleibt)
 
 ## mc
-- [ ] Casino de Monte-Carlo
-- [ ] Hôtel de Paris
-- [ ] Fairmont und Tunnel
-- [ ] Fürstenpalast und Felsen
-- [ ] Yacht Club
-- [ ] Schwimmbad Rainier III
-- [ ] Hafen
-- [ ] Häuser am Hang
+Stand 22.12.2026: neu modelliert (Baukasten `wzABau`, Grundrisse OSM). Nicht abgehakt, weil der Kritiker noch keine zweite Runde bestanden hat; Formen und Kamera stimmen mit den Fotos überein, soweit genannt.
+- [ ] Casino de Monte-Carlo (gleiche berechnete Kamera wie Foto; offen: Bronzefiguren und Stuck vereinfacht)
+- [ ] Hôtel de Paris (offen: Wintergarten und Terrasse fehlen)
+- [ ] Fairmont und Tunnel (offen: Logenwände im Foto schräg)
+- [ ] Fürstenpalast und Felsen (offen: Quaderstruktur der Türme)
+- [ ] Yacht Club (offen: Kai besteht noch aus Geländekeilen)
+- [ ] Schwimmbad Rainier III (offen: Fotovergleich)
+- [ ] Hafen (Segelmasten, Jachtgrößen; offen: Mole)
+- [ ] Häuser an der Strecke (192 OSM-Grundrisse)
 - [ ] Berg
 - [ ] Boxenanlage
 
 ## sgp
-- [ ] Marina Bay Sands
-- [ ] Singapore Flyer
+Stand 22.12.2026: neu modelliert, 382 OSM-Bauten plus Wahrzeichen von Hand; Zweitprüfung durch den Kritiker steht aus.
+- [ ] Marina Bay Sands (gleiche berechnete Kamera wie Foto)
+- [ ] Singapore Flyer (gleiche berechnete Kamera; offen: Hochstraße dahinter fehlt)
 - [ ] Esplanade
 - [ ] Fullerton/Anderson Bridge
 - [ ] Supreme Court/City Hall
-- [ ] ArtScience Museum
+- [ ] ArtScience Museum (offen: Promenade)
 - [ ] Boxengebäude
 
 ## baku
+Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zweitprüfung durch den Kritiker steht aus.
 - [ ] Flame Towers
 - [ ] Altstadtmauer mit Maiden Tower
 - [ ] Regierungsgebäude
-- [ ] Boulevard-Bauten
+- [ ] Boulevard-Bauten (Park Bulvar; Kai, Riesenrad, Crystal Hall und Flaggenplatz unverändert)
 
 ## jed
 - [ ] Jeddah Tower/Uferturm
