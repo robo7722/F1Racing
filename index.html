@@ -3439,7 +3439,11 @@ function buildEnv(groundCol) {
   if (TH && TH.vegas) for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, c = new THREE.Color([0xff2bd6, 0x00e5ff, 0xffd400, 0x7c3aed, 0xff6a00][k % 5]).multiplyScalar(1.1), m = mk(new THREE.PlaneGeometry(8, 3 + (k % 3) * 2), c, 0); m.position.set(Math.cos(a) * 30, 2 + (k % 4) * 2.5, Math.sin(a) * 30); m.lookAt(0, 3, 0); }
   // Nachtrennen: Flutlichtbänke rund um die Strecke – sonst spiegelt der Lack nur schwarzen Himmel und das Auto wirkt wie eine Silhouette
   if (night) for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, m = mk(new THREE.PlaneGeometry(7, 2.2), new THREE.Color(5.5, 5.2, 4.7), 0); m.position.set(Math.cos(a) * 34, 15 + (k % 2) * 5, Math.sin(a) * 34); m.lookAt(0, 0, 0); }
-  const rt = pmrem.fromScene(es, 0.03);
+  // Spiegelungen wie auf echtem Klarlack: fotografierte Wolken am Himmel, unregelmäßige Kante aus Bäumen, Tribünen und Boxen statt eines glatten Bandes
+  const envT = []; if (!night && !(TH && TH.envSky) && ACG.wolken_a) { const t = new THREE.Texture(ACG.wolken_a); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.x = 2; t.needsUpdate = true; envT.push(t); const m = new THREE.Mesh(new THREE.SphereGeometry(70, 48, 16, 0, Math.PI * 2, .38, 1.08), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(1.5, 1.48, 1.44) })); es.add(m); tmp.push(m); }
+  { let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647, wald = TH && TH.trees === 'forest'; for (let k = 0; k < 26; k++) { const a = (k + rn() * .8) / 26 * Math.PI * 2, hell = k % 7 === 2, h = hell ? 5 + rn() * 3 : 5 + rn() * 7, m = mk(new THREE.PlaneGeometry(hell ? 15 : 6 + rn() * 9, h), night ? 0x0a0a0e : hell ? 0x8f9294 : wald ? new THREE.Color(0x1c2a15).multiplyScalar(.7 + rn() * .9) : new THREE.Color(0x55524b).multiplyScalar(.6 + rn() * .8), 0); m.position.set(Math.cos(a) * 52, -3 + h / 2, Math.sin(a) * 52); m.lookAt(0, m.position.y, 0); } }
+  const rt = pmrem.fromScene(es, 0.012);   /* schärfere Spiegelung: Klarlack zeigt Wolkenkanten */
+  for (const t of envT) t.dispose();
   if (envRT) envRT.dispose(); envRT = rt;
   ENVP.tex = rt.texture; ENVP.on = envProbe(es); scene.environment = ENVP.on ? null : rt.texture;
   for (const m of tmp) { m.geometry.dispose(); m.material.dispose(); }
