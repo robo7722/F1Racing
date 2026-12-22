@@ -55,6 +55,18 @@ k = ld('boden')[1090:2040, 10:1010]; m = blurx(blurx(k.mean(-1), 90, 1), 90, 0)[
 w = ld('lenkrad', 'RGBA'); al = w[..., 3:4] / 255; w = w[..., :3] * al + np.array([20, 21, 23]) * (1 - al); w[52:104, 1000:1722] = 14; w[122:606, 996:1730] = 8
 # oben das Foto (für die erhabenen Knöpfe), unten dieselbe Platte OHNE Knöpfe (sonst schauen die fotografierten Knöpfe unter den modellierten hervor)
 KN = [(205, 165, 2, -7, 105), (252, 163, 14, 16, 115), (300, 163, 17, 5, 106), (125, 45, -8, 22, 99), (145, 63, 0, -7, 97), (154, 104, 13, 7, 97), (366, 61, -11, 8, 98), (386, 43, 10, 35, 99), (352, 105, 12, 1, 100), (155, 174, 22, 1, 102), (184, 200, -2, 2, 106), (219, 205, 4, -9, 102), (255, 208, -5, 3, 105), (289, 206, 5, -17, 102), (325, 200, -3, 4, 106), (348, 175, 27, -9, 104), (97, 37, 0, -1, 100), (415, 37, 0, -1, 100)]
+# Druckknöpfe gerade richten: Sockelring und Kappe haben im Foto verschiedene Mitten (Kamera schräg), dadurch schien jeder Knopf woandershin zu zeigen.
+# Kappe auf die Ringmitte verschieben, Ring und Kante rundum gleich (Median über den Winkel). (Raster x, y, Ringmitte x, y, Ringradius, Kappenmitte x, y, Kappenradius; Ausschnitt 250 Punkte)
+KG = [(125, 45, 117, 147, 99, 110, 135, 61), (145, 63, 125, 118, 97, 119, 107, 64), (154, 104, 138, 132, 97, 131, 126, 63), (366, 61, 114, 133, 98, 119, 127, 66), (386, 43, 135, 160, 99, 138, 157, 66), (352, 105, 137, 126, 100, 140, 120, 63), (155, 174, 147, 126, 101, 140, 125, 64), (184, 200, 123, 127, 105, 117, 123, 66), (219, 205, 129, 116, 101, 120, 116, 74), (255, 208, 120, 128, 104, 119, 125, 68), (289, 206, 130, 108, 101, 126, 108, 74), (325, 200, 122, 129, 105, 125, 125, 68), (348, 175, 152, 116, 103, 158, 115, 64), (97, 37, 125, 124, 104, 120, 133, 72), (415, 37, 125, 124, 104, 128, 133, 72)]
+def hol(im, x, y):
+    x = np.clip(x, 0, im.shape[1] - 1.001); y = np.clip(y, 0, im.shape[0] - 1.001); i = x.astype(int); j = y.astype(int); u = (x - i)[..., None]; v = (y - j)[..., None]
+    return (im[j, i] * (1 - u) + im[j, i + 1] * u) * (1 - v) + (im[j + 1, i] * (1 - u) + im[j + 1, i + 1] * u) * v
+w0 = w.astype(float).copy(); w = w.astype(float); yy, xx = np.mgrid[:w.shape[0], :w.shape[1]]
+for x, y, ax, ay, ro, bx, by, rc in KG:
+    q = 250 / 150; X, Y = x * 5.3125, y * 5.3125; A = np.array([X + (ax - 125) / q, Y + (ay - 125) / q]); B = np.array([X + (bx - 125) / q, Y + (by - 125) / q]); ro /= q; rc /= q
+    rr = np.arange(0, ro * 1.03, .5); an = np.linspace(0, 2 * np.pi, 180, endpoint=False); pr = []
+    for r_ in rr: k = np.clip((r_ - rc) / (ro - rc), 0, 1); c = B + (A - B) * k; pr.append(np.median(hol(w0, c[0] + r_ * np.cos(an), c[1] + r_ * np.sin(an)), 0))
+    pr = np.array(pr); dx, dy = xx - A[0], yy - A[1]; d = np.hypot(dx, dy); m = d < ro * 1.02; ring = np.stack([np.interp(d[m], rr, pr[:, c]) for c in range(3)], -1); kap = hol(w0, B[0] + dx[m], B[1] + dy[m]); f = np.clip((d[m] / rc - .8) / .1, 0, 1)[:, None]; w[m] = kap * (1 - f) + ring * f
 p = w.copy(); fl = np.tile(w[612:662, 1040:1690], (40, 6, 1))[:w.shape[0], :w.shape[1]]; yy, xx = np.mgrid[:w.shape[0], :w.shape[1]]
 for i, (x, y, dx, dy, r) in enumerate(KN):
     q = 250 / 260 if i < 3 else 250 / 150; d = np.hypot(xx - x * 5.3125 - dx / q, yy - y * 5.3125 - dy / q) / (r / q); f = np.clip((1.2 - d) / .1, 0, 1)[..., None]; p = p * (1 - f) + fl * .8 * f

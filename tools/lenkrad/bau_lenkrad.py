@@ -28,8 +28,8 @@ def bil(F, q):
     fx = (q[:, 0] - xs[0]) / g; fy = (q[:, 1] - ys[0]) / g; i = np.clip(fx.astype(int), 0, len(xs) - 2); j = np.clip(fy.astype(int), 0, len(ys) - 2); u = fx - i; v = fy - j
     return F[j, i] * (1 - u) * (1 - v) + F[j, i + 1] * u * (1 - v) + F[j + 1, i] * (1 - u) * v + F[j + 1, i + 1] * u * v
 st = lambda e0, e1, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - e0) / (e1 - e0), 0, 1))
-def griff(q): return st(.122, .172, np.abs(q[:, 0]))
-def mitte(q): s = griff(q); return .015 + s * (.038 + .12 * (q[:, 1] + .038) - .015)
+def griff(q): return st(.120, .182, np.abs(q[:, 0]))
+def mitte(q): s = griff(q); return .015 + s * (.028 + .12 * (q[:, 1] + .038) - .015)
 def halb(q): return .017 + griff(q) * .0075
 def rund(q): return .006 + st(.14, .178, np.abs(q[:, 0])) * .0165
 def prof(q, d): r = rund(q); t = np.clip(d / r, 0, 1); h = halb(q); k = np.sqrt(np.clip(1 - (1 - t) ** 2, 0, 1)); return h - np.minimum(r, h - .0005) * (1 - k)
