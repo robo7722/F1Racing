@@ -8,15 +8,15 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Strecke | Gelände/Boden | Echte Häuser | Fahrerlager | Fotoblatt da | Fotoblatt eingebaut | Kritiker bestanden | Zuständig |
 |---|---|---|---|---|---|---|---|
 | Spa | ✅ | ✅ | ✅ | – | – | ⬜ | ich |
-| Barcelona | ✅ | ✅ | 🔧 | – | – | ⬜ | ich |
+| Barcelona | ✅ | ✅ | ✅ | – | – | ⬜ | ich |
 | Ungarn | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
 | Spielberg | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
 | Monza | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
-| Zandvoort | 🔶 Teichufer neu | ✅ | 🔧 Ziellinie 125 m vor | – | – | ⬜ | ich |
+| Zandvoort | ✅ Dünen, Teiche | ✅ | 🔶 Ziellinie 125 m vor, Boxen ansehen | – | – | ⬜ | ich |
 | Abu Dhabi | ✅ | ✅ | – | ✅ yasglas | ✅ | Hotel ✅, Rest ⬜ | ich |
-| Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔧 | ⬜ | Bot A |
-| Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔧 | ⬜ | Bot A |
-| Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔧 | ⬜ | Bot A |
+| Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔶 | ⬜ | Bot A |
+| Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔶 | ⬜ | Bot A |
+| Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔶 | ⬜ | Bot A |
 | Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔧 | ⬜ | Bot B |
 | Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔧 | ⬜ | Bot B |
 | Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔧 | ⬜ | Bot B |
@@ -24,13 +24,13 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔧 | Haupttribüne ✅ | Bot B |
 | Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔧 | ⬜ | Bot B |
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔧 | ⬜ | Bot B |
-| Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔧 | ⬜ | Bot C |
-| Shanghai | 🔶 Klipp-Funde | ✅ | – | ✅ wz_chn | 🔧 | ⬜ | Bot C |
-| Montréal | 🔧 echter Inselumriss | ✅ | 🔶 | ✅ wz_mtl | 🔧 | ⬜ | Bot C |
-| Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔧 | ⬜ | Bot C |
-| Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔧 | ⬜ | Bot C |
-| Interlagos | ✅ | ⬜ Kartendaten fehlen | 🔶 | ✅ wz_bra | 🔧 | ⬜ | Bot C |
-| Nürburgring | 🔧 Laserscan-Gelände | ⬜ | – | – | – | ⬜ | Bot D |
+| Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔶 | ⬜ | Bot C |
+| Shanghai | 🔶 Klipp-Funde | ✅ | – | ✅ wz_chn | 🔶 | ⬜ | Bot C |
+| Montréal | 🔶 echtes Ufer | ✅ | 🔶 | ✅ wz_mtl | 🔶 | ⬜ | Bot C |
+| Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔶 | ⬜ | Bot C |
+| Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔶 | ⬜ | Bot C |
+| Interlagos | ✅ | 🔶 geholt | 🔶 | ✅ wz_bra | 🔶 | ⬜ | Bot C |
+| Nürburgring | 🔶 Laserscan-Gelände | ⬜ | – | ✅ wz_nos | 🔶 | ⬜ | Bot D |
 | Las Vegas | ⬜ | OSM der Bots | – | ✅ wz_vegas, wz_nacht | 🔧 (eingesetzt) | High Roller ✅ | Bot E, Sphere bleibt |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
@@ -79,7 +79,7 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 - 🔶 Bodentexturen und Übergänge: Saum, entrümpelte Bodenkarte, Gras nur auf Wiese, Fahrphysik passend; in Spa und Barcelona angesehen. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
-- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js), Ergebnis je Strecke beheben
+- 🔧 Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:15 Uhr gelten nicht (Prüfung war fehlerhaft)
 
 **B. Licht und Farbe**
 - 🔧 Autolack (Wolken in der Spiegelung eingebaut, ansehen) · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · ✅ Laubkronen aus Fotos (Spa angesehen, sehr gut), 🔶 Unterholz am Waldrand
@@ -94,4 +94,4 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - ⬜ Hände und Daumen · ⬜ Bodenlöcher · ⬜ Klipp-Prüfung aller Strecken · ⬜ Leistung (Galaxy S26, Regen, Nacht, niedrige Stufe) · ⬜ origin/main zusammenführen, Version, sw.js · ⬜ Notizen im Vault, Vorher/Nachher-Bilder, Freigabe
 
 ## ElevenLabs
-22 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.
+23 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.
