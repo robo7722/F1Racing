@@ -8435,6 +8435,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     { const c = Math.cos(rot), sn = Math.sin(rot), fp = L2 => [[-0.5, -L2 / 2 - 0.5], [dep + 0.5, -L2 / 2 - 0.5], [dep + 0.5, L2 / 2 + 0.5], [-0.5, L2 / 2 + 0.5]].map(([lx, lz]) => [b.x + lx * c + lz * sn, b.z - lx * sn + lz * c]);   /* Tribünen stecken nie ineinander (enge Kurven) */
       let L3 = len; while (L3 >= len * 0.5 && standP.some(P => polyHit(P, fp(L3)))) L3 -= len * 0.125; if (L3 < len * 0.5) { window.__whyS = (window.__whyS || []).concat([[Math.round(s), side, 'stand']]); return false; } len = L3; standP.push(fp(len)); }
     const grp = new THREE.Group(); grp.position.set(b.x, 0, b.z); grp.rotation.y = rot; trackGroup.add(grp);
+    if (TRK === TRACKS.bcn && modL(s) > 300 && modL(s) < L - 300) grp.userData.ohneDach = grp.userData.sockel = true;
     buildStand(grp, len + (chain ? 2.1 : 0), dep, TRK.standDep ? 15 : 13);   /* gerade Haupttribüne: ohne Lücken */
     const c = trackAt(s, side * (w + 14)), ex = [c.x, c.z, len / 2 + 14]; ex.st = true; excl.push(ex); return true;
   };
