@@ -11764,7 +11764,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
     else ring(ext * 0.5 + 1300, 700, 0, 0, 8, 360, false);
   }
 
-  if (FLA) { const wm = wellen(new THREE.MeshStandardMaterial({ color: 0x2c3a34, roughness: .1, metalness: .25, envMapIntensity: 1.1 }), .45); nahDem(PX[0], PZ[0]); for (const q of FLA.teiche) { const w = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(offsetPoly(q.P, 2.5).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2).translate(0, q.y, 0), wm); w.userData.fixed = w.userData.noMerge = true; w.userData.clipSkip = true; w.receiveShadow = true; trackGroup.add(w); } }   // Dünenteiche
+  if (FLA && NAH && FLA.teiche.length) { const wm = wellen(new THREE.MeshStandardMaterial({ color: 0x2c3a34, roughness: .1, metalness: .25, envMapIntensity: 1.1 }), .45); nahDem(PX[0], PZ[0]); for (const q of FLA.teiche) { const w = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(offsetPoly(q.P, 2.5).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2).translate(0, q.y, 0), wm); w.userData.fixed = w.userData.noMerge = true; w.userData.clipSkip = true; w.receiveShadow = true; trackGroup.add(w); } }   // Dünenteiche
   // Bäume / Palmen
   {
     const ul = S.gfx === 'ultra' ? 1.4 : 1, nT = Math.round((TH.trees === 'forest' ? (hi ? 9000 : 3500) * (TH.treeMul ?? 1) : (hi ? 520 : 240)) * ul);
