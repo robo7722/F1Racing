@@ -46,7 +46,7 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 22.12. 21:08: ElevenLabs regelmäßig versuchen; alles muss danach mit den richtigen Texturen noch einmal geprüft werden.
 
 - 22.12. 21:30: „Endlich können wir alle Texturen machen! … Alle Wahrzeichen mit Texturen checken lassen und alles texturieren.“ → Freigabe für alle nötigen ElevenLabs-Bilder; jedes Wahrzeichen nach dem Texturieren einzeln zum Kritiker; alles noch Gezeichnete ersetzen.
-- 22.12. 21:50: „Du denkst noch an die Normal Maps von vorhin? Du wolltest die auch bei Monaco nutzen.“ → aus jedem Fassadenblatt eine Normal Map ableiten (wz_*_n.jpg) und im Bau-Shader nutzen, Monaco zuerst; Natursteinmauer (natur.jpg, Feld 6) ebenfalls.
-- 22.12. 21:52: „Verliere nicht den Überblick, mache dir Notizen, was erledigt ist und was noch ansteht.“ → docs/UEBERSICHT.md, nach jedem Schritt aktualisieren.
-- 22.12. 21:57: „und auch die Bodentexturen mit Übergängen. Auf das achtet der Kritiker-Bot auch, oder?“ → war bisher kein fester Prüfpunkt; jetzt im Auftrag des Kritikers und je Strecke in der Übersicht.
-- 22.12. 22:02: „Der Kritiker soll alles überprüfen mit den gleichen Kriterien.“ → Regel in CLAUDE.md und im Auftrag des Kritikers; Prüfliste je Strecke in UEBERSICHT.md.
+- 22.12. gegen 21:43: „Du denkst noch an die Normal Maps von vorhin? Du wolltest die auch bei Monaco nutzen.“ → aus jedem Fassadenblatt eine Normal Map ableiten (wz_*_n.jpg) und im Bau-Shader nutzen, Monaco zuerst; Natursteinmauer (natur.jpg, Feld 6) ebenfalls.
+- 22.12. gegen 21:45: „Verliere nicht den Überblick, mache dir Notizen, was erledigt ist und was noch ansteht.“ → docs/UEBERSICHT.md, nach jedem Schritt aktualisieren.
+- 22.12. gegen 21:48: „und auch die Bodentexturen mit Übergängen. Auf das achtet der Kritiker-Bot auch, oder?“ → war bisher kein fester Prüfpunkt; jetzt im Auftrag des Kritikers und je Strecke in der Übersicht.
+- 22.12. gegen 21:49: „Der Kritiker soll alles überprüfen mit den gleichen Kriterien.“ → Regel in CLAUDE.md und im Auftrag des Kritikers; Prüfliste je Strecke in UEBERSICHT.md.

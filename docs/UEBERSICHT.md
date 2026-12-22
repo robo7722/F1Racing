@@ -1,8 +1,8 @@
 # Übersicht Grafik-Umbau: was erledigt ist, was ansteht
 
-**Zuerst lesen.** Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, 21:52: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
+**Zuerst lesen.** Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, gegen 21:45: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
-Stand: 22.12.2026, 21:55 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
+Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
 ## Je Strecke
 | Strecke | Gelände/Boden | Echte Häuser | Fahrerlager | Fotoblatt da | Fotoblatt eingebaut | Kritiker bestanden | Zuständig |
