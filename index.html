@@ -7113,8 +7113,8 @@ function cutAA(m, texPx = 1024) { const prev = m.onBeforeCompile, pk = m.customP
 function treeMat(k) { const m = lam({ map: treeAtlas(k), alphaTest: 0.42, vertexColors: true, side: THREE.DoubleSide, roughness: .9 }), prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
   m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
     sh.vertexShader = 'attribute float aBk;\n' + sh.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n vColor.xyz = mix( vColor.xyz, color, aBk );\n#endif');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize( vNormal );   // Rückseiten nicht umdrehen: Unterseiten der Karten waren sonst schwarz\n').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * ' + (TH.night ? '0.015' : '0.075') + ';   // Streulicht im Laub: Gegenlichtseite nicht schwarz\n'); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tree2' + (TH.night ? 1 : 0); }; return cutAA(m, m.map.image.width); }
+    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize( vNormal );   // Rückseiten nicht umdrehen: Unterseiten der Karten waren sonst schwarz\n' + (TH.night ? ' diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ), diffuseColor.rgb, 0.6 ) * 0.36;   // Nacht: Laub nimmt nur Umgebungslicht an und leuchtet nicht grün aus der Dunkelheit\n' : '')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * ' + (TH.night ? '0.015' : '0.075') + ';   // Streulicht im Laub: Gegenlichtseite nicht schwarz\n'); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tree3' + (TH.night ? 1 : 0); }; return cutAA(m, m.map.image.width); }
 // Publikum: Fotofiguren (textures/publikum_*.jpg). ton = Hemdfarbe der Fans (Zandvoort: orange) – färbt nur Kleidung, keine Haut und keine Haare
 const CROWD_T = {};
 function crowdMat(ton) { const key = ton || 0; let t = CROWD_T[key];
@@ -12354,7 +12354,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     for (const b of blds) { const [x, z, w, h2, l, r] = b;
       if (h2 <= 45) { lo.push(b); continue; }   // Dachaufbau steckt bereits im Baukörper (Treppenhaus) – keine zusätzlichen Kästen, die sich durchdringen
       hiB.push(b); }   // Türme aus einem Stück: gestapelte Teile wirkten wie drei Gebäude übereinander und zeigten helle Dachstreifen
-    const cols = rivi ? [0xffffff, 0xf6f2ec, 0xfffaf2, 0xefece6] : TH.night ? [0xffffff, 0xe6e8ec, 0xdcdad6, 0xeceae6, 0xd6d8dc, 0xf2f0ec] : [0xe8eef8, 0xf2f0ee, 0xdfe6f0, 0xeef0f2, 0xe4e8ee, 0xf6f4f2], gcols = rivi ? [0xfff0e0, 0xffd6c2, 0xf8e2c0, 0xffffff, 0xf0c8b0] : [0xffffff, 0xdfe8f2, 0xe8e4dc, 0xd8e2ea];
+    const cols = rivi ? [0xffffff, 0xf6f2ec, 0xfffaf2, 0xefece6] : TH.night ? [0x6e6e70, 0x5e6064, 0x66645f, 0x6a6864, 0x56585e, 0x72706a] : [0xe8eef8, 0xf2f0ee, 0xdfe6f0, 0xeef0f2, 0xe4e8ee, 0xf6f4f2], gcols = rivi ? [0xfff0e0, 0xffd6c2, 0xf8e2c0, 0xffffff, 0xf0c8b0] : [0xffffff, 0xdfe8f2, 0xe8e4dc, 0xd8e2ea];
     // flache Häuser als gegliederter Baukörper statt Kiste: Eckpfeiler, umlaufende Brüstung, Geschossbänder vorn/hinten, Treppenhaus auf dem Dach
     // (Einheitsmaß 1×1×1; die Fassade rechnet ihre UV aus Position × Instanz-Skalierung, Fenster bleiben dadurch überall gleich groß)
     window.__kitPitch = RG.pitch; const kit = houseKit(RG.kit);
