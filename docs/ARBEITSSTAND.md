@@ -3,7 +3,8 @@
 **Nach einem Komprimieren zuerst lesen:** diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
 ## Gerade in Arbeit (22.12.2026, abends)
-- Landschaft natürlich machen mit echtem Relief: `relief.json` (`fern` = Berge bis 14 km, `nah` = Gelände an der Strecke), Funktionen `fernRelief()`, `nahDem()`. Red Bull Ring fertig und angesehen. Daten für Spa, Barcelona, Ungarn, Suzuka, Mexiko, Interlagos, Madrid, Austin, Zandvoort laufen (`python tools/gelaende/relief.py ...`, danach `python tools/gelaende/relief_packen.py <Scratchpad>/osm`). Danach je Strecke ansehen; `nah` für Zandvoort noch holen (Dünen), dann fallen die Kugelhügel automatisch weg.
+- Landschaft natürlich machen mit echtem Relief: `relief.json` (`fern` = Berge bis 14 km, `nah` = Gelände an der Strecke), `fernRelief()`, `nahDem()`. `fern`: bcn bra cota hun mad mex monza mtl rbr sil spa suz zan; `nah`: bcn hun spa zan. Der mitwandernde Waldstreifen entfällt dort. Angesehen und gut: rbr, spa, bcn, bra. Noch ansehen: hun suz mex mad cota zan monza sil mtl. Baku, Las Vegas, Melbourne: keine Kartendatei für `relief.py` im Scratchpad. Schwarze Kästen (ungültige Lichtwerte im Leuchteffekt) behoben.
+- ElevenLabs nimmt seit 22.12. abends wieder Bestellungen an (Yas-Glas läuft, 82 Credits). Kommt das Bild an, die übrigen aus `tools/texturen/bestellungen.json` nachbestellen.
 - ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
 
 ## Zuletzt fertig
