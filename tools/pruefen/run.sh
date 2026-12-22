@@ -9,4 +9,4 @@ P=$3; ab() { [ -n "$KP" ] && kill $KP 2>/dev/null; powershell.exe -NoProfile -Ex
 mkdir -p $SP/$1/$2
 { echo "window.__K='$2'; ${V:-}"; cat $SP/${JS:-a.js}; } > $SP/s_$1_$2_$3.js
 python $SP/probe.py $2 --port $3 ${X:-} --script "$(cygpath -m $SP)/s_$1_$2_$3.js" --out "$(cygpath -m $SP)/$1/$2" --timeout 400 > $SP/log_$1_$2_$3.txt 2>&1 &
-KP=$!; wait $KP; cut -c1-6000 $SP/log_$1_$2_$3.txt; rm -f $SP/log_$1_$2_$3.txt; (powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w $SP)\\aufraeumen.ps1" $P >/dev/null 2>&1 &)
+KP=$!; wait $KP; cut -c1-6000 $SP/log_$1_$2_$3.txt; rm -f $SP/log_$1_$2_$3.txt; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w $SP)\\aufraeumen.ps1" $P >/dev/null 2>&1   # erst aufräumen, dann den Platz freigeben (im Hintergrund traf es den nächsten Lauf am selben Port)

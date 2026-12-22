@@ -18,6 +18,7 @@
 - **Prüfskript** `tex.js`: listet je Strecke, welche Flächen gezeichnet (GEZ) oder einfarbig sind, nach Quadratmetern.
 - **Zandvoort:** Boxengebäude an der Zielgeraden fehlt (Luftbild: 70 bis 290 m vor Start/Ziel, rechts), Ursache wird gemessen (`boxd.js`).
 - **Testläufe:** run.sh hat eine faire Warteschlange (Ordner warte/), Läufe des Hauptbaums zuerst, zwei Plätze (drei waren zu viel für den Speicher).
+- **Testbrowser:** Aufräumen läuft jetzt vor der Freigabe des Platzes (vorher im Hintergrund: ließ Browser hängen und beendete vermutlich Läufe am selben Port, daher die stillen Abbrüche). `waisen.ps1` schließt nur Testbrowser ohne laufendes probe.py; bei wenig freiem Speicher aufrufen.
 - **Teiche:** Ufer entsteht jetzt aus dem Gelände (F.mulde in surfH, Wasserfläche reicht 13 m unter die Böschung); Suzuka-Seen hängen am selben Block. Zandvoort danach erneut ansehen.
 - **Zusammenführung 22.12. 21:25:** Zwischenstände der Bots A, B, C sind in grafik-modelle (Marke `vor-zusammenfuehrung` davor). Spätere Commits der Bots einfach erneut mergen. D (Nürburg) und E (Las Vegas) folgen. Durchlauf `umf.js` über alle Strecken läuft; Ausgabe: [Häuser, {clip, bld-Überlappungen}, ...].
 - **Fahrerlager** (`window.__lager` = [Lastzüge, Teamgebäude]): in Spa angesehen, gut. Steht nur auf Flächen, die die Bodenkarte als befestigt kennt.
