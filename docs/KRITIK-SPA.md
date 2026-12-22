@@ -13,3 +13,5 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer, Banden/Zäune, Licht/Himm
 - [ ] B11 (allg) Kronen lösen sich beim Stufenwechsel in Punktraster auf
 - [ ] C12 (allg) Kies ohne Steine/Staub auf Randstein und Asphalt
 Nicht geprüft: La Source, Eau Rouge aus Fahrersicht, Rückseiten; Bodenfotos nachholen.
+
+Stand 22:16: neues Bild angesehen: geschlossener Wald, gegliederte Hallen, grüne Fernhügel, keine Wegreste. Runde 2 läuft.
