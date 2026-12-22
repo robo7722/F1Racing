@@ -2,7 +2,7 @@
 
 **Zuerst lesen.** Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, gegen 21:45: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
-Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
+Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
 ## Je Strecke
 | Strecke | Gelände/Boden | Echte Häuser | Fahrerlager | Fotoblatt da | Fotoblatt eingebaut | Kritiker bestanden | Zuständig |
@@ -36,10 +36,10 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
-| Spa (Runde 2, KRITIK-SPA.md) | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ | ✅ |
+| Spa (Runde 2 + Tribünen Runde 3; danach umgebaut, neue Runde offen) | ❌ | ✅ (B offen) | ❌ (ohne Stufen bestätigt) | ❌ | ❌ | ✅ | ✅ |
 | Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Spielberg (Runde 1, KRITIK-SPIELBERG.md) | ✅ (eingeschränkt) | ❌ | ✅ (eingeschränkt) | ❌ | ❌ | ✅ | ✅ |
+| Spielberg (Runde 2, KRITIK-SPIELBERG.md; danach umgebaut, Runde 3 offen) | ❌ | ❌ | ❌ (ohne Stufen bestätigt) | ❌ | ❌ (Bäume ✅) | ❌ B | ✅ |
 | Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -62,6 +62,11 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Nürburgring | ❌ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Las Vegas | ❌ (High Roller ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | **Überall gleich** | Autos ❌ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
+
+## Ohne Stufen (Nutzer 22.12.2026: Tribünen, Banden, Reifenstapel, Absperrungen)
+- Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg · 🔶 Spa, Barcelona, Ungarn umgebaut · ⬜ Suzuka, Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
+- Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos; übrige laufen
+- Leitplanken, Mauern, Zäune: durchgehende Linienzüge, bauartbedingt stufenlos
 
 ## Je Thema
 **A. Umgebung und Wahrzeichen**
