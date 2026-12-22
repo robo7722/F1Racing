@@ -6194,7 +6194,7 @@ rubberLine = function (mesh) { rubberLine0x(mesh); if (!mesh || !RL || !TRK || !
   for (let k = 0; k < P.count; k++) { const x = P.getX(k), z = P.getZ(k); if (!xcOn(x, z)) continue; const j = xcNear3(x, P.getY(k), z).j; A.array[k * 2] = (RL[j] + HW[j]) / (2 * HW[j]); A.array[k * 2 + 1] = HW[j]; } A.needsUpdate = true; };
 /*}@suz:x2*/
 let POCK = null, POCKETS = [];   // asphaltierte Notausgänge (Schikanen): Seiten-Bits je Streckenpunkt + Flächen zum Füllen
-let LOWER = 4, ROAD_WAIT = null, HOLES = 0, MC_CHIC = null, MC_DEM = null, MC_TERR = [], MC_PADS = null, BANDW = null, HORIZ = null, BANDS = [], MC_SEA = null, MC_ISL = null, MJ = null, SPI = null, PAVEZ = null, KERBL = null, KERBR = null, REFNW = null, WTL = null, WTR = null, GOL = null, GOR = null, HILLW = null, RISE = null, ELEV, SLOPE, FLAT = true, ELMEAN = 0, HG = null, HW, NOWALL, TRK, TH, N, L, DS, PX, PZ, TX, TZ, RX, RZ, KS, KP, KR, RL, profBot = null, WL, WR, GRL, GRR, PVBL = null, PVBR = null, KERB, profP, profAI, inSign = 1, poleSide = 1, hotelRoof = null;
+let pitSideDbg = 0, LOWER = 4, ROAD_WAIT = null, HOLES = 0, MC_CHIC = null, MC_DEM = null, MC_TERR = [], MC_PADS = null, BANDW = null, HORIZ = null, BANDS = [], MC_SEA = null, MC_ISL = null, MJ = null, SPI = null, PAVEZ = null, KERBL = null, KERBR = null, REFNW = null, WTL = null, WTR = null, GOL = null, GOR = null, HILLW = null, RISE = null, ELEV, SLOPE, FLAT = true, ELMEAN = 0, HG = null, HW, NOWALL, TRK, TH, N, L, DS, PX, PZ, TX, TZ, RX, RZ, KS, KP, KR, RL, profBot = null, WL, WR, GRL, GRR, PVBL = null, PVBR = null, KERB, profP, profAI, inSign = 1, poleSide = 1, hotelRoof = null;
 const trackGroup = new THREE.Group(); scene.add(trackGroup);
 const wrapL = x => x - L * Math.round(x / L);
 const modL = x => ((x % L) + L) % L;
@@ -7874,7 +7874,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   const excl = []; // Sperrkreise für Bäume
   const inTrack = (x, z) => { let c = false; for (let i = 0, j = N - 2; i < N; j = i, i += 2) { const xi = PX[i], zi = PZ[i], xj = PX[j], zj = PZ[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
   // Boxengasse + Gebäude (Innenseite)
-  const pitSide = TRK.pitOut ? -inSign : inSign;   // Abu Dhabi: Boxen außen (rechts der Start-Ziel-Geraden)
+  const pitSide = TRK.pitOut ? -inSign : inSign; pitSideDbg = pitSide;   // Abu Dhabi: Boxen außen (rechts der Start-Ziel-Geraden)
   let pitOK = !TRK.noPit;
   for (let s = -300; s <= 160 && pitOK; s += 10) { const p = trackAt(s, 0), w = wallAt(p.i, pitSide); for (const o of [w + 3, w + 9, w + 18, w + 25]) { const q = trackAt(s, pitSide * o); if (!trackFree(q.x, q.z, 0.5)) { pitOK = false; break; } } }
   if (pitOK) {
@@ -13226,6 +13226,7 @@ function cockpitInterior(on) {
   m.body.material = m.ckCut; m.matte.material = tp.cutMatte; m.tub.visible = true; cockOn = m;
   m.ckCut.transparent = tp.cutMatte.transparent = true; m.body.renderOrder = m.matte.renderOrder = COCK_RO; cockLast(m.tub, true); cockLast(SW.g, true); if (ARMS.f1) cockLast(ARMS.f1.g, true); }
 function drawWheel(dt) {
+  GUMMI.v.value = pl ? Math.min(1, Math.abs(pl.v || 0) / 45) : 0;
   if (cockOn && cockOn.tp.ckTop && !cockOn.tp.ckTop.done) ckTopDraw(cockOn.tp.ckTop);   // v3.06: Bild von oben, sobald die Lack-Textur da ist
   CKFILL.value = TH && TH.night ? CKFILL_NIGHT : 0;   /* Cockpit bei Nacht leicht aufgehellt (ckFill) */
   SW.g.visible = running && (S.cam === 2 || S.cam === 3) && !pl.mesh.road && !pl.mesh.kart && !pl.mesh.hist;   /* auch in der TV-Kamera: Blick von oben ins modellierte Cockpit mit Lenkrad und Händen */   // Roadster und Kart haben ihr eigenes rundes Lenkrad am Auto
