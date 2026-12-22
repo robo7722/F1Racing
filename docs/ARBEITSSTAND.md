@@ -12,7 +12,7 @@
 - Kritiker für Las Vegas (Bilder krit_vegas) und Nürburgring (krit_nos) laufen seit 20:32.
 - `luftbild.py` für ALLE Wahrzeichen nutzen: zeigt Fehler im Grundriss, die auf Fotos nicht auffallen (die drei Bots wissen Bescheid).
 - Monaco: ferne Berge mit Fels/Macchia aus Fototexturen (`bergHook` auf `mcMountains`) fertig. Offen: Felsblock vor der Rascasse grob gekachelt.
-- ElevenLabs: nimmt nur mit Aussetzern an. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden wurden abgelehnt. Immer erst EIN Bild versuchen (Texte: `tools/texturen/bestellungen.json`).
+- ElevenLabs: offizielle Störung seit 22.12. 15:44 Uhr (Bild, Flows, MCP nicht verfügbar). Vor einer Bestellung Status prüfen: `curl -s https://status.elevenlabs.io/api/v2/summary.json`. Yas-Glas kam an; Monaco, Hochhäuser, Singapur, Baku, Las Vegas, Banden fehlen (Texte: `tools/texturen/bestellungen.json`).
 - ElevenLabs: alle hängenden Bilder sind abgebrochen (19:50 Uhr); Neubestellung am Abend abgelehnt (Datenbankfehler bei ElevenLabs, nichts berechnet); regelmäßig erneut versuchen.
 
 ## Zuletzt fertig
