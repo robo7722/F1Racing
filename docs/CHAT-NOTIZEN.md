@@ -41,3 +41,6 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - Zwei Netze dürfen sich keine Geometrie teilen, die ans Gelände angehoben wird (fliegende Tafeln).
 - Preis je Bildmodell vorher prüfen: Seedream 5.5 rund 82 Credits mit Rabatt, 5 Pro 409.
 - Nicht ankündigen, was noch nicht getan ist, und nicht vor Schluss aufhören.
+- 22.12. 20:55: „schaue nach, ob da wirklich Häuser hinter der Tribüne sind, weil ich glaube, das ist falsch“ (Barcelona) → stimmte, Wohnhäuser entfernt, Zweckbauten nach Luftbild.
+- 22.12. 21:00: Stadtgenerator um die Strecke entfernen, alles so platzieren, wie es sich gehört; im Hintergrund darf er bleiben, wenn es Sinn ergibt.
+- 22.12. 21:08: ElevenLabs regelmäßig versuchen; alles muss danach mit den richtigen Texturen noch einmal geprüft werden.

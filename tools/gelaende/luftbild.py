@@ -38,4 +38,7 @@ d.line([f(*p) for p in G],fill='red',width=2)
 if os.path.exists(f'st_{k}.json') and os.path.getsize(f'st_{k}.json')>5:   # Tribünen aus dem Spiel (qc/grundrisse.js): Vorderkante gelb, Umriss magenta, Nummer
     for i,(x,y,r,l,t) in enumerate(json.load(open(f'st_{k}.json'))):
         c,s=math.cos(r),math.sin(r); q=[f(x+u*c+v*s,y-u*s+v*c) for u,v in ((0,-l/2),(0,l/2),(t,l/2),(t,-l/2))]; d.line(q+[q[0]],fill=(255,0,255),width=2); d.line(q[:2],fill=(255,230,0),width=4); d.text(((q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2),str(i),fill='cyan')
+if os.environ.get('HAEUSER'):   # Häuser aus umfeld.json (orange) mit Nummer
+    for i,q in enumerate(json.load(open(os.environ['HAEUSER']))[k]['g']):
+        x,y,w,l,t=q[:5]; c,s=math.cos(w),math.sin(w); e=[f(x+u*c-v*s,y+u*s+v*c) for u,v in ((-l/2,-t/2),(l/2,-t/2),(l/2,t/2),(-l/2,t/2))]; d.line(e+[e[0]],fill=(255,150,0),width=3); d.text(e[0],str(i),fill='orange')
 W.save(os.environ.get('ZIEL','../teil.jpg'))
