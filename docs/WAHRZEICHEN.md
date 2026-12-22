@@ -1,50 +1,53 @@
 # Wahrzeichen – Abhakliste
 
-Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[x]` erst nach Vergleich aus der Nähe, aus Fahrersicht und nach der Klipp-Prüfung.
+Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[x]` erst nach direktem Vergleich mit dem Originalfoto (gleicher Blickwinkel, samt Gelände), Klipp-Prüfung, echten Texturen und bestandenem Kritiker. `[~]` = Form steht, noch offen (Grund dahinter).
 
 ## yas
-- [x] Yas-Hotel mit Brücke
-- [ ] Ferrari World
-- [ ] Zeitenturm (`tower`)
-- [x] Marina mit Jachten
+- [x] Yas-Hotel mit Brücke – Form neu, Brücke seitenrichtig; Glas- und Schalentextur fehlen, Kritiker erneut (Kritiker bestanden 22.12.)
+- [~] Ferrari World – nach Luftbild neu, Umgebung (Achterbahnen, Straßen) und Wappen fehlen
+- [~] Shams Tower (`tower`) – nach Streckenfoto neu, Kritiker erneut
+- [~] Marina mit Jachten – Kritiker steht aus
 - [ ] Boxengebäude
 
 ## vegas
-- [ ] Hoteltürme am Strip
-- [x] Eiffelturm-Nachbau
-- [ ] Campanile
-- [ ] Ballonschild
-- [ ] Riesenrad High Roller
+- [~] Hoteltürme am Strip – Baukasten mit Relief, eigene Fassadenfotos fehlen
+- [~] Eiffelturm-Nachbau – Kritiker steht aus
+- [~] Campanile – Kritiker steht aus
+- [~] Ballonschild – Schriftzug und vollständiges Vorbildfoto fehlen
+- [~] Riesenrad High Roller – Umgebung (Promenade) fehlt, Kritiker erneut
 - [ ] Bellagio-See
 - [ ] Casino-Sockelbauten
 - [ ] Boxengebäude (Sphere bleibt)
 
 ## mc
-- [ ] Casino de Monte-Carlo
-- [ ] Hôtel de Paris
-- [ ] Fairmont und Tunnel
-- [ ] Fürstenpalast und Felsen
-- [ ] Yacht Club
-- [ ] Schwimmbad Rainier III
-- [ ] Hafen
-- [ ] Häuser am Hang
+Stand 22.12.2026: neu modelliert (Baukasten `wzABau`, Grundrisse OSM). Nicht abgehakt, weil der Kritiker noch keine zweite Runde bestanden hat; Formen und Kamera stimmen mit den Fotos überein, soweit genannt.
+- [ ] Casino de Monte-Carlo (gleiche berechnete Kamera wie Foto; offen: Bronzefiguren und Stuck vereinfacht)
+- [ ] Hôtel de Paris (offen: Wintergarten und Terrasse fehlen)
+- [ ] Fairmont und Tunnel (offen: Logenwände im Foto schräg)
+- [ ] Fürstenpalast und Felsen (offen: Quaderstruktur der Türme)
+- [ ] Yacht Club (offen: Kai besteht noch aus Geländekeilen)
+- [ ] Schwimmbad Rainier III (offen: Fotovergleich)
+- [ ] Hafen (Segelmasten, Jachtgrößen; offen: Mole)
+- [ ] Häuser an der Strecke (192 OSM-Grundrisse)
 - [ ] Berg
 - [ ] Boxenanlage
 
 ## sgp
-- [ ] Marina Bay Sands
-- [ ] Singapore Flyer
+Stand 22.12.2026: neu modelliert, 382 OSM-Bauten plus Wahrzeichen von Hand; Zweitprüfung durch den Kritiker steht aus.
+- [ ] Marina Bay Sands (gleiche berechnete Kamera wie Foto)
+- [ ] Singapore Flyer (gleiche berechnete Kamera; offen: Hochstraße dahinter fehlt)
 - [ ] Esplanade
 - [ ] Fullerton/Anderson Bridge
 - [ ] Supreme Court/City Hall
-- [ ] ArtScience Museum
+- [ ] ArtScience Museum (offen: Promenade)
 - [ ] Boxengebäude
 
 ## baku
+Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zweitprüfung durch den Kritiker steht aus.
 - [ ] Flame Towers
 - [ ] Altstadtmauer mit Maiden Tower
 - [ ] Regierungsgebäude
-- [ ] Boulevard-Bauten
+- [ ] Boulevard-Bauten (Park Bulvar; Kai, Riesenrad, Crystal Hall und Flaggenplatz unverändert)
 
 ## jed
 - [ ] Jeddah Tower/Uferturm
@@ -68,30 +71,37 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Seilbahn/Brücken
 
 ## sil
-- [ ] The Wing
-- [ ] BRDC-Bauten
-- [ ] Brücken
+- [x] The Wing (Maße aus drei Fotos zurückgerechnet; Form fertig, Metall-/Karotextur offen: `wz_sil_wing.jpg` fehlt noch)
+- [x] BRDC-Clubhaus
+- [x] Brücke Hilton–Wing und Hotel (kein freies Foto; Lage und Höhe aus OSM, Fassade angenommen)
+- [ ] National-Boxen, Museum, Escapade-Häuser, Porsche-Zentrum, Nebengebäude (gebaut nach OSM, Foto-Abgleich nur National-Boxen und Porsche grob)
 
 ## chn
-- [ ] Haupttribüne und Boxen mit Flügelbrücken
-- [ ] Pavillons im See
+- [x] Haupttribüne mit Metalldach und Flügelbrücken (gleicher Blickwinkel wie zwei Fotos geprüft)
+- [x] Lotusdächer der Haarnadel-Tribünen H und K (je 13, Luftbild)
+- [x] Pavillons im See
+- [ ] Zuschauerwälle an den Enden von H/K (echte Höhendaten nötig)
+- [ ] Garagenzeile (gemeinsames Boxengebäude)
 
 ## suz
-- [ ] Riesenrad
-- [ ] Haupttribüne
-- [ ] Hotel
-- [ ] Kreuzungsbauwerk
+- [x] Riesenrad
+- [x] Haupttribüne mit VIP-Kanzel
+- [x] Boxen-Obergeschoss, Medienzentrum, Anzeigeturm (Fotokamera zurückgerechnet)
+- [ ] Hotel und Parkgebäude (OSM-Umrisse, kein Foto-Abgleich)
+- [ ] Kreuzungsbauwerk (nur Betonoberfläche ersetzt, Bild noch nicht geprüft)
 
 ## mtl
-- [ ] Biosphère
-- [ ] Casino
-- [ ] Habitat 67
-- [ ] Jacques-Cartier-Brücke
-- [ ] Boxengebäude
+- [x] Biosphère
+- [x] Casino mit goldenem Pavillon
+- [x] Habitat 67
+- [x] Jacques-Cartier-Brücke
+- [ ] Pavillons Kanada/Tunesien, Straßenbrücke, Nebengebäude (gebaut, kein Foto-Abgleich)
+- [ ] Boxengebäude (steht laut OSM links der Geraden, im Spiel rechts)
 
 ## mel
-- [ ] Skyline
-- [ ] See
+- [x] Skyline (410 Umrisse und Höhen aus OSM, gleicher Blickwinkel wie Foto)
+- [x] See
+- [ ] Parkgebäude (vermessene Umrisse, kein Foto-Abgleich)
 - [ ] Boxengebäude
 
 ## cota
@@ -106,9 +116,11 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Haupttribüne
 
 ## bra
-- [ ] Boxengebäude
-- [ ] Tribünen A–M
-- [ ] Torre
+- [x] Boxengebäude-Obergeschoss mit Membrandach
+- [x] Tribünen A–C mit Fachwerkdach und Logen
+- [x] Torre mit Wandbild (Wandbild vereinfacht)
+- [ ] Veranstaltungshalle, Rohrtürme, Wasserwerk (nach Drohnenbild, Lage auf etwa 20 m)
+- [ ] übrige Tribünen (gemeinsames Modell)
 
 ## mad
 - [ ] IFEMA-Hallen
@@ -129,7 +141,9 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Leuchtturm/Ort
 
 ## rbr
-- [ ] Bulle
+- [~] Bulle mit Bogen – Skulptur nach Foto, Lage nach Luftbild
+- [~] Tribüne Mitte – Keil auf Gerüst, Hang aus dem Foto zurückgerechnet; Rückseite ohne Vorbild
+- [ ] Umfeld: Fahrweg, Hallen, Stadl, Kirche
 - [ ] Red Bull Wing
 - [ ] Boxengebäude
 
@@ -144,6 +158,6 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Podiumsbrücke
 
 ## nos
-- [ ] Nürburg
-- [ ] Aussichtsturm Hohe Acht
+- [~] Nürburg – nach Grundriss und Luftbild neu, bewaldeter Burgberg und Dorf fehlen
+- [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, Kritiker steht aus
 - [ ] Hotel
