@@ -36,10 +36,10 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
-| Spa (Runde 2 + Tribünen Runde 3; danach umgebaut, neue Runde offen) | ❌ | ✅ (B offen) | ❌ (ohne Stufen bestätigt) | ❌ | ❌ | ✅ | ✅ |
+| Spa (Runde 4, KRITIK-SPA.md; danach umgebaut, Runde 5 offen) | ❌ | ❌ | ❌ (3 Blöcke, behoben) | ❌ (Bemalung ✅) | ❌ (Bäume ✅) | ✅ | ✅ |
 | Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Spielberg (Runde 2, KRITIK-SPIELBERG.md; danach umgebaut, Runde 3 offen) | ❌ | ❌ | ❌ (ohne Stufen bestätigt) | ❌ | ❌ (Bäume ✅) | ❌ B | ✅ |
+| Spielberg (Runde 3, KRITIK-SPIELBERG.md; danach umgebaut, Runde 4 offen) | ❌ Mittelbau | ❌ | ✅ (ohne Stufen) | ❌ | ❌ (Bäume ✅) | ✅ | ✅ |
 | Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -65,7 +65,7 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 ## Ohne Stufen (Nutzer 22.12.2026: Tribünen, Banden, Reifenstapel, Absperrungen)
 - Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg · 🔶 Spa, Barcelona, Ungarn umgebaut · ⬜ Suzuka, Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
-- Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos; übrige laufen
+- Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos, Suzuka, Austin, Madrid; Montréal, Monza, Silverstone, Melbourne im Spiel eben; Mexiko und Abu Dhabi laufen, Nordschleife, Monaco, Singapur, Baku, Las Vegas und Golfstrecken noch zu messen
 - Leitplanken, Mauern, Zäune: durchgehende Linienzüge, bauartbedingt stufenlos
 
 ## Je Thema
