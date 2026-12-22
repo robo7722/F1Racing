@@ -78,7 +78,8 @@ for c,mu,iv,ld,ga in Kl: d_=F_-mu; v=math.log(ga)-.5*(ld+np.einsum('ij,jk,ik->i'
 N_=list(sc); W_=np.stack([nd.gaussian_filter(np.clip(sc[c],-60,20).reshape(1024,1024),1.2) for c in N_]); kls=np.array(N_)[W_.argmax(0)]
 jr,jg,jb=f1; jl=s1/3; satt=(np.maximum(np.maximum(jr,jg),jb)-np.minimum(np.minimum(jr,jg),jb))/np.maximum(np.maximum(np.maximum(jr,jg),jb),1)
 hell=(jr>=jb+12)&(jl>128)&(jg-(jr+jb)/2<6)&(satt>.10)
-wald=(kls=='wald')&~L['fest']&~L['geb']; A=(kls=='fest')&~hell|L['fest']; sand=hell&(kls!='wald')&~L['fest']&~L['geb']; wald&=~L['wasser']; A&=~L['wasser']; sand&=~L['wasser']
+wald=(kls=='wald')&~L['fest']&~L['geb']; gru=nd.gaussian_filter(jg-(jr+jb)/2,1.0); A=(kls=='fest')&~hell&(gru<max(3.5,.45*float(np.median(gru[pr['wiese']])) if pr['wiese'].any() else 3.5))|L['fest'];   # Randstreifen aus Gras zählen nicht als befestigt
+sand=hell&(kls!='wald')&~L['fest']&~L['geb']; wald&=~L['wasser']; A&=~L['wasser']; sand&=~L['wasser']
 gross=lambda M,mi:(lambda L_,n:np.isin(L_,1+np.where(nd.sum(M,L_,range(1,n+1))>mi)[0]))(*nd.label(M)); gl=lambda M:nd.gaussian_filter(M.astype(float),1.1)>.5
 wald=gross(gl(wald),30); A=gross(gl(A)|L['fest']&(nd.uniform_filter(L['fest'].astype(float),3)>.3),12)&~wald; sand=gross(gl(sand),14)&~wald&~A
 out=np.stack([sand,wald,A],-1).astype('uint8')*255; im=Image.fromarray(out); im.save(S+f'boden_{k}.png'); json.dump([round(float(x0)),round(float(z0)),round(B)],open(S+f'boden_{k}.json','w')); V=Image.new('RGB',(2048,1024)); V.paste(W,(0,0)); V.paste(im,(1024,0)); V.save(S+f'../boden_{k}.jpg'); print(k,'fehlende Kacheln',fehlt,'Anteile Sand/Wald/befestigt',[round(float(v.mean()),2) for v in (sand,wald,A)],'')

@@ -10,6 +10,7 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Las Vegas: Hoteltürme wirklich modellieren, Schilder und Schriften als Texturen, Sockelbauten
 - [ ] Boxengebäude aller Strecken nach den echten Gebäuden, ohne Stufen im Gefälle (Technik fertig, Kontrolle je Strecke)
 - [ ] Tribünen aller Strecken: Lage, Form, Größe, Dach, Blickrichtung mit Luftbild abgleichen; sitzen im Gelände; keine Büsche darin; besonders Abu Dhabi
+- [ ] Sobald ElevenLabs wieder läuft (Wächter fragt alle 3 Minuten die Statusseite ab): fehlende Bilder bestellen (`tools/texturen/bestellungen.json`), einbauen und JEDES betroffene Bauwerk erneut rendern und vom Kritiker prüfen lassen (Nutzer 22.12. 21:08)
 - [ ] Stadtgenerator in Streckennähe (unter rund 450 m) auf ALLEN Strecken abschalten und durch echte Gebäude ersetzen (Nutzer 22.12. 21:00); fertig: rbr, spa, monza, hun, bcn, zan; offen: yas, mad, mia, jed, bhr, qat, mel, sgp, baku, mex, bra und übrige (nach dem Zusammenführen der Bots)
 - [ ] Bodenkarte aus dem Luftbild (`boden.py`): Asphalt, Schotter, Wald, Wiese je Strecke; Bäume nur im echten Wald
 - [ ] Fahrerlager hinter den Boxen (Barcelona, Ungarn, Spa, Monza, Spielberg, Zandvoort): Asphalt, Lastzüge, Motorhomes statt Wiese mit Häuschen; Höfe/Lastzüge von Bot B nach dem Zusammenführen übernehmen

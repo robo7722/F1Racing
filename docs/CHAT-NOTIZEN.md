@@ -43,3 +43,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - Nicht ankündigen, was noch nicht getan ist, und nicht vor Schluss aufhören.
 - 22.12. 20:55: „schaue nach, ob da wirklich Häuser hinter der Tribüne sind, weil ich glaube, das ist falsch“ (Barcelona) → stimmte, Wohnhäuser entfernt, Zweckbauten nach Luftbild.
 - 22.12. 21:00: Stadtgenerator um die Strecke entfernen, alles so platzieren, wie es sich gehört; im Hintergrund darf er bleiben, wenn es Sinn ergibt.
+- 22.12. 21:08: ElevenLabs regelmäßig versuchen; alles muss danach mit den richtigen Texturen noch einmal geprüft werden.
