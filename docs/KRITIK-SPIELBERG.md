@@ -14,12 +14,12 @@ Bestanden: Wahrzeichen (eingeschränkt), Tribünen (eingeschränkt), Banden/Zäu
 - [ ] B12 Auto: Kanten Frontflügel/Nase gezackt, Radabdeckung nur Ringe
 
 # Runde 2 (23:04): durchgefallen; bestanden: Bäume, Himmel/Licht; Hangränge ohne Dach und ohne Stufen bestätigt
-- [ ] A1 ferne Berge kahle graugrüne Buckel (Wald danach verdichtet, neu ansehen); Kämme direkt hinter der Strecke zu flach
-- [ ] A2 Driving Center: zu perfekte Ellipsen, Randsteine zu breit, Fahrspuren fehlen
-- [ ] A3 Waldboden ohne Bäume im Infield
-- [ ] A4 Hangränge: 2-m-Betonwand unter erster Reihe, echt Grashang; grauer Fleck im Gras davor
-- [ ] A5 Haupttribüne: Mittelbau echt höherer Glasbau mit eigenem Dach (voestalpine Wing)
-- [ ] A6 Boxengebäude zu gleichförmig (Obergeschoss nur teilweise, Dachterrasse, Galerie)
-- [ ] A7 rot-weißer Auslauf Kurve 1 verwaschen
-- [ ] A8 Wege sandbraun statt grauer Asphalt, enden im Nichts; Gras zu grell
+- [~] (umgebaut, ansehen) A1 ferne Berge kahle graugrüne Buckel (Wald danach verdichtet, neu ansehen); Kämme direkt hinter der Strecke zu flach
+- [~] (umgebaut, ansehen) A2 Driving Center: zu perfekte Ellipsen, Randsteine zu breit, Fahrspuren fehlen
+- [~] (umgebaut, ansehen) A3 Waldboden ohne Bäume im Infield
+- [~] (umgebaut, ansehen) A4 Hangränge: 2-m-Betonwand unter erster Reihe, echt Grashang; grauer Fleck im Gras davor
+- [~] (umgebaut, ansehen) A5 Haupttribüne: Mittelbau echt höherer Glasbau mit eigenem Dach (voestalpine Wing)
+- [~] (umgebaut, ansehen) A6 Boxengebäude zu gleichförmig (Obergeschoss nur teilweise, Dachterrasse, Galerie)
+- [~] (umgebaut, ansehen) A7 rot-weißer Auslauf Kurve 1 verwaschen
+- [~] (umgebaut, ansehen) A8 Wege sandbraun statt grauer Asphalt, enden im Nichts; Gras zu grell
 - [ ] B9 breiter Asphaltstreifen vor dem Kies · B10 Bandenwechsel hart · B11 Zuschauer Haupttribüne lückenhaft · B12 Teich ohne Ufer, Busch auf dem Weg
