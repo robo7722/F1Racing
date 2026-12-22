@@ -3953,7 +3953,7 @@ function houseKit(kind, deck = 4) {
     if (near) { const f = steil ? -1 : 0; kasten([.22, 1, -.2], -1.7, 1.7, 0, 2.5, -1.5, 1.5, 2, 0, f, 0, 'xXYzZ');   // Treppenhaus
       if (kind === 'mx' || kind === 'hip') for (const [x, z] of [[-.25, .2], [.05, .25]]) kasten([x, 1, z], -.6, .6, .3, 1.7, -.6, .6, 5, 0, f, 0, 'xXYzZ');   // Wassertanks
       else for (const [x, z] of [[-.25, .22], [-.1, -.25], [.3, .28]]) kasten([x, 1, z], -.8, .8, .1, 1.1, -.5, .5, 5, 0, f, 0, 'xXYzZ');   // Klimageräte
-      if (kind === 'golf') for (const [x, z] of [[.5, .5], [-.5, -.5]]) kasten([x, 1, z], -1.9, 1.9, -.4, 2.6, -1.9, 1.9, 2, 0, 0, 0, 'xXYzZ');   // Ecktürmchen (Windturm)
+      if (kind === 'golf') for (const [x, z] of [[.5, .5], [-.5, -.5]]) kasten([x, 1, z], x > 0 ? -3.6 : -.17, x > 0 ? .17 : 3.6, -.12, 2.6, z > 0 ? -3.6 : -.17, z > 0 ? .17 : 3.6, 2, 0, 0, 0, 'xXYzZ');   // Ecktürmchen (Windturm): bündig auf der Dachecke, ragt nicht über die Fassade hinaus
       if (kind === 'deco') for (const z of [.5, -.5]) kasten([0, 0, z], -.5, .5, 2.4, 2.7, z > 0 ? 0 : -1.2, z > 0 ? 1.2 : 0, 5, 0, 0, 0, 'xXyYzZ');
       const nF = S.gfx === 'low' ? 3 : 9, bw = 1.35, bt = 1.15; for (let k = 1; k <= nF; k++) { for (const z of [.5, -.5]) for (const x of [-.27, .24]) { const s = Math.sign(z), a = [x, 0, z], z0 = s > 0 ? 0 : -bt, z1 = s > 0 ? bt : 0; kasten(a, -bw, bw, -.02, .14, z0, z1, 5, 0, k, 5, s > 0 ? 'xXyYZ' : 'xXyYz'); kasten(a, -bw, bw, 0, .999, z0, z1, 4, 0, k, 5, s > 0 ? 'xXZ' : 'xXz'); }
         for (const x of [.5, -.5]) { const s = Math.sign(x), a = [x, 0, .1], x0 = s > 0 ? 0 : -bt, x1 = s > 0 ? bt : 0; kasten(a, x0, x1, -.02, .14, -bw, bw, 5, 0, k, 6, s > 0 ? 'XyYzZ' : 'xyYzZ'); kasten(a, x0, x1, 0, .999, -bw, bw, 4, 0, k, 6, s > 0 ? 'XzZ' : 'xzZ'); } } }
@@ -11566,10 +11566,10 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       trackGroup.add(base); }
     if (roofU.length) { const ru = new THREE.InstancedMesh(box1, lam({ color: TH.night ? 0x6a6c70 : 0xb8b4ac }), roofU.length);
       roofU.forEach(([x, z, w, y, h2, l, r], k) => { qq.setFromAxisAngle(_v2, r); m4.compose(pv.set(x, y, z), qq, sc.set(w, h2, l)); ru.setMatrixAt(k, m4); }); trackGroup.add(ru); }
-    if (gulf && lo.length) {   // gepflegte Rasenflächen und Palmen zwischen den Häusern statt nackter Wüste
-      const lawn = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2), lam({ map: texRep(TEX.grassP, 6, 6), normalMap: texRep(TEX.grassN, 6, 6), color: 0xcfe0a8, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), lo.length);
+    if (gulf && lo.length) {   // gepflasterte Grundstücke und Palmen zwischen den Häusern
+const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), lam({ map: TEX.pflaster ? texRep(TEX.pflaster, 9, 9) : null, color: 0xcdbd9f, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), lo.length);   /* gepflasterte Grundstücke im Sandton, am Haus ausgerichtet (vorher runde Rasenflecken) */
       const PP = palmParts(), pl = []; let n = 0;
-      lo.forEach(([x, z, w, h2, l, r, y0], k) => { const R = Math.max(w, l) * 0.9 + 6; m4.compose(pv.set(x, (y0 || 0) + (lo[k][7] || 0) + 0.05, z), qq.identity(), sc.set(R, 1, R)); lawn.setMatrixAt(k, m4);
+      lo.forEach(([x, z, w, h2, l, r, y0], k) => { const R = Math.max(w, l) * 0.9 + 6; m4.compose(pv.set(x, (y0 || 0) + (lo[k][7] || 0) + 0.05, z), qq.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r), sc.set(w + 11, 1, l + 11)); lawn.setMatrixAt(k, m4);
         for (let j = 0; j < 3; j++) { const a = Math.random() * 6.28, rr = Math.max(w, l) * 0.62 + 2 + Math.random() * 4; pl.push([x + Math.cos(a) * rr, z + Math.sin(a) * rr]); } });
       const it = new THREE.InstancedMesh(PP.trunk, PP.trunkM, pl.length), ic = new THREE.InstancedMesh(PP.crown, PP.crownM, pl.length);
       pl.forEach(([x, z], k) => { const s2 = 0.55 + Math.random() * 0.35; qq.setFromAxisAngle(_v2, Math.random() * 6.28); m4.compose(pv.set(x, 0, z), qq, sc.set(s2, s2, s2)); it.setMatrixAt(k, m4); ic.setMatrixAt(k, m4); });
