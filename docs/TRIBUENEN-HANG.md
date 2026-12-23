@@ -34,4 +34,6 @@ Luftbild verglichen (22:45): alle Reihen offen, ohne Dach, deckungsgleich; zwei 
 ### Madrid – Bot B
 - [ ] (38, −19) 502 m, 3,4 m · (−571, −1759) 463 m, 2,6 m · (−574, −1715) 251 m, 2,3 m · (−701, −541) 200 m, 2,1 m · (2, −728) 120 m, 1,8 m; größte Neigung 2,4 %
 ### Melbourne, Montréal: im Spiel eben, keine Hangstufen möglich
+- [~] La Monumental (−571, −1759): Außenränge folgen dem Streckengefälle ohne Stufen, Foto vom Rennen 2026 daneben gelegt; übrige Madrid-Tribünen: Foto fehlt, nur Luftbild
+- [~] Austin Haupttribüne (−161, −72): durchgehendes Gefälle, Foto daneben gelegt, keine Stufe. Übrige Austin-Tribünen und Mexiko: noch nicht mit Fotos abgeglichen (Bot B)
 ### Austin, Mexiko, Abu Dhabi: Messung läuft (bchmifgo2)
