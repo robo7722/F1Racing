@@ -111,3 +111,18 @@ Bestanden: Zeitenturm (außer Mast), Haupttribüne Grundform, gelbe Fläche, Kon
 - [ ] 10 B Gerade: durchgehend Werbebanden, Fotos (Langstreckenrennen) weiße Mauern; beim F1-Rennen unbelegt
 - [ ] 11 C Büsche gleichförmig (gemeinsame Etappe)
 - [ ] 12 C Bergkulisse schwach (Brennweite spielt mit)
+
+## Runde 12 (Cloud, 23.12.2026): DURCHGEFALLEN, 3 A
+Nur ein Originalfoto (Kurve 10); übrige Bereiche ohne Fotovergleich geprüft.
+- [ ] 1 A türkisgrüner Auslauf innen (spiel_11, m 4200) einfarbig, ohne Abrieb, harte Spitze
+- [ ] 2 A Kurve 10 innen (spiel_9, m 3590-3640): Gras, Asphaltweg und Kies mit messerscharfen Kanten, Asphalt endet als Zunge, kein Saum
+- [ ] 3 A Kurve 10 Innenfläche: geschlossene Wiese statt brauner Erde, gelblichem Gras, Asphalt und grün-weißen Streifen; Gras vorn wurmartiges Relief
+- [ ] 4 B Tribünenblöcke Kurve 10 als Sägezahn mit hellen kahlen Wangen
+- [ ] 5 B Zuschauer fern als Rauschen (gemeinsame Etappe)
+- [ ] 6 B Baumgruppe hinter Tribüne Kurve 10 zu hoch und klumpig, Foto: niedriger breiter Kiefernsaum
+- [ ] 7 B Randsteine links orange, rechts kräftig rot (spiel_8, spiel_9)
+- [ ] 8 B Unterbau der Tribünen an der Geraden fast schwarz, keine Stützen erkennbar
+- [ ] 9 B heller dünner Bogenstreifen auf der Fahrbahn (spiel_10)
+- [ ] 10 B Hang rechts m 3480 glatte grüne Fläche ohne Büsche und Erdstellen
+- [ ] 11 B nahe Bäume mit spitzen Blattfetzen, harte Ränder (gemeinsame Etappe)
+- [ ] 12 C 50-m-Schild m 2300 ohne erkennbaren Pfosten
