@@ -13,8 +13,8 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 |---|---|---|---|
 | 1 | Spielberg: bekannte Funde | 16 % | 🔶 |
 | 2 | Gemeinsam: Bäume, Büsche, Zuschauer, Gras, Bodenränder, Asphalt, Garagen (wirkt auf alle Strecken, deshalb vorgezogen) | 23 % | 🔶 |
-| 3 | Gemeinsam: Autos, Fahrer, Reifen, Lenkrad, Cockpit, Hände | 27 % | 🔧 (Fahrer, Lack, Reifen, Dreck, Halo, Spiegel gebaut) |
-| 4 | Kritiker Barcelona R11 und Spielberg R7, A-Funde beheben | 30 % | ⬜ |
+| 3 | Gemeinsam: Autos, Fahrer, Reifen, Lenkrad, Cockpit, Hände | 27 % | 🔶 (Kritiker Runde 1 und 2 durchgefallen, A-Funde danach behoben, Runde 3 nicht gelaufen) |
+| 4 | Kritiker Barcelona R11 und Spielberg R7, A-Funde beheben | 30 % | 🔧 |
 | 5 | Spa (R8) und Zandvoort (R3) | 35 % | ⬜ |
 | 6 | Monza und Ungarn, erster Kritiker | 39 % | ⬜ |
 | 7 | Übrige Strecken nur grobe Fehler (Schweben, Löcher, Klippen); Stände A und C übernehmen | 44 % | ⬜ |
