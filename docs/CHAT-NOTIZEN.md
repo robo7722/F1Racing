@@ -58,3 +58,11 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 22.12. gegen 22:32: „Tribünen auf Hängen, die ansonsten Stufen hätten, mit Bildern abgleichen.“ → Liste je Strecke aus window.__standHang (docs/TRIBUENEN-HANG.md), jede mit Originalfoto vergleichen: waagerecht auf Unterbau oder dem Gefälle folgend, nie Stufen.
 - 22.12. gegen 22:47: „Auch Banden dürfen keine Stufen haben, genau so wie die Reifenstapel oder absperrungen“ → gilt für alle Strecken: Banden, Reifenstapel, Leitplanken, Zäune, Mauern folgen dem Gefälle stufenlos.
 - 22.12. gegen 23:34: „wenn dein Limit ausgeht, will ich, dass du um 1:20 wieder startest und weitermachst und erst aufhörst, sobald alle Punkte umgesetzt sind. Arbeite die Nacht durch, damit ich morgen alles fertig habe“ → durcharbeiten, Wecker 1:20 Uhr; `main` bleibt ohne Go unberührt.
+
+## 23.12.2026, Cloud
+- „arbeite weiter ohne ständig zu stoppen“ → Halt nur bei 50 % Wochenverbrauch, vor `main` und bei neuer Gestaltung.
+- „Wieso startest du nicht den zweiten Bot automatisch? … unstrukturiert“ → immer ein Bot neben der Hauptsitzung, Tafel und Punktliste in ARBEITSSTAND.
+- „Punkt für Punkt alles abarbeiten“, „notiere dir alles, da bei der Komprimierung viel verloren geht“.
+- Querstreifen in Ungarn Kurve 1 markiert: „Dieses Problem wurde doch bereits gelöst bei Red Bull Ring“ → Dreiecksnormalen, jetzt für alle Strecken geglättet.
+- „Der lokale Chat hat sich das alles als Learnings notiert. Checke diese, bevor du doppelte Arbeit nach jeder Komprimierung machst“ → Pflichtliste oben in LEARNINGS, Datei wird über CLAUDE.md automatisch geladen.
+- „Was war der Grund, dass du es ignoriert hast? Und was hast du noch ignoriert“ → Nachholliste N1–N7 in ARBEITSSTAND.
