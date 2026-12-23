@@ -5,8 +5,8 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer, Banden/Zäune, Licht/Himm
 - [~] A3 (allg, gebaut: Kronendach im Boden, 65 % mehr Bäume) Hänge wie ein Park statt geschlossener Ardennenwald
 - [~] A4 (allg, gebaut) Hallen fast reinweiße Kästen ohne Gliederung
 - [~] A5 (allg, gebaut) ferne Hügel graubraun, harter Farbsprung zum grünen Vordergrund
-- [ ] B6 Fahrerlager noch zu leer (echt: dicht Lkw, Zelte, Aufbauten)
-- [ ] B7 Kartbahn bei (-430, 270) fehlt
+- [x] (77 echte Zelte, Lkw) B6 Fahrerlager noch zu leer (echt: dicht Lkw, Zelte, Aufbauten)
+- [~] (gebaut, ansehen) B7 Kartbahn bei (-430, 270) fehlt
 - [ ] B8 (allg) Tribüne: Zuschauer enden unten in gezackter Kante über kahler Fläche
 - [ ] B9 (allg) Streifen hinter Leitplanke graugrünes Gemisch
 - [~] (gebaut, ansehen) B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
@@ -60,7 +60,7 @@ Bestanden: keine Stufen, nichts schwebt, Licht.
 - [~] (gemeinsame Flucht, ansehen) A2 drei offene Blöcke rechts der Geraden stehen auf eigener Höhe
 - [x] (23:26 angesehen) A3 Dach über dem offenen Rang hinter der Endurance-Tribüne
 - [~] (schmaler, dunkle Dächer) A4 Boxenhäuser zu breit, Dächer hell, Fronten schwarz; Turm mehr Glas und helle Bänder
-- [ ] A5 Fahrerlager: Boxengebäude endlos gleich, zwei Ebenen und Baumgruppen fehlen
+- [~] (Boxengebäude nach Foto 2022 mit Pultdachfeldern und Treppentürmen, ansehen; zwei Ebenen offen) A5 Fahrerlager: Boxengebäude endlos gleich, zwei Ebenen und Baumgruppen fehlen
 - [ ] A6 harte Bodenränder; A7 Umfeld graue Fläche, gleichförmige Büsche
 - [~] (Spur gebaut, Anschluss oben fehlt) A8 Boxenausfahrt endet, eigene Spur neben Eau Rouge fehlt
 - [~] (Reifenreihe weg, Randsteine vor 400 m und nach 800 m prüfen) B11 Reifenreihe und Randsteine auf der Geraden gibt es nicht · B12 Punktraster in Kronen · B10 weiße Würfel

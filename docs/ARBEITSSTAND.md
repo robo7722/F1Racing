@@ -86,3 +86,8 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Bots A–E: nach dem Limit mit SendMessage fortsetzen (IDs in der Zusammenfassung/CHAT-NOTIZEN), Zwischenstände mergen.
 - Danach: Nachtfotos in tools/vorlagen/nacht (Singapur, Bahrain, Katar, Abu Dhabi) mit Spielbildern vergleichen; Bahrain fährt bei Nacht (Foto 28.02.2024, 20:42), im Spiel Dämmerung prüfen; Kritiker Spa 5, Spielberg 4, Barcelona 2, Ungarn 1; Monaco; Cockpit/Hände; Klippen, Löcher, Leistung.
 - Bot-IDs: A ad0792b0fb2b2d3a0, B a6a4392f546978874, C a1f4bb708406d86c4, D a17cb5b61c3ee9634, E a3e82b8b0132d9d7d.
+
+## Stand 01:33 (nach dem Limit)
+- Alle fünf Bots laufen wieder. Neu von mir: Monza (Tribuna Centrale mit Rundturm, Boxengebäude mit geneigter Glasfront), Barcelona (Kontrollturm, Anzeigeturm gedreht), Zandvoort (nur Haupttribüne mit Dach), Abu Dhabi Abendstimmung nach Foto, neue Hände, Spa-Boxengebäude, Stirnböschungen an Hangtribünen, Fernwald mit Struktur.
+- Läufe: b7v14xc6y (yas, rbr), b8fffzfez (spa, dann hd.js = Hände nah), bfywj0niq (hd.js mit alter Hand).
+- Fotovorlagen: tools/vorlagen/{nacht,zan,monza,bcn,rbr,spa}.
