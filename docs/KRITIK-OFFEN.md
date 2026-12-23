@@ -53,6 +53,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 ## Barcelona (Runde 10, 23.12.: 3 A)
 - [x] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
 - [x] R10 2 A Asphaltstreifen Kurve 10 innen: Ränder fleckig, verschwimmt mit dem Kies; Luftbild: klar begrenzt, gleichmäßig dunkel, sauberes Ende
+- [ ] klipp 23.12.: „steckt in“ (Instanz 120 Ecken) bei (-222,293), (-226,304), (-228,308), (-236,290), (-332,-78); Sichtbarkeit von der Strecke noch messen (qc/sicht.js), Partner benennen
 - [ ] R10 3 A Bäume: verschmierte Klumpen, Stämme rotbraune Pfähle (gemeinsame Etappe)
 - [ ] R10 4 B kein klarer Schlagschatten von Tribüne und Boxen auf der Geraden (Tageszeit kann abweichen)
 - [ ] R10 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen)
