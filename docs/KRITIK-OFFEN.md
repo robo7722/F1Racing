@@ -70,13 +70,13 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] R11 3 A Gras grellgrüne, moosartige Flecken auf graubraunem Grund (Büschelfarbe 23.12. 11:05 für alle Strecken angeglichen, Barcelona noch nicht neu angesehen) -> Gras oliv wie im Foto (23.12. Cloud, im Bild geprüft)
 - [x] R11 4 B Baumkrone löst sich in Punktraster auf (spiel_1) -> Ursache: Bäume nach Kamerasprung bis 0,2 s verspätet ausgewählt; lodTick wählt jetzt sofort neu (im Bild geprüft)
 - [x] R11 5 B kugelige Büsche innen Kurve 10, Luftbild: trockene Wiese -> Büsche entfernt (23.12. Cloud, im Bild geprüft)
-- [ ] R11 6 B Zeltbau: Wände wie Betonplatten
+- [x] R11 6 B Zeltbau: Wände wie Betonplatten -> Zelthallen aus Stoffbahnen (eigene Planentextur), Giebel verglast (im Bild geprüft)
 - [ ] R11 7 B Stirnseite Haupttribüne zu geschlossen; foto_0: Stützen, Treppe, Geländer
-- [ ] R11 8 B Tribüne an der Geraden flach; foto_2: hoch auf dunklem Stahlgerüst
+- [x] R11 8 B Tribüne an der Geraden flach; foto_2: hoch auf dunklem Stahlgerüst -> vier Tribünen s 344–656 um 2,4 m gehoben auf dunklem Gerüst (im Bild geprüft; Originalfoto lag in der Cloud nicht vor)
 - [ ] R11 9 C weiße Kastenbauten ohne Tiefe (spiel_0)
-- [ ] R11 10 B Gäste auf dem Boxenbalkon flacher Fotostreifen, evtl. zu groß (Proportionen nachmessen)
+- [x] R11 10 B Gäste auf dem Boxenbalkon flacher Fotostreifen, evtl. zu groß (Proportionen nachmessen) -> vergrößert angesehen: 0,50 m je Platz, Köpfe unter dem Handlauf (sitzend), Größe stimmt
 - [ ] R11 11 B Mauer Kurve 10 wechselt abrupt grau/rot, evtl. Höhensprung
-- [ ] R11 12 B Bergkette hinter Turm und Tribüne fehlt praktisch
+- [x] R11 12 B Bergkette hinter Turm und Tribüne fehlt praktisch -> gemessen: laut Höhendaten nur 0,6–0,8° über dem Horizont am Ende der Zielgeraden (Süden/Westen 2–3°), Spiel zeigt mindestens so viel; Eindruck stammt vom Teleobjektiv
 
 ## Barcelona (Runde 10, 23.12.: 3 A)
 - [x] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
