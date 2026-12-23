@@ -8,9 +8,10 @@ from scipy.ndimage import gaussian_filter
 N, O = 1024, 160
 # Name: (Ausschnitt x, y, Wolkenradius, Zielmittel sRGB, Kontrast, Relief, feines Relief)
 B = {'fein': (0, 0, 40, None, .8, .9), 'grob': (0, 0, 60, None, .7, 1.0), 'glatt': (0, 0, 40, None, 1.1, .8),
-     'kies': (450, 500, 90, (162, 134, 101), 1.0, 3.2), 'sand': (100, 860, 22, (165, 149, 111), 1.1, 1.8),
+     'rand': (0, 0, 40, (70, 62, 53), .6, .35), 'kies': (0, 0, 90, (162, 134, 101), .9, 1.8), 'sand': (100, 860, 22, (165, 149, 111), 1.1, 1.8),
      'wiese': (400, 860, 50, (96, 109, 48), 1.0, 2.6), 'hecke': (400, 400, 90, (62, 84, 40), 1.0, 3.0)}
-KLEIN = {'fein': 5, 'grob': 4, 'glatt': 2}   # Körnung: Quellbild um diesen Faktor verkleinern und aus zufälligen Stücken neu zusammensetzen (Steinchen sonst 5 cm groß)
+QUELLE = {'rand': 'fein'}   # Randasphalt: gleiche Aufnahme wie der Rennasphalt, dunkler abgelegt (alle Farbwerte im Spiel sind darauf abgestimmt)
+KLEIN = {'wiese': 4, 'rand': 5, 'kies': 4, 'fein': 5, 'grob': 4, 'glatt': 2}   # Körnung: Quellbild um diesen Faktor verkleinern und aus zufälligen Stücken neu zusammensetzen (Steinchen sonst 5 cm groß)
 def naht(a, b):  # a läuft aus, b läuft ein (H x O x 3): Schnitt mit kleinster Abweichung von oben nach unten
     e = gaussian_filter(((a - b) ** 2).sum(2), 1.0); H, W = e.shape; k = e.copy()
     for y in range(1, H):
@@ -35,7 +36,7 @@ def quilt(I, M, b=220, o=40, R=np.random.default_rng(7)):  # Flickenteppich mit 
 q = sys.argv[1]; nur = sys.argv[2:] or list(B)
 for n in nur:
     x, y, r, ziel, kon, rel = B[n]; M = N + O; x, y = min(x, 2048 - M), min(y, 2048 - M)
-    im = Image.open(os.path.join(q, n + '.png')).convert('RGB'); f = KLEIN.get(n, 1)
+    im = Image.open(os.path.join(q, QUELLE.get(n, n) + '.png')).convert('RGB'); f = KLEIN.get(n, 1)
     I = np.asarray(im.resize((2048 // f,) * 2, Image.LANCZOS) if f > 1 else im, float); I = I if f > 1 else I[y:y + M, x:x + M]
     I = I - np.stack([gaussian_filter(I[..., c], r) for c in range(3)], 2); I = kachel(quilt(I, M) if f > 1 else I)
     m = np.array(ziel if ziel else (118, 118, 118), float); I = np.clip(I * kon + m, 0, 255)
