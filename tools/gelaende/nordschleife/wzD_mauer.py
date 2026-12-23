@@ -21,7 +21,7 @@ for n,(dk,mi,L) in W.items():
     for k,(a,b) in enumerate(zip(L[:-1],L[1:])):
         l=math.hypot(b[0]-a[0],b[1]-a[1]); m=max(1,round(l/1.15))
         for i in range(m+(k==len(L)-2)): 
-            t=i/m; x,z=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t; top=at(M,x,z); g=at(H,x,z); top=max(top,g+mi); top=min(top,g+14); bd=math.hypot(x+659.5,z-1664.6); top=min(top,g+2.2+.8*math.sin(x*1.3)) if n=='bf_s' and bd<11 else top; q+=[round((x+720)*10),round((z-1600)*10),round((top-C0)*10)]
+            t=i/m; x,z=a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t; top=at(M,x,z); g=at(H,x,z); top=max(top,g+mi); top=min(top,g+14); bd=math.hypot(x+659.5,z-1664.6); top=min(top,g+2.2+.8*math.sin(x*1.3)) if n=='bf_s' and bd<11 else min(top,g+2.6) if bd<9.5 else top; q+=[round((x+720)*10),round((z-1600)*10),round((top-C0)*10)]
     TU=((-699,1631,2.5),(-670,1628,3.7),(-651,1638,2.5),(-634.4,1647.2,2.5),(-618.8,1657,1.8),(-678.6,1676.2,3.9),(-629.4,1688.4,3)); K=[[q[i]/10-720,q[i+1]/10+1600,q[i+2]] for i in range(0,len(q),3)]; frei=[all(math.hypot(a-x,b-z)>r+1.6 for x,z,r in TU) for a,b,_ in K]
     for i in range(len(K)):   # am Turm misst das Modell den Turm mit: Höhe des nächsten freien Mauerpunkts nehmen
         if not frei[i] and any(frei): j=min((abs(k-i),k) for k in range(len(K)) if frei[k])[1]; q[i*3+2]=min(q[i*3+2],K[j][2]+3)
