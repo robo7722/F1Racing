@@ -24,3 +24,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Messskripte: Kamera selbst setzen (23.12.):** `window.__view` setzt nur `__camFix`; ohne gerendertes Bild steht die Kamera falsch und der Strahl trifft irgendetwas. Vor dem Raycast `camera.position.set(...__camFix.p); lookAt(...__camFix.t); updateMatrixWorld(true)`.
 - **Schattenkacheln (`bakeShadows`) enden 100 m neben der Strecke:** der Rand läuft jetzt über 60 m aus; vorher abgeschnittene Baumschatten an Hängen.
 - **Sandfarbene Wiese:** zuerst `dryGrass` der Strecke prüfen (Strohanteil), nicht die Tönung.
+
+- **Fotostreifen von der Flanke = Teppich:** Tribünen, die man seitlich sieht, bekommen `crowdEinzeln` (ein Viereck je Person, dreht sich zur Kamera), keine Längs- und Querstreifen übereinander.
+- **Welches Objekt färbt diesen Bildpunkt?** Objekte halbierend ausblenden (Messskript x1.js) findet auch Netze, die der Shader verschiebt; ein Raycast tut das nicht.
+- **Senkrechte Schürzen mit Bodenmaterial** brauchen Normalen nach oben, sonst erscheinen sie im Gegenlicht als schwarze Schlitze.
+- **Neue Konstanten vor ihre erste Verwendung setzen:** `node --check` meldet eine zu späte `const` nicht, das Spiel lädt dann einfach nicht.

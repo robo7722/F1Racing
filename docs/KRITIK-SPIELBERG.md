@@ -101,9 +101,9 @@ Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Da
 
 ## Runde 10, 23.12.2026: durchgefallen (3 A, 7 B, 2 C)
 Ohne Fund: Fahrbahn, Randsteine, Kies, Banden ohne Stufen, Zuschauergröße, Garagen, Waldhänge, Himmel, Autos.
-- [ ] 1 A Grasbüschel wirken wie Mooskissen, gezackter Rand zum Asphalt (m 2010, 2600, 2700, 3000)
-- [ ] 2 A Riesiger flacher Ast mit Raster rechts oben, m 3502
-- [ ] 3 A Höfe am Hang glatte weiße Kästen mit schwarzen Vierecken (m 1300, 2700, 3000)
+- [x] 1 A Grasbüschel wirken wie Mooskissen, gezackter Rand zum Asphalt (m 2010, 2600, 2700, 3000)
+- [x] 2 A Riesiger flacher Ast mit Raster rechts oben, m 3502
+- [x] 3 A Höfe am Hang glatte weiße Kästen mit schwarzen Vierecken (m 1300, 2700, 3000)
 - [ ] 4 B Tribünen fern lückenloses Konfetti, Gänge kaum erkennbar
 - [ ] 5 B Seitenwände der Tribünen glatt und grau
 - [ ] 6 B Vorderste Reihe Start/Ziel nur Oberkörper

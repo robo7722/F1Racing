@@ -754,3 +754,9 @@ Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild
 6. Schatten: keine Treppen oder Klötze auf der Fahrbahn.
 7. Zuschauer: Größe zu Sitzen und Geländern, untere Reihen besetzt.
 8. Klipp-Prüfung und Ladefehler: null offene sichtbare Funde.
+
+### Bausteine aus Spielberg für alle Strecken (23.12.2026)
+- Bäume: Fototafeln `textures/wz_wald_*` (`tools/baum/waldbild.py`), gelten bis 9 m vor der Kamera; ferner Bergwald über `FERN_WALD`.
+- Zuschauer auf seitlich sichtbaren Tribünen: `crowdEinzeln(ton)`.
+- Kurz gemähter Rasen: Strecke bei `kurz` in `grassTufts` eintragen.
+- Höfe und Häuser der Alpen: Zweig `alpin` in `bau` (Sockel, Tore, Läden, Hofbäume).

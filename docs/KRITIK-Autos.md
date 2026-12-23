@@ -53,7 +53,7 @@ Bestanden: Proportionen, Lenkrad, Handschuhe, Helme, Spiegel in der TV-Ansicht, 
 Ohne Fund: Grundfarben, Seitenlogos, Reifen, McLaren-Felgen, Proportionen, Halo-Form, Lenkrad, Lichtrichtung, kein Durchdringen.
 - [ ] 1 A Frontflügel wirkt wie lose Platten, untere Platte außen gezackt
 - [ ] 2 A Heckträger mit Rücklicht klobig und zu tief (Verfolgerkamera)
-- [ ] 3 A McLaren: Farbgrenzen Orange/Schwarz an Nase und Cockpitrand ausgefranst
+- [x] 3 A McLaren: Farbgrenzen Orange/Schwarz an Nase und Cockpitrand ausgefranst
 - [ ] 4 B Ferrari-Halo schwarz statt rot (evtl. Modelljahr) · [ ] 5 B Schatten: Umriss unklar, Kontakt am Vorderrad schwach
 - [ ] 6 B Rücklichtschein neben dem Lichtkasten · [ ] 7 B Heckteile und Cockpitboden saufen ab
 - [ ] 8 B Spiegelstreben im Cockpit enden in Klötzen, Ferrari-Farbgrenze ausgefranst · [ ] 9 B Helm glatt, Lichtflecken facettiert
