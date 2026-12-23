@@ -53,3 +53,18 @@ Bestanden: Form des Haupttribünendachs, Boxengebäude ohne Stufen, Boxeninneres
 
 Zusätzlich selbst gefunden und behoben (23.12.): Kurve 10 innen Gras, schwarzer Asphalt und beiger Kies statt gemalter Bänder mit Grashalmen; Randsteinlücke m 3556; ferne Berge lagen hinter der Sichtgrenze der Kamera.
 Klipp-Prüfung danach: 81 Meldungen, davon 79 Berührungsflächen gleicher Bauteile und 2 „steckt in“ (noch nicht lokalisiert).
+
+# Runde 7 (23.12.): 2 A-Funde offen
+Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengebäude, Asphalt, Randsteine, Kies außen, Himmel, Licht, Zäune, Auto.
+- [ ] 1 A Kurve 10 innen: Asphalt- und Kiesstreifen enden als sichelförmige Spitzen ohne Saum
+- [ ] 2 A Haupttribüne unten: Unterrang schmal, darunter hohe leere Betonwand; echt Sitzreihen fast bis Zaunhöhe
+- [ ] 3 B gelbe CATALUNYA-Fläche nur als schmaler Strich zu sehen
+- [ ] 4 B Bergmassiv Richtung Norden fehlt hinter Turm und Tribüne
+- [ ] 5 B Gras moosig, wellig, orangebraune Flecken; echt kurz gemäht
+- [ ] 6 B Bäume links: rotbraune Stämme in Reihe, klumpige Kronen
+- [ ] 7 B geparkte Autos weiße Kästen ohne Fenster/Räder
+- [ ] 8 B Büsche als Kugelpolster
+- [ ] 9 B Bande wechselt hart auf Leitplanke und roten Block
+- [ ] 10 C Schriftzug abgeschnitten (ATALUNYA)
+- [ ] 11 C Turmlogo runde Punkte statt kantiger Formen
+- [ ] 12 C Terrassen der Boxen menschenleer

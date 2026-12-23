@@ -50,7 +50,19 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Eigene Funde 07:25: schwarzer Fleck auf dem Asphalt innen; Dreieckskanten im Gras; Böschung mit Facetten; Asphaltflächen gegen Luftbild prüfen
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
-## Barcelona (Runde 6, 23.12. 08:20: 5 A)
+## Barcelona (Runde 7, 23.12.: 2 A)
+- [ ] R7 1 A Kurve 10 innen: Asphalt- und Kiesstreifen enden als sichelförmige Spitzen ohne Saum
+- [ ] R7 2 A Haupttribüne unten: Unterrang schmal, darunter hohe leere Betonwand; echt Sitzreihen fast bis Zaunhöhe
+- [ ] R7 3 B gelbe CATALUNYA-Fläche nur als schmaler Strich zu sehen
+- [ ] R7 4 B Bergmassiv Richtung Norden fehlt hinter Turm und Tribüne
+- [ ] R7 5 B Gras moosig, wellig, orangebraune Flecken; echt kurz gemäht
+- [ ] R7 6 B Bäume links: rotbraune Stämme in Reihe, klumpige Kronen
+- [ ] R7 7 B geparkte Autos weiße Kästen ohne Fenster/Räder
+- [ ] R7 8 B Büsche als Kugelpolster
+- [ ] R7 9 B Bande wechselt hart auf Leitplanke und roten Block
+- [ ] R7 10 C Schriftzug abgeschnitten (ATALUNYA)
+- [ ] R7 11 C Turmlogo runde Punkte statt kantiger Formen
+- [ ] R7 12 C Terrassen der Boxen menschenleer
 - [x] R6 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
 - [x] R6 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
 - [~] (Richtung Kurve 1 nur sehr flach) R6 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
