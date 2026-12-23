@@ -32,3 +32,4 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gemeinsame Shader geändert = alle Strecken laden (23.12.):** Der Fix gegen schwarze Artefakte zerlegte die Fassaden aller Wahrzeichen, in Spielberg unsichtbar. Nach jeder solchen Änderung `shf.js` auf allen Strecken.
 - **Ladezeit = Warten auf Shader:** erst profilen. Alle Varianten vorab mit `renderer.compile` in Auftrag geben (`shaderAnstossen`), dann übersetzt der Treiber gleichzeitig. Neue Kamera- oder Autovarianten müssen dort mit hinein.
 - **Dateispeicher:** Dateien liegen mit Prüfsumme in `sw.js`. Nach jeder Änderung an Texturen, Tönen oder Modellen `python tools/dateiliste.py`, sonst bekommen Spieler die alte Fassung.
+- **Weiche Übergänge zum Boden an Steigungen prüfen:** Gischt, Rauch und Staub brauchen die Straßenhöhe unter dem Teilchen, nicht die des Autos. Regenbilder immer auch bergauf, bergab und auf Kuppen ansehen.

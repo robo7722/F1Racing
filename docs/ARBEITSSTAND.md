@@ -188,3 +188,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Laden: Rennstart Spielberg 16,3 -> 10,0 s (Surface, Browser ohne gespeicherte Shader), Streckenaufbau unverändert rund 5 s. Umstieg von 3.10 überträgt 6,8 statt 51,4 MB (ohne Komprimierung gemessen), weil nur geänderte Dateien kommen. Vor jedem Hochladen `python tools/dateiliste.py`.
 - Prüfung Spielberg: ungültige Bildpunkte 0 (stark, leicht, trocken, ganze Runde), klipp 5 Funde wie bei 3.10.
 - Eigener Fehler dabei gefunden und behoben: Fassaden der Wahrzeichen hatten einen Shaderfehler (nicht in 3.10 online, fiel in Spielberg nicht auf).
+- Shaderprüfung im Starkregen: 23 Strecken aus dem Sammellauf ohne Fehler, Spa, Singapur, Las Vegas und Spielberg einzeln geprüft.
+- Gischt hatte am Anstieg zu Kurve 3 waagerechte Schnittkanten auf der Straße (Bodenhöhe galt als eben). `SPRAY` folgt jetzt der Straßenhöhe unter jedem Teilchen; sechs Vergleichsbilder ohne Kante.
