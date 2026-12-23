@@ -10,7 +10,7 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer, Banden/Zäune, Licht/Himm
 - [ ] B8 (allg) Tribüne: Zuschauer enden unten in gezackter Kante über kahler Fläche
 - [ ] B9 (allg) Streifen hinter Leitplanke graugrünes Gemisch
 - [~] (gebaut, ansehen) B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
-- [ ] B11 (allg) Kronen lösen sich beim Stufenwechsel in Punktraster auf
+- [~] (Überblendung 40 → 10 m, ansehen) B11 (allg) Kronen lösen sich beim Stufenwechsel in Punktraster auf
 - [ ] C12 (allg) Kies ohne Steine/Staub auf Randstein und Asphalt
 Nicht geprüft: La Source, Eau Rouge aus Fahrersicht, Rückseiten; Bodenfotos nachholen.
 

@@ -78,3 +78,11 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 ## Stand 23:26
 - Bot E (Las Vegas) fertig und übernommen (LAS-VEGAS.md), Kritiker Runde 2 läuft. Himmel zu violett, Boden zu schwarz fällt schon mir auf.
 - Ungarn: Tribünen ohne Stufe und in einer Flucht angesehen.
+
+## Stand 23:36: Limit erreicht, Neustart 1:20 Uhr
+- Wecker: CronCreate 1:20 Uhr (einmalig) und stündlich 2:41 bis morgens. Auftrag: durcharbeiten, bis alles fertig ist; `main` nur mit Go.
+- Zuletzt gebaut, noch NICHT im Bild gesehen: Dschidda Nachtfarben, Las Vegas Umgebungslicht, Barcelona Haupttribüne und Anzeigeturm (Lauf b79nn6e7u, st0–st4), Spielberg Grashang/Asphalt/Wege (bg027en6u), graue Boxendächer, Kommandostände, Baumüberblendung (alle Strecken).
+- Läufe prüfen: bekvel35f (umf.js hun rbr spa bcn), busarvkyd (hang.js vegas mc sgp baku), bg027en6u (rbr, danach umf zan monza), b79nn6e7u (bcn).
+- Bots A–E: nach dem Limit mit SendMessage fortsetzen (IDs in der Zusammenfassung/CHAT-NOTIZEN), Zwischenstände mergen.
+- Danach: Nachtfotos in tools/vorlagen/nacht (Singapur, Bahrain, Katar, Abu Dhabi) mit Spielbildern vergleichen; Bahrain fährt bei Nacht (Foto 28.02.2024, 20:42), im Spiel Dämmerung prüfen; Kritiker Spa 5, Spielberg 4, Barcelona 2, Ungarn 1; Monaco; Cockpit/Hände; Klippen, Löcher, Leistung.
+- Bot-IDs: A ad0792b0fb2b2d3a0, B a6a4392f546978874, C a1f4bb708406d86c4, D a17cb5b61c3ee9634, E a3e82b8b0132d9d7d.

@@ -10,4 +10,4 @@ Bestanden: Banden und Zäune (keine Höhenstufe), Straße, Gehwege, Palmen, Himm
 - [ ] 8 A Paris-Ballon: Rautenband tiefer (35–70 %), Hülle tiefblau, Medaillon, Bogenborte, großer seitlicher Schriftzug
 - [ ] 9 B Venetian: Turm beige angestrahlt, Schrift auf den Fries · 10 B Bellagio: breite helle Wandstreifen, halb so viele Achsen, Rundbögen, Schriftzug
 - [ ] 11 B Wynn-Schrift auf breites Kopfband, Fleck am Encore; Cosmopolitan heller, größere Schrift, Terrassen, Podium
-- [ ] 12 B Lichtkegel der Flutmasten als feste Kegel mit Kante, dunkle Scheibe am Mastkopf (gemeinsamer Code: ich)
+- [x] (23:36 angesehen, keine Kegel mehr) 12 B Lichtkegel der Flutmasten als feste Kegel mit Kante, dunkle Scheibe am Mastkopf (gemeinsamer Code: ich)
