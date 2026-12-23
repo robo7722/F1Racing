@@ -41,3 +41,10 @@ Bestanden (z. T. mit B-Mängeln): keine Höhenstufen (Tribünen, Banden, Zäune)
 - [ ] A5 gezackte/fleckige Bodenränder · A6 Auslauf hellgrau statt schwarz, dunkle Ovalfläche und grauer Körper in Kurve 1 klären
 - [ ] A7 Kurve 1 innen: Leitplanke weiter weg (breiter Grasstreifen); Reifenstapel dunkel-weiß-blau; Zaunpfosten oben abgeknickt
 - [ ] B8 Haus mit Fenstern, Boxenstirnseite, oberstes Boxengeschoss nur teilweise · B9 türkisgrüne Streifen an den Randsteinen, Teich dunkel · B10 100er-Schild mit Ständer, Kies unregelmäßig, Linie im Grashang
+
+# Runde 5 (23.12. 02:42): 5 A-Funde offen
+Bestanden: keine Höhenstufen/kein Versatz, Kiesbetten, Zuschauer, Himmel und Licht. Randsteine und grüner Streifen passen.
+- [ ] A1 Berge glatt und rund: Grate, geschlossener Fichtenwald, Almwiesen · A5 naher Berghang: Bäume geschlossen statt verstreut (gemeinsamer Baustein, alle Bergstrecken)
+- [ ] A2 Graskeil am Ende der Hangtribüne, bis zur Oberkante · A3 Stirnseite Haupttribüne graue Wand, Kerbe am Hangkeil
+- [ ] A4 Wege und Plätze mit verwaschenem Rand (gemeinsamer Baustein)
+- [ ] B6 Boxen: oberstes Geschoss endet, danach ein Geschoss niedriger · B7 Mittelbau unten schwarz, weißer Kasten daneben · B8 Bäume zu hell, zu viel Laub · B9 Bemalung Kurve 1 ausgefranst, Unterkante schwarze Bande gezackt · B10 Kreisfläche/Teich dunkel, Zugangsöffnungen, Sitze metallisch
