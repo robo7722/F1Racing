@@ -91,3 +91,18 @@ Bestanden: Bemalung, Randsteine, Asphalt, Bäume (B), Zuschauer, Himmel und Lich
 - [x] (06:31 angesehen) 4 A alte Boxen · 5 A Zelttribüne · 6 A Boxengebäude hinten · 7 A Boxenmauer
 - [ ] 7 A dicke Reifenstapel am Raidillon
 - [ ] 8 B Waldrücken geschlossen · 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
+
+# Runde 8 (23.12. abends): durchgefallen, 6 A, 6 B
+Kein Vergleichsfoto für m 1900, 3000, 4350, 5500.
+- [ ] 1 A Bäume (alle Bilder): Fichten zu schmale Säulen mit stumpfer Spitze und gestuftem Umriss, Laubbäume runde Klumpen (gemeinsamer Baustein)
+- [ ] 2 A (m 560 links) Grashang schneidet schräg durch Glas- und Stützengeschoss der Endurance-Tribüne
+- [ ] 3 A (m 1060 links) glatte Graswand hinter den Stützen der Raidillon-Tribüne, Stützen enden verschieden hoch; echt: geschlossener Sockel, Fels, Erde
+- [ ] 4 A (Rückblick m 1120 rechts, m 430, m 950) Tribünen enden in hohen glatten Betonwangen; echt offene Stützen, Geländer, Gerüst
+- [ ] 5 A (Start/Ziel, Boxendach) Reihe schwarzer Wellenbögen über der Dachkante; echt helle flache Dächer
+- [ ] 6 A (m 950 rechts) Zelttribüne ohne sichtbaren Unterbau, steckt in Bäumen, Baum als Punktraster dahinter
+- [ ] 7 B (Rückblick m 1120) Langhaus, Einzelhaus, kleine Tribünen verstreut auf leerer Wiese; weißes Dach überstrahlt
+- [ ] 8 B Auslauf Raidillon: Farbflächen zu schmal, viel Grau
+- [ ] 9 B (m 860 rechts) leere graubraune Fläche, Randstreifen bricht ab
+- [ ] 10 B (m 430 links) Fels weich und ohne Tiefe
+- [ ] 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
+- [ ] 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck

@@ -27,3 +27,18 @@ Vergleichsgrundlage: Luftbild und Laserscan (PDOK) und zwei Drohnenfotos; Fotos 
 - Startplatzlinien (R2-10): am vergrößerten Bild ohne Lichtsaum. Schatten in der Übersicht: beim Fahren nicht zu sehen, entfällt.
 - Neu gefunden und behoben: Tribüne auf der Innenseite der Hugenholtzkurve schwebte und fehlt im Luftbild, entfernt.
 - [ ] Himmel ausgewaschen (R1-10): gemeinsamer Himmel aller Strecken, hier nicht geändert
+
+# Runde 3 (23.12. abends): durchgefallen, 5 A, 6 B, 1 C
+Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden nur auf sichtbare Fehler geprüft.
+- [ ] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
+- [ ] 2 A (spiel_9, 10, 6) Dünen als klumpige kahle Kuppen, steile linke Kante
+- [ ] 3 A (spiel_11 links) Tribüne wirkt schwebend, Himmel durch den Spalt darunter
+- [ ] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
+- [ ] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
+- [ ] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen
+- [ ] 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
+- [ ] 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
+- [ ] 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
+- [ ] 10 B Zuschauer: große orange Rechtecke zwischen den Personen
+- [ ] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
+- [ ] 12 C Riesenrad, Hallen, Fahnen fehlen (Sichtbarkeit offen); Postenunterstand wiederholt sich
