@@ -55,7 +55,7 @@ for x in X:
     if math.hypot(c.x+121,c.y-498)<6: art,f='o',1
     if x['A']>4000 and -60<c.x<30 and 470<c.y<520: art,f,vv='b',6,1   # langer Bau am Quai Antoine Ier (Foto: lachsfarben, sechs Geschosse)
     d=x['d']; out.append([art,vv,min(f,26),R(p,.45 if d<60 else .9)])
-pz=Polygon([(196,-212),(214,-232),(262,-292),(300,-322),(262,-345),(240,-326),(224,-256),(188,-281),(170,-262),(168,-236),(184,-214)]).difference(KO.buffer(.4)).difference(by[2647]['p'].buffer(-.5)).difference(by[2638]['p'].buffer(-.5)); N['platz']=R(max(teil(pz),key=lambda g:g.area),.4); print('Platz',round(max(teil(pz),key=lambda g:g.area).area))
+pz=Polygon([(196,-212),(214,-232),(256,-284),(243,-292),(224,-256),(188,-281),(170,-262),(168,-236),(184,-214)]).difference(KO.buffer(.4)).difference(by[2647]['p'].buffer(-.5)).difference(by[2638]['p'].buffer(-.5)); N['platz']=R(max(teil(pz),key=lambda g:g.area),.4); print('Platz',round(max(teil(pz),key=lambda g:g.area).area))
 _p=px(k)['p']; _q=[]
 for _i in range(len(_p)):
     a,b,c=_p[_i-1],_p[_i],_p[(_i+1)%len(_p)]; f=lambda u,v:(lambda dx,dz,h:(-dz/h,dx/h))(v[0]-u[0],v[1]-u[1],math.hypot(v[0]-u[0],v[1]-u[1]) or 1); n0,n1=f(a,c),f(b,_p[(_i+2)%len(_p)])
