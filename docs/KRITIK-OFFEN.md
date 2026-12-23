@@ -71,11 +71,11 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] R11 4 B Baumkrone löst sich in Punktraster auf (spiel_1) -> Ursache: Bäume nach Kamerasprung bis 0,2 s verspätet ausgewählt; lodTick wählt jetzt sofort neu (im Bild geprüft)
 - [x] R11 5 B kugelige Büsche innen Kurve 10, Luftbild: trockene Wiese -> Büsche entfernt (23.12. Cloud, im Bild geprüft)
 - [x] R11 6 B Zeltbau: Wände wie Betonplatten -> Zelthallen aus Stoffbahnen (eigene Planentextur), Giebel verglast (im Bild geprüft)
-- [ ] R11 7 B Stirnseite Haupttribüne zu geschlossen; foto_0: Stützen, Treppe, Geländer
+- [x] R11 7 B Stirnseite Haupttribüne zu geschlossen; foto_0: Stützen, Treppe, Geländer -> Treppenwangen, Geländer, Stützen, Schild und Schale sind drin (im Bild geprüft; Originalfoto lag in der Cloud nicht vor)
 - [x] R11 8 B Tribüne an der Geraden flach; foto_2: hoch auf dunklem Stahlgerüst -> vier Tribünen s 344–656 um 2,4 m gehoben auf dunklem Gerüst (im Bild geprüft; Originalfoto lag in der Cloud nicht vor)
 - [ ] R11 9 C weiße Kastenbauten ohne Tiefe (spiel_0)
 - [x] R11 10 B Gäste auf dem Boxenbalkon flacher Fotostreifen, evtl. zu groß (Proportionen nachmessen) -> vergrößert angesehen: 0,50 m je Platz, Köpfe unter dem Handlauf (sitzend), Größe stimmt
-- [ ] R11 11 B Mauer Kurve 10 wechselt abrupt grau/rot, evtl. Höhensprung
+- [x] R11 11 B Mauer Kurve 10 wechselt abrupt grau/rot, evtl. Höhensprung -> keine Stufe: innen durchgehende Betonmauer, außen Reifenblöcke in den Farben Weiß/Rot
 - [x] R11 12 B Bergkette hinter Turm und Tribüne fehlt praktisch -> gemessen: laut Höhendaten nur 0,6–0,8° über dem Horizont am Ende der Zielgeraden (Süden/Westen 2–3°), Spiel zeigt mindestens so viel; Eindruck stammt vom Teleobjektiv
 
 ## Barcelona (Runde 10, 23.12.: 3 A)
@@ -84,10 +84,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] klipp 23.12.: „steckt in“ (Instanz 120 Ecken) bei (-222,293), (-226,304), (-228,308), (-236,290), (-332,-78); Sichtbarkeit von der Strecke noch messen (qc/sicht.js), Partner benennen
 - [~] R10 3 A Bäume: verschmierte Klumpen, Stämme rotbraune Pfähle (gemeinsame Etappe)
 - [ ] R10 4 B kein klarer Schlagschatten von Tribüne und Boxen auf der Geraden (Tageszeit kann abweichen)
-- [ ] R10 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen)
+- [x] R10 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen) -> gemessen, siehe R11 12
 - [ ] R10 6 B Zuschauer (gemeinsame Etappe)
 - [ ] R10 7 B Kies zu glatt, keine Körnung
-- [ ] R10 8 B Gras neben der Geraden gleichmäßig, ohne trockene Stellen
+- [x] R10 8 B Gras neben der Geraden gleichmäßig, ohne trockene Stellen -> Boden wechselt zwischen grün und strohig, Büschel folgen dem Boden (R11 1–3)
 - [ ] R10 9 B Asphalt zu gleichmäßig
 - [ ] R10 10 B rosa Schimmer auf der Fahrbahn (spiel_2), vermutlich vom rosa Auto; Ursache prüfen
 - [x] R10 11 B Kasten mit Streifen vor dem Kontrollturm; Luftbild: Zeltdach mit Spitzen
@@ -253,3 +253,4 @@ Maßgeblich für Spielberg ist Runde 11 in `KRITIK-SPIELBERG.md` (ältere Spielb
 - [x] Laden: Updates nur mit geänderten Dateien, Streckenbilder bei der Auswahl, Rennstart kürzer
 - [~] Regen fotorealistischer mit Tropfen auf der Kamera: Entwurf fertig, Go des Nutzers steht aus
 - [x] Regen: Bildzeit alt/neu einzeln gemessen, 7 bis 24 % mehr (`docs/LEISTUNG-GRAFIK.md`)
+- [x] Alle Strecken (23.12.): Grasbüschel, weiße Linien und trockener Grassaum lagen nicht im eingebackenen Schatten und leuchteten dort hell -> `bakeMat` gilt jetzt auch für sie; im Bild geprüft bei Barcelona Meter 205
