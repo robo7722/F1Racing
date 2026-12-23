@@ -2374,7 +2374,7 @@ const THEMES = {
     look: { sh: [0.94, 1.0, 1.05], hi: [1.05, 1.0, 0.97], sat: 1.03, con: 1.05, vig: .31, tint: [0.99, 1.01, 1.02], lift: [.008, .011, .015], bloom: .31, thr: .95, rad: .42, warm: .05, fade: [.01, .013, .019], grain: .013 } },
   /*}@suz:theme*/
   /*@bhr:theme{*/
-  bhr: { asph: 'bhr', fireworks: true, phys: { turb: 5, ray: 1.6, mie: .004, g: .8, gain: .03 }, sky: [0x03040a, 0x0a0d18, 0x201f26], fog: 0x15151b, fogNear: 600, fogFar: 4200, sunDir: [-0.5, 0.5, 0.3], sunCol: 0xc8ccd6, sunI: 0.22, floodCol: 0xf4f4f2, clouds: [0.15, .6, 1, 0], cloudCol: 0x1c1c24,   /* Sakhir im Rennen (Foto 28.02.2024, 20:42): schwarze Nacht mit leichtem Dunst, neutrales Flutlicht, gelb angestrahlte Zeltdächer */
+  bhr: { asph: 'bhr', fireworks: true, phys: { turb: 5, ray: 1.6, mie: .004, g: .8, gain: .03 }, sky: [0x03040a, 0x0a0d18, 0x201f26], fog: 0x15151b, fogNear: 600, fogFar: 4200, sunDir: [-0.5, 0.5, 0.3], sunCol: 0xc8ccd6, sunI: 0.22, floodCol: 0xf4f4f2, clouds: [0, .6, 1, 0], cloudCol: 0x1c1c24,   /* Sakhir im Rennen (Foto 28.02.2024, 20:42): schwarze Nacht mit leichtem Dunst, neutrales Flutlicht, gelb angestrahlte Zeltdächer */
     hemi: [0xa6a29b, 0x5a5146, .95], flood: 4.4, exposure: 1.3, ground: 'sand', groundTint: 0x4e463e, sandBands: true, wall: 9, runoff: 14, wallH: 1.1, wallKind: 'concrete', runoffKind: 'asphalt', noBlue: true, night: true, tents: true,
     ads: ['SAKHIR', 'BAHRAIN GP', 'KINGDOM OF BAHRAIN', 'DESERT NIGHT', 'MANAMA', 'AWALI', 'BIC'], adCols: ['#ce1126', '#ffffff', '#111111', '#d4af37', '#7a1020', '#1d1d24'],
     trees: 'oasis', kerb: [0xd42a1e, 0xf4f4f4], belt: ['#ce1126', '#f2f2f2'],
@@ -10978,7 +10978,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
           if (zw.length) G.add(wzBMesh(zw, wzBHaut(), true), wzBMesh(fu, wzBStahl())); if (zr.length) G.add(wzBMesh(zr, new THREE.MeshStandardMaterial({ color: 0xc2382c, map: wzBHaut().map, roughness: .7, side: THREE.DoubleSide }), true)); }
         wzBFest(G, yM0, gr);
         wzBHof({ f: (x, z) => Math.min(x + 330, -32 - x, z + 292, 322 - z), box: [-330, -300, -30, 330], c: 0x857f76, y: .2, feld: 10 }); for (let z = -260; z < 300; z += 60) for (let x = -300; x < -110; x += 60) excl.push([x, z, 42]);   // Fanmeile und Parkflächen hinter der Haupttribüne sind durchgehend befestigt (Luftbild)
-        { const T3 = (x, z) => [O.fx + x * Math.cos(O.th) + z * Math.sin(O.th), O.fz - x * Math.sin(O.th) + z * Math.cos(O.th)], PL = []; for (let k = 0; k < 13; k++) { const p = T3(43, -O.len / 2 + 6 + k * (O.len - 12) / 12); if (trackFree(p[0], p[1], 5)) PL.push(p); } wzBPalmen(PL, .85); }
+        { const T3 = (x, z) => [O.fx + x * Math.cos(O.th) + z * Math.sin(O.th), O.fz - x * Math.sin(O.th) + z * Math.cos(O.th)], PL = []; for (let k = 0; k < 13; k++) { const p = T3(66, -O.len / 2 + 6 + k * (O.len - 12) / 12); if (trackFree(p[0], p[1], 5)) PL.push(p); } wzBPalmen(PL, .85); }
         excl.push([O.fx + O.ux * 17, O.fz + O.uz * 17, O.len / 2 + 8]);
       } }
 
@@ -11078,9 +11078,9 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         pp.forEach(([x, z, a], k) => { qb.setFromAxisAngle(_v2, a); mb.compose(vb.set(x, FLAT ? 0 : placeY(x, z), z), qb, one1); beams.setMatrixAt(k, mb); });
         beams.userData.fixed = true; beams.frustumCulled = false; beams.userData.clipSkip = true; beams.renderOrder = 2; trackGroup.add(beams); }
       if (night) { // Lichtkegel der Flutlichter auf dem Asphalt: gleichmäßig über die ganze Runde, wechselnd links/rechts
-        const lt = canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,240,215,1)'); gr.addColorStop(.45, 'rgba(255,232,200,.55)'); gr.addColorStop(1, 'rgba(255,225,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); lt.userData.own = true;
+        const lt = canvasTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,253,248,1)'); gr.addColorStop(.45, 'rgba(255,252,246,.55)'); gr.addColorStop(1, 'rgba(255,252,246,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); lt.userData.own = true;
         const ps = []; for (let s = 10, k = 0; s < L; s += 38, k++) ps.push([s, k % 2 ? 1 : -1]);
-        const poolM = new THREE.MeshBasicMaterial({ map: lt, color: new THREE.Color(0.3, 0.25, 0.18), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); trackGroup.add(poolMesh(ps.map(([s, sd]) => { const p = trackAt(s, sd * HW[Math.floor(s / DS) % N] * 0.45); return [p.x, p.z, p.h]; }), 30, 40, poolM)); } }
+        const poolM = new THREE.MeshBasicMaterial({ map: lt, color: new THREE.Color(0.15, 0.15, 0.148), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); trackGroup.add(poolMesh(ps.map(([s, sd]) => { const p = trackAt(s, sd * HW[Math.floor(s / DS) % N] * 0.45); return [p.x, p.z, p.h]; }), 30, 40, poolM)); } }
 
     // ---------- Rasen und Gärten (Turm, Paddock, Kurve 1): flache Grünflächen nach OSM, nur dort, wo keine Strecke ist ----------
     { const pos = [], uv = [];
