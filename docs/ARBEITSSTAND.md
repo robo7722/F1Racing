@@ -97,3 +97,4 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Angesehen: Dschidda Nacht, Monza Zielgerade, Spielberg Hangtribüne.
 - Kritiker: Spa Runde 5 und Spielberg Runde 4 durchgefallen (Funde in docs/KRITIK-*.md); Höhenstufen in beiden bestanden.
 - Danach: neue Hände ansehen, Spa Runde 6, Spielberg Runde 5, Barcelona Runde 3, Zandvoort und Abu Dhabi zum ersten Mal zum Kritiker.
+- 02:07: Handschuhe angesehen (Rückenfeld, Nähte, Falten): gut. Spielberg Mittelbau, Dachanschluss, Böschung, Bergwald angesehen: gut; danach Gras/heller Auslauf/türkise Streifen/Leitplanke Kurve 1/Zweckbau eingebaut (noch ansehen). Zandvoort Bodenkarte zweite Fassung (weniger Sand, noch ansehen). Las Vegas Runde 3 durchgefallen, Bot E arbeitet daran (docs/KRITIK-VEGAS-3.md). Spa-Ladefehler behoben, Lauf ausstehend.
