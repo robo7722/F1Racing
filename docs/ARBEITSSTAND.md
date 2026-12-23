@@ -91,3 +91,9 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Alle fünf Bots laufen wieder. Neu von mir: Monza (Tribuna Centrale mit Rundturm, Boxengebäude mit geneigter Glasfront), Barcelona (Kontrollturm, Anzeigeturm gedreht), Zandvoort (nur Haupttribüne mit Dach), Abu Dhabi Abendstimmung nach Foto, neue Hände, Spa-Boxengebäude, Stirnböschungen an Hangtribünen, Fernwald mit Struktur.
 - Läufe: b7v14xc6y (yas, rbr), b8fffzfez (spa, dann hd.js = Hände nah), bfywj0niq (hd.js mit alter Hand).
 - Fotovorlagen: tools/vorlagen/{nacht,zan,monza,bcn,rbr,spa}.
+
+## Nacht 23.12., Stand 01:57
+- Eingebaut, Bilder stehen noch aus: Spa (Boxenausfahrt mit Rasen/Leitplanke/Zaun dahinter, Zeltdach, Felsböschung, Asphaltplatz mit Kieskurve, Fachwerkhaus, Baumgürtel), Spielberg (Mittelbau neu, Dach bis an den Mittelbau, Böschung hinten, Bergwald), Zandvoort (Bodenkarte Dünen, tools/gelaende/zan_duenen.py), Barcelona Runde 2 (offene Lackausläufe, Betonmauern, Terrassen), Abu Dhabi (Abendhimmel TH.abend, Licht gedämpft).
+- Angesehen: Dschidda Nacht, Monza Zielgerade, Spielberg Hangtribüne.
+- Kritiker: Spa Runde 5 und Spielberg Runde 4 durchgefallen (Funde in docs/KRITIK-*.md); Höhenstufen in beiden bestanden.
+- Danach: neue Hände ansehen, Spa Runde 6, Spielberg Runde 5, Barcelona Runde 3, Zandvoort und Abu Dhabi zum ersten Mal zum Kritiker.
