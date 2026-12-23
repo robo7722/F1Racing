@@ -56,25 +56,25 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Boulevard-Bauten (Park Bulvar; Kai, Riesenrad, Crystal Hall und Flaggenplatz unverändert)
 
 ## jed
-- [ ] Jeddah Tower/Uferturm
-- [ ] Riesenrad
-- [ ] Moschee
-- [ ] Uferbauten
+- [~] Jeddah Tower/Uferturm – Rohbau am Horizont, Segelturm und Diamond-Rohbau nach Foto; angesehen, Kritiker: Decken zu glatt
+- [x] Riesenrad – gibt es an der Strecke nicht (Karte, Foto); entfernt
+- [~] Moschee – Al-Rahma nach Foto und Luftbild auf Pfählen; nach der letzten Kritik geändert, nicht erneut geprüft; Spiegelung im Wasser fehlt
+- [~] Uferbauten – EDITION, Yacht Club, Hafenbauten; Kaikante noch gezackt
 
 ## bhr
-- [ ] Sakhir-Turm
-- [ ] Haupttribüne mit Windtürmen
-- [ ] Boxengebäude
+- [~] Sakhir-Turm – Form, Lage, Vorfahrt nach Foto und Luftbild; Kritiker B: Balkonringe zu dünn
+- [~] Haupttribüne mit Windtürmen – Nacht nach Foto 28.02.2024; A-Funde behoben, nicht erneut vom Kritiker geprüft
+- [~] Boxengebäude – Obergeschoss mit Mastzelten; vom Kritiker nicht geprüft
 
 ## qat
-- [ ] Boxengebäude mit Kontrollturm
-- [ ] Zeitenturm
-- [ ] Titelbrücke
+- [~] Boxengebäude mit Kontrollturm – Umbau 2023, kein Kontrollturm mehr; nach Kritik aufgehellt, nicht erneut geprüft
+- [x] Zeitenturm – seit dem Umbau 2023 weg; entfernt
+- [x] Titelbrücke – seit 2023 dunkle Startbrücke; ersetzt
 
 ## mia
-- [ ] Hard Rock Stadium
-- [ ] künstliche Marina
-- [ ] Seilbahn/Brücken
+- [~] Hard Rock Stadium – Maße nach Luftbild, Unterbau geschlossen; Umfeld nach Kritik offen
+- [~] künstliche Marina – türkise Flächen sind noch nicht durchgehend, Schriftzug fehlt
+- [~] Seilbahn/Brücken – nach Karte; zwei Stationen passen nicht neben die Strecke und fehlen
 
 ## sil
 - [x] The Wing (Maße aus drei Fotos zurückgerechnet; Form fertig, Fototexturen aus `wz_sil_wing.jpg` eingebaut)
@@ -112,15 +112,15 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Boxengebäude
 
 ## cota
-- [ ] Aussichtsturm
-- [ ] Amphitheater
-- [ ] Haupttribüne
-- [ ] Boxengebäude
+- [~] Aussichtsturm – nach Foto; Kritiker B: Haube und Plattform
+- [~] Amphitheater – Größe nach Luftbild; Geländekante behoben
+- [~] Haupttribüne – 2. Kritik bestanden, 3. Kritik A: Segel nicht einzeln gestaffelt
+- [ ] Boxengebäude – gemeinsames Modell
 
 ## mex
-- [ ] Foro Sol
-- [ ] Boxengebäude
-- [ ] Haupttribüne
+- [~] Foro Sol – Kissendach, Unterbau, Stege nach Foto und Luftbild; Umfeld offen
+- [ ] Boxengebäude – gemeinsames Modell
+- [ ] Haupttribüne – nicht bearbeitet
 
 ## bra
 - [x] Boxengebäude-Obergeschoss mit Membrandach
@@ -131,9 +131,9 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [~] übrige Tribünen: nur wo Luftbild oder Rennwochenende sie belegen; Gegengerade ohne Foto vom Rennwochenende
 
 ## mad
-- [ ] IFEMA-Hallen
-- [ ] Cuatro Torres
-- [ ] Steilkurve La Monumental
+- [~] IFEMA-Hallen – Glasfront an der Eckhalle nachgebessert, nicht erneut angesehen
+- [~] Cuatro Torres – fünf Türme nach Foto am Horizont
+- [~] Steilkurve La Monumental – Außenränge erhöht; Plaza, Terrassenbau; Kritiker A: Lücken zwischen den Blöcken
 
 ## bcn
 - [ ] Haupttribüne
