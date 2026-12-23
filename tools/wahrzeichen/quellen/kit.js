@@ -24,8 +24,9 @@ function wzABau(opt = {}) {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   // Lage im Raum: ort(x, z, Drehung, Höhe) – alles Weitere in lokalen Metern
   const TEIL = {}; let tn = '?', tz = 0; const marke = n => { TEIL[tn] = (TEIL[tn] || 0) + tz / 3; tn = n; tz = 0; };
+  const grob = { v: 0 };   /* 1: folgende Teile in dreifach großen Kacheln (ferne Bebauung, weniger Zeichenaufrufe) */
   let nex = 0, nez = 0, ox = 0, oy = 0, oz = 0, cs = 1, sn = 0, C = null, strahl = 0, sH = 0;
-  const ort = (x, z, rot = 0, y = 0) => { nex = nez = 0; ox = x; oz = z; oy = y; cs = Math.cos(rot); sn = Math.sin(rot); const k = Math.floor((x + (opt.ax || 0)) / cell) + ',' + Math.floor((z + (opt.az || 0)) / cell); C = CH.get(k); if (!C) CH.set(k, C = { p: [], n: [], u: [], k: [], c: [] }); strahl = 0; };
+  const ort = (x, z, rot = 0, y = 0) => { nex = nez = 0; ox = x; oz = z; oy = y; cs = Math.cos(rot); sn = Math.sin(rot); const ce = grob.v ? cell * 3 : cell, k = (grob.v ? 'g' : '') + Math.floor((x + (opt.ax || 0)) / ce) + ',' + Math.floor((z + (opt.az || 0)) / ce); C = CH.get(k); if (!C) CH.set(k, C = { p: [], n: [], u: [], k: [], c: [] }); strahl = 0; };
   // Flutlicht: Stärke am Fuß und Auslaufhöhe (nur für Bauten, die in echt angestrahlt sind)
   const neigung = (dx, dz, dy) => { const q = dx * dx + dz * dz || 1; nex = dy * dx / q; nez = dy * dz / q; };   /* schert alles Folgende: von (0,0) nach (dx,dz) steigt es stufenlos um dy (bis zum nächsten ort) */
   const flut = (s, h = 14) => { strahl = s * .6 * nacht; sH = h; };
@@ -131,5 +132,5 @@ function wzABau(opt = {}) {
     for (const q of CH.values()) { if (!q.p.length) continue; const b = new THREE.BufferGeometry(); for (const [a, d, z] of [['position', q.p, 3], ['normal', q.n, 3], ['aU', q.u, 2], ['aK', q.k, 4], ['color', q.c, 3]]) b.setAttribute(a, new THREE.Float32BufferAttribute(d, z)); b.computeBoundingSphere(); const w = new THREE.Mesh(b, m); w.receiveShadow = true; w.castShadow = !nacht && !!opt.schatten; w.userData.fixed = true; w.userData.clipSkip = true; w.userData.wzA = 1; trackGroup.add(w); out.push(w); }
     if (RA && out[0]) { window.__wzWeg = 0; out[0].userData.afterElev = out[0].userData.afterBld = () => raeumeJetzt(RA); }   /* erst wenn alle Bäume und Büsche stehen */
     window.__wzA = { lagen: n, dreiecke: out.reduce((s2, w) => s2 + w.geometry.attributes.position.count / 3, 0), netze: out.length, teile: Object.fromEntries(Object.entries(TEIL).map(([a, b]) => [a, Math.round(b)])) }; return out; };
-  return { ort, neigung, flut, Q, T3, wr, feld, bild, wkasten, kasten, ring, deckel, mantel, einfach, innen, gesims, band, saeule, saeuleK, scheibe, stab, dreh, kuppelP, geo, sicht, gelaender, balustrade, wand, haus, foto, wandfoto, schwerter, platten, flach, walm, zelt, inR, rnd, marke, platz, raeume, fertig, L, hiQ, nacht, flaeche };
+  return { ort, grob, neigung, flut, Q, T3, wr, feld, bild, wkasten, kasten, ring, deckel, mantel, einfach, innen, gesims, band, saeule, saeuleK, scheibe, stab, dreh, kuppelP, geo, sicht, gelaender, balustrade, wand, haus, foto, wandfoto, schwerter, platten, flach, walm, zelt, inR, rnd, marke, platz, raeume, fertig, L, hiQ, nacht, flaeche };
 }

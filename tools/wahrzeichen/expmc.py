@@ -61,5 +61,14 @@ qi=Polygon([(q[0],q[1]) for q in px(k)['p']]).buffer(0).intersection(box(-360,70
 _n=lambda q:unary_union([Polygon([(z[i]/10,z[i+1]/10) for i in range(0,len(z),2)]).buffer(0) for z in (q if isinstance(q[0],list) else [q])])
 tz=Polygon([(205,-172),(222,-126),(262,-150),(300,-186),(317,-215),(322,-262),(326,-300),(312,-322),(296,-322)]).difference(KO.buffer(1.5)).difference(_n(N['cas']).buffer(-.6)).difference(unary_union([_n(N[q]).buffer(1) for q in ('faiF','faiG','aud','star') if N.get(q)])); g=max(teil(tz),key=lambda g:g.area); N['terr']=R(g,.4); print('Terrasse',round(g.area),g.bounds,len(teil(tz)))
 N['rock']=[round(q*10) for pt in list(rock.exterior.coords)[:-1] for q in pt]
-js='/* Gebäude um den Circuit de Monaco: Grundrisse und Geschosse aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), Dezimeter; [Bauart, Spielart, Geschosse, Umriss] */\nconst WZA_MC = '+json.dumps(dict(T=out,N=N),separators=(',',':'))+';'
+H=[]; _da=set(id(x) for x in X if x['i'] in SK); _u=unary_union([Polygon([(q[3][i]/10,q[3][i+1]/10) for i in range(0,len(q[3]),2)]).buffer(1) for q in out]+[_n(N[q]).buffer(2) for q in N if N[q]])
+for x in X:
+    if x['part'] or x['i'] in SK or x['A']<60 or x['d']>900 or x['d']<60: continue
+    p=x['p']; c=p.centroid
+    if rock.contains(c) or p.intersects(_u) or p.distance(KO)<6: continue
+    lv=num(x['t'],'building:levels',lev=1) or 0; hh=x['h'] if x['t'].get('height') else 0; A=x['A']
+    f=round(hh/3.2) if hh else round(lv) or (3 if A<160 else 4+x['i']%3 if A<420 else 6+x['i']%5 if A<1600 else 4)
+    r=p.minimum_rotated_rectangle; q=r if A/r.area>.74 else p; H.append([max(2,min(f,42)),x['i']%12,R(q,2.2)])
+print('Hang',len(H),sum(len(q[2])//2 for q in H))
+js='/* Gebäude um den Circuit de Monaco: Grundrisse und Geschosse aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), Dezimeter; [Bauart, Spielart, Geschosse, Umriss] */\nconst WZA_MC = '+json.dumps(dict(T=out,N=N,H=H),separators=(',',':'))+';'
 open('wzA_src/data_mc.js','w').write(js); print(len(out),sum(len(q[3])//2 for q in out),len(js),weg,{a:len(N[a])//2 if isinstance(N[a][0],int) else [len(q)//2 for q in N[a]] for a in N}); from collections import Counter; print(Counter(q[0] for q in out))
