@@ -163,3 +163,4 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Nutzer 15:00: alles laufend notieren, damit nach dem Komprimieren nichts verloren geht.
 - Bot `haende`: Hände gesichert (0e2321a), Nasen-Schriftzug und Sichtprüfung laufen noch. Bilder vor dem Übernehmen selbst ansehen.
 - 15:15 erledigt: Bremsspuren auf der Ideallinie (`BRE` = Anbremszonen, Paare im Radabstand aus der eigenen Fotospur, gemeinsamer Baustein für alle Strecken; Barcelonas Sonderlösung über die ganze Breite entfernt). Bilder Spielberg und Barcelona angesehen, keine Ladefehler.
+- 15:20 erledigt: Fund 9 (Fichtenzweige ohne weiße Säume, `tools/textur/fichte_frei.py`), 11 (grüner Streifen läuft weich aus), Schattenkanten ohne Treppen, Randbelag neutral grau (Ursache: Asphalt der Bodenkarte war blaustichig, `fac` in `groundVar`), Learnings in `docs/LEARNINGS.md` und im Vault. Danach: Kritiker Runde 9 (Mappe krit_rbr9), Bot-Stand `haende` übernehmen, Leistung, Durchtest.
