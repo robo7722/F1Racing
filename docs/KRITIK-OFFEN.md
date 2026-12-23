@@ -34,7 +34,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
 - [ ] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010
 - [x] einzelne Bremsspuren (07:58 angesehen: gut)
-- [ ] Boden ragt in die Sitzreihen der Tribüne bei m 818 (0,6 m; trib.js 23.12. 07:58)
+- [x] Boden ragt in die Sitzreihen der Tribüne bei m 818 (0,6 m; trib.js 23.12. 07:58): zwei weitere Messungen am aktuellen Stand (tribw.js, klipp.js) finden dort keinen Boden in den Reihen
 - [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
 - [~] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge (feine Höhendaten drin)
 - [~] 3 A Boxen: oberstes Geschoss nach Luftbild nur x 88–174, 186–210, 222–246, 318–385, dazwischen Dachterrasse (23.12. 07:57 gebaut, ansehen)
@@ -50,7 +50,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
 ## Barcelona (Runde 5: 4 A, 13 von 20 bestanden)
-- [ ] Boden ragt in die Sitzreihen bei m 4132 (1,6 m), m 3654 (0,5 m), m 906 (0,5 m; trib.js 23.12. 07:58)
+- [~] CATALUNYA-Tafel direkt hinter der Startkanzel (m 180) entfernt, 08:12; im Bild noch ansehen
+- [~] flimmernde Scheiben an Hallen und Pavillons: jetzt 8 cm vor der Wand; Klipp-Prüfung wiederholen
+- [x] Boden ragt in die Sitzreihen bei m 4132 (1,6 m), m 3654 (0,5 m), m 906 (0,5 m; trib.js 23.12. 07:58): zwei weitere Messungen am aktuellen Stand (tribw.js, klipp.js) finden dort keinen Boden in den Reihen
 - [~] 1 A Gras an der Geraden matter, kurz, mit Saum
 - [~] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
 - [x] 3 A Bergzug beim Blick zurück
