@@ -99,3 +99,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
 - [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Monza, Ungarn
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
+
+## Monaco, Singapur, Baku (Etappe 2; Übergabe Bot A, 23.12.; Branch `wahrzeichen-A`, Commit d91966f, noch NICHT übernommen)
+Einzelheiten: `_bots/wzA/docs/UEBERGABE-MONACO-SINGAPUR-BAKU.md`. Seit den letzten Umbauten nicht neu bewertet.
+- [ ] A Monaco: Casino (Figuren, Stuck), Hôtel de Paris (glatte Rundtürme), Fairmont (Vorfahrt); Klipp-Prüfung am Endstand fehlt; 1,52 Mio. Dreiecke
+- [ ] A Singapur: Esplanade (geschlossene Schale), The Shoppes, ArtScience-Vorplatz; Dreiecke 700.000 bis 765.000 statt 594.000; helle Fernhäuser ansehen
+- [ ] A Baku: Regierungsgebäude (Fotofelder), Hang unter den Flame Towers; Doppeltor ansehen
+- [ ] Beim Übernehmen: boden.bin mit neuem Eintrag baku mischen; geänderter Felsanteil in mcMountains (gemeinsamer Code) prüfen
