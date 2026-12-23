@@ -85,3 +85,15 @@ Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Da
 - [x] 10 B Randasphalt, 11 C Knick grüner Streifen (23.12. 15:20), 12 C Betonfuß der Startbrücke hinter die Bande (15:45)
 - Nachtrag: 1 glatte Paneele mit Fugen, Lamellenband, verglaste Geschosse über den Rängen · 2 Spitze sauber, Krone dichter, weniger Hell-Dunkel, 24 % Laub im Wald hinter der Hangtribüne · 3 Stirnseite flacher, Reihen rundlicher Laubbäume statt Fichten. Selbst angesehen (auch Spa, Barcelona), vom Kritiker noch nicht erneut geprüft.
 - klipp 6 Funde, Leistung unverändert (9,3 / 11,9 ms).
+
+## Runde 9, 23.12.2026 15:35: durchgefallen (4 A)
+- [ ] 1 A Nadelbäume: geschlossene glatte Kegel mit Antennenspitze, fast gleich, Mittelgrund gezackt; Laubbäume hellgrüne Kugeln (m 330, 2010, 3502)
+- [ ] 2 A Berghang zu dünn bewaldet, Einzelbäume auf kahler Wiese (m 3000 links, schwächer m 1300); Foto: geschlossener Bergwald bis zum Kamm mit klaren Lichtungen
+- [ ] 3 A Zuschauer der linken Tribüne (m 2600) rotbraune Striche auf weißen Streifen
+- [ ] 4 A Fahrbahn zu gleichförmig: Längsbahnen, Nähte, dunklere Fahrlinie, Abrieb in Kurven fehlen
+- [ ] 5 B Bremsspuren m 3000 breit, weich, schnurgerade; m 2010 evtl. auf der falschen Seite (unsicher)
+- [ ] 6 B Gras springt von Büscheln auf glatte Fläche (m 2600), m 2010 gelbgrüne Moosmatte mit Flecken
+- [ ] 7 B Randbelag in harten parallelen Bahnen, am Bandenfuß kein Saum aus Schmutz/Unkraut
+- [ ] 8 B Baumschatten m 3502 formloser Fleck mit feinem Sägezahnmuster
+- [ ] 9 B Höfe am Hang glatte weiße Klötze (m 1300, 3000)
+- [ ] 10 C Garagenpfeiler zu hell · 11 C Zuschauer Haupttribüne wiederholen sich, unterste Reihe abgeschnitten · 12 C dunkler Kasten m 4180 rechts = Namensschild/HUD im Prüfbild (prüfen)
