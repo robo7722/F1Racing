@@ -5,7 +5,7 @@ for l,dd,x,z,r,o in px(k)['stands']:
     c,s=math.cos(r),math.sin(r); stands.append(Polygon([(x+a*c+b*s,z-a*s+b*c) for a,b in((-1,-l/2-1),(dd+1,-l/2-1),(dd+1,l/2+1),(-1,l/2+1))]))
 KO=KO.union(unary_union(stands))
 from shapely.geometry import Point
-for q in ((162,-231),(149,-226),(40,-204),(-369,100),(-537,491)): KO=KO.union(LineString([q,LI.interpolate(LI.project(Point(*q))).coords[0]]).buffer(6))   # dort stehen Werbetafeln der Strecke
+for q in ((162,-231),(149,-226),(356,-227),(369,-232),(40,-204),(-369,100),(-537,491)): KO=KO.union(LineString([q,LI.interpolate(LI.project(Point(*q))).coords[0]]).buffer(6))   # dort stehen Werbetafeln der Strecke
 def R(p,tol=.7):
     if p.geom_type!='Polygon': p=max(p.geoms,key=lambda g:g.area)
     p=Polygon(p.exterior).simplify(tol); return [round(q*10) for pt in list(p.exterior.coords)[:-1] for q in pt]
