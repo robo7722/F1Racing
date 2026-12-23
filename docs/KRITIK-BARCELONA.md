@@ -70,18 +70,18 @@ Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengeb
 - [x] 12 C Terrassen der Boxen menschenleer
 
 # Runde 9 (23.12.): 2 A-Funde
-- [ ] 1 A Kurve 10 innen: Asphaltsichel und Kies laufen als scharfe Spitzen ins Gras; Luftbild: stumpfes Ende, breiter sandiger, unregelmäßiger Übergang
-- [ ] 2 A Grasfleck links vor der KAIROS-Bande (m 300) endet als ausgefranster Lappen auf grauem Belag; Luftbild: durchgehender schmaler Grünstreifen
+- [x] 1 A Kurve 10 innen: Asphaltsichel und Kies laufen als scharfe Spitzen ins Gras; Luftbild: stumpfes Ende, breiter sandiger, unregelmäßiger Übergang
+- [x] 2 A Grasfleck links vor der KAIROS-Bande (m 300) endet als ausgefranster Lappen auf grauem Belag; Luftbild: durchgehender schmaler Grünstreifen
 - [ ] 3 B Zuschauer Rauschen, flache Figuren, gleiche Schilder und Fahnen (gemeinsame Etappe)
-- [ ] 4 B Gäste auf dem Boxengebäude hell vor schwarzem Hintergrund, Grüppchen mit Lücken
-- [ ] 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
+- [x] 4 B Gäste auf dem Boxengebäude hell vor schwarzem Hintergrund, Grüppchen mit Lücken
+- [x] 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
 - [ ] 6 B Gras grobe Strähnen, keine trockenen Stellen
 - [ ] 7 B Flachbau links (m 250) nur weiße und schwarze Streifen
 - [ ] 8 B Baumstämme rotbraun, kerzengerade (gemeinsame Etappe)
-- [ ] 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
+- [~] 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
 - [ ] 10 C Büsche kugelig (gemeinsame Etappe)
 - [ ] 11 C Mauer lückenlos mit Werbung; F1-Stand unbelegt
-- [ ] 12 C Boxenschild "FERRARI 2004"
+- [x] 12 C Boxenschild "FERRARI 2004"
 
 # Runde 8 (23.12.): 3 A-Funde offen
 Bestanden: Zeitenturm (außer Mast), Haupttribüne Grundform, gelbe Fläche, Kontrollgebäude, Kanzel, Banden ohne Stufen, Himmel, Autos, Startplätze.

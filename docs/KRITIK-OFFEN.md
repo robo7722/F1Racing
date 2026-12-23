@@ -51,18 +51,18 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
 ## Barcelona (Runde 9, 23.12.: 2 A)
-- [ ] R9 1 A Kurve 10 innen: Asphaltsichel und Kies laufen als scharfe Spitzen ins Gras; Luftbild: stumpfes Ende, breiter sandiger, unregelmäßiger Übergang
-- [ ] R9 2 A Grasfleck links vor der KAIROS-Bande (m 300) endet als ausgefranster Lappen auf grauem Belag; Luftbild: durchgehender schmaler Grünstreifen
+- [x] R9 1 A Kurve 10 innen: Asphaltsichel und Kies laufen als scharfe Spitzen ins Gras; Luftbild: stumpfes Ende, breiter sandiger, unregelmäßiger Übergang
+- [x] R9 2 A Grasfleck links vor der KAIROS-Bande (m 300) endet als ausgefranster Lappen auf grauem Belag; Luftbild: durchgehender schmaler Grünstreifen
 - [ ] R9 3 B Zuschauer Rauschen, flache Figuren, gleiche Schilder und Fahnen (gemeinsame Etappe)
-- [ ] R9 4 B Gäste auf dem Boxengebäude hell vor schwarzem Hintergrund, Grüppchen mit Lücken
-- [ ] R9 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
+- [x] R9 4 B Gäste auf dem Boxengebäude hell vor schwarzem Hintergrund, Grüppchen mit Lücken
+- [x] R9 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
 - [ ] R9 6 B Gras grobe Strähnen, keine trockenen Stellen
 - [ ] R9 7 B Flachbau links (m 250) nur weiße und schwarze Streifen
 - [ ] R9 8 B Baumstämme rotbraun, kerzengerade (gemeinsame Etappe)
-- [ ] R9 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
+- [~] R9 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
 - [ ] R9 10 C Büsche kugelig (gemeinsame Etappe)
 - [ ] R9 11 C Mauer lückenlos mit Werbung; F1-Stand unbelegt
-- [ ] R9 12 C Boxenschild "FERRARI 2004"
+- [x] R9 12 C Boxenschild "FERRARI 2004"
 
 ## Barcelona (Runde 8, 23.12.: 3 A)
 - [~] R8 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
@@ -157,6 +157,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve prüfen
 - [ ] Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
 - [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Monza, Ungarn
+- [ ] Alle Strecken: Die Bodenkarte (boden.bin, grob gerastert) malt Asphalt oder Kies hinter der Mauer auf die Grasstreifen vor der Mauer (graue Flecken mit Zacken). In Barcelona behoben mit SAFTIG = 2; auf den anderen Strecken im Bild prüfen.
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
 
 ## Monaco, Singapur, Baku (Etappe 2; Übergabe Bot A, 23.12.; Branch `wahrzeichen-A`, Commit d91966f, noch NICHT übernommen)
