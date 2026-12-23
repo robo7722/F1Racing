@@ -14,21 +14,21 @@ Mappe: Ferrari und McLaren in Spielberg gegen 6 Fotos (Wikimedia Commons, 2024/2
 - [~] 9 B Rücklicht als loser roter Fleck neben dem Heckblock (angenommen) -> Licht sitzt im Block, jetzt rot; der Fleck war sein Lichtschein
 - [~] 10 B Helm zeigt in der TV-Kamera Dreiecksflächen (angenommen) -> Facetten stark gedämpft
 - [~] 11 B Ärmel und unteres Lenkrad bei Tempo verwischt, kurze Finger, Handschuh und Ärmel eine Masse (angenommen) -> Tempo-Unschärfe lässt das eigene Cockpit aus; Finger unverändert
-- [ ] 12 B Spiegel zeigen weder Hinterrad noch Heckflügel (angenommen)
+- [x] 12 B Spiegel zeigen weder Hinterrad noch Heckflügel (angenommen) -> eigenes Heck wird einmal aufgenommen und im Glas gezeigt (Nutzer: keine echte Spiegelung, ein ungefähr passendes, einmal gerechnetes Bild)
 - [ ] C Schatten unter dem Frontflügel zu schwach
 
 ## Runde 2, 23.12.2026 10:52: durchgefallen (3 A)
 Bestanden: Reifen (Rundheit, Farbe, Glanz), Radabdeckungen, Kanten und Flügel, Lenkrad, Helm, Proportionen.
 
 - [~] 1 A Rot kippt ins Pinkrote, ausgewaschen (Foto: tiefes, warmes Rot) -> weniger Himmelsspiegelung, warmes Rot
-- [~] 2 A Handschuhbund ausgefranst, Ärmel stößt durch, schwarze Löcher (angenommen) -> Stulpe weiter, Ärmel schmaler, keine Löcher
+- [~] 2 A Handschuhbund ausgefranst, Ärmel stößt durch, schwarze Löcher (angenommen) -> Rest der alten Hand entfernt, glatte Stulpe mit Saum (`tools/fahrer/stulpe.py`)
 - [~] 3 A Unterboden fast so grau wie Asphalt, kaum Schatten darunter -> Unterboden schwarz, Kontaktschatten kräftiger
 - [~] 4 B Seitenkasten läuft unten in grauen Schleier aus -> Schleier weg
 - [~] 5 B Motorhaube McLaren blaugrün statt schwarz -> echte Teamfarbe der Motorhaube (Allwyn-Fläche), bleibt
 - [~] 6 B Dreckpunkte hart, wie Bildrauschen -> weniger und weichere Punkte
 - [~] 7 B Carbongewebe im Cockpit viel zu grob -> Gewebe 2,6-mal feiner
 - [~] 8 B Reifenmarkierung zickzackförmig -> ist das echte Rautenmuster von Pirelli
-- [ ] 9 B Spiegel ohne eigenes Hinterrad/Heckflügel (angenommen)
+- [x] 9 B Spiegel ohne eigenes Hinterrad/Heckflügel (angenommen) -> siehe Runde 1, Nr. 12
 - [~] 10 B Halo fehlt in der Helmansicht (bewusst ausgeblendet, freie Sicht)
 - [~] 11 C Rücklicht McLaren dunkel (blinkt, Standbild)
 - [~] 12 C Halo Ferrari schwarz (Design 2026)
