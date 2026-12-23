@@ -737,3 +737,9 @@ Richtung und Blickwinkel bleiben echt. `horizonRing()` (in `mex:data`): Bergkett
 Berge, Hügel und der übrige Hintergrund dürfen nicht kahl und leer aussehen, auf keiner Strecke. Der Bewuchs muss so gut wie nichts kosten: eigene Textur direkt auf den Hängen, dazu flache 2D-Baumreihen auf Kämmen und vorderen Hängen, alle zusammen in einem Zeichenaufruf. Bewuchs je Region wie auf Fotos (Alpen Fichten, Mittelmeer Buschwald, Wüste kahl, wo sie es in echt ist). Nichts darf schweben, flimmern oder abgeschnitten wirken. Kosten vorher und nachher messen.
 
 Zuerst in Spielberg umgesetzt (Testversion), danach mit den Erkenntnissen aus dem Nutzertest auf jede weitere Strecke übernommen.
+
+## Reifenspuren und Boden (23.12.2026)
+- Gummi- und Bremsspuren auf der Ideallinie, Bremsspuren in den Anbremszonen (Nutzerregel, alle Strecken).
+- Graue Flächen der Bodenkarte liegen auf dem Rasennetz: `groundVar` schaltet dort das Grasrelief ab (`gDeck`), sonst sehen sie aus wie grober Schotter.
+- Grasbüschel (`grassTufts`) stehen auch auf offenen Wiesen ohne Bande (nur Strecken mit Bodenkarte `FLA.wiese`) und immer genau auf dem Bodennetz (`wiesenH`).
+- Körnung immer aus Fahrersicht prüfen: Steinchen und Halme dürfen nicht größer wirken als auf Fotos (`KLEIN` in `tools/textur/boden_eigen.py`).

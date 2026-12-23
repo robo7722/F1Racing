@@ -80,8 +80,8 @@ Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Da
 - [~] 1 A Mittelbau: Untersicht riesige gerippte Platte, Rückwand gestreift ohne Fenster (m 20-60)
 - [~] 2 A Fichten nah: regelmäßige Etagen, knubbelige Spitzen, gleiche Silhouetten; Foto: Mischwald, verschiedene Höhen und Grüntöne
 - [~] 3 A Kuppe mit Fichtengruppe am Tribünenende Kurve 1; Luftbild: Wiese, Reihe rundlicher Laubbäume
-- [ ] 4 B Wiesenhänge ohne Struktur (Mähstreifen, Farbwechsel) · 5 B Zuschauer nah flach, ohne Beine · 6 B Zuschauer fern Farbrauschen
-- [ ] 7 B Tribüne innen (m 2600 links) blauer Block · 8 B Boxen: Dachunterseiten fast schwarz, Balkone leer, Schmalseite kahl · 9 B Zweigkarten m 3500 zu groß
-- [ ] 10 B Randasphalt m 2600 links grob und blau, dunkle Fetzen im Gras · 11 C Knick grüner Streifen m 430 · 12 C Bandenende an der Boxenmauer
+- [~] 4 B Wiesenhänge ohne Struktur (Mähstreifen, Farbwechsel) · 5 B Zuschauer nah flach, ohne Beine · 6 B Zuschauer fern Farbrauschen
+- [~] 7 B Tribüne innen (m 2600 links) blauer Block · 8 B Boxen: Dachunterseiten fast schwarz, Balkone leer, Schmalseite kahl · 9 B Zweigkarten m 3500 zu groß
+- [~] 10 B Randasphalt m 2600 links grob und blau, dunkle Fetzen im Gras · 11 C Knick grüner Streifen m 430 · 12 C Bandenende an der Boxenmauer
 - Nachtrag: 1 glatte Paneele mit Fugen, Lamellenband, verglaste Geschosse über den Rängen · 2 Spitze sauber, Krone dichter, weniger Hell-Dunkel, 24 % Laub im Wald hinter der Hangtribüne · 3 Stirnseite flacher, Reihen rundlicher Laubbäume statt Fichten. Selbst angesehen (auch Spa, Barcelona), vom Kritiker noch nicht erneut geprüft.
 - klipp 6 Funde, Leistung unverändert (9,3 / 11,9 ms).

@@ -154,3 +154,11 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Läuft: Bot in `_bots/wzH` (Branch `haende`): Hände am Lenkrad, Nasen-Schriftzug, Sichtprüfung Kart, Showroom, Klassiker. Danach nach `grafik-modelle` übernehmen.
 - Nutzer 14:25: zweiter Bot erlaubt, wo es Sinn ergibt, solange das Wochenlimit (50 %) im Blick bleibt. Messung 14:26: Woche 16 %, 5 Stunden 17 %.
 - Nächstes: Restfunde Spielberg (Runde 8, B/C), Kritiker, Leistung, Durchtest, Bescheid.
+
+## 23.12.2026, 15:00
+- Nutzer: Außenschotter und Steine viel zu grob, Grasbüschel fehlen. Behoben: Grasrelief unter Asphalt/Kies der Bodenkarte aus, eigener Randbelag `eigen_rand`, Kies und Wiese feiner, Büschel auch auf offenen Wiesen (14.469 -> 28.503, Kosten praktisch gleich: 213 Aufrufe, 686.000 Dreiecke).
+- Behoben aus Kritiker Runde 8: 4 (Mähbahnen, dezent), 7 (Verkleidung der Tribüne silbergrau in Feldern), 8 (Deckenuntersichten der Boxen hell), 10 (Randasphalt, Fetzen im Gras). Offen: 5, 6, 8 Balkone/Schmalseite, 9, 11, 12.
+- klipp Spielberg: 5 Funde (4 Flimmern, 1 aus Fahrersicht unsichtbar).
+- Nutzer 15:00: Reifen- und Bremsspuren auf die Ideallinie, nicht quer verteilt; gilt für alle Strecken. In Arbeit.
+- Nutzer 15:00: alles laufend notieren, damit nach dem Komprimieren nichts verloren geht.
+- Bot `haende`: Hände gesichert (0e2321a), Nasen-Schriftzug und Sichtprüfung laufen noch. Bilder vor dem Übernehmen selbst ansehen.
