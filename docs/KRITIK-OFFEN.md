@@ -159,14 +159,16 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] 10 C Anzeigeturm breiter (07:50 angesehen)
 
 ## Zandvoort (Runde 2: 5 A)
-- [ ] 1 A Bewuchs niedriger, braun-grau, nur Gehölzinseln
-- [ ] 2 A Dünenrelief fehlt
-- [ ] 3 A Grasmatten mit scharfer Kante, Kieskante gerade
+- [x] 1 A Bewuchs niedriger, braun-grau, nur Gehölzinseln
+- [x] 2 A Dünenrelief fehlt
+- [x] 3 A Grasmatten mit scharfer Kante, Kieskante gerade
 - [x] 4 A Lücke/Versatz zwischen zwei Tribünenblöcken (06:22 angesehen)
-- [ ] 5 A Ferienhaussiedlung westlich der Zielgeraden
-- [~] 6 B Ende des Reifenstapels höher als die Leitplanke; Sprung zur gelben Bande
-- [ ] 7 B Zuschauer nur orange, leere Streifen
-- [ ] 8 B Kies feiner und heller · 9 B weißer Kasten · 10 B Schatten in der Übersicht, Startplatzlinien mit Lichtsaum
+- [x] 5 A Ferienhaussiedlung westlich der Zielgeraden
+- [x] 6 B Ende des Reifenstapels höher als die Leitplanke; Sprung zur gelben Bande
+- [x] 7 B Zuschauer nur orange, leere Streifen
+- [x] 8 B Kies feiner und heller · 9 B weißer Kasten · 10 B Schatten in der Übersicht, Startplatzlinien mit Lichtsaum
+- Alles am 23.12.2026 überarbeitet und am Bild aus Fahrersicht geprüft, Begründung je Fund in `KRITIK-ZANDVOORT.md`; Kritikerrunde 3 steht aus
+- [ ] B Himmel ausgewaschen (gemeinsamer Himmel aller Strecken)
 
 ## Abu Dhabi (Runde 2: 5 A, 12 bestanden)
 - [ ] 1 A Boden wie Tarnmuster: große Rasenflächen, gerade Wege, Parkplätze; hinter der Haupttribüne sandig

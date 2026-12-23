@@ -1,12 +1,29 @@
 # Kritik Zandvoort, Runde 1 (23.12.2026, 02:50): 5 A-Funde offen
 Bestanden: Ort im Hintergrund, Kiesbetten. Leitplanken, Zäune und Boxenfront ohne Höhenstufen. Schriften der Startbrücke (Fund 5) sind nach den Prüfbildern schon behoben.
-- [ ] 1 A Dünen: kein geschlossenes Laubwald-Grün auf ebenem Boden; niedriges graubraunes Gestrüpp, Dünenrelief sichtbar
-- [ ] 2 A Grasrand: grellgrüne Polster auf hellem Sand; echt durchgehender grüner Streifen
-- [ ] 3 A Tribünenenden mit massiven grauen Keilen (Gerüsttribünen haben offene Seiten) · 4 A Versatz zwischen zwei Blöcken: Betonwand am zweiten Block (spiel_1, x 80–470)
-- [ ] 6 B Zuschauer nur orange, leere Streifen · 7 B Reifenstapel endet stumpf · 8 B Randsteine nur abschnittsweise und schmaler · 9 B dunkler Streifen im Asphalt mit harter Kante (alle Strecken) · 10 B weißer Quader, Einzelhäuser; Schlagschatten fehlen, Himmel ausgewaschen
+- [x] 1 A Dünen: kein geschlossenes Laubwald-Grün auf ebenem Boden; niedriges graubraunes Gestrüpp, Dünenrelief sichtbar
+- [x] 2 A Grasrand: grellgrüne Polster auf hellem Sand; echt durchgehender grüner Streifen
+- [x] 3 A Tribünenenden mit massiven grauen Keilen (Gerüsttribünen haben offene Seiten) · 4 A Versatz zwischen zwei Blöcken: Betonwand am zweiten Block (spiel_1, x 80–470)
+- [x] 6 B Zuschauer nur orange, leere Streifen · 7 B Reifenstapel endet stumpf · 8 B Randsteine nur abschnittsweise und schmaler · 9 B dunkler Streifen im Asphalt mit harter Kante (alle Strecken) · 10 B weißer Quader, Einzelhäuser; Schlagschatten fehlen, Himmel ausgewaschen
 
 # Runde 2 (23.12. 03:29): 5 A-Funde offen
 Bestanden: Boxen und Startbrücke, Randsteine (mit Vorbehalt), Asphalt. Zäune ohne Stufen.
-- [ ] 4 A Lücke/Versatz zwischen zwei Tribünenblöcken (spiel_1, 0–285, 240–335) · 6 B Ende des Reifenstapels höher als die Leitplanke; Sprung Leitplanke/gelbe Bande (spiel_3, 318,370)
-- [ ] 1 A Bewuchs: niedriger, braun-grau, nur Gehölzinseln · 2 A Dünenrelief fehlt · 3 A Grasmatten mit scharfer Kante, Kieskante gerade
-- [ ] 5 A Ferienhaussiedlung westlich der Zielgeraden · 7 B Zuschauer · 8 B Kies feiner, heller · 9 B weißer Kasten · 10 B Schatten in der Übersicht, Startplatzlinien mit Lichtsaum
+- [x] 4 A Lücke/Versatz zwischen zwei Tribünenblöcken (spiel_1, 0–285, 240–335) · 6 B Ende des Reifenstapels höher als die Leitplanke; Sprung Leitplanke/gelbe Bande (spiel_3, 318,370)
+- [x] 1 A Bewuchs: niedriger, braun-grau, nur Gehölzinseln · 2 A Dünenrelief fehlt · 3 A Grasmatten mit scharfer Kante, Kieskante gerade
+- [x] 5 A Ferienhaussiedlung westlich der Zielgeraden · 7 B Zuschauer · 8 B Kies feiner, heller · 9 B weißer Kasten · 10 B Schatten in der Übersicht, Startplatzlinien mit Lichtsaum
+
+# Überarbeitung 23.12.2026 (vor Runde 3, ohne Kritiker): was mit den Funden geschah
+Vergleichsgrundlage: Luftbild und Laserscan (PDOK) und zwei Drohnenfotos; Fotos aus Fahrersicht fehlen, der Nebeneinander-Vergleich vom Streckenrand steht aus.
+- Bewuchs (R1-1, R2-1): Zufallsbäume ersetzt durch 6.099 Gehölze aus dem Laserscan mit gemessener Lage und Höhe, dazu 6.000 niedrige Sträucher auf den dunklen Flächen der Bodenkarte (Lage dort gestreut, nicht einzeln gemessen).
+- Dünenrelief (R1-1, R2-2): Gelände und Fahrbahnhöhe aus dem Laserscan (15-m-Raster, Fahrbahn 2,65 bis 11,2 m, Steigung höchstens 7,2 %).
+- Grasrand und Kieskante (R1-2, R2-3): durchgehender gemähter Streifen, keine Matten.
+- Tribünenenden (R1-3): seitlich offen, nur Wangenträger und Geländer; Stützen reichen bis in den Boden. R1-4 und R2-4 waren schon behoben.
+- Ferienhaussiedlung (R2-5): 229 Mobilheime mit Lage, Größe, Höhe und Dachton aus Laserscan und Luftbild; Wandfarben ohne Foto gewählt.
+- Reifenstapel (R1-7, R2-6): Höhe läuft an den Enden auf Leitplankenhöhe aus; das dunkle Ende sind die Reifen selbst.
+- Randsteine (R1-8): am Bild durchgehend in den Kurven, in Runde 2 mit Vorbehalt bestanden; keine Änderung.
+- Dunkler Streifen im Asphalt (R1-9): in den aktuellen Bildern keine harte Kante mehr; keine Änderung, gemeinsamer Baustein.
+- Zuschauer (R1-6, R2-7): rund ein Viertel der Plätze behält seine eigene Kleidung. Die leeren Streifen sind die Treppenaufgänge und bleiben.
+- Kies (R2-8): feineres Korn (7 statt 10 m je Kachel), heller.
+- Weißer Kasten (R1-10, R2-9): Stirnseite des Boxengebäudes, steht laut Luftbild richtig; jetzt mit Blechstruktur (ohne Foto dieser Seite). 207 doppelt gebaute Häuser entfernt, Haus am Campingplatz nach Luftbild und Laserscan.
+- Startplatzlinien (R2-10): am vergrößerten Bild ohne Lichtsaum. Schatten in der Übersicht: beim Fahren nicht zu sehen, entfällt.
+- Neu gefunden und behoben: Tribüne auf der Innenseite der Hugenholtzkurve schwebte und fehlt im Luftbild, entfernt.
+- [ ] Himmel ausgewaschen (R1-10): gemeinsamer Himmel aller Strecken, hier nicht geändert
