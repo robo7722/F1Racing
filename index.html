@@ -8598,7 +8598,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     }
   }
   // Tribünen – werden nur gebaut, wenn die komplette Grundfläche hinter den Mauern frei ist
-  const CROWD_W = 13, crowdM2 = crowdMat(TRK.crowdTint ? 0xff7a14 : 0), roofM = new THREE.MeshStandardMaterial({ color: 0xa4abb2, roughness: .85, metalness: 0, emissive: 0x3a3f45, emissiveIntensity: .35 }), concM = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const CROWD_W = 12 /* 24 Plätze auf 12 m = 0,50 m je Platz, Sitzhöhe Kopf rund 0,9 m */, crowdM2 = crowdMat(TRK.crowdTint ? 0xff7a14 : 0), roofM = new THREE.MeshStandardMaterial({ color: 0xa4abb2, roughness: .85, metalness: 0, emissive: 0x3a3f45, emissiveIntensity: .35 }), concM = new THREE.MeshLambertMaterial({ vertexColors: true });
   // runder Stab zwischen zwei Punkten (Abspannungen, Streben)
   const stab = (x0, y0, z0, x1, y1, z1, r) => { const a = new THREE.Vector3(x0, y0, z0), d = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0), l = d.length(); return new THREE.CylinderGeometry(r, r, l, 6, 1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); };
   const seatC = [col(0x8e969f), col(0x6f7781)], stepC = col(0xa9b0b8), standSolidM = bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0); bauStruktur(roofM, 1);

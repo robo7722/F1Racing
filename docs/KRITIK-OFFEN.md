@@ -6,7 +6,8 @@ A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
 
 ## Gemeinsam (alle Strecken)
-- [~] 23.12. Bäume: Laub weniger gelb, Fernbilder gleich gefärbt, Kiefernstämme graubraun und leicht gebogen, Büsche unregelmäßig (angesehen: Monza, Barcelona, Spielberg; Kritiker steht aus)
+- [ ] Nutzer 23.12.: Fahrertexturen überarbeiten (Overall, Helm, Handschuhe), eigener Schritt vor Autos/Cockpit
+- [~] Nutzer 23.12.: Proportionen der Zuschauer: Platzabstand 0,54 → 0,50 m, Figuren 8 % kleiner; Hemden und Fahnen bunter gemischt- [~] 23.12. Bäume: Laub weniger gelb, Fernbilder gleich gefärbt, Kiefernstämme graubraun und leicht gebogen, Büsche unregelmäßig (angesehen: Monza, Barcelona, Spielberg; Kritiker steht aus)
 - [ ] A Laubwald aus runden Klumpen, Kronen lösen sich beim Stufenwechsel in Punktraster auf, Fichten wie Pagoden, manche Stämme enden vor der Krone (Monza)
 - [ ] A Bodenränder: Asphalt und Gras in welligen Zungen, gezackte oder verwaschene Kanten, Wege enden abgeschnitten
 - [ ] B Zuschauer wie flache Karten; unterste Reihen leer, gezackte Unterkante
