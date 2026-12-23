@@ -54,9 +54,9 @@ for _ in range(struct.unpack_from('<I',d,0)[0]):
             if not e: e,=struct.unpack_from('<H',b,i); i+=2
             o.append(np.full(e,v&3,'uint8'))
         K=np.concatenate(o).reshape(1024,1024); x0,z0,bb=bx,bz,bw
-for _ in range(60000):   # niedriges Dünengestrüpp (unter 0,9 m, im Laserscan kaum sichtbar) auf den dunklen Flächen der Bodenkarte
-    if len(O)-hoch>=2600: break
-    j=rng.integers(n); a=rng.uniform(0,6.283); s=18+130*rng.random()**1.5; x,z=P[j,0]+s*math.cos(a),P[j,1]+s*math.sin(a); k,i=int((z-Z0)/2),int((x-X0)/2)
+for _ in range(200000):   # niedriges Dünengestrüpp (unter 0,9 m, im Laserscan kaum sichtbar) auf den dunklen Flächen der Bodenkarte
+    if len(O)-hoch>=6000: break
+    j=rng.integers(n); a=rng.uniform(0,6.283); s=18+210*rng.random()**1.5; x,z=P[j,0]+s*math.cos(a),P[j,1]+s*math.sin(a); k,i=int((z-Z0)/2),int((x-X0)/2)
     if not(0<=k<V.shape[0] and 0<=i<V.shape[1]) or bel[k,i] or frei[k,i] or V[k,i]>.9 or dist[k,i]<17 or K[int((z-z0)/bb*1024),int((x-x0)/bb*1024)]!=2: continue
     bel[k,i]=1; O.append((x,z,.55+.45*rng.random()))
 r['flaechen']['zan']['g']=[int(round(v)) for x,z,e in O for v in(x,z,e*10)]; print('Gehölze',hoch,'dazu Gestrüpp',len(O)-hoch,'Höhen',np.percentile([e for *_,e in O[:hoch]],[10,50,90]).round(1))
