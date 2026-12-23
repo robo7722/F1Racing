@@ -44,3 +44,4 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Automatische Tribünen aus den Laserdaten stecken in eigenen Modellen (Monza 23.12.2026):** Nach jedem eigenen Bauwerk `window.__standGroups` im Umkreis abfragen; fremde Dachstücke im Modell kommen fast immer daher.
 - **Asphaltstreifen neben der Strecke:** meist malt die Bodenkarte über `lam` auf den Grasstreifen. `SAFTIG = 2` setzen, dann erst am Belag suchen.
 - **Schrift auf Tafeln mit zwei Seiten:** nie eine Fläche mit `DoubleSide`, sondern zwei gedrehte; sonst Spiegelschrift von hinten.
+- **Zwischen zwei Strecken angehalten, um nach dem Wochenverbrauch zu fragen (23.12.2026):** falsch. Der Nutzer will, dass ohne Stopp weitergearbeitet wird. Ist der Verbrauch nicht ablesbar: nebenbei fragen, sparsam weiterarbeiten. Halt nur bei 50 %, bei neuer Gestaltung (nur dieser Punkt wartet, der Rest läuft weiter) und vor `main`.
