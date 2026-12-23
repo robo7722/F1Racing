@@ -131,7 +131,7 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [x] Tribünen A–C mit Fachwerkdach und Logen
 - [x] Torre mit Wandbild (Wandbild vereinfacht)
 - [x] Veranstaltungshalle und sieben Rohrtürme (Drohnenbild, Lage am Luftbild)
-- [ ] Wasserwerk (nur Drohnenbild, Lage nicht am Luftbild geprüft)
+- [x] Wasserwerk: fünf Behälter nach Luftbild (23.12.); Pilz-Wasserturm weggelassen, Standort nicht gefunden
 - [~] übrige Tribünen: nur wo Luftbild oder Rennwochenende sie belegen; Gegengerade ohne Foto vom Rennwochenende
 
 ## mad

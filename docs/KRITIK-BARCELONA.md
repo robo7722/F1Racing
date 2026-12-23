@@ -30,3 +30,13 @@ Bestanden: Anzeigeturm, Kies, Randsteine, Banden, Zäune, Zuschauer, Autos, Himm
 - [ ] 1 A Haupttribüne Schmalseite: heller Stahlbogen vom Dach um die Rückseite, verglaste Stirn, schräge Stütze · 2 A offene Tribünen auf grauer Mauer
 - [ ] 3 A gezackte Kante in der Boxengasse · 4 A Kommandostände: geschlossen, rotes Dach, Rückwand, Sitze · 5 A Wald neben der Geraden · 6 A Kontrollturm: weißer Kopf, Schild „Circuit de Barcelona“ mit rotem Logo, normale Fenster
 - [ ] 7 B Schirme weg · 8 B Garagen flach · 9 B Gras matter, Erdsaum · 10 B Startbrücke als hohes Farbband · lackierter Auslauf mit Schrift, Reifenspuren; ferne Berge blau und bewaldet; Zypressen
+
+# Runde 5 (23.12. 06:53): 4 A-Funde offen, 13 von 20 Bereichen bestanden
+Bestanden: Haupttribüne (B), Sitz im Gelände/Stufen, offene Tribünen, Boxen (B), Kommandostände, Startbrücke, Kontrollturm (B), Anzeigeturm, Banden, Bäume, Zuschauer, Autos, Himmel und Licht.
+- [ ] 1 A Gras an der Geraden matter, kurz, Saum · 2 A Mauer direkt am inneren Randstein (spiel_4) · 3 A Bergzug beim Blick zurück · 4 A rote Fläche als hartes Dreieck
+- [ ] 5 B Dachende: Streben frei · 6 B gestreifter Flachbau neben der Geraden · 7 B Garagen · 8 B Turm: Sprossen, Logo wie Streckenumriss, Startkanzel · 9 B Reifenspuren, Schrift CATALUNYA · 10 C Anzeigeturm breiter
+
+## Hinweise des Nutzers 23.12.
+- [~] Haupttribüne Dachende: zwei Streben endeten frei in der Luft; jetzt eine steile Strebe vom oberen Rang unter das Dach, Stirn bis oben verglast (ansehen).
+- [~] Weißes Haus zwischen den Bäumen hinter der Haupttribüne (-83, 212) entfernt; Luftbild zeigt nur ein kleines Dach unter Bäumen (ansehen).
+- [~] Häuschen neben den Tribünen an Kurve 10 (-148, -250) steht laut Luftbild dort, jetzt grauer Technikbau (ansehen).

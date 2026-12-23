@@ -48,3 +48,16 @@ Bestanden: keine Höhenstufen/kein Versatz, Kiesbetten, Zuschauer, Himmel und Li
 - [ ] A2 Graskeil am Ende der Hangtribüne, bis zur Oberkante · A3 Stirnseite Haupttribüne graue Wand, Kerbe am Hangkeil
 - [ ] A4 Wege und Plätze mit verwaschenem Rand (gemeinsamer Baustein)
 - [ ] B6 Boxen: oberstes Geschoss endet, danach ein Geschoss niedriger · B7 Mittelbau unten schwarz, weißer Kasten daneben · B8 Bäume zu hell, zu viel Laub · B9 Bemalung Kurve 1 ausgefranst, Unterkante schwarze Bande gezackt · B10 Kreisfläche/Teich dunkel, Zugangsöffnungen, Sitze metallisch
+
+# Runde 6 (23.12. 06:52): 7 A-Funde offen, 8 von 13 Bereichen bestanden
+Bestanden: Kommandostände, Kiesbetten, Randsteine/Farbstreifen, Asphalt, Banden/Reifenstapel/Zäune (B), Bäume (B), Zuschauer, Himmel und Licht. Keine Höhenstufen.
+- [ ] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Hohlraum an der Stirnseite · 7 A dunkle Stirnwand der Hangtribüne
+- [ ] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge · 3 A Boxen: oberstes Geschoss endet, dann niedriger mit Dachterrassen
+- [ ] 4 A grauer Bogenfleck am Hang hinter Kurve 1 · 5 A Weg endet abgeschnitten, Büsche darauf · 6 A Bodenränder Start-Ziel, gelbe Grasflecken
+- [ ] 8 B Mittelbau aus der Nähe prüfen · 9 B schwarze Reifenreihe wellig, strukturlos · 10 B Kreisfläche und Teich dunkel
+
+## Selbst gesehen 23.12. 07:25 (vor Runde 7 beheben)
+- Böschungen der Hangtribünen schließen lückenlos an: gut.
+- Schwarzer flacher Fleck auf der Asphaltfläche innen (Blick von m 640 Richtung m 570).
+- Harte Dreieckskanten im Gras innen (Blick von m 250 Richtung m 150), Gras dort zu grell; Böschung unter den Tribünen mit sichtbaren Facetten.
+- Graue Asphaltflächen innen mit welligem Rand: gegen das Luftbild prüfen.

@@ -9,7 +9,7 @@ def rep(a,b,n=1):
 def block(a,z,b):   # von a (einschl.) bis z (ausschl.)
     global s
     i=s.index(a); assert s.count(a)==1,(s.count(a),a[:80]); j=s.index(z,i); s=s[:i]+b+s[j:]
-rep('function horizonRing(',rd('kit.js')+'function horizonRing(')
+rep('function horizonRing(',rd('kit.js')+rd('jacht.js')+'function horizonRing(')
 # --- Singapur ---
 bay=json.load(open('wzA_bay.json'))
 import math
@@ -54,9 +54,11 @@ def rep2(a,b):   # nach dem Zusammenführen; schon enthalten = nichts zu tun
     if s.count(a)==1: s=s.replace(a,b)
     else: assert s.count(b)==1,(s.count(a),a[:80])
 rep2("      if (TRK.mc && (demH(cxp, czp) > 300 ||","      if (TRK.belegt && TRK.belegt(cxp, czp)) continue;   /* Kartengebiet: dort stehen die echten Häuser */\n      if (TRK.mc && (demH(cxp, czp) > 300 ||")
-rep2("    if (TRK === TRACKS.bcn && modL(s) > 300 && modL(s) < L - 300) grp.userData.ohneDach","    if (TRK === TRACKS.sgp || TRK === TRACKS.mc) grp.userData.ohneDach = grp.userData.sockel = true;   /* Singapur (Nachtfoto n0) und Monaco: offene Zeittribünen ohne Dach */\n    if (TRK === TRACKS.bcn && modL(s) > 300 && modL(s) < L - 300) grp.userData.ohneDach")
 rep2("  sgp: { name: 'Singapur',","  sgp: { sitz: [0x3e878c, 0x54989a], name: 'Singapur',")
 rep2("color: new THREE.Color(0.3, 0.28, 0.25), transparent: true, depthWrite: false","color: TRK.sgp ? new THREE.Color(0.24, 0.245, 0.25) : new THREE.Color(0.3, 0.28, 0.25), transparent: true, depthWrite: false")
+rep2("TRK === TRACKS.mc) grp.userData.ohneDach = grp.userData.sockel = true;","TRK === TRACKS.mc) grp.userData.ohneDach = true;")
+rep2("const rock = clamp((0.6 - ny) / 0.2, 0, 1) * clamp((y - 250) / 120, 0, 1);","const rock = clamp((0.86 - ny + nz * .06) / 0.2, 0, 1) * clamp((y - 170) / 150, 0, 1) * .85;")
+s=s.replace("new THREE.MeshStandardMaterial({ color: 0x1b5a7a, roughness: .1, metalness: .3, envMapIntensity: 1.3 })","new THREE.MeshStandardMaterial({ color: 0x173f58, roughness: .12, metalness: .3, envMapIntensity: 1.1 })")
 rep2("sgp: { b: 40, c: 15, t: [1, 1, 2],","sgp: { b: 45, c: 15, t: [-2, 0, 5],")
 rep2("sky: [0x03060f, 0x0b1428, 0x22263a], fog: 0x161c2a, fogNear: 380, fogFar: 3200, sunDir: [-0.3, 0.6, 0.4], sunCol: 0xa8b8ff, sunI: 0.3,","sky: [0x030406, 0x07090e, 0x241f1b], fog: 0x171513,   /* nach Nachtfotos (tools/vorlagen/nacht/n0, n1): fast schwarzer, neutraler Himmel, schwacher warmer Stadtschein */ fogNear: 380, fogFar: 3200, sunDir: [-0.3, 0.6, 0.4], sunCol: 0xc6c6c8, sunI: 0.28,")
 rep2("clouds: [0.25, .6, 1, 0], cloudCol: 0x2a2e40,\n    hemi: [0x8a94b8, 0x3a3226, 0.7], flood: 4.6,","clouds: [0.1, .6, 1, 0], cloudCol: 0x1c1b1e,\n    hemi: [0x98969a, 0x34322f, 0.66], flood: 4.6,")

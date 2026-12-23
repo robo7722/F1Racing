@@ -23,3 +23,7 @@
 - **Unabhängiger Kritiker (Anweisung vom 22.12.2026):** Bevor der Nutzer ein Bild eines neuen Modells bekommt, prüft es der Agent `modell-kritiker` (`.claude/agents/modell-kritiker.md`). Er bekommt nur Originalfoto(s) und Spielbild(er) aus möglichst gleichem Blickwinkel, keine Erklärungen. A-Funde werden vor dem Zeigen behoben; was offen bleibt, wird dem Nutzer ehrlich dazugeschrieben.
   - **Gilt für alles, mit denselben Kriterien (Anweisung vom 22.12.2026):** nicht nur neue Modelle, sondern auch Bodentexturen und Übergänge, Landschaft, Boxen, Tribünen, Zuschauer, Banden, Bäume, Himmel, Licht, Autos, Fahrer, Cockpit. Was durchfällt, wird überarbeitet und erneut geprüft. Stand je Strecke in `docs/UEBERSICHT.md`.
 - **Keine Stufen (Anweisung vom 22.12.2026):** Tribünen, Banden, Reifenstapel, Leitplanken, Zäune, Mauern und andere Absperrungen haben keine Höhenstufen zwischen Abschnitten; sie folgen dem Gefälle stufenlos (Ausnahme nur, wenn das Originalfoto dort eine Stufe zeigt).
+- **Sparsam mit der Nutzung (Anweisung vom 23.12.2026):**
+  - Höchstens drei Bots gleichzeitig (der Rechner schafft ohnehin nur zwei Spielläufe zugleich).
+  - Der Kritiker prüft eine Strecke erst, wenn alle bekannten Funde dort behoben sind, nicht nach jedem Umbau. Die Prüfung selbst entfällt nie.
+  - Ergebnisse sammeln und gebündelt auswerten, statt auf jede einzelne Meldung zu reagieren.
