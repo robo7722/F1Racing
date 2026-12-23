@@ -51,9 +51,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Haupttribüne: dunkler Streifen unter der vorderen Mauer im neuen Bild nicht mehr zu sehen
 - [~] Haupttribüne Stirnseite unten: Öffnungen zwischen Pfeilern, Schild
 - [x] 6 B gestreifter Flachbau (07:50 angesehen) neben der Geraden (Fensterband jetzt mit Pfosten geteilt)
-- [ ] 7 B Garagen
+- [~] 7 B Garagen: Raumtiefe im Bild 07:50 richtig zu sehen, Kritiker soll neu urteilen
 - [x] 8 B Kontrollturm nach Foto neu (07:50 angesehen): Schild als oberer Abschluss, echter Streckenumriss, Sprossen, Glasvorbau; Startkanzel gebaut
-- [~] 9 B grüner Auslauf Kurve 1 und 2 nach Luftbild; [ ] Reifenspuren, Schrift CATALUNYA
+- [~] 9 B grüner Auslauf Kurve 1 und 2 nach Luftbild; [~] einzelne Bremsspuren in Brems- und Kurvenzonen (alle Strecken)
 - [x] 10 C Anzeigeturm breiter (07:50 angesehen)
 
 ## Zandvoort (Runde 2: 5 A)
