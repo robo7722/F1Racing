@@ -4,6 +4,24 @@
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
 Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
+## TAFEL (führend; nur hier steht, was gerade dran ist) – 23.12.2026, 07:37
+**Welche Datei wofür:** KRITIK-OFFEN.md = Abhakliste aller Funde je Strecke · OFFENE-PUNKTE.md = Wünsche des Nutzers A bis D · ARBEITSSTAND.md = Technik und Verlauf. Neue Punkte sofort dort eintragen, nie nur im Chat.
+
+**Gerade in Arbeit (höchstens eine Strecke bei mir):**
+- Ich: Barcelona, Ende der Haupttribüne nach Foto neu (gebaut, Bild läuft)
+- Bot A: Monaco, Singapur, Baku · Bot B: Golf, Madrid, Mexiko, Austin, dazu Leistung aller Strecken · Bot C: Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos
+
+**Danach, in dieser Reihenfolge:**
+1. Barcelona fertig, Kritiker Runde 6
+2. Spielberg fertig, Kritiker Runde 7
+3. Spa fertig, Kritiker Runde 8
+4. Zandvoort fertig, Kritiker Runde 3
+5. Monza und Ungarn fertig, erster Kritiker
+6. Stände A, B, C übernehmen, ansehen, je Strecke Kritiker; Abu Dhabi, Las Vegas, Nordschleife
+7. Gemeinsame Funde (Bäume, Zuschauer, Garagen, Bodenränder), Autos, Fahrer, Reifen, Lenkrad, Cockpit, Hände
+8. Klippen, Bodenlöcher, Schweben, Leistung auf allen Strecken
+9. Version, sw.js, Vault, Vorher/Nachher-Bilder, Freigabe
+
 ## Stand 23.12.2026, 07:21 (gilt vor den älteren Tabellen darunter)
 Vom Kritiker geprüft: 7 von 25 Strecken, keine ganz bestanden. Barcelona Runde 5 (13 von 20 Bereichen), Spielberg Runde 6 (8 von 13), Abu Dhabi Runde 2 (12 bestanden, 5 A-Funde), Las Vegas Runde 5 (Bellagio, Caesars, Cosmopolitan, Venetian, Paris-Ballon, Eiffelturm, Horseshoe bestanden), Spa Runde 7, Zandvoort Runde 2, Nordschleife Runde 3.
 Noch nicht als Ganzes geprüft: die übrigen 18 Strecken, dazu Fahrer, Reifen, Lenkrad, Cockpit und Hände.
