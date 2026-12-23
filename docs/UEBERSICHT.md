@@ -4,6 +4,12 @@
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
 Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
+## Stand 23.12.2026, 07:21 (gilt vor den älteren Tabellen darunter)
+Vom Kritiker geprüft: 7 von 25 Strecken, keine ganz bestanden. Barcelona Runde 5 (13 von 20 Bereichen), Spielberg Runde 6 (8 von 13), Abu Dhabi Runde 2 (12 bestanden, 5 A-Funde), Las Vegas Runde 5 (Bellagio, Caesars, Cosmopolitan, Venetian, Paris-Ballon, Eiffelturm, Horseshoe bestanden), Spa Runde 7, Zandvoort Runde 2, Nordschleife Runde 3.
+Noch nicht als Ganzes geprüft: die übrigen 18 Strecken, dazu Fahrer, Reifen, Lenkrad, Cockpit und Hände.
+Leistung (Bot D, 4 Strecken, vor dem Umbau der Reifenstapel): Dreiecke hoch +58 %, niedrig +46 %; Nachmessung läuft.
+Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
+
 ## Je Strecke
 | Strecke | Gelände/Boden | Echte Häuser | Fahrerlager | Fotoblatt da | Fotoblatt eingebaut | Kritiker bestanden | Zuständig |
 |---|---|---|---|---|---|---|---|
