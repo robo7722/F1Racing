@@ -10,13 +10,19 @@ Jedes Bauwerk nach Fotos des Originals neu modellieren, am heutigen Standort. `[
 - [ ] Boxengebäude
 
 ## vegas
-- [~] Hoteltürme am Strip – Baukasten mit Relief, eigene Fassadenfotos fehlen
-- [~] Eiffelturm-Nachbau – Kritiker steht aus
-- [~] Campanile – Kritiker steht aus
-- [~] Ballonschild – Schriftzug und vollständiges Vorbildfoto fehlen
-- [~] Riesenrad High Roller – Umgebung (Promenade) fehlt, Kritiker erneut
-- [ ] Bellagio-See
-- [ ] Casino-Sockelbauten
+Neubau 22.12.2026, Einzelheiten und Werkzeuge in `docs/LAS-VEGAS.md`. „[~]“ = gebaut und mit Foto verglichen, vom unabhängigen Kritiker noch nicht bestanden.
+- [~] Bellagio (Hauptbau, Laterne, See mit Fontänen, Uferbauten)
+- [~] Caesars Palace (Augustus, Octavius, Palace, Arkaden)
+- [~] Venetian, Palazzo, Campanile, Casino Royale
+- [~] Cosmopolitan (zwei Türme) – geschwungener weißer Sockel fehlt
+- [~] Wynn, Encore
+- [~] Planet Hollywood – gestufter Vorderflügel und „ph“-Zeichen fehlen
+- [~] Treasure Island, Mirage (Stand vor dem Abriss) – Piratenbucht und Vulkan fehlen
+- [~] Paris mit Eiffelturm – Palastvorbauten und Restaurantgeschoss vereinfacht
+- [x] Ballonschild Paris (Kritiker 22.12.: bestanden, nur B-Funde)
+- [~] Riesenrad High Roller – Kranz geändert, Kritiker erneut
+- [~] Koval Lane: Platinum – Balkone und Parkhaus fehlen
+- [~] Casino-Sockelbauten, Gehwege, Leuchtpylone
 - [ ] Boxengebäude (Sphere bleibt)
 
 ## mc

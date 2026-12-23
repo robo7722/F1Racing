@@ -52,3 +52,9 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 22.12. gegen 21:49: „Der Kritiker soll alles überprüfen mit den gleichen Kriterien.“ → Regel in CLAUDE.md und im Auftrag des Kritikers; Prüfliste je Strecke in UEBERSICHT.md.
 - 22.12. gegen 21:54: Cloud-Auslagerung besprochen und vom Nutzer verworfen („dann lass ich dich weiter arbeiten ohne die Cloud“). Repository ist öffentlich, Branch grafik-modelle NICHT hochladen.
 - 22.12. gegen 21:57: „Das Gras neben der Strecke ist jetzt falsch, wenn da Asphalt ist.“ → Büschel nur auf Wiese; Fahrphysik muss zum sichtbaren Belag passen.
+- 22.12. gegen 22:08: „und keine schwebenden Gebäude auch“ → automatische Schwebeprüfung in umf.js, Punkt in der Übersicht.
+- 22.12. gegen 22:25: „die Tribünen sollen keine Stufen mehr haben!“ → standSchief(): Ketten von Tribünen folgen stufenlos dem Gefälle; auf allen Strecken prüfen.
+- 22.12. gegen 22:28: „Schau dir an, wie Eau Rouge in echt aussieht, also die Tribüne dort.“ → Fotos holen, Tribünen links am Raidillon danach bauen (Luftbild: lange überdachte Tribüne mit weißen Trägern bei x 262–325, z −780 bis −650; davor zwei offene bei (235,−848) und (258,−812)).
+- 22.12. gegen 22:32: „Tribünen auf Hängen, die ansonsten Stufen hätten, mit Bildern abgleichen.“ → Liste je Strecke aus window.__standHang (docs/TRIBUENEN-HANG.md), jede mit Originalfoto vergleichen: waagerecht auf Unterbau oder dem Gefälle folgend, nie Stufen.
+- 22.12. gegen 22:47: „Auch Banden dürfen keine Stufen haben, genau so wie die Reifenstapel oder absperrungen“ → gilt für alle Strecken: Banden, Reifenstapel, Leitplanken, Zäune, Mauern folgen dem Gefälle stufenlos.
+- 22.12. gegen 23:34: „wenn dein Limit ausgeht, will ich, dass du um 1:20 wieder startest und weitermachst und erst aufhörst, sobald alle Punkte umgesetzt sind. Arbeite die Nacht durch, damit ich morgen alles fertig habe“ → durcharbeiten, Wecker 1:20 Uhr; `main` bleibt ohne Go unberührt.

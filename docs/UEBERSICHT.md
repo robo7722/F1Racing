@@ -2,44 +2,44 @@
 
 **Zuerst lesen.** Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, gegen 21:45: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
-Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
+Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
 ## Je Strecke
 | Strecke | Gelände/Boden | Echte Häuser | Fahrerlager | Fotoblatt da | Fotoblatt eingebaut | Kritiker bestanden | Zuständig |
 |---|---|---|---|---|---|---|---|
 | Spa | ✅ | ✅ | ✅ | – | – | ⬜ | ich |
-| Barcelona | ✅ | ✅ | 🔧 | – | – | ⬜ | ich |
+| Barcelona | ✅ | ✅ | ✅ | – | – | ⬜ | ich |
 | Ungarn | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
 | Spielberg | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
 | Monza | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
-| Zandvoort | 🔶 Teichufer neu | ✅ | 🔧 Ziellinie 125 m vor | – | – | ⬜ | ich |
+| Zandvoort | ✅ Dünen, Teiche | ✅ | 🔶 Ziellinie 125 m vor, Boxen ansehen | – | – | ⬜ | ich |
 | Abu Dhabi | ✅ | ✅ | – | ✅ yasglas | ✅ | Hotel ✅, Rest ⬜ | ich |
-| Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔧 | ⬜ | Bot A |
-| Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔧 | ⬜ | Bot A |
-| Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔧 | ⬜ | Bot A |
-| Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔧 | ⬜ | Bot B |
-| Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔧 | ⬜ | Bot B |
-| Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔧 | ⬜ | Bot B |
-| Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔧 | ⬜ | Bot B |
-| Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔧 | Haupttribüne ✅ | Bot B |
-| Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔧 | ⬜ | Bot B |
-| Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔧 | ⬜ | Bot B |
-| Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔧 | ⬜ | Bot C |
-| Shanghai | 🔶 Klipp-Funde | ✅ | – | ✅ wz_chn | 🔧 | ⬜ | Bot C |
-| Montréal | 🔧 echter Inselumriss | ✅ | 🔶 | ✅ wz_mtl | 🔧 | ⬜ | Bot C |
-| Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔧 | ⬜ | Bot C |
-| Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔧 | ⬜ | Bot C |
-| Interlagos | ✅ | ⬜ Kartendaten fehlen | 🔶 | ✅ wz_bra | 🔧 | ⬜ | Bot C |
-| Nürburgring | 🔧 Laserscan-Gelände | ⬜ | – | – | – | ⬜ | Bot D |
+| Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔶 | ⬜ | Bot A |
+| Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔶 | ⬜ | Bot A |
+| Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔶 | ⬜ | Bot A |
+| Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔶 | ⬜ | Bot B |
+| Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔶 | ⬜ | Bot B |
+| Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔶 | ⬜ | Bot B |
+| Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔶 | ⬜ | Bot B |
+| Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
+| Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔶 | ⬜ | Bot B |
+| Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
+| Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔶 | ⬜ | Bot C |
+| Shanghai | 🔶 Klipp-Funde | ✅ | – | ✅ wz_chn | 🔶 | ⬜ | Bot C |
+| Montréal | 🔶 echtes Ufer | ✅ | 🔶 | ✅ wz_mtl | 🔶 | ⬜ | Bot C |
+| Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔶 | ⬜ | Bot C |
+| Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔶 | ⬜ | Bot C |
+| Interlagos | ✅ | 🔶 geholt | 🔶 | ✅ wz_bra | 🔶 | ⬜ | Bot C |
+| Nürburgring | 🔶 Laserscan-Gelände | ⬜ | – | ✅ wz_nos | 🔶 | ⬜ | Bot D |
 | Las Vegas | ⬜ | OSM der Bots | – | ✅ wz_vegas, wz_nacht | 🔧 (eingesetzt) | High Roller ✅ | Bot E, Sphere bleibt |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
-| Spa | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Spa (Runde 4, KRITIK-SPA.md; danach umgebaut, Runde 5 offen) | ❌ | ❌ | ❌ (3 Blöcke, behoben) | ❌ (Bemalung ✅) | ❌ (Bäume ✅) | ✅ | ✅ |
 | Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Spielberg | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Spielberg (Runde 3, KRITIK-SPIELBERG.md; danach umgebaut, Runde 4 offen) | ❌ Mittelbau | ❌ | ✅ (ohne Stufen) | ❌ | ❌ (Bäume ✅) | ✅ | ✅ |
 | Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -61,7 +61,12 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | Interlagos | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Nürburgring | ❌ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Las Vegas | ❌ (High Roller ✅) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| **Überall gleich** | Autos ⬜ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
+| **Überall gleich** | Autos ❌ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
+
+## Ohne Stufen (Nutzer 22.12.2026: Tribünen, Banden, Reifenstapel, Absperrungen)
+- Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg, Ungarn (23:26 angesehen) · 🔶 Spa, Barcelona umgebaut · ⬜ Suzuka, Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
+- Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos, Suzuka, Austin, Madrid; Montréal, Monza, Silverstone, Melbourne im Spiel eben; Mexiko und Abu Dhabi ebenfalls 0,000 m; Nordschleife, Monaco, Singapur, Baku, Las Vegas und Golfstrecken noch zu messen
+- Leitplanken, Mauern, Zäune: durchgehende Linienzüge, bauartbedingt stufenlos
 
 ## Je Thema
 **A. Umgebung und Wahrzeichen**
@@ -73,14 +78,20 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - 🔧 Ferne Berge und Landschaft mit Luftbild-Textur (landschaft.jpg) statt kahler Farbe
 - 🔧 Einfarbige Bauteile (Boxen, Tribünen) bekommen automatisch Fotostruktur
 - ⬜ Normal Maps auch für die Bauten der Bots B und C und für Las Vegas
-- ⬜ Stände der Bots A bis E endgültig zusammenführen
+- 🔶 Bots A bis E um 22:20 zusammengeführt (Zwischenstände); B meldet offen: Moschee Jeddah steht auf Landzunge statt Pfählen, Madrid Außentribünen zu niedrig, Miami Unterbau leer, Lusail Club zu flach, Stirnseite Bahrain-Tribüne, runde Asphaltflächen am Foro und Palacio
 - ⬜ Danach JEDES Wahrzeichen neu rendern, neben das Foto legen, Kritiker
 - ⬜ Interlagos: Häuser aus der Karte holen; Wüstenboden Bahrain, Jeddah, Katar
 
-- 🔧 Bodentexturen und Übergänge (Gras, Asphalt, Kies, Sand, Erde): Ränder zu hart und fleckig, natürlicher Saum fehlt. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
+- 🔶 Bodentexturen und Übergänge: Saum, entrümpelte Bodenkarte, Gras nur auf Wiese, Fahrphysik passend; in Spa und Barcelona angesehen. Danach auf JEDER Strecke vom Kritiker prüfen lassen, aus der Luft und aus Fahrersicht
 
-**B. Licht und Farbe** (alles offen)
-- ⬜ Autolack · ⬜ Farben und Licht je Strecke am Foto · ⬜ Nachtlicht prüfen · ⬜ Himmel und Wolken · ⬜ Bäume und Büsche
+- 🔧 (erster Fund behoben: Tafelrückseiten in Spa bis 56 m hoch) Keine schwebenden Gebäude (Nutzer 22.12.): automatische Prüfung `schwebt` läuft bei jedem Streckenlauf mit (umf.js); Feld `testkiste` muss „erkannt“ melden, sonst ist das Ergebnis wertlos. Alle Ergebnisse vor 22:12 Uhr gelten nicht (Prüfung war fehlerhaft)
+
+- 🔧 Tribünen ohne Stufen (Nutzer, dringend): gebaut, auf allen Strecken ansehen
+- 🔧 Tribünen an Eau Rouge nach Originalfoto
+- 🔧 Boxenanlage Zandvoort (fehlte ganz, weil die Haarnadel im Weg war)
+
+**B. Licht und Farbe**
+- 🔧 Autolack (Wolken in der Spiegelung eingebaut, ansehen) · ⬜ Farben und Licht je Strecke am Foto · 🔶 Nachtlicht (Laub, flache Häuser behoben; Lichtwolken ferner Masten offen) · ⬜ Himmel und Wolken · ✅ Laubkronen aus Fotos (Spa angesehen, sehr gut), 🔶 Unterholz am Waldrand
 
 **C. Übrige Flächen**
 - ✅ Boxen innen, Lack, Reifen, Banden, Zaun, Gras, Publikum haben Fototexturen (Endkontrolle offen)
@@ -92,4 +103,4 @@ Stand: 22.12.2026, 21:50 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 - ⬜ Hände und Daumen · ⬜ Bodenlöcher · ⬜ Klipp-Prüfung aller Strecken · ⬜ Leistung (Galaxy S26, Regen, Nacht, niedrige Stufe) · ⬜ origin/main zusammenführen, Version, sw.js · ⬜ Notizen im Vault, Vorher/Nachher-Bilder, Freigabe
 
 ## ElevenLabs
-20 Blätter bestellt am 22.12. ab 21:24, je 82 Credits Listenpreis. Gemessen nach den ersten fünf: 410 Credits. Gesamt noch nachmessen.
+22 Blätter am 22.12. ab 21:24 bestellt und erhalten. Gemessen um 22:13: 1.804 Credits, also 82 je Blatt (Rabatt nicht wirksam); rund 119.500 frei.
