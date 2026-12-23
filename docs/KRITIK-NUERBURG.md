@@ -34,3 +34,10 @@ Offen:
 - Grasstreifen, Wiesenstruktur, Fichtenmodell und Hell-Dunkel-Kante im Asphalt gehören zum gemeinsamen Streckenbau.
 - Hotel Breidscheid: kein freies Foto gefunden, Form nach Grundriss und Firsthöhe, Fassade angenommen.
 - Relief zeigt das Motiv sinngemäß, nicht das Original; Inschrift fehlt.
+
+# Runde 3 (23.12. 03:12): 6 A-Funde offen
+Bestanden: Asphalt, Leitplanken und Zäune (keine Höhenstufe), Himmel und Licht. Aufbau, Relief, Tür und Fenster des Turms entsprechen dem Foto.
+- [ ] A1 Mauerwerk Burg/Bergfried/Turm: unregelmäßiger Bruchstein statt kleiner gleichmäßiger Reihen (neue Textur bestellt); Turm heller und wärmer
+- [ ] A2 Laubwald aus runden Klumpen · A3 Hügel am Turm: glatter Kegel, Bewuchs fehlt · A4 Hotel: grauer Sockel links, Zufahrt fehlt
+- [ ] A5 Straßenschrift unscharf und stufig (nos_s2) · A6 Ort: Höfe, Gärten, dichter; Straßen mit Rand
+- [ ] B7 Mauerkronen unregelmäßiger · B8 Fichten wie Pagoden, Punktraster beim Baumwechsel (alle Strecken) · B9 Saum am Grasstreifen, Schneise am Burgberg · C10 weißer Strich am fernen Hang
