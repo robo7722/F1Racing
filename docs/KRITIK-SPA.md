@@ -78,8 +78,8 @@ Bestanden: Höhenstufen (Tribünen, Banden, Reifenstapel, Zäune), Zuschauer, Hi
 
 # Runde 6 (23.12. 02:27): 7 A-Funde offen
 Bestanden: Höhenstufen Banden/Reifenstapel/Zäune, Zuschauer, Himmel und Licht.
-- [x] (02:38 angesehen, bündig) A1 HÖHENVERSATZ: offene Ränge an der Endurance-Tribüne enden eine Ranghöhe tiefer als die überdachten Sitze; im Foto 2023 schließen beide gleich hoch an
-- [x] (02:38 angesehen) A2 kleine Tribüne: Stützen frei davor, dunkle Stufen offen, Dach mit mehreren kleinen Giebeln, geschlossener blauer Sitzblock
+- [x] (02:37 angesehen, bündig) A1 HÖHENVERSATZ: offene Ränge an der Endurance-Tribüne enden eine Ranghöhe tiefer als die überdachten Sitze; im Foto 2023 schließen beide gleich hoch an
+- [x] (02:37 angesehen) A2 kleine Tribüne: Stützen frei davor, dunkle Stufen offen, Dach mit mehreren kleinen Giebeln, geschlossener blauer Sitzblock
 - [ ] A3 Keile unter Tribünen mit zackiger Kante; überdachte: gemauerter Unterbau am felsigen Hang
 - [ ] A4 Asphaltinseln rechts der Geraden, abgeschnittener Weg im Fahrerlager, grauer Streifen zwischen Randstein und Gras
 - [ ] A5 großes Boxengebäude hinten: Balkone, Treppen, helle Dächer, Kopfbau Restaurant · A6 Fahrerlager: Ebenen, Brüstung, dichte Reihen, Baumstreifen · A7 Waldhügel, mehr Fichten, Hang braun/felsig
