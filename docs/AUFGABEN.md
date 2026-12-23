@@ -39,14 +39,20 @@
 - [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
 
-## Je Strecke immer derselbe Ablauf
-Maßstab ist Spielberg (Nutzer 23.12.2026: „alle Strecken nach den Kriterien, Spielberg habe ich dir abgenommen“). Strecke für Strecke fertig machen, nicht erst alle umbauen. Fertig ist eine Strecke erst mit der Abnahme des Nutzers; weiterarbeiten darf ich in der Zwischenzeit.
-1. Funde und Learnings zur Strecke lesen (`grep -i`), 2. `sicht.js`: was sieht man beim Fahren, 3. Fotos und Luftbild, 4. Punktliste hier anlegen, 5. bauen, jeden Punkt am Bild prüfen, 6. Selbstprüfliste, `klippf.js`, `klippd.js`, Ladefehler, 7. einmal Kritiker, A-Funde beheben, 8. Bilder an den Nutzer, Listen und Vault nachführen.
+## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)
+Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet immer ein Bot (nur während eines Kritikerlaufs nicht).
+1. Funde und Learnings zur Strecke lesen (`grep -i`), `sicht.js`: was sieht man beim Fahren.
+2. Originalfotos und Luftbild holen, Punktliste hier anlegen (Boden, Randsteine, Boxen, Tribünen, Bauten, Bäume, Hänge und Hintergrund, Zuschauer, Banden, Licht).
+3. Bauen, jeden Punkt am vergrößerten Bild neben dem Foto prüfen, erst dann abhaken.
+4. Selbstprüfliste (`STRECKEN-ANLEITUNG.md`), `klippf.js`, `klippd.js`, Ladefehler.
+5. Kritiker mit Mappe aus Spielbild und Foto. Alle A-Funde beheben, Ursache statt Aussehen, B-Funde so weit sie auffallen.
+6. Kritiker erneut, bis kein A-Fund mehr übrig ist (Spielberg brauchte dafür mehrere Runden). Ein einmaliger Lauf mit anschließender Nachbesserung genügt nicht.
+7. Bilder aus Spielkameras an den Nutzer, offene Kleinigkeiten ehrlich dazu; Listen und Vault nachführen. Abgenommen ist die Strecke erst durch den Nutzer; ich mache inzwischen mit der nächsten weiter.
 
 ## Reihenfolge der Strecken
 - [x] Spielberg: vom Nutzer abgenommen (3.10 am Handy, 23.12.2026) und Maßstab für alle anderen
 - [ ] Ungarn (läuft)
-- [~] Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Selbstprüfliste, Kritiker, Bilder an den Nutzer, Abnahme
+- [~] Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Schritte 4 bis 7
 - [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
