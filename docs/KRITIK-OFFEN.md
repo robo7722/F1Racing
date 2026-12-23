@@ -45,18 +45,26 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] 8 B Mittelbau aus der Nähe prüfen
 - [ ] 9 B schwarze Reifenreihe wellig, strukturlos
 - [~] 10 B Kreisfläche und Teich dunkel
+- [x] Innenfeld: zwei weiße Hallen (-105,-38), (-65,-27) nach Luftbild gebaut (08:19, aus Fahrersicht nur fern zu sehen)
 - [ ] A Infield: Haus mit verschachteltem Dach, das es im Luftbild nicht gibt; kleines Haus auf grauer Scheibe in der Hangwiese (Runde 1, nachsehen)
 - [ ] Eigene Funde 07:25: schwarzer Fleck auf dem Asphalt innen; Dreieckskanten im Gras; Böschung mit Facetten; Asphaltflächen gegen Luftbild prüfen
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
-## Barcelona (Runde 5: 4 A, 13 von 20 bestanden)
-- [~] CATALUNYA-Tafel direkt hinter der Startkanzel (m 180) entfernt, 08:12; im Bild noch ansehen
+## Barcelona (Runde 6, 23.12. 08:20: 5 A)
+- [ ] R6 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
+- [ ] R6 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
+- [ ] R6 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
+- [ ] R6 4 A links der Geraden leere Asphaltfläche mit weißen Kästchen statt Bäumen, Parkplätzen, Halle (Luftbild)
+- [ ] R6 5 A harte Bodenkanten am Randsteinende (spiel_6) und schräger Flicken im Randstreifen (spiel_0)
+- [ ] R6 6 B Haupttribüne auf der Schattenseite fast schwarz · 7 B Stirnseite zu geschlossen (echt offene Stützen, Treppenläufe) · 8 B Startkanzel leerer Bügel statt verglaster Kabine · 9 B Gras zu grell, gleichförmig · 10 B Büsche wie Kugelhaufen · 11 B Asphalt der Geraden ohne Gummispur
+- [ ] R6 12 C heller rechteckiger Fleck auf dem Tribünendach
+- [x] CATALUNYA-Tafel direkt hinter der Startkanzel (m 180) entfernt, 08:12; im Bild noch ansehen
 - [~] flimmernde Scheiben an Hallen und Pavillons: jetzt 8 cm vor der Wand; Klipp-Prüfung wiederholen
 - [x] Boden ragt in die Sitzreihen bei m 4132 (1,6 m), m 3654 (0,5 m), m 906 (0,5 m; trib.js 23.12. 07:58): zwei weitere Messungen am aktuellen Stand (tribw.js, klipp.js) finden dort keinen Boden in den Reihen
 - [~] 1 A Gras an der Geraden matter, kurz, mit Saum
-- [~] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
+- [x] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
 - [x] 3 A Bergzug beim Blick zurück
-- [~] 4 A rote Fläche als hartes Dreieck (Kurve 10 umgebaut)
+- [x] 4 A rote Fläche als hartes Dreieck (Kurve 10 umgebaut)
 - [x] 5 B Haupttribüne (07:44 mit Foto verglichen): Dachende nach Foto neu als C-förmige Schale mit Stützen (Hinweis des Nutzers: Streben endeten frei)
 - [x] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers), 07:44 angesehen; Technikbau an Kurve 10 grau
 - [x] Haupttribüne: dunkler Streifen unter der vorderen Mauer im neuen Bild nicht mehr zu sehen

@@ -40,3 +40,13 @@ Bestanden: Haupttribüne (B), Sitz im Gelände/Stufen, offene Tribünen, Boxen (
 - [~] Haupttribüne Dachende: zwei Streben endeten frei in der Luft; jetzt eine steile Strebe vom oberen Rang unter das Dach, Stirn bis oben verglast (ansehen).
 - [~] Weißes Haus zwischen den Bäumen hinter der Haupttribüne (-83, 212) entfernt; Luftbild zeigt nur ein kleines Dach unter Bäumen (ansehen).
 - [~] Häuschen neben den Tribünen an Kurve 10 (-148, -250) steht laut Luftbild dort, jetzt grauer Technikbau (ansehen).
+
+# Runde 6 (23.12. 08:20): 5 A-Funde offen
+Bestanden: Form des Haupttribünendachs, Boxengebäude ohne Stufen, Boxeninneres, Anzeigeturm (Form), Himmel, Banden und Zäune ohne Stufen.
+- [ ] 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
+- [ ] 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
+- [ ] 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
+- [ ] 4 A links der Geraden leere Asphaltfläche mit weißen Kästchen statt Bäumen, Parkplätzen, Halle (Luftbild)
+- [ ] 5 A harte Bodenkanten am Randsteinende (spiel_6) und schräger Flicken im Randstreifen (spiel_0)
+- [ ] 6 B Haupttribüne auf der Schattenseite fast schwarz · 7 B Stirnseite zu geschlossen (echt offene Stützen, Treppenläufe) · 8 B Startkanzel leerer Bügel statt verglaster Kabine · 9 B Gras zu grell, gleichförmig · 10 B Büsche wie Kugelhaufen · 11 B Asphalt der Geraden ohne Gummispur
+- [ ] 12 C heller rechteckiger Fleck auf dem Tribünendach
