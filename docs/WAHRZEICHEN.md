@@ -90,7 +90,7 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [x] Haupttribüne mit Metalldach und Flügelbrücken (gleicher Blickwinkel wie zwei Fotos geprüft)
 - [x] Lotusdächer der Haarnadel-Tribünen H und K (je 13, Luftbild)
 - [x] Pavillons im See
-- [ ] Zuschauerwälle an den Enden von H/K (echte Höhendaten nötig)
+- [ ] Zuschauerwälle an den Enden von H/K (echte Höhendaten nötig); Boden an den Brückentürmen ist noch Gras statt Asphalt (keine Bodenkarte für Shanghai)
 - [ ] Garagenzeile (gemeinsames Boxengebäude)
 
 ## suz
@@ -98,7 +98,7 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [x] Haupttribüne mit VIP-Kanzel
 - [x] Boxen-Obergeschoss, Medienzentrum, Anzeigeturm (Fotokamera zurückgerechnet)
 - [~] Hotel und Parkgebäude: Umrisse am Luftbild geprüft; Fassadenfoto fehlt
-- [ ] Kreuzungsbauwerk (nur Betonoberfläche ersetzt, Bild noch nicht geprüft)
+- [~] Kreuzungsbauwerk: Flügelmauern verlängert (23.12.); offen: Lücke am Maueranfang neben der Brücke, nur von oben gesehen, kein Foto
 
 ## mtl
 - [x] Biosphère
