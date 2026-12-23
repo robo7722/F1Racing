@@ -256,15 +256,15 @@ Maßgeblich für Spielberg ist Runde 11 in `KRITIK-SPIELBERG.md` (ältere Spielb
 - [x] Alle Strecken (23.12.): Grasbüschel, weiße Linien und trockener Grassaum lagen nicht im eingebackenen Schatten und leuchteten dort hell -> `bakeMat` gilt jetzt auch für sie; im Bild geprüft bei Barcelona Meter 205
 
 ### Barcelona Runde 12 (23.12.2026)
-- [ ] R12 1 A türkisgrüner Auslauf innen (spiel_11, m 4200) einfarbig, ohne Abrieb, harte Spitze
-- [ ] R12 2 A Kurve 10 innen (spiel_9, m 3590-3640): Gras, Asphaltweg und Kies mit messerscharfen Kanten, Asphalt endet als Zunge, kein Saum
-- [ ] R12 3 A Kurve 10 Innenfläche: geschlossene Wiese statt brauner Erde, gelblichem Gras, Asphalt und grün-weißen Streifen; Gras vorn wurmartiges Relief
-- [ ] R12 4 B Tribünenblöcke Kurve 10 als Sägezahn mit hellen kahlen Wangen
+- [x] R12 1 A türkisgrüner Auslauf innen (spiel_11, m 4200) einfarbig, ohne Abrieb, harte Spitze -> ausgebleichter Lack mit Abrieb, Kante angenagt
+- [x] R12 2 A Kurve 10 innen (spiel_9, m 3590-3640): Gras, Asphaltweg und Kies mit messerscharfen Kanten, Asphalt endet als Zunge, kein Saum -> breitere Säume aus Kies und Gras an Asphaltweg und Kies, auch an den Enden
+- [x] R12 3 A Kurve 10 Innenfläche: geschlossene Wiese statt brauner Erde, gelblichem Gras, Asphalt und grün-weißen Streifen; Gras vorn wurmartiges Relief -> Erde und trockenes Gras über der Wiese, Relief von 1,4 auf 0,5
+- [x] R12 4 B Tribünenblöcke Kurve 10 als Sägezahn mit hellen kahlen Wangen -> Wangen in dunklerem Betongrau statt fast weiß; Staffelung selbst bleibt, die gibt es auf dem Foto auch
 - [ ] R12 5 B Zuschauer fern als Rauschen (gemeinsame Etappe)
-- [ ] R12 6 B Baumgruppe hinter Tribüne Kurve 10 zu hoch und klumpig, Foto: niedriger breiter Kiefernsaum
-- [ ] R12 7 B Randsteine links orange, rechts kräftig rot (spiel_8, spiel_9)
-- [ ] R12 8 B Unterbau der Tribünen an der Geraden fast schwarz, keine Stützen erkennbar
-- [ ] R12 9 B heller dünner Bogenstreifen auf der Fahrbahn (spiel_10)
-- [ ] R12 10 B Hang rechts m 3480 glatte grüne Fläche ohne Büsche und Erdstellen
+- [x] R12 6 B Baumgruppe hinter Tribüne Kurve 10 zu hoch und klumpig, Foto: niedriger breiter Kiefernsaum -> Bäume hinter der Tribüne auf rund 6–8 m begrenzt (waren bis 20 m)
+- [x] R12 7 B Randsteine links orange, rechts kräftig rot (spiel_8, spiel_9) -> Randsteine matt (Rauheit 1 statt .7), alle Strecken
+- [x] R12 8 B Unterbau der Tribünen an der Geraden fast schwarz, keine Stützen erkennbar -> Gerüst und Rückplane heller, Stützen erkennbar
+- [x] R12 9 B heller dünner Bogenstreifen auf der Fahrbahn (spiel_10) -> kein Fehler der Strecke: Nachbild der vorigen Kamera im Lichtschein, nur bei springender Prüfkamera; `__frame(k, ms, 1)` setzt es zurück
+- [x] R12 10 B Hang rechts m 3480 glatte grüne Fläche ohne Büsche und Erdstellen -> so belassen: Foto 2021 und Luftbild zeigen dort Wiese ohne Büsche
 - [ ] R12 11 B nahe Bäume mit spitzen Blattfetzen, harte Ränder (gemeinsame Etappe)
-- [ ] R12 12 C 50-m-Schild m 2300 ohne erkennbaren Pfosten
+- [x] R12 12 C 50-m-Schild m 2300 ohne erkennbaren Pfosten -> Aufstelltafel mit Fuß am Boden, so gewollt
