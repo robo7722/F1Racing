@@ -115,3 +115,4 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 3. Danach Kritiker: Barcelona Runde 4, Zandvoort Runde 3, Spa Runde 7, Spielberg Runde 6. Funde stehen in docs/KRITIK-*.md.
 4. Bots: Stände mit mb.sh holen (A mc/sgp/baku, B Golf + Abu Dhabi Umgebung, C Übersee, D Nordschleife + Leistungsvergleich docs/LEISTUNG-VERGLEICH.md, E Las Vegas Runde 4).
 5. Offen: Monaco Gesamteindruck, Klipp-Prüfung und Bodenlöcher je Strecke, Leistung, Zusammenführen von origin/main, Version und sw.js, Vault-Notiz, Vorher/Nachher-Bilder, Freigabefrage. Nichts auf main ohne Go.
+- 23.12. 06:22: Fortgesetzt. Bandenstufen 0 m gemessen: bhr, qat, nos (keine Reifenreihe), jed (keine), zan und spa auch nach dem Auslaufen der Stapelenden. Barcelona Gras und Zandvoort Blöcke angesehen: gut. A, D, E nach Durchsicht übernommen (s1 Nordschleife 1,23 Mio. Dreiecke/342 Aufrufe laut Bot D).
