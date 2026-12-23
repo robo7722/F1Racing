@@ -69,17 +69,31 @@ Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengeb
 - [x] 11 C Turmlogo runde Punkte statt kantiger Formen
 - [x] 12 C Terrassen der Boxen menschenleer
 
+# Runde 9 (23.12.): 2 A-Funde
+- [ ] 1 A Kurve 10 innen: Asphaltsichel und Kies laufen als scharfe Spitzen ins Gras; Luftbild: stumpfes Ende, breiter sandiger, unregelmäßiger Übergang
+- [ ] 2 A Grasfleck links vor der KAIROS-Bande (m 300) endet als ausgefranster Lappen auf grauem Belag; Luftbild: durchgehender schmaler Grünstreifen
+- [ ] 3 B Zuschauer Rauschen, flache Figuren, gleiche Schilder und Fahnen (gemeinsame Etappe)
+- [ ] 4 B Gäste auf dem Boxengebäude hell vor schwarzem Hintergrund, Grüppchen mit Lücken
+- [ ] 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
+- [ ] 6 B Gras grobe Strähnen, keine trockenen Stellen
+- [ ] 7 B Flachbau links (m 250) nur weiße und schwarze Streifen
+- [ ] 8 B Baumstämme rotbraun, kerzengerade (gemeinsame Etappe)
+- [ ] 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
+- [ ] 10 C Büsche kugelig (gemeinsame Etappe)
+- [ ] 11 C Mauer lückenlos mit Werbung; F1-Stand unbelegt
+- [ ] 12 C Boxenschild "FERRARI 2004"
+
 # Runde 8 (23.12.): 3 A-Funde offen
 Bestanden: Zeitenturm (außer Mast), Haupttribüne Grundform, gelbe Fläche, Kontrollgebäude, Kanzel, Banden ohne Stufen, Himmel, Autos, Startplätze.
-- [ ] 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
-- [ ] 2 A Kies wirkt wie Pflaster: regelmäßiges Muster, waagerechte Striche
-- [ ] 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
-- [ ] 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
+- [~] 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
+- [x] 2 A Kies wirkt wie Pflaster: regelmäßiges Muster, waagerechte Striche
+- [x] 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
+- [x] 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
 - [ ] 5 B Gras grob gestreift, Rand auf den Asphalt ausgefranst
 - [ ] 6 B Bäume klumpig, kahle rotbraune Stämme (gemeinsame Etappe)
 - [ ] 7 B Zuschauer in der Ferne buntes Rauschen, viele gleiche grüne und orange Flecken (gemeinsame Etappe)
 - [ ] 8 B schwarzes Band vor den Tribünen Kurve 10; foto_3 zeigt weiße Mauer und Grashang (Stelle vom Kritiker angenommen)
-- [ ] 9 B Mast des Zeitenturms eckig, echt runde helle Säule
+- [x] 9 B Mast des Zeitenturms eckig, echt runde helle Säule
 - [ ] 10 B Gerade: durchgehend Werbebanden, Fotos (Langstreckenrennen) weiße Mauern; beim F1-Rennen unbelegt
 - [ ] 11 C Büsche gleichförmig (gemeinsame Etappe)
 - [ ] 12 C Bergkulisse schwach (Brennweite spielt mit)

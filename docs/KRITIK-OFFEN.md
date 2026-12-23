@@ -50,16 +50,30 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Eigene Funde 07:25: schwarzer Fleck auf dem Asphalt innen; Dreieckskanten im Gras; Böschung mit Facetten; Asphaltflächen gegen Luftbild prüfen
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
+## Barcelona (Runde 9, 23.12.: 2 A)
+- [ ] R9 1 A Kurve 10 innen: Asphaltsichel und Kies laufen als scharfe Spitzen ins Gras; Luftbild: stumpfes Ende, breiter sandiger, unregelmäßiger Übergang
+- [ ] R9 2 A Grasfleck links vor der KAIROS-Bande (m 300) endet als ausgefranster Lappen auf grauem Belag; Luftbild: durchgehender schmaler Grünstreifen
+- [ ] R9 3 B Zuschauer Rauschen, flache Figuren, gleiche Schilder und Fahnen (gemeinsame Etappe)
+- [ ] R9 4 B Gäste auf dem Boxengebäude hell vor schwarzem Hintergrund, Grüppchen mit Lücken
+- [ ] R9 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
+- [ ] R9 6 B Gras grobe Strähnen, keine trockenen Stellen
+- [ ] R9 7 B Flachbau links (m 250) nur weiße und schwarze Streifen
+- [ ] R9 8 B Baumstämme rotbraun, kerzengerade (gemeinsame Etappe)
+- [ ] R9 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
+- [ ] R9 10 C Büsche kugelig (gemeinsame Etappe)
+- [ ] R9 11 C Mauer lückenlos mit Werbung; F1-Stand unbelegt
+- [ ] R9 12 C Boxenschild "FERRARI 2004"
+
 ## Barcelona (Runde 8, 23.12.: 3 A)
-- [ ] R8 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
-- [ ] R8 2 A Kies wirkt wie Pflaster: regelmäßiges Muster, waagerechte Striche
-- [ ] R8 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
-- [ ] R8 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
+- [~] R8 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
+- [x] R8 2 A Kies wirkt wie Pflaster: regelmäßiges Muster, waagerechte Striche
+- [x] R8 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
+- [x] R8 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
 - [ ] R8 5 B Gras grob gestreift, Rand auf den Asphalt ausgefranst
 - [ ] R8 6 B Bäume klumpig, kahle rotbraune Stämme (gemeinsame Etappe)
 - [ ] R8 7 B Zuschauer in der Ferne buntes Rauschen, viele gleiche grüne und orange Flecken (gemeinsame Etappe)
 - [ ] R8 8 B schwarzes Band vor den Tribünen Kurve 10; foto_3 zeigt weiße Mauer und Grashang (Stelle vom Kritiker angenommen)
-- [ ] R8 9 B Mast des Zeitenturms eckig, echt runde helle Säule
+- [x] R8 9 B Mast des Zeitenturms eckig, echt runde helle Säule
 - [ ] R8 10 B Gerade: durchgehend Werbebanden, Fotos (Langstreckenrennen) weiße Mauern; beim F1-Rennen unbelegt
 - [ ] R8 11 C Büsche gleichförmig (gemeinsame Etappe)
 - [ ] R8 12 C Bergkulisse schwach (Brennweite spielt mit)
