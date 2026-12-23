@@ -194,3 +194,11 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 ## 23.12.2026, abends: Cloud-Sitzung
 - 3.11 ist online auf `main` (c32cad2), Freigabe des Nutzers nur für 3.11. Ab hier nur Branch `grafik-modelle`.
 - Prüfwerkzeuge laufen unter Linux, Dauerbetrieb `dauer.sh`/`runde.sh` neu (docs/UEBERGABE-CLOUD.md). Als Nächstes: Barcelona, Funde aus Runde 11.
+
+### Barcelona, Kurve 10 (Cloud, laufender Stand)
+- Nutzer (23.12.): fragt nach, ob die Regeln weiter gelten und Fortschritte vor jedem Komprimieren notiert werden. Also: nach JEDEM Teilschritt hier eintragen, committen, `grafik-modelle` pushen; nicht erst am Ende einer Strecke.
+- Eingebaut und im Bild gesehen: Gras gelblich-oliv (`dryGrass: .42`), Grasböschung vor den offenen Rängen (`userData.bank` in `standSchief`), innen keine einzelnen Kunststoffblöcke mehr an der Mauer.
+- Eingebaut, Bilder stehen noch aus: Schichten der Kurve 10 um 3,5 cm angehoben (Grasfetzen im Kies), kein Streugut über dem Asphaltbogen, Grasbüschel trockener getönt, keine Buschgruppen hinter dem Zaun.
+- Danach: übrige R11-Funde (Baumkrone, Zeltbau, Haupttribüne, Tribüne an der Geraden, Kastenbauten, Balkongäste, Mauerfarbe, Bergkette), Selbstprüfliste, `klippf.js`, einmal Kritiker, Bilder an den Nutzer.
+- Luftbild in Spielkoordinaten: `tools/gelaende/luftbild_cloud.py` (Barcelona: Ursprung 41.570034, 2.261221). Fotos von Wikimedia sind aus der Cloud derzeit gesperrt (429).
+- Wochenverbrauch ist in der Cloud nicht ablesbar, daher sparsam.

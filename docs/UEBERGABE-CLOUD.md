@@ -33,6 +33,7 @@ Der Nutzer will ab jetzt nur noch in der Cloud weiterarbeiten, damit sein Surfac
 - Kritiker: Auftragstext `tools/pruefen/modell-kritiker.md` (auf dem Surface als Agent `modell-kritiker`); er bekommt nur Fotos und Spielbilder.
 
 ## Erprobt in der Cloud (23.12.2026)
+- Luftbild neben die Strecke legen: `python3 tools/gelaende/luftbild_cloud.py <lat0> <lon0> <x> <z> <halbe_breite> <zoom> <ziel.jpg> [linie.json]` (Esri, in Spielkoordinaten).
 - Chromium ist vorinstalliert (`/opt/pw-browsers`) und wird gefunden, das CDN ist erreichbar; `F1THREE` ist nicht nötig. `shf.js` Spielberg: `RES []`, keine Seitenfehler, 2 min 51 s. Bildlauf `carv.js` Barcelona: ohne Fehler.
 - Angepasst: Browserreste und Profile werden jetzt auch unter Linux entfernt (`qc/run.py`, nur der eigene Port); `carv.js` misst mit Software-Zeichner keine Millisekunden mehr (kostete je Blick fast eine Minute).
 - **Dauerbetrieb** `tools/pruefen/dauer.sh auf <strecke> <port>` (im Hintergrund): Strecke einmal bauen (rund 75 s), danach `runde.sh <strecke> <name> alle 12` oder mit einzelnen Blicken `"s,lat,h,s2,lat2,h2;…"`: rund 2 s je Bild, fertiges Blatt unter `qc-reports/dauer/<strecke>/blatt_<name>.jpg`. Eigene Messskripte: `dauer.sh js <strecke> datei.js`. Nach Änderungen an `index.html` mit `zu` beenden und neu öffnen.
