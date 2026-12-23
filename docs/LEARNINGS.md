@@ -41,3 +41,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gemalte Linien im Zickzack (23.12.2026):** `hStrip` nahm am Ende jedes Stücks die Querlage des Anfangs. Bei Streifen mit wechselnder Breite `uGenau: true` setzen und die Textur in Metern auslegen, nicht als Anteil der Breite.
 - **Lackflächen und Banden:** farbige Ausläufe im Luftbild bis zur echten Reifenmauer führen; dahinter darf keine Farbe mehr liegen.
 - **Kahl trotz Bewuchs:** Bevor mehr gepflanzt wird, Höhe der Pflanzen gegen den gezeichneten Boden messen (Strahl von oben). In Zandvoort waren 90 Sträucher am Hang, alle unter der Erde; drei Läufe mit mehr Dichte halfen deshalb nicht.
+- **Automatische Tribünen aus den Laserdaten stecken in eigenen Modellen (Monza 23.12.2026):** Nach jedem eigenen Bauwerk `window.__standGroups` im Umkreis abfragen; fremde Dachstücke im Modell kommen fast immer daher.
+- **Asphaltstreifen neben der Strecke:** meist malt die Bodenkarte über `lam` auf den Grasstreifen. `SAFTIG = 2` setzen, dann erst am Belag suchen.
+- **Schrift auf Tafeln mit zwei Seiten:** nie eine Fläche mit `DoubleSide`, sondern zwei gedrehte; sonst Spiegelschrift von hinten.

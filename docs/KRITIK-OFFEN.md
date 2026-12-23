@@ -226,9 +226,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B9 Saum am Grasstreifen, Schneise am Burgberg
 
 ## Noch nie beim Kritiker, bekannte eigene Funde
-- [ ] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve prüfen
+- [x] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve
+- [~] Monza R1 (23.12.): durchgefallen, 6 A, alle überarbeitet (Reste bei 3 Tribünenende und 5 Kronenform), nicht erneut geprüft; B7 bis B11 und C12 offen, siehe `KRITIK-MONZA.md`
 - [ ] Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
-- [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Monza, Ungarn
+- [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Ungarn
 - [ ] Alle Strecken: Die Bodenkarte (boden.bin, grob gerastert) malt Asphalt oder Kies hinter der Mauer auf die Grasstreifen vor der Mauer (graue Flecken mit Zacken). In Barcelona behoben mit SAFTIG = 2; auf den anderen Strecken im Bild prüfen.
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
 
