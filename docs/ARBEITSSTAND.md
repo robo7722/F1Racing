@@ -162,3 +162,4 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Nutzer 15:00: Reifen- und Bremsspuren auf die Ideallinie, nicht quer verteilt; gilt für alle Strecken. In Arbeit.
 - Nutzer 15:00: alles laufend notieren, damit nach dem Komprimieren nichts verloren geht.
 - Bot `haende`: Hände gesichert (0e2321a), Nasen-Schriftzug und Sichtprüfung laufen noch. Bilder vor dem Übernehmen selbst ansehen.
+- 15:15 erledigt: Bremsspuren auf der Ideallinie (`BRE` = Anbremszonen, Paare im Radabstand aus der eigenen Fotospur, gemeinsamer Baustein für alle Strecken; Barcelonas Sonderlösung über die ganze Breite entfernt). Bilder Spielberg und Barcelona angesehen, keine Ladefehler.
