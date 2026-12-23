@@ -2,6 +2,15 @@
 
 **Nach einem Komprimieren zuerst lesen:** `UEBERSICHT.md` (Status je Strecke und Thema), diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
+## Aufgabentafel (wer macht was, nach jedem Schritt nachführen)
+| Wer | Aufgabe | Stand |
+|---|---|---|
+| Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
+| Bot (Branch `grafik-funde`) | mittlere Funde Monza, dann Zandvoort, dann Spa | läuft seit 23.12. 22:20 UTC |
+| danach Kritiker | Ungarn Runde 1 | wartet |
+| danach Bot | `wahrzeichen-C` übernehmen (Silverstone, Shanghai, Montreal, Suzuka, Melbourne, Interlagos) | wartet |
+| danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
+
 ## Stand Cloud-Sitzung (23.12.2026, Branch `grafik-modelle`, nichts auf `main`)
 - **Barcelona:** fertig umgebaut, Kritiker R12 durchgefallen, A-Funde behoben, nicht erneut geprüft.
 - **Spa:** Runde 8 durchgefallen (6 A), alle sechs überarbeitet (`59a2813`), B7 bis B12 offen. Davor: alle Funde bis Runde 7 umgebaut (Fahrerlager, langer weißer Bau, Schieferhang unter dem offenen Rang, Betonsockel, Boxenausfahrt mit Wiese, Lacklinien glatt, grünes Band direkt vor der Tribüne). Klipp-Prüfung: 35 Meldungen, an den Stellen aus Fahrersicht bisher nichts sichtbar. Kritiker läuft.
