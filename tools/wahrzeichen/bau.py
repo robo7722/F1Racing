@@ -47,4 +47,15 @@ for n,t in (('n',s),('b',open('wzA_schnapp.txt',encoding='utf8',newline='').read
 z=subprocess.run(['git','merge-file','-p','wzA_3m.tmp','wzA_3b.tmp','wzA_3n.tmp'],capture_output=True); s=z.stdout.decode('utf8')
 for n in 'nbm': os.remove(f'wzA_3{n}.tmp')
 print('Konflikte',z.returncode)
+if z.returncode: open('wzA_konflikt.html','w',encoding='utf8').write(s); sys.exit(1)
+def rep2(a,b):   # nach dem Zusammenführen; schon enthalten = nichts zu tun
+    global s
+    if s.count(b)==1: return
+    if s.count(a)==1: s=s.replace(a,b)
+    else: assert s.count(b)==1,(s.count(a),a[:80])
+rep2("      if (TRK.mc && (demH(cxp, czp) > 300 ||","      if (TRK.belegt && TRK.belegt(cxp, czp)) continue;   /* Kartengebiet: dort stehen die echten Häuser */\n      if (TRK.mc && (demH(cxp, czp) > 300 ||")
+rep2("sgp: { b: 40, c: 15, t: [1, 1, 2],","sgp: { b: 45, c: 15, t: [-2, 0, 5],")
+rep2("sky: [0x03060f, 0x0b1428, 0x22263a], fog: 0x161c2a, fogNear: 380, fogFar: 3200, sunDir: [-0.3, 0.6, 0.4], sunCol: 0xa8b8ff, sunI: 0.3,","sky: [0x030406, 0x07090e, 0x241f1b], fog: 0x171513,   /* nach Nachtfotos (tools/vorlagen/nacht/n0, n1): fast schwarzer, neutraler Himmel, schwacher warmer Stadtschein */ fogNear: 380, fogFar: 3200, sunDir: [-0.3, 0.6, 0.4], sunCol: 0xc6c6c8, sunI: 0.28,")
+rep2("clouds: [0.25, .6, 1, 0], cloudCol: 0x2a2e40,\n    hemi: [0x8a94b8, 0x3a3226, 0.7], flood: 4.6,","clouds: [0.1, .6, 1, 0], cloudCol: 0x1c1b1e,\n    hemi: [0x98969a, 0x34322f, 0.66], flood: 4.6,")
+rep2("look: { sh: [0.85, 1.03, 1.1], hi: [1.11, 1.01, 0.85], sat: 1.12, con: 1.16, vig: .36, tint: [1.0, 1.02, .98], lift: [0, .006, .008], bloom: .4, thr: 1.05, rad: .45, warm: .12, fade: [0, .006, .016], grain: .016 }","look: { sh: [0.97, 0.99, 1.03], hi: [1.01, 1.0, 0.985], sat: 1.08, con: 1.13, vig: .34, tint: [1.0, 1.0, .99], lift: [.002, .003, .003], bloom: .38, thr: 1.05, rad: .45, warm: -.08, fade: [.002, .003, .005], grain: .016 }")
 open(R+'/index.html','w',encoding='utf8',newline='').write(s.replace('\n','\r\n')); print('ok',len(s))

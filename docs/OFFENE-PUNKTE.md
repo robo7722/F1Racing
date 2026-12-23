@@ -21,8 +21,8 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 
 ## B. Autolack, Farben, Licht, Bäume
 - [ ] Autolack mit Klarlack und Spiegelung; das Auto darf nicht aus dem Bild herausstechen
-- [ ] Farben und Licht insgesamt (Red Bull Ring zu dunkel, Himmel Dschidda zu hell/blau)
-- [ ] Nachtstrecken: keine Textur leuchtet von selbst, nur echte Lichtquellen
+- [~] (Las Vegas, Dschidda, Abu Dhabi nach Nacht-/Abendfotos neu, Spielberg Asphalt neutral; Bahrain Bot B, Singapur Bot A) Farben und Licht insgesamt (Red Bull Ring zu dunkel, Himmel Dschidda zu hell/blau)
+- [~] (Lichtkegel weg, Lilastich weg; je Strecke ansehen) Nachtstrecken: keine Textur leuchtet von selbst, nur echte Lichtquellen
 - [ ] Bäume neu, Büsche; Waldflächen an der Nordschleife (große Blatt-Klumpen), Kreismuster in den Kiefern
 - [ ] Himmel und Wolken
 - [~] (fast fertig, siehe ARBEITSSTAND) Unnatürliche Landschaft ersetzen: runde Grashügel in Zandvoort, klumpige Berge und schwarzer Horizontstreifen in Barcelona und Ungarn, sägezahnartige Hügelkette in Spa, Berge am Red Bull Ring
@@ -35,7 +35,7 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Banden, Leitplanken, Zäune, Pfosten, Werbung: Endkontrolle, Pfosten nicht durch Werbung
 - [ ] Reifenstapel und Aufprallblöcke, Streckenposten, Kameratürme: Endkontrolle
 - [ ] Gras und Übergänge (Patchwork-Eindruck)
-- [ ] Zuschauer auf den Tribünen
+- [~] (Tiefe durch Schatten der Vorderreihe, Kritiker Spielberg bestanden) Zuschauer auf den Tribünen
 - [ ] Boxengasse und Garagen
 - [ ] Fahrer: Anzug, Helm, Texturen
 - [ ] Zufallshäuser: abwechslungsreich, je Region passend, nicht flach; Straßen und Boden drumherum (Graskreise am Golf entfernt)
@@ -43,7 +43,7 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Lenkrad und Innencockpit: nichts verzerrt, Knöpfe gerade (gebaut, Endkontrolle)
 
 ## D. Zum Schluss
-- [ ] Hände und Daumen neu modellieren, natürlicher Griff am Lenkrad
+- [~] (01:33: neue anatomische Hände eingebaut, tools/fahrer/neue_hand.py; im Cockpit ansehen) Hände und Daumen neu modellieren, natürlicher Griff am Lenkrad
 - [ ] Bodenlöcher auf allen Strecken suchen und schließen (Silverstone, Spa, Abu Dhabi)
 - [ ] Klipp-Prüfung und Gelände-Prüfung auf allen Strecken
 - [ ] Gesamteindruck aus einem Guss

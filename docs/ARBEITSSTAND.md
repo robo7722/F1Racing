@@ -86,3 +86,20 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Bots A–E: nach dem Limit mit SendMessage fortsetzen (IDs in der Zusammenfassung/CHAT-NOTIZEN), Zwischenstände mergen.
 - Danach: Nachtfotos in tools/vorlagen/nacht (Singapur, Bahrain, Katar, Abu Dhabi) mit Spielbildern vergleichen; Bahrain fährt bei Nacht (Foto 28.02.2024, 20:42), im Spiel Dämmerung prüfen; Kritiker Spa 5, Spielberg 4, Barcelona 2, Ungarn 1; Monaco; Cockpit/Hände; Klippen, Löcher, Leistung.
 - Bot-IDs: A ad0792b0fb2b2d3a0, B a6a4392f546978874, C a1f4bb708406d86c4, D a17cb5b61c3ee9634, E a3e82b8b0132d9d7d.
+
+## Stand 01:33 (nach dem Limit)
+- Alle fünf Bots laufen wieder. Neu von mir: Monza (Tribuna Centrale mit Rundturm, Boxengebäude mit geneigter Glasfront), Barcelona (Kontrollturm, Anzeigeturm gedreht), Zandvoort (nur Haupttribüne mit Dach), Abu Dhabi Abendstimmung nach Foto, neue Hände, Spa-Boxengebäude, Stirnböschungen an Hangtribünen, Fernwald mit Struktur.
+- Läufe: b7v14xc6y (yas, rbr), b8fffzfez (spa, dann hd.js = Hände nah), bfywj0niq (hd.js mit alter Hand).
+- Fotovorlagen: tools/vorlagen/{nacht,zan,monza,bcn,rbr,spa}.
+
+## Nacht 23.12., Stand 01:57
+- Eingebaut, Bilder stehen noch aus: Spa (Boxenausfahrt mit Rasen/Leitplanke/Zaun dahinter, Zeltdach, Felsböschung, Asphaltplatz mit Kieskurve, Fachwerkhaus, Baumgürtel), Spielberg (Mittelbau neu, Dach bis an den Mittelbau, Böschung hinten, Bergwald), Zandvoort (Bodenkarte Dünen, tools/gelaende/zan_duenen.py), Barcelona Runde 2 (offene Lackausläufe, Betonmauern, Terrassen), Abu Dhabi (Abendhimmel TH.abend, Licht gedämpft).
+- Angesehen: Dschidda Nacht, Monza Zielgerade, Spielberg Hangtribüne.
+- Kritiker: Spa Runde 5 und Spielberg Runde 4 durchgefallen (Funde in docs/KRITIK-*.md); Höhenstufen in beiden bestanden.
+- Danach: neue Hände ansehen, Spa Runde 6, Spielberg Runde 5, Barcelona Runde 3, Zandvoort und Abu Dhabi zum ersten Mal zum Kritiker.
+- 02:07: Handschuhe angesehen (Rückenfeld, Nähte, Falten): gut. Spielberg Mittelbau, Dachanschluss, Böschung, Bergwald angesehen: gut; danach Gras/heller Auslauf/türkise Streifen/Leitplanke Kurve 1/Zweckbau eingebaut (noch ansehen). Zandvoort Bodenkarte zweite Fassung (weniger Sand, noch ansehen). Las Vegas Runde 3 durchgefallen, Bot E arbeitet daran (docs/KRITIK-VEGAS-3.md). Spa-Ladefehler behoben, Lauf ausstehend.
+- 02:08: Reliefbild Nürburg über ElevenLabs erzeugt (61 Credits gemessen, 119.450 frei), liegt bei Bot D. Spa-Bemalung geschwungen neu gebaut (noch ansehen).
+- 02:35: Las Vegas Runde 3 von Bot E übernommen (ff16025), Kritiker Runde 4 läuft. Barcelona Runde 3: 13 von 19 Bereichen bestanden; Spa Runde 6: 7 A-Funde. Seitdem gebaut, noch NICHT angesehen: Spa Anschluss offene/überdachte Ränge ohne Versatz + Felsböschung, kleine Tribüne mit 5 Giebeln, mehr Fichten; Randsteinfelder 1,4 m (alle Strecken); Barcelona Glasband/Rippenwand, Boxengassen-Schichten, sattes Gras; Zandvoort grüner Randstreifen; Abu Dhabi gestreifte Ausläufe.
+- Spielberg Gras nach Kurve 1, Zandvoort Dünen und Gebüsch, Abu Dhabi Himmel/Strahler/Horizont angesehen: gut.
+- Offen Spa: Asphaltinseln rechts der Geraden (Abfrage schicht.js läuft), Boxengebäude hinten, Fahrerlager-Ebenen, Waldhügel, Boxenmauer, Reifenstapel hinter dem Raidillon.
+- 02:38: Spa Anschluss der Ränge bündig, Randsteinfelder und Giebeldach angesehen: gut. Abu Dhabi angesehen (Streifen, Strahler): gut, Kritiker Runde 1 läuft. Las Vegas Runde 4 durchgefallen, Bot E arbeitet an docs/KRITIK-VEGAS-4.md.

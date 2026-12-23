@@ -5,8 +5,8 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer, Banden/Zäune, Licht/Himm
 - [~] A3 (allg, gebaut: Kronendach im Boden, 65 % mehr Bäume) Hänge wie ein Park statt geschlossener Ardennenwald
 - [~] A4 (allg, gebaut) Hallen fast reinweiße Kästen ohne Gliederung
 - [~] A5 (allg, gebaut) ferne Hügel graubraun, harter Farbsprung zum grünen Vordergrund
-- [ ] B6 Fahrerlager noch zu leer (echt: dicht Lkw, Zelte, Aufbauten)
-- [ ] B7 Kartbahn bei (-430, 270) fehlt
+- [x] (77 echte Zelte, Lkw) B6 Fahrerlager noch zu leer (echt: dicht Lkw, Zelte, Aufbauten)
+- [~] (gebaut, ansehen) B7 Kartbahn bei (-430, 270) fehlt
 - [ ] B8 (allg) Tribüne: Zuschauer enden unten in gezackter Kante über kahler Fläche
 - [ ] B9 (allg) Streifen hinter Leitplanke graugrünes Gemisch
 - [~] (gebaut, ansehen) B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
@@ -60,7 +60,27 @@ Bestanden: keine Stufen, nichts schwebt, Licht.
 - [~] (gemeinsame Flucht, ansehen) A2 drei offene Blöcke rechts der Geraden stehen auf eigener Höhe
 - [x] (23:26 angesehen) A3 Dach über dem offenen Rang hinter der Endurance-Tribüne
 - [~] (schmaler, dunkle Dächer) A4 Boxenhäuser zu breit, Dächer hell, Fronten schwarz; Turm mehr Glas und helle Bänder
-- [ ] A5 Fahrerlager: Boxengebäude endlos gleich, zwei Ebenen und Baumgruppen fehlen
+- [~] (Boxengebäude nach Foto 2022 mit Pultdachfeldern und Treppentürmen, ansehen; zwei Ebenen offen) A5 Fahrerlager: Boxengebäude endlos gleich, zwei Ebenen und Baumgruppen fehlen
 - [ ] A6 harte Bodenränder; A7 Umfeld graue Fläche, gleichförmige Büsche
 - [~] (Spur gebaut, Anschluss oben fehlt) A8 Boxenausfahrt endet, eigene Spur neben Eau Rouge fehlt
 - [~] (Reifenreihe weg, Randsteine vor 400 m und nach 800 m prüfen) B11 Reifenreihe und Randsteine auf der Geraden gibt es nicht · B12 Punktraster in Kronen · B10 weiße Würfel
+
+# Runde 5 (23.12. 01:48): durchgefallen, 7 A-Funde
+Bestanden: Höhenstufen (Tribünen, Banden, Reifenstapel, Zäune), Zuschauer, Himmel. Randsteine auf der Geraden (Fund 8) sind nach den Prüfbildern schon entfernt.
+- [x] (02:10 angesehen) A1 Boxenausfahrt endet quer in der Wiese, Grasflecken auf dem Asphalt (muss neben der Strecke den Hang hinauflaufen)
+- [x] (02:10 angesehen) A2 Zaun/Leitplanke gehört rechts neben die Boxenausfahrt, Rasen zwischen Strecke und Ausfahrt offen, keine Büsche darauf
+- [ ] (umgebaut, ansehen) A3 olivbraune glatte Fläche unter den überdachten Tribünen: Fels-/Erdböschung, Unterbau, Werbewände
+- [x] (02:10 angesehen) A4 kleine Tribüne rechts am Raidillon: durchgehend weißes Zeltdach genau über blauem Sitzblock auf Gerüst
+- [ ] (umgebaut, ansehen) A5 alte Boxen, Turm und Rückseite Boxengebäude zu schwarz: Geschossbänder, Verglasung, weiße Dachfelder
+- [ ] A6 Fahrerlager: mehrere Ebenen, Baumgürtel, Fachwerkhaus, Ziegelbau
+- [ ] (umgebaut, ansehen) A7 ausgefranste Asphaltränder, wolkenförmige Asphaltflecken in der Wiese
+- [ ] B8 Boxenmauer statt Zaun mit grauem Streifen · B9 Bemalung geschwungen und spitz zulaufend · B10 Waldhügel gestaffelt, Gras weniger grell
+
+# Runde 6 (23.12. 02:27): 7 A-Funde offen
+Bestanden: Höhenstufen Banden/Reifenstapel/Zäune, Zuschauer, Himmel und Licht.
+- [x] (02:37 angesehen, bündig) A1 HÖHENVERSATZ: offene Ränge an der Endurance-Tribüne enden eine Ranghöhe tiefer als die überdachten Sitze; im Foto 2023 schließen beide gleich hoch an
+- [x] (02:37 angesehen) A2 kleine Tribüne: Stützen frei davor, dunkle Stufen offen, Dach mit mehreren kleinen Giebeln, geschlossener blauer Sitzblock
+- [ ] A3 Keile unter Tribünen mit zackiger Kante; überdachte: gemauerter Unterbau am felsigen Hang
+- [ ] A4 Asphaltinseln rechts der Geraden, abgeschnittener Weg im Fahrerlager, grauer Streifen zwischen Randstein und Gras
+- [ ] A5 großes Boxengebäude hinten: Balkone, Treppen, helle Dächer, Kopfbau Restaurant · A6 Fahrerlager: Ebenen, Brüstung, dichte Reihen, Baumstreifen · A7 Waldhügel, mehr Fichten, Hang braun/felsig
+- [ ] B8 alte Boxen dunkle Häuser mit Schrägdach, Boxenmauer · B9 Bemalung auseinanderschwingend, Randsteine feiner, grüne Fläche breit · B10 rot-gelbe Reifenstapel rechts hinter dem Raidillon
