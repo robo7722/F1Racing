@@ -112,3 +112,17 @@ Ohne Fund: Fahrbahn, Randsteine, Kies, Banden ohne Stufen, Zuschauergröße, Gar
 - [ ] 9 B Randbelag zwei Grautöne mit schnurgerader Kante
 - [ ] 10 B Tribüne am Waldrand m 2010 ohne Anschluss ans Gelände (unsicher)
 - [ ] 11 C leere Tafeln in der Wiese (m 2700, 1000) · [ ] 12 C Lücke in der Bandenwerbung an der Startbrücke
+
+## Runde 11 (23.12.2026, 16:46): durchgefallen (2 A, 6 B, 3 C), danach nachgebessert
+- [x] 1 A Werbetafel m 3570 zerrissen: Fichten wuchsen hindurch -> Bäume halten 6 m Abstand (`TAFELN`, alle Waldstrecken), im Bild geprüft
+- [ ] 2 A Graskante zum Asphalt hart (m 2600, 3000): in der Vergrößerung sauber gemähte Kante, von mir als B eingestuft; grauer Streifen quer im Gras m 3000 offen
+- [ ] 3 B Wiese m 2700 gleichmäßig, ohne trockene Stellen und Mähspuren
+- [ ] 4 B Randbelag in zwei Grautönen mit harter Kante
+- [ ] 5 B gelblicher Grasstreifen am Bandenfuß gleich breit
+- [ ] 6 B unterste Zuschauerreihe Start/Ziel nur Oberkörper
+- [ ] 7 B ferne Berge m 2600/1300 runde Buckel, wenig Baumstruktur
+- [ ] 8 B Zuschauer links kräftig, rechts blass (Konfetti)
+- [ ] 9 C Bandenlücke an der Startbrücke
+- [ ] 10 C Zaunpfosten oben gerade statt abgeknickt
+- [ ] 11 C leere blaugraue Tafeln in der Wiese m 2700/1000
+- [ ] unsicher: langes weißes Gebäude m 2700, Lage prüfen

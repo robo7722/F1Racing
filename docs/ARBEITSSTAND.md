@@ -171,7 +171,7 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Nutzerfrage: Bäume drehen sich bereits zur Kamera; Zuschauer nicht (würden durch die Sitze ragen).
 - Als Nächstes: Kritiker Spielberg Runde 10, Kritiker Autos, Leistung allein messen, Durchtest, Bescheid.
 
-## 23.12.2026, 18:00: Weg zur Testversion
+## 23.12.2026, 16:43: Weg zur Testversion
 - Nutzer: Zuschauer der Mitteltribüne lagen flach -> jede Person einzeln (`crowdEinzeln`), aufrecht zur Kamera gedreht. Nutzer kritisiert außerdem, dass eine Tribüne zu lange gedauert hat: nur noch beheben, was beim Fahren auffällt, Rest aufschreiben.
 - Spielberg Runde 10 (3 A): Rasen kurz gemäht wie Barcelona, Fototafel-Bäume bis 9 m heran (vorher ab 24 m grobe 3D-Äste), Höfe mit Sockel, Toren, Fensterläden, Hofbäumen; schwarze Schlitze im Hang m 2700 weg (Erdschürze).
 - Autos (3 A): McLaren-Farbkante vor dem Cockpit gerade (`NASE_KANTE`). Frontflügel und Heckträger stecken im CAD-Modell, offen in KRITIK-Autos.

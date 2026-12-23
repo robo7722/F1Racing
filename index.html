@@ -7422,7 +7422,7 @@ function bauStruktur(m, art) { const tx = { value: hausTex() }; m.onBeforeCompil
   m.customProgramCacheKey = () => 'baur' + art + (TH.night ? 1 : 0); return m; }
 // Plastischer Rasen: kleine Grasbüschel (zwei gekreuzte, halb durchsichtige Flächen mit Halmen) auf ALLEN Grasflächen innerhalb der Absperrung
 // (dicht in Fahrbahnnähe, nach außen lockerer). Je 40 m Strecke und Seite eine Instanz-Gruppe; blendet zwischen 40 und 68 m weich ein.
-let STAPELB = null; const HOFB = [];   /* Obst- und Laubbäume an den Höfen (Spielberg) */
+let STAPELB = null; const HOFB = [], TAFELN = [];   /* TAFELN: Werbetafeln auf Stelzen, dort wachsen keine Bäume hindurch */   /* Obst- und Laubbäume an den Höfen (Spielberg) */
 function grassTufts() {
   if (S.gfx === 'low' || TH.ground !== 'grass' || !N) return;
   let avg = [72, 104, 46]; try { const im = TEX.grassP.image, c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; avg = [0, 0, 0]; for (let k = 0; k < d.length; k += 4) for (let q = 0; q < 3; q++) avg[q] += d[k + q] / 64; } catch (e) {}
@@ -8630,7 +8630,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       posts.forEach(([x, z], k) => { m4.makeTranslation(x, 0, z); ip.setMatrixAt(k, m4); }); trackGroup.add(ip);
     }
     // Werbetafeln auf Stelzen hinter den Zäunen der Geraden
-    { const pos = [], uv = [], nrm = [], postsP = [];
+    { const pos = [], uv = [], nrm = [], postsP = []; TAFELN.length = 0;
       for (let s2 = 60, k = 0; s2 < L - 60; s2 += 120, k++) {
         const i = Math.floor(modL(s2) / DS); if (Math.abs(KS[i]) > 1 / 500 || (TRK.nos && s2 > 700 && s2 < L - 700) || (TRK === TRACKS.bcn && s2 === 180)) continue;   /* Barcelona m 180: dort steht die Startkanzel */
         const side = k % 2 ? 1 : -1, w = wallAt(i, side) + 6, a = trackAt(s2 - 7, side * w), b = trackAt(s2 + 7, side * w);
@@ -8638,7 +8638,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         const u0 = (k % 8) / 8, u1 = u0 + 1 / 8, y0 = 3.2, y1 = 6.8;
         const A = side > 0 ? b : a, B = side > 0 ? a : b;
         pos.push(A.x, y0, A.z, B.x, y0, B.z, A.x, y1, A.z, A.x, y1, A.z, B.x, y0, B.z, B.x, y1, B.z); uv.push(u0, 0, u1, 0, u0, 1, u0, 1, u1, 0, u1, 1);
-        postsP.push([a.x, a.z], [b.x, b.z]);
+        postsP.push([a.x, a.z], [b.x, b.z]); for (let t = 0; t <= 1; t += .25) TAFELN.push([a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t]);
       }
       if (pos.length) {
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
@@ -13484,6 +13484,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
       TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts };
       const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0;
       for (const [x, z] of HOFB) if (trackFree(x, z, 14)) { const e = [x, z, .62 + .3 * Math.random()]; e.la = 1; place.push(e); }
+      if (TAFELN.length) { const frei = place.filter(([x, z]) => !TAFELN.some(t => (x - t[0]) ** 2 + (z - t[1]) ** 2 < 36)); place.length = 0; for (const p of frei) place.push(p); }
       const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(46, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 46);   /* 3D-Bäume nur direkt an der Strecke (bis 46 m; vorher 70: die hinteren Reihen sah man nie), dahinter immer Bildtafeln */
       // Unterholz am Waldrand: Büsche an den Füßen der streckennahen Bäume – sonst sieht man unter den Kronen nur eine Reihe kahler Stämme
       if (S.gfx !== 'low' && FLA && FLA.boden) { const U = [], hs = (a, b) => Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1; place.forEach(([x, z], k) => { if (dTrk[k] > 62 || U.length > 1500) return; for (let q = 0; q < 2; q++) { const h = hs(x + q * 3.7, z), w = h * 6.283, e = 1.1 + 2.6 * hs(z, x + q), bx = x + Math.cos(w) * e, bz = z + Math.sin(w) * e; if (h < .16 || FLA.fest(bx, bz) || !trackFree(bx, bz, 2.5)) continue; U.push([bx, bz, .9 + 1.25 * hs(bx, bz), w]); } });
