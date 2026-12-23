@@ -203,3 +203,4 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Danach: übrige R11-Funde (Baumkrone, Zeltbau, Haupttribüne, Tribüne an der Geraden, Kastenbauten, Balkongäste, Mauerfarbe, Bergkette), Selbstprüfliste, `klippf.js`, einmal Kritiker, Bilder an den Nutzer.
 - Luftbild in Spielkoordinaten: `tools/gelaende/luftbild_cloud.py` (Barcelona: Ursprung 41.570034, 2.261221). Fotos von Wikimedia sind aus der Cloud derzeit gesperrt (429).
 - Wochenverbrauch ist in der Cloud nicht ablesbar, daher sparsam.
+- 23.12. 19:03 UTC: Wochenverbrauch 22 % (vom Nutzer abgelesen, in der Cloud nicht abfragbar). Barcelona fertig, Spa und Zandvoort beginnen. Plan: ab etwa 40 % ohne Bot und keine neue Strecke, bei 50 % sichern und aufhören. Nach Spa und Zandvoort den Nutzer erneut nach dem Wert fragen.
