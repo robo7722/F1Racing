@@ -20,11 +20,14 @@ def form(WR, FA):
     """WR: Handgelenk, FA: Richtung zum Ellbogen (beide im Griffrahmen)."""
     w = np.array([1., 0, 0]); w -= FA * (w @ FA); w = H.nrm(w)           # Handbreite: Zeigefingerseite oben
     # Finger: t, Längenfaktor, Dicke
-    FI = [(.0490, .97, .0124), (.0245, 1.04, .0127), (.0000, 1.0, .0122), (-.0225, .86, .0108)]
+    # (s, w3, r3): Fingerspitze. Der Zeigefinger greift durch den Schlitz um den Griff; Mittel-, Ring- und kleiner Finger liegen flach hinter dem Quersteg
+    # des Foto-Lenkrads (vorher steckten sie 1,5 cm tief darin). Winkel im Handrahmen, im Spiel dreht F1_FIST.r die Hand um 26 Grad zum Fahrer.
+    FI = [(.0490, .97, .0124, None), (.0245, 1.04, .0127, (345, .0570)), (.0000, 1.0, .0122, (345, .0560)), (-.0225, .86, .0108, (338, .0520))]
     def f(p):
         d = None
-        for i, (t, l, r) in enumerate(FI):
+        for i, (t, l, r, sp) in enumerate(FI):
             k0 = pol(t - .002, 196, .0580); k1 = pol(t, 196 + 66 * l, .0495 - (.0127 - r)); k2 = pol(t + .001, 196 + 121 * l, .0432 - (.0127 - r)); k3 = pol(t + .002, 196 + 166 * l, .0398 - (.0127 - r))
+            if sp: k2 = pol(t + .001, 312 if i < 3 else 300, .0440); k3 = pol(t + .002, *sp)
             m0 = WR + w * (.0195 - .013 * i) + FA * .002
             mh = kegel(p, m0, k0, .0190, r + .0036)                       # Mittelhandknochen mit Handrücken
             fi = smin(kegel(p, k0, k1, r + .0022, r + .0006), kegel(p, k1, k2, r + .0008, r - .0002), .010); fi = smin(fi, kegel(p, k2, k3, r + .0001, r - .0014), .008)
