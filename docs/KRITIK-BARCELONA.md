@@ -43,10 +43,13 @@ Bestanden: Haupttribüne (B), Sitz im Gelände/Stufen, offene Tribünen, Boxen (
 
 # Runde 6 (23.12. 08:20): 5 A-Funde offen
 Bestanden: Form des Haupttribünendachs, Boxengebäude ohne Stufen, Boxeninneres, Anzeigeturm (Form), Himmel, Banden und Zäune ohne Stufen.
-- [ ] 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
-- [ ] 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
-- [ ] 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
-- [ ] 4 A links der Geraden leere Asphaltfläche mit weißen Kästchen statt Bäumen, Parkplätzen, Halle (Luftbild)
-- [ ] 5 A harte Bodenkanten am Randsteinende (spiel_6) und schräger Flicken im Randstreifen (spiel_0)
-- [ ] 6 B Haupttribüne auf der Schattenseite fast schwarz · 7 B Stirnseite zu geschlossen (echt offene Stützen, Treppenläufe) · 8 B Startkanzel leerer Bügel statt verglaster Kabine · 9 B Gras zu grell, gleichförmig · 10 B Büsche wie Kugelhaufen · 11 B Asphalt der Geraden ohne Gummispur
+- [x] 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
+- [x] 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
+- [~] (Richtung Norden und Nordwesten sichtbar; Richtung Kurve 1 nur sehr flach) 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
+- [x] 4 A links der Geraden leere Asphaltfläche mit weißen Kästchen statt Bäumen, Parkplätzen, Halle (Luftbild)
+- [x] 5 A harte Bodenkanten am Randsteinende (spiel_6) und schräger Flicken im Randstreifen (spiel_0)
+- [~] (6, 7, 8, 9, 11 behoben; 10 Büsche offen, gemeinsame Etappe Bäume) 6 B Haupttribüne auf der Schattenseite fast schwarz · 7 B Stirnseite zu geschlossen (echt offene Stützen, Treppenläufe) · 8 B Startkanzel leerer Bügel statt verglaster Kabine · 9 B Gras zu grell, gleichförmig · 10 B Büsche wie Kugelhaufen · 11 B Asphalt der Geraden ohne Gummispur
 - [ ] 12 C heller rechteckiger Fleck auf dem Tribünendach
+
+Zusätzlich selbst gefunden und behoben (23.12.): Kurve 10 innen Gras, schwarzer Asphalt und beiger Kies statt gemalter Bänder mit Grashalmen; Randsteinlücke m 3556; ferne Berge lagen hinter der Sichtgrenze der Kamera.
+Klipp-Prüfung danach: 81 Meldungen, davon 79 Berührungsflächen gleicher Bauteile und 2 „steckt in“ (noch nicht lokalisiert).
