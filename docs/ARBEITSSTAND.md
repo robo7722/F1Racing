@@ -164,3 +164,9 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Bot `haende`: Hände gesichert (0e2321a), Nasen-Schriftzug und Sichtprüfung laufen noch. Bilder vor dem Übernehmen selbst ansehen.
 - 15:15 erledigt: Bremsspuren auf der Ideallinie (`BRE` = Anbremszonen, Paare im Radabstand aus der eigenen Fotospur, gemeinsamer Baustein für alle Strecken; Barcelonas Sonderlösung über die ganze Breite entfernt). Bilder Spielberg und Barcelona angesehen, keine Ladefehler.
 - 15:20 erledigt: Fund 9 (Fichtenzweige ohne weiße Säume, `tools/textur/fichte_frei.py`), 11 (grüner Streifen läuft weich aus), Schattenkanten ohne Treppen, Randbelag neutral grau (Ursache: Asphalt der Bodenkarte war blaustichig, `fac` in `groundVar`), Learnings in `docs/LEARNINGS.md` und im Vault. Danach: Kritiker Runde 9 (Mappe krit_rbr9), Bot-Stand `haende` übernehmen, Leistung, Durchtest.
+
+## 23.12.2026, 16:10: Spielberg nach Runde 9
+- Commits a986f2f, 827a566 (Hände), 3698c81, aec3bd1 (Baumfotos, Bergwald), c699f08 (Baumfotos ab 28 m, Fahrbahn, Bremsspuren, Schatten), cdc68d6 (Mitteltribüne voll besetzt), 620baf5 (Schmutzsaum am Bandenfuß), danach Hangwiese grüner, Schattenkacheln laufen weich aus, Büschel lichten sich nach außen.
+- Baumfotos `textures/wz_wald_*` (gebaut mit `tools/baum/waldbild.py`) sind der Baustein für alle Strecken.
+- Nutzerfrage: Bäume drehen sich bereits zur Kamera; Zuschauer nicht (würden durch die Sitze ragen).
+- Als Nächstes: Kritiker Spielberg Runde 10, Kritiker Autos, Leistung allein messen, Durchtest, Bescheid.

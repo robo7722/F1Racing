@@ -21,3 +21,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - Zwei Spielläufe gleichzeitig: Millisekunden nicht vergleichbar, Leistung immer allein messen.
 - **Farbe ändert sich nicht oder springt (23.12.):** erst nachsehen, welcher Shader die Farbe setzt, dann verstellen. Randasphalt: `lam()` entfärbt `TEX.runoff` automatisch (`asphGrau`), wenn die Materialfarbe höchstens 10 % Buntheit hat; der Farbton steht dann in `asphGrau` und muss gleich `fac` in `groundVar` sein. Fünf Probeläufe umsonst, weil nur an der Materialfarbe gedreht wurde.
 - **Messfeld prüfen:** vor dem Messen das Feld im Bild ansehen; einmal lag es auf der Nachbarfläche und ergab „neutral“.
+- **Messskripte: Kamera selbst setzen (23.12.):** `window.__view` setzt nur `__camFix`; ohne gerendertes Bild steht die Kamera falsch und der Strahl trifft irgendetwas. Vor dem Raycast `camera.position.set(...__camFix.p); lookAt(...__camFix.t); updateMatrixWorld(true)`.
+- **Schattenkacheln (`bakeShadows`) enden 100 m neben der Strecke:** der Rand läuft jetzt über 60 m aus; vorher abgeschnittene Baumschatten an Hängen.
+- **Sandfarbene Wiese:** zuerst `dryGrass` der Strecke prüfen (Strohanteil), nicht die Tönung.

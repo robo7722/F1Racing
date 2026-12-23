@@ -87,13 +87,14 @@ Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Da
 - klipp 6 Funde, Leistung unverändert (9,3 / 11,9 ms).
 
 ## Runde 9, 23.12.2026 15:35: durchgefallen (4 A)
-- [ ] 1 A Nadelbäume: geschlossene glatte Kegel mit Antennenspitze, fast gleich, Mittelgrund gezackt; Laubbäume hellgrüne Kugeln (m 330, 2010, 3502)
-- [ ] 2 A Berghang zu dünn bewaldet, Einzelbäume auf kahler Wiese (m 3000 links, schwächer m 1300); Foto: geschlossener Bergwald bis zum Kamm mit klaren Lichtungen
-- [ ] 3 A Zuschauer der linken Tribüne (m 2600) rotbraune Striche auf weißen Streifen
-- [ ] 4 A Fahrbahn zu gleichförmig: Längsbahnen, Nähte, dunklere Fahrlinie, Abrieb in Kurven fehlen
-- [ ] 5 B Bremsspuren m 3000 breit, weich, schnurgerade; m 2010 evtl. auf der falschen Seite (unsicher)
-- [ ] 6 B Gras springt von Büscheln auf glatte Fläche (m 2600), m 2010 gelbgrüne Moosmatte mit Flecken
-- [ ] 7 B Randbelag in harten parallelen Bahnen, am Bandenfuß kein Saum aus Schmutz/Unkraut
-- [ ] 8 B Baumschatten m 3502 formloser Fleck mit feinem Sägezahnmuster
-- [ ] 9 B Höfe am Hang glatte weiße Klötze (m 1300, 3000)
+- [x] 1 A Nadelbäume: geschlossene glatte Kegel mit Antennenspitze, fast gleich, Mittelgrund gezackt; Laubbäume hellgrüne Kugeln (m 330, 2010, 3502)
+- [x] 2 A Berghang zu dünn bewaldet, Einzelbäume auf kahler Wiese (m 3000 links, schwächer m 1300); Foto: geschlossener Bergwald bis zum Kamm mit klaren Lichtungen
+- [x] 3 A Zuschauer der linken Tribüne (m 2600) rotbraune Striche auf weißen Streifen
+- [x] 4 A Fahrbahn zu gleichförmig: Längsbahnen, Nähte, dunklere Fahrlinie, Abrieb in Kurven fehlen
+- [x] 5 B Bremsspuren m 3000 breit, weich, schnurgerade; m 2010 evtl. auf der falschen Seite (unsicher)
+- [x] 6 B Gras springt von Büscheln auf glatte Fläche (m 2600), m 2010 gelbgrüne Moosmatte mit Flecken
+- [x] 7 B Randbelag in harten parallelen Bahnen, am Bandenfuß kein Saum aus Schmutz/Unkraut
+- [x] 8 B Baumschatten m 3502 formloser Fleck mit feinem Sägezahnmuster
+- [x] 9 B Höfe am Hang glatte weiße Klötze (m 1300, 3000)
 - [ ] 10 C Garagenpfeiler zu hell · 11 C Zuschauer Haupttribüne wiederholen sich, unterste Reihe abgeschnitten · 12 C dunkler Kasten m 4180 rechts = Namensschild/HUD im Prüfbild (prüfen)
+- Behoben in aec3bd1, c699f08, cdc68d6, 620baf5 und dem folgenden Commit; Bestätigung durch Runde 10 steht aus. Rest: kaum sichtbare Strichellinie unter dem Waldrand m 1300 (Ursache ungeklärt, nicht die Schattenkacheln).
