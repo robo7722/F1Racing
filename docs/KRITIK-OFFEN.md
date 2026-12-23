@@ -51,12 +51,12 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
 ## Barcelona (Runde 6, 23.12. 08:20: 5 A)
-- [ ] R6 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
-- [ ] R6 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
-- [ ] R6 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
-- [ ] R6 4 A links der Geraden leere Asphaltfläche mit weißen Kästchen statt Bäumen, Parkplätzen, Halle (Luftbild)
-- [ ] R6 5 A harte Bodenkanten am Randsteinende (spiel_6) und schräger Flicken im Randstreifen (spiel_0)
-- [ ] R6 6 B Haupttribüne auf der Schattenseite fast schwarz · 7 B Stirnseite zu geschlossen (echt offene Stützen, Treppenläufe) · 8 B Startkanzel leerer Bügel statt verglaster Kabine · 9 B Gras zu grell, gleichförmig · 10 B Büsche wie Kugelhaufen · 11 B Asphalt der Geraden ohne Gummispur
+- [x] R6 1 A Anzeigeturm fehlt beim Blick in Gegenrichtung (spiel_4, m 330)
+- [x] R6 2 A gelbe CATALUNYA-Fläche liegt auf Gras, vorn ausgefranste Spitze; echt auf Asphalt gemalt, saubere Kanten
+- [~] (Richtung Kurve 1 nur sehr flach) R6 3 A Berge am Horizont fehlen fast (spiel_3, 4, 7); Buckel in spiel_0
+- [x] R6 4 A links der Geraden leere Asphaltfläche mit weißen Kästchen statt Bäumen, Parkplätzen, Halle (Luftbild)
+- [x] R6 5 A harte Bodenkanten am Randsteinende (spiel_6) und schräger Flicken im Randstreifen (spiel_0)
+- [~] (nur 10 Büsche offen) R6 6 B Haupttribüne auf der Schattenseite fast schwarz · 7 B Stirnseite zu geschlossen (echt offene Stützen, Treppenläufe) · 8 B Startkanzel leerer Bügel statt verglaster Kabine · 9 B Gras zu grell, gleichförmig · 10 B Büsche wie Kugelhaufen · 11 B Asphalt der Geraden ohne Gummispur
 - [ ] R6 12 C heller rechteckiger Fleck auf dem Tribünendach
 - [x] CATALUNYA-Tafel direkt hinter der Startkanzel (m 180) entfernt, 08:12; im Bild noch ansehen
 - [~] flimmernde Scheiben an Hallen und Pavillons: jetzt 8 cm vor der Wand; Klipp-Prüfung wiederholen
