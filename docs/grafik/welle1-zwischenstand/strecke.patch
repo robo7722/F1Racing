@@ -1,0 +1,185 @@
+diff --git a/index.html b/index.html
+index 7e616c1..543fba2 100644
+--- a/index.html
++++ b/index.html
+@@ -6394,6 +6394,39 @@ function chunkStrips(root, segLen = 900) {
+     root.remove(ch); g.dispose();
+   }
+ }
++// v3.10: Streifen mit DEMSELBEN Material-Objekt und gleichen Schaltern zu je einem Netz zusammenfassen. Auf Strecken bis 8 km bleibt jeder deckende Streifen ungeteilt
++// (chunkStrips) und wird in jedem Bild gezeichnet – 6 Kerb-Streifen, 16 Geländebänder, je 2 Linien, Säume, Mauern, Schürzen … kosteten je einen Zeichenaufruf, obwohl sie
++// sich das Material teilen (gemessen an je 5–7 Stellen: Monza −14 bis −17, Spa −38 bis −41 Welt-Aufrufe je Bild, Bild pixelgleich). Erst ganz am Ende des Baus: Suzuka (xcClip),
++// fillGroundHoles und die Meer-Absenkung der Geländebänder (BANDS) brauchen die einzelnen Streifen. Zusammengefasst wird nur, was gleich behandelt wird: gleiche Kennzeichen
++// (userData vollständig: strip/flat/fixed/holeFill), Schatten-Schalter, renderOrder, Ebenen, gleiche Attribute (aRub der Fahrbahn, Eckpunktfarben der Kerbs) und gleiche
++// Einstufung beim Schatten-Backen (Kugelradius über/unter 1500 m, siehe bakeShadows). Die Dreiecke behalten die Reihenfolge der Streifen im Bau; das erste Netz und seine
++// Geometrie werden weiterverwendet. Durchsichtige Streifen (Zaun, Gummispur) und die Nordschleife (wird geteilt) bleiben wie sie sind. Testschalter: window.__noStripJoin = true.
++function joinStrips(root) {
++  if (window.__noStripJoin || TRK.nos || L > 8000 || window.__chunkAll) return 0;
++  const B = new Map(); let saved = 0;
++  for (const ch of root.children) {
++    if (!ch.isMesh || ch.isInstancedMesh || !ch.userData.strip || !ch.visible || ch.children.length || Array.isArray(ch.material) || ch.material.transparent) continue;
++    const g = ch.geometry; if (g.index || g.groups.length || g.drawRange.start !== 0 || g.drawRange.count !== Infinity || Object.keys(g.morphAttributes).length) continue;
++    if (ch.position.lengthSq() || ch.quaternion.x || ch.quaternion.y || ch.quaternion.z || ch.scale.x !== 1 || ch.scale.y !== 1 || ch.scale.z !== 1) continue;   /* nur Netze, die schon in Weltkoordinaten stehen */
++    let ud = ''; for (const k of Object.keys(ch.userData).sort()) { const v = ch.userData[k]; if (v !== null && (typeof v === 'object' || typeof v === 'function')) { ud = null; break; } ud += k + '=' + v + ';'; }
++    if (ud === null) continue;   /* eigene Daten oder Rückrufe am Netz: einzeln lassen */
++    const at = Object.keys(g.attributes).sort().map(k => { const A = g.attributes[k]; return A.isInterleavedBufferAttribute ? '?' : k + A.itemSize + A.array.constructor.name + (A.normalized ? 'n' : ''); }).join(','); if (at.includes('?')) continue;
++    if (!g.boundingSphere) g.computeBoundingSphere();
++    const key = [ch.material.id, ud, at, ch.receiveShadow, ch.castShadow, ch.renderOrder, ch.layers.mask, ch.frustumCulled, g.boundingSphere.radius > 1500].join('|');
++    (B.get(key) || B.set(key, []).get(key)).push(ch);
++  }
++  for (const list of B.values()) { if (list.length < 2) continue;
++    const g0 = list[0].geometry, big = g0.boundingSphere.radius > 1500, n = list.reduce((a, m) => a + m.geometry.attributes.position.count, 0), arr = {};
++    for (const k in g0.attributes) { const A0 = g0.attributes[k], a = arr[k] = new A0.array.constructor(n * A0.itemSize); let o = 0; for (const m of list) { const q = m.geometry.attributes[k]; a.set(q.array.length === q.count * q.itemSize ? q.array : q.array.subarray(0, q.count * q.itemSize), o); o += q.count * q.itemSize; } }
++    { const P = arr.position; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9, r2 = 0; for (let k = 0; k < P.length; k += 3) { x0 = Math.min(x0, P[k]); x1 = Math.max(x1, P[k]); y0 = Math.min(y0, P[k + 1]); y1 = Math.max(y1, P[k + 1]); z0 = Math.min(z0, P[k + 2]); z1 = Math.max(z1, P[k + 2]); }
++      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2; for (let k = 0; k < P.length; k += 3) r2 = Math.max(r2, (P[k] - cx) ** 2 + (P[k + 1] - cy) ** 2 + (P[k + 2] - cz) ** 2);
++      if ((Math.sqrt(r2) > 1500) !== big) continue; }   /* das gemeinsame Netz würde beim Schatten-Backen anders eingestuft als seine Teile (Grenze 1500 m): einzeln lassen */
++    for (const k in arr) { const A0 = g0.attributes[k]; g0.setAttribute(k, new THREE.BufferAttribute(arr[k], A0.itemSize, A0.normalized)); }
++    g0.boundingBox = null; g0.computeBoundingSphere();
++    for (const m of list.slice(1)) { root.remove(m); m.geometry.dispose(); saved++; }
++  }
++  return saved;
++}
+ // einzelnes, unbewegtes Netz für mergeGroups vormerken: Hülle steht an seiner Stelle (richtige Kachel, gleiche Höhenanpassung wie das Netz allein)
+ function asMerge(m) { const g = new THREE.Group(); g.position.set(m.position.x, 0, m.position.z); m.position.x = m.position.z = 0; g.add(m); g.userData.merge = true; g.userData.span = true; return g; }
+ // statische Gruppen (Tribünen, Gebäude, Brücken, Tafeln) je Material und 350-m-Kachel zu einem Mesh verschmelzen -> viel weniger Zeichenaufrufe
+@@ -6408,6 +6441,10 @@ function matSig(m) {
+     m.opacity, m.transparent, m.side, m.alphaTest, m.alphaToCoverage, m.vertexColors, m.depthWrite, m.depthTest, m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.fog, m.flatShading, m.blending, m.toneMapped, m.wireframe,
+     m.normalScale ? m.normalScale.x + ',' + m.normalScale.y : '', m.clearcoat, m.clearcoatRoughness, m.sheen, m.customProgramCacheKey ? m.customProgramCacheKey() : '', m.onBeforeCompile ? m.onBeforeCompile.toString().length : 0, JSON.stringify(m.userData)].join('|');
+ }
++// v3.10: mehrere Geometrien ohne Index hintereinander in EINE legen (nur Attribute, die alle haben) – für Kleinteile mit gemeinsamem Material (Ampelbrücke, Zinnen)
++function joinGeos(list) { const names = Object.keys(list[0].attributes).filter(k => list.every(q => q.attributes[k] && q.attributes[k].itemSize === list[0].attributes[k].itemSize)), tot = list.reduce((a, q) => a + q.attributes.position.count, 0), out = new THREE.BufferGeometry();
++  for (const k of names) { const sz = list[0].attributes[k].itemSize, arr = new Float32Array(tot * sz); let o = 0; for (const q of list) { arr.set(q.attributes[k].array, o); o += q.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(arr, sz)); }
++  list.forEach(q => q.dispose()); out.computeBoundingSphere(); return out; }
+ // Teile EINER bewegten Gruppe (Riesenrad: Speichen, Gondeln) je Material zu einem Netz verschmelzen – im Koordinatensystem der Gruppe, sie dreht sich weiter als Ganzes.
+ function mergeLocal(g) {
+   if (window.__noMerge) return; const B = new Map();
+@@ -7476,6 +7513,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+         sp.push(ax, ya - 3.6, az, bx, yb - 3.6, bz, ax, ya, az, ax, ya, az, bx, yb - 3.6, bz, bx, yb, bz); su.push(u, 0, u1, 0, u, 1, u, 1, u1, 0, u1, 1); u = u1; } }
+     for (const [pp, uu, mt, cast] of [[wp, wu, wallMat, true], [sp, su, skirtM, false]]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uu, 2)); g.computeVertexNormals();
+       const m = new THREE.Mesh(g, mt); m.receiveShadow = true; m.castShadow = cast; m.userData.strip = true; trackGroup.add(m); } }
++  let fpM = null;   /* v3.10: EIN Material für die Pfostenschicht beider Seiten (vorher je Seite ein gleiches) – so fasst joinStrips beide Streifen zu einem Netz zusammen */
+   for (const [W, s] of [[WL, -1], [WR, 1]]) {
+     const nb = s < 0 ? 1 : 2;
+     const WT = s < 0 ? WTL : WTR;
+@@ -7485,7 +7523,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     vStrip(i => s * W[i], TH.bandStone ? -14 : -3.6, 0, skirtM, { mask: i => !(NOWALL[i] & nb), vScale: TH.bandStone ? 6 : undefined });   /* endet genau an der Unterkante von Mauer/Bande: 2 cm Überlappung in derselben Ebene flimmerten (Z-Fighting) – die Fuge liegt unter den Bodenstreifen */
+     if (hi) { const fm = i => !(NOWALL[i] & nb) && fenceAt(i, s);
+       const mesh = vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fence, transparent: true, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide, metalness: .5, roughness: .5, color: 0xd8dde2 }), { mask: fm, vScale: 1 }); if (mesh) { mesh.renderOrder = 1; mesh.receiveShadow = false; }   // Geflecht: weich überblendet (kein Flimmern in der Ferne)
+-      vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fencePost, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, metalness: .6, roughness: .45 }), { mask: fm, vScale: 4 }); }   // Pfosten und Spannseile: deckend
++      vStrip(i => s * W[i], wH, wH + 3.2, !window.__noStripJoin && fpM || (fpM = lam({ map: TEX.fencePost, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, metalness: .6, roughness: .45 })), { mask: fm, vScale: 4 }); }   // Pfosten und Spannseile: deckend
+   }
+ 
+   // ---- Streckenrand-Details ----
+@@ -7568,6 +7606,14 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       const mat = new THREE.MeshBasicMaterial({ color: 0x2a0606 }); lampMats.push(mat);
+       for (const y of [8.15, 8.65]) { const l = new THREE.Mesh(lampG, mat); l.position.set(-(WR[0] - WL[0]) / 2 + 2.4 - k * 1.2, y, -0.47); l.rotation.y = Math.PI; gan.add(l); }
+     }
++    /* v3.10: Ampelbrücke 13 → 6 Zeichenaufrufe (Start/Ziel ist oft die schwerste Stelle). Erst NACH Höhenanpassung und Gebäudeprüfung (afterBld), damit beide dieselben Einzelteile
++       sehen wie bisher. Stahl (2 Pfosten + Träger, ein Material): ein Netz in Weltkoordinaten, wie es mergeGroups liefert. Lampen: beide Scheiben je Lampe in EIN Netz – die fünf
++       Materialien bleiben getrennt, weil der Start sie einzeln schaltet (lampMats; als merge-Gruppe würde matSig sie zu einem Material zusammenlegen). Testschalter: window.__oldAmpel = true. */
++    gan.userData.afterBld = () => { if (window.__oldAmpel || window.__noMerge) return; gan.updateMatrixWorld(true);
++      const join = (list, mx) => joinGeos(list.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(mx(o)); return g; }));
++      const st = gan.children.filter(o => o.material === steel); if (st.length > 1) { const m = new THREE.Mesh(join(st, o => o.matrixWorld), steel); m.castShadow = true; m.userData.fixed = true; for (const o of st) { gan.remove(o); o.geometry.dispose(); } trackGroup.add(m); }
++      for (const mat of lampMats) { const ds = gan.children.filter(o => o.material === mat); if (ds.length < 2) continue; const m = new THREE.Mesh(join(ds, o => o.matrix), mat); for (const o of ds) gan.remove(o); gan.add(m); }
++      lampG.dispose(); };
+     void span;
+   }
+ 
+@@ -8320,7 +8366,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     { const [x, z] = M.rock, castle = new THREE.Group(); castle.position.set(x, 0, z);
+       const rock = new THREE.Mesh(new THREE.CylinderGeometry(165, 228, 85, 24, 4).translate(0, 17.5, 0), lam({ map: texRep(MTN_TEX(), 4, 2), color: 0x9a8c74 })); rock.scale.set(1.6, 1, 0.9); castle.add(rock);
+       const [px, pz] = M.palace, pal = new THREE.Mesh(new THREE.BoxGeometry(90, 18, 50).translate(0, 69, 0), facadeMat({ wall: '#efe3c6', frame: '#fff6e2', glass: '#4a4234', glassTop: '#b9a985', litP: .3, emiI: .9, roof: '#b8754a', seed: 31, bays: 14, floors: 4, bayM: 5, floorM: 4.5 })); pal.position.set(px - x, 0, pz - z); castle.add(pal);
+-      for (let k = 0; k < 14; k++) { const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 2.4), cream); t.position.set(px - x - 42 + k * 6.4, 79.3, pz - z - 25); castle.add(t); }
++      if (window.__oldLm) for (let k = 0; k < 14; k++) { const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 2.4), cream); t.position.set(px - x - 42 + k * 6.4, 79.3, pz - z - 25); castle.add(t); }
++      else { const zg = []; for (let k = 0; k < 14; k++) zg.push(new THREE.BoxGeometry(2.4, 2.6, 2.4).toNonIndexed().translate(px - x - 42 + k * 6.4, 79.3, pz - z - 25)); castle.add(new THREE.Mesh(joinGeos(zg), cream)); }   /* v3.10: 14 Zinnen (ein Material) als EIN Netz in der Gruppe – 14 → 1 Zeichenaufruf; der Palast bleibt eigenes Netz (Fensterraster der Fassade). Testschalter: window.__oldLm = true */
+       trackGroup.add(castle); excl.push([x, z, 260]); }
+   }
+   // Silverstone: „The Wing“ – lang gestrecktes Boxen-/Fahrerlagergebäude an der Start-Ziel-Geraden mit flügelförmig geschwungenem Dach
+@@ -8395,9 +8442,13 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       if (inMarina(cxp, czp) && trackFree(cxp, czp, 8) && !excl.some(e => (cxp - e[0]) ** 2 + (czp - e[1]) ** 2 < (e[2] * (e[2] > 70 ? 0.8 : 1.1)) ** 2)) { cells.add(Math.round(x / cell) + ',' + Math.round(z / cell)); pos.push(x, 0.06, z, x, 0.06, z + cell, x + cell, 0.06, z, x + cell, 0.06, z, x, 0.06, z + cell, x + cell, 0.06, z + cell); }
+     }
+     if (pos.length) {
+-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
++      /* v3.10: Wasserfläche mit gemeinsamen Eckpunkten (Index) statt sechs eigenen je 5-m-Zelle: dieselben Dreiecke in derselben Reihenfolge (Bild unverändert), aber nur rund ein
++         Sechstel der Eckpunkte in Speicher und Vertex-Shader. Die Zellen bleiben einzeln, weil die Fläche auf Strecken mit Höhenprofil Punkt für Punkt aufs Gelände gesetzt wird
++         (applyElevation) – lange Rechtecke würden dort die Form ändern. Testschalter: window.__oldWater = true */
++      let wp = pos, wi = null; if (!window.__oldWater) { const id = new Map(); wp = []; wi = []; for (let k = 0; k < pos.length; k += 3) { const key = pos[k] + ',' + pos[k + 2]; let q = id.get(key); if (q === undefined) { id.set(key, q = wp.length / 3); wp.push(pos[k], pos[k + 1], pos[k + 2]); } wi.push(q); } }
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); if (wi) g.setIndex(wi); g.computeVertexNormals();
+       let lakeMap = null;
+-      if (TRK.lake && !TRK.bay) { const uv = []; for (let k = 0; k < pos.length; k += 3) uv.push(pos[k] / 320, pos[k + 2] / 320); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
++      if (TRK.lake && !TRK.bay) { const uv = []; for (let k = 0; k < wp.length; k += 3) uv.push(wp[k] / 320, wp[k + 2] / 320); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+         lakeMap = canvasTex(512, 512, (g2, w, h) => { g2.fillStyle = '#4a6a5f'; g2.fillRect(0, 0, w, h);
+           for (let k = 0; k < 70; k++) { const x = Math.random() * w, y = Math.random() * h, r = 12 + Math.random() * 46; for (const [ox, oy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { const gr = g2.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); gr.addColorStop(0, 'rgba(34,58,46,.55)'); gr.addColorStop(1, 'rgba(34,58,46,0)'); g2.fillStyle = gr; g2.beginPath(); g2.ellipse(x + ox, y + oy, r * 1.4, r, Math.random() * 3, 0, 7); g2.fill(); } }
+           for (let k = 0; k < 3000; k++) { g2.fillStyle = `rgba(255,255,255,${Math.random() * .05})`; g2.fillRect(Math.random() * w, Math.random() * h, 6, 1); } });
+@@ -8522,10 +8573,10 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       const latM = (c, rep) => { const t = lat.clone(); t.needsUpdate = true; t.repeat.set(rep[0], rep[1]); t.userData.own = true; return new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(c).multiplyScalar(1.5), alphaTest: .4, side: THREE.DoubleSide }); };
+       const seg = (r0, r1, y0, y1, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 4, 1, true).translate(0, (y1 + y0) / 2, 0), latM(c, [4, Math.max(1, (y1 - y0) / 6)])); m.rotation.y = Math.PI / 4; ET.add(m);
+         const core = new THREE.Mesh(new THREE.CylinderGeometry(r1 * .55, r0 * .55, y1 - y0, 4, 1).translate(0, (y1 + y0) / 2, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(.35) })); core.rotation.y = Math.PI / 4; ET.add(core); };
+-      const up = new THREE.Vector3(0, 1, 0);
++      const up = new THREE.Vector3(0, 1, 0); let legM = null;   /* v3.10: EIN Gittermaterial für alle vier Beine (gleiche Farbe, gleiche Wiederholung) statt je Bein eine Texturkopie */
+       for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {   // Bein: vom Fuß (±20 m) schräg nach innen zur Plattform (±9 m, 34 m hoch)
+         const a = new THREE.Vector3(dx * 20, 0, dz * 20), b = new THREE.Vector3(dx * 9, 34, dz * 9), d = b.clone().sub(a), len = d.length();
+-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 3.6, len, 4, 1, true), latM(0xff5a3a, [2, len / 5])); leg.position.copy(a).add(b).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(up, d.normalize()); leg.rotateY(Math.PI / 4); ET.add(leg);
++        const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 3.6, len, 4, 1, true), window.__oldLm ? latM(0xff5a3a, [2, len / 5]) : (legM || (legM = latM(0xff5a3a, [2, len / 5])))); leg.position.copy(a).add(b).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(up, d.normalize()); leg.rotateY(Math.PI / 4); ET.add(leg);
+         const foot = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 7).translate(0, 1.5, 0), lam({ color: 0x6e5a4a })); foot.position.set(dx * 20, 0, dz * 20); ET.add(foot);
+       }
+       for (const [ax, az, ry] of [[0, -14.5, 0], [0, 14.5, 0], [-14.5, 0, Math.PI / 2], [14.5, 0, Math.PI / 2]]) { const arch = new THREE.Mesh(new THREE.TorusGeometry(11, 0.9, 6, 24, Math.PI), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff6a40).multiplyScalar(1.4) })); arch.position.set(ax, 12, az); arch.rotation.y = ry; ET.add(arch); }
+@@ -8533,6 +8584,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       seg(10, 5.5, 36, 82, 0xffe7c8); const p2 = new THREE.Mesh(new THREE.BoxGeometry(12, 1.6, 12).translate(0, 82, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd8a0).multiplyScalar(1.1) })); ET.add(p2);
+       seg(5, 2.2, 83, 140, 0xf2f0ff); seg(2.2, 0.5, 140, 158, 0x5a7bff);
+       const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.5, 10, 6).translate(0, 163, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fb4ff).multiplyScalar(2) })); ET.add(spire);
++      if (!window.__oldLm) ET.userData.afterBld = () => mergeLocal(ET);   /* v3.10: Teile mit gleichem Material zu je einem Netz (Beine, Füße, Bögen, Plattformen): 21 → 11 Zeichenaufrufe. Erst nach der Gebäudeprüfung (afterBld), damit bldOverlap den Turm wie bisher als Einzelbau sieht. Testschalter: window.__oldLm = true */
+       excl.push([x, z, 34]); }
+     // Ballon-Leuchtschild auf Sockel mit LED-Würfel
+     { const [x, z] = clearOf(-539, 408, 14), bt = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#1b3fd6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffc04a'; g.lineWidth = 4; for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(k * w / 8, 0); g.lineTo(k * w / 8, h); g.stroke(); } for (const y of [h * .25, h * .5, h * .75]) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.fillStyle = '#ff3b2f'; g.fillRect(0, h * .46, w, h * .08); }); bt.userData.own = true;
+@@ -8570,13 +8622,16 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       } }
+     // Leuchtschilder im Hotelstil (Marquees) und LED-Wände an der Strecke – Neon nur hier
+     const at = adsTex(TH); at.userData.own = true; at.wrapS = THREE.RepeatWrapping;
+-    let nk = 0;
++    let nk = 0, scrM = null;   /* v3.10: EIN Material für alle Bildflächen – der Ausschnitt (ein Viertel der Werbetextur, Versatz in Achteln) steht in der UV der Fläche statt in einer Texturkopie je Schild; so fasst mergeGroups alle Schilder zu einem Netz zusammen (vorher je Schild ein Zeichenaufruf). Testschalter: window.__oldLm = true */
+     for (let k = 0; k < N; k += Math.round(140 / DS)) for (const sd of [-1, 1]) {
+       if (!(PX[k] < (TRK.stripX ?? -1e9) && Math.abs(KS[k]) < 1 / 400)) continue;
+       const w = wallAt(k, sd), q = trackAt(k * DS, sd * (w + 14)); if (!trackFree(q.x, q.z, 6) || excl.some(e => (q.x - e[0]) ** 2 + (q.z - e[1]) ** 2 < e[2] * e[2])) continue;
+       const g2 = new THREE.Group(); g2.position.set(q.x, 0, q.z); g2.rotation.y = q.h + (sd > 0 ? -Math.PI / 2 : Math.PI / 2); g2.userData.merge = true; trackGroup.add(g2); nk++;
+-      const t2 = at.clone(); t2.needsUpdate = true; t2.repeat.set(0.25, 1); t2.offset.set((nk % 8) / 8, 0); t2.userData.own = true;
+-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), new THREE.MeshBasicMaterial({ map: t2, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); scr.position.y = 16; g2.add(scr);
++      let scr; if (window.__oldLm) { const t2 = at.clone(); t2.needsUpdate = true; t2.repeat.set(0.25, 1); t2.offset.set((nk % 8) / 8, 0); t2.userData.own = true;
++        scr = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), new THREE.MeshBasicMaterial({ map: t2, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); }
++      else { const sg = new THREE.PlaneGeometry(14, 7), U = sg.attributes.uv; for (let q = 0; q < U.count; q++) U.setX(q, U.getX(q) * 0.25 + (nk % 8) / 8);
++        scr = new THREE.Mesh(sg, scrM || (scrM = new THREE.MeshBasicMaterial({ map: at, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide }))); }
++      scr.position.y = 16; g2.add(scr);
+       const nc = new THREE.Color(neonC[nk % neonC.length]).multiplyScalar(2.4), nm2 = new THREE.MeshBasicMaterial({ color: nc });
+       for (const [bw, bh, bx, by] of [[15, 0.5, 0, 19.8], [15, 0.5, 0, 12.2], [0.5, 8, -7.5, 16], [0.5, 8, 7.5, 16]]) { const f = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.4), nm2); f.position.set(bx, by, -0.1); g2.add(f); }
+       const pst = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12, 1.6), lam({ color: 0x3a3d45 })); pst.position.set(0, 6, -0.6); g2.add(pst);
+@@ -11088,18 +11143,18 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       if (SPR) TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts: { nc: [[cone, needleMat], ...(icS ? [[cardC, icS.material]] : []), [trunk, bark]], nl: [[ball, leafMat], ...(ibS ? [[cardB, ibS.material]] : []), [trunk, bark]], fc: [[coneLo, needleMat], [trunk, bark]], fl: [[ballLo, leafMat], [trunk, bark]] } };
+       const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0, aL = 0, bL = 0;
+       const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(95, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 95);   /* die detaillierten Bäume gehen an die streckennächsten (vorher: an die ersten in der Liste) */
+-      let a = 0, b = 0;
++      let a = 0, b = 0, nT = 0, z0 = false; const oldT = !!window.__oldTrunk0;   /* v3.10: Stämme fortlaufend zählen (wie die Kronen). Vorher behielt jeder ausgedünnte Baum einen auf null skalierten Stamm im Ursprung – auf Monza gezählt 2.474 Stück, die alle in der Kachel am Ursprung lagen und dort als entartete Dreiecke mitliefen. EINE Null-Instanz bleibt (die erste), damit die Kugel dieser Kachel und damit ihre Detailstufen-Grenzen exakt gleich bleiben. Testschalter: window.__oldTrunk0 = true */
+       place.forEach(([x, z, sr], k) => {
+         const near = nearN < nearCap && dTrk[k] < dCut; if (near) nearN++;
+-        if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 2) { it.setMatrixAt(k, m4.makeScale(0, 0, 0)); return; }   /* ferne Bäume (Hintergrund) um 40 % ausgedünnt, die übrigen etwas größer: weniger Zeichenlast, Wald bleibt dicht */
++        if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 2) { if (oldT) it.setMatrixAt(k, m4.makeScale(0, 0, 0)); else if (!z0) { z0 = true; it.setMatrixAt(nT++, m4.makeScale(0, 0, 0)); } return; }   /* ferne Bäume (Hintergrund) um 40 % ausgedünnt, die übrigen etwas größer: weniger Zeichenlast, Wald bleibt dicht */
+         const s = sr ? sr * (0.9 + Math.random() * 0.2) : (1.0 + Math.random() * 1.0) * (near ? 1 : 1.15); sc.set(s, s * (0.9 + Math.random() * 0.7), s); qq.setFromAxisAngle(_v2, Math.random() * 6.28); m4.compose(pv.set(x, 0, z), qq, sc);
+-        it.setMatrixAt(k, m4);
++        it.setMatrixAt(oldT ? k : nT++, m4);
+         const isCon = Math.random() < conF;
+         if (isCon) { const M2 = near ? ic : icL, n2 = near ? a++ : aL++; M2.setMatrixAt(n2, m4); M2.setColorAt(n2, cc.setHSL(CN.hsl[0] + Math.random() * .05, CN.hsl[1], CN.hsl[2] + Math.random() * .15)); if (near && icS) { icS.setMatrixAt(n2, m4); icS.setColorAt(n2, cc); } }
+         else { const M2 = near ? ib : ibL, n2 = near ? b++ : bL++; M2.setMatrixAt(n2, m4); M2.setColorAt(n2, cc.setHSL(LF.hsl[0] + Math.random() * .08, LF.hsl[1], LF.hsl[2] + Math.random() * .2)); if (near && ibS) { ibS.setMatrixAt(n2, m4); ibS.setColorAt(n2, cc); } }
+         SPL[(near ? 'n' : 'f') + (isCon ? 'c' : 'l')].push([m4.clone(), cc.clone()]);
+       });
+-      ic.count = a; ib.count = b; icL.count = aL; ibL.count = bL; ic.castShadow = ib.castShadow = true; trackGroup.add(ic, ib, it, icL, ibL);
++      ic.count = a; ib.count = b; icL.count = aL; ibL.count = bL; if (!oldT) { window.__trunk0 = place.length - nT; it.count = nT; } ic.castShadow = ib.castShadow = true; trackGroup.add(ic, ib, it, icL, ibL);
+       if (icS) { icS.count = a; if (a) trackGroup.add(icS); } if (ibS) { ibS.count = b; if (b) trackGroup.add(ibS); }
+       if (!TH.city) { // Waldkante am Horizont
+         const R = Math.min(TH.camFar || 4000, (TH.fogFar || 4000) * 1.08 + 250) * 0.62, tl = TEX.treeline.clone(); tl.needsUpdate = true; tl.repeat.set(Math.round(R / 160), 1); tl.userData.own = true;   // wandert mit der Kamera wie der Himmel: nie abgeschnitten, kein Aufploppen
+@@ -11124,6 +11179,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+   try { HOLES = fillGroundHoles(); } catch (e) { console.warn('fillGroundHoles', e); }
+   tileGround(trackGroup);
+   mergeGroups(trackGroup, TRK.nos ? 1000 : 350);   /* Nordschleife (v2.64): größere Kacheln – an der schwersten Stelle lagen ~20–29 Kleinteil-Netze je Material im Bild */
++  try { window.__stripJoin = joinStrips(trackGroup); BANDS = BANDS.filter(m => m && m.parent); } catch (e) { console.warn('joinStrips', e); }   /* v3.10: Streifen mit gleichem Material zu je einem Netz (Zahl der eingesparten Netze in window.__stripJoin); BANDS: keine Verweise auf aufgelöste Streifen behalten */
+   chunkStrips(trackGroup, TRK.nos ? 1800 : 900);   /* Nordschleife: Streifen in 1800-m-Stücken – halb so viele Zeichenaufrufe (an der schwersten Stelle ~110 weniger) */
+   try { bldOverlap(80, true); } catch (e) { console.warn('bldOverlap', e); } for (const c of trackGroup.children) if (c.userData.afterBld) c.userData.afterBld();   // Füll-Gebäude, die in ein gestaltetes Gebäude ragen, entfernen (Monaco hatte 12 solche Stellen)
+   chunkInstances(trackGroup, TRK.nos ? 480 : 360);   /* größere Kacheln: weniger Zeichenaufrufe */
