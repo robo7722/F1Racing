@@ -7342,7 +7342,7 @@ ROADTEX.hun = 'asphalt_03';
 /*}@hun:top*/
 /*@zan:top{*/
 /* Zandvoort: Dünenbewuchs – niedrige, windgebeugte Kiefern (Schwarzkiefer) und Sanddorn-/Weidenbüsche */
-TREE_STYLE.zan = { leaf: { lobes: [[0, 2.6, 0, 2.2], [1.6, 2.4, 0.8, 1.7], [-1.5, 2.3, -0.9, 1.8], [0.3, 3.4, -0.4, 1.5]], cards: 34, sz: 2.4, lo: [2.6, 0.6], hsl: [0.2, .3, .4] }, con: { kind: 'pine', y0: 2.4, y1: 4.6, r: 3.0, tiers: 3, per: 8, droop: .3, hsl: [0.3, .32, .34] }, trunkH: 3.2 };
+TREE_STYLE.zan = { leaf: { lobes: [[0, 2.6, 0, 2.2], [1.6, 2.4, 0.8, 1.7], [-1.5, 2.3, -0.9, 1.8], [0.3, 3.4, -0.4, 1.5]], cards: 34, sz: 2.4, lo: [2.6, 0.6], hsl: [0.155, .2, .36] }, con: { kind: 'pine', y0: 2.4, y1: 4.6, r: 3.0, tiers: 3, per: 8, droop: .3, hsl: [0.22, .22, .3] }, trunkH: 3.2 };
 { /* Dünengebüsch (Drohnenfoto): Sanddorn, Weiden und niedrige Kiefern, 2–4 m hoch */ const Z = TREE_STYLE.zan; Z.leaf.lobes = Z.leaf.lobes.map(l => l.map((v, k) => k === 1 ? v * .62 : v * .8)); Z.leaf.sz *= .8; Z.con.y0 *= .55; Z.con.y1 *= .55; if (Z.trunkH) Z.trunkH *= .6; else Z.trunkH = 3; }
 ROADTEX.zan = 'asphalt_track';
 ASPH_X.zan = { b: 46, c: 18, t: [0, 1, 2], sp: 8000, pa: 8, cr: 4, rep: 0 };
@@ -8340,7 +8340,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
         const fT = ACG.bande ? (STAPELB ||= cropTex(ACG.bande, 300, 768, 256, 256)) : null, iF = new THREE.InstancedMesh(geoF, new THREE.MeshLambertMaterial({ map: fT }), spots.length), iD = new THREE.InstancedMesh(geoD, bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0), spots.length);
         // Farben: echte Anlagen sind überwiegend einfarbig hell, farbige Blöcke nur in Gruppen
         const F1 = tyres ? [TH.belt[1 % TH.belt.length] === '#111111' ? '#e2e0da' : TH.belt[1 % TH.belt.length], TH.belt[0]].map(c => new THREE.Color(c)) : TH.tents ? [new THREE.Color(0xd9dcdd), new THREE.Color(0x1f5fa8)] : [new THREE.Color(0xc9ccce), new THREE.Color(0xb3261e)];
-        spots.forEach(([x, z, h, s, k, ya, yb], n) => { qq.setFromAxisAngle(_v2, h + (s > 0 ? 0 : Math.PI)); m4.compose(pv.set(x, (ya + yb) / 2, z), qq, sc); m4.elements[9] = (s > 0 ? yb - ya : ya - yb) / LB; iF.setMatrixAt(n, m4); iD.setMatrixAt(n, m4); iF.setColorAt(n, cc.copy(F1[k % 10 < 7 ? 0 : 1]).multiplyScalar(.86 + .1 * Math.abs(Math.sin(k * 7.7)))); });
+        iF.geometry.computeBoundingBox(); const hB = iF.geometry.boundingBox.max.y, zE = new Float32Array(spots.length).fill(9); { /* Abstand zum Ende der Reihe: dort läuft der Stapel über fünf Elemente auf Mauerhöhe aus, keine Stufe zur Leitplanke */ let a = 0; for (let n = 1; n <= spots.length; n++) if (n === spots.length || Math.hypot(spots[n][0] - spots[n - 1][0], spots[n][1] - spots[n - 1][1]) > LB * 1.9) { for (let q = a; q < n; q++) zE[q] = Math.min(q - a, n - 1 - q); a = n; } } spots.forEach(([x, z, h, s, k, ya, yb], n) => { sc.set(1, hB > TH.wallH + .03 ? lerp(TH.wallH / hB, 1, Math.min(1, zE[n] / 5)) : 1, 1); qq.setFromAxisAngle(_v2, h + (s > 0 ? 0 : Math.PI)); m4.compose(pv.set(x, (ya + yb) / 2, z), qq, sc); m4.elements[9] = (s > 0 ? yb - ya : ya - yb) / LB; iF.setMatrixAt(n, m4); iD.setMatrixAt(n, m4); iF.setColorAt(n, cc.copy(F1[k % 10 < 7 ? 0 : 1]).multiplyScalar(.86 + .1 * Math.abs(Math.sin(k * 7.7)))); }); sc.set(1, 1, 1);
         iF.castShadow = true; iF.receiveShadow = iD.receiveShadow = true; iF.userData.fixed = iD.userData.fixed = true; trackGroup.add(iF, iD); { /* Messung: größte Stufe zwischen Nachbarn (Ende an Anfang), gegen die Lage der Matrizen */ const E = [], M = new THREE.Matrix4(); for (let n = 0; n < iF.count; n++) { iF.getMatrixAt(n, M); const e = M.elements, q = spots[n][3] > 0 ? 1 : -1; E.push([-1, 1].map(t => { const z = t * q * LB / 2; return [e[12] + e[8] * z, e[13] + e[9] * z, e[14] + e[10] * z]; })); } let mx = 0, nn = 0, wo = null; for (let n = 1; n < E.length; n++) { const a = E[n - 1][1], b = E[n][0]; if (Math.hypot(a[0] - b[0], a[2] - b[2]) > .4) continue; nn++; const d = Math.abs(a[1] - b[1]); if (d > mx) { mx = d; wo = [Math.round(b[0]), Math.round(b[2])]; } } window.__bandenStufe = [E.length, nn, +mx.toFixed(3), wo]; } } }
     // Zaunpfosten
     if (S.gfx !== 'low') {
@@ -8392,7 +8392,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   const p0 = trackAt(0, 0);
   const line = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.6).rotateX(-Math.PI / 2), lam({ map: TEX.check, ...po(-4) }));
   line.position.set(p0.x, .03, p0.z); line.rotation.y = p0.h; trackGroup.add(line);
-  const markM = lam({ color: 0xffffff, ...po(-4) }), markG = new THREE.PlaneGeometry(2.6, 0.3).rotateX(-Math.PI / 2), markS = new THREE.PlaneGeometry(0.3, 1.6).rotateX(-Math.PI / 2);
+  const markM = lam({ color: TH.night ? 0xb4b4b4 : 0xd2d2ce, roughness: .8, ...po(-4) }), markG = new THREE.PlaneGeometry(2.6, 0.3).rotateX(-Math.PI / 2), markS = new THREE.PlaneGeometry(0.3, 1.6).rotateX(-Math.PI / 2);
   for (let j = 0; j < DRIVERS.length; j++) {   // Startplatz-Markierungen: werden je Kachel zu einem Netz verschmolzen (vorher 3 Zeichenaufrufe je Startplatz)
     const p = trackAt(slotS(j) + 3.2, slotLat(j));
     const m = new THREE.Mesh(markG, markM); m.userData.clipSkip = true; m.position.set(p.x, .03, p.z); m.rotation.y = p.h; trackGroup.add(asMerge(m));
@@ -8560,7 +8560,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       let L3 = len; while (L3 >= len * 0.5 && standP.some(P => polyHit(P, fp(L3)))) L3 -= len * 0.125; if (L3 < len * 0.5) { window.__whyS = (window.__whyS || []).concat([[Math.round(s), side, 'stand']]); return false; } len = L3; standP.push(fp(len)); }
     const grp = new THREE.Group(); grp.position.set(b.x, 0, b.z); grp.rotation.y = rot; trackGroup.add(grp);
     if (TRK === TRACKS.bcn && modL(s) > 300 && modL(s) < L - 300) grp.userData.ohneDach = grp.userData.sockel = true; if (TRK === TRACKS.bra && s > 880 && s < 1320) grp.userData.ohneDach = grp.userData.sockel = true;   /* Interlagos, Gegengerade: zeitweise Tribüne, im Luftbild nichts Festes und kein Dach */
-    buildStand(grp, len + (chain ? 2.1 : 0), dep, TRK.standDep ? 15 : 13);   /* gerade Haupttribüne: ohne Lücken */
+    let zu = chain ? 2.1 : 0; if (TRK === TRACKS.zan && !chain) { /* Blöcke stehen Kante an Kante: Lücke = 2 m Abstand plus Aufweitung außen in der Kurve */ const k = Math.abs(KS[p.i]), aussen = (KS[p.i] > 0 ? -1 : 1) === side; zu = Math.min(len * .35, 2.1 + (aussen ? (len + 2) * (w + 4) * k : 0)); }
+    buildStand(grp, len + zu, dep, TRK.standDep ? 15 : 13);   /* gerade Haupttribüne: ohne Lücken */
     const c = trackAt(s, side * (w + 14)), ex = [c.x, c.z, len / 2 + 14]; ex.st = true; excl.push(ex); return true;
   };
   if (TRK.ref) {
