@@ -6,3 +6,4 @@
 - **Leuchtschriften:** `wort()` (Umrisse der freien Schrift DejaVu, `VEGAS_SCHRIFT`, erzeugt mit `vegas_schrift.py`), `schreib()` (Handschriften als Neonröhren: Wynn, Encore, Paris, Flamingo).
 - **Straße:** Gehweg, Kandelaber, Palmen (`TRK.palmZ`), Hecken, Leuchtpylone (`NP`), LED-Wände (`led()`, Muster im Shader).
 - **Stadt dahinter:** eigener Lichterteppich und dunkle Quader statt Zufallshäusern (`cityMul: 0`).
+- **Runde 2 (23.12.2026):** Gesimse leuchten nicht mehr selbst, das Licht liegt als Verlauf auf der Wand (`kl`/`Ll` von unten, `ku`/`Lu` von oben). Vorbauten haben je Haus ein Wandmotiv (6. Eintrag in `SOCK`: bogen, fenster, birnen, fins, welle, glas, stein), LED-Wände mindestens 75 m auseinander, acht Motive. Beete, Felsen und Büsche: `klumpen()`. Passanten: Oberkörper aus `publikum`, Beine als Geometrie.
