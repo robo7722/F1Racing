@@ -88,5 +88,6 @@ Bestanden: Höhenstufen Banden/Reifenstapel/Zäune, Zuschauer, Himmel und Licht.
 # Runde 7 (23.12. 06:27): 7 A-Funde offen
 Bestanden: Bemalung, Randsteine, Asphalt, Bäume (B), Zuschauer, Himmel und Licht; keine Höhenstufen in Tribünen, Banden, Zäunen.
 - [ ] 1 A Platz rechts: zu groß/leer, Hang; langer Bau mit weißem Dach fehlt · 2 A Erdkeile glatt: Fels mit Bewuchs · 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
-- [ ] 4 A alte Boxen: dunkle, schräg gedeckte Häuser · 5 A Zelttribüne: offene Seite, blaue Sitze; Wiese davor · 6 A Boxengebäude hinten: weiße gewölbte Dachfelder, graue Fassade · 7 A Boxenmauer statt breitem Streifen; dicke Reifenstapel am Raidillon
-- [ ] 8 B Waldrücken geschlossen · 9 B Werbebrücke über der Geraden · 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
+- [x] (06:31 angesehen) 4 A alte Boxen · 5 A Zelttribüne · 6 A Boxengebäude hinten · 7 A Boxenmauer
+- [ ] 7 A dicke Reifenstapel am Raidillon
+- [ ] 8 B Waldrücken geschlossen · 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
