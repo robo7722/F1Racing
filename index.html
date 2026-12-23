@@ -8399,6 +8399,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
      zwei Ränge mit Logenband dazwischen und Membrandach aus aneinandergereihten Segeln mit Mastspitzen und Flutlicht darunter.
      Reihenfolge der Kinder bleibt: [0] Baukörper, [1] Rückwand, [2] Zuschauer, danach Dach (roofM) und Tragwerk (concM) – Strecken mit eigenem Dach entfernen diese beiden */
   const buildStand = (grp, len, dep, hgt, zwei = zelt && dep >= 18 && len >= 24) => {
+    if (TRK === TRACKS.zan && Math.hypot(grp.position.x, grp.position.z + 75) > 75) grp.userData.ohneDach = grp.userData.sockel = true;   /* Luftbild: nur die feste Haupttribüne hat ein Dach, die übrigen sind offene Gerüsttribünen zum Rennen */
     grp.userData.stand = [len, dep]; (window.__standGroups = window.__standGroups || []).push(grp);   /* für die QC-Prüfung 'schwebende Tribünen' und tribuenenFrei */
     const fein = S.gfx !== 'low', parts = [], stahl = col(0x5d666f), hell = col(0xc9ced3), so = grp.userData.sockel ? .45 : hgt > 8 ? (zwei ? 2.7 : 1.7) : .7, x0 = 1.5, R = [];
     const add = (w, h, d, x, y, z, c) => parts.push([box(w, h, d, x, y, z), c]);
