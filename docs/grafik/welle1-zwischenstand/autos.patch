@@ -1,0 +1,170 @@
+diff --git a/index.html b/index.html
+index 7e616c1..0ac9de4 100644
+--- a/index.html
++++ b/index.html
+@@ -4535,6 +4535,22 @@ function updateLine(dt) {
+   M.instanceColor.needsUpdate = true; M.instanceMatrix.needsUpdate = true; RLINE.out.instanceMatrix.needsUpdate = true; RLINE.out.instanceColor.needsUpdate = true;
+ }
+ const RLMAT = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 0.35, 0.15), toneMapped: true });
++// Regenlichter der Gegner als EIN Instanz-Netz (v3.10): Jedes Auto hatte ein eigenes Netz – im Regen blinken alle gleichzeitig (4 Hz), an der Startaufstellung waren
++// das bis zu 20 Zeichenaufrufe in jedem zweiten Blinktakt. Jetzt schreibt updateMeshes die Lage jedes leuchtenden Regenlichts in eine Instanzliste (ein Aufruf,
++// gleiches Material, gleiche Würfel – deckend, das Bild bleibt gleich). Die Lagen sind auf das eigene Auto bezogen (I.ax/I.az), damit die einfache Genauigkeit der
++// Grafikkarte auch bei Streckenkoordinaten im Kilometerbereich für Bruchteile eines Millimeters reicht. Leuchtet keins, wird nichts gezeichnet und nichts hochgeladen.
++// Das eigene Auto (eigener Durchgang in Helm/TV), Klassiker und Roadster behalten ihr Netz. Das Netz hängt von Anfang an (unsichtbar) in der Szene, damit precompile()
++// seinen Shader beim Laden übersetzt und nicht beim ersten Blinken. Eine Hüllkugel um die leuchtenden Lichter hält die Sichtfeld-Prüfung am Leben: Leuchten nur
++// Autos hinter der Kamera (im Trockenen häufig – die Lichter blinken dort nur beim Lupfen und Bremsen), kostet das Netz wie bisher keinen Aufruf.
++// Testschalter window.__oldRl = true: alter Weg.
++const RLI_MAX = 64, RLI = { im: new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), RLMAT.clone(), RLI_MAX), n: 0, ax: 0, az: 0, v: new THREE.Vector3(), s: new THREE.Vector3(), m: new THREE.Matrix4(), b: new THREE.Box3() };
++RLI.im.count = 0; RLI.im.visible = false; RLI.im.boundingSphere = new THREE.Sphere(); scene.add(RLI.im);
++function rlAdd(m) {
++  const I = RLI; if (I.n >= RLI_MAX) { m.rl.visible = true; return; }
++  if (!I.n) { I.ax = pl ? pl.x : 0; I.az = pl ? pl.z : 0; I.b.makeEmpty(); }
++  const g = m.g, p = m.rl.geometry.parameters; g.updateMatrix(); I.v.copy(m.rl.position).applyMatrix4(g.matrix);
++  I.m.copy(g.matrix).scale(I.s.set(p.width, p.height, p.depth)).setPosition(I.v.x - I.ax, I.v.y, I.v.z - I.az); I.im.setMatrixAt(I.n++, I.m); I.b.expandByPoint(I.v.set(I.v.x - I.ax, I.v.y, I.v.z - I.az)); }
++function rlFlush() { const I = RLI, im = I.im; if (!I.n && !im.visible) return; im.count = I.n; im.visible = I.n > 0; if (I.n) { im.position.set(I.ax, 0, I.az); im.instanceMatrix.needsUpdate = true; I.b.getBoundingSphere(im.boundingSphere).radius += 0.2; } I.n = 0; }
+ const shadowGeo = new THREE.PlaneGeometry(2.4, 6).rotateX(-Math.PI / 2);
+ const shadowMat = new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .28, depthWrite: false });
+ const HELMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .25, metalness: .3 });
+@@ -4845,6 +4861,23 @@ function roadStickers() {
+ }
+ let RDS = null;
+ const ROAD_DROP = 0.032;   // Tieferlegung der Karosserie in Metern (Modellmaß)
++// Roadster erst bauen, wenn er gebraucht wird (v3.10): Er gehört nur zum Team RONE Racing, das allein der Spieler fahren kann und das erst über
++// Einstellungen → „Team RONE Racing freischalten“ (S.rone, Standard aus) im Menü erscheint. Trotzdem wurde er bei JEDEM Start zweimal gebaut (Fahrerfeld und
++// Vorbereiten hinter dem Ladebildschirm): roadcar.bin zerlegen (95.821 Dreiecke), 2048²-Lackleinwand mit 140.000 Zeichenbefehlen, gut ein Dutzend Materialien samt Shadern.
++// Solange das Team gesperrt ist und der Spieler den Roadster nicht fährt, steht im Fahrerfeld nur eine leere Hülle (roadStub). Sobald der Fahrer gewählt wird
++// (byCode mit dem gewählten Fahrer – immer vor dem Aufstellen und Vorwärmen), entsteht das echte Auto an Ort und Stelle; die Dateien sind schon geladen, es gibt
++// also kein Warten und kein halb fertiges Auto. Ist das Team freigeschaltet (oder läuft eine Meisterschaft/Karriere mit ihm), bleibt alles wie bisher: gebaut und
++// vorbereitet wird hinter dem Ladebildschirm. Testschalter window.__roadEager = true (vor dem Bau gesetzt): immer sofort bauen.
++let ROAD_EAGER = false; try { ROAD_EAGER = /"NEM"/.test((localStorage.getItem('f1champ') || '') + (localStorage.getItem('f1career') || '')); } catch (e) {}
++const roadLazy = d => !S.rone && !ROAD_EAGER && !window.__roadEager && d.code !== S.driver;
++function roadStub(d, T) {
++  const g = new THREE.Group(); g.rotation.order = 'YXZ';
++  const fl = new THREE.Group(), fr = new THREE.Group(), rr = new THREE.Group(), wfl = new THREE.Group(), wfr = new THREE.Group(), helm = new THREE.Group(), rl = new THREE.Group(); fl.add(wfl); fr.add(wfr);
++  const label = carLabel(d, T); g.add(fl, fr, rr, helm, rl, label); g.visible = false; scene.add(g);
++  return { g, fl, fr, wfl, wfr, rr, label, helm, rl, roadStub: true };
++}
++function roadFill(c) { const o = c.mesh; scene.remove(o.g); if (o.label.material.map) o.label.material.map.dispose(); c.mesh = makeCar(c); c.hb = hitboxOf(c.mesh); c.mesh.g.visible = o.g.visible;
++  if (ALL.some(x => x.mesh.body?.material?.userData?.bk)) c.mesh.g.traverse(q => { if (q.material) [].concat(q.material).forEach(bakeMat); }); }   /* steht schon eine Strecke: gebackene Schatten wie beim Streckenbau (bakeShadows nimmt sonst nur Autos mit, die es dann schon gibt) */
+ function makeRoadster(d, T) {
+   if (!RDS) { RDS = loadRoadCar(ROADBIN); RDS.mats = roadMats(roadPaint()); RDS.plates = roadPlates(RDS);
+     RDS.wheelG = RDS.parts.filter(p => p.w >= 0 && p.w < 4).map(p => { const c = RDS.wc[p.w], g2 = p.g.clone(); g2.translate(-c[0], -c[1], -c[2]); return { w: p.w, m: p.m, g: g2, c }; }); }
+@@ -5648,6 +5681,33 @@ function kartLod(m, far) {
+   if (!m.kl) { m.kl = []; m.klOn = false; m.g.traverse(o => { if (!o.isMesh || o.isSprite || Array.isArray(o.material)) return; const g = o.geometry, nt = (g.index ? g.index.count : g.attributes.position.count) / 3; if (nt < 600) return;
+     let lo = _kLo.get(g); if (lo === undefined) { lo = kartLoGeo(g, Math.max(160, Math.round(nt * 0.12))); _kLo.set(g, lo); } if (lo) m.kl.push([o, g, lo]); }); }
+   if (far === m.klOn) return; m.klOn = far; for (const [o, hi, lo] of m.kl) o.geometry = far ? lo : hi; EVT.car++; }
++// Schattenfigur für Karts (v3.10): Ein Gegner-Kart in der Fernstufe warf seinen Schatten mit 7 Einzelteilen (Karosserie, Fahrer, Helm, vier Räder) – Genk: 48–72 Aufrufe
++// nur für die Schattenkarte. Die Figur fasst genau diese Teile (dieselbe vereinfachte Geometrie, die das Kart in der Fernstufe ohnehin zeigt) zu ZWEI Netzen auf der
++// Schattenebene SHP_L zusammen: beidseitige Teile und der Helm (einseitig) getrennt, weil der Schattendurchgang je Seiteneinstellung andere Flächen zeichnet –
++// Karts EMPFANGEN Schatten, die Tiefe in der Schattenkarte muss also dieselbe bleiben (sonst Selbstschatten-Flecken). Die Figur trägt das Material des ersten Teils
++// (nur Seite/Textur zählen für das Tiefenmaterial): kein neuer Shader. Die Räder stehen in der Figur gerade; das Lenkrad (dreht sich, ab 25 m ohnehin ausgeblendet)
++// wirft weiter selbst. Schalter window.__kartShp: 0 = alter Weg, 1 = nur Karts in der Fernstufe (ab KART_FAR), 2 = alle Gegner (nahe Karts bekommen dann den Schatten
++// der vereinfachten Figur auf die volle Geometrie – Flecken möglich, nur zum Vergleich). Standard: KART_SHP.
++const KART_SHP = 0, _kShp = new Map(), _kM4 = new THREE.Matrix4();
++function kartShpGeo(parts) {   /* parts: [Geometrie, Lage im Kart] – nur Positionen, ein Index */
++  let nv = 0, ni = 0; for (const [g] of parts) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
++  const P = new Float32Array(nv * 3), I = new Uint32Array(ni), v = new THREE.Vector3(); let pv = 0, pi = 0;
++  for (const [g, M] of parts) { const A = g.attributes.position, ix = g.index, base = pv;
++    for (let i = 0; i < A.count; i++, pv++) { v.fromBufferAttribute(A, i).applyMatrix4(M); P[pv * 3] = v.x; P[pv * 3 + 1] = v.y; P[pv * 3 + 2] = v.z; }
++    if (ix) for (let i = 0; i < ix.count; i++) I[pi++] = base + ix.getX(i); else for (let i = 0; i < A.count; i++) I[pi++] = base + i; }
++  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setIndex(new THREE.BufferAttribute(I, 1)); out.computeBoundingSphere(); return out; }
++function kartShp(m, on) {
++  if (!m.ks) { if (!on || !m.kl) return;
++    const lo = new Map(m.kl.map(([o, , l]) => [o, l])), dyn = [m.fl, m.fr, m.wfl, m.wfr, m.rr], rot = dyn.map(o => o.rotation.clone()), by = new Map(); m.ksReal = [];
++    for (const o of dyn) o.rotation.set(0, 0, 0); m.g.updateMatrixWorld(true); _kM4.copy(m.g.matrixWorld).invert();   /* Räder in Grundstellung (ohne Lenkeinschlag und Drehung) */
++    m.g.traverse(o => { if (!o.isMesh || !o.castShadow || Array.isArray(o.material) || o.userData.shpOnly) return; for (let p = o.parent; p; p = p.parent) if (p === m.sw) return;
++      const k = o.material.shadowSide ?? o.material.side; let b = by.get(k); if (!b) by.set(k, b = { mat: o.material, parts: [], key: '' + k });
++      const M = new THREE.Matrix4().multiplyMatrices(_kM4, o.matrixWorld), g = lo.get(o) || o.geometry; b.parts.push([g, M]); b.key += '|' + g.uuid + ':' + M.elements.map(e => e.toFixed(4)).join(','); m.ksReal.push(o); });
++    dyn.forEach((o, i) => o.rotation.copy(rot[i])); m.g.updateMatrixWorld(true);
++    m.ks = [...by.values()].map(b => { let g = _kShp.get(b.key); if (!g) _kShp.set(b.key, g = kartShpGeo(b.parts));   /* alle Karts einer Klasse teilen sich die Figur */
++      const f = new THREE.Mesh(g, b.mat); f.layers.set(SHP_L); f.castShadow = true; f.visible = false; f.userData.shpOnly = f.userData.noHit = true; m.g.add(f); return f; }); m.ksOn = false; }
++  if (m.ksOn === on) return; m.ksOn = on; for (const f of m.ks) f.visible = on; for (const o of m.ksReal) o.castShadow = !on; }
++function kartShpTick(m, c) { const k = window.__kartShp ?? KART_SHP; kartShp(m, c !== pl && (k === 2 || (k === 1 && !!m.klOn))); }
+ function makeKart(d, T) {
+   const K = KART, tk = d.team, g = new THREE.Group(); g.rotation.order = 'YXZ'; kartTex();
+   const mat = kartNumMat(kartMat(tk, T), d.num), mm = (n, mt) => { const m = new THREE.Mesh(K.parts[n], mt); m.castShadow = true; m.receiveShadow = true; return m; };
+@@ -5805,7 +5865,7 @@ function f1Wheel(MD) { const s = MD.swS || 1; return { C: new THREE.Vector3(...(
+ function f1Driver(d, T, MD, g) {
+   const K = F1FAHRER, D = suitDesign(d, T), key = 'F1S_' + (d.liv || d.team);
+   K.fist ||= f1Fist(K);
+-  const mesh = new THREE.Mesh(K.geo, kartFahrerMat(key, col(D.base), col(D.acc), { sec: col(D.sec), style: D.style, glove: col(D.glove) })); mesh.castShadow = true;
++  const mesh = new THREE.Mesh(K.geo, kartFahrerMat(key, col(D.base), col(D.acc), { sec: col(D.sec), style: D.style, glove: col(D.glove) })); mesh.castShadow = !!window.__drvSh;   /* v3.10: Fahrermodell (13.939 Dreiecke) wirft keinen Schatten mehr – es sitzt im Umriss von Karosserie, Halo und Helm (Schattenkarte Monza: -1 Aufruf je Bild, mit Lenkradkopie -3 / -24 Tsd. Dreiecke in der Verfolgerkamera; Bild unverändert). Testschalter window.__drvSh = true: alter Weg */
+   const off = new THREE.Vector3(0, MD.helm[0] + 0.005, MD.helm[1]).sub(new THREE.Vector3(...K.helm));   // F2: Helm sitzt etwas anders als im F1, an dem das Modell gebaut ist
+   mesh.position.copy(off); g.add(mesh);
+   const U = mesh.material.userData.U, W = f1Wheel(MD), bones = Array.from({ length: 7 }, () => new THREE.Matrix4()), Cl = new THREE.Vector3(), st = { mesh, off, spin: 0, cut: false, bones };
+@@ -5816,7 +5876,7 @@ function f1Driver(d, T, MD, g) {
+   return st;
+ }
+ function makeCar0(d) {
+-  const T = TEAMS[d.team]; if (T.kind === 'kart' && KART) return makeKart(d, T); if (T.road && ROADBIN) return makeRoadster(d, T); if (T.hist) return makeHist(d, T);
++  const T = TEAMS[d.team]; if (T.kind === 'kart' && KART) return makeKart(d, T); if (T.road && ROADBIN) return roadLazy(d) ? roadStub(d, T) : makeRoadster(d, T);   /* v3.10: gesperrtes Team – nur eine Hülle (siehe roadStub) */ if (T.hist) return makeHist(d, T);
+   const tp = teamTemplate(d.liv || d.team), g = new THREE.Group(); g.rotation.order = 'YXZ';
+   if (tp.model) {
+     const MD = tp.M, L = tp.lods[0], W = MD.W[0], fw = MD.C.fw;
+@@ -5839,7 +5899,7 @@ function makeCar0(d) {
+     // Fernmodell: ab 120 m ist das ganze Auto EIN Netz mit EINEM Zeichenaufruf (statt Karosserie, Carbon, Halo, Helm, Spiegel und vier Rädern einzeln)
+     const far = new THREE.Mesh(tp.far || (tp.far = farCarGeo(tp, T)), tp.glossMat); far.visible = false; g.add(far);
+     if (!tp.far3) { try { tp.far3 = clusterGeo(bakeColors(tp.far, d.liv || d.team)); } catch (e) { console.warn('far3', e); tp.far3 = tp.far; } }   // ab CAR_FAR3: ~3.000 statt ~13.600 Dreiecke
+-    const shp = new THREE.Mesh(tp.far3, SHPMAT); shp.layers.set(SHP_L); shp.castShadow = true; g.add(shp); g.traverse(o => { if (o.isMesh && o !== shp) o.userData.cs0 = o.castShadow; });   /* Schattenfigur (siehe SHP_L) */
++    const shp = new THREE.Mesh(tp.far3, SHPMAT); shp.layers.set(SHP_L); shp.userData.shpOnly = true;   /* v3.10: der Auto-Durchgang (Helm/TV) lässt die Figur aus – nötig, sobald sie am eigenen Auto sichtbar ist (__ownShp) */ shp.castShadow = true; g.add(shp); g.traverse(o => { if (o.isMesh && o !== shp) o.userData.cs0 = o.castShadow; });   /* Schattenfigur (siehe SHP_L) */
+     const r = { g, fl, fr, wfl, wfr, rr, wrl, wrr, label, helm: hm, rl, body, matte, halo, tp, lod: 0, comp: 1, cam: MD.cam, tv: MD.tv, far, shp, detail: [body, matte, halo, hm, fl, fr, rr].concat(mir ? [mir] : []), oldDrv, mkF1: F1F ? () => f1Driver(d, T, MD, g) : null };
+     lodFadePrep(r); return r;
+   }
+@@ -5886,7 +5946,7 @@ function hitboxOf(m) {
+ // Maße des Feldes für die KI (Abstand halten, Spurwahl): größtes Fahrzeug der Klasse
+ function fieldDims() { CL = 0; CW = 0; for (const c of ALL) { if ((TEAMS[c.team].road || TEAMS[c.team].hist) && ALL.length > 1) continue; CL = Math.max(CL, c.hb.zf - c.hb.zr); CW = Math.max(CW, c.hb.hw * 2); } CARHW = CW / 2; }
+ let ALL = buildAll(); fieldDims();
+-const byCode = k => ALL.find(c => c.code === k);
++const byCode = k => { const c = ALL.find(c => c.code === k); if (c && k === S.driver && c.mesh && c.mesh.roadStub) roadFill(c);   /* v3.10: der gewählte Fahrer bekommt sein echtes Auto (Roadster-Hülle füllen) */ return c; };
+ // Serie wechseln (Kart / F2 / F1): Fahrerfeld, Teams, Fahrzeugmodelle und Leistungsfaktoren
+ function setSeries(k, quiet) {
+   if (!SERIES[k]) k = 'f1';
+@@ -12679,15 +12739,15 @@ function updateMeshes(dt) {
+     m.fl.rotation.y = m.fr.rotation.y = -c.steer * 0.35;
+     c.spin = (c.spin + (c.v || 0) * dt / (m.wr || 0.36)) % (Math.PI * 2);   // echte Raddrehzahl, ohne Deckel
+     if (m.mkF1) f1Own(m, c === pl);
+-    if (m.f1Fahrer) { const F = m.f1Fahrer; F.spin = -(c.steer || 0) * SW_ROT; if (!F.sw) f1CarWheel(m); F.sw.rotation.z = F.spin; }   // F1/F2: Hände und Lenkrad (dreht wie SW in der Cockpitansicht)
++    if (m.f1Fahrer) { const F = m.f1Fahrer; F.spin = -(c.steer || 0) * SW_ROT; if (!F.sw) f1CarWheel(m); F.sw.rotation.z = F.spin; { const cs = !!window.__drvSh; if (F.cs !== cs) { F.cs = cs; F.mesh.castShadow = cs; for (const o of F.sw.children) o.castShadow = cs; } } }   /* v3.10: Testschalter __drvSh wirkt auch im laufenden Rennen */   // F1/F2: Hände und Lenkrad (dreht wie SW in der Cockpitansicht)
+     if ((m.road || m.kart || m.hist) && m.swSpin) m.swSpin.rotation.z = -(c.steer || 0) * (m.kartFahrer ? KART_SW_ROT : m.H ? m.H.swRot : 1.6);
+     if (m.hist) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z; histLod(m, c, dx * dx + dz * dz); if (m.arms && m.lod === 0) histArms(m, c.steer || 0); if (m.drv) m.drv.spin = -(c.steer || 0) * m.H.swRot; if (m.spR) m.spR[0].rotation.x = m.spR[1].rotation.x = c.spin; if (m.linkU) m.linkU.value = m.fl.rotation.y; histDashTick(m, c, dt); }   // Klassiker: Detailstufe, Hände folgen dem Lenkrad   /* Kart mit neuem Fahrer: weniger Drehung – die Hände bleiben am Kranz, bei 92° lag der Arm quer vor dem Gesicht */
+     if (m.road) m.brakeMat.emissiveIntensity = running && c.brk > 0.1 ? 4 : 0.15;
+     else m.rl.visible = running && (WX.on ? ((performance.now() / 125) | 0) % 2 === 0 : c.v > 25 && ((c.thr || 0) < 0.6 || c.brk > 0.1) && ((performance.now() / 110) | 0) % 2 === 0);   /* Regen: das Regenlicht blinkt durchgehend (4 Hz, wie vorgeschrieben) */
+     m.wfl.rotation.x = m.wfr.rotation.x = m.rr.rotation.x = c.spin;
+     if (m.sw) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z; m.sw.visible = c === pl || dx * dx + dz * dz < 625; }   /* Kart: Lenkrad (viele kleine Teile) nur aus der Nähe zeichnen */
+-    if (m.kart) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z, R = m.klOn ? KART_FAR - 2 : KART_FAR + 2; kartLod(m, !window.__noKartLod && c !== pl && dx * dx + dz * dz > R * R); }   /* Kart-Fernstufe (Spieler-Kart immer voll); Testschalter __noKartLod */
+-    if (m.shp) { const own = c === pl || !!window.__noShp; if (m.shpOwn !== own) { m.shpOwn = own; m.shp.visible = !own; m.g.traverse(o => { if (o.isMesh && o.userData.cs0 !== undefined) o.castShadow = own ? o.userData.cs0 : false; }); } }   /* eigenes Auto: echter Schatten, Gegner: Schattenfigur */
++    if (m.kart) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z, R = m.klOn ? KART_FAR - 2 : KART_FAR + 2; kartLod(m, !window.__noKartLod && c !== pl && dx * dx + dz * dz > R * R); kartShpTick(m, c);   /* v3.10: Schattenfigur (Schalter __kartShp) */ }   /* Kart-Fernstufe (Spieler-Kart immer voll); Testschalter __noKartLod */
++    if (m.shp) { const own = (c === pl && !window.__ownShp) || !!window.__noShp;   /* v3.10 (Test, Standard aus): window.__ownShp = true – auch das eigene Auto wirft über die Schattenfigur (starre Räder, gröberer Umriss: nur nach Abnahme) */ if (m.shpOwn !== own) { m.shpOwn = own; m.shp.visible = !own; m.g.traverse(o => { if (o.isMesh && o.userData.cs0 !== undefined) o.castShadow = own ? o.userData.cs0 : false; }); if (own && m.haloGh) m.halo.castShadow = false;   /* v3.10: das Geister-Halo der Helmkamera wirft nie (fiel beim Umschalten der Testschalter in der Helmkamera auf: +1 Aufruf) */ } }   /* eigenes Auto: echter Schatten, Gegner: Schattenfigur */
+     if (m.tp) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z, d2 = dx * dx + dz * dz; const LD = window.__carLod || CAR_LOD, cur = m.lf ? m.lf.to : m.lod, b0 = LD[0] + (cur >= 1 ? -LOD_HYS : LOD_HYS), b1 = LD[1] + (cur >= 2 ? -LOD_HYS : LOD_HYS);
+       if (c === pl) { const w = window.__plLod ?? (!running || S.cam === 2 || S.cam === 3 ? 0 : 1);   /* eigenes Auto: volle Stufe (~112.000 Dreiecke) nur im Cockpit/TV-Kamera und im Stand; in den Verfolgerkameras die mittlere (~37.000) – im Bild nicht zu unterscheiden */
+         const ml = running && (S.cam === 2 || S.cam === 3); if (m.matteLo !== ml) { m.matteLo = ml; setLod(m, w, true); }
+@@ -12695,8 +12755,10 @@ function updateMeshes(dt) {
+         { const W0 = m.tp.M.W[0]; if (m.wrl.geometry !== W0.RL[m.comp]) { m.wrl.geometry = W0.RL[m.comp]; m.wrr.geometry = W0.RR[m.comp]; } } }   /* eigenes Auto: Hinterräder immer in voller Detailstufe – in den Außenansichten sieht man sie groß im Bild */
+       else { const hd = window.__carHide || CAR_HIDE, vis = d2 < (m.g.visible ? hd + 25 : hd) ** 2; if (m.g.visible !== vis) { m.g.visible = vis; EVT.car++; }
+         if (vis) { lodStep(m, d2 < b0 * b0 ? 0 : d2 < b1 * b1 ? 1 : 2, dt);
+-          if (m.far && m.tp.far3) { const f3 = window.__noFar3 ? m.tp.far : d2 > (m.far.geometry === m.tp.far3 ? CAR_FAR3 - 5 : CAR_FAR3 + 5) ** 2 ? m.tp.far3 : m.tp.far; if (m.far.geometry !== f3) { m.far.geometry = f3; EVT.car++; } } } }  /* volle Modellstufe (50.000 Dreiecke) nur für den Spieler und Autos unter 13 m */   /* Detailstufen früher: weniger Dreiecke bei vollem Starterfeld */ }
++          if (m.far && m.tp.far3) { const f3 = window.__noFar3 ? m.tp.far : d2 > (m.far.geometry === m.tp.far3 ? CAR_FAR3 - 5 : CAR_FAR3 + 5) ** 2 ? m.tp.far3 : m.tp.far; if (m.far.geometry !== f3) { m.far.geometry = f3; EVT.car++; } } }
++        if (m.rl.visible && !window.__oldRl) { m.rl.visible = false; if (vis) rlAdd(m); }   /* v3.10: Regenlichter der Gegner gesammelt in einem Aufruf (siehe RLI) */ }  /* volle Modellstufe (50.000 Dreiecke) nur für den Spieler und Autos unter 13 m */   /* Detailstufen früher: weniger Dreiecke bei vollem Starterfeld */ }
+   }
++  rlFlush();   /* v3.10: Regenlicht-Instanzen dieses Bildes übernehmen */
+ }
+ 
+ /* ======================= Cockpit-Lenkrad ======================= */
+@@ -12890,7 +12952,7 @@ function f1CarWheel(m) {
+   const F = m.f1Fahrer, MD = m.tp.M, w = new THREE.Group(); w.rotation.order = 'XYZ';
+   SWX.mats ||= new Map();
+   SW.g.children.slice(0, 2).forEach(o => { let mt = SWX.mats.get(o.material); if (!mt) { mt = o.material.clone(); mt.transparent = false; mt.depthWrite = true; SWX.mats.set(o.material, mt); }
+-    const c = new THREE.Mesh(o.geometry, mt); c.castShadow = true; w.add(c); });
++    const c = new THREE.Mesh(o.geometry, mt); c.castShadow = !!window.__drvSh; w.add(c); });   /* v3.10: kein Schattenwurf (liegt im Cockpit, siehe f1Driver) */
+   w.position.set(...(MD.swPos || [0, 0.605, 0.98])); w.scale.setScalar(MD.swS || 1); w.rotation.set(0.45, Math.PI, 0);
+   m.g.add(w); m.detail.push(w); w.visible = !m.far || !m.far.visible; F.sw = w; return w;
+ }
+@@ -13060,7 +13122,7 @@ function updateCamera(dt) {
+     if (pl.mesh.tp && pl.mesh.halo) { const m = pl.mesh, tp = m.tp, gh = S.cam === 2;   // Cockpit (Test): Halo bleibt sichtbar, aber als „Geister-Halo“ – halbtransparent, auf Blickhöhe fast durchsichtig, nach oben und unten zunehmend deckend
+       if (gh !== !!m.haloGh) { m.haloGh = gh;
+         if (gh) { tp.haloGhost ||= haloGhostMat(tp.haloMat); if (!m.haloPre) { m.haloPre = new THREE.Mesh(tp.haloCk || tp.halo, HALO_PRE); m.haloPre.renderOrder = 998; m.haloPre.frustumCulled = false; m.g.add(m.haloPre); } m.halo.geometry = tp.haloCk || tp.halo; m.halo.material = tp.haloGhost; m.halo.renderOrder = 999; m.halo.castShadow = false; }
+-        else { m.halo.geometry = haloFlatOn ? tp.haloFlat : tp.halo; m.halo.material = haloFlatOn ? tp.haloMat : tp.glossMat; m.halo.renderOrder = 0; m.halo.castShadow = true; }
++        else { m.halo.geometry = haloFlatOn ? tp.haloFlat : tp.halo; m.halo.material = haloFlatOn ? tp.haloMat : tp.glossMat; m.halo.renderOrder = 0; m.halo.castShadow = m.shpOwn !== false;   /* v3.10: mit Schattenfigur am eigenen Auto (__ownShp) wirft das Halo nicht selbst */ }
+         if (m.haloPre) m.haloPre.visible = gh; } }
+     if (pl.mesh.tp || pl.mesh.hist) pl.mesh.helm.position.set(0, S.cam === 3 ? -0.03 : 0, S.cam === 3 ? 0.06 : 0);   // TV-Kamera: Helm leicht nach vorn/unten versetzt – bleibt sichtbar, ohne an der Kamera anzuschneiden
+     if (pl.mesh.f1Fahrer) { const F = pl.mesh.f1Fahrer; F.mesh.position.copy(F.off).add(pl.mesh.helm.position); F.cut = S.cam === 2; F.mesh.updateMatrixWorld(); if (F.sw) F.sw.visible = S.cam < 2 && !(pl.mesh.far && pl.mesh.far.visible); }   // Helm-/TV-Kamera: Cockpit-Lenkrad SW statt der Außen-Kopie   // Fahrer bewegt sich mit dem Helm (TV-Kamera); Helmkamera: nur Unterarme und Hände

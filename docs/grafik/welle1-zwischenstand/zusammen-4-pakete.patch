@@ -1,0 +1,643 @@
+diff --git a/index.html b/index.html
+index 7e616c1..bdb787a 100644
+--- a/index.html
++++ b/index.html
+@@ -2523,17 +2523,25 @@ const FinishShader = {
+         uv += drp.xy * vec2(1.0 / uAspect, 1.0); drp.z = min(drp.z, 1.0); }
+       vec2 c = uv - 0.5; float r = length(c);
+       float top = smoothstep(0.9, 1.5, sp); float amt = (sp * 0.085 + top * top * 0.07) * smoothstep(0.12, 0.7, r) * mix(0.2 + top * 0.15, 1.0, smoothstep(0.42, 0.75, uv.y)) + uBoost * 0.075 * smoothstep(0.08, 0.6, r);   // nahe Höchstgeschwindigkeit und bei Boost deutlich mehr Radialunschärfe   // Fahrbahn, Linien und Curbs (untere Bildhälfte) bleiben scharf
++      float bw = smoothstep(0.0004, 0.006, amt * r);   // weicher Übergang scharf -> verwischt (vorher harte Schwelle: runde Kante, v. a. bei Boost)
++      // v3.10: Wo die Radialunschärfe voll greift (bw == 1.0, also amt * r >= 0.006: ab ~210 km/h die oberen Bildecken, bei Höchsttempo der obere Bildrand, mit Boost fast das ganze Bild), ersetzt
++      // mix(…, 1.0) unten das geschärfte Bild vollständig, und der Farbsaum hat dort das Gewicht 0. Beides wird dort nicht mehr gerechnet: 4 + 2 von 16 Abtastungen je Pixel.
++      // Bewusst die exakte Grenze 1.0 und nicht „fast 1“ – so bleibt das Bild Pixel für Pixel gleich (nachgemessen). Testschalter window.__oldFin = true: alter Weg (FIN_ALT).
++      #ifdef FIN_ALT
++        bool nv = true;
++      #else
++        bool nv = bw < 1.0;
++      #endif
+       vec3 col = texture2D(tDiffuse, uv).rgb;
+-      if (uSharp > 0.01) {   // Nachschärfen (gleicht die niedrigere Renderauflösung aus), begrenzt gegen helle Säume
++      if (uSharp > 0.01 && nv) {   // Nachschärfen (gleicht die niedrigere Renderauflösung aus), begrenzt gegen helle Säume
+         vec3 nb = texture2D(tDiffuse, uv + vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, uv - vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, uv + vec2(0.0, uTexel.y)).rgb + texture2D(tDiffuse, uv - vec2(0.0, uTexel.y)).rgb;
+         col += clamp((col - nb * 0.25) * uSharp, -col * 0.3, col * 0.3);
+       }
+-      float bw = smoothstep(0.0004, 0.006, amt * r);   // weicher Übergang scharf -> verwischt (vorher harte Schwelle: runde Kante, v. a. bei Boost)
+       if (bw > 0.0) { float j = hash12(gl_FragCoord.xy + fract(uTime) * 61.0); vec3 acc = vec3(0.0); float tot = 0.0;   // Radialunschärfe mit zufälligem Versatz je Pixel: weich statt Doppelbilder
+         for (int i = 0; i < 8; i++) { float t = (float(i) + j) / 8.0, w = 1.0 - t * 0.5; acc += texture2D(tDiffuse, uv - c * amt * t).rgb * w; tot += w; } col = mix(col, acc / tot, bw); }
+       // chromatische Aberration am Bildrand (stärker bei Tempo)
+       float ca = (0.0004 + sp * 0.0018 + uBoost * 0.002) * smoothstep(0.35, 0.75, r);   // nur ganz am Rand, damit Curbs und Linien nicht farbig verschmieren
+-      if (ca > 0.00005) { float cm = 0.85 * (1.0 - bw); col.r = mix(col.r, texture2D(tDiffuse, uv + c * ca).r, cm); col.b = mix(col.b, texture2D(tDiffuse, uv - c * ca).b, cm); }   // nicht im verwischten Bereich: dort kämen Rot und Blau scharf, Grün verwischt (rosa/grüne Flecken an Bäumen und Banden bei Höchsttempo, v2.97 behoben)
++      if (ca > 0.00005 && nv) { float cm = 0.85 * (1.0 - bw); col.r = mix(col.r, texture2D(tDiffuse, uv + c * ca).r, cm); col.b = mix(col.b, texture2D(tDiffuse, uv - c * ca).b, cm); }   // nicht im verwischten Bereich: dort kämen Rot und Blau scharf, Grün verwischt (rosa/grüne Flecken an Bäumen und Banden bei Höchsttempo, v2.97 behoben)
+       if (uEra > 0.5) {
+         if (uEra < 1.5 || uEra > 4.5) { vec2 o = vec2(0.0005, 0.0008);   // Film (Farbe 1970 und Schwarz-Weiß 1967): nur ein Hauch weicher (v2.69: vorher viel zu unscharf)
+           vec3 b = texture2D(tDiffuse, uv + o).rgb + texture2D(tDiffuse, uv - o).rgb + texture2D(tDiffuse, uv + vec2(o.x, -o.y)).rgb + texture2D(tDiffuse, uv - vec2(o.x, -o.y)).rgb; col = mix(col, b * 0.25, 0.3); }
+@@ -2734,8 +2742,22 @@ function carPass(cam, part) {
+   finally { gl.depthRange(0, 1); for (const o of _hid) o.visible = true; _hid.length = 0; renderer.setTransparentSort(null); scene.matrixWorldAutoUpdate = mu;
+     cam.layers.mask = mask; scene.background = bg; renderer.shadowMap.autoUpdate = sa; renderer.autoClear = ac; }
+ }
++// Leistung (v3.10): Three.js löst ein MSAA-Ziel nach JEDEM render() auf (blitFramebuffer über das ganze Bild, Farbe und Tiefe – WebGLRenderer.js: updateMultisampleRenderTarget
++// am Ende von render()). In Helm-/TV-Kamera sind das drei Aufrufe ins selbe Ziel (Auto, Welt, durchsichtige Autoteile – gemessen in Monza: immer alle drei), also drei
++// Auflösungen je Bild, von denen nur die letzte gebraucht wird: die aufgelöste Textur liest erst die Nachbearbeitung (die Pfützen-Spiegelung liest den ANDEREN Puffer). Auf
++// Handy-Grafikkarten heißt jede Zwischen-Auflösung zusätzlich: alle Abtastwerte in den Speicher schreiben und für den nächsten Durchgang wieder laden.
++// resHold() hält die Auflösung zurück: Three.js prüft dafür nur renderTarget.samples > 0 – der Wert steht während des Durchgangs auf 0. Das Ziel ist da schon gebunden;
++// bindet Three.js es mittendrin neu (nach der Schattenkarte), bekommt es für diesen Moment den echten Wert (resSet), sonst nähme es den falschen Puffer.
++// Gemessen (Monza, Helm und TV): 3 -> 1 Auflösung je Bild, Bild unverändert. Hängt an three r160 (fest eingebunden). Testschalter window.__oldRes = true: alter Weg.
++const _rh = { rt: null, ns: 0, set: null };
++function resSet(t, a, b) { const q = _rh; q.rt.samples = q.ns; q.set.call(renderer, t, a, b); if (t === q.rt) t.samples = 0; }
++function resHold() { const rt = renderer.getRenderTarget(); if (!rt || !(rt.samples > 0) || _rh.rt || window.__oldRes) return false;
++  _rh.rt = rt; _rh.ns = rt.samples; _rh.set = renderer.setRenderTarget; renderer.setRenderTarget = resSet; rt.samples = 0; return true; }
++function resFree() { const q = _rh; q.rt.samples = q.ns; renderer.setRenderTarget = q.set; q.rt = q.set = null; }
+ // world(): zeichnet die Welt ins schon gelöschte Ziel (ohne selbst zu löschen)
+-function carFirst(cam, world) { const gl = renderer.getContext(); carPass(cam, 1); gl.depthRange(CAR_DR, 1); try { withWorldNear(world, cam); } finally { gl.depthRange(0, 1); } carPass(cam, 2); }
++function carFirst(cam, world) { const gl = renderer.getContext(); let h = resHold(); try { carPass(cam, 1); } finally { if (h) resFree(); }
++  gl.depthRange(CAR_DR, 1); h = _seeN > 0 && resHold();   /* die Welt nur dann nicht auflösen, wenn carPass(2) gleich wirklich zeichnet (und damit auflöst) – dieselbe Bedingung wie dort */
++  try { withWorldNear(world, cam); } finally { gl.depthRange(0, 1); if (h) resFree(); } carPass(cam, 2); }
+ // QC-Bot: eine beliebige Kamera so zeichnen wie das Spiel (Cockpit-Nahgrenze -> zwei Durchgänge) in das gerade gesetzte Ziel
+ function renderLikeGame(cam) { if (!(cam.near < 0.2 && pl && pl.mesh && pl.mesh.g)) return renderer.render(scene, cam);
+   if (window.__oldCar) { withWorldNear(() => renderer.render(scene, cam), cam); drawOwnCar(cam); return; }
+@@ -2743,6 +2765,7 @@ function renderLikeGame(cam) { if (!(cam.near < 0.2 && pl && pl.mesh && pl.mesh.
+   try { carFirst(cam, () => renderer.render(scene, cam)); } finally { renderer.autoClear = ac; } }
+ class SplitRenderPass extends RenderPass {
+   render(r, wb, rb, dt, mask) {
++    finSync();
+     if (WX.ssr) wxFrame(wb);
+     if (!splitOn()) return super.render(r, wb, rb, dt, mask);
+     if (window.__oldCar) { withWorldNear(() => super.render(r, wb, rb, dt, mask)); r.setRenderTarget(this.renderToScreen ? null : rb); drawOwnCar(); return; }
+@@ -2752,11 +2775,20 @@ class SplitRenderPass extends RenderPass {
+ }
+ function renderPlain() { if (!splitOn()) return renderer.render(scene, camera); renderer.setRenderTarget(null); renderLikeGame(camera); }
+ let composer = null, bloomPass = null, finishPass = null, raysPass = null;
++// v3.10: Der Finish-Durchgang zeichnet auf die Leinwand; sein Puffertausch (needsSwap) bewirkt nur, dass die Szene abwechselnd in beiden Composer-Zielen landet. Das braucht
++// allein die Pfützen-Spiegelung (das jeweils andere Ziel hält Farbe + Tiefe des letzten Bildes, siehe wxFrame). Im Trockenen auf „Schön“ wird nicht mehr getauscht: die Szene
++// bleibt in renderTarget1, das zweite Ziel wird nie gebunden und belegt damit keinen Grafikspeicher (Three.js legt ein Ziel erst beim ersten Binden an) – gerechnet
++// 60 B/Pixel bei 4× MSAA = rund 55 MB bei 1280×720, 36 B/Pixel bei 2× = rund 40 MB am Handy (1562×703). „Ultra“ (der AO-Durchgang schreibt ins zweite Ziel) und Regen bleiben wie bisher.
++// finSync() läuft je Bild vor der Szene und wendet zwei Testschalter an: window.__oldSwap = true (immer tauschen, wie bis v3.09), window.__oldFin = true (Finish-Shader alt).
++function finSync() { const f = finishPass; if (!f) return; f.needsSwap = f.swap0 || !!window.__oldSwap;
++  const d = f.material.defines, alt = !!window.__oldFin; if (alt !== (d.FIN_ALT !== undefined)) { if (alt) d.FIN_ALT = ''; else delete d.FIN_ALT; f.material.needsUpdate = true; } }
+ function buildComposer() {
+-  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); composer = null; }
++  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose();
++    if (bloomPass) for (const t of bloomPass.down.concat(bloomPass.up)) t.dispose(); if (raysPass) { raysPass.rt.dispose(); raysPass.vis.dispose(); }   /* v3.10: auch die Ziele von Leuchten und Lichtstrahlen freigeben – bisher blieben bei jedem Neuaufbau (Wetterwechsel, Grafikstufe) 10 Texturen stehen */
++    composer = null; }
+   if (S.gfx === 'low') return;
+   const ultra = S.gfx === 'ultra';
+-  const rt = new THREE.WebGLRenderTarget(Math.max(1, innerWidth), Math.max(1, innerHeight), { type: THREE.HalfFloatType, samples: ultra || !isTouch ? 4 : 2 });
++  const rt = new THREE.WebGLRenderTarget(Math.max(1, innerWidth), Math.max(1, innerHeight), { type: THREE.HalfFloatType, samples: window.__noMsaa ? 0 : ultra || !isTouch ? 4 : 2 });   /* __noMsaa: nur für den Lasttest (Schritt „ohne Kantenglättung“) */
+   WX.ssr = wxSSRWanted(); WX.nf.w = 0; WX.w = 0;
+   if (WX.ssr) rt.depthTexture = new THREE.DepthTexture(rt.width, rt.height);   /* Regen: die Pfützen-Spiegelung liest die Tiefe des letzten Bildes (Three.js löst die Tiefe ohnehin mit auf – hier landet sie in einer Textur statt in einem Puffer) */
+   composer = new EffectComposer(renderer, rt);
+@@ -2772,6 +2804,7 @@ function buildComposer() {
+   composer.addPass(bloomPass);
+   raysPass = new SunRaysPass(0.25); composer.addPass(raysPass);
+   finishPass = new ShaderPass(FinishShader); composer.addPass(finishPass);
++  finishPass.swap0 = WX.ssr || ultra; composer.swapBuffers();   /* v3.10 (siehe finSync): ohne Tausch bleibt die Szene im Lese-Puffer – das soll renderTarget1 sein, das precompile() ohnehin bindet (der Composer beginnt mit renderTarget2) */
+   applyLook();
+ }
+ function applyLook() {
+@@ -3195,7 +3228,7 @@ const skyScene = new THREE.Scene(); scene.remove(sky, skyPB); skyScene.add(skyPB
+ // Himmel wird einmal je Strecke in zwei Cubemaps gebacken: Grundhimmel (Streuung, Sonne, Dunst) und Wolkenebene (vormultipliziert, mit Deckkraft).
+ // Im Bild zeichnet ein Würfel um die Kamera beide – NACH der Szene mit Tiefentest, d. h. nur dort, wo wirklich Himmel zu sehen ist.
+ // Die Wolken drehen sich gleichmäßig um den Zenit (statt alle 3 s eine Würfelseite neu zu rendern: das ruckelte und kostete Zeit).
+-const SKYRES = isTouch ? 768 : 1024, cubeOpt = t => ({ type: t, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
++const SKYRES = isTouch ? 768 : 1024, cubeOpt = t => ({ type: t, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });   // v3.10: ohne Tiefenpuffer – der Himmel schreibt keine Tiefe (depthWrite: false) und liegt immer vor der Fernebene der Würfelkamera; three.js legte sonst je Würfelseite einen eigenen an (12 × 1024² × 4 Byte = 48 MB, Handy 12 × 768² = 27 MB, gerechnet)
+ const SKYC = { rt: new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)), cl: new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)), rot: 0 };
+ SKYC.cam = new THREE.CubeCamera(1, 6000, SKYC.rt); SKYC.clCam = new THREE.CubeCamera(1, 6000, SKYC.cl); skyScene.add(SKYC.cam, SKYC.clCam);
+ const skyBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({
+@@ -3486,10 +3519,10 @@ TEX.asphalt = canvasTex(512, 512, (g, w, h) => { grain(g, w, h, [62, 64, 68], 22
+ const ASPH = {};
+ // eigener Foto-Asphalt je Strecke (Poly Haven, CC0) – wird erst beim Bau der Strecke nachgeladen, bis dahin der Standardbelag
+ const ROADTEX = { monza: 'asphalt_track', sil: 'asphalt_pit_lane', spa: 'worn_asphalt', rbr: 'asphalt_05', yas: 'clean_asphalt', mel: 'asphalt_01', nos: 'road_damaged_clean', vegas: 'asphalt_07', sgp: 'asphalt_03', mtl: 'asphalt_06', mc: 'asphalt_floor' }, ASPH_T = {}, ROADP = {};
+-function roadPhoto(id) { return ROADP[id] || (ROADP[id] = Promise.all(['diff', 'nor_gl'].map(m => new THREE.TextureLoader().loadAsync(`textures/${id}_${m}_1k.jpg`))).then(([d, n]) => {
++function roadPhoto(id) { if (ROADP[id]) return ROADP[id]; const p = ROADP[id] = Promise.all(['diff', 'nor_gl'].map(m => new THREE.TextureLoader().loadAsync(`textures/${id}_${m}_1k.jpg`))).then(([d, n]) => {   /* v3.10: p.tex = fertiges Texturpaar, damit buildTrack es beim Streckenwechsel sofort freigeben kann */
+   for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace;
+   const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(d.image, 0, 0, 16, 16); const px = g.getImageData(0, 0, 16, 16).data, avg = [0, 0, 0]; for (let i = 0; i < px.length; i += 4) for (let j = 0; j < 3; j++) avg[j] += px[i + j] / 256;
+-  return { d: flatTex(d), n: flatTex(n), avg }; }).catch(() => { delete ROADP[id]; return null; })); }   // Laden fehlgeschlagen (offline): beim nächsten Streckenbau erneut versuchen
++  return (p.tex = { d: flatTex(d), n: flatTex(n), avg }); }).catch(() => { if (ROADP[id] === p) delete ROADP[id]; return null; }); return p; }   // Laden fehlgeschlagen (offline): beim nächsten Streckenbau erneut versuchen
+ function asphaltFor(th) {
+   const k = th.asph || 'std'; if (ASPH[k]) return ASPH[k];
+   const O = { std: { b: 46, c: 26, t: [0, 1, 4], sp: 9000, pa: 18, cr: 0, rep: 0 }, monza: { b: 44, c: 24, t: [0, 1, 3], sp: 9000, pa: 22, cr: 0, rep: 0 },
+@@ -4535,6 +4568,22 @@ function updateLine(dt) {
+   M.instanceColor.needsUpdate = true; M.instanceMatrix.needsUpdate = true; RLINE.out.instanceMatrix.needsUpdate = true; RLINE.out.instanceColor.needsUpdate = true;
+ }
+ const RLMAT = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 0.35, 0.15), toneMapped: true });
++// Regenlichter der Gegner als EIN Instanz-Netz (v3.10): Jedes Auto hatte ein eigenes Netz – im Regen blinken alle gleichzeitig (4 Hz), an der Startaufstellung waren
++// das bis zu 20 Zeichenaufrufe in jedem zweiten Blinktakt. Jetzt schreibt updateMeshes die Lage jedes leuchtenden Regenlichts in eine Instanzliste (ein Aufruf,
++// gleiches Material, gleiche Würfel – deckend, das Bild bleibt gleich). Die Lagen sind auf das eigene Auto bezogen (I.ax/I.az), damit die einfache Genauigkeit der
++// Grafikkarte auch bei Streckenkoordinaten im Kilometerbereich für Bruchteile eines Millimeters reicht. Leuchtet keins, wird nichts gezeichnet und nichts hochgeladen.
++// Das eigene Auto (eigener Durchgang in Helm/TV), Klassiker und Roadster behalten ihr Netz. Das Netz hängt von Anfang an (unsichtbar) in der Szene, damit precompile()
++// seinen Shader beim Laden übersetzt und nicht beim ersten Blinken. Eine Hüllkugel um die leuchtenden Lichter hält die Sichtfeld-Prüfung am Leben: Leuchten nur
++// Autos hinter der Kamera (im Trockenen häufig – die Lichter blinken dort nur beim Lupfen und Bremsen), kostet das Netz wie bisher keinen Aufruf.
++// Testschalter window.__oldRl = true: alter Weg.
++const RLI_MAX = 64, RLI = { im: new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), RLMAT.clone(), RLI_MAX), n: 0, ax: 0, az: 0, v: new THREE.Vector3(), s: new THREE.Vector3(), m: new THREE.Matrix4(), b: new THREE.Box3() };
++RLI.im.count = 0; RLI.im.visible = false; RLI.im.boundingSphere = new THREE.Sphere(); scene.add(RLI.im);
++function rlAdd(m) {
++  const I = RLI; if (I.n >= RLI_MAX) { m.rl.visible = true; return; }
++  if (!I.n) { I.ax = pl ? pl.x : 0; I.az = pl ? pl.z : 0; I.b.makeEmpty(); }
++  const g = m.g, p = m.rl.geometry.parameters; g.updateMatrix(); I.v.copy(m.rl.position).applyMatrix4(g.matrix);
++  I.m.copy(g.matrix).scale(I.s.set(p.width, p.height, p.depth)).setPosition(I.v.x - I.ax, I.v.y, I.v.z - I.az); I.im.setMatrixAt(I.n++, I.m); I.b.expandByPoint(I.v.set(I.v.x - I.ax, I.v.y, I.v.z - I.az)); }
++function rlFlush() { const I = RLI, im = I.im; if (!I.n && !im.visible) return; im.count = I.n; im.visible = I.n > 0; if (I.n) { im.position.set(I.ax, 0, I.az); im.instanceMatrix.needsUpdate = true; I.b.getBoundingSphere(im.boundingSphere).radius += 0.2; } I.n = 0; }
+ const shadowGeo = new THREE.PlaneGeometry(2.4, 6).rotateX(-Math.PI / 2);
+ const shadowMat = new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .28, depthWrite: false });
+ const HELMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .25, metalness: .3 });
+@@ -4845,6 +4894,23 @@ function roadStickers() {
+ }
+ let RDS = null;
+ const ROAD_DROP = 0.032;   // Tieferlegung der Karosserie in Metern (Modellmaß)
++// Roadster erst bauen, wenn er gebraucht wird (v3.10): Er gehört nur zum Team RONE Racing, das allein der Spieler fahren kann und das erst über
++// Einstellungen → „Team RONE Racing freischalten“ (S.rone, Standard aus) im Menü erscheint. Trotzdem wurde er bei JEDEM Start zweimal gebaut (Fahrerfeld und
++// Vorbereiten hinter dem Ladebildschirm): roadcar.bin zerlegen (95.821 Dreiecke), 2048²-Lackleinwand mit 140.000 Zeichenbefehlen, gut ein Dutzend Materialien samt Shadern.
++// Solange das Team gesperrt ist und der Spieler den Roadster nicht fährt, steht im Fahrerfeld nur eine leere Hülle (roadStub). Sobald der Fahrer gewählt wird
++// (byCode mit dem gewählten Fahrer – immer vor dem Aufstellen und Vorwärmen), entsteht das echte Auto an Ort und Stelle; die Dateien sind schon geladen, es gibt
++// also kein Warten und kein halb fertiges Auto. Ist das Team freigeschaltet (oder läuft eine Meisterschaft/Karriere mit ihm), bleibt alles wie bisher: gebaut und
++// vorbereitet wird hinter dem Ladebildschirm. Testschalter window.__roadEager = true (vor dem Bau gesetzt): immer sofort bauen.
++let ROAD_EAGER = false; try { ROAD_EAGER = /"NEM"/.test((localStorage.getItem('f1champ') || '') + (localStorage.getItem('f1career') || '')); } catch (e) {}
++const roadLazy = d => !S.rone && !ROAD_EAGER && !window.__roadEager && d.code !== S.driver;
++function roadStub(d, T) {
++  const g = new THREE.Group(); g.rotation.order = 'YXZ';
++  const fl = new THREE.Group(), fr = new THREE.Group(), rr = new THREE.Group(), wfl = new THREE.Group(), wfr = new THREE.Group(), helm = new THREE.Group(), rl = new THREE.Group(); fl.add(wfl); fr.add(wfr);
++  const label = carLabel(d, T); g.add(fl, fr, rr, helm, rl, label); g.visible = false; scene.add(g);
++  return { g, fl, fr, wfl, wfr, rr, label, helm, rl, roadStub: true };
++}
++function roadFill(c) { const o = c.mesh; scene.remove(o.g); if (o.label.material.map) o.label.material.map.dispose(); c.mesh = makeCar(c); c.hb = hitboxOf(c.mesh); c.mesh.g.visible = o.g.visible;
++  if (ALL.some(x => x.mesh.body?.material?.userData?.bk)) c.mesh.g.traverse(q => { if (q.material) [].concat(q.material).forEach(bakeMat); }); }   /* steht schon eine Strecke: gebackene Schatten wie beim Streckenbau (bakeShadows nimmt sonst nur Autos mit, die es dann schon gibt) */
+ function makeRoadster(d, T) {
+   if (!RDS) { RDS = loadRoadCar(ROADBIN); RDS.mats = roadMats(roadPaint()); RDS.plates = roadPlates(RDS);
+     RDS.wheelG = RDS.parts.filter(p => p.w >= 0 && p.w < 4).map(p => { const c = RDS.wc[p.w], g2 = p.g.clone(); g2.translate(-c[0], -c[1], -c[2]); return { w: p.w, m: p.m, g: g2, c }; }); }
+@@ -5648,6 +5714,33 @@ function kartLod(m, far) {
+   if (!m.kl) { m.kl = []; m.klOn = false; m.g.traverse(o => { if (!o.isMesh || o.isSprite || Array.isArray(o.material)) return; const g = o.geometry, nt = (g.index ? g.index.count : g.attributes.position.count) / 3; if (nt < 600) return;
+     let lo = _kLo.get(g); if (lo === undefined) { lo = kartLoGeo(g, Math.max(160, Math.round(nt * 0.12))); _kLo.set(g, lo); } if (lo) m.kl.push([o, g, lo]); }); }
+   if (far === m.klOn) return; m.klOn = far; for (const [o, hi, lo] of m.kl) o.geometry = far ? lo : hi; EVT.car++; }
++// Schattenfigur für Karts (v3.10): Ein Gegner-Kart in der Fernstufe warf seinen Schatten mit 7 Einzelteilen (Karosserie, Fahrer, Helm, vier Räder) – Genk: 48–72 Aufrufe
++// nur für die Schattenkarte. Die Figur fasst genau diese Teile (dieselbe vereinfachte Geometrie, die das Kart in der Fernstufe ohnehin zeigt) zu ZWEI Netzen auf der
++// Schattenebene SHP_L zusammen: beidseitige Teile und der Helm (einseitig) getrennt, weil der Schattendurchgang je Seiteneinstellung andere Flächen zeichnet –
++// Karts EMPFANGEN Schatten, die Tiefe in der Schattenkarte muss also dieselbe bleiben (sonst Selbstschatten-Flecken). Die Figur trägt das Material des ersten Teils
++// (nur Seite/Textur zählen für das Tiefenmaterial): kein neuer Shader. Die Räder stehen in der Figur gerade; das Lenkrad (dreht sich, ab 25 m ohnehin ausgeblendet)
++// wirft weiter selbst. Schalter window.__kartShp: 0 = alter Weg, 1 = nur Karts in der Fernstufe (ab KART_FAR), 2 = alle Gegner (nahe Karts bekommen dann den Schatten
++// der vereinfachten Figur auf die volle Geometrie – Flecken möglich, nur zum Vergleich). Standard: KART_SHP.
++const KART_SHP = 0, _kShp = new Map(), _kM4 = new THREE.Matrix4();
++function kartShpGeo(parts) {   /* parts: [Geometrie, Lage im Kart] – nur Positionen, ein Index */
++  let nv = 0, ni = 0; for (const [g] of parts) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
++  const P = new Float32Array(nv * 3), I = new Uint32Array(ni), v = new THREE.Vector3(); let pv = 0, pi = 0;
++  for (const [g, M] of parts) { const A = g.attributes.position, ix = g.index, base = pv;
++    for (let i = 0; i < A.count; i++, pv++) { v.fromBufferAttribute(A, i).applyMatrix4(M); P[pv * 3] = v.x; P[pv * 3 + 1] = v.y; P[pv * 3 + 2] = v.z; }
++    if (ix) for (let i = 0; i < ix.count; i++) I[pi++] = base + ix.getX(i); else for (let i = 0; i < A.count; i++) I[pi++] = base + i; }
++  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setIndex(new THREE.BufferAttribute(I, 1)); out.computeBoundingSphere(); return out; }
++function kartShp(m, on) {
++  if (!m.ks) { if (!on || !m.kl) return;
++    const lo = new Map(m.kl.map(([o, , l]) => [o, l])), dyn = [m.fl, m.fr, m.wfl, m.wfr, m.rr], rot = dyn.map(o => o.rotation.clone()), by = new Map(); m.ksReal = [];
++    for (const o of dyn) o.rotation.set(0, 0, 0); m.g.updateMatrixWorld(true); _kM4.copy(m.g.matrixWorld).invert();   /* Räder in Grundstellung (ohne Lenkeinschlag und Drehung) */
++    m.g.traverse(o => { if (!o.isMesh || !o.castShadow || Array.isArray(o.material) || o.userData.shpOnly) return; for (let p = o.parent; p; p = p.parent) if (p === m.sw) return;
++      const k = o.material.shadowSide ?? o.material.side; let b = by.get(k); if (!b) by.set(k, b = { mat: o.material, parts: [], key: '' + k });
++      const M = new THREE.Matrix4().multiplyMatrices(_kM4, o.matrixWorld), g = lo.get(o) || o.geometry; b.parts.push([g, M]); b.key += '|' + g.uuid + ':' + M.elements.map(e => e.toFixed(4)).join(','); m.ksReal.push(o); });
++    dyn.forEach((o, i) => o.rotation.copy(rot[i])); m.g.updateMatrixWorld(true);
++    m.ks = [...by.values()].map(b => { let g = _kShp.get(b.key); if (!g) _kShp.set(b.key, g = kartShpGeo(b.parts));   /* alle Karts einer Klasse teilen sich die Figur */
++      const f = new THREE.Mesh(g, b.mat); f.layers.set(SHP_L); f.castShadow = true; f.visible = false; f.userData.shpOnly = f.userData.noHit = true; m.g.add(f); return f; }); m.ksOn = false; }
++  if (m.ksOn === on) return; m.ksOn = on; for (const f of m.ks) f.visible = on; for (const o of m.ksReal) o.castShadow = !on; }
++function kartShpTick(m, c) { const k = window.__kartShp ?? KART_SHP; kartShp(m, c !== pl && (k === 2 || (k === 1 && !!m.klOn))); }
+ function makeKart(d, T) {
+   const K = KART, tk = d.team, g = new THREE.Group(); g.rotation.order = 'YXZ'; kartTex();
+   const mat = kartNumMat(kartMat(tk, T), d.num), mm = (n, mt) => { const m = new THREE.Mesh(K.parts[n], mt); m.castShadow = true; m.receiveShadow = true; return m; };
+@@ -5805,7 +5898,7 @@ function f1Wheel(MD) { const s = MD.swS || 1; return { C: new THREE.Vector3(...(
+ function f1Driver(d, T, MD, g) {
+   const K = F1FAHRER, D = suitDesign(d, T), key = 'F1S_' + (d.liv || d.team);
+   K.fist ||= f1Fist(K);
+-  const mesh = new THREE.Mesh(K.geo, kartFahrerMat(key, col(D.base), col(D.acc), { sec: col(D.sec), style: D.style, glove: col(D.glove) })); mesh.castShadow = true;
++  const mesh = new THREE.Mesh(K.geo, kartFahrerMat(key, col(D.base), col(D.acc), { sec: col(D.sec), style: D.style, glove: col(D.glove) })); mesh.castShadow = !!window.__drvSh;   /* v3.10: Fahrermodell (13.939 Dreiecke) wirft keinen Schatten mehr – es sitzt im Umriss von Karosserie, Halo und Helm (Schattenkarte Monza: -1 Aufruf je Bild, mit Lenkradkopie -3 / -24 Tsd. Dreiecke in der Verfolgerkamera; Bild unverändert). Testschalter window.__drvSh = true: alter Weg */
+   const off = new THREE.Vector3(0, MD.helm[0] + 0.005, MD.helm[1]).sub(new THREE.Vector3(...K.helm));   // F2: Helm sitzt etwas anders als im F1, an dem das Modell gebaut ist
+   mesh.position.copy(off); g.add(mesh);
+   const U = mesh.material.userData.U, W = f1Wheel(MD), bones = Array.from({ length: 7 }, () => new THREE.Matrix4()), Cl = new THREE.Vector3(), st = { mesh, off, spin: 0, cut: false, bones };
+@@ -5816,7 +5909,7 @@ function f1Driver(d, T, MD, g) {
+   return st;
+ }
+ function makeCar0(d) {
+-  const T = TEAMS[d.team]; if (T.kind === 'kart' && KART) return makeKart(d, T); if (T.road && ROADBIN) return makeRoadster(d, T); if (T.hist) return makeHist(d, T);
++  const T = TEAMS[d.team]; if (T.kind === 'kart' && KART) return makeKart(d, T); if (T.road && ROADBIN) return roadLazy(d) ? roadStub(d, T) : makeRoadster(d, T);   /* v3.10: gesperrtes Team – nur eine Hülle (siehe roadStub) */ if (T.hist) return makeHist(d, T);
+   const tp = teamTemplate(d.liv || d.team), g = new THREE.Group(); g.rotation.order = 'YXZ';
+   if (tp.model) {
+     const MD = tp.M, L = tp.lods[0], W = MD.W[0], fw = MD.C.fw;
+@@ -5839,7 +5932,7 @@ function makeCar0(d) {
+     // Fernmodell: ab 120 m ist das ganze Auto EIN Netz mit EINEM Zeichenaufruf (statt Karosserie, Carbon, Halo, Helm, Spiegel und vier Rädern einzeln)
+     const far = new THREE.Mesh(tp.far || (tp.far = farCarGeo(tp, T)), tp.glossMat); far.visible = false; g.add(far);
+     if (!tp.far3) { try { tp.far3 = clusterGeo(bakeColors(tp.far, d.liv || d.team)); } catch (e) { console.warn('far3', e); tp.far3 = tp.far; } }   // ab CAR_FAR3: ~3.000 statt ~13.600 Dreiecke
+-    const shp = new THREE.Mesh(tp.far3, SHPMAT); shp.layers.set(SHP_L); shp.castShadow = true; g.add(shp); g.traverse(o => { if (o.isMesh && o !== shp) o.userData.cs0 = o.castShadow; });   /* Schattenfigur (siehe SHP_L) */
++    const shp = new THREE.Mesh(tp.far3, SHPMAT); shp.layers.set(SHP_L); shp.userData.shpOnly = true;   /* v3.10: der Auto-Durchgang (Helm/TV) lässt die Figur aus – nötig, sobald sie am eigenen Auto sichtbar ist (__ownShp) */ shp.castShadow = true; g.add(shp); g.traverse(o => { if (o.isMesh && o !== shp) o.userData.cs0 = o.castShadow; });   /* Schattenfigur (siehe SHP_L) */
+     const r = { g, fl, fr, wfl, wfr, rr, wrl, wrr, label, helm: hm, rl, body, matte, halo, tp, lod: 0, comp: 1, cam: MD.cam, tv: MD.tv, far, shp, detail: [body, matte, halo, hm, fl, fr, rr].concat(mir ? [mir] : []), oldDrv, mkF1: F1F ? () => f1Driver(d, T, MD, g) : null };
+     lodFadePrep(r); return r;
+   }
+@@ -5886,7 +5979,7 @@ function hitboxOf(m) {
+ // Maße des Feldes für die KI (Abstand halten, Spurwahl): größtes Fahrzeug der Klasse
+ function fieldDims() { CL = 0; CW = 0; for (const c of ALL) { if ((TEAMS[c.team].road || TEAMS[c.team].hist) && ALL.length > 1) continue; CL = Math.max(CL, c.hb.zf - c.hb.zr); CW = Math.max(CW, c.hb.hw * 2); } CARHW = CW / 2; }
+ let ALL = buildAll(); fieldDims();
+-const byCode = k => ALL.find(c => c.code === k);
++const byCode = k => { const c = ALL.find(c => c.code === k); if (c && k === S.driver && c.mesh && c.mesh.roadStub) roadFill(c);   /* v3.10: der gewählte Fahrer bekommt sein echtes Auto (Roadster-Hülle füllen) */ return c; };
+ // Serie wechseln (Kart / F2 / F1): Fahrerfeld, Teams, Fahrzeugmodelle und Leistungsfaktoren
+ function setSeries(k, quiet) {
+   if (!SERIES[k]) k = 'f1';
+@@ -6394,6 +6487,39 @@ function chunkStrips(root, segLen = 900) {
+     root.remove(ch); g.dispose();
+   }
+ }
++// v3.10: Streifen mit DEMSELBEN Material-Objekt und gleichen Schaltern zu je einem Netz zusammenfassen. Auf Strecken bis 8 km bleibt jeder deckende Streifen ungeteilt
++// (chunkStrips) und wird in jedem Bild gezeichnet – 6 Kerb-Streifen, 16 Geländebänder, je 2 Linien, Säume, Mauern, Schürzen … kosteten je einen Zeichenaufruf, obwohl sie
++// sich das Material teilen (gemessen an je 5–7 Stellen: Monza −14 bis −17, Spa −38 bis −41 Welt-Aufrufe je Bild, Bild pixelgleich). Erst ganz am Ende des Baus: Suzuka (xcClip),
++// fillGroundHoles und die Meer-Absenkung der Geländebänder (BANDS) brauchen die einzelnen Streifen. Zusammengefasst wird nur, was gleich behandelt wird: gleiche Kennzeichen
++// (userData vollständig: strip/flat/fixed/holeFill), Schatten-Schalter, renderOrder, Ebenen, gleiche Attribute (aRub der Fahrbahn, Eckpunktfarben der Kerbs) und gleiche
++// Einstufung beim Schatten-Backen (Kugelradius über/unter 1500 m, siehe bakeShadows). Die Dreiecke behalten die Reihenfolge der Streifen im Bau; das erste Netz und seine
++// Geometrie werden weiterverwendet. Durchsichtige Streifen (Zaun, Gummispur) und die Nordschleife (wird geteilt) bleiben wie sie sind. Testschalter: window.__noStripJoin = true.
++function joinStrips(root) {
++  if (window.__noStripJoin || TRK.nos || L > 8000 || window.__chunkAll) return 0;
++  const B = new Map(); let saved = 0;
++  for (const ch of root.children) {
++    if (!ch.isMesh || ch.isInstancedMesh || !ch.userData.strip || !ch.visible || ch.children.length || Array.isArray(ch.material) || ch.material.transparent) continue;
++    const g = ch.geometry; if (g.index || g.groups.length || g.drawRange.start !== 0 || g.drawRange.count !== Infinity || Object.keys(g.morphAttributes).length) continue;
++    if (ch.position.lengthSq() || ch.quaternion.x || ch.quaternion.y || ch.quaternion.z || ch.scale.x !== 1 || ch.scale.y !== 1 || ch.scale.z !== 1) continue;   /* nur Netze, die schon in Weltkoordinaten stehen */
++    let ud = ''; for (const k of Object.keys(ch.userData).sort()) { const v = ch.userData[k]; if (v !== null && (typeof v === 'object' || typeof v === 'function')) { ud = null; break; } ud += k + '=' + v + ';'; }
++    if (ud === null) continue;   /* eigene Daten oder Rückrufe am Netz: einzeln lassen */
++    const at = Object.keys(g.attributes).sort().map(k => { const A = g.attributes[k]; return A.isInterleavedBufferAttribute ? '?' : k + A.itemSize + A.array.constructor.name + (A.normalized ? 'n' : ''); }).join(','); if (at.includes('?')) continue;
++    if (!g.boundingSphere) g.computeBoundingSphere();
++    const key = [ch.material.id, ud, at, ch.receiveShadow, ch.castShadow, ch.renderOrder, ch.layers.mask, ch.frustumCulled, g.boundingSphere.radius > 1500].join('|');
++    (B.get(key) || B.set(key, []).get(key)).push(ch);
++  }
++  for (const list of B.values()) { if (list.length < 2) continue;
++    const g0 = list[0].geometry, big = g0.boundingSphere.radius > 1500, n = list.reduce((a, m) => a + m.geometry.attributes.position.count, 0), arr = {};
++    for (const k in g0.attributes) { const A0 = g0.attributes[k], a = arr[k] = new A0.array.constructor(n * A0.itemSize); let o = 0; for (const m of list) { const q = m.geometry.attributes[k]; a.set(q.array.length === q.count * q.itemSize ? q.array : q.array.subarray(0, q.count * q.itemSize), o); o += q.count * q.itemSize; } }
++    { const P = arr.position; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9, r2 = 0; for (let k = 0; k < P.length; k += 3) { x0 = Math.min(x0, P[k]); x1 = Math.max(x1, P[k]); y0 = Math.min(y0, P[k + 1]); y1 = Math.max(y1, P[k + 1]); z0 = Math.min(z0, P[k + 2]); z1 = Math.max(z1, P[k + 2]); }
++      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2; for (let k = 0; k < P.length; k += 3) r2 = Math.max(r2, (P[k] - cx) ** 2 + (P[k + 1] - cy) ** 2 + (P[k + 2] - cz) ** 2);
++      if ((Math.sqrt(r2) > 1500) !== big) continue; }   /* das gemeinsame Netz würde beim Schatten-Backen anders eingestuft als seine Teile (Grenze 1500 m): einzeln lassen */
++    for (const k in arr) { const A0 = g0.attributes[k]; g0.setAttribute(k, new THREE.BufferAttribute(arr[k], A0.itemSize, A0.normalized)); }
++    g0.boundingBox = null; g0.computeBoundingSphere();
++    for (const m of list.slice(1)) { root.remove(m); m.geometry.dispose(); saved++; }
++  }
++  return saved;
++}
+ // einzelnes, unbewegtes Netz für mergeGroups vormerken: Hülle steht an seiner Stelle (richtige Kachel, gleiche Höhenanpassung wie das Netz allein)
+ function asMerge(m) { const g = new THREE.Group(); g.position.set(m.position.x, 0, m.position.z); m.position.x = m.position.z = 0; g.add(m); g.userData.merge = true; g.userData.span = true; return g; }
+ // statische Gruppen (Tribünen, Gebäude, Brücken, Tafeln) je Material und 350-m-Kachel zu einem Mesh verschmelzen -> viel weniger Zeichenaufrufe
+@@ -6408,6 +6534,10 @@ function matSig(m) {
+     m.opacity, m.transparent, m.side, m.alphaTest, m.alphaToCoverage, m.vertexColors, m.depthWrite, m.depthTest, m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.fog, m.flatShading, m.blending, m.toneMapped, m.wireframe,
+     m.normalScale ? m.normalScale.x + ',' + m.normalScale.y : '', m.clearcoat, m.clearcoatRoughness, m.sheen, m.customProgramCacheKey ? m.customProgramCacheKey() : '', m.onBeforeCompile ? m.onBeforeCompile.toString().length : 0, JSON.stringify(m.userData)].join('|');
+ }
++// v3.10: mehrere Geometrien ohne Index hintereinander in EINE legen (nur Attribute, die alle haben) – für Kleinteile mit gemeinsamem Material (Ampelbrücke, Zinnen)
++function joinGeos(list) { const names = Object.keys(list[0].attributes).filter(k => list.every(q => q.attributes[k] && q.attributes[k].itemSize === list[0].attributes[k].itemSize)), tot = list.reduce((a, q) => a + q.attributes.position.count, 0), out = new THREE.BufferGeometry();
++  for (const k of names) { const sz = list[0].attributes[k].itemSize, arr = new Float32Array(tot * sz); let o = 0; for (const q of list) { arr.set(q.attributes[k].array, o); o += q.attributes[k].array.length; } out.setAttribute(k, new THREE.BufferAttribute(arr, sz)); }
++  list.forEach(q => q.dispose()); out.computeBoundingSphere(); return out; }
+ // Teile EINER bewegten Gruppe (Riesenrad: Speichen, Gondeln) je Material zu einem Netz verschmelzen – im Koordinatensystem der Gruppe, sie dreht sich weiter als Ganzes.
+ function mergeLocal(g) {
+   if (window.__noMerge) return; const B = new Map();
+@@ -6487,6 +6617,13 @@ function distFade(m, d0, d1) {
+ // mit dem Licht der Strecke. Ab 120 m zeigt jeder Baum die Ansicht seines eigenen Modells, die zu seiner Drehung passt, auf einer Tafel, die sich zur Kamera
+ // dreht (4 Zeichenaufrufe für den ganzen Hintergrundwald). Zwischen 120 und 170 m teilen sich 3D-Baum und Tafel die Pixel per Punktraster.
+ let TREESPR = null; const TREESPR_RT = [], TREE_VIEWS = 8;
++// v3.10: Die Kantenglättung wird nur für das eine Backen gebraucht. three.js hält zu einem Ziel mit samples: 4 dauerhaft einen 4-fach-Farbpuffer, einen 4-fach-Tiefenpuffer und einen einfachen
++// Tiefenpuffer (36 Byte je Pixel – bis v3.09 für alle vier Tafeln bis zum nächsten Streckenbau: Monza 93 MB, Spa 192 MB, gerechnet). Jetzt: EIN Backziel (TREE_MS), das je Baumart auf Größe gebracht und danach sofort wieder
++// freigegeben wird; das fertige Bild wird Texel für Texel (texelFetch, ohne Filter) in ein schlichtes Ziel ohne Kantenglättung und ohne Tiefe kopiert. Bild pixelgleich.
++// Beide Hilfsobjekte entstehen hier beim Laden und nicht beim Streckenbau: so verbraucht der Bau gleich viele Zufallszahlen wie vorher (three.js würfelt je Objekt eine Kennung) und
++// Vorher/Nachher-Bilder mit festem Zufall bleiben vergleichbar. Testschalter window.__oldImp = true (vor dem Streckenbau) = alter Weg.
++const TREE_MS = new THREE.WebGLRenderTarget(1, 1, { samples: 4, colorSpace: THREE.SRGBColorSpace }), TREE_CP = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped: false,
++  vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'precision highp sampler2D; uniform sampler2D t; void main(){ gl_FragColor = texelFetch(t, ivec2(gl_FragCoord.xy), 0); }' }));
+ // Bild eines Baums aus 8 Richtungen (je 45°) nebeneinander: die Tafel zeigt später die Ansicht, die zur Drehung des Baums passt – so deckt sie sich
+ // beim Überblenden mit dem 3D-Baum. Licht immer von der Seite (wie beim 3D-Baum aus der Ferne), dafür dreht sich der Baum statt der Kamera.
+ function treeImpostor(parts, W, H) {
+@@ -6497,16 +6634,17 @@ function treeImpostor(parts, W, H) {
+   sc.environment = scene.environment; sc.fog = null; sc.background = null;
+   const cd = new THREE.Vector2(-sd.z, sd.x); if (cd.lengthSq() < 1e-4) cd.set(1, 0); cd.normalize(); const a0 = Math.atan2(cd.x, cd.y);   // Blick quer zur Sonne
+   const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H, 0, 0.1, 300); cam.position.set(cd.x * 80, 0, cd.y * 80); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+-  const cw = 288, ch = Math.min(1024, Math.round(cw * H / W / 8) * 8 || cw), n = TREE_VIEWS;
+-  const rt = new THREE.WebGLRenderTarget(cw * n, ch, { samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace }); TREESPR_RT.push(rt);   // sRGB 8 bit: halber Speicher, keine Farbstufen
++  const cw = 288, ch = Math.min(1024, Math.round(cw * H / W / 8) * 8 || cw), n = TREE_VIEWS, old = !!window.__oldImp, fin = { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace };
++  const out = new THREE.WebGLRenderTarget(cw * n, ch, old ? { samples: 4, ...fin } : { depthBuffer: false, ...fin }), rt = old ? out : TREE_MS; TREESPR_RT.push(out); if (!old) rt.setSize(cw * n, ch);   // sRGB 8 bit: halber Speicher, keine Farbstufen   /* v3.10: out = bleibende Tafel-Textur, rt = Backziel mit Kantenglättung (siehe TREE_MS) */
+   const prev = renderer.getRenderTarget(), cc0 = renderer.getClearColor(new THREE.Color()), ca0 = renderer.getClearAlpha(), sa = renderer.shadowMap.autoUpdate, bo = BAKE.u.bakeOn.value;
+   renderer.shadowMap.autoUpdate = false; BAKE.u.bakeOn.value = 0;   // keine gebackenen Schatten vom Weltursprung aufs Bild
+   renderer.setRenderTarget(rt); renderer.setClearColor(0x2c3a22, 0); renderer.clear();   // dunkelgrüne, unsichtbare Füllfarbe: kein schwarzer Rand in den Mip-Stufen
+   rt.scissorTest = true;
+   for (let k = 0; k < n; k++) { tree.rotation.y = a0 - k * 2 * Math.PI / n; tree.updateMatrixWorld(true); rt.viewport.set(k * cw, 0, cw, ch); rt.scissor.set(k * cw, 0, cw, ch); renderer.setRenderTarget(rt); renderer.render(sc, cam); }   // Ansicht k = Kamera unter dem Winkel k·45° im Baum-Koordinatensystem
+   rt.scissorTest = false; rt.viewport.set(0, 0, cw * n, ch); rt.scissor.set(0, 0, cw * n, ch);
++  if (!old) { TREE_CP.material.uniforms.t.value = rt.texture; renderer.setRenderTarget(out); TREE_CP.render(renderer); TREE_CP.material.uniforms.t.value = null; rt.dispose(); }   // v3.10: in die bleibende Textur kopieren (Mip-Stufen erzeugt three.js danach wie bisher), Backziel samt Puffern freigeben
+   renderer.setRenderTarget(prev); renderer.setClearColor(cc0, ca0); renderer.shadowMap.autoUpdate = sa; BAKE.u.bakeOn.value = bo;
+-  return rt.texture;
++  return out.texture;
+ }
+ function treeSprites() {
+   for (const rt of TREESPR_RT.splice(0)) rt.dispose();
+@@ -6536,6 +6674,7 @@ function treeSprites() {
+     list.forEach(([M, c], k) => { M.decompose(v, q, sc); v.y += placeY(v.x, v.z); m4.compose(v, q, sc); im.setMatrixAt(k, m4); im.setColorAt(k, c); });
+     im.computeBoundingSphere(); im.castShadow = im.receiveShadow = false; im.userData = { noChunk: true, treeSpr: true }; trackGroup.add(im);
+   }
++  TREE_CP.material.dispose();   // v3.10: Kopier-Shader nur während des Backens (kein zusätzliches Programm im Rennen)
+ }
+ // Plastischer Rasen: kleine Grasbüschel (zwei gekreuzte, halb durchsichtige Flächen mit Halmen) auf ALLEN Grasflächen innerhalb der Absperrung
+ // (dicht in Fahrbahnnähe, nach außen lockerer). Je 40 m Strecke und Seite eine Instanz-Gruppe; blendet zwischen 40 und 68 m weich ein.
+@@ -6953,13 +7092,15 @@ function ropeLine(lat, LIM) {
+ }
+ // Bereich der Boxengasse (wird in buildTrack ab Mauer +0,2 m bis +11 m gebaut, s = −300 … +160): dort keine Geländebänder, Büsche o. Ä.
+ function pitZone(i, side) { if (TRK.noPit || side !== (TRK.pitOut ? -inSign : inSign)) return false; return i >= Math.round(modL(-310) / DS) || i <= Math.round(170 / DS); }
++const OWN_TEX = ['map', 'emissiveMap', 'normalMap', 'alphaMap', 'roughnessMap', 'metalnessMap', 'bumpMap', 'aoMap'], OWN_TEX0 = ['map'];   // v3.10: Textur-Plätze, die beim Streckenwechsel freigegeben werden, wenn die Textur userData.own trägt (OWN_TEX0 = Stand bis v3.09, Testschalter window.__oldDisp)
+ function buildTrack(key) { BID++;
+   const _bt0 = performance.now(); TRK = TRACKS[key]; TH = THEMES[TRK.theme]; WX.th0 = TH; WX.lamps.length = 0; WX.imps.length = 0; LOWER = ['chn', 'bhr', 'jed', 'mia', 'bcn', 'hun', 'zan', 'mad', 'baku', 'cota', 'mex', 'bra', 'qat'].includes(key) ? 1.2 : 4;   /* neue Strecken: Gelände hinter der Wand nur 1,2 m statt 4 m absenken – wo das Geländeband fehlt, schwebten sonst Bäume über einer 4-m-Senke */
+   trackGroup.traverse(o => {
+     if (o.geometry) o.geometry.dispose();
+-    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.userData.own) m.map.dispose(); m.dispose(); });
++    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { for (const k of (window.__oldDisp ? OWN_TEX0 : OWN_TEX)) { const t = m[k]; if (t && t.userData.own) t.dispose(); } m.dispose(); });   /* v3.10: alle eigenen Texturen der Strecke freigeben, nicht nur map – Leucht- und Reliefkarten der Fassaden (je 5,3 MB) blieben sonst im Grafikspeicher, bis der Browser sie irgendwann einsammelt */
+   });
+   trackGroup.clear(); hotelRoof = null;
++  if (!window.__oldDisp) { const keep = ROADTEX[TRK.theme] || ROADTEX[TH.asph], fr = P => { if (P) { P.d.dispose(); P.n.dispose(); } }; for (const id of Object.keys(ROADP)) if (id !== keep) { const p = ROADP[id]; delete ROADP[id]; if (p.tex) fr(p.tex); else p.then(fr); } }   /* v3.10: Foto-Asphalt nur für die aktuelle Strecke behalten (je besuchter Strecke blieben sonst 2 × 5,3 MB für immer liegen); bei der Rückkehr wird das Foto neu geladen und geglättet wie beim ersten Besuch */
+ 
+   const curve = new THREE.CatmullRomCurve3(TRK.hd.pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'centripetal');
+   { // Linie leicht glätten (Messpunkte haben kleine Dellen) und gleichmäßig neu abtasten
+@@ -7476,6 +7617,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+         sp.push(ax, ya - 3.6, az, bx, yb - 3.6, bz, ax, ya, az, ax, ya, az, bx, yb - 3.6, bz, bx, yb, bz); su.push(u, 0, u1, 0, u, 1, u, 1, u1, 0, u1, 1); u = u1; } }
+     for (const [pp, uu, mt, cast] of [[wp, wu, wallMat, true], [sp, su, skirtM, false]]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uu, 2)); g.computeVertexNormals();
+       const m = new THREE.Mesh(g, mt); m.receiveShadow = true; m.castShadow = cast; m.userData.strip = true; trackGroup.add(m); } }
++  let fpM = null;   /* v3.10: EIN Material für die Pfostenschicht beider Seiten (vorher je Seite ein gleiches) – so fasst joinStrips beide Streifen zu einem Netz zusammen */
+   for (const [W, s] of [[WL, -1], [WR, 1]]) {
+     const nb = s < 0 ? 1 : 2;
+     const WT = s < 0 ? WTL : WTR;
+@@ -7485,7 +7627,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     vStrip(i => s * W[i], TH.bandStone ? -14 : -3.6, 0, skirtM, { mask: i => !(NOWALL[i] & nb), vScale: TH.bandStone ? 6 : undefined });   /* endet genau an der Unterkante von Mauer/Bande: 2 cm Überlappung in derselben Ebene flimmerten (Z-Fighting) – die Fuge liegt unter den Bodenstreifen */
+     if (hi) { const fm = i => !(NOWALL[i] & nb) && fenceAt(i, s);
+       const mesh = vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fence, transparent: true, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide, metalness: .5, roughness: .5, color: 0xd8dde2 }), { mask: fm, vScale: 1 }); if (mesh) { mesh.renderOrder = 1; mesh.receiveShadow = false; }   // Geflecht: weich überblendet (kein Flimmern in der Ferne)
+-      vStrip(i => s * W[i], wH, wH + 3.2, lam({ map: TEX.fencePost, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, metalness: .6, roughness: .45 }), { mask: fm, vScale: 4 }); }   // Pfosten und Spannseile: deckend
++      vStrip(i => s * W[i], wH, wH + 3.2, !window.__noStripJoin && fpM || (fpM = lam({ map: TEX.fencePost, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, metalness: .6, roughness: .45 })), { mask: fm, vScale: 4 }); }   // Pfosten und Spannseile: deckend
+   }
+ 
+   // ---- Streckenrand-Details ----
+@@ -7568,6 +7710,14 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       const mat = new THREE.MeshBasicMaterial({ color: 0x2a0606 }); lampMats.push(mat);
+       for (const y of [8.15, 8.65]) { const l = new THREE.Mesh(lampG, mat); l.position.set(-(WR[0] - WL[0]) / 2 + 2.4 - k * 1.2, y, -0.47); l.rotation.y = Math.PI; gan.add(l); }
+     }
++    /* v3.10: Ampelbrücke 13 → 6 Zeichenaufrufe (Start/Ziel ist oft die schwerste Stelle). Erst NACH Höhenanpassung und Gebäudeprüfung (afterBld), damit beide dieselben Einzelteile
++       sehen wie bisher. Stahl (2 Pfosten + Träger, ein Material): ein Netz in Weltkoordinaten, wie es mergeGroups liefert. Lampen: beide Scheiben je Lampe in EIN Netz – die fünf
++       Materialien bleiben getrennt, weil der Start sie einzeln schaltet (lampMats; als merge-Gruppe würde matSig sie zu einem Material zusammenlegen). Testschalter: window.__oldAmpel = true. */
++    gan.userData.afterBld = () => { if (window.__oldAmpel || window.__noMerge) return; gan.updateMatrixWorld(true);
++      const join = (list, mx) => joinGeos(list.map(o => { const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(mx(o)); return g; }));
++      const st = gan.children.filter(o => o.material === steel); if (st.length > 1) { const m = new THREE.Mesh(join(st, o => o.matrixWorld), steel); m.castShadow = true; m.userData.fixed = true; for (const o of st) { gan.remove(o); o.geometry.dispose(); } trackGroup.add(m); }
++      for (const mat of lampMats) { const ds = gan.children.filter(o => o.material === mat); if (ds.length < 2) continue; const m = new THREE.Mesh(join(ds, o => o.matrix), mat); for (const o of ds) gan.remove(o); gan.add(m); }
++      lampG.dispose(); };
+     void span;
+   }
+ 
+@@ -8320,7 +8470,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     { const [x, z] = M.rock, castle = new THREE.Group(); castle.position.set(x, 0, z);
+       const rock = new THREE.Mesh(new THREE.CylinderGeometry(165, 228, 85, 24, 4).translate(0, 17.5, 0), lam({ map: texRep(MTN_TEX(), 4, 2), color: 0x9a8c74 })); rock.scale.set(1.6, 1, 0.9); castle.add(rock);
+       const [px, pz] = M.palace, pal = new THREE.Mesh(new THREE.BoxGeometry(90, 18, 50).translate(0, 69, 0), facadeMat({ wall: '#efe3c6', frame: '#fff6e2', glass: '#4a4234', glassTop: '#b9a985', litP: .3, emiI: .9, roof: '#b8754a', seed: 31, bays: 14, floors: 4, bayM: 5, floorM: 4.5 })); pal.position.set(px - x, 0, pz - z); castle.add(pal);
+-      for (let k = 0; k < 14; k++) { const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 2.4), cream); t.position.set(px - x - 42 + k * 6.4, 79.3, pz - z - 25); castle.add(t); }
++      if (window.__oldLm) for (let k = 0; k < 14; k++) { const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.6, 2.4), cream); t.position.set(px - x - 42 + k * 6.4, 79.3, pz - z - 25); castle.add(t); }
++      else { const zg = []; for (let k = 0; k < 14; k++) zg.push(new THREE.BoxGeometry(2.4, 2.6, 2.4).toNonIndexed().translate(px - x - 42 + k * 6.4, 79.3, pz - z - 25)); castle.add(new THREE.Mesh(joinGeos(zg), cream)); }   /* v3.10: 14 Zinnen (ein Material) als EIN Netz in der Gruppe – 14 → 1 Zeichenaufruf; der Palast bleibt eigenes Netz (Fensterraster der Fassade). Testschalter: window.__oldLm = true */
+       trackGroup.add(castle); excl.push([x, z, 260]); }
+   }
+   // Silverstone: „The Wing“ – lang gestrecktes Boxen-/Fahrerlagergebäude an der Start-Ziel-Geraden mit flügelförmig geschwungenem Dach
+@@ -8395,9 +8546,13 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       if (inMarina(cxp, czp) && trackFree(cxp, czp, 8) && !excl.some(e => (cxp - e[0]) ** 2 + (czp - e[1]) ** 2 < (e[2] * (e[2] > 70 ? 0.8 : 1.1)) ** 2)) { cells.add(Math.round(x / cell) + ',' + Math.round(z / cell)); pos.push(x, 0.06, z, x, 0.06, z + cell, x + cell, 0.06, z, x + cell, 0.06, z, x, 0.06, z + cell, x + cell, 0.06, z + cell); }
+     }
+     if (pos.length) {
+-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
++      /* v3.10: Wasserfläche mit gemeinsamen Eckpunkten (Index) statt sechs eigenen je 5-m-Zelle: dieselben Dreiecke in derselben Reihenfolge (Bild unverändert), aber nur rund ein
++         Sechstel der Eckpunkte in Speicher und Vertex-Shader. Die Zellen bleiben einzeln, weil die Fläche auf Strecken mit Höhenprofil Punkt für Punkt aufs Gelände gesetzt wird
++         (applyElevation) – lange Rechtecke würden dort die Form ändern. Testschalter: window.__oldWater = true */
++      let wp = pos, wi = null; if (!window.__oldWater) { const id = new Map(); wp = []; wi = []; for (let k = 0; k < pos.length; k += 3) { const key = pos[k] + ',' + pos[k + 2]; let q = id.get(key); if (q === undefined) { id.set(key, q = wp.length / 3); wp.push(pos[k], pos[k + 1], pos[k + 2]); } wi.push(q); } }
++      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); if (wi) g.setIndex(wi); g.computeVertexNormals();
+       let lakeMap = null;
+-      if (TRK.lake && !TRK.bay) { const uv = []; for (let k = 0; k < pos.length; k += 3) uv.push(pos[k] / 320, pos[k + 2] / 320); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
++      if (TRK.lake && !TRK.bay) { const uv = []; for (let k = 0; k < wp.length; k += 3) uv.push(wp[k] / 320, wp[k + 2] / 320); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+         lakeMap = canvasTex(512, 512, (g2, w, h) => { g2.fillStyle = '#4a6a5f'; g2.fillRect(0, 0, w, h);
+           for (let k = 0; k < 70; k++) { const x = Math.random() * w, y = Math.random() * h, r = 12 + Math.random() * 46; for (const [ox, oy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { const gr = g2.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r); gr.addColorStop(0, 'rgba(34,58,46,.55)'); gr.addColorStop(1, 'rgba(34,58,46,0)'); g2.fillStyle = gr; g2.beginPath(); g2.ellipse(x + ox, y + oy, r * 1.4, r, Math.random() * 3, 0, 7); g2.fill(); } }
+           for (let k = 0; k < 3000; k++) { g2.fillStyle = `rgba(255,255,255,${Math.random() * .05})`; g2.fillRect(Math.random() * w, Math.random() * h, 6, 1); } });
+@@ -8500,11 +8655,9 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       : style === 'amber' || style === 'bronze' ? { ...CW, metal: .7, rough: .25, wall: '#6a4a22', glass: '#6a4818', glassTop: '#e8b860', frame: '#f0c878', litP: .85, warmP: 1, emiI: .95, wash: 'rgba(255,180,90,.34)', seed }
+       : style === 'green' ? { ...CW, wall: '#0e3020', glass: '#0b2a1a', glassTop: '#3c9a6a', frame: '#5fae84', litP: .3, emiI: .9, wash: 'rgba(40,255,140,.22)', seed }
+       : { wall: base, frame: '#efe6d6', glass: '#24232a', glassTop: '#4a4650', litP: lit * .8, warmP: .7, emi: 0xffffff, emiI: .9, wash: style === 'white' ? 'rgba(225,235,255,.2)' : 'rgba(255,196,130,.2)', cornice: 'rgba(255,250,240,.35)', roof: '#3a3530', seed, bays: 20, floors: 32, bayM: 3.2, floorM: 3.1, winW: .55, winH: .55, balcony: 'rgba(255,255,255,.10)' });
+-    const MAT = { gold: warm('#c99a5a', '#ffd88a', .55, 1), cream: warm('#d8c6a4', '#ffe2a8', .5, 2), white: warm('#d9d7d0', '#fff0c8', .45, 3), pink: warm('#c86a8c', '#ffc2d8', .5, 4), bronze: warm('#6b4a2a', '#ffcf7a', .6, 5, 'amber'), green: warm('#0e3020', '', .3, 9, 'green'), purple: warm('#1c1a2c', '', .3, 10, 'purple'), tan: warm('#b99a72', '#ffdca0', .5, 6), glass: warm('#2a3644', '#bfe2ff', .55, 7, 'glass'), dark: warm('#2b2c33', '#ffe6b0', .4, 8) };
++    const MAT = { gold: warm('#c99a5a', '#ffd88a', .55, 1), bronze: warm('#6b4a2a', '#ffcf7a', .6, 5, 'amber'), green: warm('#0e3020', '', .3, 9, 'green'), purple: warm('#1c1a2c', '', .3, 10, 'purple'), tan: warm('#b99a72', '#ffdca0', .5, 6), glass: warm('#2a3644', '#bfe2ff', .55, 7, 'glass') };   /* v3.10: cream, white, pink und dark entfernt – wurden erzeugt (je 3 Leinwände 1024² samt Zurücklesen), hingen aber an keinem Netz */
+     const addBox = (x, z, w, h, d, rot, mat, y0 = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), mat); m.position.set(x, y0, z); m.rotation.y = rot; m.castShadow = false; m.receiveShadow = true; const g = new THREE.Group(); g.userData.merge = true; g.add(m); trackGroup.add(g); return m; };
+     const clearOf = (x, z, r) => { const [d, j] = nearestDist(x, z), need = Math.max(WL[j], WR[j]) + r + 6; if (d >= need) return [x, z]; const dx = x - PX[j], dz = z - PZ[j], l = Math.hypot(dx, dz) || 1; return [PX[j] + dx / l * need, PZ[j] + dz / l * need]; };
+-    const tower = (x0, z0, w, h, d, rot, mat) => { const [x, z] = clearOf(x0, z0, Math.hypot(w, d) / 2); addBox(x, z, w, h, d, rot, mat); addBox(x, z, w * 1.02, 2.2, d * 1.02, rot, MAT.dark, h); excl.push([x, z, Math.hypot(w, d) / 2 + 8]); return [x, z]; };
+-    const yTower = (x0, z0, arm, h, rot, mat) => { const [x, z] = clearOf(x0, z0, arm + 10); for (let k = 0; k < 3; k++) { const a = rot + k * Math.PI * 2 / 3; addBox(x + Math.cos(a) * arm / 2, z - Math.sin(a) * arm / 2, arm, h - k * 8, 20, a, mat); } addBox(x, z, 26, h + 6, 26, rot, mat); excl.push([x, z, arm + 14]); };
+     // Hoteltürme nach OSM: echte Grundrisse und Höhen, Fassadenfarbe aus building:colour (Palazzo, Venetian creme, Wynn/Encore bronze, Cosmopolitan/Aria/Veer Glas …)
+     { const cache = {}, colM = c => cache[c] || (cache[c] = warm(c && c[0] === '#' ? c : '#d8c6a4', '#ffe2a8', .5, 20 + Object.keys(cache).length)), colW = c => cache['w' + c] || (cache['w' + c] = warm(c, '', .5, 40, 'white')), roofM = lam({ color: 0x2a2a30 });
+       const crownM = Object.fromEntries(Object.entries({ cream: 0xffd9a0, white: 0xe6eeff, amber: 0xffc060, glass: 0xcfe6ff, purple: 0xa070ff, green: 0x60ffa0 }).map(([k2, c]) => [k2, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.6), side: THREE.DoubleSide })]));
+@@ -8522,10 +8675,10 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       const latM = (c, rep) => { const t = lat.clone(); t.needsUpdate = true; t.repeat.set(rep[0], rep[1]); t.userData.own = true; return new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(c).multiplyScalar(1.5), alphaTest: .4, side: THREE.DoubleSide }); };
+       const seg = (r0, r1, y0, y1, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, y1 - y0, 4, 1, true).translate(0, (y1 + y0) / 2, 0), latM(c, [4, Math.max(1, (y1 - y0) / 6)])); m.rotation.y = Math.PI / 4; ET.add(m);
+         const core = new THREE.Mesh(new THREE.CylinderGeometry(r1 * .55, r0 * .55, y1 - y0, 4, 1).translate(0, (y1 + y0) / 2, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(.35) })); core.rotation.y = Math.PI / 4; ET.add(core); };
+-      const up = new THREE.Vector3(0, 1, 0);
++      const up = new THREE.Vector3(0, 1, 0); let legM = null;   /* v3.10: EIN Gittermaterial für alle vier Beine (gleiche Farbe, gleiche Wiederholung) statt je Bein eine Texturkopie */
+       for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {   // Bein: vom Fuß (±20 m) schräg nach innen zur Plattform (±9 m, 34 m hoch)
+         const a = new THREE.Vector3(dx * 20, 0, dz * 20), b = new THREE.Vector3(dx * 9, 34, dz * 9), d = b.clone().sub(a), len = d.length();
+-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 3.6, len, 4, 1, true), latM(0xff5a3a, [2, len / 5])); leg.position.copy(a).add(b).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(up, d.normalize()); leg.rotateY(Math.PI / 4); ET.add(leg);
++        const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 3.6, len, 4, 1, true), window.__oldLm ? latM(0xff5a3a, [2, len / 5]) : (legM || (legM = latM(0xff5a3a, [2, len / 5])))); leg.position.copy(a).add(b).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(up, d.normalize()); leg.rotateY(Math.PI / 4); ET.add(leg);
+         const foot = new THREE.Mesh(new THREE.BoxGeometry(7, 3, 7).translate(0, 1.5, 0), lam({ color: 0x6e5a4a })); foot.position.set(dx * 20, 0, dz * 20); ET.add(foot);
+       }
+       for (const [ax, az, ry] of [[0, -14.5, 0], [0, 14.5, 0], [-14.5, 0, Math.PI / 2], [14.5, 0, Math.PI / 2]]) { const arch = new THREE.Mesh(new THREE.TorusGeometry(11, 0.9, 6, 24, Math.PI), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff6a40).multiplyScalar(1.4) })); arch.position.set(ax, 12, az); arch.rotation.y = ry; ET.add(arch); }
+@@ -8533,6 +8686,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       seg(10, 5.5, 36, 82, 0xffe7c8); const p2 = new THREE.Mesh(new THREE.BoxGeometry(12, 1.6, 12).translate(0, 82, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd8a0).multiplyScalar(1.1) })); ET.add(p2);
+       seg(5, 2.2, 83, 140, 0xf2f0ff); seg(2.2, 0.5, 140, 158, 0x5a7bff);
+       const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.5, 10, 6).translate(0, 163, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fb4ff).multiplyScalar(2) })); ET.add(spire);
++      if (!window.__oldLm) ET.userData.afterBld = () => mergeLocal(ET);   /* v3.10: Teile mit gleichem Material zu je einem Netz (Beine, Füße, Bögen, Plattformen): 21 → 11 Zeichenaufrufe. Erst nach der Gebäudeprüfung (afterBld), damit bldOverlap den Turm wie bisher als Einzelbau sieht. Testschalter: window.__oldLm = true */
+       excl.push([x, z, 34]); }
+     // Ballon-Leuchtschild auf Sockel mit LED-Würfel
+     { const [x, z] = clearOf(-539, 408, 14), bt = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#1b3fd6'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffc04a'; g.lineWidth = 4; for (let k = 0; k <= 8; k++) { g.beginPath(); g.moveTo(k * w / 8, 0); g.lineTo(k * w / 8, h); g.stroke(); } for (const y of [h * .25, h * .5, h * .75]) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } g.fillStyle = '#ff3b2f'; g.fillRect(0, h * .46, w, h * .08); }); bt.userData.own = true;
+@@ -8570,13 +8724,16 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       } }
+     // Leuchtschilder im Hotelstil (Marquees) und LED-Wände an der Strecke – Neon nur hier
+     const at = adsTex(TH); at.userData.own = true; at.wrapS = THREE.RepeatWrapping;
+-    let nk = 0;
++    let nk = 0, scrM = null;   /* v3.10: EIN Material für alle Bildflächen – der Ausschnitt (ein Viertel der Werbetextur, Versatz in Achteln) steht in der UV der Fläche statt in einer Texturkopie je Schild; so fasst mergeGroups alle Schilder zu einem Netz zusammen (vorher je Schild ein Zeichenaufruf). Testschalter: window.__oldLm = true */
+     for (let k = 0; k < N; k += Math.round(140 / DS)) for (const sd of [-1, 1]) {
+       if (!(PX[k] < (TRK.stripX ?? -1e9) && Math.abs(KS[k]) < 1 / 400)) continue;
+       const w = wallAt(k, sd), q = trackAt(k * DS, sd * (w + 14)); if (!trackFree(q.x, q.z, 6) || excl.some(e => (q.x - e[0]) ** 2 + (q.z - e[1]) ** 2 < e[2] * e[2])) continue;
+       const g2 = new THREE.Group(); g2.position.set(q.x, 0, q.z); g2.rotation.y = q.h + (sd > 0 ? -Math.PI / 2 : Math.PI / 2); g2.userData.merge = true; trackGroup.add(g2); nk++;
+-      const t2 = at.clone(); t2.needsUpdate = true; t2.repeat.set(0.25, 1); t2.offset.set((nk % 8) / 8, 0); t2.userData.own = true;
+-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), new THREE.MeshBasicMaterial({ map: t2, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); scr.position.y = 16; g2.add(scr);
++      let scr; if (window.__oldLm) { const t2 = at.clone(); t2.needsUpdate = true; t2.repeat.set(0.25, 1); t2.offset.set((nk % 8) / 8, 0); t2.userData.own = true;
++        scr = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), new THREE.MeshBasicMaterial({ map: t2, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide })); }
++      else { const sg = new THREE.PlaneGeometry(14, 7), U = sg.attributes.uv; for (let q = 0; q < U.count; q++) U.setX(q, U.getX(q) * 0.25 + (nk % 8) / 8);
++        scr = new THREE.Mesh(sg, scrM || (scrM = new THREE.MeshBasicMaterial({ map: at, color: new THREE.Color(1.15, 1.15, 1.15), side: THREE.DoubleSide }))); }
++      scr.position.y = 16; g2.add(scr);
+       const nc = new THREE.Color(neonC[nk % neonC.length]).multiplyScalar(2.4), nm2 = new THREE.MeshBasicMaterial({ color: nc });
+       for (const [bw, bh, bx, by] of [[15, 0.5, 0, 19.8], [15, 0.5, 0, 12.2], [0.5, 8, -7.5, 16], [0.5, 8, 7.5, 16]]) { const f = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.4), nm2); f.position.set(bx, by, -0.1); g2.add(f); }
+       const pst = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12, 1.6), lam({ color: 0x3a3d45 })); pst.position.set(0, 6, -0.6); g2.add(pst);
+@@ -10891,7 +11048,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     const gulf = TH.asph === 'yas';   // Golf: helle, moderne Wohnanlagen mit großen Glasflächen, abends warm beleuchtet
+     const rivi = !!TRK.mc;   // Monaco (nach Fotos): warme Putzfassaden in Creme/Ocker/Lachsrosa, Terrakotta-Dächer, hellgraue Fensterläden
+     const resiM = rivi ? facadeMat({ shutter: ['#6f8466', '#8a6a4a', '#5b7288', '#9a8a68', '#7a4f3a'], wall: '#f1e4cc', frame: '#fbf5ea', balcony: '#fff9f0', glass: '#4c5966', glassTop: '#b0bfcc', litP: .14, emiI: .55, roof: '#a3705c', seed: 9, bays: 10, floors: 14, bayM: 4.2, floorM: 3.2, relief: 4 }) : gulf ? facadeMat({ wall: '#f3eee4', frame: '#fbf8f2', balcony: '#ffffff', glass: '#3f5f80', glassTop: '#a9c3dc', litP: .32, emiI: .95, roof: '#cfc6b6', seed: 5, bays: 12, floors: 24, bayM: 4.4, floorM: 3.4, relief: 4 }) : facadeMat({ wall: nightC ? '#7d7a76' : '#ece2cf', frame: nightC ? '#9a9792' : '#f6f0e4', balcony: nightC ? '#a09c96' : '#faf6ee', warmP: nightC ? .4 : .75, glass: nightC ? '#2a2f36' : '#5d7286', glassTop: nightC ? '#6d7a88' : '#b7c8d6', litP: nightC ? (TH.cityLit ?? .5) * .7 : .14, emiI: nightC ? .95 : .55, roof: '#8a8478', seed: 3, bays: 16, floors: 24, bayM: 3.6, floorM: 3.2 });
+-    const towM = facadeMat({ pbr: true, style: 'curtain', wall: '#36414d', glass: nightC ? '#1d2a38' : '#3f5a74', glassTop: nightC ? '#7b98b4' : '#c3d6e6', frame: '#c8d2dc', litP: nightC ? (TH.cityLit ?? .55) : .12, emiI: nightC ? 1.3 : .5, roof: '#2a2e33', seed: 7, bays: 16, floors: 24, bayM: 3, floorM: 4 });
++    const towM = TRK.resiTall ? null : facadeMat({ pbr: true, style: 'curtain', wall: '#36414d', glass: nightC ? '#1d2a38' : '#3f5a74', glassTop: nightC ? '#7b98b4' : '#c3d6e6', frame: '#c8d2dc', litP: nightC ? (TH.cityLit ?? .55) : .12, emiI: nightC ? 1.3 : .5, roof: '#2a2e33', seed: 7, bays: 16, floors: 24, bayM: 3, floorM: 4 });   /* v3.10: Monaco (resiTall) nimmt für hohe Häuser die Putzfassade – die Glasfassade wurde dort erzeugt, aber nie benutzt */
+     const box1 = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), lo = [], hiB = [], roofU = [];
+     // abwechslungsreichere Silhouetten: Hochhäuser mit Sockelbau und Rücksprung, Dachaufbauten auf den flachen Häusern
+     const at = (x, z, r, u, v) => [x + u * Math.cos(r) + v * Math.sin(r), z - u * Math.sin(r) + v * Math.cos(r)];
+@@ -11088,18 +11245,18 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       if (SPR) TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts: { nc: [[cone, needleMat], ...(icS ? [[cardC, icS.material]] : []), [trunk, bark]], nl: [[ball, leafMat], ...(ibS ? [[cardB, ibS.material]] : []), [trunk, bark]], fc: [[coneLo, needleMat], [trunk, bark]], fl: [[ballLo, leafMat], [trunk, bark]] } };
+       const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0, aL = 0, bL = 0;
+       const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(95, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 95);   /* die detaillierten Bäume gehen an die streckennächsten (vorher: an die ersten in der Liste) */
+-      let a = 0, b = 0;
++      let a = 0, b = 0, nT = 0, z0 = false; const oldT = !!window.__oldTrunk0;   /* v3.10: Stämme fortlaufend zählen (wie die Kronen). Vorher behielt jeder ausgedünnte Baum einen auf null skalierten Stamm im Ursprung – auf Monza gezählt 2.474 Stück, die alle in der Kachel am Ursprung lagen und dort als entartete Dreiecke mitliefen. EINE Null-Instanz bleibt (die erste), damit die Kugel dieser Kachel und damit ihre Detailstufen-Grenzen exakt gleich bleiben. Testschalter: window.__oldTrunk0 = true */
+       place.forEach(([x, z, sr], k) => {
+         const near = nearN < nearCap && dTrk[k] < dCut; if (near) nearN++;
+-        if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 2) { it.setMatrixAt(k, m4.makeScale(0, 0, 0)); return; }   /* ferne Bäume (Hintergrund) um 40 % ausgedünnt, die übrigen etwas größer: weniger Zeichenlast, Wald bleibt dicht */
++        if (!near && !sr && S.gfx !== 'ultra' && (k * 2654435761 >>> 0) % 5 < 2) { if (oldT) it.setMatrixAt(k, m4.makeScale(0, 0, 0)); else if (!z0) { z0 = true; it.setMatrixAt(nT++, m4.makeScale(0, 0, 0)); } return; }   /* ferne Bäume (Hintergrund) um 40 % ausgedünnt, die übrigen etwas größer: weniger Zeichenlast, Wald bleibt dicht */
+         const s = sr ? sr * (0.9 + Math.random() * 0.2) : (1.0 + Math.random() * 1.0) * (near ? 1 : 1.15); sc.set(s, s * (0.9 + Math.random() * 0.7), s); qq.setFromAxisAngle(_v2, Math.random() * 6.28); m4.compose(pv.set(x, 0, z), qq, sc);
+-        it.setMatrixAt(k, m4);
++        it.setMatrixAt(oldT ? k : nT++, m4);
+         const isCon = Math.random() < conF;
+         if (isCon) { const M2 = near ? ic : icL, n2 = near ? a++ : aL++; M2.setMatrixAt(n2, m4); M2.setColorAt(n2, cc.setHSL(CN.hsl[0] + Math.random() * .05, CN.hsl[1], CN.hsl[2] + Math.random() * .15)); if (near && icS) { icS.setMatrixAt(n2, m4); icS.setColorAt(n2, cc); } }
+         else { const M2 = near ? ib : ibL, n2 = near ? b++ : bL++; M2.setMatrixAt(n2, m4); M2.setColorAt(n2, cc.setHSL(LF.hsl[0] + Math.random() * .08, LF.hsl[1], LF.hsl[2] + Math.random() * .2)); if (near && ibS) { ibS.setMatrixAt(n2, m4); ibS.setColorAt(n2, cc); } }
+         SPL[(near ? 'n' : 'f') + (isCon ? 'c' : 'l')].push([m4.clone(), cc.clone()]);
+       });
+-      ic.count = a; ib.count = b; icL.count = aL; ibL.count = bL; ic.castShadow = ib.castShadow = true; trackGroup.add(ic, ib, it, icL, ibL);
++      ic.count = a; ib.count = b; icL.count = aL; ibL.count = bL; if (!oldT) { window.__trunk0 = place.length - nT; it.count = nT; } ic.castShadow = ib.castShadow = true; trackGroup.add(ic, ib, it, icL, ibL);
+       if (icS) { icS.count = a; if (a) trackGroup.add(icS); } if (ibS) { ibS.count = b; if (b) trackGroup.add(ibS); }
+       if (!TH.city) { // Waldkante am Horizont
+         const R = Math.min(TH.camFar || 4000, (TH.fogFar || 4000) * 1.08 + 250) * 0.62, tl = TEX.treeline.clone(); tl.needsUpdate = true; tl.repeat.set(Math.round(R / 160), 1); tl.userData.own = true;   // wandert mit der Kamera wie der Himmel: nie abgeschnitten, kein Aufploppen
+@@ -11124,6 +11281,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+   try { HOLES = fillGroundHoles(); } catch (e) { console.warn('fillGroundHoles', e); }
+   tileGround(trackGroup);
+   mergeGroups(trackGroup, TRK.nos ? 1000 : 350);   /* Nordschleife (v2.64): größere Kacheln – an der schwersten Stelle lagen ~20–29 Kleinteil-Netze je Material im Bild */
++  try { window.__stripJoin = joinStrips(trackGroup); BANDS = BANDS.filter(m => m && m.parent); } catch (e) { console.warn('joinStrips', e); }   /* v3.10: Streifen mit gleichem Material zu je einem Netz (Zahl der eingesparten Netze in window.__stripJoin); BANDS: keine Verweise auf aufgelöste Streifen behalten */
+   chunkStrips(trackGroup, TRK.nos ? 1800 : 900);   /* Nordschleife: Streifen in 1800-m-Stücken – halb so viele Zeichenaufrufe (an der schwersten Stelle ~110 weniger) */
+   try { bldOverlap(80, true); } catch (e) { console.warn('bldOverlap', e); } for (const c of trackGroup.children) if (c.userData.afterBld) c.userData.afterBld();   // Füll-Gebäude, die in ein gestaltetes Gebäude ragen, entfernen (Monaco hatte 12 solche Stellen)
+   chunkInstances(trackGroup, TRK.nos ? 480 : 360);   /* größere Kacheln: weniger Zeichenaufrufe */
+@@ -11152,6 +11310,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+    Beim Laden der Strecke einmal berechnet: die Sonne (bzw. das Flutlicht) wirft von allen statischen Objekten Schatten auf Strecke und Gelände,
+    dazu eine weiche Umgebungsverdeckung an Mauern, Tribünen und Bäumen. Ergebnis: Kacheln (je 192 m, 1024² Texel ≈ 19 cm) in einer Textur-Liste.
+    Im Spiel kostet das nur noch einen Texturzugriff pro Pixel – Echtzeitschatten werfen nur noch die Autos. */
++const BAKE_LINEAR = false;   // v3.10: Filter der Schatten-Schichten. false = Nearest wie bisher tatsächlich wirksam (Bild unverändert); true = linear (weichere Kanten, sichtbar – erst nach Abnahme umlegen). Test: window.__bakeLinear = true/false vor dem Streckenbau
+ const BAKE = { rt: null, idx: null, u: { bakeTex: { value: null }, bakeIdx: { value: null }, bakeGrid: { value: new THREE.Vector4(0, 0, 1, 0) }, bakeGS: { value: new THREE.Vector2(1, 1) }, bakeOn: { value: 0 }, bakeSun: { value: 1 }, bakeFar: { value: 1e7 } } };
+ const BAKE_GLSL = `
+ precision highp sampler2DArray;
+@@ -11204,7 +11363,12 @@ function bakeShadows() {
+   // Render-Ziele
+   const sunRT = new THREE.WebGLRenderTarget(2048, 2048, { depthBuffer: true }); sunRT.depthTexture = new THREE.DepthTexture(2048, 2048); sunRT.depthTexture.type = THREE.UnsignedIntType;
+   const HPAD = 10, hRT = new THREE.WebGLRenderTarget(512, 512, { depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+-  const rt = new THREE.WebGLArrayRenderTarget(RES, RES, nL, { format: THREE.RGFormat, type: THREE.UnsignedByteType, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
++  const rt = new THREE.WebGLArrayRenderTarget(RES, RES, nL, { depthBuffer: true });
++  // v3.10: three.js r160 verwirft Format und Filter aus den Optionen (der Konstruktor ersetzt die Textur durch eine DataArrayTexture = RGBA8 + Nearest). Bis v3.09 lagen die Schichten
++  // deshalb mit 4 statt 2 Byte je Texel im Speicher (1024²: 4 MB je Schicht, Monza 65 Schichten = 260 MB). Der Shader liest nur .rg -> Format hier ausdrücklich setzen: halber Speicher, Bild gleich.
++  // Der Filter bleibt Nearest (wie bisher wirksam); linear siehe BAKE_LINEAR. Testschalter window.__oldBake = true (vor dem Streckenbau) = RGBA8 wie bisher.
++  if (!window.__oldBake) rt.texture.format = THREE.RGFormat;
++  rt.texture.minFilter = rt.texture.magFilter = (window.__bakeLinear ?? BAKE_LINEAR) ? THREE.LinearFilter : THREE.NearestFilter;
+   const hMin = eMin - 12, hRange = (eMax - eMin) + 140;
+   const depthM = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+   const vHead = `varying vec3 vW; void main(){ vec4 p = vec4(position, 1.0);
+@@ -12679,15 +12843,15 @@ function updateMeshes(dt) {
+     m.fl.rotation.y = m.fr.rotation.y = -c.steer * 0.35;
+     c.spin = (c.spin + (c.v || 0) * dt / (m.wr || 0.36)) % (Math.PI * 2);   // echte Raddrehzahl, ohne Deckel
+     if (m.mkF1) f1Own(m, c === pl);
+-    if (m.f1Fahrer) { const F = m.f1Fahrer; F.spin = -(c.steer || 0) * SW_ROT; if (!F.sw) f1CarWheel(m); F.sw.rotation.z = F.spin; }   // F1/F2: Hände und Lenkrad (dreht wie SW in der Cockpitansicht)
++    if (m.f1Fahrer) { const F = m.f1Fahrer; F.spin = -(c.steer || 0) * SW_ROT; if (!F.sw) f1CarWheel(m); F.sw.rotation.z = F.spin; { const cs = !!window.__drvSh; if (F.cs !== cs) { F.cs = cs; F.mesh.castShadow = cs; for (const o of F.sw.children) o.castShadow = cs; } } }   /* v3.10: Testschalter __drvSh wirkt auch im laufenden Rennen */   // F1/F2: Hände und Lenkrad (dreht wie SW in der Cockpitansicht)
+     if ((m.road || m.kart || m.hist) && m.swSpin) m.swSpin.rotation.z = -(c.steer || 0) * (m.kartFahrer ? KART_SW_ROT : m.H ? m.H.swRot : 1.6);
+     if (m.hist) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z; histLod(m, c, dx * dx + dz * dz); if (m.arms && m.lod === 0) histArms(m, c.steer || 0); if (m.drv) m.drv.spin = -(c.steer || 0) * m.H.swRot; if (m.spR) m.spR[0].rotation.x = m.spR[1].rotation.x = c.spin; if (m.linkU) m.linkU.value = m.fl.rotation.y; histDashTick(m, c, dt); }   // Klassiker: Detailstufe, Hände folgen dem Lenkrad   /* Kart mit neuem Fahrer: weniger Drehung – die Hände bleiben am Kranz, bei 92° lag der Arm quer vor dem Gesicht */
+     if (m.road) m.brakeMat.emissiveIntensity = running && c.brk > 0.1 ? 4 : 0.15;
+     else m.rl.visible = running && (WX.on ? ((performance.now() / 125) | 0) % 2 === 0 : c.v > 25 && ((c.thr || 0) < 0.6 || c.brk > 0.1) && ((performance.now() / 110) | 0) % 2 === 0);   /* Regen: das Regenlicht blinkt durchgehend (4 Hz, wie vorgeschrieben) */
+     m.wfl.rotation.x = m.wfr.rotation.x = m.rr.rotation.x = c.spin;
+     if (m.sw) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z; m.sw.visible = c === pl || dx * dx + dz * dz < 625; }   /* Kart: Lenkrad (viele kleine Teile) nur aus der Nähe zeichnen */
+-    if (m.kart) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z, R = m.klOn ? KART_FAR - 2 : KART_FAR + 2; kartLod(m, !window.__noKartLod && c !== pl && dx * dx + dz * dz > R * R); }   /* Kart-Fernstufe (Spieler-Kart immer voll); Testschalter __noKartLod */
+-    if (m.shp) { const own = c === pl || !!window.__noShp; if (m.shpOwn !== own) { m.shpOwn = own; m.shp.visible = !own; m.g.traverse(o => { if (o.isMesh && o.userData.cs0 !== undefined) o.castShadow = own ? o.userData.cs0 : false; }); } }   /* eigenes Auto: echter Schatten, Gegner: Schattenfigur */
++    if (m.kart) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z, R = m.klOn ? KART_FAR - 2 : KART_FAR + 2; kartLod(m, !window.__noKartLod && c !== pl && dx * dx + dz * dz > R * R); kartShpTick(m, c);   /* v3.10: Schattenfigur (Schalter __kartShp) */ }   /* Kart-Fernstufe (Spieler-Kart immer voll); Testschalter __noKartLod */
++    if (m.shp) { const own = (c === pl && !window.__ownShp) || !!window.__noShp;   /* v3.10 (Test, Standard aus): window.__ownShp = true – auch das eigene Auto wirft über die Schattenfigur (starre Räder, gröberer Umriss: nur nach Abnahme) */ if (m.shpOwn !== own) { m.shpOwn = own; m.shp.visible = !own; m.g.traverse(o => { if (o.isMesh && o.userData.cs0 !== undefined) o.castShadow = own ? o.userData.cs0 : false; }); if (own && m.haloGh) m.halo.castShadow = false;   /* v3.10: das Geister-Halo der Helmkamera wirft nie (fiel beim Umschalten der Testschalter in der Helmkamera auf: +1 Aufruf) */ } }   /* eigenes Auto: echter Schatten, Gegner: Schattenfigur */
+     if (m.tp) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z, d2 = dx * dx + dz * dz; const LD = window.__carLod || CAR_LOD, cur = m.lf ? m.lf.to : m.lod, b0 = LD[0] + (cur >= 1 ? -LOD_HYS : LOD_HYS), b1 = LD[1] + (cur >= 2 ? -LOD_HYS : LOD_HYS);
+       if (c === pl) { const w = window.__plLod ?? (!running || S.cam === 2 || S.cam === 3 ? 0 : 1);   /* eigenes Auto: volle Stufe (~112.000 Dreiecke) nur im Cockpit/TV-Kamera und im Stand; in den Verfolgerkameras die mittlere (~37.000) – im Bild nicht zu unterscheiden */
+         const ml = running && (S.cam === 2 || S.cam === 3); if (m.matteLo !== ml) { m.matteLo = ml; setLod(m, w, true); }
+@@ -12695,8 +12859,10 @@ function updateMeshes(dt) {
+         { const W0 = m.tp.M.W[0]; if (m.wrl.geometry !== W0.RL[m.comp]) { m.wrl.geometry = W0.RL[m.comp]; m.wrr.geometry = W0.RR[m.comp]; } } }   /* eigenes Auto: Hinterräder immer in voller Detailstufe – in den Außenansichten sieht man sie groß im Bild */
+       else { const hd = window.__carHide || CAR_HIDE, vis = d2 < (m.g.visible ? hd + 25 : hd) ** 2; if (m.g.visible !== vis) { m.g.visible = vis; EVT.car++; }
+         if (vis) { lodStep(m, d2 < b0 * b0 ? 0 : d2 < b1 * b1 ? 1 : 2, dt);
+-          if (m.far && m.tp.far3) { const f3 = window.__noFar3 ? m.tp.far : d2 > (m.far.geometry === m.tp.far3 ? CAR_FAR3 - 5 : CAR_FAR3 + 5) ** 2 ? m.tp.far3 : m.tp.far; if (m.far.geometry !== f3) { m.far.geometry = f3; EVT.car++; } } } }  /* volle Modellstufe (50.000 Dreiecke) nur für den Spieler und Autos unter 13 m */   /* Detailstufen früher: weniger Dreiecke bei vollem Starterfeld */ }
++          if (m.far && m.tp.far3) { const f3 = window.__noFar3 ? m.tp.far : d2 > (m.far.geometry === m.tp.far3 ? CAR_FAR3 - 5 : CAR_FAR3 + 5) ** 2 ? m.tp.far3 : m.tp.far; if (m.far.geometry !== f3) { m.far.geometry = f3; EVT.car++; } } }
++        if (m.rl.visible && !window.__oldRl) { m.rl.visible = false; if (vis) rlAdd(m); }   /* v3.10: Regenlichter der Gegner gesammelt in einem Aufruf (siehe RLI) */ }  /* volle Modellstufe (50.000 Dreiecke) nur für den Spieler und Autos unter 13 m */   /* Detailstufen früher: weniger Dreiecke bei vollem Starterfeld */ }
+   }
++  rlFlush();   /* v3.10: Regenlicht-Instanzen dieses Bildes übernehmen */
+ }
+ 
+ /* ======================= Cockpit-Lenkrad ======================= */
+@@ -12890,7 +13056,7 @@ function f1CarWheel(m) {
+   const F = m.f1Fahrer, MD = m.tp.M, w = new THREE.Group(); w.rotation.order = 'XYZ';
+   SWX.mats ||= new Map();
+   SW.g.children.slice(0, 2).forEach(o => { let mt = SWX.mats.get(o.material); if (!mt) { mt = o.material.clone(); mt.transparent = false; mt.depthWrite = true; SWX.mats.set(o.material, mt); }
+-    const c = new THREE.Mesh(o.geometry, mt); c.castShadow = true; w.add(c); });
++    const c = new THREE.Mesh(o.geometry, mt); c.castShadow = !!window.__drvSh; w.add(c); });   /* v3.10: kein Schattenwurf (liegt im Cockpit, siehe f1Driver) */
+   w.position.set(...(MD.swPos || [0, 0.605, 0.98])); w.scale.setScalar(MD.swS || 1); w.rotation.set(0.45, Math.PI, 0);
+   m.g.add(w); m.detail.push(w); w.visible = !m.far || !m.far.visible; F.sw = w; return w;
+ }
+@@ -13060,7 +13226,7 @@ function updateCamera(dt) {
+     if (pl.mesh.tp && pl.mesh.halo) { const m = pl.mesh, tp = m.tp, gh = S.cam === 2;   // Cockpit (Test): Halo bleibt sichtbar, aber als „Geister-Halo“ – halbtransparent, auf Blickhöhe fast durchsichtig, nach oben und unten zunehmend deckend
+       if (gh !== !!m.haloGh) { m.haloGh = gh;
+         if (gh) { tp.haloGhost ||= haloGhostMat(tp.haloMat); if (!m.haloPre) { m.haloPre = new THREE.Mesh(tp.haloCk || tp.halo, HALO_PRE); m.haloPre.renderOrder = 998; m.haloPre.frustumCulled = false; m.g.add(m.haloPre); } m.halo.geometry = tp.haloCk || tp.halo; m.halo.material = tp.haloGhost; m.halo.renderOrder = 999; m.halo.castShadow = false; }
+-        else { m.halo.geometry = haloFlatOn ? tp.haloFlat : tp.halo; m.halo.material = haloFlatOn ? tp.haloMat : tp.glossMat; m.halo.renderOrder = 0; m.halo.castShadow = true; }
++        else { m.halo.geometry = haloFlatOn ? tp.haloFlat : tp.halo; m.halo.material = haloFlatOn ? tp.haloMat : tp.glossMat; m.halo.renderOrder = 0; m.halo.castShadow = m.shpOwn !== false;   /* v3.10: mit Schattenfigur am eigenen Auto (__ownShp) wirft das Halo nicht selbst */ }
+         if (m.haloPre) m.haloPre.visible = gh; } }
+     if (pl.mesh.tp || pl.mesh.hist) pl.mesh.helm.position.set(0, S.cam === 3 ? -0.03 : 0, S.cam === 3 ? 0.06 : 0);   // TV-Kamera: Helm leicht nach vorn/unten versetzt – bleibt sichtbar, ohne an der Kamera anzuschneiden
+     if (pl.mesh.f1Fahrer) { const F = pl.mesh.f1Fahrer; F.mesh.position.copy(F.off).add(pl.mesh.helm.position); F.cut = S.cam === 2; F.mesh.updateMatrixWorld(); if (F.sw) F.sw.visible = S.cam < 2 && !(pl.mesh.far && pl.mesh.far.visible); }   // Helm-/TV-Kamera: Cockpit-Lenkrad SW statt der Außen-Kopie   // Fahrer bewegt sich mit dem Helm (TV-Kamera); Helmkamera: nur Unterarme und Hände
+@@ -14125,10 +14291,14 @@ function rlogEnd() {
+     try { navigator.clipboard.writeText(R.txt).then(() => { b.textContent = 'Kopiert ✓'; }, fail); } catch (e) { fail(); } });
+ }
+ window.__rlog = () => RLOG;
+-/* Lasttest (Leistungsanzeige antippen → „Lasttest“): das Auto fährt ~30 s selbst, nacheinander ist je ein Teil des Bildes abgeschaltet. Gemessen wird die
++/* Lasttest (Leistungsanzeige antippen → „Lasttest“): das Auto fährt ~30–55 s selbst, nacheinander ist je ein Teil des Bildes abgeschaltet. Gemessen wird die
+    Rechenzeit pro Bild (CPU) und ihr Anteil „Zeichnen“ – die Bildrate selbst sagt bei aktivem Bildtakt nichts (sie bleibt bei 60). Die Zeile, in der „Zeichnen“
+-   deutlich fällt, zeigt, wo der Aufwand auf DIESEM Gerät steckt. Ergebnis als Tabelle und als Text zum Kopieren. */
+-const LTEST = { on: false, i: -1, t0: 0, t1: 0, n: 0, cpu: 0, rnd: 0, res: [], bot: null, txt: '' };
++   deutlich fällt, zeigt, wo der Aufwand auf DIESEM Gerät steckt. Ergebnis als Tabelle und als Text zum Kopieren.
++   v3.10: „Zeichnen“ misst nur das Abschicken der Befehle – ob die Grafikkarte an den PIXELN hängt (Auflösung, Kantenglättung, Nachbearbeitung), sah man damit nicht.
++   Neue Spalte „Bild fertig“: bei jedem 6. Bild wartet der Test mit gl.finish(), bis die Grafikkarte wirklich fertig ist (Zeichnen + Wartezeit; wie window.__perf).
++   Dazu Schritte für die Pixelseite. Schritte, die Puffer neu anlegen, stellen danach den Normalzustand über dieselben Wege wieder her (resize bzw. buildComposer + resize). */
++const LTEST = { on: false, i: -1, t0: 0, t1: 0, n: 0, cpu: 0, rnd: 0, gpu: 0, gn: 0, res: [], bot: null, txt: '' };
++const ltDepth = on => { for (const t of [composer.renderTarget1, composer.renderTarget2]) renderer.properties.get(t).__ignoreDepthValues = on; };   /* Feld von three r160 (updateMultisampleRenderTarget): die MSAA-Tiefe wird verworfen statt aufgelöst. Gilt bis zum nächsten Neuanlegen des Ziels */
+ const LT_STEPS = [
+   ['Normal', () => {}, () => {}],
+   ['ohne eigenes Auto', () => { window.__hideOwn = true; }, () => { window.__hideOwn = false; }],
+@@ -14138,6 +14308,13 @@ const LT_STEPS = [
+   ['ohne Schatten', () => { LTEST.sa = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; }, () => { renderer.shadowMap.autoUpdate = LTEST.sa; }],
+   ['ohne zweiten Durchgang (eigenes Auto)', () => { window.__noSplit = true; }, () => { window.__noSplit = false; }],
+   ['ohne Nachbearbeitung', () => { window.__ptPlain = true; }, () => { window.__ptPlain = false; }],
++  ['halbe Pixelzahl (Auflösung × 0,71)', () => { DYN.scale = Math.SQRT1_2; resize(); }, () => { DYN.scale = 1; resize(); }],
++  ['ohne Kantenglättung (MSAA)', () => { window.__noMsaa = true; buildComposer(); resize(); }, () => { window.__noMsaa = false; buildComposer(); resize(); }, () => !!composer],
++  ['Tiefe nicht auflösen', () => ltDepth(true), () => ltDepth(false), () => !!composer && !WX.ssr],   /* nur als Messschritt: im Trockenen liest niemand die aufgelöste Tiefe (bei Regen die Pfützen-Spiegelung). Ob das am Gerät etwas bringt und heil bleibt, zeigt nur das Gerät – der Testbrowser verwirft nichts */
++  ['ohne Leuchten und Lichtstrahlen', () => { bloomPass.enabled = raysPass.enabled = false; finishPass.uniforms.uBloom.value = 0; }, () => { bloomPass.enabled = raysPass.enabled = true; }, () => !!composer],
++  ['wie v3.09: Helm/TV mit drei Auflösungen je Bild', () => { window.__oldRes = true; }, () => { window.__oldRes = false; }, () => !!composer && (S.cam === 2 || S.cam === 3)],   /* Gegenproben zu den Einsparungen aus v3.10: ist die Zeile langsamer als „Normal“, wirkt die Einsparung auf diesem Gerät */
++  ['wie v3.09: zwei Bildpuffer im Wechsel', () => { window.__oldSwap = true; }, () => { window.__oldSwap = false; buildComposer(); resize(); }, () => !!composer && !finishPass.swap0],   /* danach neu aufbauen: gibt den zweiten Puffer wieder frei */
++  ['wie v3.09: Schärfen und Farbsaum überall', () => { window.__oldFin = true; }, () => { window.__oldFin = false; }, () => !!composer],
+   ['Regen: ohne Tropfen und Lichtkegel-Regen', () => { window.__noRain = true; }, () => { window.__noRain = false; }, () => WX.on],
+   ['Regen: ohne Gischt', () => { window.__noSpray = true; SPRAY.clear(); }, () => { window.__noSpray = false; }, () => WX.on],
+   ['Regen: ohne Pfützen-Spiegelung', () => { window.__noSSR = true; applyWeather(WX.cur, true); }, () => { window.__noSSR = false; applyWeather(WX.cur, true); }, () => WX.on && S.gfx !== 'low'],
+@@ -14148,10 +14325,10 @@ const LT_STEPS = [
+ ];
+ function ltStart() { if (LTEST.on || RLOG.on || !running || paused || raceState !== 'race') return; LTEST.on = true; LTEST.i = -1; LTEST.res = []; LTEST.bot = [window.__plAI, profBot]; window.__plAI = true; profBot = buildProfile(45.5, VTOP, 44, KR); ltNext(performance.now()); }
+ function ltNext(now, abort) {
+-  if (LTEST.i >= 0) { const s = LT_STEPS[LTEST.i], n = Math.max(1, LTEST.n); if (!abort && LTEST.t1) LTEST.res.push([s[0], LTEST.cpu / n, LTEST.rnd / n, LTEST.n * 1000 / Math.max(1, now - LTEST.t1)]); try { s[2](); } catch (e) {} }
++  if (LTEST.i >= 0) { const s = LT_STEPS[LTEST.i], n = Math.max(1, LTEST.n); if (!abort && LTEST.t1) LTEST.res.push([s[0], LTEST.cpu / n, LTEST.rnd / n, LTEST.n * 1000 / Math.max(1, now - LTEST.t1), LTEST.gn ? LTEST.gpu / LTEST.gn : NaN]); try { s[2](); } catch (e) {} }
+   LTEST.i++; while (!abort && LTEST.i < LT_STEPS.length && LT_STEPS[LTEST.i][3] && !LT_STEPS[LTEST.i][3]()) LTEST.i++;   /* Schritte mit Bedingung (Regen) nur, wenn sie zutrifft */
+   if (abort || LTEST.i >= LT_STEPS.length) { LTEST.on = false; window.__plAI = LTEST.bot[0]; profBot = LTEST.bot[1]; ltShow(); return; }
+-  try { LT_STEPS[LTEST.i][1](); } catch (e) {} LTEST.t0 = now; LTEST.t1 = 0; LTEST.n = 0; LTEST.cpu = LTEST.rnd = 0;
++  try { LT_STEPS[LTEST.i][1](); } catch (e) {} LTEST.t0 = now; LTEST.t1 = 0; LTEST.n = 0; LTEST.cpu = LTEST.rnd = LTEST.gpu = LTEST.gn = 0;
+   if (PERF.txt) PERF.txt.innerHTML = 'Lasttest ' + (LTEST.i + 1) + '/' + LT_STEPS.length + ' <i>·</i> ' + LT_STEPS[LTEST.i][0] + '<br><i>das Auto fährt selbst · antippen = abbrechen</i>';
+ }
+ function ltFrame(now, c) {
+@@ -14159,14 +14336,16 @@ function ltFrame(now, c) {
+   const el = now - LTEST.t0; if (el < 700) return;   // Einschwingen
+   if (!LTEST.t1) { LTEST.t1 = now; return; }
+   LTEST.n++; LTEST.cpu += c; LTEST.rnd += PERF.rT;
++  if (LTEST.n % 6 === 0) { const g0 = performance.now(); try { renderer.getContext().finish(); } catch (e) {} LTEST.gpu += PERF.rT + performance.now() - g0; LTEST.gn++; }   /* v3.10: „Bild fertig“ – nur jedes 6. Bild, damit das Warten die Bildrate der Messung kaum verändert; c (CPU) ist da schon gemessen */
+   if (el >= 2700) ltNext(now);
+ }
+ function ltShow() {
+   if (!LTEST.res.length) return; let gpu = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = e ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)).slice(0, 60) : ''; } catch (e) {}
+   const head = 'Lasttest · v' + VERSION + ' · ' + TRK.name + ' · Grafik ' + S.gfx + ' · Kamera ' + S.cam + ' · ' + canvas.width + '×' + canvas.height;
+-  LTEST.txt = [head, gpu, '', 'Messung | CPU ms | Zeichnen ms | FPS', ...LTEST.res.map(r => r[0] + ' | ' + r[1].toFixed(1) + ' | ' + r[2].toFixed(1) + ' | ' + r[3].toFixed(0))].join('\n');
+-  ptBox('<b>' + head + '</b><br><small>' + gpu + '</small><table><tr><th>Messung</th><th>CPU ms</th><th>Zeichnen ms</th><th>FPS</th></tr>' +
+-    LTEST.res.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1].toFixed(1) + '</td><td>' + r[2].toFixed(1) + '</td><td>' + r[3].toFixed(0) + '</td></tr>').join('') + '</table>', () => LTEST.txt);
++  const gf = r => r[4] >= 0 ? r[4].toFixed(1) : '–';   /* – = in diesem Schritt kam kein 6. Bild zustande (sehr niedrige Bildrate) */
++  LTEST.txt = [head, gpu, '', 'Messung | CPU ms | Zeichnen ms | FPS | Bild fertig ms', ...LTEST.res.map(r => r[0] + ' | ' + r[1].toFixed(1) + ' | ' + r[2].toFixed(1) + ' | ' + r[3].toFixed(0) + ' | ' + gf(r)), '', 'Bild fertig = Zeichnen + Warten, bis die Grafikkarte das Bild fertig hat (jedes 6. Bild, gl.finish)'].join('\n');
++  ptBox('<b>' + head + '</b><br><small>' + gpu + '</small><table><tr><th>Messung</th><th>CPU ms</th><th>Zeichnen ms</th><th>FPS</th><th>Bild fertig ms</th></tr>' +
++    LTEST.res.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1].toFixed(1) + '</td><td>' + r[2].toFixed(1) + '</td><td>' + r[3].toFixed(0) + '</td><td>' + gf(r) + '</td></tr>').join('') + '</table><small>Bild fertig = Zeichnen + Warten, bis die Grafikkarte das Bild fertig hat (jedes 6. Bild)</small><br>', () => LTEST.txt);
+ }
+ // Ergebnis-/Auswahlkasten: Inhalt + „Alles kopieren“ (wenn es Text gibt) + „Schließen“
+ function ptBox(html, textFn) {
+@@ -14181,7 +14360,7 @@ function ptBox(html, textFn) {
+ function perfMenu() {
+   if (RLOG.on) { rlogEnd(); return; } if (LTEST.on) { ltNext(performance.now(), true); return; }
+   if (!running || paused || raceState !== 'race') return;
+-  const d = ptBox('<b>Messung starten</b><br><small>Das Auto fährt solange selbst.</small><br><button id="ptRl">Ruckler-Protokoll (1 Runde)</button> <button id="ptLt">Lasttest (30 s)</button><br>');
++  const d = ptBox('<b>Messung starten</b><br><small>Das Auto fährt solange selbst.</small><br><button id="ptRl">Ruckler-Protokoll (1 Runde)</button> <button id="ptLt">Lasttest (' + Math.round(LT_STEPS.filter(s => !s[3] || s[3]()).length * 2.7) + ' s)</button><br>');
+   d.querySelector('#ptRl').addEventListener('click', () => { d.remove(); rlogStart(); }); d.querySelector('#ptLt').addEventListener('click', () => { d.remove(); ltStart(); });
+ }
+ window.__ltest = () => LTEST;

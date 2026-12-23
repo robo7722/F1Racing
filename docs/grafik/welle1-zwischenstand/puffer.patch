@@ -1,0 +1,170 @@
+diff --git a/index.html b/index.html
+index 7e616c1..cef13f7 100644
+--- a/index.html
++++ b/index.html
+@@ -2523,17 +2523,25 @@ const FinishShader = {
+         uv += drp.xy * vec2(1.0 / uAspect, 1.0); drp.z = min(drp.z, 1.0); }
+       vec2 c = uv - 0.5; float r = length(c);
+       float top = smoothstep(0.9, 1.5, sp); float amt = (sp * 0.085 + top * top * 0.07) * smoothstep(0.12, 0.7, r) * mix(0.2 + top * 0.15, 1.0, smoothstep(0.42, 0.75, uv.y)) + uBoost * 0.075 * smoothstep(0.08, 0.6, r);   // nahe Höchstgeschwindigkeit und bei Boost deutlich mehr Radialunschärfe   // Fahrbahn, Linien und Curbs (untere Bildhälfte) bleiben scharf
++      float bw = smoothstep(0.0004, 0.006, amt * r);   // weicher Übergang scharf -> verwischt (vorher harte Schwelle: runde Kante, v. a. bei Boost)
++      // v3.10: Wo die Radialunschärfe voll greift (bw == 1.0, also amt * r >= 0.006: ab ~210 km/h die oberen Bildecken, bei Höchsttempo der obere Bildrand, mit Boost fast das ganze Bild), ersetzt
++      // mix(…, 1.0) unten das geschärfte Bild vollständig, und der Farbsaum hat dort das Gewicht 0. Beides wird dort nicht mehr gerechnet: 4 + 2 von 16 Abtastungen je Pixel.
++      // Bewusst die exakte Grenze 1.0 und nicht „fast 1“ – so bleibt das Bild Pixel für Pixel gleich (nachgemessen). Testschalter window.__oldFin = true: alter Weg (FIN_ALT).
++      #ifdef FIN_ALT
++        bool nv = true;
++      #else
++        bool nv = bw < 1.0;
++      #endif
+       vec3 col = texture2D(tDiffuse, uv).rgb;
+-      if (uSharp > 0.01) {   // Nachschärfen (gleicht die niedrigere Renderauflösung aus), begrenzt gegen helle Säume
++      if (uSharp > 0.01 && nv) {   // Nachschärfen (gleicht die niedrigere Renderauflösung aus), begrenzt gegen helle Säume
+         vec3 nb = texture2D(tDiffuse, uv + vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, uv - vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, uv + vec2(0.0, uTexel.y)).rgb + texture2D(tDiffuse, uv - vec2(0.0, uTexel.y)).rgb;
+         col += clamp((col - nb * 0.25) * uSharp, -col * 0.3, col * 0.3);
+       }
+-      float bw = smoothstep(0.0004, 0.006, amt * r);   // weicher Übergang scharf -> verwischt (vorher harte Schwelle: runde Kante, v. a. bei Boost)
+       if (bw > 0.0) { float j = hash12(gl_FragCoord.xy + fract(uTime) * 61.0); vec3 acc = vec3(0.0); float tot = 0.0;   // Radialunschärfe mit zufälligem Versatz je Pixel: weich statt Doppelbilder
+         for (int i = 0; i < 8; i++) { float t = (float(i) + j) / 8.0, w = 1.0 - t * 0.5; acc += texture2D(tDiffuse, uv - c * amt * t).rgb * w; tot += w; } col = mix(col, acc / tot, bw); }
+       // chromatische Aberration am Bildrand (stärker bei Tempo)
+       float ca = (0.0004 + sp * 0.0018 + uBoost * 0.002) * smoothstep(0.35, 0.75, r);   // nur ganz am Rand, damit Curbs und Linien nicht farbig verschmieren
+-      if (ca > 0.00005) { float cm = 0.85 * (1.0 - bw); col.r = mix(col.r, texture2D(tDiffuse, uv + c * ca).r, cm); col.b = mix(col.b, texture2D(tDiffuse, uv - c * ca).b, cm); }   // nicht im verwischten Bereich: dort kämen Rot und Blau scharf, Grün verwischt (rosa/grüne Flecken an Bäumen und Banden bei Höchsttempo, v2.97 behoben)
++      if (ca > 0.00005 && nv) { float cm = 0.85 * (1.0 - bw); col.r = mix(col.r, texture2D(tDiffuse, uv + c * ca).r, cm); col.b = mix(col.b, texture2D(tDiffuse, uv - c * ca).b, cm); }   // nicht im verwischten Bereich: dort kämen Rot und Blau scharf, Grün verwischt (rosa/grüne Flecken an Bäumen und Banden bei Höchsttempo, v2.97 behoben)
+       if (uEra > 0.5) {
+         if (uEra < 1.5 || uEra > 4.5) { vec2 o = vec2(0.0005, 0.0008);   // Film (Farbe 1970 und Schwarz-Weiß 1967): nur ein Hauch weicher (v2.69: vorher viel zu unscharf)
+           vec3 b = texture2D(tDiffuse, uv + o).rgb + texture2D(tDiffuse, uv - o).rgb + texture2D(tDiffuse, uv + vec2(o.x, -o.y)).rgb + texture2D(tDiffuse, uv - vec2(o.x, -o.y)).rgb; col = mix(col, b * 0.25, 0.3); }
+@@ -2734,8 +2742,22 @@ function carPass(cam, part) {
+   finally { gl.depthRange(0, 1); for (const o of _hid) o.visible = true; _hid.length = 0; renderer.setTransparentSort(null); scene.matrixWorldAutoUpdate = mu;
+     cam.layers.mask = mask; scene.background = bg; renderer.shadowMap.autoUpdate = sa; renderer.autoClear = ac; }
+ }
++// Leistung (v3.10): Three.js löst ein MSAA-Ziel nach JEDEM render() auf (blitFramebuffer über das ganze Bild, Farbe und Tiefe – WebGLRenderer.js: updateMultisampleRenderTarget
++// am Ende von render()). In Helm-/TV-Kamera sind das drei Aufrufe ins selbe Ziel (Auto, Welt, durchsichtige Autoteile – gemessen in Monza: immer alle drei), also drei
++// Auflösungen je Bild, von denen nur die letzte gebraucht wird: die aufgelöste Textur liest erst die Nachbearbeitung (die Pfützen-Spiegelung liest den ANDEREN Puffer). Auf
++// Handy-Grafikkarten heißt jede Zwischen-Auflösung zusätzlich: alle Abtastwerte in den Speicher schreiben und für den nächsten Durchgang wieder laden.
++// resHold() hält die Auflösung zurück: Three.js prüft dafür nur renderTarget.samples > 0 – der Wert steht während des Durchgangs auf 0. Das Ziel ist da schon gebunden;
++// bindet Three.js es mittendrin neu (nach der Schattenkarte), bekommt es für diesen Moment den echten Wert (resSet), sonst nähme es den falschen Puffer.
++// Gemessen (Monza, Helm und TV): 3 -> 1 Auflösung je Bild, Bild unverändert. Hängt an three r160 (fest eingebunden). Testschalter window.__oldRes = true: alter Weg.
++const _rh = { rt: null, ns: 0, set: null };
++function resSet(t, a, b) { const q = _rh; q.rt.samples = q.ns; q.set.call(renderer, t, a, b); if (t === q.rt) t.samples = 0; }
++function resHold() { const rt = renderer.getRenderTarget(); if (!rt || !(rt.samples > 0) || _rh.rt || window.__oldRes) return false;
++  _rh.rt = rt; _rh.ns = rt.samples; _rh.set = renderer.setRenderTarget; renderer.setRenderTarget = resSet; rt.samples = 0; return true; }
++function resFree() { const q = _rh; q.rt.samples = q.ns; renderer.setRenderTarget = q.set; q.rt = q.set = null; }
+ // world(): zeichnet die Welt ins schon gelöschte Ziel (ohne selbst zu löschen)
+-function carFirst(cam, world) { const gl = renderer.getContext(); carPass(cam, 1); gl.depthRange(CAR_DR, 1); try { withWorldNear(world, cam); } finally { gl.depthRange(0, 1); } carPass(cam, 2); }
++function carFirst(cam, world) { const gl = renderer.getContext(); let h = resHold(); try { carPass(cam, 1); } finally { if (h) resFree(); }
++  gl.depthRange(CAR_DR, 1); h = _seeN > 0 && resHold();   /* die Welt nur dann nicht auflösen, wenn carPass(2) gleich wirklich zeichnet (und damit auflöst) – dieselbe Bedingung wie dort */
++  try { withWorldNear(world, cam); } finally { gl.depthRange(0, 1); if (h) resFree(); } carPass(cam, 2); }
+ // QC-Bot: eine beliebige Kamera so zeichnen wie das Spiel (Cockpit-Nahgrenze -> zwei Durchgänge) in das gerade gesetzte Ziel
+ function renderLikeGame(cam) { if (!(cam.near < 0.2 && pl && pl.mesh && pl.mesh.g)) return renderer.render(scene, cam);
+   if (window.__oldCar) { withWorldNear(() => renderer.render(scene, cam), cam); drawOwnCar(cam); return; }
+@@ -2743,6 +2765,7 @@ function renderLikeGame(cam) { if (!(cam.near < 0.2 && pl && pl.mesh && pl.mesh.
+   try { carFirst(cam, () => renderer.render(scene, cam)); } finally { renderer.autoClear = ac; } }
+ class SplitRenderPass extends RenderPass {
+   render(r, wb, rb, dt, mask) {
++    finSync();
+     if (WX.ssr) wxFrame(wb);
+     if (!splitOn()) return super.render(r, wb, rb, dt, mask);
+     if (window.__oldCar) { withWorldNear(() => super.render(r, wb, rb, dt, mask)); r.setRenderTarget(this.renderToScreen ? null : rb); drawOwnCar(); return; }
+@@ -2752,11 +2775,20 @@ class SplitRenderPass extends RenderPass {
+ }
+ function renderPlain() { if (!splitOn()) return renderer.render(scene, camera); renderer.setRenderTarget(null); renderLikeGame(camera); }
+ let composer = null, bloomPass = null, finishPass = null, raysPass = null;
++// v3.10: Der Finish-Durchgang zeichnet auf die Leinwand; sein Puffertausch (needsSwap) bewirkt nur, dass die Szene abwechselnd in beiden Composer-Zielen landet. Das braucht
++// allein die Pfützen-Spiegelung (das jeweils andere Ziel hält Farbe + Tiefe des letzten Bildes, siehe wxFrame). Im Trockenen auf „Schön“ wird nicht mehr getauscht: die Szene
++// bleibt in renderTarget1, das zweite Ziel wird nie gebunden und belegt damit keinen Grafikspeicher (Three.js legt ein Ziel erst beim ersten Binden an) – gerechnet
++// 60 B/Pixel bei 4× MSAA = rund 55 MB bei 1280×720, 36 B/Pixel bei 2× = rund 40 MB am Handy (1562×703). „Ultra“ (der AO-Durchgang schreibt ins zweite Ziel) und Regen bleiben wie bisher.
++// finSync() läuft je Bild vor der Szene und wendet zwei Testschalter an: window.__oldSwap = true (immer tauschen, wie bis v3.09), window.__oldFin = true (Finish-Shader alt).
++function finSync() { const f = finishPass; if (!f) return; f.needsSwap = f.swap0 || !!window.__oldSwap;
++  const d = f.material.defines, alt = !!window.__oldFin; if (alt !== (d.FIN_ALT !== undefined)) { if (alt) d.FIN_ALT = ''; else delete d.FIN_ALT; f.material.needsUpdate = true; } }
+ function buildComposer() {
+-  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); composer = null; }
++  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose();
++    if (bloomPass) for (const t of bloomPass.down.concat(bloomPass.up)) t.dispose(); if (raysPass) { raysPass.rt.dispose(); raysPass.vis.dispose(); }   /* v3.10: auch die Ziele von Leuchten und Lichtstrahlen freigeben – bisher blieben bei jedem Neuaufbau (Wetterwechsel, Grafikstufe) 10 Texturen stehen */
++    composer = null; }
+   if (S.gfx === 'low') return;
+   const ultra = S.gfx === 'ultra';
+-  const rt = new THREE.WebGLRenderTarget(Math.max(1, innerWidth), Math.max(1, innerHeight), { type: THREE.HalfFloatType, samples: ultra || !isTouch ? 4 : 2 });
++  const rt = new THREE.WebGLRenderTarget(Math.max(1, innerWidth), Math.max(1, innerHeight), { type: THREE.HalfFloatType, samples: window.__noMsaa ? 0 : ultra || !isTouch ? 4 : 2 });   /* __noMsaa: nur für den Lasttest (Schritt „ohne Kantenglättung“) */
+   WX.ssr = wxSSRWanted(); WX.nf.w = 0; WX.w = 0;
+   if (WX.ssr) rt.depthTexture = new THREE.DepthTexture(rt.width, rt.height);   /* Regen: die Pfützen-Spiegelung liest die Tiefe des letzten Bildes (Three.js löst die Tiefe ohnehin mit auf – hier landet sie in einer Textur statt in einem Puffer) */
+   composer = new EffectComposer(renderer, rt);
+@@ -2772,6 +2804,7 @@ function buildComposer() {
+   composer.addPass(bloomPass);
+   raysPass = new SunRaysPass(0.25); composer.addPass(raysPass);
+   finishPass = new ShaderPass(FinishShader); composer.addPass(finishPass);
++  finishPass.swap0 = WX.ssr || ultra; composer.swapBuffers();   /* v3.10 (siehe finSync): ohne Tausch bleibt die Szene im Lese-Puffer – das soll renderTarget1 sein, das precompile() ohnehin bindet (der Composer beginnt mit renderTarget2) */
+   applyLook();
+ }
+ function applyLook() {
+@@ -14125,10 +14158,14 @@ function rlogEnd() {
+     try { navigator.clipboard.writeText(R.txt).then(() => { b.textContent = 'Kopiert ✓'; }, fail); } catch (e) { fail(); } });
+ }
+ window.__rlog = () => RLOG;
+-/* Lasttest (Leistungsanzeige antippen → „Lasttest“): das Auto fährt ~30 s selbst, nacheinander ist je ein Teil des Bildes abgeschaltet. Gemessen wird die
++/* Lasttest (Leistungsanzeige antippen → „Lasttest“): das Auto fährt ~30–55 s selbst, nacheinander ist je ein Teil des Bildes abgeschaltet. Gemessen wird die
+    Rechenzeit pro Bild (CPU) und ihr Anteil „Zeichnen“ – die Bildrate selbst sagt bei aktivem Bildtakt nichts (sie bleibt bei 60). Die Zeile, in der „Zeichnen“
+-   deutlich fällt, zeigt, wo der Aufwand auf DIESEM Gerät steckt. Ergebnis als Tabelle und als Text zum Kopieren. */
+-const LTEST = { on: false, i: -1, t0: 0, t1: 0, n: 0, cpu: 0, rnd: 0, res: [], bot: null, txt: '' };
++   deutlich fällt, zeigt, wo der Aufwand auf DIESEM Gerät steckt. Ergebnis als Tabelle und als Text zum Kopieren.
++   v3.10: „Zeichnen“ misst nur das Abschicken der Befehle – ob die Grafikkarte an den PIXELN hängt (Auflösung, Kantenglättung, Nachbearbeitung), sah man damit nicht.
++   Neue Spalte „Bild fertig“: bei jedem 6. Bild wartet der Test mit gl.finish(), bis die Grafikkarte wirklich fertig ist (Zeichnen + Wartezeit; wie window.__perf).
++   Dazu Schritte für die Pixelseite. Schritte, die Puffer neu anlegen, stellen danach den Normalzustand über dieselben Wege wieder her (resize bzw. buildComposer + resize). */
++const LTEST = { on: false, i: -1, t0: 0, t1: 0, n: 0, cpu: 0, rnd: 0, gpu: 0, gn: 0, res: [], bot: null, txt: '' };
++const ltDepth = on => { for (const t of [composer.renderTarget1, composer.renderTarget2]) renderer.properties.get(t).__ignoreDepthValues = on; };   /* Feld von three r160 (updateMultisampleRenderTarget): die MSAA-Tiefe wird verworfen statt aufgelöst. Gilt bis zum nächsten Neuanlegen des Ziels */
+ const LT_STEPS = [
+   ['Normal', () => {}, () => {}],
+   ['ohne eigenes Auto', () => { window.__hideOwn = true; }, () => { window.__hideOwn = false; }],
+@@ -14138,6 +14175,13 @@ const LT_STEPS = [
+   ['ohne Schatten', () => { LTEST.sa = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; }, () => { renderer.shadowMap.autoUpdate = LTEST.sa; }],
+   ['ohne zweiten Durchgang (eigenes Auto)', () => { window.__noSplit = true; }, () => { window.__noSplit = false; }],
+   ['ohne Nachbearbeitung', () => { window.__ptPlain = true; }, () => { window.__ptPlain = false; }],
++  ['halbe Pixelzahl (Auflösung × 0,71)', () => { DYN.scale = Math.SQRT1_2; resize(); }, () => { DYN.scale = 1; resize(); }],
++  ['ohne Kantenglättung (MSAA)', () => { window.__noMsaa = true; buildComposer(); resize(); }, () => { window.__noMsaa = false; buildComposer(); resize(); }, () => !!composer],
++  ['Tiefe nicht auflösen', () => ltDepth(true), () => ltDepth(false), () => !!composer && !WX.ssr],   /* nur als Messschritt: im Trockenen liest niemand die aufgelöste Tiefe (bei Regen die Pfützen-Spiegelung). Ob das am Gerät etwas bringt und heil bleibt, zeigt nur das Gerät – der Testbrowser verwirft nichts */
++  ['ohne Leuchten und Lichtstrahlen', () => { bloomPass.enabled = raysPass.enabled = false; finishPass.uniforms.uBloom.value = 0; }, () => { bloomPass.enabled = raysPass.enabled = true; }, () => !!composer],
++  ['wie v3.09: Helm/TV mit drei Auflösungen je Bild', () => { window.__oldRes = true; }, () => { window.__oldRes = false; }, () => !!composer && (S.cam === 2 || S.cam === 3)],   /* Gegenproben zu den Einsparungen aus v3.10: ist die Zeile langsamer als „Normal“, wirkt die Einsparung auf diesem Gerät */
++  ['wie v3.09: zwei Bildpuffer im Wechsel', () => { window.__oldSwap = true; }, () => { window.__oldSwap = false; buildComposer(); resize(); }, () => !!composer && !finishPass.swap0],   /* danach neu aufbauen: gibt den zweiten Puffer wieder frei */
++  ['wie v3.09: Schärfen und Farbsaum überall', () => { window.__oldFin = true; }, () => { window.__oldFin = false; }, () => !!composer],
+   ['Regen: ohne Tropfen und Lichtkegel-Regen', () => { window.__noRain = true; }, () => { window.__noRain = false; }, () => WX.on],
+   ['Regen: ohne Gischt', () => { window.__noSpray = true; SPRAY.clear(); }, () => { window.__noSpray = false; }, () => WX.on],
+   ['Regen: ohne Pfützen-Spiegelung', () => { window.__noSSR = true; applyWeather(WX.cur, true); }, () => { window.__noSSR = false; applyWeather(WX.cur, true); }, () => WX.on && S.gfx !== 'low'],
+@@ -14148,10 +14192,10 @@ const LT_STEPS = [
+ ];
+ function ltStart() { if (LTEST.on || RLOG.on || !running || paused || raceState !== 'race') return; LTEST.on = true; LTEST.i = -1; LTEST.res = []; LTEST.bot = [window.__plAI, profBot]; window.__plAI = true; profBot = buildProfile(45.5, VTOP, 44, KR); ltNext(performance.now()); }
+ function ltNext(now, abort) {
+-  if (LTEST.i >= 0) { const s = LT_STEPS[LTEST.i], n = Math.max(1, LTEST.n); if (!abort && LTEST.t1) LTEST.res.push([s[0], LTEST.cpu / n, LTEST.rnd / n, LTEST.n * 1000 / Math.max(1, now - LTEST.t1)]); try { s[2](); } catch (e) {} }
++  if (LTEST.i >= 0) { const s = LT_STEPS[LTEST.i], n = Math.max(1, LTEST.n); if (!abort && LTEST.t1) LTEST.res.push([s[0], LTEST.cpu / n, LTEST.rnd / n, LTEST.n * 1000 / Math.max(1, now - LTEST.t1), LTEST.gn ? LTEST.gpu / LTEST.gn : NaN]); try { s[2](); } catch (e) {} }
+   LTEST.i++; while (!abort && LTEST.i < LT_STEPS.length && LT_STEPS[LTEST.i][3] && !LT_STEPS[LTEST.i][3]()) LTEST.i++;   /* Schritte mit Bedingung (Regen) nur, wenn sie zutrifft */
+   if (abort || LTEST.i >= LT_STEPS.length) { LTEST.on = false; window.__plAI = LTEST.bot[0]; profBot = LTEST.bot[1]; ltShow(); return; }
+-  try { LT_STEPS[LTEST.i][1](); } catch (e) {} LTEST.t0 = now; LTEST.t1 = 0; LTEST.n = 0; LTEST.cpu = LTEST.rnd = 0;
++  try { LT_STEPS[LTEST.i][1](); } catch (e) {} LTEST.t0 = now; LTEST.t1 = 0; LTEST.n = 0; LTEST.cpu = LTEST.rnd = LTEST.gpu = LTEST.gn = 0;
+   if (PERF.txt) PERF.txt.innerHTML = 'Lasttest ' + (LTEST.i + 1) + '/' + LT_STEPS.length + ' <i>·</i> ' + LT_STEPS[LTEST.i][0] + '<br><i>das Auto fährt selbst · antippen = abbrechen</i>';
+ }
+ function ltFrame(now, c) {
+@@ -14159,14 +14203,16 @@ function ltFrame(now, c) {
+   const el = now - LTEST.t0; if (el < 700) return;   // Einschwingen
+   if (!LTEST.t1) { LTEST.t1 = now; return; }
+   LTEST.n++; LTEST.cpu += c; LTEST.rnd += PERF.rT;
++  if (LTEST.n % 6 === 0) { const g0 = performance.now(); try { renderer.getContext().finish(); } catch (e) {} LTEST.gpu += PERF.rT + performance.now() - g0; LTEST.gn++; }   /* v3.10: „Bild fertig“ – nur jedes 6. Bild, damit das Warten die Bildrate der Messung kaum verändert; c (CPU) ist da schon gemessen */
+   if (el >= 2700) ltNext(now);
+ }
+ function ltShow() {
+   if (!LTEST.res.length) return; let gpu = ''; try { const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = e ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)).slice(0, 60) : ''; } catch (e) {}
+   const head = 'Lasttest · v' + VERSION + ' · ' + TRK.name + ' · Grafik ' + S.gfx + ' · Kamera ' + S.cam + ' · ' + canvas.width + '×' + canvas.height;
+-  LTEST.txt = [head, gpu, '', 'Messung | CPU ms | Zeichnen ms | FPS', ...LTEST.res.map(r => r[0] + ' | ' + r[1].toFixed(1) + ' | ' + r[2].toFixed(1) + ' | ' + r[3].toFixed(0))].join('\n');
+-  ptBox('<b>' + head + '</b><br><small>' + gpu + '</small><table><tr><th>Messung</th><th>CPU ms</th><th>Zeichnen ms</th><th>FPS</th></tr>' +
+-    LTEST.res.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1].toFixed(1) + '</td><td>' + r[2].toFixed(1) + '</td><td>' + r[3].toFixed(0) + '</td></tr>').join('') + '</table>', () => LTEST.txt);
++  const gf = r => r[4] >= 0 ? r[4].toFixed(1) : '–';   /* – = in diesem Schritt kam kein 6. Bild zustande (sehr niedrige Bildrate) */
++  LTEST.txt = [head, gpu, '', 'Messung | CPU ms | Zeichnen ms | FPS | Bild fertig ms', ...LTEST.res.map(r => r[0] + ' | ' + r[1].toFixed(1) + ' | ' + r[2].toFixed(1) + ' | ' + r[3].toFixed(0) + ' | ' + gf(r)), '', 'Bild fertig = Zeichnen + Warten, bis die Grafikkarte das Bild fertig hat (jedes 6. Bild, gl.finish)'].join('\n');
++  ptBox('<b>' + head + '</b><br><small>' + gpu + '</small><table><tr><th>Messung</th><th>CPU ms</th><th>Zeichnen ms</th><th>FPS</th><th>Bild fertig ms</th></tr>' +
++    LTEST.res.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1].toFixed(1) + '</td><td>' + r[2].toFixed(1) + '</td><td>' + r[3].toFixed(0) + '</td><td>' + gf(r) + '</td></tr>').join('') + '</table><small>Bild fertig = Zeichnen + Warten, bis die Grafikkarte das Bild fertig hat (jedes 6. Bild)</small><br>', () => LTEST.txt);
+ }
+ // Ergebnis-/Auswahlkasten: Inhalt + „Alles kopieren“ (wenn es Text gibt) + „Schließen“
+ function ptBox(html, textFn) {
+@@ -14181,7 +14227,7 @@ function ptBox(html, textFn) {
+ function perfMenu() {
+   if (RLOG.on) { rlogEnd(); return; } if (LTEST.on) { ltNext(performance.now(), true); return; }
+   if (!running || paused || raceState !== 'race') return;
+-  const d = ptBox('<b>Messung starten</b><br><small>Das Auto fährt solange selbst.</small><br><button id="ptRl">Ruckler-Protokoll (1 Runde)</button> <button id="ptLt">Lasttest (30 s)</button><br>');
++  const d = ptBox('<b>Messung starten</b><br><small>Das Auto fährt solange selbst.</small><br><button id="ptRl">Ruckler-Protokoll (1 Runde)</button> <button id="ptLt">Lasttest (' + Math.round(LT_STEPS.filter(s => !s[3] || s[3]()).length * 2.7) + ' s)</button><br>');
+   d.querySelector('#ptRl').addEventListener('click', () => { d.remove(); rlogStart(); }); d.querySelector('#ptLt').addEventListener('click', () => { d.remove(); ltStart(); });
+ }
+ window.__ltest = () => LTEST;

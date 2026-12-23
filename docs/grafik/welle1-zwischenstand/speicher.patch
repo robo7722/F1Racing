@@ -1,0 +1,130 @@
+diff --git a/index.html b/index.html
+index 7e616c1..bb03df0 100644
+--- a/index.html
++++ b/index.html
+@@ -3195,7 +3195,7 @@ const skyScene = new THREE.Scene(); scene.remove(sky, skyPB); skyScene.add(skyPB
+ // Himmel wird einmal je Strecke in zwei Cubemaps gebacken: Grundhimmel (Streuung, Sonne, Dunst) und Wolkenebene (vormultipliziert, mit Deckkraft).
+ // Im Bild zeichnet ein Würfel um die Kamera beide – NACH der Szene mit Tiefentest, d. h. nur dort, wo wirklich Himmel zu sehen ist.
+ // Die Wolken drehen sich gleichmäßig um den Zenit (statt alle 3 s eine Würfelseite neu zu rendern: das ruckelte und kostete Zeit).
+-const SKYRES = isTouch ? 768 : 1024, cubeOpt = t => ({ type: t, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
++const SKYRES = isTouch ? 768 : 1024, cubeOpt = t => ({ type: t, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });   // v3.10: ohne Tiefenpuffer – der Himmel schreibt keine Tiefe (depthWrite: false) und liegt immer vor der Fernebene der Würfelkamera; three.js legte sonst je Würfelseite einen eigenen an (12 × 1024² × 4 Byte = 48 MB, Handy 12 × 768² = 27 MB, gerechnet)
+ const SKYC = { rt: new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)), cl: new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)), rot: 0 };
+ SKYC.cam = new THREE.CubeCamera(1, 6000, SKYC.rt); SKYC.clCam = new THREE.CubeCamera(1, 6000, SKYC.cl); skyScene.add(SKYC.cam, SKYC.clCam);
+ const skyBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({
+@@ -3486,10 +3486,10 @@ TEX.asphalt = canvasTex(512, 512, (g, w, h) => { grain(g, w, h, [62, 64, 68], 22
+ const ASPH = {};
+ // eigener Foto-Asphalt je Strecke (Poly Haven, CC0) – wird erst beim Bau der Strecke nachgeladen, bis dahin der Standardbelag
+ const ROADTEX = { monza: 'asphalt_track', sil: 'asphalt_pit_lane', spa: 'worn_asphalt', rbr: 'asphalt_05', yas: 'clean_asphalt', mel: 'asphalt_01', nos: 'road_damaged_clean', vegas: 'asphalt_07', sgp: 'asphalt_03', mtl: 'asphalt_06', mc: 'asphalt_floor' }, ASPH_T = {}, ROADP = {};
+-function roadPhoto(id) { return ROADP[id] || (ROADP[id] = Promise.all(['diff', 'nor_gl'].map(m => new THREE.TextureLoader().loadAsync(`textures/${id}_${m}_1k.jpg`))).then(([d, n]) => {
++function roadPhoto(id) { if (ROADP[id]) return ROADP[id]; const p = ROADP[id] = Promise.all(['diff', 'nor_gl'].map(m => new THREE.TextureLoader().loadAsync(`textures/${id}_${m}_1k.jpg`))).then(([d, n]) => {   /* v3.10: p.tex = fertiges Texturpaar, damit buildTrack es beim Streckenwechsel sofort freigeben kann */
+   for (const t of [d, n]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso; } d.colorSpace = THREE.SRGBColorSpace; n.colorSpace = THREE.NoColorSpace;
+   const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(d.image, 0, 0, 16, 16); const px = g.getImageData(0, 0, 16, 16).data, avg = [0, 0, 0]; for (let i = 0; i < px.length; i += 4) for (let j = 0; j < 3; j++) avg[j] += px[i + j] / 256;
+-  return { d: flatTex(d), n: flatTex(n), avg }; }).catch(() => { delete ROADP[id]; return null; })); }   // Laden fehlgeschlagen (offline): beim nächsten Streckenbau erneut versuchen
++  return (p.tex = { d: flatTex(d), n: flatTex(n), avg }); }).catch(() => { if (ROADP[id] === p) delete ROADP[id]; return null; }); return p; }   // Laden fehlgeschlagen (offline): beim nächsten Streckenbau erneut versuchen
+ function asphaltFor(th) {
+   const k = th.asph || 'std'; if (ASPH[k]) return ASPH[k];
+   const O = { std: { b: 46, c: 26, t: [0, 1, 4], sp: 9000, pa: 18, cr: 0, rep: 0 }, monza: { b: 44, c: 24, t: [0, 1, 3], sp: 9000, pa: 22, cr: 0, rep: 0 },
+@@ -6487,6 +6487,13 @@ function distFade(m, d0, d1) {
+ // mit dem Licht der Strecke. Ab 120 m zeigt jeder Baum die Ansicht seines eigenen Modells, die zu seiner Drehung passt, auf einer Tafel, die sich zur Kamera
+ // dreht (4 Zeichenaufrufe für den ganzen Hintergrundwald). Zwischen 120 und 170 m teilen sich 3D-Baum und Tafel die Pixel per Punktraster.
+ let TREESPR = null; const TREESPR_RT = [], TREE_VIEWS = 8;
++// v3.10: Die Kantenglättung wird nur für das eine Backen gebraucht. three.js hält zu einem Ziel mit samples: 4 dauerhaft einen 4-fach-Farbpuffer, einen 4-fach-Tiefenpuffer und einen einfachen
++// Tiefenpuffer (36 Byte je Pixel – bis v3.09 für alle vier Tafeln bis zum nächsten Streckenbau: Monza 93 MB, Spa 192 MB, gerechnet). Jetzt: EIN Backziel (TREE_MS), das je Baumart auf Größe gebracht und danach sofort wieder
++// freigegeben wird; das fertige Bild wird Texel für Texel (texelFetch, ohne Filter) in ein schlichtes Ziel ohne Kantenglättung und ohne Tiefe kopiert. Bild pixelgleich.
++// Beide Hilfsobjekte entstehen hier beim Laden und nicht beim Streckenbau: so verbraucht der Bau gleich viele Zufallszahlen wie vorher (three.js würfelt je Objekt eine Kennung) und
++// Vorher/Nachher-Bilder mit festem Zufall bleiben vergleichbar. Testschalter window.__oldImp = true (vor dem Streckenbau) = alter Weg.
++const TREE_MS = new THREE.WebGLRenderTarget(1, 1, { samples: 4, colorSpace: THREE.SRGBColorSpace }), TREE_CP = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: null } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped: false,
++  vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: 'precision highp sampler2D; uniform sampler2D t; void main(){ gl_FragColor = texelFetch(t, ivec2(gl_FragCoord.xy), 0); }' }));
+ // Bild eines Baums aus 8 Richtungen (je 45°) nebeneinander: die Tafel zeigt später die Ansicht, die zur Drehung des Baums passt – so deckt sie sich
+ // beim Überblenden mit dem 3D-Baum. Licht immer von der Seite (wie beim 3D-Baum aus der Ferne), dafür dreht sich der Baum statt der Kamera.
+ function treeImpostor(parts, W, H) {
+@@ -6497,16 +6504,17 @@ function treeImpostor(parts, W, H) {
+   sc.environment = scene.environment; sc.fog = null; sc.background = null;
+   const cd = new THREE.Vector2(-sd.z, sd.x); if (cd.lengthSq() < 1e-4) cd.set(1, 0); cd.normalize(); const a0 = Math.atan2(cd.x, cd.y);   // Blick quer zur Sonne
+   const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H, 0, 0.1, 300); cam.position.set(cd.x * 80, 0, cd.y * 80); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+-  const cw = 288, ch = Math.min(1024, Math.round(cw * H / W / 8) * 8 || cw), n = TREE_VIEWS;
+-  const rt = new THREE.WebGLRenderTarget(cw * n, ch, { samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace }); TREESPR_RT.push(rt);   // sRGB 8 bit: halber Speicher, keine Farbstufen
++  const cw = 288, ch = Math.min(1024, Math.round(cw * H / W / 8) * 8 || cw), n = TREE_VIEWS, old = !!window.__oldImp, fin = { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, colorSpace: THREE.SRGBColorSpace };
++  const out = new THREE.WebGLRenderTarget(cw * n, ch, old ? { samples: 4, ...fin } : { depthBuffer: false, ...fin }), rt = old ? out : TREE_MS; TREESPR_RT.push(out); if (!old) rt.setSize(cw * n, ch);   // sRGB 8 bit: halber Speicher, keine Farbstufen   /* v3.10: out = bleibende Tafel-Textur, rt = Backziel mit Kantenglättung (siehe TREE_MS) */
+   const prev = renderer.getRenderTarget(), cc0 = renderer.getClearColor(new THREE.Color()), ca0 = renderer.getClearAlpha(), sa = renderer.shadowMap.autoUpdate, bo = BAKE.u.bakeOn.value;
+   renderer.shadowMap.autoUpdate = false; BAKE.u.bakeOn.value = 0;   // keine gebackenen Schatten vom Weltursprung aufs Bild
+   renderer.setRenderTarget(rt); renderer.setClearColor(0x2c3a22, 0); renderer.clear();   // dunkelgrüne, unsichtbare Füllfarbe: kein schwarzer Rand in den Mip-Stufen
+   rt.scissorTest = true;
+   for (let k = 0; k < n; k++) { tree.rotation.y = a0 - k * 2 * Math.PI / n; tree.updateMatrixWorld(true); rt.viewport.set(k * cw, 0, cw, ch); rt.scissor.set(k * cw, 0, cw, ch); renderer.setRenderTarget(rt); renderer.render(sc, cam); }   // Ansicht k = Kamera unter dem Winkel k·45° im Baum-Koordinatensystem
+   rt.scissorTest = false; rt.viewport.set(0, 0, cw * n, ch); rt.scissor.set(0, 0, cw * n, ch);
++  if (!old) { TREE_CP.material.uniforms.t.value = rt.texture; renderer.setRenderTarget(out); TREE_CP.render(renderer); TREE_CP.material.uniforms.t.value = null; rt.dispose(); }   // v3.10: in die bleibende Textur kopieren (Mip-Stufen erzeugt three.js danach wie bisher), Backziel samt Puffern freigeben
+   renderer.setRenderTarget(prev); renderer.setClearColor(cc0, ca0); renderer.shadowMap.autoUpdate = sa; BAKE.u.bakeOn.value = bo;
+-  return rt.texture;
++  return out.texture;
+ }
+ function treeSprites() {
+   for (const rt of TREESPR_RT.splice(0)) rt.dispose();
+@@ -6536,6 +6544,7 @@ function treeSprites() {
+     list.forEach(([M, c], k) => { M.decompose(v, q, sc); v.y += placeY(v.x, v.z); m4.compose(v, q, sc); im.setMatrixAt(k, m4); im.setColorAt(k, c); });
+     im.computeBoundingSphere(); im.castShadow = im.receiveShadow = false; im.userData = { noChunk: true, treeSpr: true }; trackGroup.add(im);
+   }
++  TREE_CP.material.dispose();   // v3.10: Kopier-Shader nur während des Backens (kein zusätzliches Programm im Rennen)
+ }
+ // Plastischer Rasen: kleine Grasbüschel (zwei gekreuzte, halb durchsichtige Flächen mit Halmen) auf ALLEN Grasflächen innerhalb der Absperrung
+ // (dicht in Fahrbahnnähe, nach außen lockerer). Je 40 m Strecke und Seite eine Instanz-Gruppe; blendet zwischen 40 und 68 m weich ein.
+@@ -6953,13 +6962,15 @@ function ropeLine(lat, LIM) {
+ }
+ // Bereich der Boxengasse (wird in buildTrack ab Mauer +0,2 m bis +11 m gebaut, s = −300 … +160): dort keine Geländebänder, Büsche o. Ä.
+ function pitZone(i, side) { if (TRK.noPit || side !== (TRK.pitOut ? -inSign : inSign)) return false; return i >= Math.round(modL(-310) / DS) || i <= Math.round(170 / DS); }
++const OWN_TEX = ['map', 'emissiveMap', 'normalMap', 'alphaMap', 'roughnessMap', 'metalnessMap', 'bumpMap', 'aoMap'], OWN_TEX0 = ['map'];   // v3.10: Textur-Plätze, die beim Streckenwechsel freigegeben werden, wenn die Textur userData.own trägt (OWN_TEX0 = Stand bis v3.09, Testschalter window.__oldDisp)
+ function buildTrack(key) { BID++;
+   const _bt0 = performance.now(); TRK = TRACKS[key]; TH = THEMES[TRK.theme]; WX.th0 = TH; WX.lamps.length = 0; WX.imps.length = 0; LOWER = ['chn', 'bhr', 'jed', 'mia', 'bcn', 'hun', 'zan', 'mad', 'baku', 'cota', 'mex', 'bra', 'qat'].includes(key) ? 1.2 : 4;   /* neue Strecken: Gelände hinter der Wand nur 1,2 m statt 4 m absenken – wo das Geländeband fehlt, schwebten sonst Bäume über einer 4-m-Senke */
+   trackGroup.traverse(o => {
+     if (o.geometry) o.geometry.dispose();
+-    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.userData.own) m.map.dispose(); m.dispose(); });
++    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { for (const k of (window.__oldDisp ? OWN_TEX0 : OWN_TEX)) { const t = m[k]; if (t && t.userData.own) t.dispose(); } m.dispose(); });   /* v3.10: alle eigenen Texturen der Strecke freigeben, nicht nur map – Leucht- und Reliefkarten der Fassaden (je 5,3 MB) blieben sonst im Grafikspeicher, bis der Browser sie irgendwann einsammelt */
+   });
+   trackGroup.clear(); hotelRoof = null;
++  if (!window.__oldDisp) { const keep = ROADTEX[TRK.theme] || ROADTEX[TH.asph], fr = P => { if (P) { P.d.dispose(); P.n.dispose(); } }; for (const id of Object.keys(ROADP)) if (id !== keep) { const p = ROADP[id]; delete ROADP[id]; if (p.tex) fr(p.tex); else p.then(fr); } }   /* v3.10: Foto-Asphalt nur für die aktuelle Strecke behalten (je besuchter Strecke blieben sonst 2 × 5,3 MB für immer liegen); bei der Rückkehr wird das Foto neu geladen und geglättet wie beim ersten Besuch */
+ 
+   const curve = new THREE.CatmullRomCurve3(TRK.hd.pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'centripetal');
+   { // Linie leicht glätten (Messpunkte haben kleine Dellen) und gleichmäßig neu abtasten
+@@ -8500,11 +8511,9 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+       : style === 'amber' || style === 'bronze' ? { ...CW, metal: .7, rough: .25, wall: '#6a4a22', glass: '#6a4818', glassTop: '#e8b860', frame: '#f0c878', litP: .85, warmP: 1, emiI: .95, wash: 'rgba(255,180,90,.34)', seed }
+       : style === 'green' ? { ...CW, wall: '#0e3020', glass: '#0b2a1a', glassTop: '#3c9a6a', frame: '#5fae84', litP: .3, emiI: .9, wash: 'rgba(40,255,140,.22)', seed }
+       : { wall: base, frame: '#efe6d6', glass: '#24232a', glassTop: '#4a4650', litP: lit * .8, warmP: .7, emi: 0xffffff, emiI: .9, wash: style === 'white' ? 'rgba(225,235,255,.2)' : 'rgba(255,196,130,.2)', cornice: 'rgba(255,250,240,.35)', roof: '#3a3530', seed, bays: 20, floors: 32, bayM: 3.2, floorM: 3.1, winW: .55, winH: .55, balcony: 'rgba(255,255,255,.10)' });
+-    const MAT = { gold: warm('#c99a5a', '#ffd88a', .55, 1), cream: warm('#d8c6a4', '#ffe2a8', .5, 2), white: warm('#d9d7d0', '#fff0c8', .45, 3), pink: warm('#c86a8c', '#ffc2d8', .5, 4), bronze: warm('#6b4a2a', '#ffcf7a', .6, 5, 'amber'), green: warm('#0e3020', '', .3, 9, 'green'), purple: warm('#1c1a2c', '', .3, 10, 'purple'), tan: warm('#b99a72', '#ffdca0', .5, 6), glass: warm('#2a3644', '#bfe2ff', .55, 7, 'glass'), dark: warm('#2b2c33', '#ffe6b0', .4, 8) };
++    const MAT = { gold: warm('#c99a5a', '#ffd88a', .55, 1), bronze: warm('#6b4a2a', '#ffcf7a', .6, 5, 'amber'), green: warm('#0e3020', '', .3, 9, 'green'), purple: warm('#1c1a2c', '', .3, 10, 'purple'), tan: warm('#b99a72', '#ffdca0', .5, 6), glass: warm('#2a3644', '#bfe2ff', .55, 7, 'glass') };   /* v3.10: cream, white, pink und dark entfernt – wurden erzeugt (je 3 Leinwände 1024² samt Zurücklesen), hingen aber an keinem Netz */
+     const addBox = (x, z, w, h, d, rot, mat, y0 = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), mat); m.position.set(x, y0, z); m.rotation.y = rot; m.castShadow = false; m.receiveShadow = true; const g = new THREE.Group(); g.userData.merge = true; g.add(m); trackGroup.add(g); return m; };
+     const clearOf = (x, z, r) => { const [d, j] = nearestDist(x, z), need = Math.max(WL[j], WR[j]) + r + 6; if (d >= need) return [x, z]; const dx = x - PX[j], dz = z - PZ[j], l = Math.hypot(dx, dz) || 1; return [PX[j] + dx / l * need, PZ[j] + dz / l * need]; };
+-    const tower = (x0, z0, w, h, d, rot, mat) => { const [x, z] = clearOf(x0, z0, Math.hypot(w, d) / 2); addBox(x, z, w, h, d, rot, mat); addBox(x, z, w * 1.02, 2.2, d * 1.02, rot, MAT.dark, h); excl.push([x, z, Math.hypot(w, d) / 2 + 8]); return [x, z]; };
+-    const yTower = (x0, z0, arm, h, rot, mat) => { const [x, z] = clearOf(x0, z0, arm + 10); for (let k = 0; k < 3; k++) { const a = rot + k * Math.PI * 2 / 3; addBox(x + Math.cos(a) * arm / 2, z - Math.sin(a) * arm / 2, arm, h - k * 8, 20, a, mat); } addBox(x, z, 26, h + 6, 26, rot, mat); excl.push([x, z, arm + 14]); };
+     // Hoteltürme nach OSM: echte Grundrisse und Höhen, Fassadenfarbe aus building:colour (Palazzo, Venetian creme, Wynn/Encore bronze, Cosmopolitan/Aria/Veer Glas …)
+     { const cache = {}, colM = c => cache[c] || (cache[c] = warm(c && c[0] === '#' ? c : '#d8c6a4', '#ffe2a8', .5, 20 + Object.keys(cache).length)), colW = c => cache['w' + c] || (cache['w' + c] = warm(c, '', .5, 40, 'white')), roofM = lam({ color: 0x2a2a30 });
+       const crownM = Object.fromEntries(Object.entries({ cream: 0xffd9a0, white: 0xe6eeff, amber: 0xffc060, glass: 0xcfe6ff, purple: 0xa070ff, green: 0x60ffa0 }).map(([k2, c]) => [k2, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.6), side: THREE.DoubleSide })]));
+@@ -10891,7 +10900,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     const gulf = TH.asph === 'yas';   // Golf: helle, moderne Wohnanlagen mit großen Glasflächen, abends warm beleuchtet
+     const rivi = !!TRK.mc;   // Monaco (nach Fotos): warme Putzfassaden in Creme/Ocker/Lachsrosa, Terrakotta-Dächer, hellgraue Fensterläden
+     const resiM = rivi ? facadeMat({ shutter: ['#6f8466', '#8a6a4a', '#5b7288', '#9a8a68', '#7a4f3a'], wall: '#f1e4cc', frame: '#fbf5ea', balcony: '#fff9f0', glass: '#4c5966', glassTop: '#b0bfcc', litP: .14, emiI: .55, roof: '#a3705c', seed: 9, bays: 10, floors: 14, bayM: 4.2, floorM: 3.2, relief: 4 }) : gulf ? facadeMat({ wall: '#f3eee4', frame: '#fbf8f2', balcony: '#ffffff', glass: '#3f5f80', glassTop: '#a9c3dc', litP: .32, emiI: .95, roof: '#cfc6b6', seed: 5, bays: 12, floors: 24, bayM: 4.4, floorM: 3.4, relief: 4 }) : facadeMat({ wall: nightC ? '#7d7a76' : '#ece2cf', frame: nightC ? '#9a9792' : '#f6f0e4', balcony: nightC ? '#a09c96' : '#faf6ee', warmP: nightC ? .4 : .75, glass: nightC ? '#2a2f36' : '#5d7286', glassTop: nightC ? '#6d7a88' : '#b7c8d6', litP: nightC ? (TH.cityLit ?? .5) * .7 : .14, emiI: nightC ? .95 : .55, roof: '#8a8478', seed: 3, bays: 16, floors: 24, bayM: 3.6, floorM: 3.2 });
+-    const towM = facadeMat({ pbr: true, style: 'curtain', wall: '#36414d', glass: nightC ? '#1d2a38' : '#3f5a74', glassTop: nightC ? '#7b98b4' : '#c3d6e6', frame: '#c8d2dc', litP: nightC ? (TH.cityLit ?? .55) : .12, emiI: nightC ? 1.3 : .5, roof: '#2a2e33', seed: 7, bays: 16, floors: 24, bayM: 3, floorM: 4 });
++    const towM = TRK.resiTall ? null : facadeMat({ pbr: true, style: 'curtain', wall: '#36414d', glass: nightC ? '#1d2a38' : '#3f5a74', glassTop: nightC ? '#7b98b4' : '#c3d6e6', frame: '#c8d2dc', litP: nightC ? (TH.cityLit ?? .55) : .12, emiI: nightC ? 1.3 : .5, roof: '#2a2e33', seed: 7, bays: 16, floors: 24, bayM: 3, floorM: 4 });   /* v3.10: Monaco (resiTall) nimmt für hohe Häuser die Putzfassade – die Glasfassade wurde dort erzeugt, aber nie benutzt */
+     const box1 = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), lo = [], hiB = [], roofU = [];
+     // abwechslungsreichere Silhouetten: Hochhäuser mit Sockelbau und Rücksprung, Dachaufbauten auf den flachen Häusern
+     const at = (x, z, r, u, v) => [x + u * Math.cos(r) + v * Math.sin(r), z - u * Math.sin(r) + v * Math.cos(r)];
+@@ -11152,6 +11161,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+    Beim Laden der Strecke einmal berechnet: die Sonne (bzw. das Flutlicht) wirft von allen statischen Objekten Schatten auf Strecke und Gelände,
+    dazu eine weiche Umgebungsverdeckung an Mauern, Tribünen und Bäumen. Ergebnis: Kacheln (je 192 m, 1024² Texel ≈ 19 cm) in einer Textur-Liste.
+    Im Spiel kostet das nur noch einen Texturzugriff pro Pixel – Echtzeitschatten werfen nur noch die Autos. */
++const BAKE_LINEAR = false;   // v3.10: Filter der Schatten-Schichten. false = Nearest wie bisher tatsächlich wirksam (Bild unverändert); true = linear (weichere Kanten, sichtbar – erst nach Abnahme umlegen). Test: window.__bakeLinear = true/false vor dem Streckenbau
+ const BAKE = { rt: null, idx: null, u: { bakeTex: { value: null }, bakeIdx: { value: null }, bakeGrid: { value: new THREE.Vector4(0, 0, 1, 0) }, bakeGS: { value: new THREE.Vector2(1, 1) }, bakeOn: { value: 0 }, bakeSun: { value: 1 }, bakeFar: { value: 1e7 } } };
+ const BAKE_GLSL = `
+ precision highp sampler2DArray;
+@@ -11204,7 +11214,12 @@ function bakeShadows() {
+   // Render-Ziele
+   const sunRT = new THREE.WebGLRenderTarget(2048, 2048, { depthBuffer: true }); sunRT.depthTexture = new THREE.DepthTexture(2048, 2048); sunRT.depthTexture.type = THREE.UnsignedIntType;
+   const HPAD = 10, hRT = new THREE.WebGLRenderTarget(512, 512, { depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+-  const rt = new THREE.WebGLArrayRenderTarget(RES, RES, nL, { format: THREE.RGFormat, type: THREE.UnsignedByteType, depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
++  const rt = new THREE.WebGLArrayRenderTarget(RES, RES, nL, { depthBuffer: true });
++  // v3.10: three.js r160 verwirft Format und Filter aus den Optionen (der Konstruktor ersetzt die Textur durch eine DataArrayTexture = RGBA8 + Nearest). Bis v3.09 lagen die Schichten
++  // deshalb mit 4 statt 2 Byte je Texel im Speicher (1024²: 4 MB je Schicht, Monza 65 Schichten = 260 MB). Der Shader liest nur .rg -> Format hier ausdrücklich setzen: halber Speicher, Bild gleich.
++  // Der Filter bleibt Nearest (wie bisher wirksam); linear siehe BAKE_LINEAR. Testschalter window.__oldBake = true (vor dem Streckenbau) = RGBA8 wie bisher.
++  if (!window.__oldBake) rt.texture.format = THREE.RGFormat;
++  rt.texture.minFilter = rt.texture.magFilter = (window.__bakeLinear ?? BAKE_LINEAR) ? THREE.LinearFilter : THREE.NearestFilter;
+   const hMin = eMin - 12, hRange = (eMax - eMin) + 140;
+   const depthM = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide });
+   const vHead = `varying vec3 vW; void main(){ vec4 p = vec4(position, 1.0);
