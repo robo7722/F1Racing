@@ -61,12 +61,12 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
-| Spa (Runde 4, KRITIK-SPA.md; danach umgebaut, Runde 5 offen) | ❌ | ❌ | ❌ (3 Blöcke, behoben) | ❌ (Bemalung ✅) | ❌ (Bäume ✅) | ✅ | ✅ |
+| Spa (Runde 8 am 23.12.: 6 A, alle überarbeitet, siehe KRITIK-SPA.md; Spalten: Stand Runde 4) | ❌ | ❌ | ❌ (3 Blöcke, behoben) | ❌ (Bemalung ✅) | ❌ (Bäume ✅) | ✅ | ✅ |
 | Barcelona (Runde 1, KRITIK-BARCELONA.md) | ❌ | ❌ | ✅ (B offen) | ❌ | ❌ | ❌ | ✅ (B offen) |
 | Ungarn | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Spielberg (Runde 3, KRITIK-SPIELBERG.md; danach umgebaut, Runde 4 offen) | ❌ Mittelbau | ❌ | ✅ (ohne Stufen) | ❌ | ❌ (Bäume ✅) | ✅ | ✅ |
 | Monza | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Zandvoort | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Zandvoort (Runde 3 am 23.12.: 5 A, alle überarbeitet, siehe KRITIK-ZANDVOORT.md) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Abu Dhabi | Hotel ✅, Rest ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Monaco | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Singapur | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |

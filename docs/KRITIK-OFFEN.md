@@ -37,13 +37,13 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
 - [~] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
 - [~] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
-### Spa Runde 8 (23.12.): 6 A
-- [ ] 1 A Bäume (alle Bilder): Fichten zu schmale Säulen mit stumpfer Spitze und gestuftem Umriss, Laubbäume runde Klumpen (gemeinsamer Baustein)
-- [ ] 2 A (m 560 links) Grashang schneidet schräg durch Glas- und Stützengeschoss der Endurance-Tribüne
-- [ ] 3 A (m 1060 links) glatte Graswand hinter den Stützen der Raidillon-Tribüne, Stützen enden verschieden hoch; echt: geschlossener Sockel, Fels, Erde
-- [ ] 4 A (Rückblick m 1120 rechts, m 430, m 950) Tribünen enden in hohen glatten Betonwangen; echt offene Stützen, Geländer, Gerüst
-- [ ] 5 A (Start/Ziel, Boxendach) Reihe schwarzer Wellenbögen über der Dachkante; echt helle flache Dächer
-- [ ] 6 A (m 950 rechts) Zelttribüne ohne sichtbaren Unterbau, steckt in Bäumen, Baum als Punktraster dahinter
+### Spa Runde 8 (23.12.): 6 A, alle überarbeitet, noch nicht erneut geprüft
+- [x] 1 A Bäume (alle Bilder): Fichten zu schmale Säulen mit stumpfer Spitze und gestuftem Umriss, Laubbäume runde Klumpen (gemeinsamer Baustein)
+- [x] 2 A (m 560 links) Grashang schneidet schräg durch Glas- und Stützengeschoss der Endurance-Tribüne
+- [x] 3 A (m 1060 links) glatte Graswand hinter den Stützen der Raidillon-Tribüne, Stützen enden verschieden hoch; echt: geschlossener Sockel, Fels, Erde
+- [x] 4 A (Rückblick m 1120 rechts, m 430, m 950) Tribünen enden in hohen glatten Betonwangen; echt offene Stützen, Geländer, Gerüst
+- [x] 5 A (Start/Ziel, Boxendach) Reihe schwarzer Wellenbögen über der Dachkante; echt helle flache Dächer
+- [x] 6 A (m 950 rechts) Zelttribüne ohne sichtbaren Unterbau, steckt in Bäumen, Baum als Punktraster dahinter
 - [ ] 7 B (Rückblick m 1120) Langhaus, Einzelhaus, kleine Tribünen verstreut auf leerer Wiese; weißes Dach überstrahlt
 - [ ] 8 B Auslauf Raidillon: Farbflächen zu schmal, viel Grau
 - [ ] 9 B (m 860 rechts) leere graubraune Fläche, Randstreifen bricht ab
@@ -51,18 +51,18 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
 - [ ] 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck
 
-## Zandvoort Runde 3 (23.12.): 5 A
-- [ ] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
-- [ ] 2 A (spiel_9, 10, 6) Dünen als klumpige kahle Kuppen, steile linke Kante
-- [ ] 3 A (spiel_11 links) Tribüne wirkt schwebend, Himmel durch den Spalt darunter
-- [ ] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
-- [ ] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
-- [ ] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen
+## Zandvoort Runde 3 (23.12.): 5 A, alle überarbeitet, noch nicht erneut geprüft
+- [x] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
+- [x] 2 A (spiel_9, 10, 6) Dünen als klumpige kahle Kuppen, steile linke Kante
+- [x] 3 A (spiel_11 links) Tribüne wirkt schwebend, Himmel durch den Spalt darunter
+- [x] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
+- [x] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
+- [~] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen (die „Kästen“ sind geparkte Team-Lkw; Lack gedämpft, Stirnseite noch offen)
 - [ ] 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
 - [ ] 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
 - [ ] 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
 - [ ] 10 B Zuschauer: große orange Rechtecke zwischen den Personen
-- [ ] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
+- [x] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
 - [ ] 12 C Riesenrad, Hallen, Fahnen fehlen (Sichtbarkeit offen); Postenunterstand wiederholt sich
 
 ## Autos, Reifen, Fahrer (Runde 2: 3 A, danach behoben, nicht erneut geprüft; offen: Spiegel ohne eigenes Heck)

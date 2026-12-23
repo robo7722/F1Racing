@@ -50,3 +50,4 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - **4 Stufen:** nachgemessen, Oberkanten benachbarter Blöcke treffen sich bis auf 0,1 m; die scheinbaren Stufen entstehen durch den Winkel zwischen den Blöcken. Echte Lücken bei m 298 und m 848 (20 m, dort endet ein Block).
 - **5 Absperrung:** schwarzer Kasten am Ende der Reifenstapel durch Stirnkappe in Bandfarbe ersetzt. Das Banner taucht nicht ab: die Innenseite der überhöhten Kurve liegt unter der Sichtlinie.
 - Klipp-Prüfung: 17 Meldungen (10 Sockel, 6 flimmern, 1 steckt in), 8 Stellen aus Fahrersicht angesehen, nichts sichtbar.
+- **6 blaue Kästen:** sind geparkte Team-Lkw im Fahrerlager; Lackfarben im gemeinsamen Baustein gedämpft (gilt auch für andere Strecken mit Bodenkarte). Glatte Stirnseite des Boxengebäudes weiter offen.

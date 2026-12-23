@@ -111,3 +111,4 @@ Kein Vergleichsfoto für m 1900, 3000, 4350, 5500.
 - 1: Fichten als breite, spitz zulaufende Kegel (`spitz` in `TREE_STYLE.spa`); Laubbäume bis auf die Mischung unverändert.
 - 2: Hang bricht an der Ecke als steile Felskante ab. 3: geschlossener dunkler Sockel, davor Felshang. 5: Boxendach flacher, helle Stirnfelder.
 - 4: Gelände reicht bis kurz unter die Sitzreihen, schmale Wange bleibt sichtbar. 6: Gerüst bis in den Boden, offene Rückseite, Bäume freigeräumt.
+- Klipp-Meldungen nach dem Umbau (28 am Fahrbahnrand): m 548, 634, 1102, 1206, 4691 und 6747 aus Fahrersicht angesehen, keine sichtbare Durchdringung.
