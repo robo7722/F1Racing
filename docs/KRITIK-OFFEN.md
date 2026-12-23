@@ -46,14 +46,14 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
 - [x] 3 A Bergzug beim Blick zurück
 - [~] 4 A rote Fläche als hartes Dreieck (Kurve 10 umgebaut)
-- [~] 5 B Haupttribüne: Streben am Dachende endeten frei (Hinweis des Nutzers)
+- [~] 5 B Haupttribüne: Dachende nach Foto neu als C-förmige Schale mit Stützen (Hinweis des Nutzers: Streben endeten frei)
 - [~] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers); Technikbau an Kurve 10 grau
 - [ ] Haupttribüne: dunkler Streifen unter der vorderen Mauer, Spalt oder Schatten?
-- [ ] 6 B gestreifter Flachbau neben der Geraden
+- [~] 6 B gestreifter Flachbau neben der Geraden (Fensterband jetzt mit Pfosten geteilt)
 - [ ] 7 B Garagen
-- [ ] 8 B Kontrollturm: Sprossen, Logo wie Streckenumriss, Startkanzel
-- [ ] 9 B Reifenspuren, Schrift CATALUNYA, grüne Ausläufe
-- [ ] 10 C Anzeigeturm breiter
+- [~] 8 B Kontrollturm nach Foto neu: Schild als oberer Abschluss, echter Streckenumriss, Sprossen, Glasvorbau; Startkanzel gebaut
+- [~] 9 B grüner Auslauf Kurve 1 und 2 nach Luftbild; [ ] Reifenspuren, Schrift CATALUNYA
+- [~] 10 C Anzeigeturm breiter
 
 ## Zandvoort (Runde 2: 5 A)
 - [ ] 1 A Bewuchs niedriger, braun-grau, nur Gehölzinseln
