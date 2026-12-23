@@ -6,6 +6,7 @@ A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
 
 ## Gemeinsam (alle Strecken)
+- [~] 23.12. Bäume: Laub weniger gelb, Fernbilder gleich gefärbt, Kiefernstämme graubraun und leicht gebogen, Büsche unregelmäßig (angesehen: Monza, Barcelona, Spielberg; Kritiker steht aus)
 - [ ] A Laubwald aus runden Klumpen, Kronen lösen sich beim Stufenwechsel in Punktraster auf, Fichten wie Pagoden, manche Stämme enden vor der Krone (Monza)
 - [ ] A Bodenränder: Asphalt und Gras in welligen Zungen, gezackte oder verwaschene Kanten, Wege enden abgeschnitten
 - [ ] B Zuschauer wie flache Karten; unterste Reihen leer, gezackte Unterkante
@@ -56,7 +57,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
 - [x] R10 2 A Asphaltstreifen Kurve 10 innen: Ränder fleckig, verschwimmt mit dem Kies; Luftbild: klar begrenzt, gleichmäßig dunkel, sauberes Ende
 - [ ] klipp 23.12.: „steckt in“ (Instanz 120 Ecken) bei (-222,293), (-226,304), (-228,308), (-236,290), (-332,-78); Sichtbarkeit von der Strecke noch messen (qc/sicht.js), Partner benennen
-- [ ] R10 3 A Bäume: verschmierte Klumpen, Stämme rotbraune Pfähle (gemeinsame Etappe)
+- [~] R10 3 A Bäume: verschmierte Klumpen, Stämme rotbraune Pfähle (gemeinsame Etappe)
 - [ ] R10 4 B kein klarer Schlagschatten von Tribüne und Boxen auf der Geraden (Tageszeit kann abweichen)
 - [ ] R10 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen)
 - [ ] R10 6 B Zuschauer (gemeinsame Etappe)
@@ -75,9 +76,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] R9 5 B Dachunterseite Haupttribüne: Querträger fast weiß (spiel_4), Foto gleichmäßig dunkelgrau
 - [ ] R9 6 B Gras grobe Strähnen, keine trockenen Stellen
 - [ ] R9 7 B Flachbau links (m 250) nur weiße und schwarze Streifen
-- [ ] R9 8 B Baumstämme rotbraun, kerzengerade (gemeinsame Etappe)
+- [~] R9 8 B Baumstämme rotbraun, kerzengerade (gemeinsame Etappe)
 - [~] R9 9 C schwarzes Viereck im Dachbogen der Haupttribüne (spiel_2, spiel_3)
-- [ ] R9 10 C Büsche kugelig (gemeinsame Etappe)
+- [~] R9 10 C Büsche kugelig (gemeinsame Etappe)
 - [ ] R9 11 C Mauer lückenlos mit Werbung; F1-Stand unbelegt
 - [x] R9 12 C Boxenschild "FERRARI 2004"
 
@@ -87,12 +88,12 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] R8 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
 - [x] R8 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
 - [ ] R8 5 B Gras grob gestreift, Rand auf den Asphalt ausgefranst
-- [ ] R8 6 B Bäume klumpig, kahle rotbraune Stämme (gemeinsame Etappe)
+- [~] R8 6 B Bäume klumpig, kahle rotbraune Stämme (gemeinsame Etappe)
 - [ ] R8 7 B Zuschauer in der Ferne buntes Rauschen, viele gleiche grüne und orange Flecken (gemeinsame Etappe)
 - [ ] R8 8 B schwarzes Band vor den Tribünen Kurve 10; foto_3 zeigt weiße Mauer und Grashang (Stelle vom Kritiker angenommen)
 - [x] R8 9 B Mast des Zeitenturms eckig, echt runde helle Säule
 - [ ] R8 10 B Gerade: durchgehend Werbebanden, Fotos (Langstreckenrennen) weiße Mauern; beim F1-Rennen unbelegt
-- [ ] R8 11 C Büsche gleichförmig (gemeinsame Etappe)
+- [~] R8 11 C Büsche gleichförmig (gemeinsame Etappe)
 - [ ] R8 12 C Bergkulisse schwach (Brennweite spielt mit)
 
 ## Barcelona (Runde 7, 23.12.: 2 A)
@@ -101,9 +102,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] R7 3 B gelbe CATALUNYA-Fläche nur als schmaler Strich zu sehen
 - [~] R7 4 B Bergmassiv Richtung Norden fehlt hinter Turm und Tribüne (Relief gestaffelt, Kamm sichtbar; Kritiker Runde 8 abwarten)
 - [~] R7 5 B Gras moosig, wellig, orangebraune Flecken; echt kurz gemäht (gemessen: Foto Farbton 47–52°, Spiel 64°, Sättigung und Streuung gleich; Farbe bleibt, Halme gekürzt)
-- [ ] R7 6 B Bäume links: rotbraune Stämme in Reihe, klumpige Kronen (gemeinsame Etappe Bäume)
+- [~] R7 6 B Bäume links: rotbraune Stämme in Reihe, klumpige Kronen (gemeinsame Etappe Bäume)
 - [x] R7 7 B geparkte Autos weiße Kästen ohne Fenster/Räder
-- [ ] R7 8 B Büsche als Kugelpolster (gemeinsame Etappe Büsche)
+- [~] R7 8 B Büsche als Kugelpolster (gemeinsame Etappe Büsche)
 - [~] R7 9 B Bande wechselt hart auf Leitplanke und roten Block (Tafeln enden an Tafelgrenzen, Höhe durchgehend; roter Block am Leitplankenende bleibt)
 - [x] R7 10 C Schriftzug abgeschnitten (ATALUNYA)
 - [x] R7 11 C Turmlogo runde Punkte statt kantiger Formen
