@@ -13695,7 +13695,7 @@ function bakeShadows() {
   // ab jetzt: alle Materialien nutzen die gebackenen Schatten; Echtzeitschatten nur noch von den Autos auf Strecke/Gelände
   // nur Empfänger (Gelände, Strecke, Dächer) und Autos bekommen die gebackenen Schatten – Baumkronen usw. nicht (die sitzen über der Schattenfläche)
   const mats = new Set(), add = o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => mats.add(m)); };
-  recvs.forEach(o => { if (o.userData.flat || o.userData.ground || o.userData.tile) add(o); }); ALL.forEach(c => c.mesh.g.traverse(add)); mats.forEach(bakeMat); wxCollect(recvs);   /* nur Boden/Fahrbahn/flache Flächen: auf senkrechten Fassaden erzeugte die Draufsicht-Karte Störpixel */
+  recvs.forEach(o => { if (o.userData.flat || o.userData.ground || o.userData.tile) add(o); }); ALL.forEach(c => c.mesh.g.traverse(add)); trackGroup.traverse(o => { const m = o.material; if (o.userData.tuft || (o.userData.flat || o.userData.strip) && m && !Array.isArray(m) && m.transparent && m.isMeshStandardMaterial && !m.userData.noBake) add(o); });   /* Grasbüschel und durchsichtige Bodenstreifen (Linien, Grassaum) stehen im selben eingebackenen Schatten wie der Boden, sonst leuchten sie dort hell heraus */ mats.forEach(bakeMat); wxCollect(recvs);   /* nur Boden/Fahrbahn/flache Flächen: auf senkrechten Fassaden erzeugte die Draufsicht-Karte Störpixel */
   trackGroup.traverse(o => { if (o.isMesh || o.isInstancedMesh) { o.castShadow = false; o.receiveShadow = !!(o.userData.flat || o.userData.ground || o.userData.tile); } });
 }
 const lampMats = [];
