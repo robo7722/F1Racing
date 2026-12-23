@@ -37,7 +37,12 @@ Offen:
 
 # Runde 3 (23.12. 03:12): 6 A-Funde offen
 Bestanden: Asphalt, Leitplanken und Zäune (keine Höhenstufe), Himmel und Licht. Aufbau, Relief, Tür und Fenster des Turms entsprechen dem Foto.
-- [ ] A1 Mauerwerk Burg/Bergfried/Turm: unregelmäßiger Bruchstein statt kleiner gleichmäßiger Reihen (neue Textur bestellt); Turm heller und wärmer
-- [ ] A2 Laubwald aus runden Klumpen · A3 Hügel am Turm: glatter Kegel, Bewuchs fehlt · A4 Hotel: grauer Sockel links, Zufahrt fehlt
-- [ ] A5 Straßenschrift unscharf und stufig (nos_s2) · A6 Ort: Höfe, Gärten, dichter; Straßen mit Rand
-- [ ] B7 Mauerkronen unregelmäßiger · B8 Fichten wie Pagoden, Punktraster beim Baumwechsel (alle Strecken) · B9 Saum am Grasstreifen, Schneise am Burgberg · C10 weißer Strich am fernen Hang
+Nach Runde 3 geändert, danach NICHT noch einmal vom Kritiker geprüft:
+- [x] A1 Mauerwerk: neue Bruchsteintextur, Turm heller und wärmer (mit den Fotos verglichen)
+- [x] A3 Hügel am Turm: mehr Büsche · A4 Hotel: Beete und Kellerfenster vor dem Sockel, Zufahrt liegt auf dem Boden
+- [x] A5 Straßenschrift doppelt so fein (im Bild nachgesehen)
+- [x] B7 Mauerkronen unregelmäßiger · C10 weißer Strich war die alte Steilstrecke, ab 700 m ausgeblendet (danach kein neues Bild)
+- [ ] A6 Ort: Straßen haben jetzt einen sandigen Saum (noch kein Bild davon); Höfe, Gärten und dichtere Bebauung fehlen, kosten Dreiecke
+Offen:
+- [ ] A2 Laubwald aus runden Klumpen · B8 Fichten wie Pagoden, Punktraster beim Baumwechsel (gemeinsames Baummodell, alle Strecken)
+- [ ] B9 Saum am Grasstreifen, Schneise am Burgberg
