@@ -1,0 +1,111 @@
+diff --git a/index.html b/index.html
+index e0a2b99..4f0988a 100644
+--- a/index.html
++++ b/index.html
+@@ -7075,10 +7075,20 @@ function evictTick() {
+     if (!e.ev && d > e.D) { if (TRK.nos) e.m.geometry.dispose(); e.m.visible = false; e.ev = true; EVT.vis++; }   /* Speicher nur auf der 20-km-Nordschleife freigeben – neu Hochladen beim Wiederkommen ruckelte */
+     else if (e.ev && d < e.D - 150) { e.ev = false; e.m.visible = true; EVT.vis++; } }
+ }
++// Einzelfilter: die Stufen gelten je Kachel (bis 360 m), der Shader verwirft Bäume und Büsche aber schon ab nahR Metern (distFade). Was ganz verworfen würde, wird gar nicht erst gezeichnet –
++// das Bild bleibt gleich. Bei Reifenstapeln (einzelD) zeigt ein Zwillingsnetz die ferneren Stücke derselben Kachel in der einfachen Stufe.
++function einzelFilter(m) {
++  const u = m.userData, R = u.nahR ? u.nahR + 40 : u.einzelD, x = camera.position.x, z = camera.position.z; let E = u.einzel;
++  if (!E) { const n = m.count; E = u.einzel = { n, M: m.instanceMatrix.array.slice(0, n * 16), C: m.instanceColor ? m.instanceColor.array.slice(0, n * 3) : null, x: 1e9, z: 1e9 }; }
++  if ((x - E.x) ** 2 + (z - E.z) ** 2 < (u.nahR ? 64 : 9)) return; E.x = x; E.z = z;
++  const Z = u.zwilling, legen = (o, j, i) => { const A = o.instanceMatrix.array, B = E.M; for (let q = 0; q < 16; q++) A[j * 16 + q] = B[i * 16 + q]; if (E.C && o.instanceColor) for (let q = 0; q < 3; q++) o.instanceColor.array[j * 3 + q] = E.C[i * 3 + q]; };
++  let a = 0, b = 0; for (let i = 0; i < E.n; i++) { if ((E.M[i * 16 + 12] - x) ** 2 + (E.M[i * 16 + 14] - z) ** 2 < R * R) legen(m, a++, i); else if (Z) legen(Z, b++, i); }
++  for (const [o, n] of Z ? [[m, a], [Z, b]] : [[m, a]]) { o.count = n; o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
++}
+ function lodTick(dt) {
+   lodT -= dt; if (lodT > 0) return; lodT = 0.2; EVT.tick++; evictTick(); if (!LODS.length) return;
+   for (const m of LODS) { const bs = m.boundingSphere; if (!bs) continue; const d = camera.position.distanceTo(bs.center) - bs.radius; let g = m.userData.lodHi;
+-    for (const [lo, D] of m.userData.lodSteps) if (d > D) g = lo; if (g === null) { if (m.visible) EVT.vis++; m.visible = false; continue; } if (m.userData.evRef && m.userData.evRef.ev) continue; if (!m.visible) EVT.vis++; m.visible = true; if (m.geometry !== g) { m.geometry = g; EVT.lod++; } }
++    for (const [lo, D] of m.userData.lodSteps) if (d > D) g = lo; if (g === null) { if (m.visible) EVT.vis++; m.visible = false; continue; } if (m.userData.evRef && m.userData.evRef.ev) continue; if (!m.visible) EVT.vis++; m.visible = true; if (m.geometry !== g) { m.geometry = g; EVT.lod++; } if (m.userData.nahR || m.userData.zwilling) einzelFilter(m); }
+ }
+ // Distanz-Überblendung: Fragmente lösen sich zwischen d0 und d1 Metern Entfernung punktweise auf (Dither) – Objekte blenden weich ein/aus statt zu "poppen".
+ // Kostet nichts extra (ein Vergleich im Fragment-Shader) und braucht keine Sortierung oder Transparenz.
+@@ -7446,21 +7456,36 @@ function tribuenenFrei(root) {
+     const vorn = o.userData.tafelPfosten ? 14 : 5, rd = o.userData.tafelPfosten ? 6 : 2.2;
+     for (let k = o.count - 1; k >= 0; k--) { o.getMatrixAt(k, m4); if (!drin(m4.elements[12], m4.elements[14], vorn, rd)) continue; const e = o.count - 1; if (k !== e) { o.getMatrixAt(e, m4); o.setMatrixAt(k, m4); if (o.instanceColor) { o.getColorAt(e, cc); o.setColorAt(k, cc); } } o.count--; n++; } }
+   window.__freiN = n; }
++// Große, über die ganze Strecke verteilte Einzelnetze (Zelte, Streckendetails, Umfeld-Häuser): entlang der längeren Seite halbieren, bis ein Stück unter 12.000 Dreiecke oder 250 m hat.
++// Gleiche Dreiecke, gleiches Material – aber was neben und hinter der Kamera liegt, entfällt.
++function teileGross(root) {
++  const L2 = window.__teilG = []; if (window.__noTeil) return;
++  for (const ch of [...root.children]) { const u = ch.userData, g = ch.geometry; if (!ch.isMesh || ch.isInstancedMesh || ch.isSkinnedMesh || Array.isArray(ch.material) || ch.material.transparent || !g || g.index || !g.attributes.position || !u.fixed || u.strip || u.tile || u.ground || u.part || u.lodHi || u.noChunk || u.evRef || ch.children.length || !ch.frustumCulled || !ch.visible || Object.keys(g.morphAttributes).length || g.drawRange.count !== Infinity) continue;
++    const P = g.attributes.position, nT = P.count / 3; if (nT < 16000 || Object.values(g.attributes).some(A => A.isInterleavedBufferAttribute || A.isInstancedBufferAttribute)) continue;
++    const cx = new Float32Array(nT), cz = new Float32Array(nT); for (let i = 0; i < nT; i++) { cx[i] = P.getX(i * 3) + P.getX(i * 3 + 1) + P.getX(i * 3 + 2); cz[i] = P.getZ(i * 3) + P.getZ(i * 3 + 1) + P.getZ(i * 3 + 2); }
++    const teile = [], halb = (I, t) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const i of I) { a = Math.min(a, cx[i]); b = Math.max(b, cx[i]); c = Math.min(c, cz[i]); d = Math.max(d, cz[i]); } const w = b - a, h = d - c; if (I.length < 12000 || Math.max(w, h) < 750 || t > 2) return teile.push(I); const A = w > h ? cx : cz, S2 = Float32Array.from(I, i => A[i]).sort(), m = S2[S2.length >> 1], X = I.filter(i => A[i] < m), Y = I.filter(i => A[i] >= m); if (!X.length || !Y.length) return teile.push(I); halb(X, t + 1); halb(Y, t + 1); };
++    halb(Uint32Array.from(cx, (_, i) => i), 0); if (teile.length < 2) continue; L2.push([nT, teile.map(q => q.length)]);
++    const neu = teile.map(I => { const q = new THREE.BufferGeometry(); q.userData = g.userData; for (const k in g.attributes) { const A = g.attributes[k], s = A.itemSize * 3, arr = new A.array.constructor(I.length * s); I.forEach((i, n) => { for (let e = 0; e < s; e++) arr[n * s + e] = A.array[i * s + e]; }); q.setAttribute(k, new THREE.BufferAttribute(arr, A.itemSize, A.normalized)); } q.computeBoundingSphere(); return q; });
++    neu.forEach((q, n) => { if (!n) { ch.geometry = q; return; } const m = new THREE.Mesh(q, ch.material); m.position.copy(ch.position); m.quaternion.copy(ch.quaternion); m.scale.copy(ch.scale); m.castShadow = ch.castShadow; m.receiveShadow = ch.receiveShadow; m.renderOrder = ch.renderOrder; m.layers.mask = ch.layers.mask; m.userData = { ...u }; root.add(m); }); g.dispose(); }
++}
+ function chunkInstances(root, cell = 260, minCount = 120) {
+-  const m4 = new THREE.Matrix4(), cc = new THREE.Color(); LODS = [];
++  const m4 = new THREE.Matrix4(), cc = new THREE.Color(); LODS = LODS.filter(m => { for (let p = m; p; p = p.parent) if (p === root) return true; return false; });   /* Stufen, die ein Bauteil schon selbst angemeldet hat, behalten (gingen hier verloren) */
++  const anmelden = (im, g) => { im.userData.lodHi = g; im.userData.lodSteps = g.userData.lod; if (g.userData.nahR) im.userData.nahR = g.userData.nahR; LODS.push(im);
++    if (g.userData.einzelD) { const D = g.userData.einzelD, lo = g.userData.lod[0][0], z = new THREE.InstancedMesh(lo, im.material, im.count); z.count = 0; z.receiveShadow = im.receiveShadow; z.castShadow = im.castShadow; z.renderOrder = im.renderOrder; z.boundingSphere = im.boundingSphere.clone(); z.userData = { ...im.userData, lodHi: lo, lodSteps: g.userData.lod.slice(1), zwilling: null, einzelD: 0 }; im.userData.zwilling = z; im.userData.einzelD = D; im.userData.lodSteps = []; root.add(z); LODS.push(z); } };
+   for (const ch of [...root.children]) {
+-    if (!ch.isInstancedMesh || ch.count < minCount || ch.userData.noChunk) continue;
++    if (!ch.isInstancedMesh || ch.userData.noChunk) continue; const einfach = () => { if (ch.count && ch.geometry.userData.lod && !ch.userData.lodHi) { ch.computeBoundingSphere(); anmelden(ch, ch.geometry); } };   /* wenige Stücke oder nur eine Kachel: Stufen trotzdem anmelden, sonst blieb alles voll detailliert */
++    if (ch.count < minCount) { einfach(); continue; }
+     const cells = new Map();
+     const gt = ch.geometry, ntri = (gt.index ? gt.index.count : gt.attributes.position.count) / 3, cl = gt.userData.tree ? clamp(L / 19, 150, 300) : ntri < 40 ? cell * 2 : gt.userData.lod ? (ntri > 400 || (gt.userData.lod[0] && gt.userData.lod[0][1] <= 80) ? cell * 0.6 : ntri > 150 ? cell : cell * 1.4) : cell;   /* Modelle, die schon ab ≤ 80 m vereinfacht werden (Reifenstapel): kleine Kacheln – die Stufe gilt je Kachel, in einer 500-m-Kachel blieben sonst alle Stapel voll detailliert (Abu Dhabi: 260.000 Dreiecke) */   /* mittelgroße Modelle (Füll-Häuser, 168 Dreiecke): normale Kachel statt 0,6-facher – in Abu Dhabi waren 111 Häuser-Kacheln gleichzeitig im Bild */   /* Bäume immer in kleinen Kacheln: sonst liegt auf kleinen Strecken alles in einer Kachel und die Fernstufen greifen nie */   // detailreiche Modelle mit LOD (Jachten, Palmen, Laubbäume): kleinere Kacheln, damit die Fernstufe auch greift   // kleine Objekte: größere Kacheln -> weniger Zeichenaufrufe
+     if (!gt.boundingSphere) gt.computeBoundingSphere();
+     for (let k = 0; k < ch.count; k++) { ch.getMatrixAt(k, m4); const key = Math.floor(m4.elements[12] / cl) + ',' + Math.floor(m4.elements[14] / cl); (cells.get(key) || cells.set(key, []).get(key)).push(k); }
+-    if (cells.size < 2) continue;
++    if (cells.size < 2) { einfach(); continue; }
+     for (const ks of cells.values()) {
+       const im = new THREE.InstancedMesh(ch.geometry, ch.material, ks.length);
+       ks.forEach((k, n) => { ch.getMatrixAt(k, m4); im.setMatrixAt(n, m4); if (ch.instanceColor) { ch.getColorAt(k, cc); im.setColorAt(n, cc); } });
+       im.castShadow = ch.castShadow; im.receiveShadow = ch.receiveShadow; im.renderOrder = ch.renderOrder; im.userData = { ...ch.userData, chunk: true };
+       im.computeBoundingSphere(); root.add(im);
+-      if (ch.geometry.userData.lod) { im.userData.lodHi = ch.geometry; im.userData.lodSteps = ch.geometry.userData.lod; LODS.push(im); }
++      if (ch.geometry.userData.lod) anmelden(im, ch.geometry);
+       else if (gt.boundingSphere.radius * maxInstScale(im) < 2.5 && !ch.userData.fixed) { im.userData.lodHi = ch.geometry; im.userData.lodSteps = [[null, 260 + gt.boundingSphere.radius * 80]]; LODS.push(im); }   // winzige Teile weit weg: unter einem Pixel -> nicht zeichnen
+     }
+     root.remove(ch); ch.dispose && ch.dispose();
+@@ -8375,7 +8400,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+           for (const z of [0, .62]) { T.push([reif(-.32, .84, z, 10), grau], [wulst(-.32, z, 8), grau]); T2.push([flachR(-.32, z, 7), grau]); }
+           geoD = mergeParts(T); mitD = mergeParts(T2); lodD = mergeParts([[new THREE.BoxGeometry(1.05, .95, LB).translate(-.04, .475, 0), grau]]);
+           geoF = mergeParts([[prof([[.515, .1], [.53, .3], [.53, .7], [.515, .9]], LB + .01), null], [prof([[.505, .9], [.505, .1]], LB + .01), null]], true); lodF = mergeParts([[prof([[.53, .1], [.53, .92]], LB + .01), null]], true); }
+-        geoF.userData.lod = [[lodF, 75]]; geoD.userData.lod = mitD ? [[mitD, 14], [lodD, 60]] : [[lodD, 75]];
++        geoF.userData.lod = [[lodF, 75]]; geoD.userData.lod = mitD ? [[mitD, 14], [lodD, 60]] : [[lodD, 75]]; if (mitD) geoD.userData.einzelD = 32;   /* volle Reifen je Element nur bis 32 m, nicht für die ganze Kachel */
+         const fT = ACG.bande ? (STAPELB ||= cropTex(ACG.bande, 300, 768, 256, 256)) : null, iF = new THREE.InstancedMesh(geoF, new THREE.MeshLambertMaterial({ map: fT }), spots.length), iD = new THREE.InstancedMesh(geoD, bauStruktur(new THREE.MeshLambertMaterial({ vertexColors: true }), 0), spots.length);
+         // Farben: echte Anlagen sind überwiegend einfarbig hell, farbige Blöcke nur in Gruppen
+         const F1 = tyres ? [TH.belt[1 % TH.belt.length] === '#111111' ? '#e2e0da' : TH.belt[1 % TH.belt.length], TH.belt[0]].map(c => new THREE.Color(c)) : TH.tents ? [new THREE.Color(0xd9dcdd), new THREE.Color(0x1f5fa8)] : [new THREE.Color(0xc9ccce), new THREE.Color(0xb3261e)];
+@@ -8420,7 +8445,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
+     if (TH.trees === 'forest') {
+       const bu = [], bn = (x, z) => .5 + .5 * Math.sin(x * .047 + 1.9 * Math.sin(z * .031)) * Math.sin(z * .053 + 1.7 * Math.sin(x * .037)), karte = FLA && FLA.boden; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += karte ? 1 : 2) { if (Math.random() < 0.5 || (NOWALL[i] & (s < 0 ? 1 : 2)) || pitZone(i, s)) continue; const p = trackAt(i * DS, s * (W[i] + 3.6 + (karte ? Math.pow(Math.random(), .7) * 20 : Math.random() * 4))); if (karte && (FLA.fest(p.x, p.z) || bn(p.x, p.z) < .66 && !FLA.busch(p.x, p.z))) continue;   /* Gruppen statt einer Reihe am Zaun, nie auf Asphalt */    /* nicht auf die Boxengasse */ if ([[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].every(([u, v]) => trackFree(p.x + u, p.z + v, 1)) && !(TH.openInfield && Math.random() < .8)) bu.push([p.x, p.z]); }
+       const bg = bushGeo();
+-      bg.userData.tree = true; bg.userData.treeBase = -0.5; bg.userData.lod = [[null, 230]];   /* weiter weg nur noch wenige Bildpunkte groß: vorher blieben alle Büsche der Strecke im Bild (Nordschleife rund 400.000 Dreiecke) */   /* snapTreesToGround: Büsche auf die gezeichnete Bodenfläche (Zandvoort: Wiese neben Start/Ziel liegt 3,6 m tiefer – Büsche schwebten) */
++      bg.userData.tree = true; bg.userData.treeBase = -0.5; bg.userData.lod = [[null, 230]]; bg.userData.nahR = 225;   /* weiter weg nur noch wenige Bildpunkte groß: vorher blieben alle Büsche der Strecke im Bild (Nordschleife rund 400.000 Dreiecke) */   /* snapTreesToGround: Büsche auf die gezeichnete Bodenfläche (Zandvoort: Wiese neben Start/Ziel liegt 3,6 m tiefer – Büsche schwebten) */
+       const ib2 = new THREE.InstancedMesh(bg, distFade(treeMat(), 170, 225), bu.length);
+       bu.forEach(([x, z], k) => { const s3 = 0.6 + Math.random() * 0.7; m4.compose(pv.set(x, s3 * 0.5, z), qq.setFromAxisAngle(_v2, Math.random() * 6), sc.set(s3 * 1.3, s3, s3 * 1.3)); ib2.setMatrixAt(k, m4); ib2.setColorAt(k, cc.setHSL(0.2 + Math.random() * .08, .2, .7 + Math.random() * .2)); }); sc.set(1, 1, 1);
+       trackGroup.add(ib2);
+@@ -13157,7 +13182,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
+       const TS = TREE_STYLE[TRK.theme] || TREE_STYLE.def, LF = TS.leaf, CN = TS.con, trH = TS.trunkH || 6.4, tM = treeMat();
+       const SD0 = window.__treeD ? window.__treeD[0] : 108, SD1 = window.__treeD ? window.__treeD[1] : 118;   /* zwischen SD0 und SD1 teilen sich 3D-Baum und Tafel die Pixel per Punktraster */
+       const parts = { l0: leafTree(LF, trH, 0), l1: leafTree(LF, trH, 1), c0: conTree(CN, trH, 0), c1: conTree(CN, trH, 1) }, kinds = Object.keys(parts), SPL = {}, near3 = {}; distFade(tM, SD0, SD1);
+-      for (const k of kinds) { SPL[k] = []; near3[k] = []; parts[k].userData.lod = [[null, SD1]]; }
++      for (const k of kinds) { SPL[k] = []; near3[k] = []; parts[k].userData.lod = [[null, SD1]]; parts[k].userData.nahR = SD1; }
+       TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts };
+       const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0;
+       const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(70, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 70);   /* 3D-Bäume nur direkt an der Strecke (bis 70 m), dahinter immer Bildtafeln */
+@@ -13175,7 +13200,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
+       });
+       if (trackGroup.userData.wzWald) { const nahB = {}, HM = {}; for (const k of kinds) { nahB[k] = []; const P = parts[k].attributes.position; let m = 1; for (let i = 1; i < P.count * 3; i += 3) m = Math.max(m, P.array[i]); HM[k] = m; } trackGroup.userData.wzWald.L.forEach(([x, z, h, nd, nah, fe], n) => { const r = q => Math.abs(Math.sin(n * 12.9898 + q * 78.233) * 43758.5453) % 1, kd = (nd ? 'c' : 'l') + (r(1) < .5 ? 0 : 1), s = h / HM[kd], b = s * (h < 12 ? 1.35 : 1.12) * (.78 + .5 * r(2));
+         qq.setFromAxisAngle(_v2, r(3) * 6.28); cc.setHSL(nd ? .32 + .08 * r(4) : .15 + .19 * r(4), .14 + .28 * r(5), .56 + .36 * r(6)).multiplyScalar(nd ? 1.1 : 1.14); SPL[kd].push([m4.compose(pv.set(x, 0, z), qq, sc.set(b, s, b)).clone(), cc.clone(), nah ? 1 : fe ?? -1, 1]); if (nah) nahB[kd].push([m4.compose(pv.set(x, placeY(x, z), z), qq, sc).clone(), cc.clone()]); });
+-        for (const k of kinds) if (nahB[k].length) { const im = new THREE.InstancedMesh(parts[k], tM, nahB[k].length); nahB[k].forEach(([M, c], i) => { im.setMatrixAt(i, M); im.setColorAt(i, c); }); im.computeBoundingSphere(); im.castShadow = true; im.userData = { fixed: true, noChunk: true, lodHi: parts[k], lodSteps: [[null, SD1 + 40]] }; LODS.push(im); trackGroup.add(im); } }   /* Burgberg und Hohe Acht: echte Baumplätze und Höhen aus dem Laserscan; nur am Turm 3D-Bäume */
++        for (const k of kinds) if (nahB[k].length) { const im = new THREE.InstancedMesh(parts[k], tM, nahB[k].length); nahB[k].forEach(([M, c], i) => { im.setMatrixAt(i, M); im.setColorAt(i, c); }); im.computeBoundingSphere(); im.castShadow = true; im.userData = { fixed: true, noChunk: true, lodHi: parts[k], lodSteps: [[null, SD1 + 40]], nahR: SD1 }; LODS.push(im); trackGroup.add(im); } }   /* Burgberg und Hohe Acht: echte Baumplätze und Höhen aus dem Laserscan; nur am Turm 3D-Bäume */
+       for (const k of kinds) { const L3 = near3[k]; if (!L3.length) continue; const im = new THREE.InstancedMesh(parts[k], tM, L3.length); L3.forEach(([M, c], i) => { im.setMatrixAt(i, M); im.setColorAt(i, c); }); im.castShadow = true; trackGroup.add(im); }
+       if (farM.length) { const bg = new THREE.IcosahedronGeometry(3.4, 2); { const Q = bg.attributes.position; for (let i = 0; i < Q.count; i++) { const x = Q.getX(i), y = Q.getY(i), z = Q.getZ(i), f = 1 + .2 * Math.sin(x * 1.9 + z * 1.1) + .16 * Math.sin(z * 2.7 - x * .8 + 1.3) + .08 * Math.sin(x * 5.1 + z * 4.3); Q.setXYZ(i, x * f, y, z * f); } } bg.translate(0, 7, 0);   /* unregelmäßige Krone: der gebackene Schatten war ein Sechseck */ bg.userData.tree = true; const im = new THREE.InstancedMesh(bg, lam({ color: 0x334422 }), farM.length); farM.forEach((M, i) => im.setMatrixAt(i, M)); im.userData.noChunk = im.userData.bakeOnly = true; trackGroup.add(im); }   /* Stellvertreter der Tafel-Bäume: nur für Bodenhöhe (snapTreesToGround) und gebackene Schatten, danach entfernt */
+       if (!TH.city && !FERN) { // Waldkante am Horizont (nur ohne echtes Fernrelief)
+@@ -13207,6 +13232,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
+   try { hausRelief(trackGroup); } catch (e) { console.warn('hausRelief', e); }
+   try { strukturAuto(trackGroup); } catch (e) { console.warn('strukturAuto', e); }
+   chunkInstances(trackGroup, TRK.nos ? 480 : 360);   /* größere Kacheln: weniger Zeichenaufrufe */
++  try { teileGross(trackGroup); } catch (e) { console.warn('teileGross', e); }
+   try { grassTufts(); } catch (e) { console.warn('grassTufts', e); }
+   if (TRK.nos) for (const ch of trackGroup.children) if (ch.userData.part && ch.geometry.boundingSphere) { ch.boundingSphere = ch.geometry.boundingSphere; ch.userData.lodHi = ch.geometry; ch.userData.lodSteps = [[null, 1800]]; LODS.push(ch); }   // lange Strecke: weit entfernte Streckenteile (hinter Wald und Hügeln) nicht zeichnen
+   camera.far = Math.min(TH.camFar || 4000, (TH.fogFar || 4000) * 1.08 + 250);   /* hinter dem Nebelende ist nichts sichtbar: nicht zeichnen (schneller, genauerer Tiefenpuffer) */ camera.updateProjectionMatrix();
