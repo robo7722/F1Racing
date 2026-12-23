@@ -4,8 +4,8 @@
 
 ## Stand Cloud-Sitzung (23.12.2026, Branch `grafik-modelle`, nichts auf `main`)
 - **Barcelona:** fertig umgebaut, Kritiker R12 durchgefallen, A-Funde behoben, nicht erneut geprüft.
-- **Spa:** alle Funde bis Runde 7 umgebaut (Fahrerlager, langer weißer Bau, Schieferhang unter dem offenen Rang, Betonsockel, Boxenausfahrt mit Wiese, Lacklinien glatt, grünes Band direkt vor der Tribüne). Klipp-Prüfung: 35 Meldungen, an den Stellen aus Fahrersicht bisher nichts sichtbar. Kritiker läuft.
-- **Zandvoort:** vom Bot umgebaut und übernommen (Höhen aus Laserscan, Fahrbahn 2,65 bis 11,2 m, höchstens 7,2 % Steigung: Fahrgefühl kann sich leicht ändern). 14 Klipp-Meldungen, meist Gerüsttribünen. Kritiker läuft.
+- **Spa:** Runde 8 durchgefallen (6 A), alle sechs überarbeitet (`59a2813`), B7 bis B12 offen. Davor: alle Funde bis Runde 7 umgebaut (Fahrerlager, langer weißer Bau, Schieferhang unter dem offenen Rang, Betonsockel, Boxenausfahrt mit Wiese, Lacklinien glatt, grünes Band direkt vor der Tribüne). Klipp-Prüfung: 35 Meldungen, an den Stellen aus Fahrersicht bisher nichts sichtbar. Kritiker läuft.
+- **Zandvoort:** vom Bot umgebaut und übernommen (Höhen aus Laserscan, Fahrbahn 2,65 bis 11,2 m, höchstens 7,2 % Steigung: Fahrgefühl kann sich leicht ändern). Kritiker Runde 3 durchgefallen (5 A), alle fünf überarbeitet, siehe `KRITIK-ZANDVOORT.md`; offen B6 bis B10. Erneute Prüfung steht aus.
 - **Shader-Prüfung:** alle 25 Strecken am Endstand Barcelona ohne Fehler. Nach Spa/Zandvoort noch zu wiederholen (ZWALL-Sockel, `lam`, Bäume, `buildStand`, Zuschauer, Boxengebäude geändert).
 - **Danach:** Monza und Ungarn, dann die übrigen; Branches wahrzeichen-A und -C übernehmen. Wochenverbrauch beim Nutzer erfragen (zuletzt 22 %, 23.12. 19:03 UTC), ab etwa 40 % keine neue Strecke, bei 50 % Halt.
 

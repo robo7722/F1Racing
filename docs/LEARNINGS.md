@@ -40,3 +40,4 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Nach dem Neubau antwortet die alte Instanz:** beim Neuöffnen einer Strecke auf das Ende des alten Prozesses warten, sonst prüft man den alten Stand.
 - **Gemalte Linien im Zickzack (23.12.2026):** `hStrip` nahm am Ende jedes Stücks die Querlage des Anfangs. Bei Streifen mit wechselnder Breite `uGenau: true` setzen und die Textur in Metern auslegen, nicht als Anteil der Breite.
 - **Lackflächen und Banden:** farbige Ausläufe im Luftbild bis zur echten Reifenmauer führen; dahinter darf keine Farbe mehr liegen.
+- **Kahl trotz Bewuchs:** Bevor mehr gepflanzt wird, Höhe der Pflanzen gegen den gezeichneten Boden messen (Strahl von oben). In Zandvoort waren 90 Sträucher am Hang, alle unter der Erde; drei Läufe mit mehr Dichte halfen deshalb nicht.

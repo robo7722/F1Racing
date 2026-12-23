@@ -30,15 +30,23 @@ Vergleichsgrundlage: Luftbild und Laserscan (PDOK) und zwei Drohnenfotos; Fotos 
 
 # Runde 3 (23.12. abends): durchgefallen, 5 A, 6 B, 1 C
 Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden nur auf sichtbare Fehler geprüft.
-- [ ] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
-- [ ] 2 A (spiel_9, 10, 6) Dünen als klumpige kahle Kuppen, steile linke Kante
-- [ ] 3 A (spiel_11 links) Tribüne wirkt schwebend, Himmel durch den Spalt darunter
-- [ ] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
-- [ ] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
+- [x] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
+- [x] 2 A (spiel_9, 10, 6) Dünen als klumpige kahle Kuppen, steile linke Kante
+- [x] 3 A (spiel_11 links) Tribüne wirkt schwebend, Himmel durch den Spalt darunter
+- [x] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
+- [x] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
 - [ ] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen
 - [ ] 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
 - [ ] 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
 - [ ] 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
 - [ ] 10 B Zuschauer: große orange Rechtecke zwischen den Personen
-- [ ] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
+- [x] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
 - [ ] 12 C Riesenrad, Hallen, Fahnen fehlen (Sichtbarkeit offen); Postenunterstand wiederholt sich
+
+### Überarbeitung nach Runde 3 (23.12.2026), noch nicht erneut vom Kritiker geprüft
+- **1/2/11 Dünen:** Boden fleckiger (Sand, rotbraunes und dunkelgrünes Gestrüpp), dazu gut 22.000 niedrige Sträucher in Gruppen (Lage gestreut, nicht gemessen; ein Bild je Strauch, je Wuchsform ein Zeichenaufruf).
+  Eigentliche Ursache der kahlen Hänge: Sträucher steckten bis 2,6 m im Boden, weil ihre Höhe über ±8 m gemittelt wurde. Jetzt Höhe des gezeichneten Bodens (`bodenUnter`, 0,1 s beim Laden in der Cloud). Stichprobe 3.145: zu tief 413 → 31, schwebend 47 → 0.
+- **3 Tribüne:** dunkle Planen schließen das Gerüst unter der ersten und hinter der letzten Reihe.
+- **4 Stufen:** nachgemessen, Oberkanten benachbarter Blöcke treffen sich bis auf 0,1 m; die scheinbaren Stufen entstehen durch den Winkel zwischen den Blöcken. Echte Lücken bei m 298 und m 848 (20 m, dort endet ein Block).
+- **5 Absperrung:** schwarzer Kasten am Ende der Reifenstapel durch Stirnkappe in Bandfarbe ersetzt. Das Banner taucht nicht ab: die Innenseite der überhöhten Kurve liegt unter der Sichtlinie.
+- Klipp-Prüfung: 17 Meldungen (10 Sockel, 6 flimmern, 1 steckt in), 8 Stellen aus Fahrersicht angesehen, nichts sichtbar.
