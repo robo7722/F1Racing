@@ -65,11 +65,11 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] klipp 23.12.: 22 Funde; Sockel zu hoch m 482–726 und 3812–3858 liegen hinter der Grasböschung, von der Strecke nicht zu sehen
 
 ## Barcelona (Runde 11, 23.12.: durchgefallen, 3 A)
-- [ ] R11 1 A Kurve 10: Asphaltsichel fleckig und ausgefranst in Gras und Kies (spiel_5, 6); Luftbild: klare Kante, daneben Grasstreifen und Sand
-- [ ] R11 2 A Tribünen Kurve 10 direkt hinter schwarzem Band; foto_3: weiße Mauer, Grasböschung, dann Ränge (gleiche Tribünen: angenommen)
-- [ ] R11 3 A Gras grellgrüne, moosartige Flecken auf graubraunem Grund (Büschelfarbe 23.12. 11:05 für alle Strecken angeglichen, Barcelona noch nicht neu angesehen)
-- [ ] R11 4 B Baumkrone löst sich in Punktraster auf (spiel_1)
-- [ ] R11 5 B kugelige Büsche innen Kurve 10, Luftbild: trockene Wiese
+- [x] R11 1 A Kurve 10: Asphaltsichel fleckig und ausgefranst in Gras und Kies (spiel_5, 6); Luftbild: klare Kante, daneben Grasstreifen und Sand -> saubere Kante, Schichten angehoben (23.12. Cloud, im Bild geprüft)
+- [x] R11 2 A Tribünen Kurve 10 direkt hinter schwarzem Band; foto_3: weiße Mauer, Grasböschung, dann Ränge (gleiche Tribünen: angenommen) -> Grasböschung vor den Rängen (23.12. Cloud, im Bild geprüft)
+- [x] R11 3 A Gras grellgrüne, moosartige Flecken auf graubraunem Grund (Büschelfarbe 23.12. 11:05 für alle Strecken angeglichen, Barcelona noch nicht neu angesehen) -> Gras oliv wie im Foto (23.12. Cloud, im Bild geprüft)
+- [x] R11 4 B Baumkrone löst sich in Punktraster auf (spiel_1) -> Ursache: Bäume nach Kamerasprung bis 0,2 s verspätet ausgewählt; lodTick wählt jetzt sofort neu (im Bild geprüft)
+- [x] R11 5 B kugelige Büsche innen Kurve 10, Luftbild: trockene Wiese -> Büsche entfernt (23.12. Cloud, im Bild geprüft)
 - [ ] R11 6 B Zeltbau: Wände wie Betonplatten
 - [ ] R11 7 B Stirnseite Haupttribüne zu geschlossen; foto_0: Stützen, Treppe, Geländer
 - [ ] R11 8 B Tribüne an der Geraden flach; foto_2: hoch auf dunklem Stahlgerüst

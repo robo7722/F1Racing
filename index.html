@@ -7251,7 +7251,9 @@ function nahTick() { const cx = camera.position.x, cy = camera.position.y, cz = 
       let j = 0; for (let i = 0; i < t.n; i++) { const o = i * 16, q = (t.M[o + 12] - cx) ** 2 + (t.M[o + 13] - cy) ** 2 + (t.M[o + 14] - cz) ** 2; if (q > W2) continue; const nah = q < R2 && k < g.cap, mit = !nah && q < Rm2 && k2 < g.cap2, D = nah ? hm : mit ? mm : a, p = nah ? k++ : mit ? k2++ : j++, e = p * 16; for (let v = 0; v < 16; v++) D[e + v] = t.M[o + v]; if (t.C) { const F = nah ? hc : mit ? mc : c; for (let v = 0; v < 3; v++) F[p * 3 + v] = t.C[i * 3 + v]; } }
       t.voll = false; t.m.count = j; t.m.instanceMatrix.needsUpdate = true; if (c) t.m.instanceColor.needsUpdate = true; }
     g.k = k; g.im.count = k; g.im.visible = k > 0; if (k) { g.im.instanceMatrix.needsUpdate = true; if (hc) g.im.instanceColor.needsUpdate = true; } if (M2) { M2.count = k2; M2.visible = k2 > 0; if (k2) { M2.instanceMatrix.needsUpdate = true; if (mc) M2.instanceColor.needsUpdate = true; } } } }
+const lodP = new THREE.Vector3(1e9, 0, 0);
 function lodTick(dt) {
+  { const c = camera.position; if ((c.x - lodP.x) ** 2 + (c.y - lodP.y) ** 2 + (c.z - lodP.z) ** 2 > 400) lodT = 0; lodP.copy(c); }   /* Kamerasprung (> 20 m in einem Bild): sofort neu auswählen, sonst fehlten bis zu 0,2 s lang nahe Bäume und ihre Tafeln standen als Punktraster im Himmel */
   lodT -= dt; if (lodT > 0) return; lodT = 0.2; EVT.tick++; evictTick(); if (NAHT.length) nahTick(); if (!LODS.length) return;
   for (const m of LODS) { const bs = m.boundingSphere; if (!bs) continue; const d = camera.position.distanceTo(bs.center) - bs.radius; let g = m.userData.lodHi;
     for (const [lo, D] of m.userData.lodSteps) if (d > D) g = lo; if (g === null) { if (m.visible) EVT.vis++; m.visible = false; continue; } if (m.userData.evRef && m.userData.evRef.ev) continue; if (!m.visible) EVT.vis++; m.visible = true; if (m.geometry !== g) { m.geometry = g; EVT.lod++; } }
