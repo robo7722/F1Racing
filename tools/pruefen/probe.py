@@ -201,7 +201,7 @@ def main():
         def shot(name):
             if a.bleib: return blitz(name)
             sw = GL == 'swiftshader'   # Software-Zeichner braucht rund 1 s je Bild
-            ev("__frame(2)" if sw else "__frame(3)")
+            ev("__frame(2, 40, 1)" if sw else "__frame(3, 40, 1)")   # 1 = Lichtschein ohne Nachbild der vorigen Kamera
             time.sleep(0.3 if sw else 1.0)
             ev("__frame(1)" if sw else "__frame(2)")
             time.sleep(0.2 if sw else 0.4)
@@ -212,7 +212,7 @@ def main():
             print(json.dumps({'shot': p, 'ri': ev("__ri ? __ri() : null")}), flush=True)
 
         def blitz(name):   # Dauerbetrieb: zwei Bilder (Kacheln und Sichtlisten nachführen), dann Aufnahme
-            ev("__stkEval('REBUILD = false'); __frame(2); __stkEval('REBUILD = true'); 1")
+            ev("__stkEval('REBUILD = false'); __frame(2, 40, 1); __stkEval('REBUILD = true'); 1")
             time.sleep(0.05); d = ws.call('Page.captureScreenshot', {'format': 'jpeg', 'quality': 88})
             with open(os.path.join(out, name + '.jpg'), 'wb') as f: f.write(base64.b64decode(d['data']))
 
