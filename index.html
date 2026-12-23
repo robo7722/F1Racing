@@ -7045,8 +7045,17 @@ function chunkStrips(root, segLen = 900) {
   // das Aussortieren sparte kaum Dreiecke (alle Streifen zusammen ~84.000), kostete aber je Stück einen Zeichenaufruf. Durchsichtige Streifen bleiben geteilt
   // (ihre Zeichenreihenfolge hängt am Abstand der Stücke). Die Nordschleife bleibt geteilt: dort werden ferne Stücke ausgeblendet und aus dem Speicher geworfen.
   const whole = !TRK.nos && L <= 8000 && !window.__chunkAll;
+  if (whole) { /* Bänder mit demselben Material (Gras links und rechts: 18 Netze rund um die Strecke) zusammenlegen und räumlich teilen: weniger Aufrufe, und was hinter der Kamera liegt, fällt weg */ const G = new Map();
+    for (const ch of root.children) { const g = ch.geometry; if (!ch.isMesh || !ch.userData.strip || g.index || Array.isArray(ch.material) || ch.material.transparent || ch.children.length || ch.name || Math.abs(ch.position.x) + Math.abs(ch.position.y) + Math.abs(ch.position.z) > 1e-6 || ch.rotation.x || ch.rotation.y || ch.rotation.z) continue;
+      const k = [ch.material.uuid, ch.renderOrder, ch.receiveShadow, ch.castShadow, JSON.stringify(ch.userData), Object.keys(g.attributes).map(q => q + g.attributes[q].itemSize + g.attributes[q].array.constructor.name).sort()].join(); let L = G.get(k); if (!L) G.set(k, L = []); L.push(ch); }
+    for (const L of G.values()) { if (L.length < 3) continue; const bx = new THREE.Box3(), v = new THREE.Vector3(); for (const m of L) bx.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position));
+      const X = bx.max.x - bx.min.x || 1, Z = bx.max.z - bx.min.z || 1, nx = clamp(Math.round(X / 420), 1, 4), nz = clamp(Math.round(Z / 420), 1, 4), T = Array.from({ length: nx * nz }, () => []);
+      L.forEach((m, q) => { const p = m.geometry.attributes.position; for (let i = 0; i + 2 < p.count; i += 3) { const x = (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3, z = (p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2)) / 3; T[Math.min(nx - 1, Math.floor((x - bx.min.x) / X * nx)) * nz + Math.min(nz - 1, Math.floor((z - bx.min.z) / Z * nz))].push(q, i); } });
+      for (const t of T) { if (!t.length) continue; const sg = new THREE.BufferGeometry(), n = t.length / 2 * 3; for (const k in L[0].geometry.attributes) { const A0 = L[0].geometry.attributes[k], d = A0.itemSize, a = new A0.array.constructor(n * d); for (let j = 0; j < t.length; j += 2) { const A = L[t[j]].geometry.attributes[k].array; for (let e = 0; e < 3 * d; e++) a[j / 2 * 3 * d + e] = A[t[j + 1] * d + e]; } sg.setAttribute(k, new THREE.BufferAttribute(a, d, A0.normalized)); }
+        sg.computeBoundingBox(); sg.computeBoundingSphere(); const o = L[0], m = new THREE.Mesh(sg, o.material); m.receiveShadow = o.receiveShadow; m.castShadow = o.castShadow; m.renderOrder = o.renderOrder; m.userData = { ...o.userData, part: true }; root.add(m); }
+      for (const m of L) { root.remove(m); m.geometry.dispose(); } } }
   for (const ch of [...root.children]) {
-    if (!ch.userData.strip || ch.geometry.index) continue;
+    if (!ch.userData.strip || ch.userData.part || ch.geometry.index) continue;
     if (whole && !Array.isArray(ch.material) && !ch.material.transparent) continue;
     const g = ch.geometry, n = g.attributes.position.count; if (n <= per * 1.5) continue;
     for (let a = 0; a < n; a += per) {
@@ -8281,7 +8290,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   if (!FLAT) { // weite Ebene darunter bis zum Horizont
     const far = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000).rotateX(-Math.PI / 2), lam({ map: texRep(TEX.grassP, 1200, 1200), color: 0xb8c4a8 }));
     let emin = 1e9; for (let i = 0; i < N; i++) emin = Math.min(emin, ELEV[i]);
-    far.position.set(cx, TRK.nos ? emin - 120 : emin - 14, cz); far.userData.fixed = true; trackGroup.add(far);
+    far.position.set(cx, TRK.nos ? emin - 120 : emin - 14, cz); far.userData.fixed = true; far.renderOrder = 0.55;   /* nach dem Boden: das meiste davon ist verdeckt */ trackGroup.add(far);
     if (TRK.nos) far.material = new THREE.MeshBasicMaterial({ color: TH.fog, fog: false });   /* hinter dem Laserscan-Gelände nur Dunst */
     if (TRK.mc) { far.material = wellen(new THREE.MeshStandardMaterial({ color: 0x173f58, roughness: .12, metalness: .3, envMapIntensity: 1.1 })); far.position.y = -0.6; }   /* Monaco: ringsum Meer bis zum Horizont – Land kommt aus dem Höhenraster */
     // Geländebänder: von der Mauer exakt auf Streckenhöhe hinaus ins Gelände (ersetzt den groben Boden im Streckenumfeld)
@@ -15042,6 +15051,7 @@ function updateMeshes(dt) {
     m.fl.rotation.y = m.fr.rotation.y = -c.steer * 0.35;
     c.spin = (c.spin + (c.v || 0) * dt / (m.wr || 0.36)) % (Math.PI * 2);   // echte Raddrehzahl, ohne Deckel
     if (m.mkF1) f1Own(m, c === pl);
+    if (m.f1Fahrer) { const w = running && c === pl && S.cam < 2 && (raceState === 'race' || raceState === 'lights'), F = m.f1Fahrer; F.mesh.visible = m.body.visible && !w; m.oldDrv.visible = w; }   /* von hinten sieht man nur den Helm: dort genügt der einfache Fahrer (30.000 Dreiecke weniger) */
     if (m.f1Fahrer) { const F = m.f1Fahrer; F.spin = -(c.steer || 0) * SW_ROT; if (!F.sw) f1CarWheel(m); F.sw.rotation.z = F.spin; }   // F1/F2: Hände und Lenkrad (dreht wie SW in der Cockpitansicht)
     if ((m.road || m.kart || m.hist) && m.swSpin) m.swSpin.rotation.z = -(c.steer || 0) * (m.kartFahrer ? KART_SW_ROT : m.H ? m.H.swRot : 1.6);
     if (m.hist) { const dx = c.x - camera.position.x, dz = c.z - camera.position.z; histLod(m, c, dx * dx + dz * dz); if (m.arms && m.lod === 0) histArms(m, c.steer || 0); if (m.drv) m.drv.spin = -(c.steer || 0) * m.H.swRot; if (m.spR) m.spR[0].rotation.x = m.spR[1].rotation.x = c.spin; if (m.linkU) m.linkU.value = m.fl.rotation.y; histDashTick(m, c, dt); }   // Klassiker: Detailstufe, Hände folgen dem Lenkrad   /* Kart mit neuem Fahrer: weniger Drehung – die Hände bleiben am Kranz, bei 92° lag der Arm quer vor dem Gesicht */
