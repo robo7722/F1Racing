@@ -223,3 +223,14 @@ Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs 
 - [~] Spielberg 5 A (Weg endet abgeschnitten): alle Straßen und Wege entfernt; Punktreihen auf den Bergen waren genau diese Wege
 - [ ] klipp Spielberg nach dem Umbau neu laufen lassen (Zwischenstand davor: 41 Funde, 37 Flimmern an der neuen Böschung/Kachelgrenzen, 2 Sockel 1,7 m bei (-165,400) und (-400,33))
 - [ ] Hinter den Banden geprüft: je drei Blicke Barcelona, Spa, Monza, Ungarn, Zandvoort ohne sichtbaren Schaden; übrige Strecken noch nicht angesehen
+
+## Nachtrag 23.12.2026, Autos Runde 3 und Spielberg (Einzelheiten KRITIK-Autos.md)
+- [ ] 2 A Frontflügel: Kante in der Nahansicht gezackt, Platten wirken lose
+- [~] 3 A Heck und Regenlicht: LED-Feld eingebaut, vom Kritiker nicht erneut geprüft
+- [ ] 4 B Hände liegen auf der Lenkradfront statt um die Griffe
+- [ ] 7 B Reifenmarkierung wirkt wie kariertes Zierband
+- [ ] 11 C Schriftzug auf der Nase im Cockpit zerrissen · 12 C Ferrari-Felgen dunkel
+- [ ] Audi, Hadjar, Vettel und Showroom mit dem neuen Lack nicht angesehen
+- [x] Spielberg: Tribünenwange Kurve 1 nachtblau, dunkle Naht im Rasen an Böschungen (23.12.)
+- [x] Spielberg: rote Fläche m 3780 ist eine Werbetafel, kein Fehler
+- [ ] Spielberg klipp: 9 Funde, darunter ein „steckt in“ bei (366, 326), m 4170
