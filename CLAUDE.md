@@ -27,3 +27,4 @@
   - Höchstens drei Bots gleichzeitig (der Rechner schafft ohnehin nur zwei Spielläufe zugleich).
   - Der Kritiker prüft eine Strecke erst, wenn alle bekannten Funde dort behoben sind, nicht nach jedem Umbau. Die Prüfung selbst entfällt nie.
   - Ergebnisse sammeln und gebündelt auswerten, statt auf jede einzelne Meldung zu reagieren.
+- **Kritikerfunde festhalten (Anweisung vom 23.12.2026):** Jeder Fund kommt sofort in `docs/KRITIK-<Strecke>.md` und in die Gesamtliste `docs/KRITIK-OFFEN.md`; erledigte werden abgehakt, nicht gelöscht.

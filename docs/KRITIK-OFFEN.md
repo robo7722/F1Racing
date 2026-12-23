@@ -1,0 +1,100 @@
+# Kritikerfunde: alle offenen Punkte auf einen Blick
+Stand 23.12.2026, 07:40. Einzelheiten und frühere Runden: `docs/KRITIK-<Strecke>.md`. Der Kritiker sieht eine Strecke erst wieder, wenn hier alle ihre Punkte abgehakt sind.
+A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues Bild noch nicht geprüft · [x] im Bild geprüft.
+Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
+
+## Gemeinsam (alle Strecken)
+- [ ] A Laubwald aus runden Klumpen, Kronen lösen sich beim Stufenwechsel in Punktraster auf, Fichten wie Pagoden, manche Stämme enden vor der Krone (Monza)
+- [ ] A Bodenränder: Asphalt und Gras in welligen Zungen, gezackte oder verwaschene Kanten, Wege enden abgeschnitten
+- [ ] B Zuschauer wie flache Karten; unterste Reihen leer, gezackte Unterkante
+- [ ] B Garagen ohne Raumtiefe
+- [ ] B Fahrbahn: Reifenspuren, Körnung, dunkler Streifen mit harter Kante
+- [ ] B Reifenstapel: strukturlos aus der Nähe, Enden stumpf, rote/blaue Blöcke wirken höher (gemessen 0 m)
+- [ ] B Werbung scheint spiegelverkehrt durch die Zäune; Schriften abgeschnitten
+- [ ] B Streifen hinter der Leitplanke graugrünes Gemisch; Bandenwechsel hart
+- [ ] C Kies ohne Steine und Staub auf Randstein und Asphalt
+- [ ] B Auto: Kanten an Frontflügel und Nase gezackt, Radabdeckung nur Ringe
+- [~] B Auto: Karbonmuster am Heck feiner
+
+## Spa (Runde 7: 7 A)
+- [ ] 1 A Platz rechts zu groß und leer; langer Bau mit weißem Dach fehlt (x 70–130, z −1040…−1120)
+- [~] 2 A Erdkeile unter den Tribünen: jetzt Fels mit Bewuchs
+- [ ] 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
+- [ ] 7 A dicke Reifenstapel am Raidillon (rot-gelb, rechts dahinter)
+- [ ] 8 B Waldrücken geschlossen, gestaffelt
+- [ ] 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
+- [ ] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
+- [ ] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
+
+## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
+- [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
+- [~] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge (feine Höhendaten drin)
+- [ ] 3 A Boxen: oberstes Geschoss endet, danach niedriger mit Dachterrassen
+- [ ] 4 A grauer Bogenfleck am Hang hinter Kurve 1
+- [ ] 5 A Weg endet abgeschnitten, Büsche darauf
+- [ ] 6 A Bodenränder Start-Ziel, gelbe Grasflecken
+- [~] 7 A dunkle Stirnwand der Hangtribüne
+- [ ] 8 B Mittelbau aus der Nähe prüfen
+- [ ] 9 B schwarze Reifenreihe wellig, strukturlos
+- [~] 10 B Kreisfläche und Teich dunkel
+- [ ] A Infield: Haus mit verschachteltem Dach, das es im Luftbild nicht gibt; kleines Haus auf grauer Scheibe in der Hangwiese (Runde 1, nachsehen)
+- [ ] Eigene Funde 07:25: schwarzer Fleck auf dem Asphalt innen; Dreieckskanten im Gras; Böschung mit Facetten; Asphaltflächen gegen Luftbild prüfen
+- [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
+
+## Barcelona (Runde 5: 4 A, 13 von 20 bestanden)
+- [~] 1 A Gras an der Geraden matter, kurz, mit Saum
+- [~] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
+- [x] 3 A Bergzug beim Blick zurück
+- [~] 4 A rote Fläche als hartes Dreieck (Kurve 10 umgebaut)
+- [~] 5 B Haupttribüne: Streben am Dachende endeten frei (Hinweis des Nutzers)
+- [~] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers); Technikbau an Kurve 10 grau
+- [ ] Haupttribüne: dunkler Streifen unter der vorderen Mauer, Spalt oder Schatten?
+- [ ] 6 B gestreifter Flachbau neben der Geraden
+- [ ] 7 B Garagen
+- [ ] 8 B Kontrollturm: Sprossen, Logo wie Streckenumriss, Startkanzel
+- [ ] 9 B Reifenspuren, Schrift CATALUNYA, grüne Ausläufe
+- [ ] 10 C Anzeigeturm breiter
+
+## Zandvoort (Runde 2: 5 A)
+- [ ] 1 A Bewuchs niedriger, braun-grau, nur Gehölzinseln
+- [ ] 2 A Dünenrelief fehlt
+- [ ] 3 A Grasmatten mit scharfer Kante, Kieskante gerade
+- [x] 4 A Lücke/Versatz zwischen zwei Tribünenblöcken (06:22 angesehen)
+- [ ] 5 A Ferienhaussiedlung westlich der Zielgeraden
+- [~] 6 B Ende des Reifenstapels höher als die Leitplanke; Sprung zur gelben Bande
+- [ ] 7 B Zuschauer nur orange, leere Streifen
+- [ ] 8 B Kies feiner und heller · 9 B weißer Kasten · 10 B Schatten in der Übersicht, Startplatzlinien mit Lichtsaum
+
+## Abu Dhabi (Runde 2: 5 A, 12 bestanden)
+- [ ] 1 A Boden wie Tarnmuster: große Rasenflächen, gerade Wege, Parkplätze; hinter der Haupttribüne sandig
+- [ ] 2 A Turm mit Zeltdach in die Achse der Zielgeraden (Lage nachmessen)
+- [ ] 3 A Türkis nur breit an einzelnen Kurven; rechts an der Zielgeraden geschlossene Fläche
+- [ ] 4 A Ostufer: weiße runde Dächer, heller Turm mit blauem Glaskopf; Kästen stecken in Hallen; lange Piste fehlt
+- [ ] 5 A Bandenschrift abgeschnitten (AS ISLAND), Boxenschild OTUS 1970
+- [ ] 6 B Startbrücke als silbernes Portal · 7 B schwarze Rechtecke im Dach, Treppenbauten zur Hafenseite · 8 B Ostende Haupttribüne gerundet, Sitze heller
+- [ ] 9 B Yachten weiß und verschieden, Wasser spiegelt Himmel · 10 B Punktraster-Wand, rosa Kegel, schwarze Klötze am Horizont
+- [ ] B greller Fleck an der Hauswand; Reifenstapel (kein Bild, noch nicht beurteilt); Parkplatz nördlich der Haupttribüne
+
+## Las Vegas (Runde 5: 7 A; die Sphere bleibt unverändert)
+- [ ] 1 A Treasure Island: Piratenhäuser, Masten, breitere weiße Fensterbahnen
+- [ ] 2 A Flamingo: dunkle Front mit hellen Bändern, große Federblüte
+- [ ] 3 A Casino Royale: Kupferkuppel mit Rippen, Schindeldächer, Mansardturm
+- [ ] 4 A Wynn: Sockelbau, Palmenreihen, Laternen, Encore-Schrift
+- [ ] 5 A Palazzo: Schrift auf fensterlosem Mittelpfeiler, Vorbau mit Rundtempel
+- [ ] 6 A Schaufenster nah verzogen, Wiederholung
+- [~] 7 A Stadtlichter schweben über dem Horizont; [ ] Sterne als Striche
+- [~] 8 B Betonwände violett (jetzt neutral grau)
+- [ ] 9 B Riesenrad blau-violett, Kapseln · 10 B Passanten abwechslungsreicher
+- [ ] B Harrah's Globus, Planet Hollywood gestaffelt, Platinum Balkone, Mirage-Lagune, Büsche unten ausgefranst
+
+## Nordschleife (Runde 3: 6 A)
+- [~] A1 Mauerwerk · A3 Hügel am Turm · A4 Hotelsockel · A5 Straßenschrift · B7 Mauerkronen · C10 weißer Strich am Hang (geändert, nicht erneut beim Kritiker)
+- [ ] A2 Laubwald aus runden Klumpen · B8 Fichten, Punktraster (siehe Gemeinsam)
+- [ ] A6 Ort: Höfe, Gärten, dichtere Bebauung; [~] sandiger Straßensaum
+- [ ] B9 Saum am Grasstreifen, Schneise am Burgberg
+
+## Noch nie beim Kritiker, bekannte eigene Funde
+- [ ] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve prüfen
+- [ ] Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
+- [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Monza, Ungarn
+- [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
