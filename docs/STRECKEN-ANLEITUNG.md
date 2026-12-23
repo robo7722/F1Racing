@@ -731,3 +731,9 @@ Richtung und Blickwinkel bleiben echt. `horizonRing()` (in `mex:data`): Bergkett
   baut die Strecke im unsichtbaren Edge, nimmt Bilder auf und gibt Konsolenwerte als JSON aus (Syntaxfehler mit Zeilennummer). Im Skript nimmt `await shot('name')` ein Bild auf.
 - `qc/run.py` und `probe.py` nutzen Edge-Profile je Port (`f1qc-<port>-…`): mehrere Läufe mit verschiedenen `--port` stören sich nicht mehr.
 - Bekannte Fehlalarme: `__onRoad()` meldet Baum-Tafeln (`treeSpr`, Lage per Shader) und Boxengassen-Markierungen (`clipSkip`); QC „Loch im Boden“ am Rand einer Steilkurve (Querneigung).
+
+## Hintergrund nicht kahl (Nutzer 23.12.2026, Pflicht für jede Strecke)
+
+Berge, Hügel und der übrige Hintergrund dürfen nicht kahl und leer aussehen, auf keiner Strecke. Der Bewuchs muss so gut wie nichts kosten: eigene Textur direkt auf den Hängen, dazu flache 2D-Baumreihen auf Kämmen und vorderen Hängen, alle zusammen in einem Zeichenaufruf. Bewuchs je Region wie auf Fotos (Alpen Fichten, Mittelmeer Buschwald, Wüste kahl, wo sie es in echt ist). Nichts darf schweben, flimmern oder abgeschnitten wirken. Kosten vorher und nachher messen.
+
+Zuerst in Spielberg umgesetzt (Testversion), danach mit den Erkenntnissen aus dem Nutzertest auf jede weitere Strecke übernommen.

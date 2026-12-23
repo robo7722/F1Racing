@@ -73,3 +73,10 @@ Immer neben dem Originalfoto prüfen, nichts schätzen; Kritiker vor jedem Bild;
 - **Texturen (Z):** Atlanten mit vier frontalen Aufnahmen je Bild, eigene Fassaden je Region; keine Gratis-Texturen, die schlecht aussehen.
 - (allg) Nacht: Lichtscheine ferner Masten stapeln sich zu weißer Wolke (Jeddah u0/u2); Lichtfleck auf dem Wasser (Jeddah, Singapur)
 - [~] Banden, Reifenstapel und Absperrungen ohne Stufen (Nutzer 22.12.): umgebaut; gemessen spa 3.586, rbr 2.566, bcn 2.959 Übergänge, größte Stufe 0,000 m; übrige Strecken laufen
+
+## Hintergrund bewalden, alle Strecken (Nutzer 23.12.2026)
+
+- [ ] Spielberg (vor der Testversion)
+- [ ] alle übrigen Strecken (erst nach dem Nutzertest, je Strecke beim Umbau mit abhaken)
+
+Regel und Bauweise: `docs/STRECKEN-ANLEITUNG.md`, Abschnitt „Hintergrund nicht kahl“.
