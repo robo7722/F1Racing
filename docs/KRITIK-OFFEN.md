@@ -50,6 +50,20 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Eigene Funde 07:25: schwarzer Fleck auf dem Asphalt innen; Dreieckskanten im Gras; Böschung mit Facetten; Asphaltflächen gegen Luftbild prüfen
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
+## Barcelona (Runde 8, 23.12.: 3 A)
+- [ ] R8 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
+- [ ] R8 2 A Kies wirkt wie Pflaster: regelmäßiges Muster, waagerechte Striche
+- [ ] R8 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
+- [ ] R8 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
+- [ ] R8 5 B Gras grob gestreift, Rand auf den Asphalt ausgefranst
+- [ ] R8 6 B Bäume klumpig, kahle rotbraune Stämme (gemeinsame Etappe)
+- [ ] R8 7 B Zuschauer in der Ferne buntes Rauschen, viele gleiche grüne und orange Flecken (gemeinsame Etappe)
+- [ ] R8 8 B schwarzes Band vor den Tribünen Kurve 10; foto_3 zeigt weiße Mauer und Grashang (Stelle vom Kritiker angenommen)
+- [ ] R8 9 B Mast des Zeitenturms eckig, echt runde helle Säule
+- [ ] R8 10 B Gerade: durchgehend Werbebanden, Fotos (Langstreckenrennen) weiße Mauern; beim F1-Rennen unbelegt
+- [ ] R8 11 C Büsche gleichförmig (gemeinsame Etappe)
+- [ ] R8 12 C Bergkulisse schwach (Brennweite spielt mit)
+
 ## Barcelona (Runde 7, 23.12.: 2 A)
 - [x] R7 1 A Kurve 10 innen: Asphalt- und Kiesstreifen enden als sichelförmige Spitzen ohne Saum
 - [x] R7 2 A Haupttribüne unten: Unterrang schmal, darunter hohe leere Betonwand; echt Sitzreihen fast bis Zaunhöhe

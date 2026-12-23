@@ -68,3 +68,18 @@ Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengeb
 - [x] 10 C Schriftzug abgeschnitten (ATALUNYA)
 - [x] 11 C Turmlogo runde Punkte statt kantiger Formen
 - [x] 12 C Terrassen der Boxen menschenleer
+
+# Runde 8 (23.12.): 3 A-Funde offen
+Bestanden: Zeitenturm (außer Mast), Haupttribüne Grundform, gelbe Fläche, Kontrollgebäude, Kanzel, Banden ohne Stufen, Himmel, Autos, Startplätze.
+- [ ] 1 A Kurve 10 innen: Asphalt- und Kiesfläche wie ausgeschnitten, kein Saum aus Erde und Staub (Lage stimmt)
+- [ ] 2 A Kies wirkt wie Pflaster: regelmäßiges Muster, waagerechte Striche
+- [ ] 3 A Haupttribüne, Stirnseite Richtung Kurve 1 (spiel_0): geschlossener dunkler Kasten mit schwarzem Viereck; Foto: offen, Stützen, Außentreppen, verglaste Ecke, helles Schild
+- [ ] 4 B Asphalt der Geraden zu glatt, fast keine Gummispuren und Nähte
+- [ ] 5 B Gras grob gestreift, Rand auf den Asphalt ausgefranst
+- [ ] 6 B Bäume klumpig, kahle rotbraune Stämme (gemeinsame Etappe)
+- [ ] 7 B Zuschauer in der Ferne buntes Rauschen, viele gleiche grüne und orange Flecken (gemeinsame Etappe)
+- [ ] 8 B schwarzes Band vor den Tribünen Kurve 10; foto_3 zeigt weiße Mauer und Grashang (Stelle vom Kritiker angenommen)
+- [ ] 9 B Mast des Zeitenturms eckig, echt runde helle Säule
+- [ ] 10 B Gerade: durchgehend Werbebanden, Fotos (Langstreckenrennen) weiße Mauern; beim F1-Rennen unbelegt
+- [ ] 11 C Büsche gleichförmig (gemeinsame Etappe)
+- [ ] 12 C Bergkulisse schwach (Brennweite spielt mit)
