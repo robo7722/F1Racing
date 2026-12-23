@@ -56,15 +56,15 @@ Klipp-Prüfung danach: 81 Meldungen, davon 79 Berührungsflächen gleicher Baute
 
 # Runde 7 (23.12.): 2 A-Funde offen
 Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengebäude, Asphalt, Randsteine, Kies außen, Himmel, Licht, Zäune, Auto.
-- [ ] 1 A Kurve 10 innen: Asphalt- und Kiesstreifen enden als sichelförmige Spitzen ohne Saum
-- [ ] 2 A Haupttribüne unten: Unterrang schmal, darunter hohe leere Betonwand; echt Sitzreihen fast bis Zaunhöhe
-- [ ] 3 B gelbe CATALUNYA-Fläche nur als schmaler Strich zu sehen
-- [ ] 4 B Bergmassiv Richtung Norden fehlt hinter Turm und Tribüne
-- [ ] 5 B Gras moosig, wellig, orangebraune Flecken; echt kurz gemäht
-- [ ] 6 B Bäume links: rotbraune Stämme in Reihe, klumpige Kronen
-- [ ] 7 B geparkte Autos weiße Kästen ohne Fenster/Räder
-- [ ] 8 B Büsche als Kugelpolster
-- [ ] 9 B Bande wechselt hart auf Leitplanke und roten Block
-- [ ] 10 C Schriftzug abgeschnitten (ATALUNYA)
-- [ ] 11 C Turmlogo runde Punkte statt kantiger Formen
-- [ ] 12 C Terrassen der Boxen menschenleer
+- [x] 1 A Kurve 10 innen: Asphalt- und Kiesstreifen enden als sichelförmige Spitzen ohne Saum
+- [x] 2 A Haupttribüne unten: Unterrang schmal, darunter hohe leere Betonwand; echt Sitzreihen fast bis Zaunhöhe
+- [x] 3 B gelbe CATALUNYA-Fläche nur als schmaler Strich zu sehen
+- [~] 4 B Bergmassiv Richtung Norden fehlt hinter Turm und Tribüne (Relief gestaffelt, Kamm sichtbar; Kritiker Runde 8 abwarten)
+- [~] 5 B Gras moosig, wellig, orangebraune Flecken; echt kurz gemäht (gemessen: Foto Farbton 47–52°, Spiel 64°, Sättigung und Streuung gleich; Farbe bleibt, Halme gekürzt)
+- [ ] 6 B Bäume links: rotbraune Stämme in Reihe, klumpige Kronen (gemeinsame Etappe Bäume)
+- [x] 7 B geparkte Autos weiße Kästen ohne Fenster/Räder
+- [ ] 8 B Büsche als Kugelpolster (gemeinsame Etappe Büsche)
+- [~] 9 B Bande wechselt hart auf Leitplanke und roten Block (Tafeln enden an Tafelgrenzen, Höhe durchgehend; roter Block am Leitplankenende bleibt)
+- [x] 10 C Schriftzug abgeschnitten (ATALUNYA)
+- [x] 11 C Turmlogo runde Punkte statt kantiger Formen
+- [x] 12 C Terrassen der Boxen menschenleer

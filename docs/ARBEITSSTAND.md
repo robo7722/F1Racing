@@ -130,3 +130,8 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - 07:35: ALLE offenen Kritikerfunde stehen gesammelt in docs/KRITIK-OFFEN.md (Abhakliste, immer dort nachführen).
 - 07:33: D und E fertig und übernommen (Monza: Zeitnahmetürme, Randsteine, Kies; Nordschleife: Straßensaum; beides nach dem Zusammenführen noch nicht im Spiel angesehen). Offenes: docs/MONZA-UNGARN.md, docs/KRITIK-NUERBURG.md. Leistung 4 von 25 Strecken gemessen, hoch +26 bis +71 %, Patch in docs/grafik/leistung-offen (nie gelaufen) an Bot B.
 - Barcelona, Hinweise des Nutzers: Streben am Dachende, Haus hinter der Haupttribüne; geändert, Bilder laufen (bu7lajo1a, Kopien Scratchpad/bcn_st0-3).
+
+## 23.12., Barcelona nach Runde 7
+- Beide A-Funde behoben, Zweig wahrzeichen-B (Leistung) übernommen. Klipp-Prüfung Barcelona: 48 Funde (vorher 81), 2 davon „steckt in“, Stellen noch offen.
+- Kritiker Runde 8 läuft (Mappe krit_bcn8 im Zwischenordner). Danach Spielberg.
+- Offen aus Bot B: Klipp-Prüfung der übrigen Strecken nach dem Umbau, Abu Dhabi ungesehen (docs/ETAPPE-2-GOLF-AMERIKA.md).
