@@ -228,9 +228,9 @@ Gelände (nur bei Strecken mit `el`):
 ### 3.5 Asphalt je Strecke
 
 - `asphaltFor(th)` erzeugt je `th.asph` eine Mischung: `b` Grundhelligkeit, `c` Kontrast, `t` Farbstich RGB, `sp` Splittkörner, `pa` dunkle Flecken, `cr` Risse. Unbekannter Schlüssel = Standardmischung. Für eine neue Strecke eine Zeile in der Tabelle `O` ergänzen (z. B. heller, neuer Belag: `b: 54–60`; alter, dunkler: `b: 33–40`, `cr: 8–18`).
-- `ROADTEX` ordnet der Strecke ein Foto-Asphaltpaar zu: `textures/<id>_diff_1k.jpg` und `textures/<id>_nor_gl_1k.jpg` (Poly Haven, CC0). Gesucht wird `ROADTEX[TRK.theme] || ROADTEX[TH.asph]`. Vorhanden: `asphalt_track`, `asphalt_pit_lane`, `worn_asphalt`, `asphalt_01/03/05/06/07`, `clean_asphalt`, `road_damaged_clean`, `asphalt_floor`.
+- `ROADTEX` ordnet der Strecke einen eigenen Belag zu: `textures/eigen_<name>.jpg` und `_n.jpg`, erzeugt mit `tools/textur/boden_eigen.py` (Quellbilder ElevenLabs). Gesucht wird `ROADTEX[TRK.theme] || ROADTEX[TH.asph]`. Vorhanden: `fein` (Rennasphalt), `grob` (Splitt, alte Beläge und Randflächen), `glatt` (neu oder Straßenkurs).
 - Das Foto wird erst beim Streckenbau nachgeladen; bis dahin liegt der Standardbelag. Die Helligkeit/Tönung kommt weiter aus `b`, `c`, `t` der Mischung (über die Materialfarbe).
-- **Service Worker (`sw.js`)**: Die Vorab-Liste `APP` enthält nur `asphalt_track`, `asphalt_pit_lane`, `sand_01`, `gravel_floor` und die Laub-/Gras-Texturen. Andere Asphalt-Fotos werden beim ersten Laden automatisch in den Cache gelegt (gleiche Herkunft). Soll eine neue Textur schon beim Installieren offline verfügbar sein, in `APP` ergänzen. In jedem Fall bei Änderungen `CACHE = 'f1-rennen-x.yy'` hochzählen.
+- **Service Worker (`sw.js`)**: Die Vorab-Liste `APP` enthält die Bodentexturen `eigen_*`. Andere Asphalt-Fotos werden beim ersten Laden automatisch in den Cache gelegt (gleiche Herkunft). Soll eine neue Textur schon beim Installieren offline verfügbar sein, in `APP` ergänzen. In jedem Fall bei Änderungen `CACHE = 'f1-rennen-x.yy'` hochzählen.
 - Kopiert ein Theme ein anderes (`...THEMES.sil`), erbt es dessen `asph` und damit Mischung und Foto.
 
 ### 3.6 Laub, Asphaltglanz, Spiegelumgebung (automatisch)
