@@ -9,6 +9,8 @@ def lauf(k,dmax,amin):
     tr=STRtree(da); H=[]
     for x in X:
         p=x['p']; A=x['A']
+        if k=='sgp' and 120<p.centroid.x<270 and 395<p.centroid.y<500: continue   # Promenade: im Luftbild frei
+        if k=='sgp' and any(math.hypot(p.centroid.x-u,p.centroid.y-v)<r for u,v,r in ((138,508,60),(-267,51,62),(-310,143,60),(590,145,75),(250,890,75),(304,788,75),(336,688,75),(-360,-246,14),(-649,-156,30),(78,618,34),(-540,380,30))): continue   # von Hand gebaut
         if x['part'] and k!='sgp' or x['part'] and x['m']>3 or A<amin or x['d']>dmax or x['d']<14 or p.distance(KO)<4: continue
         if not x['part'] and x.get('cov',0)>.4: continue
         if any(da[q].intersection(p).area>.03*A for q in tr.query(p)): continue

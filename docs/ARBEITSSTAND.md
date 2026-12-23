@@ -103,3 +103,16 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Spielberg Gras nach Kurve 1, Zandvoort Dünen und Gebüsch, Abu Dhabi Himmel/Strahler/Horizont angesehen: gut.
 - Offen Spa: Asphaltinseln rechts der Geraden (Abfrage schicht.js läuft), Boxengebäude hinten, Fahrerlager-Ebenen, Waldhügel, Boxenmauer, Reifenstapel hinter dem Raidillon.
 - 02:38: Spa Anschluss der Ränge bündig, Randsteinfelder und Giebeldach angesehen: gut. Abu Dhabi angesehen (Streifen, Strahler): gut, Kritiker Runde 1 läuft. Las Vegas Runde 4 durchgefallen, Bot E arbeitet an docs/KRITIK-VEGAS-4.md.
+- 03:00: angesehen und gut: Spielberg (Fichten, Fernwald, Wege, Gras nach Kurve 1), Spa (Ränge bündig, Platz, Leitplanke, Randsteine), Zandvoort (Gerüsttribünen, weiche Gummispur, Startbrücke), Barcelona (Glasband, Boxengasse), Autos in Monza (Lack, Reifen), Rennhandschuhe.
+- Gebaut, noch ansehen: Zandvoort Kies nur außen, Spa rote Farbfelder, Barcelona Gras. Kritiker: Zandvoort Runde 1, Spielberg Runde 5, Abu Dhabi Runde 1, Las Vegas Runde 4, Spa Runde 6, Barcelona Runde 3 – alle noch mit A-Funden (docs/KRITIK-*.md).
+- Abschlussprüfungen gestartet: Schwebeprüfung suz sil mel mtl, Bandenstufen chn mia bhr jed qat.
+- 03:10: Nordschleife von Bot D übernommen (0bd7d81: Gelände aus amtlichem Laserscan, Burg, Ort, Kaiser-Wilhelm-Turm, Hotel, 107.000 Tafelbäume); neben den Fotos gut, Kritiker Runde 3 läuft. s1 liegt 153.000 Dreiecke über vorher -> Bot D entlastet und misst danach alle Strecken alt/neu (docs/LEISTUNG-VERGLEICH.md). Quellenhinweis „© GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0“ behalten.
+- 03:13: ElevenLabs gemessen: Bruchstein Nordschleife 61 Credits; Kontostand 2.373 von 121.659 verbraucht. Zwischen den beiden Bildern sind weitere 103 Credits abgegangen, die nach den Protokollen von keinem Bot dieser Sitzung stammen (andere Sitzung mit demselben Konto?).
+
+## NUTZUNGSLIMIT ERREICHT (23.12. 03:38) – hier weitermachen
+1. Bilder ansehen, die fertig sind oder noch laufen (Scratchpad/neu/<strecke>): bcn_st0–4 (Gras an der Zielgeraden nach Bodenkarten-Korrektur), zan_st0–3 (lückenlose Blöcke, auslaufende Reifenstapel, graubraunes Gebüsch), spa (Keil am Anschluss, rote Farbfelder), nos (neuer Bruchstein wz_nos_stein).
+2. hang.js auswerten: bhr jed qat nos, dazu zan spa nach dem Auslaufen der Stapelenden. Gemessen 0 m: chn, mia und alle früheren.
+3. Danach Kritiker: Barcelona Runde 4, Zandvoort Runde 3, Spa Runde 7, Spielberg Runde 6. Funde stehen in docs/KRITIK-*.md.
+4. Bots: Stände mit mb.sh holen (A mc/sgp/baku, B Golf + Abu Dhabi Umgebung, C Übersee, D Nordschleife + Leistungsvergleich docs/LEISTUNG-VERGLEICH.md, E Las Vegas Runde 4).
+5. Offen: Monaco Gesamteindruck, Klipp-Prüfung und Bodenlöcher je Strecke, Leistung, Zusammenführen von origin/main, Version und sw.js, Vault-Notiz, Vorher/Nachher-Bilder, Freigabefrage. Nichts auf main ohne Go.
+- 23.12. 06:22: Fortgesetzt. Bandenstufen 0 m gemessen: bhr, qat, nos (keine Reifenreihe), jed (keine), zan und spa auch nach dem Auslaufen der Stapelenden. Barcelona Gras und Zandvoort Blöcke angesehen: gut. A, D, E nach Durchsicht übernommen (s1 Nordschleife 1,23 Mio. Dreiecke/342 Aufrufe laut Bot D).

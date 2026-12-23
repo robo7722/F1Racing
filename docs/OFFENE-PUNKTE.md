@@ -23,7 +23,7 @@ Reihenfolge vom Nutzer: A zuerst, dann B, dann C, D zum Schluss. Haken erst nach
 - [ ] Autolack mit Klarlack und Spiegelung; das Auto darf nicht aus dem Bild herausstechen
 - [~] (Las Vegas, Dschidda, Abu Dhabi nach Nacht-/Abendfotos neu, Spielberg Asphalt neutral; Bahrain Bot B, Singapur Bot A) Farben und Licht insgesamt (Red Bull Ring zu dunkel, Himmel Dschidda zu hell/blau)
 - [~] (Lichtkegel weg, Lilastich weg; je Strecke ansehen) Nachtstrecken: keine Textur leuchtet von selbst, nur echte Lichtquellen
-- [ ] Bäume neu, Büsche; Waldflächen an der Nordschleife (große Blatt-Klumpen), Kreismuster in den Kiefern
+- [ ] Bäume neu, Büsche; ~~Waldflächen an der Nordschleife (große Blatt-Klumpen)~~ (23.12.: einzelne Bäume nach Karte), Kreismuster in den Kiefern
 - [ ] Himmel und Wolken
 - [~] (fast fertig, siehe ARBEITSSTAND) Unnatürliche Landschaft ersetzen: runde Grashügel in Zandvoort, klumpige Berge und schwarzer Horizontstreifen in Barcelona und Ungarn, sägezahnartige Hügelkette in Spa, Berge am Red Bull Ring
 - [ ] Beleuchtung je Strecke mit Originalfoto derselben Tageszeit abgleichen

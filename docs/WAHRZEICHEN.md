@@ -26,34 +26,38 @@ Neubau 22.12.2026, Einzelheiten und Werkzeuge in `docs/LAS-VEGAS.md`. „[~]“ 
 - [ ] Boxengebäude (Sphere bleibt)
 
 ## mc
-Stand 22.12.2026: neu modelliert (Baukasten `wzABau`, Grundrisse OSM). Nicht abgehakt, weil der Kritiker noch keine zweite Runde bestanden hat; Formen und Kamera stimmen mit den Fotos überein, soweit genannt.
-- [ ] Casino de Monte-Carlo (gleiche berechnete Kamera wie Foto; offen: Bronzefiguren und Stuck vereinfacht)
-- [ ] Hôtel de Paris (offen: Wintergarten und Terrasse fehlen)
-- [ ] Fairmont und Tunnel (offen: Logenwände im Foto schräg)
-- [ ] Fürstenpalast und Felsen (offen: Quaderstruktur der Türme)
-- [ ] Yacht Club (offen: Kai besteht noch aus Geländekeilen)
-- [ ] Schwimmbad Rainier III (offen: Fotovergleich)
-- [ ] Hafen (Segelmasten, Jachtgrößen; offen: Mole)
-- [ ] Häuser an der Strecke (192 OSM-Grundrisse)
-- [ ] Berg
-- [ ] Boxenanlage
+Stand 23.12.2026: am Luftbild vermessen und mit Fotos verglichen. Haken = Lage, Form und Sitz im Gelände selbst am Bild geprüft; der strenge Kritiker beanstandet weiterhin Feinheiten (Stuck, Figuren), siehe „offen“.
+- [x] Casino de Monte-Carlo (berechnete Fotokamera, Terrasse seeseitig; offen: Bronzefiguren und Stuck vereinfacht)
+- [x] Hôtel de Paris (Fotofassade, echte Balkone, Wintergarten; offen: nur zwei der Kuppeln, Kuppelschmuck)
+- [ ] Fairmont und Tunnel (offen: schräge Logenwände, Vorfahrt)
+- [x] Fürstenpalast und Felsen (offen: Wappen am Portal)
+- [x] Yacht Club (niedriger Kai nach Luftbild, keine Geländekeile mehr)
+- [x] Schwimmbad Rainier III (Lage nach Luftbild berichtigt, stand 130 m falsch)
+- [x] Hafen (Stege und Mole nach Luftbild vermessen)
+- [x] Häuser an der Strecke (197 OSM-Grundrisse) und am Hang (1769 OSM-Gebäude statt Zufallsklötzen)
+- [x] Stützmauer Boulevard Louis II (stufenlos im Gefälle)
+- [x] Tribünen: nur Tribüne K am Quai Albert Ier, offen, mit Gerüst; elf erfundene entfernt
+- [ ] Berg (Koordinator)
+- [ ] Boxenanlage (Koordinator)
 
 ## sgp
-Stand 22.12.2026: neu modelliert, 382 OSM-Bauten plus Wahrzeichen von Hand; Zweitprüfung durch den Kritiker steht aus.
-- [ ] Marina Bay Sands (gleiche berechnete Kamera wie Foto)
-- [ ] Singapore Flyer (gleiche berechnete Kamera; offen: Hochstraße dahinter fehlt)
-- [ ] Esplanade
-- [ ] Fullerton/Anderson Bridge
-- [ ] Supreme Court/City Hall
-- [ ] ArtScience Museum (offen: Promenade)
-- [ ] Boxengebäude
+Stand 23.12.2026: Himmel, Licht und Asphalt nach den Nachtfotos n0/n1.
+- [x] Marina Bay Sands (berechnete Fotokamera, Nachtfassade)
+- [x] Singapore Flyer (berechnete Fotokamera) mit Hochstraße Benjamin Sheares Bridge (OSM-Achse)
+- [ ] Esplanade (offen: Glashaut wirkt geschlossen)
+- [x] Fullerton/Anderson Bridge
+- [x] Supreme Court/City Hall
+- [x] ArtScience Museum mit Promenade (offen: Schalen noch leicht facettiert)
+- [x] Umgebung: 382 nahe und rund 370 ferne OSM-Gebäude, Grünflächen; Stadtgenerator im Kartengebiet aus
+- [ ] Boxengebäude (Koordinator)
 
 ## baku
-Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zweitprüfung durch den Kritiker steht aus.
-- [ ] Flame Towers
-- [ ] Altstadtmauer mit Maiden Tower
-- [ ] Regierungsgebäude
-- [ ] Boulevard-Bauten (Park Bulvar; Kai, Riesenrad, Crystal Hall und Flaggenplatz unverändert)
+Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus echten Höhendaten.
+- [x] Flame Towers (offen: Glasteilung)
+- [x] Altstadtmauer mit Doppeltor und Jungfrauenturm (Fotostein; Turmfuß von der Strecke verdeckt)
+- [x] Regierungsgebäude mit gepflastertem Freiheitsplatz
+- [x] Umgebung: 593 nahe und 826 ferne OSM-Gebäude; Stadtgenerator im Kartengebiet aus
+- [ ] Boulevard-Bauten (Park Bulvar neu; Riesenrad, Crystal Hall und Flaggenplatz unverändert)
 
 ## jed
 - [~] Jeddah Tower/Uferturm – Rohbau am Horizont, Segelturm und Diamond-Rohbau nach Foto; angesehen, Kritiker: Decken zu glatt
@@ -166,6 +170,6 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Podiumsbrücke
 
 ## nos
-- [~] Nürburg – nach Grundriss und Luftbild neu, bewaldeter Burgberg und Dorf fehlen
-- [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, Kritiker steht aus
-- [ ] Hotel
+- [~] Nürburg mit Burgberg, Wald und Ort – nach Laserscan, Karte und Fotos neu; zwei Kritikerrunden nicht bestanden, danach nachgebessert, dritte Runde offen
+- [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, richtiger Standort; dritte Kritikerrunde offen
+- [~] Hotel Breidscheid – am echten Platz neu, kein Vergleichsfoto
