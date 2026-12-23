@@ -35,11 +35,11 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - [x] 3 A (spiel_11 links) Tribüne wirkt schwebend, Himmel durch den Spalt darunter
 - [x] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
 - [x] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
-- [ ] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen
-- [ ] 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
-- [ ] 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
-- [ ] 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
-- [ ] 10 B Zuschauer: große orange Rechtecke zwischen den Personen
+- [x] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen
+- [x] 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
+- [x] 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
+- [x] 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
+- [x] 10 B Zuschauer: große orange Rechtecke zwischen den Personen
 - [x] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
 - [ ] 12 C Riesenrad, Hallen, Fahnen fehlen (Sichtbarkeit offen); Postenunterstand wiederholt sich
 
@@ -51,3 +51,11 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - **5 Absperrung:** schwarzer Kasten am Ende der Reifenstapel durch Stirnkappe in Bandfarbe ersetzt. Das Banner taucht nicht ab: die Innenseite der überhöhten Kurve liegt unter der Sichtlinie.
 - Klipp-Prüfung: 17 Meldungen (10 Sockel, 6 flimmern, 1 steckt in), 8 Stellen aus Fahrersicht angesehen, nichts sichtbar.
 - **6 blaue Kästen:** sind geparkte Team-Lkw im Fahrerlager; Lackfarben im gemeinsamen Baustein gedämpft (gilt auch für andere Strecken mit Bodenkarte). Glatte Stirnseite des Boxengebäudes weiter offen.
+
+### Überarbeitung der mittleren Funde (23.12.2026), Vorher und Nachher verglichen, noch nicht vom Kritiker geprüft
+- **6 Boxengebäude:** beide Stirnseiten mit Sockel, Blechtafeln, Eckprofilen, Attika, Türen und Fensterreihe. **Ohne Foto dieser Seite gebaut**, Aufteilung also angenommen; bei einem Beleg nachziehen.
+- **7 Steilkurve:** die „graue Wand“ ist die geneigte Fahrbahn selbst (Neigung bleibt). Längsnähte der Einbaubahnen und eine zweite, hohe Fahrspur machen sie als Fahrbahn lesbar. Die Kante bei m 700 ist die Kuppe vor der Kurve, kein Fehler im Netz.
+- **8 Gras:** Ton weniger grell; zur Absperrung hin läuft es in sandiges Dünengras aus, Erde und Halme an der Asphaltkante (Drohnenfoto).
+- **9 Kies:** Harkrillen, hellere und dunklere Stellen, einzelne Fahrspuren, verwehte Ränder. Spuren und Rillen sind ohne Foto angelegt.
+- **10 orange Rechtecke:** Ursache waren 7 Fahnen je 72 Plätze, die mit der Kleidung orange eingefärbt wurden. 6 davon entfallen, nur bei eingefärbtem Publikum (nur Zandvoort). Dunkelorange Flächen in Lücken sind leere Sitze.
+- Klipp-Prüfung: 14 Meldungen (vorher 17), keine neue Art; Tribünen bei m 830, 1680 und 3480 aus Fahrersicht ohne sichtbaren Spalt. Ladefehler: keine.
