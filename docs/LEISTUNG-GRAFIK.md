@@ -14,3 +14,13 @@ Zeiten schwanken je Lauf um rund 1–2 ms, Aufrufe und Dreiecke nicht.
 Eingebaut: Grasbänder räumlich geteilt (chunkStrips), ferne Ebene zuletzt, einfacher Fahrer in der Verfolgeransicht, Unterholz mit Nahstufe, 3D-Bäume 46 statt 70 m tief, Dreck-Rauschen nur wo Dreck ist.
 
 Offen für den gründlichen Lauf am Schluss: Cockpit rund 4–5 ms teurer als früher, verteilt auf Lenkrad (3 Netze, 22k Dreiecke), Arme/Handschuhe (30k, Stoff-Shader), eigene Karosserie, Spiegel. Der Lack-Shader selbst kostet nur rund 0,4 ms (qc-Abschaltprobe).
+
+## Starkregen, 3.10 gegen 3.11 (23.12.2026, Surface, Spielberg, 1250x600, je 2 Läufe, einzeln gemessen)
+| Stelle | 3.10 | 3.11 |
+|---|---|---|
+| Verfolger, Runde 2 % | 10,2 ms | 11,3 ms (+11 %) |
+| Verfolger, Runde 25 % | 9,1 ms | 11,3 ms (+24 %) |
+| Cockpit, Runde 50 % | 13,1 ms | 14,0 ms (+7 %) |
+| Verfolger, Runde 75 % | 12,3 ms | 14,2 ms (+16 %) |
+
+Auf dem S26 nicht gemessen. Falls Regen dort ruckelt: zuerst die Kameratropfen und die Gischtdichte senken.

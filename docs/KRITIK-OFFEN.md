@@ -251,4 +251,4 @@ Maßgeblich für Spielberg ist Runde 11 in `KRITIK-SPIELBERG.md` (ältere Spielb
 - [x] Rückspiegel deutlich unschärfer
 - [x] Laden: Updates nur mit geänderten Dateien, Streckenbilder bei der Auswahl, Rennstart kürzer
 - [~] Regen fotorealistischer mit Tropfen auf der Kamera: Entwurf fertig, Go des Nutzers steht aus
-- [ ] Regen: Bildzeit alt/neu einzeln messen (bisher nur zwei Läufe gleichzeitig)
+- [x] Regen: Bildzeit alt/neu einzeln gemessen, 7 bis 24 % mehr (`docs/LEISTUNG-GRAFIK.md`)
