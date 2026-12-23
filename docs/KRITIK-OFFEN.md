@@ -19,6 +19,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] B Auto: Karbonmuster am Heck feiner
 
 ## Spa (Runde 7: 7 A)
+- [ ] (Blatt 08:02, m 680) brauner Erdkeil ragt am rechten Ende der überdachten Tribüne frei heraus; braunes Band unter dem blauen Geschoss glatt und kahl
+- [ ] (08:02, m 620) Balkone der alten Boxen steigen in deutlichen Stufen: am Foto prüfen, ob echt
+- [ ] (08:02, m 680) Graskante zum Asphalt gezackt, graue Fläche neben der Tribüne ohne Struktur
 - [ ] 1 A Platz rechts zu groß und leer; langer Bau mit weißem Dach fehlt (x 70–130, z −1040…−1120)
 - [~] 2 A Erdkeile unter den Tribünen: jetzt Fels mit Bewuchs
 - [ ] 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
