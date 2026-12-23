@@ -21,10 +21,10 @@
 - [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
 - [~] (Wände blau, dunkle Felder und Türkis gebaut; offen: Schrift Kurve 1, rote Enden, Reifenstapel) U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
 - [x] U3 Boxengebäude neu (Foto 2025): Schrift, Balkone am roten Feld, Tore, Kommandostände, Stirnwände am Bild geprüft
-- [~] (gebaut; offen: Zuschauer zu orange, Dachuntersicht zu schwarz, Werbetafel steckt in den Sitzen) U4 Haupttribüne neu (Foto 2025)
-- [ ] U5 alter runder Turm: am Luftbild prüfen, sonst weg
-- [ ] U6 fünf Brücken über die Strecke
-- [ ] U7 übrige Tribünen: Sockel, Sitzfarben (blau, einzelne rotbraun), Hang
+- [x] U4 Haupttribüne neu (Foto 2025): Publikum natürlich gemischt, Dachuntersicht heller, Tafeln aus den Sitzen entfernt; am Bild geprüft
+- [x] U5 alter runder Turm entfernt (im Luftbild 2025 nicht mehr da)
+- [x] U6 fünf Übergänge gebaut (m 694, 2224, 2987, 3417, 3591), am Bild geprüft, Tafeln an den Stützen entfernt
+- [x] U7 übrige Tribünen: Einzelpersonen, Sitze blau, zwei Ränge rotbraun, am Bild geprüft (Klipp-Prüfung folgt in U9)
 - [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
 - [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
 - [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
@@ -32,7 +32,7 @@
 
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
 - [x] N1 `sicht.js` für Ungarn gelaufen (23.12.): Boxen, Haupttribüne samt Stirnseiten, Turmstandort und alle fünf Brücken sind beim Fahren zu sehen, Rückseiten nur flach (6 bis 10 Grad): dort schlicht bauen. Ab jetzt vor jeder Strecke
-- [ ] N2 `crowdEinzeln` gibt es nur in Spielberg: seitlich sichtbare Tribünen in Barcelona, Spa, Zandvoort, Monza, Ungarn umstellen (gemeinsam in `buildStand`)
+- [~] N2 Einzelpersonen jetzt gemeinsam in `buildStand` für alle Strecken; offen: Barcelona, Spa, Zandvoort, Monza ansehen, Personenzahl je Strecke messen (`window.__leute`, Ungarn 11.437)
 - [ ] N3 `klippf.js` Zandvoort nachholen
 - [ ] N4 Dreiecke und Zeichenaufrufe des Hintergrundbewuchses je Strecke vorher/nachher messen (Millisekunden in der Cloud wertlos)
 - [~] N5 Glättung der Bodenstreifen: Spielberg und Ungarn angesehen, gut; offen: übrige Strecken laden, Spa, Barcelona, Monza ansehen
