@@ -5711,11 +5711,20 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             float strap = has * smoothstep(0.024 - fwc, 0.024 + fwc, cw) * (1.0 - smoothstep(0.036 - fwc, 0.036 + fwc, cw));   // Klettband an der Stulpe
             float sm = has * (1.0 - smoothstep(0.0, 1.5 * fwg + 0.02, abs(gx - 0.38)));    // Naht an der Grenze Rücken/Grifffläche
             float sc = has * ((1.0 - smoothstep(0.0, 1.5 * fwc + 0.0012, abs(cw - 0.024))) + (1.0 - smoothstep(0.0, 1.5 * fwc + 0.0012, abs(cw - 0.036))));   // Kanten des Bands
-            float gr = mix(gloFoto(vBP * 20.0, vBN, 0.004), gloFoto(vBP * 22.0, vBN, 0.504), pad);   // Foto: Strick am Handrücken, Wildleder mit Noppen an den Griffflächen
+            float gr = mix(gloFoto(vBP * 46.0, vBN, 0.004), gloFoto(vBP * 26.0, vBN, 0.504), pad); gr = mix(gr, 0.5, smoothstep(0.02, 0.09, length(fwidth(vBP)) * 46.0));   // Foto: Strick am Handrücken, Wildleder mit Noppen an den Griffflächen
             c = mix(uGlove, mix(vec3(0.075), uGlove * 0.25, 0.35), pad);                    // Rücken in Handschuhfarbe, Griffflächen dunkles Wildleder
             c = mix(c, mix(uGlove, gd, 0.55) * 0.85, strap);   /* Klettband schmal (1,2 cm) und halb in Handschuhfarbe – vorher 2,6 cm in dunkler Anzugfarbe: wirkte am Handgelenk wie ein schwarzer Klotz */ c *= 1.0 - 0.35 * clamp(sm + sc, 0.0, 1.0);
-            diffuseColor.rgb = vec3(0.84 + 0.6 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
-            gH = (gr - 0.5) * 0.22 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
+            // Schnitt eines Rennhandschuhs: schräges Rückenfeld in der zweiten Farbe, außenliegende Nähte zwischen den Fingern und am Daumen, Stofffalten am Handgelenk
+            float ht = (vMapUv.x - 0.75) / 0.4, hy = (vMapUv.y - 0.5) / 0.4, bk = has * (1.0 - pad), hq = cw + 0.45 * (ht - 0.01), wq = fwidth(hq) + 1e-4, wt = fwidth(ht) + 1e-4;
+            float feld = bk * smoothstep(-0.060 - wq, -0.060 + wq, hq) * (1.0 - smoothstep(-0.026 - wq, -0.026 + wq, hq)), str = bk * smoothstep(-0.019 - wq, -0.019 + wq, hq) * (1.0 - smoothstep(-0.014 - wq, -0.014 + wq, hq));
+            c = mix(c, gd * 0.9 + 0.012, max(feld, str));
+            float na = 0.0; na = max(na, 1.0 - smoothstep(0.0004, 0.0011 + wq, abs(hq + 0.060))); na = max(na, 1.0 - smoothstep(0.0004, 0.0011 + wq, abs(hq + 0.026)));
+            float vf = 1.0 - smoothstep(-0.066, -0.060, hq); na = max(na, vf * (1.0 - smoothstep(0.0003, 0.0010 + wt, min(min(abs(ht - 0.049), abs(ht - 0.0245)), min(abs(ht), abs(ht + 0.0225))))));
+            na *= bk; float stich = step(0.35, fract((hy + ht) * 420.0)); c *= 1.0 - 0.45 * na * mix(1.0, stich, 0.5);
+            float falt = has * (1.0 - smoothstep(0.0, 0.05, abs(cw + 0.004))) * sin(cw * 520.0 + 2.4 * sin(ht * 95.0 + hy * 40.0)) * 0.5;
+            c *= 1.0 + 0.10 * falt;
+            diffuseColor.rgb = vec3(0.84 + 0.5 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
+            gH = (gr - 0.5) * 0.14 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25 + na * 0.35 + falt * 0.55; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
         else if (shoe) { c = uShoe; gRough = 0.38; gSheen = 0.0; gBump = 0.15;
           c = mix(c, uAcc, bnd(p.y, 0.052, 0.062, 0.001)); if (p.y < 0.006) { c = vec3(0.07); gRough = 0.8; } }
         else {
