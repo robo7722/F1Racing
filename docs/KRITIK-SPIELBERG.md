@@ -74,3 +74,12 @@ Bestanden: Himmel/Licht, Boxengebäude und kleine Gebäude (mit Mängeln), rot-w
 - Nachtrag 13:30: 6 Mittelbau silbergrau, 7 Trapezblech aus eigener Textur, 8 Randstreifen neutral grau, 9 Reifenreihen blau-weiß nach Luftbild (waren ohne Himmelslicht schwarz, gilt für alle Strecken), 10 Fichtenwald geschlossen. Offen: 5 Zuschauer, 11 Berge, 12 C.
 - klipp danach: 6 Funde (5 Flimmern, 1 „steckt in“ bei (366, 326), aus Fahrersicht nichts zu sehen).
 - Leistung danach: Verfolger 212 Aufrufe, 673k Dreiecke, 9,3 ms; Cockpit 11,9 ms (vorher ~10 und 12,2-13,7).
+
+# Runde 8 (23.12. 13:30): durchgefallen, 3 A-Funde
+Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Dachtragwerk, Garagen, Himmel und Licht. Aus Runde 7 nicht mehr als A: schwarze Fläche, Graskante.
+- [ ] 1 A Mittelbau: Untersicht riesige gerippte Platte, Rückwand gestreift ohne Fenster (m 20-60)
+- [ ] 2 A Fichten nah: regelmäßige Etagen, knubbelige Spitzen, gleiche Silhouetten; Foto: Mischwald, verschiedene Höhen und Grüntöne
+- [ ] 3 A Kuppe mit Fichtengruppe am Tribünenende Kurve 1; Luftbild: Wiese, Reihe rundlicher Laubbäume
+- [ ] 4 B Wiesenhänge ohne Struktur (Mähstreifen, Farbwechsel) · 5 B Zuschauer nah flach, ohne Beine · 6 B Zuschauer fern Farbrauschen
+- [ ] 7 B Tribüne innen (m 2600 links) blauer Block · 8 B Boxen: Dachunterseiten fast schwarz, Balkone leer, Schmalseite kahl · 9 B Zweigkarten m 3500 zu groß
+- [ ] 10 B Randasphalt m 2600 links grob und blau, dunkle Fetzen im Gras · 11 C Knick grüner Streifen m 430 · 12 C Bandenende an der Boxenmauer
