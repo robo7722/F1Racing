@@ -8078,6 +8078,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
 
   // Füllstreifen Gras von der Fahrbahn bis zur Mauer (auf Streckenhöhe) – der grobe Geländeboden liegt darunter
   if (!FLAT) { const gfm = TH.bandStone ? lam({ map: STONE_T(1), color: TH.bandStone, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide }) : lam({ map: TEX.grassP, normalMap: TEX.grassN, normalScale: new THREE.Vector2(1.4, 1.4), color: TH.groundTint ?? 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
+    if (TRK === TRACKS.zan) gfm.color.setRGB(.62, .86, .36);   /* Drohnenfoto: neben der Strecke sattes, gemähtes Gras, erst dahinter Dünengras */
     gfm.userData.fill = true; hStrip(i => HW[i], i => WR[i] + 0.3, .006, .006, gfm, { uScale: 14, vScale: 14, mask: i => !(PAVEZ && PAVEZ[i]) }); hStrip(i => -WL[i] - 0.3, i => -HW[i], .006, .006, gfm, { uScale: 14, vScale: 14, mask: i => !(PAVEZ && PAVEZ[i]) });
     if (MC_CHIC) hStrip(i => HW[i], i => WR[i] + 0.3, .012, .012, lam({ map: TEX.runoff, normalMap: TEX.runoffN, roughness: .85, ...po(-2) }), { uScale: 10, vScale: 10, mask: i => inChicMC(i) }); }   /* Nouvelle Chicane: Asphalt statt Pflaster */
   // Fahrbahn, Linien, Kerbs, Auslauf
