@@ -142,3 +142,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - 23.12. 10:59: Autos nach zwei Kritikerrunden überarbeitet (docs/KRITIK-Autos.md), Vergleichsbilder docs/bilder/autos_vorher_nachher_2312.jpg an den Nutzer geschickt. Barcelona R11 läuft (Mappe krit_bcn11). Woche 13 %.
 
 - 23.12. 13:30: Spielberg R7 durchgefallen (4 A), alle vier überarbeitet, Kritiker R8 läuft (Mappe krit_rbr8). Danach Testversion vorbereiten und auf Go des Nutzers warten. Woche 15 %.
+
+- 23.12. 14:00: R8-Funde (Mittelbau, Fichten, Tribünenende Kurve 1) überarbeitet; Frontflügelzacken waren nur die Testauflösung; Version 3.10 in index.html und sw.js. Erststart Spielberg lädt 65 MB. Nächster Schritt: Testversion hochladen, erst nach ausdrücklichem Go des Nutzers.
