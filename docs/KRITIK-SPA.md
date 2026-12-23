@@ -75,3 +75,12 @@ Bestanden: Höhenstufen (Tribünen, Banden, Reifenstapel, Zäune), Zuschauer, Hi
 - [ ] A6 Fahrerlager: mehrere Ebenen, Baumgürtel, Fachwerkhaus, Ziegelbau
 - [ ] (umgebaut, ansehen) A7 ausgefranste Asphaltränder, wolkenförmige Asphaltflecken in der Wiese
 - [ ] B8 Boxenmauer statt Zaun mit grauem Streifen · B9 Bemalung geschwungen und spitz zulaufend · B10 Waldhügel gestaffelt, Gras weniger grell
+
+# Runde 6 (23.12. 02:27): 7 A-Funde offen
+Bestanden: Höhenstufen Banden/Reifenstapel/Zäune, Zuschauer, Himmel und Licht.
+- [ ] A1 HÖHENVERSATZ: offene Ränge an der Endurance-Tribüne enden eine Ranghöhe tiefer als die überdachten Sitze; im Foto 2023 schließen beide gleich hoch an
+- [ ] A2 kleine Tribüne: Stützen frei davor, dunkle Stufen offen, Dach mit mehreren kleinen Giebeln, geschlossener blauer Sitzblock
+- [ ] A3 Keile unter Tribünen mit zackiger Kante; überdachte: gemauerter Unterbau am felsigen Hang
+- [ ] A4 Asphaltinseln rechts der Geraden, abgeschnittener Weg im Fahrerlager, grauer Streifen zwischen Randstein und Gras
+- [ ] A5 großes Boxengebäude hinten: Balkone, Treppen, helle Dächer, Kopfbau Restaurant · A6 Fahrerlager: Ebenen, Brüstung, dichte Reihen, Baumstreifen · A7 Waldhügel, mehr Fichten, Hang braun/felsig
+- [ ] B8 alte Boxen dunkle Häuser mit Schrägdach, Boxenmauer · B9 Bemalung auseinanderschwingend, Randsteine feiner, grüne Fläche breit · B10 rot-gelbe Reifenstapel rechts hinter dem Raidillon

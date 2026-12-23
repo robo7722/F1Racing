@@ -16,3 +16,11 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer (mit B), Licht/Himmel (mit
 # Runde 2 (23.12. 01:41): bestanden: Anzeigeturm, Himmel/Licht, keine Höhenstufen; übrige durchgefallen
 - [ ] A1 Bande steht mitten im lackierten Auslauf · A2 Kontrollturm: heller Bau mit großer Logotafel, Antennen, Fahnen · A3 Dachträger wie Striche · A4 Glasgeschoss hoch und geneigt · A5 Seitenstreifen der Zielgeraden: Gras statt Schotter
 - [ ] B7 weiße Betonmauern statt bunter Bahnen · B8 Boxen mit Terrassen und Fahnen, runder Startturm · B9 Bergketten · B10 Kugelbäume, Zypressen · B11 Zuschauer/Kies · B12 Autoheck
+
+# Runde 3 (23.12. 02:26): 4 A-Funde offen
+Bestanden: Gebäude, Kontrollturm (B), Anzeigeturm, Kies, Randsteine (B), Banden, Reifenstapel, Zäune (keine Stufen), Landschaft (B), Bäume, Zuschauer, Autos, Himmel.
+- [ ] A1 Haupttribüne: schwarzer Keil zwischen Oberrang und Dach; echt helle gerippte Rückwand, spiegelndes geneigtes Glasband
+- [ ] A2 Boxengasse: dunkler Fahrstreifen mit sägezahnartigen Kanten
+- [ ] A3 offene Tribünen auf 1,5–2 m Betonsockel statt Grasböschung
+- [ ] A4 Streifen neben der Geraden fleckig graugrün statt Gras/grüner Lack; Lack schließt nicht an die Linie an
+- [ ] B5 Randsteinfelder zu lang (echt ~1 m) · B6 Garagen flach · B7 dunkles Viereck vor der Terrasse, schwarze Platten auf Kommandoständen, Schirme · B8 Kontrollturm: Fenster ohne Tiefe, Schild · B9 Berge höher, bewaldet, im Dunst · B10 Startbrücke bedrucken
