@@ -8373,8 +8373,8 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
     if (TH.trees === 'forest') {
       const bu = [], bn = (x, z) => .5 + .5 * Math.sin(x * .047 + 1.9 * Math.sin(z * .031)) * Math.sin(z * .053 + 1.7 * Math.sin(x * .037)), karte = FLA && FLA.boden; for (const [W, s] of [[WL, -1], [WR, 1]]) for (let i = 0; i < N; i += karte ? 1 : 2) { if (Math.random() < 0.5 || (NOWALL[i] & (s < 0 ? 1 : 2)) || pitZone(i, s)) continue; const p = trackAt(i * DS, s * (W[i] + 3.6 + (karte ? Math.pow(Math.random(), .7) * 20 : Math.random() * 4))); if (karte && (FLA.fest(p.x, p.z) || bn(p.x, p.z) < .66 && !FLA.busch(p.x, p.z))) continue;   /* Gruppen statt einer Reihe am Zaun, nie auf Asphalt */    /* nicht auf die Boxengasse */ if ([[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].every(([u, v]) => trackFree(p.x + u, p.z + v, 1)) && !(TH.openInfield && Math.random() < .8)) bu.push([p.x, p.z]); }
       const bg = bushGeo();
-      bg.userData.tree = true; bg.userData.treeBase = -0.5;   /* snapTreesToGround: Büsche auf die gezeichnete Bodenfläche (Zandvoort: Wiese neben Start/Ziel liegt 3,6 m tiefer – Büsche schwebten) */
-      const ib2 = new THREE.InstancedMesh(bg, treeMat(), bu.length);
+      bg.userData.tree = true; bg.userData.treeBase = -0.5; bg.userData.lod = [[null, 230]];   /* weiter weg nur noch wenige Bildpunkte groß: vorher blieben alle Büsche der Strecke im Bild (Nordschleife rund 400.000 Dreiecke) */   /* snapTreesToGround: Büsche auf die gezeichnete Bodenfläche (Zandvoort: Wiese neben Start/Ziel liegt 3,6 m tiefer – Büsche schwebten) */
+      const ib2 = new THREE.InstancedMesh(bg, distFade(treeMat(), 170, 225), bu.length);
       bu.forEach(([x, z], k) => { const s3 = 0.6 + Math.random() * 0.7; m4.compose(pv.set(x, s3 * 0.5, z), qq.setFromAxisAngle(_v2, Math.random() * 6), sc.set(s3 * 1.3, s3, s3 * 1.3)); ib2.setMatrixAt(k, m4); ib2.setColorAt(k, cc.setHSL(0.2 + Math.random() * .08, .2, .7 + Math.random() * .2)); }); sc.set(1, 1, 1);
       trackGroup.add(ib2);
     }
