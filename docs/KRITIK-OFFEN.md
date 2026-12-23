@@ -1,4 +1,6 @@
 # Kritikerfunde: alle offenen Punkte auf einen Blick
+
+**Regel des Nutzers 23.12.2026:** nur noch Stellen bearbeiten, die man im Spiel sehen kann; Rückseiten, die man nie sieht, entfallen. Funde zuerst mit `qc/sicht.js` prüfen; nicht sichtbare streichen (Vermerk „nicht sichtbar“).
 Stand 23.12.2026, 07:35. Einzelheiten und frühere Runden: `docs/KRITIK-<Strecke>.md`. Der Kritiker sieht eine Strecke erst wieder, wenn hier alle ihre Punkte abgehakt sind.
 A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues Bild noch nicht geprüft · [x] im Bild geprüft.
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
@@ -17,6 +19,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] B Auto: Karbonmuster am Heck feiner
 
 ## Spa (Runde 7: 7 A)
+- [ ] (Blatt 08:02, m 680) brauner Erdkeil ragt am rechten Ende der überdachten Tribüne frei heraus; braunes Band unter dem blauen Geschoss glatt und kahl
+- [ ] (08:02, m 620) Balkone der alten Boxen steigen in deutlichen Stufen: am Foto prüfen, ob echt
+- [ ] (08:02, m 680) Graskante zum Asphalt gezackt, graue Fläche neben der Tribüne ohne Struktur
 - [ ] 1 A Platz rechts zu groß und leer; langer Bau mit weißem Dach fehlt (x 70–130, z −1040…−1120)
 - [~] 2 A Erdkeile unter den Tribünen: jetzt Fels mit Bewuchs
 - [ ] 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
@@ -27,9 +32,12 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
+- [ ] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010
+- [x] einzelne Bremsspuren (07:58 angesehen: gut)
+- [ ] Boden ragt in die Sitzreihen der Tribüne bei m 818 (0,6 m; trib.js 23.12. 07:58)
 - [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
 - [~] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge (feine Höhendaten drin)
-- [ ] 3 A Boxen: oberstes Geschoss endet, danach niedriger mit Dachterrassen
+- [~] 3 A Boxen: oberstes Geschoss nach Luftbild nur x 88–174, 186–210, 222–246, 318–385, dazwischen Dachterrasse (23.12. 07:57 gebaut, ansehen)
 - [ ] 4 A grauer Bogenfleck am Hang hinter Kurve 1
 - [ ] 5 A Weg endet abgeschnitten, Büsche darauf
 - [ ] 6 A Bodenränder Start-Ziel, gelbe Grasflecken
@@ -42,18 +50,20 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
 ## Barcelona (Runde 5: 4 A, 13 von 20 bestanden)
+- [ ] Boden ragt in die Sitzreihen bei m 4132 (1,6 m), m 3654 (0,5 m), m 906 (0,5 m; trib.js 23.12. 07:58)
 - [~] 1 A Gras an der Geraden matter, kurz, mit Saum
 - [~] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
 - [x] 3 A Bergzug beim Blick zurück
 - [~] 4 A rote Fläche als hartes Dreieck (Kurve 10 umgebaut)
-- [~] 5 B Haupttribüne: Dachende nach Foto neu als C-förmige Schale mit Stützen (Hinweis des Nutzers: Streben endeten frei)
-- [~] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers); Technikbau an Kurve 10 grau
-- [ ] Haupttribüne: dunkler Streifen unter der vorderen Mauer, Spalt oder Schatten?
-- [~] 6 B gestreifter Flachbau neben der Geraden (Fensterband jetzt mit Pfosten geteilt)
-- [ ] 7 B Garagen
-- [~] 8 B Kontrollturm nach Foto neu: Schild als oberer Abschluss, echter Streckenumriss, Sprossen, Glasvorbau; Startkanzel gebaut
-- [~] 9 B grüner Auslauf Kurve 1 und 2 nach Luftbild; [ ] Reifenspuren, Schrift CATALUNYA
-- [~] 10 C Anzeigeturm breiter
+- [x] 5 B Haupttribüne (07:44 mit Foto verglichen): Dachende nach Foto neu als C-förmige Schale mit Stützen (Hinweis des Nutzers: Streben endeten frei)
+- [x] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers), 07:44 angesehen; Technikbau an Kurve 10 grau
+- [x] Haupttribüne: dunkler Streifen unter der vorderen Mauer im neuen Bild nicht mehr zu sehen
+- [~] Haupttribüne Stirnseite unten: Öffnungen zwischen Pfeilern, Schild
+- [x] 6 B gestreifter Flachbau (07:50 angesehen) neben der Geraden (Fensterband jetzt mit Pfosten geteilt)
+- [~] 7 B Garagen: Raumtiefe im Bild 07:50 richtig zu sehen, Kritiker soll neu urteilen
+- [x] 8 B Kontrollturm nach Foto neu (07:50 angesehen): Schild als oberer Abschluss, echter Streckenumriss, Sprossen, Glasvorbau; Startkanzel gebaut
+- [~] 9 B grüner Auslauf Kurve 1 und 2 nach Luftbild; [~] einzelne Bremsspuren in Brems- und Kurvenzonen (alle Strecken)
+- [x] 10 C Anzeigeturm breiter (07:50 angesehen)
 
 ## Zandvoort (Runde 2: 5 A)
 - [ ] 1 A Bewuchs niedriger, braun-grau, nur Gehölzinseln
@@ -98,3 +108,19 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
 - [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Monza, Ungarn
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
+
+## Monaco, Singapur, Baku (Etappe 2; Übergabe Bot A, 23.12.; Branch `wahrzeichen-A`, Commit d91966f, noch NICHT übernommen)
+Einzelheiten: `_bots/wzA/docs/UEBERGABE-MONACO-SINGAPUR-BAKU.md`. Seit den letzten Umbauten nicht neu bewertet.
+- [ ] A Monaco: Casino (Figuren, Stuck), Hôtel de Paris (glatte Rundtürme), Fairmont (Vorfahrt); Klipp-Prüfung am Endstand fehlt; 1,52 Mio. Dreiecke
+- [ ] A Singapur: Esplanade (geschlossene Schale), The Shoppes, ArtScience-Vorplatz; Dreiecke 700.000 bis 765.000 statt 594.000; helle Fernhäuser ansehen
+- [ ] A Baku: Regierungsgebäude (Fotofelder), Hang unter den Flame Towers; Doppeltor ansehen
+- [ ] Beim Übernehmen: boden.bin mit neuem Eintrag baku mischen; geänderter Felsanteil in mcMountains (gemeinsamer Code) prüfen
+
+## Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Etappe 2; Übergabe Bot C, 23.12.; Branch `wahrzeichen-C`, Commit f96cfa2, noch NICHT übernommen)
+Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs im letzten Kritikerlauf durchgefallen, danach teils nachgebessert, nicht neu geprüft. Montréal, Suzuka, Melbourne auf diesem Stand noch nicht gerendert.
+- [ ] A Silverstone: National-Boxen mit flachen Garagenfotos statt Räumen
+- [ ] A Shanghai: Boxen-Stirnseite weiße Kästen; Gras statt Asphalt an den Türmen; Lotus-Tribüne Schmalseite und Hang; Rückseite der Haupttribüne
+- [ ] A Montréal: Habitat 67 zu geschlossen, Casino-Vorbau zu flach, Hafenfront dünn bebaut
+- [ ] A Suzuka: Sockel an Hangtribünen bis 3,9 m, Medienzentrum steht frei, Tribünenende am Riesenrad in Blöcken, Lücke an der Kreuzungsmauer
+- [ ] A Melbourne: Säulenpappeln am Ufer · [ ] A Interlagos: Boxenmembran zu hoch gewölbt
+- Werkzeug: `tools/gelaende/luftbild_umriss.py` gleicht den Versatz der Luftbilder aus (Shanghai 36 m, Silverstone 16 m, Montréal 12 m)

@@ -27,4 +27,5 @@
   - In Etappen arbeiten, höchstens ein Bot gleichzeitig (Nutzer 23.12.2026, ersetzt „höchstens drei“). Reihenfolge und Stand: Tafel in `docs/UEBERSICHT.md`.
   - Der Kritiker prüft eine Strecke erst, wenn alle bekannten Funde dort behoben sind, nicht nach jedem Umbau. Die Prüfung selbst entfällt nie.
   - Ergebnisse sammeln und gebündelt auswerten, statt auf jede einzelne Meldung zu reagieren.
+- **Nur Sichtbares bearbeiten (Anweisung vom 23.12.2026):** Gearbeitet wird nur noch an Stellen, die man während des Spiels sehen kann: Gebäude, Gelände, Boden, Tribünen, alles. Rückseiten, die man nie sieht, bekommen keine Arbeit und dürfen einfach bleiben oder entfallen, wie in der Spieleentwicklung üblich; das spart Leistung. Vorher messen (`qc/sicht.js`), ob und von wo die Stelle zu sehen ist, nicht schätzen. Bilder und Kritikerprüfung ebenfalls aus Kameras, die es im Spiel gibt, nicht aus der Luft.
 - **Kritikerfunde festhalten (Anweisung vom 23.12.2026):** Jeder Fund kommt sofort in `docs/KRITIK-<Strecke>.md` und in die Gesamtliste `docs/KRITIK-OFFEN.md`; erledigte werden abgehakt, nicht gelöscht.
