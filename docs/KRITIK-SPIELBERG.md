@@ -98,3 +98,17 @@ Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Da
 - [x] 9 B Höfe am Hang glatte weiße Klötze (m 1300, 3000)
 - [ ] 10 C Garagenpfeiler zu hell · 11 C Zuschauer Haupttribüne wiederholen sich, unterste Reihe abgeschnitten · 12 C dunkler Kasten m 4180 rechts = Namensschild/HUD im Prüfbild (prüfen)
 - Behoben in aec3bd1, c699f08, cdc68d6, 620baf5 und dem folgenden Commit; Bestätigung durch Runde 10 steht aus. Rest: kaum sichtbare Strichellinie unter dem Waldrand m 1300 (Ursache ungeklärt, nicht die Schattenkacheln).
+
+## Runde 10, 23.12.2026: durchgefallen (3 A, 7 B, 2 C)
+Ohne Fund: Fahrbahn, Randsteine, Kies, Banden ohne Stufen, Zuschauergröße, Garagen, Waldhänge, Himmel, Autos.
+- [ ] 1 A Grasbüschel wirken wie Mooskissen, gezackter Rand zum Asphalt (m 2010, 2600, 2700, 3000)
+- [ ] 2 A Riesiger flacher Ast mit Raster rechts oben, m 3502
+- [ ] 3 A Höfe am Hang glatte weiße Kästen mit schwarzen Vierecken (m 1300, 2700, 3000)
+- [ ] 4 B Tribünen fern lückenloses Konfetti, Gänge kaum erkennbar
+- [ ] 5 B Seitenwände der Tribünen glatt und grau
+- [ ] 6 B Vorderste Reihe Start/Ziel nur Oberkörper
+- [ ] 7 B Mittelbau liest sich als dünnes Lamellendach
+- [ ] 8 B Boxengebäude: graue Betonbänder statt heller Glas-Stahl-Front
+- [ ] 9 B Randbelag zwei Grautöne mit schnurgerader Kante
+- [ ] 10 B Tribüne am Waldrand m 2010 ohne Anschluss ans Gelände (unsicher)
+- [ ] 11 C leere Tafeln in der Wiese (m 2700, 1000) · [ ] 12 C Lücke in der Bandenwerbung an der Startbrücke
