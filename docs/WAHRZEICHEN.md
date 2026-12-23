@@ -77,10 +77,10 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Seilbahn/Brücken
 
 ## sil
-- [x] The Wing (Maße aus drei Fotos zurückgerechnet; Form fertig, Metall-/Karotextur offen: `wz_sil_wing.jpg` fehlt noch)
+- [x] The Wing (Maße aus drei Fotos zurückgerechnet; Form fertig, Fototexturen aus `wz_sil_wing.jpg` eingebaut)
 - [x] BRDC-Clubhaus
 - [x] Brücke Hilton–Wing und Hotel (kein freies Foto; Lage und Höhe aus OSM, Fassade angenommen)
-- [ ] National-Boxen, Museum, Escapade-Häuser, Porsche-Zentrum, Nebengebäude (gebaut nach OSM, Foto-Abgleich nur National-Boxen und Porsche grob)
+- [~] National-Boxen, Museum, Escapade-Häuser, Porsche-Zentrum, Nebengebäude: Umrisse nach OSM, am Luftbild geprüft (22.12.); Fassaden ohne Foto-Abgleich
 
 ## chn
 - [x] Haupttribüne mit Metalldach und Flügelbrücken (gleicher Blickwinkel wie zwei Fotos geprüft)
@@ -93,7 +93,7 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [x] Riesenrad
 - [x] Haupttribüne mit VIP-Kanzel
 - [x] Boxen-Obergeschoss, Medienzentrum, Anzeigeturm (Fotokamera zurückgerechnet)
-- [ ] Hotel und Parkgebäude (OSM-Umrisse, kein Foto-Abgleich)
+- [~] Hotel und Parkgebäude: Umrisse am Luftbild geprüft; Fassadenfoto fehlt
 - [ ] Kreuzungsbauwerk (nur Betonoberfläche ersetzt, Bild noch nicht geprüft)
 
 ## mtl
@@ -101,13 +101,14 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [x] Casino mit goldenem Pavillon
 - [x] Habitat 67
 - [x] Jacques-Cartier-Brücke
-- [ ] Pavillons Kanada/Tunesien, Straßenbrücke, Nebengebäude (gebaut, kein Foto-Abgleich)
+- [~] Pavillons Kanada/Tunesien, Straßenbrücke, Nebengebäude: Umrisse am Luftbild geprüft; Foto-Abgleich offen
+- [x] Inselumrisse, Seen, Seeweg und Innenstadt nach OSM (22.12.)
 - [ ] Boxengebäude (steht laut OSM links der Geraden, im Spiel rechts)
 
 ## mel
 - [x] Skyline (410 Umrisse und Höhen aus OSM, gleicher Blickwinkel wie Foto)
 - [x] See
-- [ ] Parkgebäude (vermessene Umrisse, kein Foto-Abgleich)
+- [~] Parkgebäude: vermessene Umrisse, am Luftbild geprüft; Fotos fehlen (The Carousel am Skyline-Foto)
 - [ ] Boxengebäude
 
 ## cota
@@ -125,8 +126,9 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [x] Boxengebäude-Obergeschoss mit Membrandach
 - [x] Tribünen A–C mit Fachwerkdach und Logen
 - [x] Torre mit Wandbild (Wandbild vereinfacht)
-- [ ] Veranstaltungshalle, Rohrtürme, Wasserwerk (nach Drohnenbild, Lage auf etwa 20 m)
-- [ ] übrige Tribünen (gemeinsames Modell)
+- [x] Veranstaltungshalle und sieben Rohrtürme (Drohnenbild, Lage am Luftbild)
+- [ ] Wasserwerk (nur Drohnenbild, Lage nicht am Luftbild geprüft)
+- [~] übrige Tribünen: nur wo Luftbild oder Rennwochenende sie belegen; Gegengerade ohne Foto vom Rennwochenende
 
 ## mad
 - [ ] IFEMA-Hallen
