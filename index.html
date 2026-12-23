@@ -2720,7 +2720,7 @@ const FinishShader = {
     // Jeder Tropfen wirkt wie eine kleine Linse (Bild darin versetzt und gespiegelt: oben dunkel, unten hell, Glanzpunkt). Rückgabe: xy = Bildversatz, z = Deckung,
     // w = Helligkeit (±). Prüfstand zum schnellen Abstimmen ohne Spiel: tools/wetter/tropfen_pruefstand.js
     vec2 hash22(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }
-    vec4 dropLayer(vec2 p, float n, float t, float amt, float wind, float flow){
+    vec4 dropLayer(vec2 p, float n, float t, float amt, float wind, float flow, float lens){
       float sd = p.x < 0.0 ? -1.0 : 1.0, u = abs(p.x), v = p.y - flow * 0.12, row = floor(v * n);
       float rs = 0.6 + 0.8 * hash12(vec2(row, 7.0 + sd));   // Tempo dieser Zeile
       vec2 g = vec2((u - flow * rs) * n * 0.4, v * n), id = floor(g), f = fract(g) - 0.5; id.x += sd * 61.0;   // Zellen 2,5-mal so breit wie hoch (Platz für den Schweif); linke und rechte Hälfte tragen verschiedene Tropfen
@@ -2728,10 +2728,12 @@ const FinishShader = {
       float life = fract(t * (0.045 + 0.1 * h.y) + h.y * 17.0), r = 0.1 + 0.15 * h.y, st = 1.0 + wind * 2.4;
       vec2 d = vec2((f.x - c.x * 0.5 + 0.1) * 2.5, f.y - (c.y - 0.5) * 0.44); d.y -= 0.12 * min(d.x, 0.0);   // Abstand zum Tropfenkopf in Zellenhöhen, x zeigt nach außen
       float bx = d.x < 0.0 ? d.x / st : d.x, tf = clamp(-bx / r, 0.0, 1.0), ry = 1.0 - wind * 0.78 * tf;   // hinter dem Kopf (zur Visiermitte) langgezogen, läuft spitz zu
-      float q = length(vec2(bx, d.y / ry)) / r;
-      float m = (1.0 - smoothstep(0.55, 1.0, q)) * smoothstep(1.0 - amt, 1.12 - amt, h.x) * smoothstep(0.0, 0.07, life) * (1.0 - smoothstep(0.72, 1.0, life)) * smoothstep(0.012, 0.05, u) * (1.0 - 0.55 * wind * tf);
-      float gl = 1.0 - smoothstep(0.0, 0.34, length(vec2(bx - 0.18 * r, d.y - 0.36 * r)) / r);   // Glanzpunkt oben am Kopf
-      return vec4(-vec2(bx * sd, d.y) * (1.3 * m / n), m, m * (0.3 * clamp(-d.y / (r * ry), -1.0, 1.0) + 0.55 * gl)); }
+      vec2 e = vec2(bx, d.y / ry) / r; e += 0.13 * vec2(sin(e.y * 2.7 + h.x * 40.0), sin(e.x * 2.7 + h.y * 40.0));   // Umriss leicht unregelmäßig statt kreisrund
+      float q = length(e), on = smoothstep(1.0 - amt, 1.06 - amt, h.x) * smoothstep(0.0, 0.05, life) * (1.0 - smoothstep(0.8, 1.0, life)) * smoothstep(0.012, 0.05, u) * (1.0 - 0.45 * wind * tf);
+      float m = (1.0 - smoothstep(0.8, 1.0, q)) * on;
+      float gl = 1.0 - smoothstep(0.05, 0.3, length(e - vec2(0.3, 0.42)));   // kleiner Glanzpunkt
+      // Wölbung: der Tropfen zeigt das Bild dahinter verkleinert und auf dem Kopf (Himmel unten, Fahrbahn oben), zum Rand hin immer stärker verzerrt; am Rand läuft er dunkel aus
+      return vec4(-vec2(e.x * sd, e.y) * ((0.045 + 0.13 * q * q) * m * lens), m, m * (0.35 * gl - 0.42 * smoothstep(0.5, 1.0, q))); }
     void main(){
       float sp = min(uSpeed, 2.2);
       vec2 c0 = vUv - 0.5; float r0 = length(c0 * vec2(uAspect, 1.0)) / max(uAspect, 1.0) * 1.4142;
@@ -2746,7 +2748,7 @@ const FinishShader = {
       }
       vec4 drp = vec4(0.0);
       if (uDrop.x > 0.001) { vec2 dq = c0 * vec2(uAspect, 1.0);   // nur bei Regen in der Helmansicht (Uniform-Verzweigung: sonst kostet es nichts)
-        drp = dropLayer(dq, 10.0, uDrop.z, uDrop.x * 0.65, uDrop.y, uDrop.w) + dropLayer(dq + vec2(0.0, 3.7), 26.0, uDrop.z * 1.3 + 5.0, uDrop.x * 0.8, uDrop.y, uDrop.w * 1.3 + 9.0);   // wenige mittlere und viele kleine Tropfen (die kleinen fliegen schneller)
+        drp = dropLayer(dq, 10.0, uDrop.z, uDrop.x * 0.6, uDrop.y, uDrop.w, 1.0) + dropLayer(dq + vec2(0.0, 3.7), 26.0, uDrop.z * 1.3 + 5.0, uDrop.x * 0.75, uDrop.y, uDrop.w * 1.3 + 9.0, 0.6);   // wenige mittlere und viele kleine Tropfen (die kleinen fliegen schneller)
         uv += drp.xy * vec2(1.0 / uAspect, 1.0); drp.z = min(drp.z, 1.0); }
       vec2 c = uv - 0.5; float r = length(c);
       float top = smoothstep(0.9, 1.5, sp); float amt = (sp * 0.085 + top * top * 0.07) * smoothstep(0.12, 0.7, r) * mix(0.2 + top * 0.15, 1.0, smoothstep(0.42, 0.75, uv.y)) + uBoost * 0.075 * smoothstep(0.08, 0.6, r); amt *= 1.0 - uCock * (1.0 - smoothstep(0.57, 0.68, uv.y));   /* Helmansicht: das eigene Cockpit fährt mit, bleibt also scharf */   // nahe Höchstgeschwindigkeit und bei Boost deutlich mehr Radialunschärfe   // Fahrbahn, Linien und Curbs (untere Bildhälfte) bleiben scharf
@@ -3076,7 +3078,7 @@ const float WX_H[8] = float[8](0.22, 0.5, 0.9, 1.5, 2.8, 6.0, 13.0, 30.0);
 float wxLin(float d) { float z = (d - uWxNF.z) / (1.0 - uWxNF.z) * 2.0 - 1.0; return 2.0 * uWxNF.x * uWxNF.y / (uWxNF.y + uWxNF.x - z * (uWxNF.y - uWxNF.x)); }
 vec3 wxSSR(vec3 P, vec3 R, vec3 sky) {
   if (uWxNF.w < 0.5) return sky;
-  float jit = 1.0 + ( wxIGN(gl_FragCoord.xy) - 0.5 ) * 0.56 * ( 1.0 - smoothstep( 10.0, 30.0, distance( cameraPosition, P ) ) ), conf = 1.0, ry = max(R.y, 0.012), t0 = 0.0, d0 = 0.25, z0 = 0.0, ok = 0.0; vec2 uvH = vec2(0.5);
+  float jit = 1.0 + ( wxIGN(gl_FragCoord.xy) - 0.5 ) * 0.36 * ( 1.0 - smoothstep( 10.0, 30.0, distance( cameraPosition, P ) ) ), conf = 1.0, ry = max(R.y, 0.012), t0 = 0.0, d0 = 0.25, z0 = 0.0, ok = 0.0; vec2 uvH = vec2(0.5);
   for (int i = 0; i < WX_STEPS; i++) {
     float t = min(WX_H[i] * jit / ry, 1500.0);
     vec4 c = uWxPVP * vec4(P + R * t, 1.0); if (c.w < 0.5) break;
@@ -3119,8 +3121,8 @@ function wetMat(m, kind) {
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       #ifdef WX_WET
       normal = normalize( mix( normal, nonPerturbedNormal, max( max( wxPud, wxFilm * 0.72 ), smoothstep( 12.0, 35.0, wxDist )${kind === 'deck' ? ' * gNass' : ''} ) ) );   /* Wasser füllt das Relief */
-      if ( wxPud > 0.02 && wxDist < 45.0 && uWxB.y > 0.0 ) { vec2 wrg = wxRing( vBkW.xz * 1.9, uWxA.z ) + wxRing( vBkW.xz * 3.1 + 5.7, uWxA.z * 1.13 + 0.4 ) * 0.7;
-        normal = normalize( normal + ( viewMatrix * vec4( wrg.x, 0.0, wrg.y, 0.0 ) ).xyz * ( uWxB.y * wxPud * ( 1.0 - wxDist / 45.0 ) ) ); }
+      if ( wxPud > 0.02 && wxDist < 26.0 && uWxB.y > 0.0 ) { vec2 wrg = ( wxRing( vBkW.xz * 4.3, uWxA.z * 1.5 ) + wxRing( vBkW.xz * 6.7 + 5.7, uWxA.z * 1.7 + 0.4 ) * 0.8 ) * 0.6;
+        normal = normalize( normal + ( viewMatrix * vec4( wrg.x, 0.0, wrg.y, 0.0 ) ).xyz * ( uWxB.y * wxPud * ( 1.0 - smoothstep( 6.0, 26.0, wxDist ) ) ) ); }
       #endif`)
     .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
       #ifdef WX_WET
@@ -3129,7 +3131,7 @@ function wetMat(m, kind) {
         vec3 wR = reflect( wV, wN ); wR.y = max( wR.y, 0.0 ); wR = normalize( wR );
         vec3 wSky = uWxSky * ( 0.8 + 0.5 * ( 1.0 - wR.y ) * ( 1.0 - wR.y ) );
         #ifdef WX_SSR
-        vec3 wC = wK > 0.03 ? wxSSR( vBkW, wR, wSky ) : wSky;   /* unter 3 % Spiegelanteil (steiler Blick auf nur feuchten Asphalt) lohnt die Suche nicht */
+        vec3 wC = wK > 0.03 ? wxSSR( vBkW, wR, wSky ) : wSky; { vec2 wq = 0.5 - mod( floor( gl_FragCoord.xy ), 2.0 ); wC = max( wC + dFdx( wC ) * wq.x + dFdy( wC ) * wq.y, vec3( 0.0 ) ); wC = mix( mix( wSky, wC, 0.55 ), wC, wxPud ); }   /* Raster der Abtastung über 2 × 2 Bildpunkte gemittelt; nur feuchter Asphalt spiegelt matter als eine Pfütze */   /* unter 3 % Spiegelanteil (steiler Blick auf nur feuchten Asphalt) lohnt die Suche nicht */
         #else
         vec3 wC = wSky;
         #endif
@@ -3232,7 +3234,7 @@ const RAINFX = (() => {
     uniforms: { uCam: { value: new THREE.Vector3() }, uFall: { value: new THREE.Vector3(0.6, -8.6, 0.3) }, uCamV: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(26, 15, 26) }, uT: { value: 0 }, uExp: { value: 0.026 }, uLen: { value: 0.6 }, uAmt: { value: 1 }, uFine: { value: 1 }, uBase: { value: 0.22 },   // uFine: Deckkraft (ein Strich ist mindestens ein Renderpixel breit – bei gröberer Renderauflösung schwächer, damit er fein wirkt), uBase: Grundsichtbarkeit bei Nacht ohne Lampe
       uNight: { value: 0 }, uCol: { value: new THREE.Color(0.6, 0.64, 0.7) }, tMask: { value: blank }, uMaskR: { value: WXM.r }, uLit: { value: 0 },
       uLH: { value: Array.from({ length: 8 }, () => new THREE.Vector3(0, -9999, 0)) }, uLF: { value: Array.from({ length: 8 }, () => new THREE.Vector3(0, -9998, 0)) } },   // uLH/uLF: Kopf und Lichtfleck der acht nächsten Flutlichter (wxTick), uLit: Schein ohne Masten
-    vertexShader: `attribute vec4 aSeed; attribute float aEnd; uniform vec3 uCam, uFall, uCamV, uBox; uniform float uT, uExp, uLen, uAmt, uNight, uLit, uFine, uBase; uniform sampler2D tMask; uniform vec4 uMaskR; uniform vec3 uLH[ 8 ], uLF[ 8 ]; varying float vA;
+    vertexShader: `attribute vec4 aSeed; attribute float aEnd; uniform vec3 uCam, uFall, uCamV, uBox; uniform float uT, uExp, uLen, uAmt, uNight, uLit, uFine, uBase; uniform sampler2D tMask; uniform vec4 uMaskR; uniform vec3 uLH[ 8 ], uLF[ 8 ]; varying float vA, vE;
       void main() { float sp = 0.8 + 0.4 * aSeed.w;
         vec3 p = mod( aSeed.xyz * uBox + uFall * ( uT * sp ) - uCam, uBox ) - 0.5 * uBox;   // Lage relativ zur Kamera, läuft im Kasten um
         vec3 rel = uFall * sp - uCamV; float rl = length( rel ) * uExp, rk = min( 1.0, uLen / max( rl, 1e-4 ) );   // Strich höchstens uLen lang (leicht ~60 cm, stark 85 cm – sonst wird Regen bei Tempo zu „Warp-Streifen“)
@@ -3245,8 +3247,8 @@ const RAINFX = (() => {
           for ( int i = 0; i < 8; i ++ ) { vec3 ax = uLF[ i ] - uLH[ i ], d = dp - uLH[ i ]; float t = clamp( dot( d, ax ) / dot( ax, ax ), 0.0, 1.0 ), e = 1.0 - smoothstep( 0.35, 1.0, length( d - ax * t ) / mix( 1.6, 9.5, t ) );
             lit = max( lit, 1.8 * e * e * ( 1.0 - smoothstep( 0.7, 1.0, t ) ) / ( 1.0 + t * t * 2.5 ) ); }
           a *= lit; }
-        vA = a * ( 1.0 - 0.9 * aEnd ) / ( 1.0 + length( uCamV ) * 0.016 ); }`,
-    fragmentShader: `uniform vec3 uCol; varying float vA; void main() { gl_FragColor = vec4( uCol, vA );
+        vE = aEnd; vA = a / ( 1.0 + length( uCamV ) * 0.016 ); }`,
+    fragmentShader: `uniform vec3 uCol; varying float vA, vE; void main() { gl_FragColor = vec4( uCol, vA * 2.1 * vE * ( 1.0 - vE ) );   /* Bewegungsunschärfe: zur Mitte am dichtesten, beide Enden laufen aus */
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` });
@@ -3320,7 +3322,7 @@ function wxRainSetup() {
   U.uNight.value = night ? 1 : 0; U.uT.value = 0; WX.has = false; U.uLit.value = night && !WX.lamps.length ? 0.3 : 0;
   { const s = WX.rain;   /* v3.00 (Wunsch: „starker Regen soll deutlich stärker sein“, leichter nachts besser sichtbar): die Stufen unterscheiden sich jetzt in Anzahl, Helligkeit, Länge und Schräge der Striche.
        leicht (0,42): 42 % der 12000 Striche, fein und fast senkrecht · stark (1): alle Striche, 1,35-fach hell, 30 % länger, schräg im Wind – zusammen rund 4-mal so viel Regen im Bild */
-    U.uAmt.value = clamp(s, 0.3, 1); U.uExp.value = 0.022 + 0.014 * s; U.uLen.value = 0.45 + 0.4 * s; U.uFall.value.set(0.3 + 1.5 * s, -8 - 2.2 * s, 0.15 + 0.75 * s);
+    U.uAmt.value = clamp(s, 0.3, 1); U.uExp.value = 0.034 + 0.02 * s; U.uLen.value = 0.6 + 0.5 * s; U.uFall.value.set(0.3 + 1.5 * s, -8 - 2.2 * s, 0.15 + 0.75 * s);
     U.uFine.value = clamp(renderer.getPixelRatio() / (devicePixelRatio || 1) * 1.3, 0.6, 1) * (0.9 + 0.7 * s); }   /* Nachtstrecke ohne erfasste Masten: schwacher Schein entlang der Strecke statt gar kein Regen */
   if (night) U.uCol.value.setRGB(0.8, 0.77, 0.7); else U.uCol.value.setHex(TH.fog).multiplyScalar(0.9);
   if (S.gfx === 'low') U.uCol.value.multiplyScalar(0.4);   /* „Schnell“: ohne Nachbearbeitung wird im fertigen Bild (nicht im HDR-Puffer) addiert – dieselbe Farbe wirkte dort viel zu grell */
@@ -16662,7 +16664,7 @@ function tick(now, forced) {
   lodTick(dt); wakeTick(dt); drawWheel(dt); if (running) updateLine(dt); updateHUD(dt); sphereTick(dt); vegasTick(dt); updateAudio(pl.thr || 0); musicTick();
   if (finishPass) {
     const fu = finishPass.uniforms; fu.uCock.value = S.cam === 2 ? 1 : 0; fu.uSpeed.value = running && !paused ? clamp((pl.v - 50) / 42, 0, 1.2) ** 1.5 * 1.25 + (pl.boostFx || 0) * 1.05 : 0;
-    { const d = fu.uDrop.value, want = WX.on && running && S.cam === 2 && !window.__noDrops ? 0.42 + 0.58 * WX.rain : 0;   /* Regentropfen auf dem Visier: weich ein/aus (Kamerawechsel), Lebenslauf läuft mit dem Fahrtwind schneller */
+    { const d = fu.uDrop.value, want = WX.on && running && !window.__noDrops ? (0.42 + 0.58 * WX.rain) * (S.cam === 2 || S.cam === 3 ? 1 : 0.62) : 0;   /* v3.11: in jeder Kamera, von außen weniger */   /* Regentropfen auf dem Visier: weich ein/aus (Kamerawechsel), Lebenslauf läuft mit dem Fahrtwind schneller */
       d.x += (want - d.x) * Math.min(1, dt * (want ? 2.5 : 8)); if (!want && d.x < 0.004) { d.x = 0; d.w = 0; } d.y += (clamp((pl.v - 6) / 72, 0, 1) - d.y) * Math.min(1, dt * 4);
       if (d.x > 0) { let amb = 1; if (TH.night) { amb = WX.lamps.length ? 0 : 0.6; for (const l of WX.lamps) { const dx = l[3] - pl.x, dz = l[4] - pl.z, q = dx * dx + dz * dz; if (q < 1600) amb = Math.max(amb, 1 - Math.sqrt(q) / 40); } amb *= 0.3; }   /* Zusatzglanz der Tropfen: nachts nur, wo Flutlicht hinfällt (Lichtfleck je Mast, 40 m), und schwächer als am Tag */
         fu.uDropA.value += (amb - fu.uDropA.value) * Math.min(1, dt * 5); }
