@@ -1,0 +1,7 @@
+const ev = window.__stkEval, KEY = window.__K, W = window.__W || 'heavy';
+ev(`window.__wxForce='${W}'; window.__noWarm=true; S.sound=false; S.music=false; S.driver='NOR'; 1`); await window.__race(window.__build(KEY), 'f1'); await new Promise(r => setTimeout(r, 900));
+ev(`raceState='race'; raceTime=20; SG.go=true; window.__plAI=true; profBot=buildProfile(45.5*WX.grip,VTOP,44*WX.brk,KR); document.querySelector('#lights').classList.add('hidden'); document.querySelector('#sgHint').classList.add('hidden'); document.querySelector('#hud').style.visibility='hidden'; document.querySelector('#controls').style.visibility='hidden'; for (const m of WX.mats) if (m.defines && m.defines.WX_STEPS) { m.defines.WX_STEPS = 4; m.needsUpdate = true; } S.cam=${window.__C || 0};
+ { const put=(c,s,lat)=>{const q=trackAt(s,lat);c.x=q.x;c.z=q.z;c.h=q.h;c.steer=0;c.sx=c.sz=0;c.yawKick=0;c.idx=q.i;c.sPrev=modL(s);projectCar(c);c.d=modL(s);c.sPrev=modL(s);c.stuckT=0;c.wrongT=0;c.v=Math.min((c===pl?profBot:profAI)[c.idx]*.9,80);}; put(pl,${window.__S0 || 190},0); camH=pl.h; cars.filter(c=>c!==pl).forEach((c,k)=>put(c,${window.__S0 || 190}+(k<3?16+k*13:-(12+(k-3)*12)),(k%2?1:-1)*2.4)); } 1`);
+const out = []; window.__norender = true; window.__frame(20, 16); window.__norender = false; window.__frame(4, 16);
+for (let i = 0; i < 8; i++) { await shot(KEY + '_k1' + W + i); out.push(ev('Math.round(pl.d)')); window.__norender = true; window.__frame(i % 2 ? 24 : 1, 16); window.__norender = false; window.__frame(i % 2 ? 4 : 1, 16); }
+return JSON.stringify(out);

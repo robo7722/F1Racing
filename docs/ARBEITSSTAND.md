@@ -181,3 +181,10 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Rückmeldung des Nutzers zu 3.10 (Spielberg, Handy): „Sieht schon mal sehr gut aus“, nach diesem Standard dürfen alle anderen Strecken eingebaut werden. Zu beheben: (1) schwarze Artefakte manchmal beim Boost, (2) Regen: schwarze Artefakte am Horizont und Artefakte in Kurve 1, beim Regen alles prüfen, (3) Rückspiegel noch deutlich unschärfer, (4) Laden dauert sehr lange; Frage: alles beim Update laden oder je Strecke bei Auswahl.
 - Nutzer (23.12., nach 17:15): Sobald die Korrekturen eingeführt sind, nur noch in der Cloud weiterarbeiten, damit das Surface nicht dauernd laufen muss. Vorher: Prüfskripte ins Projekt legen und für die Cloud (Linux, ohne Edge) anpassen, Probelauf der Prüfbilder.
 - Ursache schwarze Artefakte: ungültige Bildpunkte (NaN) am Horizont, sichtbar als schwarze Zacken auf dem Bergkamm (Fernwald); Boost-Unschärfe verschmiert sie.
+
+## 23.12.2026, 18:05: Version 3.11 (lokal, wartet auf Go)
+- Nutzer: „schreibe dann am Ende eine Übergabe und starte automatisch eine Cloud-Sitzung und mache dort automatisch weiter“ -> `docs/UEBERGABE-CLOUD.md`.
+- Behoben: schwarze Artefakte beim Boost und am Horizont, Kurve 1 innen (Bande, nasser Asphalt, grüne Striche), Rückspiegel unschärfer. Regen mit Tropfen auf der Kamera als Entwurf fertig, Vorschaubild geschickt, Go steht aus.
+- Laden: Rennstart Spielberg 16,3 -> 10,0 s (Surface, Browser ohne gespeicherte Shader), Streckenaufbau unverändert rund 5 s. Umstieg von 3.10 überträgt 6,8 statt 51,4 MB (ohne Komprimierung gemessen), weil nur geänderte Dateien kommen. Vor jedem Hochladen `python tools/dateiliste.py`.
+- Prüfung Spielberg: ungültige Bildpunkte 0 (stark, leicht, trocken, ganze Runde), klipp 5 Funde wie bei 3.10.
+- Eigener Fehler dabei gefunden und behoben: Fassaden der Wahrzeichen hatten einen Shaderfehler (nicht in 3.10 online, fiel in Spielberg nicht auf).

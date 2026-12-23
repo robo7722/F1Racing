@@ -1,0 +1,7 @@
+const ev = window.__stkEval; performance.setResourceTimingBufferSize(3000);
+const e0 = performance.getEntriesByType('resource'), m0 = {}; const sum = L => { const o = {}; for (const e of L) { const p = new URL(e.name).pathname.replace('/_bots/grafik', '').split('/'); const k = p.length > 2 ? p[1] : p[p.length - 1]; (o[k] = o[k] || [0, 0]); o[k][0]++; o[k][1] += e.decodedBodySize / 1e6; } return Object.entries(o).sort((a, b) => b[1][1] - a[1][1]).slice(0, 14).map(([k, v]) => k + ' ' + v[0] + ' ' + v[1].toFixed(1)); };
+const start = sum(e0), last = Math.max(...e0.map(e => e.responseEnd)), menu = performance.now();
+const T = []; const wrap = n => { try { ev(`{ const f = ${n}; ${n} = function () { const t = performance.now(); try { return f.apply(this, arguments); } finally { const a = window.__LT = window.__LT || {}; a['${n}'] = (a['${n}'] || 0) + performance.now() - t; } }; } 1`); } catch (e) { T.push(n + ' nicht umhüllbar'); } };
+['applyElevation', 'groundY', 'surfH', 'bakeMat', 'mergeStatic', 'nearestDist', 'canvasTex', 'buildTrees', 'renderer.compile'].forEach(wrap);
+ev(`S.sound=false; S.music=false; 1`); const t = performance.now(), n0 = performance.getEntriesByType('resource').length; await window.__race(window.__build('rbr'), 'f1'); const t1 = performance.now();
+return JSON.stringify({ start, last: last | 0, menu: menu | 0, bau: (t1 - t) | 0, build_s: window.__build_s, LT: window.__LT, T, nach: sum(performance.getEntriesByType('resource').slice(n0)) });

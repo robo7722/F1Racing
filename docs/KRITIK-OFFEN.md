@@ -244,3 +244,11 @@ Maßgeblich für Spielberg ist Runde 11 in `KRITIK-SPIELBERG.md` (ältere Spielb
 - [ ] Spielberg: ferne Tribünen (Konfetti), Randbelag zweifarbig, Grasstreifen am Bandenfuß, ferne Berge rundlich, Wiese m 2700 gleichmäßig, leere Tafeln, Bandenlücke Startbrücke, Zaunköpfe, graues Boxengebäude
 - [ ] Autos: Frontflügel wie Platten, Heckträger tief (beides Modellform), Kontaktschatten, Rücklichtschein, Spiegelstreben, Helm glatt, Ferrari-Felgen flach
 - [ ] Leistung: Cockpit 12,1 statt 8,3 ms, gründlicher Lauf am Schluss; Galaxy S26 nie gemessen
+
+## Rückmeldung des Nutzers zu 3.10 (23.12.2026)
+- [x] Schwarze Artefakte beim Boost und am Horizont im Regen
+- [x] Kurve 1 Innenseite im Regen
+- [x] Rückspiegel deutlich unschärfer
+- [x] Laden: Updates nur mit geänderten Dateien, Streckenbilder bei der Auswahl, Rennstart kürzer
+- [~] Regen fotorealistischer mit Tropfen auf der Kamera: Entwurf fertig, Go des Nutzers steht aus
+- [ ] Regen: Bildzeit alt/neu einzeln messen (bisher nur zwei Läufe gleichzeitig)

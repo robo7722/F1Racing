@@ -1,0 +1,10 @@
+const ev = window.__stkEval, KEY = window.__K; ev(`window.__wxForce='dry'; window.__noWarm=true; S.sound=false; S.music=false; 1`); await window.__race(window.__build(KEY), 'f1'); await new Promise(r => setTimeout(r, 900));
+ev(`raceState='race'; raceTime=20; SG.go=true; S.cam=0; window.__norender=true; window.__frame(5,33); window.__norender=false; 1`);
+window.__view(2380, 0, 1.2, 2440, 0, 2.2);
+return JSON.stringify(ev(`(() => { const t = composer.renderTarget1, w = t.width, h = t.height, b = new Uint16Array(w * h * 4);
+  const nz = () => { window.__frame(2, 0.01); let r = []; for (const T of [composer.renderTarget1, composer.renderTarget2]) { renderer.readRenderTargetPixels(T, 0, 0, w, h, b); let n = 0, y0 = 1e9, y1 = 0; for (let i = 0; i < b.length; i += 4) if ((b[i] & 0x7c00) === 0x7c00) { n++; const y = h - 1 - Math.floor(i / 4 / w); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } r.push([n, y0, y1]); } return r; };
+  let T = null; trackGroup.traverse(o => { if (o.isMesh && o.material.customProgramCacheKey && String(o.material.customProgramCacheKey()).startsWith('fernbaum')) T = o; }); const out = { base: nz() }; if (!T) return 'kein';
+  T.visible = false; out.ohne = nz(); T.visible = true; for (const k in T.geometry.attributes) { const a = T.geometry.attributes[k]; let bad = 0, big = 0, zero = 0; for (let i = 0; i < a.count; i++) { let q = 0; for (let c = 0; c < a.itemSize; c++) { const v = a.array[i * a.itemSize + c]; if (!isFinite(v)) bad++; q += v * v; } if (q < 1e-6) zero++; } out[k] = [a.count, bad, zero]; }
+  const m = T.material; const base = m.color.clone(); m.emissive.setRGB(0,0,0); out.lichter = scene.children.filter(o => o.isLight).map(l => [l.type, l.intensity, l.visible]);
+  const at = T.geometry.attributes.aD; let mi = 9, ma = -9; for (const v of at.array) { mi = Math.min(mi, v); ma = Math.max(ma, v); } out.aD = [mi, ma];
+  m.side = THREE.FrontSide; m.needsUpdate = true; out.front = nz(); m.side = THREE.DoubleSide; m.alphaTest = 0; m.needsUpdate = true; out.ohneAlpha = nz(); return out; })()`));

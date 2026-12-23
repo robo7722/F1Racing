@@ -29,3 +29,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Welches Objekt färbt diesen Bildpunkt?** Objekte halbierend ausblenden (Messskript x1.js) findet auch Netze, die der Shader verschiebt; ein Raycast tut das nicht.
 - **Senkrechte Schürzen mit Bodenmaterial** brauchen Normalen nach oben, sonst erscheinen sie im Gegenlicht als schwarze Schlitze.
 - **Neue Konstanten vor ihre erste Verwendung setzen:** `node --check` meldet eine zu späte `const` nicht, das Spiel lädt dann einfach nicht.
+- **Gemeinsame Shader geändert = alle Strecken laden (23.12.):** Der Fix gegen schwarze Artefakte zerlegte die Fassaden aller Wahrzeichen, in Spielberg unsichtbar. Nach jeder solchen Änderung `shf.js` auf allen Strecken.
+- **Ladezeit = Warten auf Shader:** erst profilen. Alle Varianten vorab mit `renderer.compile` in Auftrag geben (`shaderAnstossen`), dann übersetzt der Treiber gleichzeitig. Neue Kamera- oder Autovarianten müssen dort mit hinein.
+- **Dateispeicher:** Dateien liegen mit Prüfsumme in `sw.js`. Nach jeder Änderung an Texturen, Tönen oder Modellen `python tools/dateiliste.py`, sonst bekommen Spieler die alte Fassung.

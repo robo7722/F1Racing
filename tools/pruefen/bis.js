@@ -1,0 +1,10 @@
+const ev = window.__stkEval, KEY = window.__K; ev(`window.__wxForce='dry'; window.__noWarm=true; S.sound=false; S.music=false; 1`); await window.__race(window.__build(KEY), 'f1'); await new Promise(r => setTimeout(r, 700));
+ev(`raceState='race'; raceTime=20; SG.go=true; S.cam=0; window.__norender=true; window.__frame(5,33); window.__norender=false; 1`);
+const s = window.__SS; window.__view(s, 0, 1.2, s + 60, 0, 2.2);
+return JSON.stringify(ev(`(() => { const t = composer.renderTarget1, w = t.width, h = t.height, b = new Uint16Array(w * h * 4);
+  const nz = () => { window.__frame(2, 0.01); let n = 0; renderer.readRenderTargetPixels(t, 0, 0, w, h, b); for (let i = 0; i < b.length; i += 4) if ((b[i] & 0x7c00) === 0x7c00) n++; return n; };
+  const base = nz(), res = [], all = []; scene.traverseVisible(o => { if (o.isMesh && o.layers.mask) all.push(o); });
+  const test = l => { for (const o of l) o.layers.mask = 0; const n = nz(); for (const o of l) o.layers.mask = 1; return n; };
+  const masks = all.map(o => o.layers.mask), use = all.filter(o => o.layers.mask === 1);
+  const rec = l => { if (test(l) > base * .85 || res.length > 5) return; if (l.length === 1) { const o = l[0], m = Array.isArray(o.material) ? o.material[0] : o.material; o.geometry.computeBoundingSphere(); res.push([test(l), o.name, m.type, m.customProgramCacheKey ? String(m.customProgramCacheKey()).slice(-160) : '', Object.keys(o.userData).join(), Object.keys(m.userData).join(), o.geometry.attributes.position.count, Object.keys(o.geometry.attributes).join(), Math.round(o.geometry.boundingSphere.radius), m.transparent, m.color && m.color.getHexString()]); return; } const k = l.length >> 1; rec(l.slice(0, k)); rec(l.slice(k)); };
+  rec(use); return [base, all.length, use.length, res]; })()`));

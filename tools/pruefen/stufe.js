@@ -1,0 +1,2 @@
+const ev = window.__stkEval, KEY = window.__K; ev(`S.sound=false; S.music=false; window.__noWarm=true; 1`); await window.__race(window.__build(KEY), 'f1');
+return JSON.stringify(ev(`(() => { const o = []; for (let s = 300; s <= 372; s += 3) { const i = Math.round(s / DS) % N, q = l => +(surfH(PX[i] + RX[i] * l, PZ[i] + RZ[i] * l)).toFixed(2); o.push([s, +HW[i].toFixed(1), +WR[i].toFixed(1), +WL[i].toFixed(1), +ELEV[i].toFixed(2), +(1 / (KS[i] || 1e-9)).toFixed(0), q(8), q(12), q(16), q(WR[i]), q(WR[i] + 2), q(WR[i] + 6)].join(' ')); } return o; })()`), null, 0);
