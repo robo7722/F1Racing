@@ -17,7 +17,7 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | 2 | Alle per Code gezeichneten Flächen durch eigene Texturen ersetzen (ElevenLabs, keine Kostenabfrage mehr nötig), bis auf die vereinbarten Ausnahmen | 21 % | ✅ bis auf Kleinteile (KRITIK-OFFEN) |
 | 3 | Autos: Spiegelung (auch das eigene Heck in den Spiegeln), Lack-/Reifen-/Glas-Shader, Cockpit, Hände, Fahrer | 26 % | 🔶 |
 | 4 | Leistung, nur kurz: eine Messung auf Spielberg, Unsichtbares nicht zeichnen oder löschen. Der gründliche Leistungslauf (Feinabstimmung, Rendertechnik) kommt ganz zum Schluss, wenn alle Strecken stehen (Nutzer 23.12.) | 28 % | ✅ docs/LEISTUNG-GRAFIK.md, Cockpit noch 4–5 ms teurer |
-| 5 | Spielberg: restliche Funde, Kritiker R7, A-Funde beheben | 34 % | 🔧 R7 läuft, Woche 15 % |
+| 5 | Spielberg: restliche Funde, Kritiker R7, A-Funde beheben | 34 % | 🔧 R7 durchgefallen (4 A), behoben, R8 läuft; Woche 15 % |
 | 6 | Testversion vorbereiten (Version, sw.js, Prüfung), Nutzer Bescheid geben, auf Go warten | 36 % | ⬜ |
 | danach | Barcelona (R11-Funde), Spa, Zandvoort, Monza, Ungarn, dann die übrigen; Stände A und C übernehmen | 50 % | ⬜ |
 

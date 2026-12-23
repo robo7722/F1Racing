@@ -140,3 +140,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - 23.12. 10:33: Fahrertexturen, Autolack (Klarlack weich, weniger satt, Sichtcarbon, Fugen, Dreck nimmt mit Verschleiß zu), Reifen (glatt -> rau, Schrift matter), Halo im Cockpit unsichtbar vor dem Himmel, Spiegel mit Horizont. Angesehen in Spielberg: Ferrari, McLaren, Mercedes, F2. Offen: Kritiker, Nacht, Regen, Leistung alt/neu.
 
 - 23.12. 10:59: Autos nach zwei Kritikerrunden überarbeitet (docs/KRITIK-Autos.md), Vergleichsbilder docs/bilder/autos_vorher_nachher_2312.jpg an den Nutzer geschickt. Barcelona R11 läuft (Mappe krit_bcn11). Woche 13 %.
+
+- 23.12. 13:30: Spielberg R7 durchgefallen (4 A), alle vier überarbeitet, Kritiker R8 läuft (Mappe krit_rbr8). Danach Testversion vorbereiten und auf Go des Nutzers warten. Woche 15 %.
