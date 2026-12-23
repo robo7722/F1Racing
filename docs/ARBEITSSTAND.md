@@ -11,6 +11,28 @@
 | danach Bot | `wahrzeichen-C` übernehmen (Silverstone, Shanghai, Montreal, Suzuka, Melbourne, Interlagos) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
+## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
+- [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
+- [ ] U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
+- [ ] U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
+- [ ] U3 Boxengebäude neu (Foto 2025)
+- [ ] U4 Haupttribüne neu (Foto 2025)
+- [ ] U5 alter runder Turm: am Luftbild prüfen, sonst weg
+- [ ] U6 fünf Brücken über die Strecke
+- [ ] U7 übrige Tribünen: Sockel, Sitzfarben (blau, einzelne rotbraun), Hang
+- [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
+- [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
+- [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
+- [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
+
+**Messwerte Ungarn (Luftbild 2025, Ursprung 47.58026 N, 19.245888 O, x Osten, z Süden):**
+- Fahrtrichtung Nordwest; Boxen rechts, Haupttribüne links. Boxengebäude rund s -310 bis +10, etwa 27 m tief, Front etwa 25 m von der Mittellinie.
+- Dach Haupttribüne: Ecken (206,178) (184,206) (-28,40) (-6,11), 272 x 35 m, weiß, zwei Reihen Solarfelder, hinten Stahlstreben.
+- Boxenfoto: Erdgeschoss anthrazit mit braunen Torstürzen und Nummern, weißes Terrassenband mit Glasbrüstung, zwei Glasgeschosse, Lamellen, weit auskragendes helles Dach, dunkelrotes Feld mit weißem Schriftzug. Tribüne: weißes Dach, rote Sitze unten, graue oben, schräge graue Stützen, weiße Mauer mit Zaun davor.
+- Reifenwände an den Kurvenaußenseiten blau, Endstücke rot. Türkisgrüne Fläche außen in Kurve 5 (340,-905), 11 (800,-140), 12 (530,185) und an der Schikane innen (563,-725).
+- Dunkle Asphaltfelder: Kurve 1 mit Schrift (-285,-235), Kurve 2 Bogen (190,-90), Kurve 4 (350,-740), Kurve 8 (612,-500), Kurve 9 (750,-475), vor Kurve 12 (485,160).
+- Fotos vom Umbau: planetf1.com und f1i.com (nur zum Vergleich, nicht ins Repo).
+
 ## Stand Cloud-Sitzung (23.12.2026, Branch `grafik-modelle`, nichts auf `main`)
 - **Barcelona:** fertig umgebaut, Kritiker R12 durchgefallen, A-Funde behoben, nicht erneut geprüft.
 - **Spa:** Runde 8 durchgefallen (6 A), alle sechs überarbeitet (`59a2813`), B7 bis B12 offen. Davor: alle Funde bis Runde 7 umgebaut (Fahrerlager, langer weißer Bau, Schieferhang unter dem offenen Rang, Betonsockel, Boxenausfahrt mit Wiese, Lacklinien glatt, grünes Band direkt vor der Tribüne). Klipp-Prüfung: 35 Meldungen, an den Stellen aus Fahrersicht bisher nichts sichtbar. Kritiker läuft.
