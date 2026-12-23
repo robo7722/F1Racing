@@ -72,3 +72,4 @@ Immer neben dem Originalfoto prüfen, nichts schätzen; Kritiker vor jedem Bild;
 - **Leistung (Z):** Kleinteile zusammenfassen, ferne Bauten vereinfachen, Autoteile mit weniger Materialkopien (in Monza rund 420 von 522 Materialien sind Kopien); alt gegen neu je Strecke einzeln messen.
 - **Texturen (Z):** Atlanten mit vier frontalen Aufnahmen je Bild, eigene Fassaden je Region; keine Gratis-Texturen, die schlecht aussehen.
 - (allg) Nacht: Lichtscheine ferner Masten stapeln sich zu weißer Wolke (Jeddah u0/u2); Lichtfleck auf dem Wasser (Jeddah, Singapur)
+- [~] Banden, Reifenstapel und Absperrungen ohne Stufen (Nutzer 22.12.): umgebaut; gemessen spa 3.586, rbr 2.566, bcn 2.959 Übergänge, größte Stufe 0,000 m; übrige Strecken laufen

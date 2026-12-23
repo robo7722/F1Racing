@@ -9,7 +9,58 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer, Banden/Zäune, Licht/Himm
 - [ ] B7 Kartbahn bei (-430, 270) fehlt
 - [ ] B8 (allg) Tribüne: Zuschauer enden unten in gezackter Kante über kahler Fläche
 - [ ] B9 (allg) Streifen hinter Leitplanke graugrünes Gemisch
-- [ ] B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
-- [ ] B11 (allg) Kronen lösen sich beim Stufenwechsel in Punktraster auf
+- [~] (gebaut, ansehen) B10 Eau Rouge: Bemalung bricht stumpf ab; grüne Fläche fehlt
+- [~] (Überblendung 40 → 10 m, ansehen) B11 (allg) Kronen lösen sich beim Stufenwechsel in Punktraster auf
 - [ ] C12 (allg) Kies ohne Steine/Staub auf Randstein und Asphalt
 Nicht geprüft: La Source, Eau Rouge aus Fahrersicht, Rückseiten; Bodenfotos nachholen.
+
+Stand 22:16: neues Bild angesehen: geschlossener Wald, gegliederte Hallen, grüne Fernhügel, keine Wegreste. Runde 2 läuft.
+
+## Runde 2 (22:17)
+Bestanden: Gebäude/Boxen, Banden/Zäune, Licht/Himmel. Durchgefallen: Wahrzeichen, Tribünen, Boden, Landschaft.
+- [~] A1 (allg, Umrisse begradigt, Asphalt neutraler, ansehen) Asphalt und Gras in amöbenartigen Zungen, keine klaren gebauten Umrisse
+- [~] A2 gezackter Grasrand am Boxengebäude (geglättet, ansehen)
+- [~] A3 (gebaut nach Luftbild: links in der Senke, rechts bergauf, spitz auslaufend, grünes Band; ansehen) Eau Rouge: Streifen enden abrupt, beiger Fleck; grüne Fläche fehlt
+- [x] A4 Tribüne aus der Nähe geprüft (gegen 22:22): Keil = Laufgang mit Geländer, sitzt auf dem Boden, kein Fehler
+- [~] A5 (gebaut: mehr Bäume nach Waldanteil, weicher Saum) Hänge noch zu locker bewaldet, harte Grenze Waldboden/Wiese
+- [~] B6 (allg, gebaut: Bahnen, Fugen, Flicken) große graue Flächen ohne Fahrspuren, Fugen, Markierungen
+- [ ] B7 Fahrerlager dichter; B8 Garagen ohne Raumtiefe; B9 Kommandostände wie weiße Kästen; B10 Erdwege ohne Fahrspuren; B11 Punktraster beim Baumwechsel
+Schwebeprüfung (erste gültige): 18 Rückseiten von Werbetafeln 16 bis 56 m über dem Boden, Ursache behoben (GEHOBEN); alle Strecken erneut prüfen.
+
+Raidillon-Tribüne (gegen 22:33): nach Foto vom 14.05.2023 (Wikimedia, „Circuit de Spa-Francorchamps 03/04“, Kopie in tools/vorlagen/spa) und Luftbild neu gebaut, neben dem Foto geprüft: Form, Bänder, Dach, Unterbau stimmen. Danach ergänzt: Wald dahinter, kleine Tribüne gegenüber gedreht (ansehen).
+
+## Kritiker: Tribünen Raidillon und Endurance (22:39) – beide DURCHGEFALLEN
+Bestanden: keine Stufen, nichts schwebt, Licht.
+### Raidillon
+- [~] (gebaut, ansehen) A Auslauf vor der Tribüne: Gras statt Asphalt mit breiter grüner Farbfläche
+- [~] (Wiese da, zweite Fahrbahn fehlt) A Kurveninnenseite: graue Fläche statt Rasenstreifen und schmaler zweiter Fahrbahn
+- [x] A Kiesflächen links und rechts der Senke ohne Vorbild
+- [x] A Schmalseite geschlossen und schwarz; echt: offenes Dreieck, schräger Träger, freie Stützen
+- [ ] B Untergeschosse zu dunkel/flach (zwei helle Betondecken, Glas zurückgesetzt, Geländer)
+- [~] (umgebaut, ansehen) B Dachuntersicht zu schwarz, Rippen zu grob, helle Vorderkante
+- [~] (gebaut, ansehen) B Erd-/Felsböschung mit grünem Netz unter der vorderen Ecke fehlt
+- [ ] B Grasflecken im Asphalt links daneben
+- [x] B Farbstreifen zu gleichmäßig, echt breite auseinanderlaufende Flächen
+- [x] B Wald dahinter: dunkle Fichten statt heller Laubbäume
+- [~] (neu gebaut, ansehen) B kleine Zelttribüne gegenüber: Sockel und Stufenwand, echt Stahlgerüst mit Pfosten
+- [x] (am Luftbild nachgemessen: stimmt) C Vorderkante evtl. 10–15 m zu weit hinten (Vermutung; Luftbildumriss war der alte Stand)
+### Endurance
+- [~] (gebaut, ansehen) A Böschung und Terrassen unter dem Bau fehlen (Wiese läuft an die Front)
+- [ ] A Asphaltinseln mit weichem Rand in der Wiese
+- [x] A Kiesbett ohne Vorbild, echt durchgehend Rasen
+- [ ] A Dach über offenen Rängen / zweites Dach mit anderer Höhe (nachsehen: Raidillon-Dach im Hintergrund?)
+- [x] (gebaut) A Gegenseite: Boxengasse, Mauer, Endurance-Boxen mit Turm fehlen
+- [ ] B Schmalseite geschlossen, Material zu dunkel, unteres Band im Gras
+- [ ] B Hang dahinter braun/gerodet statt leuchtend grün
+- [x] B Asphalt mit Fugenraster und großen Flecken, wirkt wie Betonplatten
+- [x] (am Luftbild nachgemessen: stimmt) C rechtes Ende reicht über weiße Terrasse
+
+## Runde 4 (23:15): durchgefallen; bestanden: Banden/Reifenstapel ohne Stufen, bemalte Ausläufe, Bäume, Zuschauer, Himmel/Licht
+- [x] (23:26 angesehen) A1 Zeltdachtribüne: graue Wand und Wellblech an der Seite
+- [~] (gemeinsame Flucht, ansehen) A2 drei offene Blöcke rechts der Geraden stehen auf eigener Höhe
+- [x] (23:26 angesehen) A3 Dach über dem offenen Rang hinter der Endurance-Tribüne
+- [~] (schmaler, dunkle Dächer) A4 Boxenhäuser zu breit, Dächer hell, Fronten schwarz; Turm mehr Glas und helle Bänder
+- [ ] A5 Fahrerlager: Boxengebäude endlos gleich, zwei Ebenen und Baumgruppen fehlen
+- [ ] A6 harte Bodenränder; A7 Umfeld graue Fläche, gleichförmige Büsche
+- [~] (Spur gebaut, Anschluss oben fehlt) A8 Boxenausfahrt endet, eigene Spur neben Eau Rouge fehlt
+- [~] (Reifenreihe weg, Randsteine vor 400 m und nach 800 m prüfen) B11 Reifenreihe und Randsteine auf der Geraden gibt es nicht · B12 Punktraster in Kronen · B10 weiße Würfel
