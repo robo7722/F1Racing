@@ -2,6 +2,12 @@
 
 Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler hier ergänzen, nicht nur im Arbeitsstand.
 
+## Pflicht nach jedem Komprimieren und vor jeder neuen Strecke (Nutzer 23.12.2026)
+1. Diese Datei ganz lesen, dazu das Ende von `STRECKEN-ANLEITUNG.md` (ab „Hintergrund nicht kahl“) und die Tafel in `ARBEITSSTAND.md`.
+2. Vor jeder Änderung am Boden, an Farben, Bäumen, Tribünen oder Schatten hier nach dem Stichwort suchen (`grep -i`): Gibt es die Lösung oder den Baustein schon?
+3. Farb- und Materialwerte aus einer fertigen Strecke übernehmen (Spielberg `rbr`, Barcelona, Monza), nicht neu probieren.
+4. Eine Korrektur an einem gemeinsamen Baustein gilt sofort für alle Strecken und kommt im selben Schritt hier hinein, danach in den Vault.
+
 | Was schiefging | Warum | Was ich ab jetzt tue |
 |---|---|---|
 | Stellen als fertig gemeldet, die der Nutzer oder der Kritiker sofort bemängelt hat (grober Schotter, schwarzer Fleck, blauer Block) | Nur ein verkleinertes Übersichtsbild angesehen | Jedes Bild auch vergrößert ansehen, unten links/rechts und an Rändern, neben dem Originalfoto. Selbstprüfliste in `STRECKEN-ANLEITUNG.md` komplett abhaken |
@@ -45,3 +51,19 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Asphaltstreifen neben der Strecke:** meist malt die Bodenkarte über `lam` auf den Grasstreifen. `SAFTIG = 2` setzen, dann erst am Belag suchen.
 - **Schrift auf Tafeln mit zwei Seiten:** nie eine Fläche mit `DoubleSide`, sondern zwei gedrehte; sonst Spiegelschrift von hinten.
 - **Zwischen zwei Strecken angehalten, um nach dem Wochenverbrauch zu fragen (23.12.2026):** falsch. Der Nutzer will, dass ohne Stopp weitergearbeitet wird. Ist der Verbrauch nicht ablesbar: nebenbei fragen, sparsam weiterarbeiten. Halt nur bei 50 %, bei neuer Gestaltung (nur dieser Punkt wartet, der Rest läuft weiter) und vor `main`.
+- **Helle Querstreifen auf der Fahrbahn in Kurven am Gefälle (Nutzerfund 23.12.2026, Ungarn Kurve 1):** keine Reifenspur und keine Textur, sondern harte Dreiecksnormalen von `hStrip` (gemessen 3° und 5,5° im Wechsel). Die Glättung gab es seit Zandvoort, sie griff aber nur bei Strecken mit `TRK.bank` (Zandvoort, Madrid) und stand nicht in dieser Liste. Jetzt gilt sie für alle Strecken. Lehre: Jede Korrektur an einem gemeinsamen Baustein sofort für alle Strecken freischalten und hier eintragen.
+- **Learnings nach dem Komprimieren nicht gelesen (Nutzer 23.12.2026):** Beim Ungarn-Auslauf lief ich in die oben beschriebene Farbfalle (über 10 % Buntheit wird Sand statt Asphalt), obwohl sie schon hier stand. Darum gibt es jetzt die Pflichtliste oben.
+
+## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
+- Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
+- Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
+- Bäume brauchen Abstand zu Werbetafeln (`TAFELN`), sonst wachsen sie hindurch.
+- Ausrichtung und Grundform zuerst klären, dann Details. Luftbilder täuschen (Sitze sahen wie Dachbahnen aus): immer eine zweite Ansicht suchen.
+- Schattenlängen verraten Höhen; Kamerastandort und Steigung lassen sich aus Fotos ausrechnen (`kamera.py`). Höhenprofile im Spiel nicht blind glauben.
+- Bilder vor dem Ansehen auf ihre Uhrzeit prüfen, sonst beurteilt man alte Aufnahmen.
+- Zwei Netze dürfen sich keine Geometrie teilen, die ans Gelände angehoben wird (fliegende Tafeln).
+- Bauwerke an Hängen auf den tiefsten Punkt ihrer Grundfläche setzen (Suzuka schwebte).
+- Durchsichtige Flecken auf dem Boden müssen vor den Autos gezeichnet werden, sonst schwarze Balken.
+- Durchsichtige, beidseitige Materialien brauchen `forceSinglePass`, sonst zeichnet three.js sie doppelt.
+- Muster, die fest am Bildschirm stehen, kommen aus einem Raster in Bildschirmkoordinaten, nicht aus einer Textur.
+- Vor dem Bauen prüfen, ob es die Funktion schon gibt (ein zweiter Regenmodus war umsonst).
