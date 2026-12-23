@@ -18,7 +18,7 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 | 3 | Autos: Spiegelung (auch das eigene Heck in den Spiegeln), Lack-/Reifen-/Glas-Shader, Cockpit, Hände, Fahrer | 26 % | 🔶 |
 | 4 | Leistung, nur kurz: eine Messung auf Spielberg, Unsichtbares nicht zeichnen oder löschen. Der gründliche Leistungslauf (Feinabstimmung, Rendertechnik) kommt ganz zum Schluss, wenn alle Strecken stehen (Nutzer 23.12.) | 28 % | ✅ docs/LEISTUNG-GRAFIK.md, Cockpit noch 4–5 ms teurer |
 | 5 | Spielberg: restliche Funde, Kritiker R7, A-Funde beheben | 34 % | ✅ R7 (4 A) und R8 (3 A) durchgefallen, alle A-Funde überarbeitet und selbst angesehen; dritter Kritikerlauf nicht gemacht; B/C-Funde offen |
-| 6 | Testversion vorbereiten (Version, sw.js, Prüfung), Nutzer Bescheid geben, auf Go warten | 36 % | 🔧 v3.10 gesetzt, alle Strecken laden einmal durch |
+| 6 | Testversion vorbereiten (Version, sw.js, Prüfung), Nutzer Bescheid geben, auf Go warten | 36 % | ✅ v3.10, Durchtest 23.12. 16:55, wartet auf Go |
 | danach | Barcelona (R11-Funde), Spa, Zandvoort, Monza, Ungarn, dann die übrigen; Stände A und C übernehmen | 50 % | ⬜ |
 
 **Regeln dazu:** Zahlen sind geplante Obergrenzen, keine Messwerte. Nach jedem Schritt `get_usage` und die Tafel nachführen. Ist ein Budget verbraucht: Rest in KRITIK-OFFEN.md stehen lassen und weiter zum nächsten Schritt. Reicht es nicht, wird Schritt 7 gekürzt, nie Schritt 8. Je Strecke höchstens zwei Kritikerläufe. Der gründliche Umbau der übrigen Strecken (früher Etappe 2) passt nicht hinein; darüber entscheidet der Nutzer nach Schritt 8.

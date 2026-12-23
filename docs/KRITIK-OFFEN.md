@@ -236,3 +236,11 @@ Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs 
 - [ ] Spielberg klipp: 9 Funde, darunter ein „steckt in“ bei (366, 326), m 4170
 - [ ] Spielberg Runde 7 (23.12. 13:05): 1 A Fichten · 2 A Hügel/Keilwand Kurve 1 · 3 A schwarze Fläche Zielgerade rechts · 4 A Graskanten · 5–11 B · 12 C, siehe KRITIK-SPIELBERG.md
 - [ ] Spielberg Runde 8 (23.12. 13:30): 1 A Mittelbau · 2 A Fichten nah · 3 A Kuppe Kurve 1 · 4–10 B · 11–12 C, siehe KRITIK-SPIELBERG.md
+
+## Stand 23.12.2026, 16:55, vor der Testversion
+Maßgeblich für Spielberg ist Runde 11 in `KRITIK-SPIELBERG.md` (ältere Spielberg-Zeilen oben sind damit überholt), für die Autos die Runde vom 23.12. in `KRITIK-Autos.md`.
+- [x] Spielberg: Rasen, Äste nah, Höfe, Werbetafel m 3570, Zuschauer Mitteltribüne
+- [x] McLaren-Farbkante vor dem Cockpit
+- [ ] Spielberg: ferne Tribünen (Konfetti), Randbelag zweifarbig, Grasstreifen am Bandenfuß, ferne Berge rundlich, Wiese m 2700 gleichmäßig, leere Tafeln, Bandenlücke Startbrücke, Zaunköpfe, graues Boxengebäude
+- [ ] Autos: Frontflügel wie Platten, Heckträger tief (beides Modellform), Kontaktschatten, Rücklichtschein, Spiegelstreben, Helm glatt, Ferrari-Felgen flach
+- [ ] Leistung: Cockpit 12,1 statt 8,3 ms, gründlicher Lauf am Schluss; Galaxy S26 nie gemessen
