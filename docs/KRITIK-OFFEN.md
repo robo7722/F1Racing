@@ -37,6 +37,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
 - [ ] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 
+## Autos, Reifen, Fahrer (Runde 1: durchgefallen, 4 A, 8 B)
+- [ ] Alle 12 Funde stehen einzeln in `docs/KRITIK-Autos.md`
+
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
 - [x] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010: Luftbild zeigt dort Kies, so gebaut und 08:15 angesehen
 - [x] einzelne Bremsspuren (07:58 angesehen: gut)
