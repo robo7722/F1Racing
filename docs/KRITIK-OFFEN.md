@@ -6,7 +6,8 @@ A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
 
 ## Gemeinsam (alle Strecken)
-- [ ] Nutzer 23.12.: Fahrertexturen überarbeiten (Overall, Helm, Handschuhe), eigener Schritt vor Autos/Cockpit
+- [ ] Eigener Fund 23.12.: Helmansicht zeigt weiße Bögen und ein dunkles Band im Himmel (Halo?), Spielberg m 260 und m 1600
+- [~] Nutzer 23.12.: Fahrertexturen: Helm mit Streifen, Raster und Startnummer, Handschuhe einfarbig mit Zierstreifen, Ärmel mit Ringen, Schriftzug und Falten (angesehen: Mercedes, Ferrari, McLaren; Kritiker steht aus)
 - [~] Nutzer 23.12.: Proportionen der Zuschauer: Platzabstand 0,54 → 0,50 m, Figuren 8 % kleiner; Hemden und Fahnen bunter gemischt
 - [~] 23.12. Bäume: Laub weniger gelb, Fernbilder gleich gefärbt, Kiefernstämme graubraun und leicht gebogen, Büsche unregelmäßig (angesehen: Monza, Barcelona, Spielberg; Kritiker steht aus)
 - [ ] A Laubwald aus runden Klumpen, Kronen lösen sich beim Stufenwechsel in Punktraster auf, Fichten wie Pagoden, manche Stämme enden vor der Krone (Monza)

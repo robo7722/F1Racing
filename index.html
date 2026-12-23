@@ -5743,7 +5743,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
         return normalize(abs(det) * n - sign(det) * (d.x * r1 + d.y * r2)); }
       ` + sh.fragmentShader
       .replace('#include <map_fragment>', `#include <map_fragment>
-      { vec3 p = vRest, n = normalize(vRN); float ax = abs(p.x), w = 0.0009, seam = 0.0; vec3 c = uSuit; float knit = 0.0;
+      { vec3 p = vRest, n = normalize(vRN); float ax = abs(p.x), w = 0.0009, seam = 0.0; vec3 c = uSuit; float knit = 0.0, armF = 0.0;
         float fwp = length(fwidth(p)), pa = 1.0 - smoothstep(0.0012, 0.0035, fwp);   // Aufdruck nur, solange er größer als ein Bildpunkt ist (sonst Flimmern)
         // Helmkamera F1/F2: nur Arme und Hände zeigen – Rumpf und Beine lägen direkt unter der Kamera (und nichts näher als 16 cm: Nahgrenze)
         if (uCut > 0.5 && vReg < 2.5 && (vReg < 0.5 || (vReg > 1.5 && vReg < 2.5) || length(vViewPosition) < 0.16)) discard;
@@ -5766,8 +5766,8 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             c = mix(c, mix(uGlove, gd, 0.55) * 0.85, strap);   /* Klettband schmal (1,2 cm) und halb in Handschuhfarbe – vorher 2,6 cm in dunkler Anzugfarbe: wirkte am Handgelenk wie ein schwarzer Klotz */ c *= 1.0 - 0.35 * clamp(sm + sc, 0.0, 1.0);
             // Schnitt eines Rennhandschuhs: schräges Rückenfeld in der zweiten Farbe, außenliegende Nähte zwischen den Fingern und am Daumen, Stofffalten am Handgelenk
             float ht = (vMapUv.x - 0.75) / 0.4, hy = (vMapUv.y - 0.5) / 0.4, bk = has * (1.0 - pad), hq = cw + 0.45 * (ht - 0.01), wq = fwidth(hq) + 1e-4, wt = fwidth(ht) + 1e-4;
-            float feld = bk * smoothstep(-0.060 - wq, -0.060 + wq, hq) * (1.0 - smoothstep(-0.026 - wq, -0.026 + wq, hq)), str = bk * smoothstep(-0.019 - wq, -0.019 + wq, hq) * (1.0 - smoothstep(-0.014 - wq, -0.014 + wq, hq));
-            c = mix(c, mix(gd, uGlove, 0.10) + 0.02, max(feld, str));
+            float feld = bk * (1.0 - smoothstep(-0.026 - wq, -0.026 + wq, hq)), str = bk * smoothstep(-0.019 - wq, -0.019 + wq, hq) * (1.0 - smoothstep(-0.014 - wq, -0.014 + wq, hq));
+            c = mix(c, mix(gd, uGlove, 0.06) + 0.012, max(feld, str)); c = mix(c, uAcc * 0.9, bk * smoothstep(-0.031 - wq, -0.031 + wq, hq) * (1.0 - smoothstep(-0.027 - wq, -0.027 + wq, hq)));
             float na = 0.0; na = max(na, 1.0 - smoothstep(0.0004, 0.0011 + wq, abs(hq + 0.060))); na = max(na, 1.0 - smoothstep(0.0004, 0.0011 + wq, abs(hq + 0.026)));
             float vf = 1.0 - smoothstep(-0.066, -0.060, hq); na = max(na, vf * (1.0 - smoothstep(0.0003, 0.0010 + wt, min(min(abs(ht - 0.049), abs(ht - 0.0245)), min(abs(ht), abs(ht + 0.0225))))));
             na *= bk; float stich = step(0.35, fract((hy + ht) * 420.0)); c *= 1.0 - 0.45 * na * mix(1.0, stich, 0.5);
@@ -5808,7 +5808,10 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             float cuff = uStyle > 0.5 ? 0.0 : 1.0 - smoothstep(0.506, 0.508, p.y); c = mix(c, uDark, cuff); knit += cuff; seam += ln(p.y, 0.507, 0.0015) * (1.0 - step(0.5, uStyle));   // Strickbündchen (Kart); F1/F2: Anzugstoff bis in die Stulpe – das dunkle Bündchen lag bis 7 cm hinter dem Handgelenk frei und wirkte als schwarzes Stück am Unterarm
             if (uStyle > 0.5) { float sp = bnd(p.y, 0.682, 0.716, w) * smoothstep(0.45, 0.6, n.z) * (1.0 - st);   // Aufnäher vorn am Oberarm – neben dem Ärmelstreifen, nicht darüber
               float ang = atan(p.x - sign(p.x) * 0.125, p.z + 0.04); c = mix(c, uPatch, sp);
-              c = mix(c, uSuit * 0.55, sp * pa * prt(vec2(clamp(0.5 + sign(p.x) * ang * 0.9, 0.0, 1.0), (p.y - 0.682) / 0.034), 7.0 + sign(p.x), 5.0)); seam += ln(p.y, 0.682, 0.0015) * sp + ln(p.y, 0.716, 0.0015) * sp; }
+              c = mix(c, uSuit * 0.55, sp * pa * prt(vec2(clamp(0.5 + sign(p.x) * ang * 0.9, 0.0, 1.0), (p.y - 0.682) / 0.034), 7.0 + sign(p.x), 5.0)); seam += ln(p.y, 0.682, 0.0015) * sp + ln(p.y, 0.716, 0.0015) * sp;
+              float ua = atan(p.x - sign(p.x) * 0.125, p.z + 0.04), rg = bnd(p.y, 0.528, 0.536, w) + bnd(p.y, 0.540, 0.543, w); c = mix(c, uAcc, clamp(rg, 0.0, 1.0)); seam += ln(p.y, 0.5265, 0.0013);   // Zierringe am Handgelenk
+              vec3 tc = dot(c, vec3(0.3, 0.59, 0.11)) > 0.18 ? vec3(0.03) : vec3(0.86); c = mix(c, tc, pa * (1.0 - st) * bnd(p.y, 0.5115, 0.5205, w) * prt(vec2(fract(ua * 0.4775 + 0.25), 0.78 - (p.y - 0.5115) / 0.009 * 0.56), 11.0 + sign(p.x), 6.0));   // Schriftzug rund um den Unterarm
+              float kf = vn(vec3(p.x * 26.0, p.y * 118.0 + p.z * 40.0, p.z * 26.0)), kg = vn(vec3(p.x * 40.0 + 5.0, p.y * 60.0 - p.z * 70.0, p.z * 40.0)); armF = (smoothstep(0.35, 0.8, kf) - 0.4) * 0.65 + (kg - 0.5) * 0.5; }
           } else {                                                              // Hosenbein
             float t = clamp((0.53 - p.y) / 0.46, 0.0, 1.0), zc = mix(-0.004, -0.03, t), xc = mix(0.055, 0.065, t);
             float st = bnd(p.z - zc, -0.013, 0.013, w) * step(xc, ax); c = mix(c, uAcc, st);
@@ -5829,7 +5832,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             tw = 0.5 + 0.5 * sin((p.x + p.y * 0.7 + p.z) * 4500.0 + vn(p * 300.0) * 3.0) * f3; }
           if (hiA) { vec3 at = armStoff(vBP, normalize(vBN)) - 0.5;   // Köpergrat als Relief, Melierung und Flusen als Farbe – Mipmaps blenden das Gewebe mit der Entfernung sauber aus
             gH = at.r * 1.4 + at.g * 0.35 + at.b * 0.3 - clamp(seam, 0.0, 1.0) * 0.9;
-            c *= 1.0 - 0.45 * clamp(seam, 0.0, 1.0); c *= 1.0 + 0.5 * at.g + 0.22 * at.r + 0.3 * at.b; }
+            c *= 1.0 - 0.45 * clamp(seam, 0.0, 1.0); c *= 1.0 + 0.5 * at.g + 0.22 * at.r + 0.3 * at.b; gH += armF * 1.5; c *= 1.0 + 0.26 * armF; }
           else { gH = mix(wv, rib, clamp(knit, 0.0, 1.0)) * (uStyle > 0.5 ? 0.35 : 0.6) * mix(0.15, 1.0, wvFade) - clamp(seam, 0.0, 1.0) * 0.9;
           c *= 1.0 - (uStyle > 0.5 ? 0.45 : 0.28) * clamp(seam, 0.0, 1.0); c *= 1.0 + (uStyle > 0.5 ? 0.08 : 0.2) * (wv - 0.5) + 0.32 * (mo - 0.5) + 0.12 * (tw - 0.5); gH += (mo - 0.5) * 0.5 + (tw - 0.5) * 0.45; }
           if (uStyle > 0.5) diffuseColor.rgb = clamp(1.0 - (1.0 - diffuseColor.rgb) * (hiA ? 1.3 : 2.2), 0.0, 1.0);   // Falten/Schattierung der Vorlage kräftiger; Ärmel nur leicht: dort sind es bei 2 mm je Bildpunkt nur weiche Flecken (wirkten unscharf)
@@ -5842,7 +5845,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; }'); };   /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
-  m.customProgramCacheKey = () => 'kartFahrer13';
+  m.customProgramCacheKey = () => 'kartFahrer15';
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
@@ -6185,11 +6188,17 @@ const HELM_DESIGN = { RUS: [0x16307a, 0x00d2be, 0xf2f2f2, 2, 0x0a1a2a], ANT: [0x
   RIN: [0xf2f2f2, 0xf2f2f2, 0xf2f2f2, 0, 0x1a1c20], SEN: [0xf5d000, 0x149a3c, 0x1a3fa8, 6, 0x101418], MSC: [0xd40000, 0x1a3fa8, 0xf2f2f2, 3, 0x101418],
   AMO: [0xf2f2f2, 0xf2f2f2, 0xf2f2f2, 0, 0x2a2622], HAK: [0xf2f2f2, 0x13306e, 0x3f8fd8, 6, 0x101418], VET: [0xf2f2f2, 0x1b2a6b, 0xd8102c, 2, 0x101418] };   // Amon weiß (Foto 1967; blau-rote Ränder nur in Forenberichten), Häkkinen weiß mit zwei blauen Streifen, Vettel 2012 weiß/blau/rot (wechselnde Designs, siehe FAHRER.md)   // Klassiker: Rindt weiß (unsicher, siehe FAHRER.md), Senna gelb mit grünem und blauem Streifen, Schumacher rot mit weißem Ring und blauer Kappe
 for (const d of F1_DRIVERS) if (HELM_DESIGN[d[0]]) d[4] = HELM_DESIGN[d[0]][0];   // Helmfarbe in Fahrerwahl, Tabellen und Kart = Grundfarbe des Helmdesigns
+const HELM_ALT = new Set(['RIN', 'SEN', 'MSC', 'AMO', 'HAK', 'VET']), HELM_T = {};   // Klassiker behalten ihre schlichten Helme
+function helmTex(code, num) { const k = code + '_' + num; if (HELM_T[k]) return HELM_T[k];   /* Rot = Startnummer (linke Hälfte, von hinten lesbar), Grün = Kontur dazu, Blau = Kürzel (rechte Hälfte) */
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 512, 256); g.globalCompositeOperation = 'lighter'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const n = String(num ?? ''); g.font = 'italic 900 170px "Arial Black", Arial, sans-serif'; const f = Math.min(1, 190 / Math.max(1, g.measureText(n).width)); g.save(); g.translate(128, 134); g.scale(f, 1); g.strokeStyle = '#0f0'; g.lineWidth = 26; g.strokeText(n, 0, 0); g.fillStyle = '#f00'; g.fillText(n, 0, 0); g.restore();
+  g.font = 'italic 900 92px "Arial Black", Arial, sans-serif'; const q = Math.min(1, 210 / Math.max(1, g.measureText(code).width)); g.save(); g.translate(384, 128); g.scale(q, 1); g.fillStyle = '#00f'; g.fillText(code, 0, 0); g.restore();
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return (HELM_T[k] = t); }
 function helmMat(d, hAcc, noChin = false) { /* noChin (Kart): Anbauteil unter dem Visier und dünnen Dichtring am unteren Rand (Zone 3) weglassen */ const D = HELM_DESIGN[d.code], h = [...String(d.code || 'X')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7), cs = D ? D.slice(0, 3).map(col) : [col(d.helmet), hAcc.clone(), col(0xf2f2f2)], pat = D ? D[3] : h % 7, vis = col(D ? D[4] : 0x0c1016);
   const m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .24, metalness: .1, clearcoat: 1, clearcoatRoughness: .08, side: THREE.DoubleSide });
-  m.onBeforeCompile = sh => { sh.uniforms.uA = { value: cs[0] }; sh.uniforms.uB = { value: cs[1] }; sh.uniforms.uC = { value: cs[2] }; sh.uniforms.uV = { value: vis }; sh.uniforms.uPat = { value: pat };
+  m.onBeforeCompile = sh => { sh.uniforms.uA = { value: cs[0] }; sh.uniforms.uB = { value: cs[1] }; sh.uniforms.uC = { value: cs[2] }; sh.uniforms.uV = { value: vis }; sh.uniforms.uPat = { value: pat }; sh.uniforms.uHT = { value: helmTex(String(d.code || ''), d.num) }; sh.uniforms.uDet = { value: HELM_ALT.has(d.code) ? 0 : 1 };
     sh.vertexShader = 'attribute float aZone; varying float vHZ; varying vec3 vHP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHP = position / 0.15; vHZ = aZone;');
-    sh.fragmentShader = 'uniform vec3 uA, uB, uC, uV; uniform int uPat; varying float vHZ; varying vec3 vHP;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'uniform vec3 uA, uB, uC, uV; uniform int uPat; uniform sampler2D uHT; uniform float uDet; varying float vHZ; varying vec3 vHP; float hHs(vec2 q) { return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       { vec3 p = vHP, c = uA; float w = 0.012;
         if (uPat == 0) { float a = abs(p.x); c = mix(uC, c, smoothstep(0.27, 0.27 + w, a)); c = mix(uB, c, smoothstep(0.17, 0.17 + w, a)); }
         else if (uPat == 1) { float e = p.y + 0.3 * p.z; c = mix(uB, c, smoothstep(-0.16, -0.16 + w, e)); c = mix(c, uC, (1.0 - smoothstep(0.035, 0.035 + w, abs(e + 0.1)))); }
@@ -6198,12 +6207,23 @@ function helmMat(d, hAcc, noChin = false) { /* noChin (Kart): Anbauteil unter de
         else if (uPat == 4) { c = p.x < -0.2 ? uA : p.x < 0.2 ? uB : uC; c = mix(uA, c, smoothstep(0.1, 0.1 + w, p.y + 0.2 * p.z)); }
         else if (uPat == 5) { float a = abs(p.x) - 0.25 * p.y; c = mix(c, uC, smoothstep(0.52, 0.52 + w, a)); c = mix(c, uB, smoothstep(0.6, 0.6 + w, a)); }
         else { float e = p.y - 0.12 * p.z; c = mix(c, uB, (1.0 - smoothstep(0.09, 0.09 + w, abs(e - 0.42)))); c = mix(c, uC, (1.0 - smoothstep(0.07, 0.07 + w, abs(e - 0.2)))); }
+        if (uDet > 0.5 && vHZ < 0.5) {   /* Lackierung in Schichten wie bei echten Rennhelmen */
+          float a = abs(p.x), fw = max(length(fwidth(p)), 1e-4), nah = 1.0 - smoothstep(0.02, 0.07, fw);
+          { vec2 q = vec2(a * 5.2, p.z * 3.0 + p.y * 1.2), i = floor(q), f = fract(q); float o = step(f.x, f.y); c *= 1.0 + (hHs(i + o * 17.0) - 0.5) * 0.34 * nah; }   /* Dreiecksfacetten Ton in Ton */
+          float sw = a - (0.33 + 0.20 * p.z * p.z - 0.10 * p.z), s1 = 1.0 - smoothstep(0.020, 0.020 + fw, abs(sw)), s2 = 1.0 - smoothstep(0.007, 0.007 + fw, abs(sw - 0.050)), s3 = smoothstep(0.085, 0.085 + fw, sw) * (1.0 - smoothstep(0.23, 0.23 + fw, sw + 0.10 * p.z));
+          { vec2 h = vec2(p.z, a) * 21.0; h.x += 0.5 * mod(floor(h.y), 2.0); float r0 = length(fract(h) - 0.5), gr = clamp(0.62 - 0.55 * (p.z + 0.35), 0.0, 0.62); s3 *= mix(gr * 0.9, 1.0 - smoothstep(gr - 0.08, gr + 0.08, r0), 1.0 - smoothstep(0.004, 0.014, fw)); }   /* Rasterpunkte laufen nach vorn aus */
+          vec3 zB = distance(c, uB) < 0.22 ? uA : uB, zC = distance(c, uC) < 0.22 ? uA : uC; c = mix(c, zB, s3 * 0.85); c = mix(c, zB, s1); c = mix(c, zC, s2);   /* nie Streifen in der Farbe des Untergrunds */
+          float r1 = 1.0 - smoothstep(0.018, 0.018 + fw, abs(p.y + 0.16 * p.z - 0.30)); c = mix(c, uC, r1 * step(0.40, a));
+          vec2 un = vec2(0.5 - p.x / 0.62, (p.z + 0.36) / 0.62 + 0.0); float ob = step(0.45, p.y) * step(0.0, un.x) * step(un.x, 1.0) * step(0.0, un.y) * step(un.y, 1.0); vec4 tn = textureGrad(uHT, vec2(un.x * 0.5, un.y), dFdx(un) * vec2(0.5, 1.0), dFdy(un) * vec2(0.5, 1.0));
+          float hell = dot(c, vec3(0.3, 0.59, 0.11)); vec3 zi = hell > 0.32 ? vec3(0.02) : vec3(0.90), ko = hell > 0.32 ? vec3(0.90) : vec3(0.02); c = mix(c, ko, tn.g * ob); c = mix(c, zi, tn.r * ob);
+          vec2 us = vec2(0.5 + sign(-p.x) * (p.z + 0.12) / 0.66, (p.y - 0.02) / 0.34 + 0.5); float se = step(0.55, a) * step(0.0, us.x) * step(us.x, 1.0) * step(0.0, us.y) * step(us.y, 1.0); vec4 ts = textureGrad(uHT, vec2(0.5 + us.x * 0.5, us.y), dFdx(us) * vec2(0.5, 1.0), dFdy(us) * vec2(0.5, 1.0)); c = mix(c, zi, ts.b * se);
+        }
         if (vHZ > 1.5 && vHZ < 2.5) discard; if (vHZ > 0.5 && vHZ < 1.5 && !gl_FrontFacing) discard;   /* Visier nur von vorn: die Rückseite flimmerte als helle Linien durch */
         ${noChin ? 'if (vHZ > 2.5 && p.y < -0.8) discard;' : ''}   /* Kart: Dichtring unten weg (sitzt auf dem Kragen); das Kinnteil ist dort Teil der Schale (helmGeoKart) */
         if (vHZ > 2.5) c = vec3(0.012); else if (vHZ > 0.5) c = uV;
         diffuseColor.rgb = c; }`);
     if (noChin) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n if (!gl_FrontFacing && vHZ < 0.5) totalEmissiveRadiance += diffuseColor.rgb * 0.6;'); };   /* Kart: Schale innen in Helmfarbe – feine Spalten am umgelegten Kinnteil fallen so nicht als dunkle Flecken auf */
-  m.customProgramCacheKey = () => noChin ? 'helmLivK' : 'helmLiv'; return m; }
+  m.customProgramCacheKey = () => noChin ? 'helmLivK3' : 'helmLiv3'; return m; }
 // (älterer, aus Grundkörpern gebauter Helm – nicht mehr verwendet)
 // Helm (F1/F2), um den Ursprung, Blick nach +z: Schale, Kinnbügel, dunkles Visier mit Farbstreifen und Dichtung, Mittelstreifen über den Scheitel, Farbring unten,
 // Abrisskante hinten, zwei Lufteinlässe oben, Kinnbelüftung.
