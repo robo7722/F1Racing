@@ -24,3 +24,14 @@ Bestanden: Gebäude, Kontrollturm (B), Anzeigeturm, Kies, Randsteine (B), Banden
 - [ ] A3 offene Tribünen auf 1,5–2 m Betonsockel statt Grasböschung
 - [ ] A4 Streifen neben der Geraden fleckig graugrün statt Gras/grüner Lack; Lack schließt nicht an die Linie an
 - [ ] B5 Randsteinfelder zu lang (echt ~1 m) · B6 Garagen flach · B7 dunkles Viereck vor der Terrasse, schwarze Platten auf Kommandoständen, Schirme · B8 Kontrollturm: Fenster ohne Tiefe, Schild · B9 Berge höher, bewaldet, im Dunst · B10 Startbrücke bedrucken
+
+# Runde 4 (23.12. 06:24): 6 A-Funde offen
+Bestanden: Anzeigeturm, Kies, Randsteine, Banden, Zäune, Zuschauer, Autos, Himmel und Licht. Haupttribüne ohne Höhenstufen. Reifenstapel: rote Blöcke wirken höher, Messung 0 m (Farbwirkung).
+- [ ] 1 A Haupttribüne Schmalseite: heller Stahlbogen vom Dach um die Rückseite, verglaste Stirn, schräge Stütze · 2 A offene Tribünen auf grauer Mauer
+- [ ] 3 A gezackte Kante in der Boxengasse · 4 A Kommandostände: geschlossen, rotes Dach, Rückwand, Sitze · 5 A Wald neben der Geraden · 6 A Kontrollturm: weißer Kopf, Schild „Circuit de Barcelona“ mit rotem Logo, normale Fenster
+- [ ] 7 B Schirme weg · 8 B Garagen flach · 9 B Gras matter, Erdsaum · 10 B Startbrücke als hohes Farbband · lackierter Auslauf mit Schrift, Reifenspuren; ferne Berge blau und bewaldet; Zypressen
+
+# Runde 5 (23.12. 06:53): 4 A-Funde offen, 13 von 20 Bereichen bestanden
+Bestanden: Haupttribüne (B), Sitz im Gelände/Stufen, offene Tribünen, Boxen (B), Kommandostände, Startbrücke, Kontrollturm (B), Anzeigeturm, Banden, Bäume, Zuschauer, Autos, Himmel und Licht.
+- [ ] 1 A Gras an der Geraden matter, kurz, Saum · 2 A Mauer direkt am inneren Randstein (spiel_4) · 3 A Bergzug beim Blick zurück · 4 A rote Fläche als hartes Dreieck
+- [ ] 5 B Dachende: Streben frei · 6 B gestreifter Flachbau neben der Geraden · 7 B Garagen · 8 B Turm: Sprossen, Logo wie Streckenumriss, Startkanzel · 9 B Reifenspuren, Schrift CATALUNYA · 10 C Anzeigeturm breiter

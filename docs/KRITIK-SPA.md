@@ -84,3 +84,10 @@ Bestanden: Höhenstufen Banden/Reifenstapel/Zäune, Zuschauer, Himmel und Licht.
 - [x] (03:00 angesehen) A4 Asphaltinseln rechts der Geraden, abgeschnittener Weg im Fahrerlager, grauer Streifen zwischen Randstein und Gras
 - [ ] A5 großes Boxengebäude hinten: Balkone, Treppen, helle Dächer, Kopfbau Restaurant · A6 Fahrerlager: Ebenen, Brüstung, dichte Reihen, Baumstreifen · A7 Waldhügel, mehr Fichten, Hang braun/felsig
 - [ ] B8 alte Boxen dunkle Häuser mit Schrägdach, Boxenmauer · B9 Bemalung auseinanderschwingend, Randsteine feiner, grüne Fläche breit · B10 rot-gelbe Reifenstapel rechts hinter dem Raidillon
+
+# Runde 7 (23.12. 06:27): 7 A-Funde offen
+Bestanden: Bemalung, Randsteine, Asphalt, Bäume (B), Zuschauer, Himmel und Licht; keine Höhenstufen in Tribünen, Banden, Zäunen.
+- [ ] 1 A Platz rechts: zu groß/leer, Hang; langer Bau mit weißem Dach fehlt · 2 A Erdkeile glatt: Fels mit Bewuchs · 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
+- [x] (06:31 angesehen) 4 A alte Boxen · 5 A Zelttribüne · 6 A Boxengebäude hinten · 7 A Boxenmauer
+- [ ] 7 A dicke Reifenstapel am Raidillon
+- [ ] 8 B Waldrücken geschlossen · 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
