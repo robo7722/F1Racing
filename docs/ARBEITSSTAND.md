@@ -125,3 +125,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Barcelona Kurve 10 nach Luftbild umgebaut (rotes Band außen; innen grün, schwarzer Asphalt, Sand, Mauer 21 m), Bild steht aus. Reifenstapel-Reihen unter 9 Elementen entfallen.
 - Tribünenprüfung trib.js maß geneigte Tribünen falsch (Neigung und zusätzlicher Unterbau fehlten): berichtigt, frühere Werte für rbr und bcn sind ungültig, Wiederholung läuft. Echte Funde erst danach bewerten.
 - Arbeitsspeicher war auf 0,5 GB gefallen (Testbrowser startete nicht), waisen.ps1 gab 2,3 GB frei: bei „Edge nicht erreichbar“ zuerst das laufen lassen.
+- 07:27: NEU VOM NUTZER: höchstens drei Bots, Kritiker erst nach Behebung aller bekannten Funde, Ergebnisse sammeln (steht in CLAUDE.md). D und E sichern ihren Stand und hören auf; es bleiben A (Monaco, sgp, baku), B (Golf, mad, mex, cota und jetzt Leistung aller Strecken), C (Übersee, sil). Frei geworden: Monza, Ungarn (E) und Nordschleife-Reste (D), übernehme ich oder der nächste freie Bot.
+- trib.js: rbr, spa, bcn, chn, mia, bhr keine schwebende Tribüne; bcn m 4132 in einer Fassung Boden 1,6 m in den Reihen, nachprüfen.
