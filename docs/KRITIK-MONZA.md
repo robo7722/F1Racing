@@ -8,12 +8,12 @@ Kein Foto aus Fahrersicht für die Bilder m 5700, 1300, 1850, 2250, 3100; dort n
 - [x] 4 A (m 540, 590) Steilkurve beginnt mit schräger Schnittkante in der Wiese, Sprung zur Leitplanke, zu grau
 - [~] 5 A (fast überall, m 3850) Baumkronen verschmelzen zu Blöcken, verwischte Blätter, dunkle Löcher
 - [x] 6 A (m 590, 1300, 2250, 5000) Gras gleichförmig, harte Kanten zwischen Gras, grüner Farbe, Kies, Asphalt
-- [ ] 7 B Boxengasse: Garagen flach, Bodenflecken, roter Streifen dunkel und schmal, hoher Zaun statt niedriger Boxenmauer, Glasfassade fast schwarz
-- [ ] 8 B (m 4700) hohe glatte graue Seitenwand der Tribüne
-- [ ] 9 B Fahrbahn sehr dunkel und glatt; gelber und roter Streifen neben der Ziellinie fehlen
-- [ ] 10 B (m 690) kurzes Zaunstück auf weißem Block ohne Anschluss
-- [ ] 11 B (m 5300) Zeitnahmeturm mit beigem Sockel; Büsche direkt vor der Tribünenmauer
-- [ ] 12 C heller gelblicher Saum unter den Leitplanken
+- [x] 7 B Boxengasse: Garagen flach, Bodenflecken, roter Streifen dunkel und schmal, hoher Zaun statt niedriger Boxenmauer, Glasfassade fast schwarz
+- [x] 8 B (m 4700) hohe glatte graue Seitenwand der Tribüne
+- [x] 9 B Fahrbahn sehr dunkel und glatt; gelber und roter Streifen neben der Ziellinie fehlen
+- [x] 10 B (m 690) kurzes Zaunstück auf weißem Block ohne Anschluss
+- [x] 11 B (m 5300) Zeitnahmeturm mit beigem Sockel; Büsche direkt vor der Tribünenmauer
+- [x] 12 C heller gelblicher Saum unter den Leitplanken
 
 ### Überarbeitung nach Runde 1 (23.12.2026), noch nicht erneut vom Kritiker geprüft
 - **1 Brücke:** gemeinsamer Baustein der Kartenbrücken, Schrift jetzt von beiden Seiten lesbar (alle Strecken mit `TRK.ref.bridges`).
@@ -24,3 +24,13 @@ Kein Foto aus Fahrersicht für die Bilder m 5700, 1300, 1850, 2250, 3100; dort n
 - **6 Säume:** Streifen aus trockenem Gras, Halmen und verstreutem Kies (`streu`) an Asphaltkante, grüner Farbe und Bettrand.
 - Vor Runde 1 gebaut: erste Schikane nach Luftbild (150-m-Tribüne links, drei Tribünen rechts, alte Steilkurve, Wiese, Kies nur rechts am Ausgang), Gras bis zur weißen Linie, Rasen ohne liegende Büschel. Hallen und Sportplätze außen an der Curva Grande sind laut Luftbild echt.
 - Klipp-Prüfung: 6 (klippd) und 15 (klippf) Meldungen; vor der Überarbeitung 12 gemeldete Stellen aus Fahrersicht angesehen, nichts sichtbar; nach der Überarbeitung alle 16 neu gemeldeten Stellen aus Fahrersicht angesehen, nichts sichtbar. Ladefehler: keine.
+
+### Überarbeitung der mittleren Funde (23.12.2026), je Stelle Vorher und Nachher aus derselben Kamera verglichen, noch nicht vom Kritiker geprüft
+- **3 Rest (heller Keil am Tribünenende):** offene Tribünen haben an der Seite keine helle Betonwange mehr, nur Schrägträger, Geländer und Gerüst (derselbe Aufbau wie in Zandvoort, Foto `schikane_steilkurve`).
+- **7 Boxengasse (Foto `p5_monza`):** niedrige Betonmauer mit Geländer statt Fangzaun und Werbebande, heller Belag, roter Streifen 1,6 m breit mit weißen Linien, heller Streifen vor den Garagen; Glasfront in drei Bändern (unten Spiegelung des Vorplatzes, dunkel, grünlich). Die Tafel bei m 5700 stand mitten in der Boxengasse, entfernt. Die Garagen haben Pfeiler, Tiefe und Einrichtung; der Eindruck „flach“ ist am Bild nicht mehr nachvollziehbar.
+- **8 Seitenwände der überdachten Tribünen:** Betonrahmen aus Schrägträger, Stützen und Riegeln vor dunkleren Feldern. Kein Foto dieser Seite vorhanden, Form daher allgemein gehalten.
+- **9 Fahrbahn:** Helligkeit im Bild von rund 62 auf rund 90 angehoben (Fotos 88 bis 135), leicht warm statt bläulich. Gelber und roter Streifen hinter der Ziellinie nach `p4_monza`. Das Karo lag auf beiden Seiten 1,4 m im Gras, jetzt nur auf der Fahrbahn.
+- **10 (m 690 bis 735):** Die Planke sprang am Ausgang der Schikane 3 m nach außen und zurück, Zaun und Stapel standen quer. Jetzt gerade; der Fangzaun läuft hinter der Leitplanke um die ganze Schikane.
+- **11 Turm:** Pfeiler und Bodenplatte aus grauem Beton, unter dem Glas graue Blechkassetten (Foto `turm_2007`). Büsche: alle 3.764 Pflanzen gemessen, keine steht in oder bis 5 m vor einer Tribüne; auch am Bild keine zu sehen.
+- **12 Saum:** Ursache war die Erdschürze unter der Leitplanke, die 4 cm über die Wiese ragte und nicht verschattet wird. Sie endet jetzt unter der Wiese, der Rasen reicht bis unter die Planke.
+- Klipp-Prüfung: 11 Meldungen (nur „flimmern“), 7 davon aus Fahrersicht angesehen, nichts sichtbar; die übrigen 4 (2 an der Haupttribüne m 5760, 2 an Werbebrücken) betreffen unveränderte Bauteile. Ladefehler: keine.
