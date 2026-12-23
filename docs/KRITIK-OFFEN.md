@@ -46,9 +46,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] 2 A Mauer direkt am inneren Randstein (Kurve 10 umgebaut)
 - [x] 3 A Bergzug beim Blick zurück
 - [~] 4 A rote Fläche als hartes Dreieck (Kurve 10 umgebaut)
-- [~] 5 B Haupttribüne: Dachende nach Foto neu als C-förmige Schale mit Stützen (Hinweis des Nutzers: Streben endeten frei)
-- [~] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers); Technikbau an Kurve 10 grau
-- [ ] Haupttribüne: dunkler Streifen unter der vorderen Mauer, Spalt oder Schatten?
+- [x] 5 B Haupttribüne (07:44 mit Foto verglichen): Dachende nach Foto neu als C-förmige Schale mit Stützen (Hinweis des Nutzers: Streben endeten frei)
+- [x] Haus zwischen den Bäumen hinter der Haupttribüne entfernt (Hinweis des Nutzers), 07:44 angesehen; Technikbau an Kurve 10 grau
+- [x] Haupttribüne: dunkler Streifen unter der vorderen Mauer im neuen Bild nicht mehr zu sehen
+- [~] Haupttribüne Stirnseite unten: Öffnungen zwischen Pfeilern, Schild
 - [~] 6 B gestreifter Flachbau neben der Geraden (Fensterband jetzt mit Pfosten geteilt)
 - [ ] 7 B Garagen
 - [~] 8 B Kontrollturm nach Foto neu: Schild als oberer Abschluss, echter Streckenumriss, Sprossen, Glasvorbau; Startkanzel gebaut
