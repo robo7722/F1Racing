@@ -24,7 +24,7 @@
   - **Gilt für alles, mit denselben Kriterien (Anweisung vom 22.12.2026):** nicht nur neue Modelle, sondern auch Bodentexturen und Übergänge, Landschaft, Boxen, Tribünen, Zuschauer, Banden, Bäume, Himmel, Licht, Autos, Fahrer, Cockpit. Was durchfällt, wird überarbeitet und erneut geprüft. Stand je Strecke in `docs/UEBERSICHT.md`.
 - **Keine Stufen (Anweisung vom 22.12.2026):** Tribünen, Banden, Reifenstapel, Leitplanken, Zäune, Mauern und andere Absperrungen haben keine Höhenstufen zwischen Abschnitten; sie folgen dem Gefälle stufenlos (Ausnahme nur, wenn das Originalfoto dort eine Stufe zeigt).
 - **Sparsam mit der Nutzung (Anweisung vom 23.12.2026):**
-  - Höchstens drei Bots gleichzeitig (der Rechner schafft ohnehin nur zwei Spielläufe zugleich).
+  - In Etappen arbeiten, höchstens ein Bot gleichzeitig (Nutzer 23.12.2026, ersetzt „höchstens drei“). Reihenfolge und Stand: Tafel in `docs/UEBERSICHT.md`.
   - Der Kritiker prüft eine Strecke erst, wenn alle bekannten Funde dort behoben sind, nicht nach jedem Umbau. Die Prüfung selbst entfällt nie.
   - Ergebnisse sammeln und gebündelt auswerten, statt auf jede einzelne Meldung zu reagieren.
 - **Kritikerfunde festhalten (Anweisung vom 23.12.2026):** Jeder Fund kommt sofort in `docs/KRITIK-<Strecke>.md` und in die Gesamtliste `docs/KRITIK-OFFEN.md`; erledigte werden abgehakt, nicht gelöscht.
