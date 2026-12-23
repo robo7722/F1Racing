@@ -130,7 +130,16 @@ def kill_tree(proc):
 
 def kill_leftovers(prof_prefix):
     """Reste früherer, abgebrochener Läufe (Edge mit f1qc-Profil) beenden."""
-    if os.name != 'nt':
+    if os.name != 'nt':   # Linux/Cloud: nur Prozesse und Profile mit genau diesem Vorsatz (eigener Port), sonst nichts
+        import glob, tempfile
+        for f in glob.glob('/proc/[0-9]*/cmdline'):
+            try:
+                if ('--user-data-dir=' + os.path.join(tempfile.gettempdir(), prof_prefix)).encode() in open(f, 'rb').read():
+                    os.kill(int(f.split('/')[2]), 9)
+            except OSError:
+                pass
+        for d in glob.glob(os.path.join(tempfile.gettempdir(), prof_prefix + '*')):
+            shutil.rmtree(d, ignore_errors=True)
         return
     ps = ("Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' or Name='chrome.exe'\" | "
           f"Where-Object {{ $_.CommandLine -like '*{prof_prefix}*' }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}")

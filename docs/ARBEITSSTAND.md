@@ -190,3 +190,7 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Eigener Fehler dabei gefunden und behoben: Fassaden der Wahrzeichen hatten einen Shaderfehler (nicht in 3.10 online, fiel in Spielberg nicht auf).
 - Shaderprüfung im Starkregen: 23 Strecken aus dem Sammellauf ohne Fehler, Spa, Singapur, Las Vegas und Spielberg einzeln geprüft.
 - Gischt hatte am Anstieg zu Kurve 3 waagerechte Schnittkanten auf der Straße (Bodenhöhe galt als eben). `SPRAY` folgt jetzt der Straßenhöhe unter jedem Teilchen; sechs Vergleichsbilder ohne Kante.
+
+## 23.12.2026, abends: Cloud-Sitzung
+- 3.11 ist online auf `main` (c32cad2), Freigabe des Nutzers nur für 3.11. Ab hier nur Branch `grafik-modelle`.
+- Prüfwerkzeuge laufen unter Linux, Dauerbetrieb `dauer.sh`/`runde.sh` neu (docs/UEBERGABE-CLOUD.md). Als Nächstes: Barcelona, Funde aus Runde 11.

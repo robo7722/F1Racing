@@ -8,6 +8,7 @@ Der Nutzer will ab jetzt nur noch in der Cloud weiterarbeiten, damit sein Surfac
 
 ## Stand
 - Arbeits-Branch `grafik-modelle`. Online auf `main`: 3.10 (Spielberg). Auf dem Branch: **3.11**, geprüft, noch nicht auf `main`.
+- **Nachtrag 23.12. abends:** 3.11 ist auf `main` online (c32cad2); der Nutzer hat es laut Surface-Sitzung dort freigegeben. Die Freigabe gilt nur für 3.11, spätere Versionen brauchen ein eigenes Go. Die folgenden zwei Punkte sind damit erledigt.
 - 3.11 enthält das neue Regenaussehen mit Tropfen auf der Kamera. Das ist eine Gestaltungsfrage: **erst nach ausdrücklichem Go des Nutzers auf `main`.** Vorschaubild hat er am 23.12. gegen 17:40 bekommen, noch keine Antwort.
 - Nach dem Go: `origin/main` holen, `python tools/dateiliste.py`, Version in `index.html` (`VERSION`) und `sw.js` (`CACHE`) prüfen, `git push origin HEAD:main`, danach online nachsehen (`sw.js` auf der Spielseite).
 
@@ -30,3 +31,10 @@ Der Nutzer will ab jetzt nur noch in der Cloud weiterarbeiten, damit sein Surfac
 - `bash tools/pruefen/pruef.sh /tmp/chk.mjs` prüft die Syntax. `python tools/pruefen/swtest.py <Projektordner> <Port>` prüft den Dateispeicher (nur Windows/Edge).
 - `run.sh`, `lauf2.sh`, `mb.sh`, `blatt.py`, `hol.py` haben feste Pfade des Surface und laufen nur dort.
 - Kritiker: Auftragstext `tools/pruefen/modell-kritiker.md` (auf dem Surface als Agent `modell-kritiker`); er bekommt nur Fotos und Spielbilder.
+
+## Erprobt in der Cloud (23.12.2026)
+- Chromium ist vorinstalliert (`/opt/pw-browsers`) und wird gefunden, das CDN ist erreichbar; `F1THREE` ist nicht nötig. `shf.js` Spielberg: `RES []`, keine Seitenfehler, 2 min 51 s. Bildlauf `carv.js` Barcelona: ohne Fehler.
+- Angepasst: Browserreste und Profile werden jetzt auch unter Linux entfernt (`qc/run.py`, nur der eigene Port); `carv.js` misst mit Software-Zeichner keine Millisekunden mehr (kostete je Blick fast eine Minute).
+- **Dauerbetrieb** `tools/pruefen/dauer.sh auf <strecke> <port>` (im Hintergrund): Strecke einmal bauen (rund 75 s), danach `runde.sh <strecke> <name> alle 12` oder mit einzelnen Blicken `"s,lat,h,s2,lat2,h2;…"`: rund 2 s je Bild, fertiges Blatt unter `qc-reports/dauer/<strecke>/blatt_<name>.jpg`. Eigene Messskripte: `dauer.sh js <strecke> datei.js`. Nach Änderungen an `index.html` mit `zu` beenden und neu öffnen.
+- Der Obsidian-Vault ist über den Microsoft-365-Connector lesbar und beschreibbar.
+- `get_usage` gibt es in der Cloud nicht: Wochenverbrauch hier nicht ablesbar, also sparsam arbeiten.

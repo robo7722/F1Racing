@@ -119,6 +119,7 @@ def main():
     ap.add_argument('--ser', default='f1')
     ap.add_argument('--out', default='')
     ap.add_argument('--browser', default='')
+    ap.add_argument('--bleib', default='', help='Ordner: Strecke bleibt offen; jede dort abgelegte *.js läuft wie --script, Ergebnis in <name>.txt; Datei "ende" beendet')
     ap.add_argument('--timeout', type=int, default=240)
     a = ap.parse_args()
     out = a.out or os.path.join(ROOT, 'qc-reports', 'probe', a.track)
@@ -180,7 +181,7 @@ def main():
                 sys.exit('Spiel lädt nicht (index.html-Fehler?): ' + json.dumps(ws.exc, ensure_ascii=False))
             time.sleep(0.5)
         # Fehler der Seite mitschreiben
-        ev("window.__perr = []; addEventListener('error', e => window.__perr.push(String(e.message) + ' @' + (e.lineno || '')));"
+        ev("window.__OHNEMS = %s; window.__perr = []; addEventListener('error', e => window.__perr.push(String(e.message) + ' @' + (e.lineno || '')));" % ('true' if GL == 'swiftshader' else 'false') +
            "const _ce = console.error; console.error = (...x) => { window.__perr.push(x.map(String).join(' ').slice(0, 300)); _ce(...x); }; 1")
         if a.gfx != 'high':   # Grafikstufe über die Einstellungen setzen (ein URL-Parameter lud die Seite neu)
             ev(f"(window.__S().gfx = {json.dumps(a.gfx)}, 1)")
@@ -189,6 +190,8 @@ def main():
             name = ev(f"__build({json.dumps(a.track)})")   # Name der Strecke (TRACKS ist nicht global)
             ok = ev(f"__race({json.dumps(name)}, {json.dumps(a.ser)})")
             print(json.dumps({'race': ok}))
+        elif a.bleib:   # Dauerbetrieb: gleich ins Rennen (nur ein Aufbau statt drei), danach steht die Bildschleife still, damit nur bestellte Bilder rechnen
+            ev(f"window.__K = {json.dumps(a.track)}; 1"); ev("(async () => { " + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'start.js'), encoding='utf-8').read() + " })()")
         else:
             ev(f"__build({json.dumps(a.track)})")
             ev("document.getElementById('menu').classList.add('hidden'); document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); 1")
@@ -196,15 +199,22 @@ def main():
         print(json.dumps({'build_s': round(time.time() - t1, 1), 'btms': ev("window.__btms || null"), 'L': ev("__dbg().L")}), flush=True)
 
         def shot(name):
-            ev("__frame(3)")
-            time.sleep(1.0)
-            ev("__frame(2)")
-            time.sleep(0.4)
+            if a.bleib: return blitz(name)
+            sw = GL == 'swiftshader'   # Software-Zeichner braucht rund 1 s je Bild
+            ev("__frame(2)" if sw else "__frame(3)")
+            time.sleep(0.3 if sw else 1.0)
+            ev("__frame(1)" if sw else "__frame(2)")
+            time.sleep(0.2 if sw else 0.4)
             d = ws.call('Page.captureScreenshot', {'format': 'jpeg', 'quality': 82})
             p = os.path.join(out, name + '.jpg')
             with open(p, 'wb') as f:
                 f.write(base64.b64decode(d['data']))
             print(json.dumps({'shot': p, 'ri': ev("__ri ? __ri() : null")}), flush=True)
+
+        def blitz(name):   # Dauerbetrieb: zwei Bilder (Kacheln und Sichtlisten nachführen), dann Aufnahme
+            ev("__stkEval('REBUILD = false'); __frame(2); __stkEval('REBUILD = true'); 1")
+            time.sleep(0.05); d = ws.call('Page.captureScreenshot', {'format': 'jpeg', 'quality': 88})
+            with open(os.path.join(out, name + '.jpg'), 'wb') as f: f.write(base64.b64decode(d['data']))
 
         for k, v in enumerate(a.view):
             ev(f"__view({v})")
@@ -223,8 +233,7 @@ def main():
                 print(json.dumps({'eval': e, 'value': ev(e)}, ensure_ascii=False, default=str)[:20000], flush=True)
             except Exception as ex:
                 print(json.dumps({'eval': e, 'error': str(ex)[:2000]}, ensure_ascii=False), flush=True)
-        if a.script:
-            src = open(a.script, encoding='utf-8').read()
+        def skript(src):
             # shot() aus dem Skript: Promise, das Python per Polling bedient
             ev("window.__shotQ = []; window.shot = n => new Promise(r => window.__shotQ.push([n, r])); 1")
             ev(f"window.__scrDone = false; window.__scrRes = null; (async () => {{ {src}\n }})().then(v => {{ window.__scrRes = v; }}, e => {{ window.__scrRes = 'FEHLER: ' + (e && e.stack || e); }}).finally(() => {{ window.__scrDone = true; }}); 1", wait=False)
@@ -240,7 +249,19 @@ def main():
                 if time.time() - t2 > a.timeout:
                     print('Skript-Zeitlimit'); break
                 time.sleep(0.2)
-            R = ev("window.__scrRes"); open(os.path.join(out, 'res.json'), 'w', encoding='utf-8').write(json.dumps(R, ensure_ascii=False)); print('RES', str(R)[:1500])
+            R = ev("window.__scrRes"); open(os.path.join(out, 'res.json'), 'w', encoding='utf-8').write(json.dumps(R, ensure_ascii=False)); print('RES', str(R)[:1500], flush=True); return R
+        if a.script:
+            skript(open(a.script, encoding='utf-8').read())
+        if a.bleib:   # Dauerbetrieb: einmal bauen, danach viele Bilder und Messungen
+            os.makedirs(a.bleib, exist_ok=True); print('BEREIT', flush=True); tz = time.time()
+            while not os.path.exists(os.path.join(a.bleib, 'ende')) and time.time() - tz < 3600:
+                for f in sorted(glob.glob(os.path.join(a.bleib, '*.js'))):
+                    src = open(f, encoding='utf-8').read(); os.remove(f); tz = time.time(); ev("window.__perr.length = 0; 1")
+                    try: R = skript(src)
+                    except Exception as ex: R = 'FEHLER: ' + str(ex)
+                    with open(f[:-3] + '.tmp', 'w', encoding='utf-8') as h: h.write(R if isinstance(R, str) else json.dumps(R, ensure_ascii=False)); h.write('\nFEHLER_SEITE ' + json.dumps(ev("window.__perr"), ensure_ascii=False)[:3000])
+                    os.replace(f[:-3] + '.tmp', f[:-3] + '.txt')
+                time.sleep(0.15)
         print(json.dumps({'page_errors': ev("window.__perr")}, ensure_ascii=False)[:6000])
     finally:
         try:
