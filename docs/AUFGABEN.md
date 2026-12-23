@@ -26,6 +26,9 @@
 - [x] U6 fünf Übergänge gebaut (m 694, 2224, 2987, 3417, 3591), am Bild geprüft, Tafeln an den Stützen entfernt
 - [x] U7 übrige Tribünen: Einzelpersonen, Sitze blau, zwei Ränge rotbraun, am Bild geprüft (Klipp-Prüfung folgt in U9)
 - [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
+- [ ] U8a Texturen (Nutzer 23.12.2026, Regel wiederholt): `tex.js` für Ungarn, alles Gezeichnete oder Einfarbige an neuen Bauten durch eigene Texturen ersetzen; Asphaltnamen von 14 Strecken korrigiert, laden prüfen
+- [ ] U8b Bremsspuren: jede Anbremszone in Ungarn ansehen (gemeinsamer Baustein, nichts Neues bauen)
+- [ ] U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
 - [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
 - [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
 - [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault

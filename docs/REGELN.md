@@ -1,0 +1,46 @@
+# Alle Regeln auf einen Blick (Stand 23.12.2026) mit Stand Ungarn
+
+Kurzfassung zum Abhaken. Der volle Wortlaut steht in `CLAUDE.md` und gilt bei Widerspruch. Diese Liste wird vor jedem Kritikerlauf für die Strecke komplett durchgegangen.
+Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]` teilweise, `[ ]` noch offen, `–` Arbeitsregel.
+
+## Aussehen
+1. [~] Nur eigene Texturen, nichts gezeichnet, keine Gratis-Texturen; Ausnahmen in `AUSNAHMEN-TEXTUREN.md`. Ungarn: neue Boxen, Haupttribüne und Übergänge noch nicht mit `tex.js` gemessen. Fund 23.12.: 14 Strecken verwiesen beim Asphalt auf gelöschte Gratis-Dateien, umgestellt, Ladeprüfung läuft.
+2. [~] Gummi- und Bremsspuren auf der Ideallinie, kräftig nur in den Anbremszonen; gemeinsamer Baustein. Ungarn: Baustein aktiv, nicht jede Anbremszone angesehen.
+3. [ ] Nichts klippt, flimmert, schwebt oder hat Lücken (`klippd.js`, `klippf.js` und Nahansicht).
+4. [~] Keine Stufen bei Tribünen, Banden, Reifenstapeln, Leitplanken, Zäunen, Mauern, Boxen.
+5. [~] Jedes Bauwerk nach Originalfoto und Luftbild, nichts erfunden.
+6. [~] Bauten sitzen im Gelände, keine Sockelwände, keine erfundenen Wälle.
+7. [~] Hänge laufen natürlich aus (`hangNetz`, `hangFuss`).
+8. [~] Natürliche Landschaft aus Höhendaten, keine Kugelhügel.
+9. [~] Hintergrund nicht kahl, Bewuchs passend zur Region und fast kostenlos. Ungarn: Laubwald auf den fernen Hügeln neu, nahe Hänge offen, Kosten nicht gemessen.
+10. [~] Nur echte Gebäude, Wald und Wiese an echter Lage, keine Zufallshäuser.
+11. [~] Hinter den Banden kein Kies, keine Straßen, Wege oder Parkplätze; Ausnahme echtes Kiesbett und Fahrerlager.
+12. [ ] Licht wie im Foto derselben Tageszeit, selbst leuchten nur echte Lichtquellen.
+13. [x] Proportionen, vor allem Zuschauer zu Sitzen und Geländern; Einzelpersonen statt Fotostreifen.
+14. [x] Nur bauen, was man beim Fahren sieht (`sicht.js` zuerst).
+15. [~] Gemeinsame Bausteine statt Sonderlösungen; jede Korrektur daran gilt für alle Strecken.
+16. – Neue Gestaltung zuerst als Bild zur Abnahme.
+17. – Flüssig auf dem Galaxy S26, nicht deutlich mehr Leistung als vorher.
+
+## Ablauf je Strecke (Prozess vom Red Bull Ring)
+18. – Learnings und Funde lesen, `sicht.js`, Fotos und Luftbild, Punktliste.
+19. – Bauen, jeden Punkt vergrößert neben dem Foto prüfen, erst dann abhaken.
+20. – Selbstprüfliste, Klipp-Prüfung, Ladefehler; erst danach Kritiker.
+21. – Kritiker bekommt nur Fotos und Spielbilder; wiederholen, bis kein A-Fund übrig ist. Funde sofort in die Kritiklisten.
+22. – Bilder aus Spielkameras an den Nutzer, Offenes ehrlich dazu; Abnahme nur durch den Nutzer.
+
+## Arbeitsweise
+23. – Immer Deutsch.
+24. – Durcharbeiten ohne Rückfrage; Halt nur bei 50 % Wochenverbrauch, vor `main`, bei neuer Gestaltung.
+25. – Immer genau ein Bot neben der Hauptsitzung, nur beim Kritikerlauf keiner.
+26. – Eine Strecke nach der anderen fertig machen.
+27. – `AUFGABEN.md` ist die einzige führende Liste; neue Wünsche sofort eintragen.
+28. – `LEARNINGS.md` nach jedem Komprimieren und vor jeder Strecke lesen; neue Fehler sofort eintragen.
+29. – Nach jedem Teilschritt committen und Stand notieren.
+30. – Nichts auf `main` ohne ausdrückliches Go für diese Version. Das ersetzt während des Grafik-Umbaus die ältere Regel, immer direkt auf `main` zu pushen.
+31. – Wochenverbrauch schonen: ab 40 % keine neue Strecke, bei 50 % Schluss.
+32. – ElevenLabs: Texturen ohne Nachfrage, bei knappem Guthaben melden; Töne über 200 Credits vorher fragen, Verbrauch nachmessen.
+33. – OneDrive und Vault ohne Rückfrage nutzen, Vault je fertiger Strecke nachführen.
+34. – Aufräumen: Testprofile, hängende Prozesse, alte Bilder; nur Eigenes löschen.
+35. – Nichts Unfertiges ankündigen oder als fertig melden; messen statt vermuten.
+36. – Repository ist öffentlich: keine persönlichen Angaben, keine Schlüssel.
