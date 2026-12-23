@@ -70,8 +70,8 @@ Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengeb
 - [x] 12 C Terrassen der Boxen menschenleer
 
 # Runde 10 (23.12.): 3 A-Funde
-- [ ] 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
-- [ ] 2 A Asphaltstreifen Kurve 10 innen: Ränder fleckig, verschwimmt mit dem Kies; Luftbild: klar begrenzt, gleichmäßig dunkel, sauberes Ende
+- [x] 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
+- [x] 2 A Asphaltstreifen Kurve 10 innen: Ränder fleckig, verschwimmt mit dem Kies; Luftbild: klar begrenzt, gleichmäßig dunkel, sauberes Ende
 - [ ] 3 A Bäume: verschmierte Klumpen, Stämme rotbraune Pfähle (gemeinsame Etappe)
 - [ ] 4 B kein klarer Schlagschatten von Tribüne und Boxen auf der Geraden (Tageszeit kann abweichen)
 - [ ] 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen)
@@ -80,7 +80,7 @@ Bestanden: Haupttribüne außen, Anzeigeturm, Kontrollgebäude, Kanzel, Boxengeb
 - [ ] 8 B Gras neben der Geraden gleichmäßig, ohne trockene Stellen
 - [ ] 9 B Asphalt zu gleichmäßig
 - [ ] 10 B rosa Schimmer auf der Fahrbahn (spiel_2), vermutlich vom rosa Auto; Ursache prüfen
-- [ ] 11 B Kasten mit Streifen vor dem Kontrollturm; Luftbild: Zeltdach mit Spitzen
+- [x] 11 B Kasten mit Streifen vor dem Kontrollturm; Luftbild: Zeltdach mit Spitzen
 - [ ] 12 B hinter den Tribünen Kurve 10 fehlt Wald (angenommen)
 
 # Runde 9 (23.12.): 2 A-Funde

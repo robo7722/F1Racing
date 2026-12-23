@@ -51,8 +51,8 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 
 ## Barcelona (Runde 10, 23.12.: 3 A)
-- [ ] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
-- [ ] R10 2 A Asphaltstreifen Kurve 10 innen: Ränder fleckig, verschwimmt mit dem Kies; Luftbild: klar begrenzt, gleichmäßig dunkel, sauberes Ende
+- [x] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
+- [x] R10 2 A Asphaltstreifen Kurve 10 innen: Ränder fleckig, verschwimmt mit dem Kies; Luftbild: klar begrenzt, gleichmäßig dunkel, sauberes Ende
 - [ ] R10 3 A Bäume: verschmierte Klumpen, Stämme rotbraune Pfähle (gemeinsame Etappe)
 - [ ] R10 4 B kein klarer Schlagschatten von Tribüne und Boxen auf der Geraden (Tageszeit kann abweichen)
 - [ ] R10 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen)
@@ -61,7 +61,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] R10 8 B Gras neben der Geraden gleichmäßig, ohne trockene Stellen
 - [ ] R10 9 B Asphalt zu gleichmäßig
 - [ ] R10 10 B rosa Schimmer auf der Fahrbahn (spiel_2), vermutlich vom rosa Auto; Ursache prüfen
-- [ ] R10 11 B Kasten mit Streifen vor dem Kontrollturm; Luftbild: Zeltdach mit Spitzen
+- [x] R10 11 B Kasten mit Streifen vor dem Kontrollturm; Luftbild: Zeltdach mit Spitzen
 - [ ] R10 12 B hinter den Tribünen Kurve 10 fehlt Wald (angenommen)
 
 ## Barcelona (Runde 9, 23.12.: 2 A)
