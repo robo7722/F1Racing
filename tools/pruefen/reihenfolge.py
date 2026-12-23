@@ -6,12 +6,18 @@ D={}
 for i in range(a+1,b):
     m=re.match(r'  (?:const|let) (.*)',L[i])
     if m:
-        for n in re.findall(r'(?:^|, )([A-Za-z_$][\w$]*) = ',m.group(1).split('=>')[0][:400]): D.setdefault(n,[]).append(i)
+        # alle Namen der (auch langen) Aufzählung auf Klammertiefe 0
+        q=re.sub(r"/\*.*?\*/|'(?:[^'\\]|\\.)*'",'0',m.group(1)); t=0; st=['']
+        for z in q:
+            t+=(z in '([{')-(z in ')]}')
+            if z==',' and t==0: st.append('')
+            else: st[-1]+=z
+        for n in [k.group(1) for k in (re.match(r'\s*([A-Za-z_$][\w$]*) = ',x) for x in st) if k]: D.setdefault(n,[]).append(i)
 f=0
 for n,w in D.items():
     if len(w)!=1 or len(n)<3: continue
     for i in range(a+1,w[0]):
         l=re.sub(r"/\*.*?\*/|'(?:[^'\\]|\\.)*'|//.*$",'',L[i])
         if re.match(r'  (?:const|let) \w+ = (?:\([^)]*\)|\w+) =>',l) or re.match(r'  function ',l): continue
-        if re.search(r'(?<![\w$.])'+re.escape(n)+r'\s*(?:\.|\(|\[)',l) and not re.search(r'(?:const|let|var|,|\(|\{)\s*'+re.escape(n)+r'\s*(?:=|,|\)|\})',l): print(f'Zeile {i+1}: {n} wird vor Zeile {w[0]+1} benutzt'); f+=1; break
+        if re.search(r'(?<![\w$.])'+re.escape(n)+r'(?:\s*(?:\.|\(|\[)|(?<=\w)\)\s*[;)])',l) and not re.search(r'(?:const|let|var|,|\(|\{)\s*'+re.escape(n)+r'\s*(?:=(?!=)|,|\)\s*=>|\}|\]\s*of)',l): print(f'Zeile {i+1}: {n} wird vor Zeile {w[0]+1} benutzt'); f+=1; break
 print('Funde:',f)
