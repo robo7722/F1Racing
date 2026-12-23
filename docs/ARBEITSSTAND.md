@@ -13,7 +13,7 @@
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
-- [x] (23:10 am Bild geprüft) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
+- [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
 - [~] (Wände blau, dunkle Felder und Türkis gebaut; offen: Schrift Kurve 1, rote Enden, Reifenstapel) U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
 - [ ] U3 Boxengebäude neu (Foto 2025)
 - [ ] U4 Haupttribüne neu (Foto 2025)
