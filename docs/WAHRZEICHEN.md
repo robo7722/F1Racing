@@ -166,6 +166,6 @@ Stand 22.12.2026: neu modelliert, 593 OSM-Bauten plus Wahrzeichen von Hand; Zwei
 - [ ] Podiumsbrücke
 
 ## nos
-- [~] Nürburg – nach Grundriss und Luftbild neu, bewaldeter Burgberg und Dorf fehlen
-- [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, Kritiker steht aus
-- [ ] Hotel
+- [~] Nürburg mit Burgberg, Wald und Ort – nach Laserscan, Karte und Fotos neu; zwei Kritikerrunden nicht bestanden, danach nachgebessert, dritte Runde offen
+- [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, richtiger Standort; dritte Kritikerrunde offen
+- [~] Hotel Breidscheid – am echten Platz neu, kein Vergleichsfoto
