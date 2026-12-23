@@ -30,11 +30,11 @@
 - [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
 
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
-- [ ] N1 `sicht.js` lief in der Cloud vor keiner Strecke: ab Ungarn vor dem Bauen, Ergebnis hier eintragen
+- [x] N1 `sicht.js` für Ungarn gelaufen (23.12.): Boxen, Haupttribüne samt Stirnseiten, Turmstandort und alle fünf Brücken sind beim Fahren zu sehen, Rückseiten nur flach (6 bis 10 Grad): dort schlicht bauen. Ab jetzt vor jeder Strecke
 - [ ] N2 `crowdEinzeln` gibt es nur in Spielberg: seitlich sichtbare Tribünen in Barcelona, Spa, Zandvoort, Monza, Ungarn umstellen (gemeinsam in `buildStand`)
 - [ ] N3 `klippf.js` Zandvoort nachholen
 - [ ] N4 Dreiecke und Zeichenaufrufe des Hintergrundbewuchses je Strecke vorher/nachher messen (Millisekunden in der Cloud wertlos)
-- [ ] N5 nach der Glättung der Bodenstreifen (alle Strecken) alle 25 Strecken laden, Kurven im Gefälle in Spielberg, Spa, Barcelona, Monza ansehen
+- [~] N5 Glättung der Bodenstreifen: Spielberg und Ungarn angesehen, gut; offen: übrige Strecken laden, Spa, Barcelona, Monza ansehen
 - [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
 
