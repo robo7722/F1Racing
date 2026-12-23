@@ -9,17 +9,17 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 **Grenze (Nutzer 23.12.):** „50% des Wochenlimits dürfen wir nutzen“, „plane deine weitere arbeit so ein damit duz es bis 50% schaffst“. Stand 09:50: 13 %, Neustart 30.12. Höchstens EIN Bot.
 
-| Nr. | Schritt | fertig spätestens bei | Stand |
+**Neue Reihenfolge (Nutzer 23.12.2026, 11:28; Woche bei 14 %):** Erst alles außerhalb der Strecken und Spielberg als erste fertige Strecke, dann Bescheid geben, auf ausdrückliches Go Testversion hochladen (Nutzer testet auf dem Handy). Die übrigen Strecken kommen erst danach.
+
+| Nr. | Schritt vor der Testversion | fertig spätestens bei | Stand |
 |---|---|---|---|
-| 1 | Spielberg: bekannte Funde | 16 % | 🔶 |
-| 2 | Gemeinsam: Bäume, Büsche, Zuschauer, Gras, Bodenränder, Asphalt, Garagen (wirkt auf alle Strecken, deshalb vorgezogen) | 23 % | 🔶 |
-| 3 | Gemeinsam: Autos, Fahrer, Reifen, Lenkrad, Cockpit, Hände | 27 % | 🔶 (Kritiker Runde 1 und 2 durchgefallen, A-Funde danach behoben, Runde 3 nicht gelaufen) |
-| 4 | Kritiker Barcelona R11 und Spielberg R7, A-Funde beheben | 30 % | 🔧 |
-| 5 | Spa (R8) und Zandvoort (R3) | 35 % | ⬜ |
-| 6 | Monza und Ungarn, erster Kritiker | 39 % | ⬜ |
-| 7 | Übrige Strecken nur grobe Fehler (Schweben, Löcher, Klippen); Stände A und C übernehmen | 44 % | ⬜ |
-| 8 | Leistung, Version, sw.js, Vault, Vorher/Nachher-Bilder, Freigabefrage | 47 % | ⬜ |
-| – | Reserve; bei 50 % ist Schluss | 50 % | – |
+| 1 | Spielberg: Hügel weich, Straßen/Wege/Kies hinter den Banden weg (gilt für alle Strecken) | 16 % | 🔶 eingebaut, angesehen |
+| 2 | Alle per Code gezeichneten Flächen durch eigene Texturen ersetzen (ElevenLabs, keine Kostenabfrage mehr nötig), bis auf die vereinbarten Ausnahmen | 21 % | 🔧 |
+| 3 | Autos: Spiegelung (auch das eigene Heck in den Spiegeln), Lack-/Reifen-/Glas-Shader, Cockpit, Hände, Fahrer | 26 % | 🔶 |
+| 4 | Leistung: messen, Unsichtbares nicht zeichnen oder löschen, Rendertechnik prüfen | 30 % | ⬜ |
+| 5 | Spielberg: restliche Funde, Kritiker R7, A-Funde beheben | 34 % | 🔧 |
+| 6 | Testversion vorbereiten (Version, sw.js, Prüfung), Nutzer Bescheid geben, auf Go warten | 36 % | ⬜ |
+| danach | Barcelona (R11-Funde), Spa, Zandvoort, Monza, Ungarn, dann die übrigen; Stände A und C übernehmen | 50 % | ⬜ |
 
 **Regeln dazu:** Zahlen sind geplante Obergrenzen, keine Messwerte. Nach jedem Schritt `get_usage` und die Tafel nachführen. Ist ein Budget verbraucht: Rest in KRITIK-OFFEN.md stehen lassen und weiter zum nächsten Schritt. Reicht es nicht, wird Schritt 7 gekürzt, nie Schritt 8. Je Strecke höchstens zwei Kritikerläufe. Der gründliche Umbau der übrigen Strecken (früher Etappe 2) passt nicht hinein; darüber entscheidet der Nutzer nach Schritt 8.
 

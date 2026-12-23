@@ -217,3 +217,9 @@ Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs 
 - [ ] A Suzuka: Sockel an Hangtribünen bis 3,9 m, Medienzentrum steht frei, Tribünenende am Riesenrad in Blöcken, Lücke an der Kreuzungsmauer
 - [ ] A Melbourne: Säulenpappeln am Ufer · [ ] A Interlagos: Boxenmembran zu hoch gewölbt
 - Werkzeug: `tools/gelaende/luftbild_umriss.py` gleicht den Versatz der Luftbilder aus (Shanghai 36 m, Silverstone 16 m, Montréal 12 m)
+
+## Nachtrag 23.12.2026, 11:28
+- [~] Spielberg, Nutzerfund Hügel: weiche Übergänge (`hangBreite`, `hangNetz`), Tribüne Kurve 1 auf dem echten Hang, runder Rücken am Tribünenende; Kritiker fehlt
+- [~] Spielberg 5 A (Weg endet abgeschnitten): alle Straßen und Wege entfernt; Punktreihen auf den Bergen waren genau diese Wege
+- [ ] klipp Spielberg nach dem Umbau neu laufen lassen (Zwischenstand davor: 41 Funde, 37 Flimmern an der neuen Böschung/Kachelgrenzen, 2 Sockel 1,7 m bei (-165,400) und (-400,33))
+- [ ] Hinter den Banden geprüft: je drei Blicke Barcelona, Spa, Monza, Ungarn, Zandvoort ohne sichtbaren Schaden; übrige Strecken noch nicht angesehen
