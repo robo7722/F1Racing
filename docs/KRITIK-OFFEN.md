@@ -1,6 +1,6 @@
 # Kritikerfunde: alle offenen Punkte auf einen Blick
 
-**Regel des Nutzers 23.12.2026:** nur noch Gebäude bearbeiten, die man im Spiel von der Strecke aus sieht. Gebäudefunde zuerst mit `qc/sicht.js` prüfen; nicht sichtbare streichen (Vermerk „nicht sichtbar“).
+**Regel des Nutzers 23.12.2026:** nur noch Stellen bearbeiten, die man im Spiel sehen kann; Rückseiten, die man nie sieht, entfallen. Funde zuerst mit `qc/sicht.js` prüfen; nicht sichtbare streichen (Vermerk „nicht sichtbar“).
 Stand 23.12.2026, 07:35. Einzelheiten und frühere Runden: `docs/KRITIK-<Strecke>.md`. Der Kritiker sieht eine Strecke erst wieder, wenn hier alle ihre Punkte abgehakt sind.
 A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues Bild noch nicht geprüft · [x] im Bild geprüft.
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
@@ -29,6 +29,8 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
+- [ ] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010
+- [x] einzelne Bremsspuren (07:58 angesehen: gut)
 - [ ] Boden ragt in die Sitzreihen der Tribüne bei m 818 (0,6 m; trib.js 23.12. 07:58)
 - [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
 - [~] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge (feine Höhendaten drin)
