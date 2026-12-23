@@ -64,3 +64,14 @@ Bestanden: keine Stufen, nichts schwebt, Licht.
 - [ ] A6 harte Bodenränder; A7 Umfeld graue Fläche, gleichförmige Büsche
 - [~] (Spur gebaut, Anschluss oben fehlt) A8 Boxenausfahrt endet, eigene Spur neben Eau Rouge fehlt
 - [~] (Reifenreihe weg, Randsteine vor 400 m und nach 800 m prüfen) B11 Reifenreihe und Randsteine auf der Geraden gibt es nicht · B12 Punktraster in Kronen · B10 weiße Würfel
+
+# Runde 5 (23.12. 01:48): durchgefallen, 7 A-Funde
+Bestanden: Höhenstufen (Tribünen, Banden, Reifenstapel, Zäune), Zuschauer, Himmel. Randsteine auf der Geraden (Fund 8) sind nach den Prüfbildern schon entfernt.
+- [ ] A1 Boxenausfahrt endet quer in der Wiese, Grasflecken auf dem Asphalt (muss neben der Strecke den Hang hinauflaufen)
+- [ ] A2 Zaun/Leitplanke gehört rechts neben die Boxenausfahrt, Rasen zwischen Strecke und Ausfahrt offen, keine Büsche darauf
+- [ ] A3 olivbraune glatte Fläche unter den überdachten Tribünen: Fels-/Erdböschung, Unterbau, Werbewände
+- [ ] A4 kleine Tribüne rechts am Raidillon: durchgehend weißes Zeltdach genau über blauem Sitzblock auf Gerüst
+- [ ] A5 alte Boxen, Turm und Rückseite Boxengebäude zu schwarz: Geschossbänder, Verglasung, weiße Dachfelder
+- [ ] A6 Fahrerlager: mehrere Ebenen, Baumgürtel, Fachwerkhaus, Ziegelbau
+- [ ] A7 ausgefranste Asphaltränder, wolkenförmige Asphaltflecken in der Wiese
+- [ ] B8 Boxenmauer statt Zaun mit grauem Streifen · B9 Bemalung geschwungen und spitz zulaufend · B10 Waldhügel gestaffelt, Gras weniger grell
