@@ -743,3 +743,14 @@ Zuerst in Spielberg umgesetzt (Testversion), danach mit den Erkenntnissen aus de
 - Graue Flächen der Bodenkarte liegen auf dem Rasennetz: `groundVar` schaltet dort das Grasrelief ab (`gDeck`), sonst sehen sie aus wie grober Schotter.
 - Grasbüschel (`grassTufts`) stehen auch auf offenen Wiesen ohne Bande (nur Strecken mit Bodenkarte `FLA.wiese`) und immer genau auf dem Bodennetz (`wiesenH`).
 - Körnung immer aus Fahrersicht prüfen: Steinchen und Halme dürfen nicht größer wirken als auf Fotos (`KLEIN` in `tools/textur/boden_eigen.py`).
+
+## Selbstprüfung vor jedem Kritikerlauf (Nutzer 23.12.2026: „von Anfang an besser machen, damit weniger durchfällt“)
+Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild aus Fahrersicht UND am vergrößerten Ausschnitt, neben dem Originalfoto.
+1. Boden: Körnung von Asphalt, Randbelag, Kies, Gras so fein wie im Foto; keine dunklen Flecken oder Fetzen; Büschel vorhanden.
+2. Streifen und Randsteine: keine Knicke, Sprünge oder offenen Enden (Anfang und Ende jedes Streifens ansehen).
+3. Reifen- und Bremsspuren nur auf der Ideallinie.
+4. Bäume nah: keine hellen Säume, keine Riesenzweige; Hintergrund bewachsen, nichts schwebt.
+5. Tribünen und Boxen: Stirnseiten, Sockel, Unterseiten; keine einfarbigen Blöcke, nichts fast schwarz.
+6. Schatten: keine Treppen oder Klötze auf der Fahrbahn.
+7. Zuschauer: Größe zu Sitzen und Geländern, untere Reihen besetzt.
+8. Klipp-Prüfung und Ladefehler: null offene sichtbare Funde.
