@@ -48,3 +48,13 @@ Bestanden: Proportionen, Lenkrad, Handschuhe, Helme, Spiegel in der TV-Ansicht, 
 - [~] 10 B (bewusst zurückhaltend, Nutzer: Lack stach zu sehr heraus) Lack fast ohne Glanzkanten und Spiegelung (Foto)
 - [ ] 11 C Schriftzug auf der Nase im Cockpit zerrissen
 - [ ] 12 C Felgen Ferrari fast schwarz (kann am Baujahr liegen)
+
+## Runde 23.12.2026, neue Bilder: durchgefallen (3 A, 7 B, 2 C)
+Ohne Fund: Grundfarben, Seitenlogos, Reifen, McLaren-Felgen, Proportionen, Halo-Form, Lenkrad, Lichtrichtung, kein Durchdringen.
+- [ ] 1 A Frontflügel wirkt wie lose Platten, untere Platte außen gezackt
+- [ ] 2 A Heckträger mit Rücklicht klobig und zu tief (Verfolgerkamera)
+- [ ] 3 A McLaren: Farbgrenzen Orange/Schwarz an Nase und Cockpitrand ausgefranst
+- [ ] 4 B Ferrari-Halo schwarz statt rot (evtl. Modelljahr) · [ ] 5 B Schatten: Umriss unklar, Kontakt am Vorderrad schwach
+- [ ] 6 B Rücklichtschein neben dem Lichtkasten · [ ] 7 B Heckteile und Cockpitboden saufen ab
+- [ ] 8 B Spiegelstreben im Cockpit enden in Klötzen, Ferrari-Farbgrenze ausgefranst · [ ] 9 B Helm glatt, Lichtflecken facettiert
+- [ ] 10 B Ferrari-Felgen flach · [ ] 11 C Nasenlogo aus Fahrersicht lesbar, ambipar doppelt · [ ] 12 C Ärmel wulstig
