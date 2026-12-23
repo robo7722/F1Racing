@@ -144,3 +144,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - 23.12. 13:30: Spielberg R7 durchgefallen (4 A), alle vier überarbeitet, Kritiker R8 läuft (Mappe krit_rbr8). Danach Testversion vorbereiten und auf Go des Nutzers warten. Woche 15 %.
 
 - 23.12. 14:00: R8-Funde (Mittelbau, Fichten, Tribünenende Kurve 1) überarbeitet; Frontflügelzacken waren nur die Testauflösung; Version 3.10 in index.html und sw.js. Erststart Spielberg lädt 65 MB. Nächster Schritt: Testversion hochladen, erst nach ausdrücklichem Go des Nutzers.
+
+- 23.12.: Nutzer: Testversion erst, wenn ALLE Kriterien erfüllt sind. Offen: eigene statt Gratis-Texturen (acg_*, Poly Haven), Reifenmarkierung, Hände, Nasen-Schriftzug, Spielberg B/C, Kritiker Autos und Spielberg, Leistung nachmessen, Kart-Aufkleber ansehen. Alle übrigen 26 Strecken einmal geladen (Ergebnis Scratchpad/alle.txt).
