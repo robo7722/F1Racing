@@ -12,6 +12,7 @@
 | Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
 | Bot (Branch `grafik-funde`) | mittlere Funde Monza, dann Zandvoort, dann Spa | läuft seit 23.12. 22:20 UTC |
 | danach Kritiker | Ungarn Runde 1 | wartet |
+| danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
 | danach Bot | `wahrzeichen-C` übernehmen (Silverstone, Shanghai, Montreal, Suzuka, Melbourne, Interlagos) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
@@ -19,8 +20,8 @@
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
 - [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
 - [~] (Wände blau, dunkle Felder und Türkis gebaut; offen: Schrift Kurve 1, rote Enden, Reifenstapel) U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
-- [ ] U3 Boxengebäude neu (Foto 2025)
-- [ ] U4 Haupttribüne neu (Foto 2025)
+- [x] U3 Boxengebäude neu (Foto 2025): Schrift, Balkone am roten Feld, Tore, Kommandostände, Stirnwände am Bild geprüft
+- [~] (gebaut; offen: Zuschauer zu orange, Dachuntersicht zu schwarz, Werbetafel steckt in den Sitzen) U4 Haupttribüne neu (Foto 2025)
 - [ ] U5 alter runder Turm: am Luftbild prüfen, sonst weg
 - [ ] U6 fünf Brücken über die Strecke
 - [ ] U7 übrige Tribünen: Sockel, Sitzfarben (blau, einzelne rotbraun), Hang
@@ -39,11 +40,13 @@
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
 
 ## Je Strecke immer derselbe Ablauf
+Maßstab ist Spielberg (Nutzer 23.12.2026: „alle Strecken nach den Kriterien, Spielberg habe ich dir abgenommen“). Strecke für Strecke fertig machen, nicht erst alle umbauen. Fertig ist eine Strecke erst mit der Abnahme des Nutzers; weiterarbeiten darf ich in der Zwischenzeit.
 1. Funde und Learnings zur Strecke lesen (`grep -i`), 2. `sicht.js`: was sieht man beim Fahren, 3. Fotos und Luftbild, 4. Punktliste hier anlegen, 5. bauen, jeden Punkt am Bild prüfen, 6. Selbstprüfliste, `klippf.js`, `klippd.js`, Ladefehler, 7. einmal Kritiker, A-Funde beheben, 8. Bilder an den Nutzer, Listen und Vault nachführen.
 
 ## Reihenfolge der Strecken
-- [~] Spielberg, Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben, danach nicht erneut geprüft
+- [x] Spielberg: vom Nutzer abgenommen (3.10 am Handy, 23.12.2026) und Maßstab für alle anderen
 - [ ] Ungarn (läuft)
+- [~] Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Selbstprüfliste, Kritiker, Bilder an den Nutzer, Abnahme
 - [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
