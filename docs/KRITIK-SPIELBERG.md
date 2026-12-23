@@ -81,7 +81,7 @@ Bestanden: Fahrbahn, Randsteine, Auslauf Kurve 1, Zäune/Banner/Reifenreihen, Da
 - [~] 2 A Fichten nah: regelmäßige Etagen, knubbelige Spitzen, gleiche Silhouetten; Foto: Mischwald, verschiedene Höhen und Grüntöne
 - [~] 3 A Kuppe mit Fichtengruppe am Tribünenende Kurve 1; Luftbild: Wiese, Reihe rundlicher Laubbäume
 - [~] 4 B Wiesenhänge ohne Struktur (Mähstreifen, Farbwechsel) · 5 B Zuschauer nah flach, ohne Beine · 6 B Zuschauer fern Farbrauschen
-- [x] 7 B Tribüne innen blauer Block, 8 B Dachunterseiten, 9 B Zweigkarten (23.12. 15:20) · offen: 8 B Balkone leer, Schmalseite kahl
-- [x] 10 B Randasphalt, 11 C Knick grüner Streifen (23.12. 15:20) · offen: 12 C Bandenende an der Boxenmauer
+- [x] 7 B Tribüne innen blauer Block, 8 B Dachunterseiten, 9 B Zweigkarten (23.12. 15:20), Balkone mit Gästen (15:45)
+- [x] 10 B Randasphalt, 11 C Knick grüner Streifen (23.12. 15:20), 12 C Betonfuß der Startbrücke hinter die Bande (15:45)
 - Nachtrag: 1 glatte Paneele mit Fugen, Lamellenband, verglaste Geschosse über den Rängen · 2 Spitze sauber, Krone dichter, weniger Hell-Dunkel, 24 % Laub im Wald hinter der Hangtribüne · 3 Stirnseite flacher, Reihen rundlicher Laubbäume statt Fichten. Selbst angesehen (auch Spa, Barcelona), vom Kritiker noch nicht erneut geprüft.
 - klipp 6 Funde, Leistung unverändert (9,3 / 11,9 ms).
