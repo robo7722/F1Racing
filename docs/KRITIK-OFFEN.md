@@ -25,18 +25,18 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B Auto: Kanten an Frontflügel und Nase gezackt, Radabdeckung nur Ringe
 - [~] B Auto: Karbonmuster am Heck feiner
 
-## Spa (Runde 7: 7 A)
-- [ ] (Blatt 08:02, m 680) brauner Erdkeil ragt am rechten Ende der überdachten Tribüne frei heraus; braunes Band unter dem blauen Geschoss glatt und kahl
-- [ ] (08:02, m 620) Balkone der alten Boxen steigen in deutlichen Stufen: am Foto prüfen, ob echt
-- [ ] (08:02, m 680) Graskante zum Asphalt gezackt, graue Fläche neben der Tribüne ohne Struktur
-- [ ] 1 A Platz rechts zu groß und leer; langer Bau mit weißem Dach fehlt (x 70–130, z −1040…−1120)
+## Spa (Runde 7: 7 A; [~] = 23.12. umgebaut und selbst angesehen, Kritiker Runde 8 entscheidet)
+- [~] (Blatt 08:02, m 680) brauner Erdkeil ragt am rechten Ende der überdachten Tribüne frei heraus; braunes Band unter dem blauen Geschoss glatt und kahl
+- [~] (08:02, m 620) Balkone der alten Boxen steigen in deutlichen Stufen: am Foto prüfen, ob echt
+- [~] (08:02, m 680) Graskante zum Asphalt gezackt, graue Fläche neben der Tribüne ohne Struktur
+- [~] 1 A Platz rechts zu groß und leer; langer Bau mit weißem Dach fehlt (x 70–130, z −1040…−1120)
 - [~] 2 A Erdkeile unter den Tribünen: jetzt Fels mit Bewuchs
-- [ ] 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
-- [ ] 7 A dicke Reifenstapel am Raidillon (rot-gelb, rechts dahinter)
-- [ ] 8 B Waldrücken geschlossen, gestaffelt
-- [ ] 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
-- [ ] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
-- [ ] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
+- [~] 3 A Fahrerlager: Ebenen, Baumgürtel, dichte Reihen
+- [~] 7 A dicke Reifenstapel am Raidillon (rot-gelb, rechts dahinter)
+- [~] 8 B Waldrücken geschlossen, gestaffelt
+- [~] 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
+- [~] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
+- [~] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 
 ## Autos, Reifen, Fahrer (Runde 2: 3 A, danach behoben, nicht erneut geprüft; offen: Spiegel ohne eigenes Heck)
 - [ ] Alle 12 Funde stehen einzeln in `docs/KRITIK-Autos.md`

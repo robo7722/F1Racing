@@ -2,6 +2,13 @@
 
 **Nach einem Komprimieren zuerst lesen:** `UEBERSICHT.md` (Status je Strecke und Thema), diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
+## Stand Cloud-Sitzung (23.12.2026, Branch `grafik-modelle`, nichts auf `main`)
+- **Barcelona:** fertig umgebaut, Kritiker R12 durchgefallen, A-Funde behoben, nicht erneut geprüft.
+- **Spa:** alle Funde bis Runde 7 umgebaut (Fahrerlager, langer weißer Bau, Schieferhang unter dem offenen Rang, Betonsockel, Boxenausfahrt mit Wiese, Lacklinien glatt, grünes Band direkt vor der Tribüne). Klipp-Prüfung: 35 Meldungen, an den Stellen aus Fahrersicht bisher nichts sichtbar. Kritiker läuft.
+- **Zandvoort:** vom Bot umgebaut und übernommen (Höhen aus Laserscan, Fahrbahn 2,65 bis 11,2 m, höchstens 7,2 % Steigung: Fahrgefühl kann sich leicht ändern). 14 Klipp-Meldungen, meist Gerüsttribünen. Kritiker läuft.
+- **Shader-Prüfung:** alle 25 Strecken am Endstand Barcelona ohne Fehler. Nach Spa/Zandvoort noch zu wiederholen (ZWALL-Sockel, `lam`, Bäume, `buildStand`, Zuschauer, Boxengebäude geändert).
+- **Danach:** Monza und Ungarn, dann die übrigen; Branches wahrzeichen-A und -C übernehmen. Wochenverbrauch beim Nutzer erfragen (zuletzt 22 %, 23.12. 19:03 UTC), ab etwa 40 % keine neue Strecke, bei 50 % Halt.
+
 ## Gerade in Arbeit (22.12.2026, abends)
 - Landschaft natürlich machen mit echtem Relief (`relief.json`, `fernRelief()`, `nahDem()`, `nahPassend()` gleicht das Raster großräumig an die Fahrbahn an). Angesehen und gut: rbr, bcn, bra, hun, zan, monza, sil, mad, suz, mex. Offen: Spa (Streckenprofil weicht stellenweise 34,7 m vom Höhenmodell ab, Messung `profvgl.js`), Austin mit neuem Boden ansehen, Montreal ansehen; Baku, Las Vegas, Melbourne ohne Kartendatei.
 - Trockenes Gras in Weltkoordinaten statt eingebrannter Flecken (`TH.dryGrass` = Anteil 0–1), kein Karomuster mehr.
