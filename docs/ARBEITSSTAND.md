@@ -103,3 +103,6 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Spielberg Gras nach Kurve 1, Zandvoort Dünen und Gebüsch, Abu Dhabi Himmel/Strahler/Horizont angesehen: gut.
 - Offen Spa: Asphaltinseln rechts der Geraden (Abfrage schicht.js läuft), Boxengebäude hinten, Fahrerlager-Ebenen, Waldhügel, Boxenmauer, Reifenstapel hinter dem Raidillon.
 - 02:38: Spa Anschluss der Ränge bündig, Randsteinfelder und Giebeldach angesehen: gut. Abu Dhabi angesehen (Streifen, Strahler): gut, Kritiker Runde 1 läuft. Las Vegas Runde 4 durchgefallen, Bot E arbeitet an docs/KRITIK-VEGAS-4.md.
+- 03:00: angesehen und gut: Spielberg (Fichten, Fernwald, Wege, Gras nach Kurve 1), Spa (Ränge bündig, Platz, Leitplanke, Randsteine), Zandvoort (Gerüsttribünen, weiche Gummispur, Startbrücke), Barcelona (Glasband, Boxengasse), Autos in Monza (Lack, Reifen), Rennhandschuhe.
+- Gebaut, noch ansehen: Zandvoort Kies nur außen, Spa rote Farbfelder, Barcelona Gras. Kritiker: Zandvoort Runde 1, Spielberg Runde 5, Abu Dhabi Runde 1, Las Vegas Runde 4, Spa Runde 6, Barcelona Runde 3 – alle noch mit A-Funden (docs/KRITIK-*.md).
+- Abschlussprüfungen gestartet: Schwebeprüfung suz sil mel mtl, Bandenstufen chn mia bhr jed qat.
