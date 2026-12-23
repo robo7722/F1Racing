@@ -2727,7 +2727,7 @@ const FinishShader = {
       vec2 h = hash22(id), c = hash22(id + 7.3);
       float life = fract(t * (0.045 + 0.1 * h.y) + h.y * 17.0), r = 0.1 + 0.15 * h.y, st = 1.0 + wind * 2.4;
       vec2 d = vec2((f.x - c.x * 0.5 + 0.1) * 2.5, f.y - (c.y - 0.5) * 0.44); d.y -= 0.12 * min(d.x, 0.0);   // Abstand zum Tropfenkopf in Zellenhöhen, x zeigt nach außen
-      float bx = d.x < 0.0 ? d.x / st : d.x, tf = clamp(-bx / r, 0.0, 1.0), ry = 1.0 - wind * 0.78 * tf;   // hinter dem Kopf (zur Visiermitte) langgezogen, läuft spitz zu
+      float bx = d.x < 0.0 ? d.x / st : d.x, tf = clamp(-bx / r, 0.0, 1.0), ry = 1.0 - wind * 0.7 * tf * tf;   // hinter dem Kopf (zur Visiermitte) langgezogen, läuft spitz zu
       vec2 e = vec2(bx, d.y / ry) / r; e += 0.13 * vec2(sin(e.y * 2.7 + h.x * 40.0), sin(e.x * 2.7 + h.y * 40.0));   // Umriss leicht unregelmäßig statt kreisrund
       float q = length(e), on = smoothstep(1.0 - amt, 1.06 - amt, h.x) * smoothstep(0.0, 0.05, life) * (1.0 - smoothstep(0.8, 1.0, life)) * smoothstep(0.012, 0.05, u) * (1.0 - 0.45 * wind * tf);
       float m = (1.0 - smoothstep(0.8, 1.0, q)) * on;
@@ -3078,7 +3078,7 @@ const float WX_H[8] = float[8](0.22, 0.5, 0.9, 1.5, 2.8, 6.0, 13.0, 30.0);
 float wxLin(float d) { float z = (d - uWxNF.z) / (1.0 - uWxNF.z) * 2.0 - 1.0; return 2.0 * uWxNF.x * uWxNF.y / (uWxNF.y + uWxNF.x - z * (uWxNF.y - uWxNF.x)); }
 vec3 wxSSR(vec3 P, vec3 R, vec3 sky) {
   if (uWxNF.w < 0.5) return sky;
-  float jit = 1.0 + ( wxIGN(gl_FragCoord.xy) - 0.5 ) * 0.36 * ( 1.0 - smoothstep( 10.0, 30.0, distance( cameraPosition, P ) ) ), conf = 1.0, ry = max(R.y, 0.012), t0 = 0.0, d0 = 0.25, z0 = 0.0, ok = 0.0; vec2 uvH = vec2(0.5);
+  float jit = 1.0, conf = 1.0, ry = max(R.y, 0.012), t0 = 0.0, d0 = 0.25, z0 = 0.0, ok = 0.0; vec2 uvH = vec2(0.5);
   for (int i = 0; i < WX_STEPS; i++) {
     float t = min(WX_H[i] * jit / ry, 1500.0);
     vec4 c = uWxPVP * vec4(P + R * t, 1.0); if (c.w < 0.5) break;
@@ -3086,8 +3086,9 @@ vec3 wxSSR(vec3 P, vec3 R, vec3 sky) {
     float dw = textureLod(tWxPrevD, uv, 0.0).r; if (dw < uWxNF.z) { ok = -1.0; break; }   // eigenes Auto in Helm-/TV-Kamera: liegt im vorderen Tiefenbereich und wird nicht gespiegelt
     float d = wxLin(dw) - c.w;
     if (d < 0.0) { if (-d < (t - t0) * 1.3 + 1.0 + c.w * 0.02) { float th = mix(t0, t, clamp(d0 / (d0 - d), 0.0, 1.0)); vec4 ch = uWxPVP * vec4(P + R * th, 1.0); uvH = ch.xy / ch.w * 0.5 + 0.5; ok = 1.0;
+      { float a = t0, b = t; for (int k = 0; k < 3; k++) { float dk = wxLin( textureLod( tWxPrevD, uvH, 0.0 ).r ) - ch.w; if (dk < 0.0) b = th; else a = th; th = 0.5 * (a + b); ch = uWxPVP * vec4(P + R * th, 1.0); uvH = ch.xy / ch.w * 0.5 + 0.5; } }   // Treffer dreimal nachgemessen: keine Lücken in gespiegelten Planken
       float lim = ( t - t0 ) * 1.3 + 1.0 + c.w * 0.02, dq = abs( wxLin( textureLod( tWxPrevD, uvH, 0.0 ).r ) - ch.w );   // liegt an der eingemessenen Stelle wirklich eine Fläche? Sonst streuten einzelne dunkle Punkte in helle Pfützen (Kurve 1, Spielberg)
-      conf = ( 1.0 - smoothstep( 0.5, 1.0, - d / lim ) ) * ( 1.0 - smoothstep( 0.25, 0.7, dq / lim ) ); break; } }   // sonst: hinter etwas Dünnem vorbei, weiter
+      conf = 1.0 - smoothstep( 0.25, 0.7, dq / lim ); break; } }   // sonst: hinter etwas Dünnem vorbei, weiter
     else { d0 = d; t0 = t; z0 = c.w; }
   }
   if (ok == 0.0) {   // nichts getroffen: Blick in die Ferne (Himmel, Flutlichter, Kulisse)
@@ -3121,8 +3122,9 @@ function wetMat(m, kind) {
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       #ifdef WX_WET
       normal = normalize( mix( normal, nonPerturbedNormal, max( max( wxPud, wxFilm * 0.72 ), smoothstep( 12.0, 35.0, wxDist )${kind === 'deck' ? ' * gNass' : ''} ) ) );   /* Wasser füllt das Relief */
-      if ( wxPud > 0.02 && wxDist < 26.0 && uWxB.y > 0.0 ) { vec2 wrg = ( wxRing( vBkW.xz * 4.3, uWxA.z * 1.5 ) + wxRing( vBkW.xz * 6.7 + 5.7, uWxA.z * 1.7 + 0.4 ) * 0.8 ) * 0.6;
-        normal = normalize( normal + ( viewMatrix * vec4( wrg.x, 0.0, wrg.y, 0.0 ) ).xyz * ( uWxB.y * wxPud * ( 1.0 - smoothstep( 6.0, 26.0, wxDist ) ) ) ); }
+      vec2 wxFp = fwidth( vBkW.xz ); float wxRf = 1.0 - smoothstep( 0.018, 0.05, max( wxFp.x, wxFp.y ) );   /* Ringe nur, solange sie größer als ein Bildpunkt sind, sonst funkeln sie */
+      if ( wxPud > 0.02 && wxDist < 26.0 && wxRf > 0.0 && uWxB.y > 0.0 ) { vec2 wrg = ( wxRing( vBkW.xz * 4.3, uWxA.z * 1.5 ) + wxRing( vBkW.xz * 6.7 + 5.7, uWxA.z * 1.7 + 0.4 ) * 0.8 ) * 0.6;
+        normal = normalize( normal + ( viewMatrix * vec4( wrg.x, 0.0, wrg.y, 0.0 ) ).xyz * ( uWxB.y * wxPud * ( 1.0 - smoothstep( 6.0, 26.0, wxDist ) ) * wxRf ) ); }
       #endif`)
     .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
       #ifdef WX_WET
