@@ -2613,7 +2613,7 @@ function asphGrau(m, farbe) {   /* Auslauf-Asphalt neutral (greift in lam() nur,
       diffuseColor.rgb = vec3( 0.905, 0.825, 0.705 ) * ( ${farbe ? '1.2 *' : '0.085 + 0.85 *'} dot( diffuseColor.rgb, vec3( 0.3333 ) ) );`); };
   m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|aGrau2' + (farbe ? 1 : 0); }; return m; }
 function groundVar(m, k = 1, tr = 0, fl = null) {   /* tr: Anteil trockener, strohiger Stellen (15–90 m groß, in Weltkoordinaten – in die Kachel gebrannt ergab es ein Karomuster) */
-  const prev = m.onBeforeCompile, pk = m.customProgramCacheKey;
+  const prev = m.onBeforeCompile, pk = m.customProgramCacheKey; if (fl) m.userData.deck = true;   /* enthält Asphalt der Bodenkarte: wird im Regen dort nass */
   m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
     if (fl) { sh.uniforms.uFm = { value: fl.maske }; sh.uniforms.uFs = { value: TEX.sand }; sh.uniforms.uFa = { value: TEX.runoff }; sh.uniforms.uFw = { value: fl.wueste ? TEX.grassP : TEX.wald || TEX.grassP }; sh.uniforms.uFl = { value: new THREE.Vector4(fl.x0, fl.z0, fl.b, fl.h) }; }
     sh.vertexShader = `varying vec2 vGW;
@@ -2623,23 +2623,23 @@ function groundVar(m, k = 1, tr = 0, fl = null) {   /* tr: Anteil trockener, str
         gwp = instanceMatrix * gwp;
       #endif
       vGW = ( modelMatrix * gwp ).xz; }`);
-    sh.fragmentShader = `${fl ? 'uniform sampler2D uFm, uFs, uFa, uFw; uniform vec4 uFl; ' : ''}float gDeck = 0.0; varying vec2 vGW;
+    sh.fragmentShader = `${fl ? 'uniform sampler2D uFm, uFs, uFa, uFw; uniform vec4 uFl; ' : ''}float gDeck = 0.0, gNass = 0.0; varying vec2 vGW;
       float gvh( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
       float gvn( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( gvh( i ), gvh( i + vec2( 1.0, 0.0 ) ), f.x ), mix( gvh( i + vec2( 0.0, 1.0 ) ), gvh( i + vec2( 1.0, 1.0 ) ), f.x ), f.y ); }
       ` + sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       normal = normalize( mix( normal, normalize( vNormal ) * ( dot( normal, vNormal ) < 0.0 ? -1.0 : 1.0 ), gDeck * 0.92 ) );   /* Asphalt und Kies der Bodenkarte liegen auf dem Rasennetz: dort kein Grasrelief (sah aus wie grober Schotter) */
       if ( dot( normal, ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) < 0.0 ) normal = -normal;   /* Boden wird immer von oben beleuchtet: verkehrt herum gewickelte Dreiecke waren schwarz */`).replace('#include <map_fragment>', `#include <map_fragment>
-      { float gA = 0.0, gv = gvn( vGW * 0.036 ) * 0.6 + gvn( vGW * 0.143 + 17.0 ) * 0.4;${(tr || fl) && !(fl && (fl.wueste || fl.duene)) ? ` diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ), diffuseColor.rgb, 0.70 ) * vec3( 0.92, 0.99, 1.04 );` : ''}${tr ? ` { float gt = smoothstep( ${(0.72 - tr * 0.7).toFixed(2)}, ${(1.02 - tr * 0.7).toFixed(2)}, gvn( vGW * 0.011 + 3.0 ) * 0.5 + gvn( vGW * 0.047 + 9.0 ) * 0.3 + gvn( vGW * 0.31 ) * 0.2 ), gl = dot( diffuseColor.rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, gl * vec3( 1.42, 1.22, 0.80 ), gt * 0.85 ); }` : ''}${fl ? ` { vec2 fu = ( vGW - uFl.xy ) / uFl.zw; if ( fu.x > 0.0 && fu.x < 1.0 && fu.y > 0.0 && fu.y < 1.0 ) { ${fl.duene ? `vec3 fm = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rgb; float fr = gvn( vGW * 0.21 ) * 0.5 + gvn( vGW * 0.9 ) * 0.3 + gvn( vGW * 0.05 ) * 0.2, sa = smoothstep( 0.42, 0.62, fm.r * 0.75 + fr * 0.5 - fm.g * 0.35 + smoothstep( 0.62, 0.8, gvn( vGW * 0.035 + 31.0 ) ) * 0.3 ), bu = smoothstep( 0.3, 0.7, fm.g * 0.8 + fr * 0.35 - 0.1 ) * ( 1.0 - sa ); float dl = dot( diffuseColor.rgb, vec3( 0.3333 ) ), sl = dot( texture2D( uFs, vGW / 5.0 ).rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, dl * vec3( 1.72, 1.52, 1.10 ), 0.86 ); diffuseColor.rgb = mix( diffuseColor.rgb, dl * vec3( 0.98, 0.98, 0.68 ), bu * 0.8 ); diffuseColor.rgb = mix( diffuseColor.rgb, sl * vec3( 1.70, 1.53, 1.22 ), sa * 0.94 ); float fb2 = smoothstep( 0.42, 0.58, fm.b ), fa2 = dot( texture2D( uFa, vGW / 6.5 ).rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 1.0, 0.99, 0.97 ) * ( 0.12 + fa2 * 0.95 ), fb2 * 0.97 );` : fl.wueste ? `vec3 fk = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rgb; float fdw = length( fwidth( vGW ) ), fz = ( gvn( vGW * 0.77 + 5.0 ) - 0.5 ) * ( 1.0 - smoothstep( 0.5, 1.5, fdw ) );
+      { float gA = 0.0, gv = gvn( vGW * 0.036 ) * 0.6 + gvn( vGW * 0.143 + 17.0 ) * 0.4;${(tr || fl) && !(fl && (fl.wueste || fl.duene)) ? ` diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ), diffuseColor.rgb, 0.70 ) * vec3( 0.92, 0.99, 1.04 );` : ''}${tr ? ` { float gt = smoothstep( ${(0.72 - tr * 0.7).toFixed(2)}, ${(1.02 - tr * 0.7).toFixed(2)}, gvn( vGW * 0.011 + 3.0 ) * 0.5 + gvn( vGW * 0.047 + 9.0 ) * 0.3 + gvn( vGW * 0.31 ) * 0.2 ), gl = dot( diffuseColor.rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, gl * vec3( 1.42, 1.22, 0.80 ), gt * 0.85 ); }` : ''}${fl ? ` { vec2 fu = ( vGW - uFl.xy ) / uFl.zw; if ( fu.x > 0.0 && fu.x < 1.0 && fu.y > 0.0 && fu.y < 1.0 ) { ${fl.duene ? `vec3 fm = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rgb; float fr = gvn( vGW * 0.21 ) * 0.5 + gvn( vGW * 0.9 ) * 0.3 + gvn( vGW * 0.05 ) * 0.2, sa = smoothstep( 0.42, 0.62, fm.r * 0.75 + fr * 0.5 - fm.g * 0.35 + smoothstep( 0.62, 0.8, gvn( vGW * 0.035 + 31.0 ) ) * 0.3 ), bu = smoothstep( 0.3, 0.7, fm.g * 0.8 + fr * 0.35 - 0.1 ) * ( 1.0 - sa ); float dl = dot( diffuseColor.rgb, vec3( 0.3333 ) ), sl = dot( texture2D( uFs, vGW / 5.0 ).rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, dl * vec3( 1.72, 1.52, 1.10 ), 0.86 ); diffuseColor.rgb = mix( diffuseColor.rgb, dl * vec3( 0.98, 0.98, 0.68 ), bu * 0.8 ); diffuseColor.rgb = mix( diffuseColor.rgb, sl * vec3( 1.70, 1.53, 1.22 ), sa * 0.94 ); float fb2 = smoothstep( 0.42, 0.58, fm.b ), fa2 = dot( texture2D( uFa, vGW / 6.5 ).rgb, vec3( 0.3333 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 1.0, 0.99, 0.97 ) * ( 0.12 + fa2 * 0.95 ), fb2 * 0.97 ); gNass = fb2;` : fl.wueste ? `vec3 fk = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rgb; float fdw = length( fwidth( vGW ) ), fz = ( gvn( vGW * 0.77 + 5.0 ) - 0.5 ) * ( 1.0 - smoothstep( 0.5, 1.5, fdw ) );
         /* Golfstrecken: Grundboden Sand, bewässerter Rasen, Asphalt und Pflaster nach Karte und Luftbild; die Tönung der Strecke (Nacht) gilt für alle drei */
         float fb = smoothstep( 0.46, 0.53, fk.b - fz * 0.05 ), fg = smoothstep( 0.40, 0.56, fk.g * 1.16 - fz * 0.16 ) * ( 1.0 - fb ), tl = dot( diffuse, vec3( 0.3333 ) );
         vec3 ra = mix( texture2D( uFw, vGW / 5.0 ).rgb, texture2D( uFw, vGW.yx / 14.3 + 0.31 ).rgb, 0.45 ) * tl * vec3( 0.50, 0.66, 0.44 ) * ( 0.88 + 0.24 * gvn( vGW * 0.05 ) );
         float fa = dot( texture2D( uFa, vGW / 6.5 ).rgb, vec3( 0.3333 ) ); vec3 fac = mix( diffuse, vec3( tl ), 0.75 ) * vec3( 1.16, 1.13, 1.08 ) * ( 0.105 + fa * 0.95 ) * ( 0.86 + 0.28 * gvn( vGW * 0.045 + 5.0 ) );
         { vec2 pq = vec2( vGW.x * 0.94 + vGW.y * 0.34, vGW.y * 0.94 - vGW.x * 0.34 ) / vec2( 5.6, 31.0 ), pi2 = floor( pq ), pf2 = abs( fract( pq ) - 0.5 ); float kl = 1.0 - smoothstep( 0.25, 1.2, fdw ); fac *= 0.97 + 0.06 * gvh( pi2 ); fac *= 1.0 - 0.11 * kl * smoothstep( 0.488, 0.496, pf2.x ) * step( 0.25, gvh( pi2 + 3.7 ) ); }
         { /* Sand: zweiter Maßstab gegen sichtbare Kacheln, etwas entsättigt */ vec3 s2 = texture2D( uFs, mat2( 0.8, 0.6, -0.6, 0.8 ) * vGW / 41.0 ).rgb * diffuse; vec3 sm = mix( diffuseColor.rgb, s2, 0.5 ); diffuseColor.rgb = mix( sm, dot( sm, vec3( 0.3333 ) ) * vec3( 1.12, 1.01, 0.85 ), 0.6 ); }
-        diffuseColor.rgb = mix( mix( diffuseColor.rgb, ra, fg * 0.97 ), fac, fb * 0.98 ); gDeck = fb;` : `vec3 fk = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rgb; float fdw = length( fwidth( vGW ) ), fgl = dot( diffuseColor.rgb, vec3( 0.3333 ) );
+        diffuseColor.rgb = mix( mix( diffuseColor.rgb, ra, fg * 0.97 ), fac, fb * 0.98 ); gDeck = gNass = fb;` : `vec3 fk = texture2D( uFm, vec2( fu.x, 1.0 - fu.y ) ).rgb; float fdw = length( fwidth( vGW ) ), fgl = dot( diffuseColor.rgb, vec3( 0.3333 ) );
         /* Rand aus mehreren Maßstäben: große Buchten, kleine Zungen, zuletzt einzelne Grasbüschel (Helligkeit des Grasfotos) */
         float fz = ( gvn( vGW * 0.19 ) - 0.5 ) * 0.42 + ( gvn( vGW * 0.77 + 5.0 ) - 0.5 ) * 0.30 * ( 1.0 - smoothstep( 0.5, 1.5, fdw ) ) + ( gvn( vGW * 3.7 ) - 0.5 ) * 0.22 * ( 1.0 - smoothstep( 0.12, 0.4, fdw ) ) + clamp( ( fgl - 0.09 ) * 2.2, -0.12, 0.12 ) * ( 1.0 - smoothstep( 0.05, 0.3, fdw ) );
-        float hang = smoothstep( 0.80, 0.89, abs( dot( normalize( vNormal ), normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ) ); /* Asphalt nur auf flachem Gelände, Böschungen sind bewachsen */ { /* gemähte Wiese: breite, leicht versetzte Bahnen, je Schlag andere Richtung und Stärke; fern ausgeblendet, bevor es flimmert */ vec2 sg = floor( vGW / 170.0 + gvn( vGW * 0.009 ) * 0.8 ); float sw = gvh( sg + 2.3 ) * 3.1416, sx = vGW.x * cos( sw ) + vGW.y * sin( sw ) + gvn( vGW * 0.03 ) * 3.0, mb = smoothstep( -0.35, 0.35, sin( sx * 0.70 ) ) - 0.5; diffuseColor.rgb *= 1.0 + mb * vec3( 0.17, 0.13, 0.15 ) * ( 0.45 + 0.55 * gvh( sg + 7.7 ) ) * ( 1.0 - smoothstep( 1.2, 3.6, fdw ) ); }
+        float hang = smoothstep( 0.80, 0.89, abs( dot( normalize( vNormal ), normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ) ); hang = max( hang, smoothstep( 0.75, 0.92, fk.b ) ); /* Asphalt nur auf flachem Gelände, Böschungen sind bewachsen; mitten im Asphalt aber nie Gras (steile Dreieckskanten gaben grüne Striche, Spielberg Kurve 1 innen) */ { /* gemähte Wiese: breite, leicht versetzte Bahnen, je Schlag andere Richtung und Stärke; fern ausgeblendet, bevor es flimmert */ vec2 sg = floor( vGW / 170.0 + gvn( vGW * 0.009 ) * 0.8 ); float sw = gvh( sg + 2.3 ) * 3.1416, sx = vGW.x * cos( sw ) + vGW.y * sin( sw ) + gvn( vGW * 0.03 ) * 3.0, mb = smoothstep( -0.35, 0.35, sin( sx * 0.70 ) ) - 0.5; diffuseColor.rgb *= 1.0 + mb * vec3( 0.17, 0.13, 0.15 ) * ( 0.45 + 0.55 * gvh( sg + 7.7 ) ) * ( 1.0 - smoothstep( 1.2, 3.6, fdw ) ); }
         float fw = smoothstep( 0.15, 0.85, fk.g ), vb = fk.b * hang - fz * 0.09, vs = fk.r - fz * 0.55, fb = smoothstep( 0.485, 0.512 + min( fdw * 0.04, 0.08 ), vb ), fs = smoothstep( 0.44, 0.56, vs ) * ( 1.0 - fb );
         { float wn = smoothstep( 0.18, 0.82, fw + ( gvn( vGW * 0.11 ) - 0.5 ) * 0.7 + ( gvn( vGW * 0.5 ) - 0.5 ) * 0.25 ), wd = length( vViewPosition ); vec3 wb = texture2D( uFw, vGW / 62.0 ).rgb * 0.55 + texture2D( uFw, vGW.yx / 23.0 + 0.3 ).rgb * 0.30; diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.52, 0.50, 0.42 ), wn ); diffuseColor.rgb = mix( diffuseColor.rgb, wb, wn * smoothstep( 60.0, 190.0, wd ) * 0.88 ); } /* nah: schattiger Waldboden, fern: Kronendach aus dem Luftfoto */
         vec3 fr0 = mix( texture2D( uFs, vGW / 5.0 ).rgb, texture2D( uFs, vGW.yx / 13.7 + 0.31 ).rgb, 0.45 ); float frl = dot( fr0, vec3( 0.3333 ) ); vec3 fc = mix( vec3( frl ), fr0, 0.3 ) * vec3( 1.22, 1.19, 1.12 );
@@ -2649,8 +2649,8 @@ function groundVar(m, k = 1, tr = 0, fl = null) {   /* tr: Anteil trockener, str
         float fa = dot( texture2D( uFa, vGW / 6.5 ).rgb, vec3( 0.3333 ) ), staub = 1.0 - smoothstep( 0.505, 0.60, vb ); vec3 fac = vec3( 0.905, 0.825, 0.705 ) * ( 0.085 + fa * 0.85 ) * ( 0.86 + 0.28 * gvn( vGW * 0.045 + 5.0 ) ); fac = mix( fac, fac * 0.55 + frl * vec3( 0.36, 0.31, 0.24 ), staub * ( 0.35 + 0.4 * gvn( vGW * 0.4 + 3.0 ) ) );
         { /* Einbaubahnen, Fugen, Flicken und Ölspuren: große Flächen sind nie einfarbig */ vec2 pq = vec2( vGW.x * 0.94 + vGW.y * 0.34, vGW.y * 0.94 - vGW.x * 0.34 ) / vec2( 5.6, 31.0 ); vec2 pi2 = floor( pq ), pf2 = abs( fract( pq ) - 0.5 ); float kl = 1.0 - smoothstep( 0.25, 1.2, fdw ); fac *= 0.97 + 0.06 * gvh( pi2 ); fac *= 1.0 - 0.11 * kl * smoothstep( 0.488, 0.496, pf2.x ) * step( 0.25, gvh( pi2 + 3.7 ) ); fac *= 1.0 - 0.09 * kl * smoothstep( 0.4975, 0.499, pf2.y );
           vec2 fq2 = floor( vGW / vec2( 13.0, 9.0 ) ), ff2 = fract( vGW / vec2( 13.0, 9.0 ) ); float fl2 = step( 0.86, gvh( fq2 + 9.1 ) ) * step( 0.2, ff2.x ) * step( ff2.x, 0.2 + 0.7 * gvh( fq2 ) ) * step( 0.25, ff2.y ) * step( ff2.y, 0.8 ); fac *= 1.0 - 0.05 * fl2; fac *= 1.0 - 0.06 * smoothstep( 0.62, 0.8, gvn( vGW * 0.24 + 40.0 ) ); }
-        diffuseColor.rgb = mix( diffuseColor.rgb, fac, fb * 0.98 ); gA = fb; gDeck = max( fb, fs * 0.8 );`} } }` : ''} { vec3 gt3 = mix( vec3( 0.74, 0.80, 0.62 ), vec3( 1.16, 1.12, 1.02 ), gv ); gt3 = mix( gt3, vec3( mix( 0.90, 1.06, gv ) ), gA ); diffuseColor.rgb *= mix( vec3( 1.0 ), gt3, ${k.toFixed(2)} ); } }`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|gvar3_' + k + 't' + tr + (fl ? fl.duene ? 'f2' : fl.wueste ? 'w4' : 'b11' : ''); };
+        diffuseColor.rgb = mix( diffuseColor.rgb, fac, fb * 0.98 ); gA = gNass = fb; gDeck = max( fb, fs * 0.8 );`} } }` : ''} { vec3 gt3 = mix( vec3( 0.74, 0.80, 0.62 ), vec3( 1.16, 1.12, 1.02 ), gv ); gt3 = mix( gt3, vec3( mix( 0.90, 1.06, gv ) ), gA ); diffuseColor.rgb *= mix( vec3( 1.0 ), gt3, ${k.toFixed(2)} ); } }`); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|gvar4_' + k + 't' + tr + (fl ? fl.duene ? 'f2' : fl.wueste ? 'w4' : 'b11' : ''); };
   return m;
 }
 function sheenMat(m, k = 0.34) {
@@ -3053,7 +3053,7 @@ function wxPudAt(x, z, i, lat) { if (!WX.on) return 0; let n = WXPUD.at(x * 0.01
 const WXU = { tWxPud: { value: WXPUD.tex }, uWxA: { value: new THREE.Vector4(0, 1, 0, 0) }, uWxB: { value: new THREE.Vector4(1, 0, 0, 0) }, uWxSky: { value: new THREE.Vector3(0.5, 0.55, 0.6) },
   tWxPrev: { value: null }, tWxPrevD: { value: null }, uWxPVP: { value: new THREE.Matrix4() }, uWxNF: { value: new THREE.Vector4(0.3, 4000, 0, 0) } };
 // je Belagsart: x Nässefilm, y Pfützen, z Spiegelung, w Abdunkelung (nasser Asphalt ist deutlich dunkler, Farbe kaum)
-const WXK = { asph: { value: new THREE.Vector4(1, 1, 1, 0.5) }, paint: { value: new THREE.Vector4(1, 0.35, 0.9, 0.78) } };
+const WXK = { asph: { value: new THREE.Vector4(1, 1, 1, 0.5) }, paint: { value: new THREE.Vector4(1, 0.35, 0.9, 0.78) }, deck: { value: new THREE.Vector4(1, 1, 1, 0.6) } };   // deck: Asphalt der Bodenkarte im Wiesennetz
 const WX_GLSL = `
 #ifdef WX_WET
 uniform sampler2D tWxPud; uniform vec4 uWxA, uWxB, uWxK; uniform vec3 uWxSky;
@@ -3076,14 +3076,16 @@ const float WX_H[8] = float[8](0.22, 0.5, 0.9, 1.5, 2.8, 6.0, 13.0, 30.0);
 float wxLin(float d) { float z = (d - uWxNF.z) / (1.0 - uWxNF.z) * 2.0 - 1.0; return 2.0 * uWxNF.x * uWxNF.y / (uWxNF.y + uWxNF.x - z * (uWxNF.y - uWxNF.x)); }
 vec3 wxSSR(vec3 P, vec3 R, vec3 sky) {
   if (uWxNF.w < 0.5) return sky;
-  float jit = 0.72 + 0.56 * wxIGN(gl_FragCoord.xy), ry = max(R.y, 0.012), t0 = 0.0, d0 = 0.25, z0 = 0.0, ok = 0.0; vec2 uvH = vec2(0.5);
+  float jit = 1.0 + ( wxIGN(gl_FragCoord.xy) - 0.5 ) * 0.56 * ( 1.0 - smoothstep( 10.0, 30.0, distance( cameraPosition, P ) ) ), conf = 1.0, ry = max(R.y, 0.012), t0 = 0.0, d0 = 0.25, z0 = 0.0, ok = 0.0; vec2 uvH = vec2(0.5);
   for (int i = 0; i < WX_STEPS; i++) {
     float t = min(WX_H[i] * jit / ry, 1500.0);
     vec4 c = uWxPVP * vec4(P + R * t, 1.0); if (c.w < 0.5) break;
     vec2 uv = c.xy / c.w * 0.5 + 0.5; if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { ok = -1.0; break; }
     float dw = textureLod(tWxPrevD, uv, 0.0).r; if (dw < uWxNF.z) { ok = -1.0; break; }   // eigenes Auto in Helm-/TV-Kamera: liegt im vorderen Tiefenbereich und wird nicht gespiegelt
     float d = wxLin(dw) - c.w;
-    if (d < 0.0) { if (-d < (t - t0) * 1.3 + 1.0 + c.w * 0.02) { float th = mix(t0, t, clamp(d0 / (d0 - d), 0.0, 1.0)); vec4 ch = uWxPVP * vec4(P + R * th, 1.0); uvH = ch.xy / ch.w * 0.5 + 0.5; ok = 1.0; break; } }   // sonst: hinter etwas Dünnem vorbei, weiter
+    if (d < 0.0) { if (-d < (t - t0) * 1.3 + 1.0 + c.w * 0.02) { float th = mix(t0, t, clamp(d0 / (d0 - d), 0.0, 1.0)); vec4 ch = uWxPVP * vec4(P + R * th, 1.0); uvH = ch.xy / ch.w * 0.5 + 0.5; ok = 1.0;
+      float lim = ( t - t0 ) * 1.3 + 1.0 + c.w * 0.02, dq = abs( wxLin( textureLod( tWxPrevD, uvH, 0.0 ).r ) - ch.w );   // liegt an der eingemessenen Stelle wirklich eine Fläche? Sonst streuten einzelne dunkle Punkte in helle Pfützen (Kurve 1, Spielberg)
+      conf = ( 1.0 - smoothstep( 0.5, 1.0, - d / lim ) ) * ( 1.0 - smoothstep( 0.25, 0.7, dq / lim ) ); break; } }   // sonst: hinter etwas Dünnem vorbei, weiter
     else { d0 = d; t0 = t; z0 = c.w; }
   }
   if (ok == 0.0) {   // nichts getroffen: Blick in die Ferne (Himmel, Flutlichter, Kulisse)
@@ -3093,7 +3095,7 @@ vec3 wxSSR(vec3 P, vec3 R, vec3 sky) {
   if (ok < 0.5) return sky;
   vec2 e = smoothstep(vec2(0.0), vec2(0.06), uvH) * smoothstep(vec2(0.0), vec2(0.06, 0.1), 1.0 - uvH);
   vec3 col = clamp(textureLod(tWxPrev, uvH, 0.0).rgb, vec3(0.0), vec3(32.0));
-  return mix(sky, col, e.x * e.y);
+  return mix(sky, col, e.x * e.y * conf);
 }
 #endif
 #endif
@@ -3110,13 +3112,13 @@ function wetMat(m, kind) {
         ${rub ? 'float wrd = ( vRub.x - vRub.y ) * 2.0 * vRub.z; wn += ( smoothstep( 0.62, 1.0, abs( vRub.x - 0.5 ) * 2.0 ) * 0.05 - exp( - wrd * wrd / 7.0 ) * 0.14 ) * step( 0.5, vRub.z );' : ''}
         wxPud = smoothstep( uWxA.y, uWxA.y + 0.045, wn ) * uWxK.y;
         wxPud = mix( wxPud, uWxB.z * uWxK.y, smoothstep( 70.0, 220.0, wxDist ) ) * smoothstep( 0.82, 0.97, vBkN );   /* in der Ferne mittelt die Karte aus: dort der mittlere Pfützenanteil */
-        wxFilm *= 0.8 + 0.2 * smoothstep( uWxA.y - 0.22, uWxA.y - 0.02, wn ); }
+        wxFilm *= 0.8 + 0.2 * smoothstep( uWxA.y - 0.22, uWxA.y - 0.02, wn );${kind === 'deck' ? ' wxFilm *= gNass; wxPud *= gNass;' : ''} }
       diffuseColor.rgb *= mix( 1.0, uWxK.w, wxFilm ) * mix( 1.0, 0.62, wxPud );
       roughnessFactor = mix( mix( roughnessFactor, 0.36, wxFilm ), 0.05, wxPud );
       #endif`)
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       #ifdef WX_WET
-      normal = normalize( mix( normal, nonPerturbedNormal, max( wxPud, wxFilm * 0.72 ) ) );   /* Wasser füllt das Relief */
+      normal = normalize( mix( normal, nonPerturbedNormal, max( max( wxPud, wxFilm * 0.72 ), smoothstep( 12.0, 35.0, wxDist )${kind === 'deck' ? ' * gNass' : ''} ) ) );   /* Wasser füllt das Relief */
       if ( wxPud > 0.02 && wxDist < 45.0 && uWxB.y > 0.0 ) { vec2 wrg = wxRing( vBkW.xz * 1.9, uWxA.z ) + wxRing( vBkW.xz * 3.1 + 5.7, uWxA.z * 1.13 + 0.4 ) * 0.7;
         normal = normalize( normal + ( viewMatrix * vec4( wrg.x, 0.0, wrg.y, 0.0 ) ).xyz * ( uWxB.y * wxPud * ( 1.0 - wxDist / 45.0 ) ) ); }
       #endif`)
@@ -3145,7 +3147,7 @@ function wxCollect(objs) {
   for (const o of objs) { if (!(o.userData.flat || o.userData.ground || o.userData.tile) || o.userData.tuft) continue;
     for (const m of [].concat(o.material)) { if (!m || seen.has(m)) continue; seen.add(m);
       const mp = m.map, soil = !!(mp && (soilSrc.has(mp.source) || mp.userData.gv || mp.userData.fol || mp.userData.soil));
-      if (soil) { WX.soil.push([m, m.color.clone()]); continue; }
+      if (soil) { WX.soil.push([m, m.color.clone()]); if (m.userData.deck && wetMat(m, 'deck')) WX.mats.push(m); continue; }
       if (wetMat(m, mp ? 'asph' : 'paint')) WX.mats.push(m); } }
   trackGroup.traverse(o => { const m = o.material; if (m && !Array.isArray(m) && m.userData.pool && !WX.pools.some(q => q[0] === m)) WX.pools.push([m, m.color.clone()]); });
   trackGroup.traverse(o => { const m = o.material; if (m && !Array.isArray(m) && m.fog === false && !m.transparent && m.blending === THREE.NormalBlending && (m.isMeshBasicMaterial || m.isMeshStandardMaterial || m.isMeshLambertMaterial) && !WX.nofog.includes(m)) WX.nofog.push(m); });
@@ -3277,23 +3279,23 @@ const RAINC = (() => {
 })();
 // Gischt: weiche Wasserschleier hinter den Hinterrädern (wenige, große, schwache Partikel; in Kameranähe ausgeblendet – sonst füllt ein Schleier das ganze Bild)
 const SPRAY = (() => {
-  const n = 1800, p = new Float32Array(n * 3), v = new Float32Array(n * 3), life = new Float32Array(n), max = new Float32Array(n), s = new Float32Array(n * 2), al = new Float32Array(n), size = new Float32Array(n), a = new Float32Array(n), own = new Uint8Array(n);   // own: Teilchen des eigenen Autos (schwächere Luftbremse, siehe ownSpray)
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); geo.setAttribute('aA', new THREE.BufferAttribute(a, 1));
+  const n = 1800, p = new Float32Array(n * 3), v = new Float32Array(n * 3), life = new Float32Array(n), max = new Float32Array(n), s = new Float32Array(n * 2), al = new Float32Array(n), size = new Float32Array(n), a = new Float32Array(n), own = new Uint8Array(n), gr = new Float32Array(n); let ey0 = null;   // gr: Bodenhöhe unter dem Teilchen (weicher Anschluss statt harter Schnittkante); own: Teilchen des eigenen Autos (schwächere Luftbremse, siehe ownSpray)
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1)); geo.setAttribute('aA', new THREE.BufferAttribute(a, 1)); geo.setAttribute('aG', new THREE.BufferAttribute(gr, 1));
   const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: { uScale: { value: 500 }, uCol: { value: new THREE.Color(0.7, 0.73, 0.78) } },
-    vertexShader: `attribute float aSize, aA; uniform float uScale; varying float vA; void main() { vec4 mv = modelViewMatrix * vec4( position, 1.0 ); float d = - mv.z;
-        vA = aA * smoothstep( 1.3, 5.0, d ); gl_PointSize = vA > 0.003 ? min( aSize * uScale / max( d, 0.1 ), 420.0 ) : 0.0; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uCol; varying float vA; void main() { float d = length( gl_PointCoord - 0.5 ), k = smoothstep( 0.5, 0.05, d ); gl_FragColor = vec4( uCol, vA * k * sqrt( k ) );
+    vertexShader: `attribute float aSize, aA, aG; uniform float uScale; varying float vA; varying vec2 vB; void main() { vec4 mv = modelViewMatrix * vec4( position, 1.0 ); float d = - mv.z;
+        vA = aA * smoothstep( 1.3, 5.0, d ); gl_PointSize = vA > 0.003 ? min( aSize * uScale / max( d, 0.1 ), 420.0 ) : 0.0; vB = vec2( position.y - aG, gl_PointSize * d / uScale ); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uCol; varying float vA; varying vec2 vB; void main() { float d = length( gl_PointCoord - 0.5 ), k = smoothstep( 0.5, 0.05, d ) * smoothstep( 0.02, clamp( vB.y * 0.4, 0.2, 1.3 ), vB.x + ( 0.5 - gl_PointCoord.y ) * vB.y ); gl_FragColor = vec4( uCol, vA * k * sqrt( k ) );
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` });
   const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.visible = false; pts.renderOrder = 4; scene.add(pts);
   const o = { n, i: 0, live: false, pts, mat,
-    emit(x, y, z, vx, vy, vz, lf, s0, s1, a0, ow = 0) { const i = o.i; o.i = (i + 1) % n; o.live = true; own[i] = ow; p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z; v[i * 3] = vx; v[i * 3 + 1] = vy; v[i * 3 + 2] = vz; life[i] = max[i] = lf; s[i * 2] = s0; s[i * 2 + 1] = s1; al[i] = a0; },
-    update(dt) { if (!o.live) { if (pts.visible) pts.visible = false; return; } let alive = 0; const dr0 = Math.exp(-1.9 * dt), dr1 = Math.exp(-0.75 * dt);
+    emit(x, y, z, vx, vy, vz, lf, s0, s1, a0, ow = 0) { const i = o.i; o.i = (i + 1) % n; o.live = true; own[i] = ow; p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z; v[i * 3] = vx; v[i * 3 + 1] = vy; v[i * 3 + 2] = vz; life[i] = max[i] = lf; s[i * 2] = s0; s[i * 2 + 1] = s1; al[i] = a0; gr[i] = y - 0.3; },
+    update(dt) { if (!o.live) { if (pts.visible) pts.visible = false; return; } let alive = 0; const ey = pl ? pl.ey || 0 : 0, de = ey0 === null || Math.abs(ey - ey0) > 3 ? 0 : ey - ey0; ey0 = ey; const dr0 = Math.exp(-1.9 * dt), dr1 = Math.exp(-0.75 * dt);
       for (let i = 0; i < n; i++) { if (life[i] <= 0) { if (size[i] !== 0) { size[i] = 0; a[i] = 0; } continue; } alive++; life[i] -= dt; const t = 1 - Math.max(life[i], 0) / max[i], k = i * 3;
-        const dr = own[i] ? dr1 : dr0; v[k] *= dr; v[k + 2] *= dr; v[k + 1] = v[k + 1] * dr - 0.5 * dt; p[k] += v[k] * dt; p[k + 1] += v[k + 1] * dt; p[k + 2] += v[k + 2] * dt;
+        const dr = own[i] ? dr1 : dr0; v[k] *= dr; v[k + 2] *= dr; v[k + 1] = v[k + 1] * dr - 0.5 * dt; p[k] += v[k] * dt; p[k + 1] += v[k + 1] * dt; p[k + 2] += v[k + 2] * dt; if (own[i]) { p[k + 1] += de; gr[i] = ey; }   /* eigene Gischt fährt mit und folgt darum dem Gefälle – sonst steckte sie bergauf in der Straße */
         size[i] = s[i * 2] + (s[i * 2 + 1] - s[i * 2]) * Math.sqrt(t); a[i] = al[i] * (1 - t) * (1 - t) * Math.min(1, t * 9); }
-      const A = geo.attributes; A.position.needsUpdate = A.aSize.needsUpdate = A.aA.needsUpdate = true; pts.visible = true; EVT.fx++; if (!alive) o.live = false; },
+      const A = geo.attributes; A.position.needsUpdate = A.aSize.needsUpdate = A.aA.needsUpdate = A.aG.needsUpdate = true; pts.visible = true; EVT.fx++; if (!alive) o.live = false; },
     // eigene Gischt nie schneller als das Auto in Fahrtrichtung: beim harten Anbremsen zöge sie sonst nach vorn ins Bild
     cap(fx, fz, lim) { if (!o.live) return; for (let i = 0; i < n; i++) { if (!own[i] || life[i] <= 0) continue; const k = i * 3, f = v[k] * fx + v[k + 2] * fz; if (f > lim) { v[k] -= (f - lim) * fx; v[k + 2] -= (f - lim) * fz; } } },
     clear() { life.fill(0); size.fill(0); a.fill(0); o.live = false; pts.visible = false; } };
