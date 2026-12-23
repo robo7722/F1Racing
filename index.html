@@ -2582,8 +2582,12 @@ function rubberMat(m, k = 0.3) {
 ` + sh.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       { float rd = ( vRub.x - vRub.y ) * 2.0 * vRub.z, rub = exp( - rd * rd / 5.0 ) * step( 0.5, vRub.z );   /* ~1,5 m breite Spur */
         float edge = smoothstep( 0.72, 1.0, abs( vRub.x - 0.5 ) * 2.0 ) * step( 0.5, vRub.z ) * ( 1.0 - rub );   /* Fahrbahnrand abseits der Linie: staubig-hell */
-        diffuseColor.rgb *= ( 1.0 - ${k.toFixed(2)} * rub ) * ( 1.0 + 0.04 * edge ); roughnessFactor *= 1.0 - 0.14 * rub; }`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|rub' + k; };
+        { /* Einbaubahnen (~4 m) mit eigener Tönung je Abschnitt, Längsnaht, seltene Quernähte und Flicken */ float qm = vRub.x * 2.0 * vRub.z, lm = vMapUv.y * 14.0 / 2.6, pw = fwidth( qm ), lw = fwidth( lm ); float bn = floor( qm / 4.0 ), ab = floor( lm / 130.0 + bn * 0.37 ), sx = abs( fract( qm / 4.0 + 0.5 ) - 0.5 ) * 4.0, sy = abs( fract( lm / 130.0 + bn * 0.37 + 0.5 ) - 0.5 ) * 130.0;
+          float ton = 0.95 + 0.10 * anrH( vec2( bn, ab ) + 3.0 ); ton *= 1.0 - 0.20 * ( 1.0 - smoothstep( 0.02, 0.05 + pw, sx ) ) * 0.05 / ( 0.05 + pw ) * ( 0.4 + 0.6 * anrN( vec2( lm * 0.3, bn ) ) ); ton *= 1.0 - 0.22 * ( 1.0 - smoothstep( 0.03, 0.07 + lw, sy ) ) * 0.07 / ( 0.07 + lw );
+          vec2 fz = vec2( floor( qm / 4.0 ), floor( lm / 47.0 ) ); float fl = step( 0.86, anrH( fz + 11.0 ) ), fy = fract( lm / 47.0 ) * 47.0, fe = fl * smoothstep( 0.0, 0.04 + lw, fy - 6.0 ) * ( 1.0 - smoothstep( 0.0, 0.04 + lw, fy - 13.0 - 14.0 * anrH( fz ) ) ); ton *= 1.0 - 0.10 * fe;
+          ton *= 0.96 + 0.08 * anrN( vec2( qm * 1.7, lm * 0.05 ) ); diffuseColor.rgb *= mix( 1.0, ton, step( 0.5, vRub.z ) ); }
+        diffuseColor.rgb *= ( 1.0 - ${k.toFixed(2)} * rub ) * ( 1.0 + 0.07 * edge ); roughnessFactor *= 1.0 - 0.14 * rub; }`); };
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|rubb' + k; };
   return m;
 }
 // Gras und Kies: großflächige Farbunterschiede (frische/trockene Stellen, 7–28 m groß) aus Rauschen über die Weltkoordinaten – bricht das sichtbare Kacheln der Textur
@@ -7287,7 +7291,7 @@ function treeSprites() {
         vTK = mod( atan( tc0.x * tcv.x - tc0.y * tcv.y, tc0.y * tcv.x + tc0.x * tcv.y ) / ${(2 * Math.PI / n).toFixed(6)} + ${n.toFixed(1)}, ${n.toFixed(1)} );   // Blickrichtung im Baum-Koordinatensystem in Ansichten
         ${foto ? 'vTK = floor( fract( dot( tcW.xz, vec2( 0.1731, 0.2917 ) ) ) * 8.0 ) + 0.1;' : ''}   // Fototafel: jeder Baum behält sein Bild
         vec3 tw = tcW.xyz + vTR * position.x * tsx + vec3( 0.0, position.y * tsy, 0.0 );
-        if ( ( aNr > 0.5 && vTD < ${T.D0.toFixed(1)} ) || ( aNr > -0.5 && vTD > ${(TRK.nos ? 1000 : 1e6).toFixed(1)} ) || vTD > ${(TRK.nos ? 3600 : 1e6).toFixed(1)} ) tw = tcW.xyz;   // nah (3D-Baum) bzw. Nordschleife jenseits 1 km (Waldkante): Tafel auf einen Punkt
+        if ( ( aNr > 0.5 && vTD < ${(foto ? T.D0 - 5 : T.D0).toFixed(1)} ) || ( aNr > -0.5 && vTD > ${(TRK.nos ? 1000 : 1e6).toFixed(1)} ) || vTD > ${(TRK.nos ? 3600 : 1e6).toFixed(1)} ) tw = tcW.xyz;   // nah (3D-Baum) bzw. Nordschleife jenseits 1 km (Waldkante): Tafel auf einen Punkt
         vec4 mvPosition = viewMatrix * vec4( tw, 1.0 ); gl_Position = projectionMatrix * mvPosition;`);
       sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ), diffuseColor.rgb, 0.78 ) * vec3( 0.93, 0.97, 1.0 );');   /* gleiche Laubfarbe wie treeMat */
       sh.fragmentShader = 'varying float vTD; varying float vTK; varying float vNr; varying vec3 vTR; varying vec3 vTF;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
@@ -7296,7 +7300,7 @@ function treeSprites() {
         .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
         { float tnx = vMapUv.x * 2.0 - 1.0; normal = normalize( ( viewMatrix * vec4( vTR * tnx + vec3( 0.0, ( vMapUv.y - 0.5 ) * 1.1 + 0.3, 0.0 ) + vTF * 0.62, 0.0 ) ).xyz ); }`)
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
-        if ( vNr > 0.5 ) { float tsn = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( tsn < 1.0 - smoothstep( ${T.D0.toFixed(1)}, ${T.D1.toFixed(1)}, vTD ) ) discard; }`); };   // genau die Punkte, die der 3D-Baum dort verwirft
+        if ( vNr > 0.5 ) { float tsn = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( tsn < 1.0 - smoothstep( ${(foto ? T.D0 - 5 : T.D0).toFixed(1)}, ${(foto ? T.D0 : T.D1).toFixed(1)}, vTD ) ) discard; }`); };   // ohne Foto: genau die Punkte, die der 3D-Baum dort verwirft; mit Foto (anderer Umriss): Tafel ist schon voll da, bevor der 3D-Baum verschwindet, sonst löchrige Ränder
     mat.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tspr' + n + '_' + T.D0 + '_' + T.D1 + (TRK.nos ? 'n' : '') + (foto ? 'foto' : ''); }; cutAA(mat, tex.userData.pw);
     const TEILE = new Map(); if (TRK.nos) for (const x of list) { const e = x[0].elements, k = x[2] < 0 ? 'f' : 'n' + Math.floor(e[12] / 3600) + ',' + Math.floor(e[14] / 3600); (TEILE.get(k) || TEILE.set(k, []).get(k)).push(x); } else TEILE.set('', list);   /* Nordschleife: gut 100.000 Bäume in Kacheln, was hinter der Kamera oder jenseits 1 km liegt, wird nicht gezeichnet */
     for (const [tk, list] of TEILE) {
@@ -8338,7 +8342,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   // Fahrbahn, Linien, Kerbs, Auslauf
   const [aMap, aNrm, aCol] = asphaltFor(TH);
   const roadM = new THREE.MeshStandardMaterial({ map: aMap, normalMap: aNrm, color: aCol || 0xffffff, normalScale: new THREE.Vector2(0.85, 0.85), roughness: .82, metalness: 0, envMapIntensity: .6, ...po(-2) }); sheenMat(roadM, TH.night ? 0.12 : 0.34); roadGrain(roadM);   // nachts ist der Horizont dunkel bzw. bunt beleuchtet -> nur ein Hauch
-  asphaltNoRepeat(roadM); roadM.userData.wxRub = true; rubberMat(roadM, TH.night ? 0.05 : 0.08);   /* sehr dezent: sonst wirkt die Spur als welliges Band */ rubberLine(hStrip(i => -HW[i], i => HW[i], 0.02, 0.02, roadM, { uFixed: true, vScale: 14 }));
+  asphaltNoRepeat(roadM); roadM.userData.wxRub = true; rubberMat(roadM, TH.night ? 0.07 : 0.15);   /* sehr dezent: sonst wirkt die Spur als welliges Band */ rubberLine(hStrip(i => -HW[i], i => HW[i], 0.02, 0.02, roadM, { uFixed: true, vScale: 14 }));
   { const id = ROADTEX[TRK.theme] || ROADTEX[TH.asph], k = TH.asph || 'std'; if (id && id !== 'fein') ROAD_WAIT = roadPhoto(id).then(P => { if (!P || roadM.userData.dead) return; roadM.map = P.d; roadM.normalMap = P.n; roadGrain(roadM); roadM.color.copy(photoTint(P, ASPH_T[k] || [70, 70, 72])); roadM.needsUpdate = true; }); }   // eigener Belag je Strecke
   const white = lam({ color: TH.night ? 0x9a9a9a : 0xf2f2f2, ...po(-3) });
   hStrip(i => HW[i] - .35, i => HW[i] - .12, .025, .025, white); hStrip(i => -HW[i] + .12, i => -HW[i] + .35, .025, .025, white);
@@ -8469,10 +8473,10 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   const gumT = ACG.spuren ? spurTex(0) : canvasTex(256, 1024, (g, w, h) => { const I = g.createImageData(w, h), D = I.data, sp = new Float32Array(w); for (let k = 0; k < 46; k++) { const c = (Math.random() < .5 ? .33 : .67) * w + (Math.random() - .5) * w * .3, b = 1 + Math.random() * 5, a = (Math.random() - .35) * .32; for (let x = 0; x < w; x++) sp[x] += a * Math.exp(-((x - c) ** 2) / (2 * b * b)); }
       for (let y = 0; y < h; y++) { const l = .86 + .14 * Math.sin(y / h * Math.PI * 2) * Math.sin(y / h * Math.PI * 6 + 1); for (let x = 0; x < w; x++) { const u = x / (w - 1), e = Math.min(1, Math.min(u, 1 - u) / .22), f = .42 * Math.exp(-((u - .5) ** 2) / .045) + .5 * Math.exp(-((u - .33) ** 2) / .009) + .5 * Math.exp(-((u - .67) ** 2) / .009), q = (y * w + x) * 4; D[q] = 14; D[q + 1] = 14; D[q + 2] = 16; D[q + 3] = 255 * Math.max(0, Math.min(1, (f + sp[x] * f) * l * e * e * (3 - 2 * e) + (Math.random() - .5) * .08 * f)); } } g.putImageData(I, 0, 0); });
   gumT.userData.own = true; gumT.wrapS = THREE.ClampToEdgeWrapping; gumT.wrapT = THREE.RepeatWrapping; gumT.anisotropy = 8;
-  hStrip(i => RL[i] - 1.9, i => RL[i] + 1.9, .023, .023, new THREE.MeshBasicMaterial({ map: gumT, transparent: true, opacity: .34, depthWrite: false, ...po(-3) }), { uFixed: true, vScale: 46, mask: i => RUB[i] }); hStrip(i => RL[i] - 1.9, i => RL[i] + 1.9, .023, .023, new THREE.MeshBasicMaterial({ map: gumT, transparent: true, opacity: .15, depthWrite: false, ...po(-3) }), { uFixed: true, vScale: 46, mask: i => !RUB[i] });   /* Geraden: nur ein schwacher dunkler Streifen auf der Ideallinie */
+  hStrip(i => RL[i] - 1.9, i => RL[i] + 1.9, .023, .023, new THREE.MeshBasicMaterial({ map: gumT, transparent: true, opacity: .24, depthWrite: false, ...po(-3) }), { uFixed: true, vScale: 46, mask: i => RUB[i] }); hStrip(i => RL[i] - 1.9, i => RL[i] + 1.9, .023, .023, new THREE.MeshBasicMaterial({ map: gumT, transparent: true, opacity: .15, depthWrite: false, ...po(-3) }), { uFixed: true, vScale: 46, mask: i => !RUB[i] });   /* Geraden: nur ein schwacher dunkler Streifen auf der Ideallinie */
   if (S.gfx !== 'low' && ACG.spuren) { /* Bremsspuren auf der Ideallinie (Nutzerregel, alle Strecken): Paare im Radabstand, aus der Fotospur geschnitten, laufen weich ein und aus; kräftig nur in den Anbremszonen, in den Kurven schwächer, sonst keine */
     const pr = buildProfile(42, VTOP, 44, KR), roh = new Uint8Array(N), m8 = Math.max(1, Math.round(8 / DS)); for (let i = 0; i < N; i++) roh[i] = pr[(i + m8) % N] < pr[i] - .8 ? 1 : 0; const vor = Math.round(25 / DS), BRE = new Uint8Array(N); for (let i = 0; i < N; i++) for (let k = 0; k <= vor; k += 2) if (roh[(i + k) % N]) { BRE[i] = 1; break; }
-    let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, q = gumT.image, BR = 4.6, t = canvasTex(512, 1024, (g, W, H) => { g.clearRect(0, 0, W, H); const pm = W / BR, w = .33 * pm, n = 40; for (let k = 0; k < 11; k++) { const x0 = W / 2 + (rn() + rn() - 1) * .62 * pm, y0 = rn() * H, len = 170 + rn() * 300, dx = (rn() - .5) * .34 * pm, st = .3 + rn() * .55; for (const [sp, f, sx] of [[-.8, 1, .15], [.8, .6 + rn() * .4, .29]]) for (let i = 0; i < n; i++) { const u = (i + .5) / n; g.globalAlpha = st * f * Math.sin(Math.PI * u) ** .6; for (const o of [-H, 0, H]) g.drawImage(q, sx * q.width, u * q.height * .9, .06 * q.width, q.height * .9 / n, x0 + sp * pm + dx * u - w / 2, y0 + len * i / n + o, w, len / n + .5); } } g.globalAlpha = 1; });
+    let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, q = gumT.image, BR = 4.6, t = canvasTex(512, 1024, (g, W, H) => { g.clearRect(0, 0, W, H); const pm = W / BR, w = .25 * pm, n = 40; for (let k = 0; k < 15; k++) { const bo = (rn() - .5) * .3 * pm; const x0 = W / 2 + (rn() + rn() - 1) * .62 * pm, y0 = rn() * H, len = 170 + rn() * 300, dx = (rn() - .5) * .34 * pm, st = .3 + rn() * .55; for (const [sp, f, sx] of [[-.8, 1, .15], [.8, .6 + rn() * .4, .29]]) for (let i = 0; i < n; i++) { const u = (i + .5) / n; g.globalAlpha = st * f * Math.sin(Math.PI * u) ** .6; for (const o of [-H, 0, H]) g.drawImage(q, sx * q.width, u * q.height * .9, .06 * q.width, q.height * .9 / n, x0 + sp * pm + dx * u + bo * Math.sin(Math.PI * u) - w / 2, y0 + len * i / n + o, w, len / n + .5); } } g.globalAlpha = 1; });
     t.userData.own = true; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
     for (const [op, mask] of [[.7, i => BRE[i]], [.3, i => RUB[i] && !BRE[i] && KP[i] > 1 / 260]]) hStrip(i => RL[i] - BR / 2, i => RL[i] + BR / 2, .024, .024, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: op, depthWrite: false, ...po(-3) }), { uFixed: true, vScale: 118, mask }); }
 
@@ -8757,7 +8761,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   // Tribüne in lokalen Koordinaten: x = weg von der Strecke, z = Länge; Stufen bis zum Boden, Zuschauer auf den Setzstufen, Sockel gegen Schweben am Hang
   /* Rückwand der Tribünen: Betonfassade mit Pfeilern, Geschossbändern und Lüftungsschlitzen statt einer glatten hellen Fläche (von hinten/außen gesehen) */
   const standBackM = lam({ map: TEX.trapez || TEX.concrete, color: TH.tents ? 0xd8c8a8 : 0xb9bec2, side: THREE.DoubleSide });   // Trapezblech aus Foto, davor Betonpfeiler
-  const zelt = !!TH.tents, SAND = zelt ? col(0xcdbb9b) : null, betonC = SAND || stepC, sitzC = TRK.seatCol ? [seatC[0], seatC[1]] : zelt ? [col(0xc9b27c), col(0xb99f68)] : [col(TRK.sitz ? TRK.sitz[0] : 0x3e5f8f), col(TRK.sitz ? TRK.sitz[1] : 0x37537d)], stufC = SAND ? [col(0xbfae90), col(0xb3a284)] : [col(0xa7a9a8), col(0x9a9c9c)];
+  const zelt = !!TH.tents, SAND = zelt ? col(0xcdbb9b) : null, betonC = SAND || stepC, sitzC = TRK.seatCol ? [seatC[0], seatC[1]] : zelt ? [col(0xc9b27c), col(0xb99f68)] : [col(TRK.sitz ? TRK.sitz[0] : 0x3e5f8f), col(TRK.sitz ? TRK.sitz[1] : 0x37537d)], stufC = SAND ? [col(0xbfae90), col(0xb3a284)] : [col(0x7d8080), col(0x727576)];   /* besetzte Reihen liegen im Schatten der Leute */
   /* Tribüne (v3.10 neu): Sockelwand mit Umgang, Betonstufen mit Sitzreihen in Streckenfarbe, Treppenaufgänge, Brüstung, Pfeilerrückwand. Große Tribünen am Golf wie in Abu Dhabi:
      zwei Ränge mit Logenband dazwischen und Membrandach aus aneinandergereihten Segeln mit Mastspitzen und Flutlicht darunter.
      Reihenfolge der Kinder bleibt: [0] Baukörper, [1] Rückwand, [2] Zuschauer, danach Dach (roofM) und Tragwerk (concM) – Strecken mit eigenem Dach entfernen diese beiden */
@@ -13464,9 +13468,9 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
     if (TH.trees === 'forest') {
       // ---- Baumarten je Strecke (TREE_STYLE): je zwei Wuchsformen Laub- und Nadelbaum, Modelle siehe leafTree/conTree ----
       const TS = TREE_STYLE[TRK.theme] || TREE_STYLE.def, LF = TS.leaf, CN = TS.con, trH = TS.trunkH || 6.4, tM = treeMat();
-      const FOTOW = Object.keys(ACG).some(k => k.startsWith('wz_wald_')), SD0 = window.__treeD ? window.__treeD[0] : FOTOW ? 52 : 108, SD1 = window.__treeD ? window.__treeD[1] : FOTOW ? 64 : 118;   /* zwischen SD0 und SD1 teilen sich 3D-Baum und Tafel die Pixel per Punktraster */
+      const FOTOW = Object.keys(ACG).some(k => k.startsWith('wz_wald_')), SD0 = window.__treeD ? window.__treeD[0] : FOTOW ? 24 : 108, SD1 = window.__treeD ? window.__treeD[1] : FOTOW ? 28 : 118;   /* zwischen SD0 und SD1 teilen sich 3D-Baum und Tafel die Pixel per Punktraster */
       const parts = { l0: leafTree(LF, trH, 0), l1: leafTree(LF, trH, 1), c0: conTree(CN, trH, 0), c1: conTree(CN, trH, 1) }, kinds = Object.keys(parts), SPL = {}, near3 = {}; distFade(tM, SD0, SD1);
-      for (const k of kinds) { SPL[k] = []; near3[k] = []; parts[k].userData.lod = [[(k[0] === 'l' ? leafTree(LF, trH, +k[1], 1) : conTree(CN, trH, +k[1], 1)), 46], [null, SD1]]; parts[k].userData.nah = 46; parts[k].userData.weit = SD1; }
+      for (const k of kinds) { SPL[k] = []; near3[k] = []; parts[k].userData.lod = [[(k[0] === 'l' ? leafTree(LF, trH, +k[1], 1) : conTree(CN, trH, +k[1], 1)), Math.min(46, SD1 * .7)], [null, SD1]]; parts[k].userData.nah = Math.min(46, SD1 * .7); parts[k].userData.weit = SD1; }
       TREESPR = { lists: SPL, D0: SD0, D1: SD1, parts };
       const nearCap = S.gfx === 'ultra' ? 4200 : hi ? 2800 : 800, conF = TH.conifer ?? 0.33; let nearN = 0;
       const dTrk = place.map(([x, z]) => nearestDist(x, z)[0]), dCut = Math.min(46, Float32Array.from(dTrk).sort()[Math.min(place.length - 1, nearCap)] ?? 46);   /* 3D-Bäume nur direkt an der Strecke (bis 46 m; vorher 70: die hinteren Reihen sah man nie), dahinter immer Bildtafeln */
@@ -13642,7 +13646,7 @@ function bakeShadows() {
     Object.assign(topCam, { left: -CELL / 2, right: CELL / 2, top: CELL / 2, bottom: -CELL / 2 }); topCam.updateProjectionMatrix(); topCam.layers.set(5);
     recvM.uniforms.sunVP.value.multiplyMatrices(sunCam.projectionMatrix, sunCam.matrixWorldInverse); recvM.uniforms.hBox.value.set(ccx - hb / 2, ccz - hb / 2, hb, 0);
     recvM.uniforms.bias.value = 0.35 / (sunCam.far - sunCam.near) + 1.5 * Math.max(b - a, d - c) / 2048 / (sunCam.far - sunCam.near);
-    recvM.uniforms.tex.value = 1 / 2048;
+    recvM.uniforms.tex.value = 1 / 1024;   /* Halbschatten rund 1,3 m: schmaler zeigte die Karte (0,19 m je Punkt) an schrägen Kanten Sägezähne */
     scene.overrideMaterial = recvM; renderer.setRenderTarget(rt, li); renderer.setClearColor(new THREE.Color(1, 1, 0), 1); renderer.clear(); renderer.render(scene, topCam);
   }
   scene.overrideMaterial = prevOv; scene.fog = prevFog; scene.background = prevBg; hidden.forEach(o => { o.visible = true; });
