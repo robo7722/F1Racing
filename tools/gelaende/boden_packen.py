@@ -21,10 +21,19 @@ def bauen(c,m):   # befestigte Flächen (Klasse 3): Rauschen weg, dann Umrisse z
             if Polygon(h).area*m*m>1800: d.polygon([(x*4,y*4) for x,y in h.coords],fill=0)
     n=np.asarray(im.resize((f.shape[1],f.shape[0]),Image.BOX if False else Image.NEAREST))>0; o=c.copy(); o[(c==3)&~n]=0; o[n]=3; return o
 S='C:/Users/robo7/AppData/Local/Temp/claude/s/280417928614/scratchpad/osm/'; o=[]
+import sys
+nur=sys.argv[1:]; WUE=('yas','bhr','qat','jed')   # mit Streckennamen: nur diese in der vorhandenen boden.bin ersetzen, alle übrigen bleiben unverändert
+if nur:
+    d_=open('boden.bin','rb').read(); q_=4
+    for _ in range(struct.unpack_from('<I',d_,0)[0]):
+        l_=d_[q_]; m_,=struct.unpack_from('<I',d_,q_+1+l_+12); e_=q_+1+l_+16+m_
+        if d_[q_+1:q_+1+l_].decode() not in nur: o.append(d_[q_:e_])
+        q_=e_
 for f in sorted(glob.glob(S+'boden_*.png')):
     k=os.path.basename(f)[6:-4]
-    if k in ('yas','mia','bhr','qat','jed','chn'): continue   # Palmen- und Wüstenstrecken nutzen die Karte (noch) nicht
-    a=np.asarray(Image.open(f).convert('RGB'))>127; c=(a[...,0]*1+a[...,1]*2+a[...,2]*3).clip(0,3).astype('uint8'); c=bauen(c,json.load(open(f[:-3]+'json'))[2]/c.shape[0]).ravel(); e=np.flatnonzero(np.diff(c))+1; st=np.r_[0,e]; ln=np.diff(np.r_[st,len(c)]); b=bytearray()
+    if nur and k not in nur: continue
+    if k in ('mia','chn') and k not in nur: continue   # nutzen die Karte (noch) nicht
+    a=np.asarray(Image.open(f).convert('RGB'))>127; c=(a[...,0]*1+a[...,1]*2+a[...,2]*3).clip(0,3).astype('uint8'); c=(c if k in WUE else bauen(c,json.load(open(f[:-3]+'json'))[2]/c.shape[0])).ravel(); e=np.flatnonzero(np.diff(c))+1; st=np.r_[0,e]; ln=np.diff(np.r_[st,len(c)]); b=bytearray()
     for v,n in zip(c[st],ln):
         n=int(n)
         while n>0:
