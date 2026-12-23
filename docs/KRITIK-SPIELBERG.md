@@ -55,3 +55,9 @@ Bestanden: Kommandostände, Kiesbetten, Randsteine/Farbstreifen, Asphalt, Banden
 - [ ] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge · 3 A Boxen: oberstes Geschoss endet, dann niedriger mit Dachterrassen
 - [ ] 4 A grauer Bogenfleck am Hang hinter Kurve 1 · 5 A Weg endet abgeschnitten, Büsche darauf · 6 A Bodenränder Start-Ziel, gelbe Grasflecken
 - [ ] 8 B Mittelbau aus der Nähe prüfen · 9 B schwarze Reifenreihe wellig, strukturlos · 10 B Kreisfläche und Teich dunkel
+
+## Selbst gesehen 23.12. 07:25 (vor Runde 7 beheben)
+- Böschungen der Hangtribünen schließen lückenlos an: gut.
+- Schwarzer flacher Fleck auf der Asphaltfläche innen (Blick von m 640 Richtung m 570).
+- Harte Dreieckskanten im Gras innen (Blick von m 250 Richtung m 150), Gras dort zu grell; Böschung unter den Tribünen mit sichtbaren Facetten.
+- Graue Asphaltflächen innen mit welligem Rand: gegen das Luftbild prüfen.
