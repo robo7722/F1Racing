@@ -106,3 +106,12 @@ Einzelheiten: `_bots/wzA/docs/UEBERGABE-MONACO-SINGAPUR-BAKU.md`. Seit den letzt
 - [ ] A Singapur: Esplanade (geschlossene Schale), The Shoppes, ArtScience-Vorplatz; Dreiecke 700.000 bis 765.000 statt 594.000; helle Fernhäuser ansehen
 - [ ] A Baku: Regierungsgebäude (Fotofelder), Hang unter den Flame Towers; Doppeltor ansehen
 - [ ] Beim Übernehmen: boden.bin mit neuem Eintrag baku mischen; geänderter Felsanteil in mcMountains (gemeinsamer Code) prüfen
+
+## Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Etappe 2; Übergabe Bot C, 23.12.; Branch `wahrzeichen-C`, Commit f96cfa2, noch NICHT übernommen)
+Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs im letzten Kritikerlauf durchgefallen, danach teils nachgebessert, nicht neu geprüft. Montréal, Suzuka, Melbourne auf diesem Stand noch nicht gerendert.
+- [ ] A Silverstone: National-Boxen mit flachen Garagenfotos statt Räumen
+- [ ] A Shanghai: Boxen-Stirnseite weiße Kästen; Gras statt Asphalt an den Türmen; Lotus-Tribüne Schmalseite und Hang; Rückseite der Haupttribüne
+- [ ] A Montréal: Habitat 67 zu geschlossen, Casino-Vorbau zu flach, Hafenfront dünn bebaut
+- [ ] A Suzuka: Sockel an Hangtribünen bis 3,9 m, Medienzentrum steht frei, Tribünenende am Riesenrad in Blöcken, Lücke an der Kreuzungsmauer
+- [ ] A Melbourne: Säulenpappeln am Ufer · [ ] A Interlagos: Boxenmembran zu hoch gewölbt
+- Werkzeug: `tools/gelaende/luftbild_umriss.py` gleicht den Versatz der Luftbilder aus (Shanghai 36 m, Silverstone 16 m, Montréal 12 m)
