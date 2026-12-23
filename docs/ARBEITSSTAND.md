@@ -108,3 +108,10 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Abschlussprüfungen gestartet: Schwebeprüfung suz sil mel mtl, Bandenstufen chn mia bhr jed qat.
 - 03:10: Nordschleife von Bot D übernommen (0bd7d81: Gelände aus amtlichem Laserscan, Burg, Ort, Kaiser-Wilhelm-Turm, Hotel, 107.000 Tafelbäume); neben den Fotos gut, Kritiker Runde 3 läuft. s1 liegt 153.000 Dreiecke über vorher -> Bot D entlastet und misst danach alle Strecken alt/neu (docs/LEISTUNG-VERGLEICH.md). Quellenhinweis „© GeoBasis-DE / LVermGeoRP 2026, dl-de/by-2-0“ behalten.
 - 03:13: ElevenLabs gemessen: Bruchstein Nordschleife 61 Credits; Kontostand 2.373 von 121.659 verbraucht. Zwischen den beiden Bildern sind weitere 103 Credits abgegangen, die nach den Protokollen von keinem Bot dieser Sitzung stammen (andere Sitzung mit demselben Konto?).
+
+## NUTZUNGSLIMIT ERREICHT (23.12. 03:38) – hier weitermachen
+1. Bilder ansehen, die fertig sind oder noch laufen (Scratchpad/neu/<strecke>): bcn_st0–4 (Gras an der Zielgeraden nach Bodenkarten-Korrektur), zan_st0–3 (lückenlose Blöcke, auslaufende Reifenstapel, graubraunes Gebüsch), spa (Keil am Anschluss, rote Farbfelder), nos (neuer Bruchstein wz_nos_stein).
+2. hang.js auswerten: bhr jed qat nos, dazu zan spa nach dem Auslaufen der Stapelenden. Gemessen 0 m: chn, mia und alle früheren.
+3. Danach Kritiker: Barcelona Runde 4, Zandvoort Runde 3, Spa Runde 7, Spielberg Runde 6. Funde stehen in docs/KRITIK-*.md.
+4. Bots: Stände mit mb.sh holen (A mc/sgp/baku, B Golf + Abu Dhabi Umgebung, C Übersee, D Nordschleife + Leistungsvergleich docs/LEISTUNG-VERGLEICH.md, E Las Vegas Runde 4).
+5. Offen: Monaco Gesamteindruck, Klipp-Prüfung und Bodenlöcher je Strecke, Leistung, Zusammenführen von origin/main, Version und sw.js, Vault-Notiz, Vorher/Nachher-Bilder, Freigabefrage. Nichts auf main ohne Go.
