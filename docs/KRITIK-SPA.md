@@ -100,12 +100,18 @@ Kein Vergleichsfoto für m 1900, 3000, 4350, 5500.
 - [x] 4 A (Rückblick m 1120 rechts, m 430, m 950) Tribünen enden in hohen glatten Betonwangen; echt offene Stützen, Geländer, Gerüst
 - [x] 5 A (Start/Ziel, Boxendach) Reihe schwarzer Wellenbögen über der Dachkante; echt helle flache Dächer
 - [x] 6 A (m 950 rechts) Zelttribüne ohne sichtbaren Unterbau, steckt in Bäumen, Baum als Punktraster dahinter
-- [ ] 7 B (Rückblick m 1120) Langhaus, Einzelhaus, kleine Tribünen verstreut auf leerer Wiese; weißes Dach überstrahlt
-- [ ] 8 B Auslauf Raidillon: Farbflächen zu schmal, viel Grau
-- [ ] 9 B (m 860 rechts) leere graubraune Fläche, Randstreifen bricht ab
-- [ ] 10 B (m 430 links) Fels weich und ohne Tiefe
-- [ ] 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
-- [ ] 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck
+- [x] 7 B (Rückblick m 1120) Langhaus, Einzelhaus, kleine Tribünen verstreut auf leerer Wiese; weißes Dach überstrahlt
+  - Behoben 23.12.: Langhaus war keins: aus dem Luftbild falsch erkanntes, 96 m langes Zelt (`ZELTE.spa`); auf den Fotos 2022/2023 steht dort nichts, entfernt. Container am Hang ebenfalls weg, Fensterrahmen der kleinen Bauten grau statt weiß. Das Einzelhaus (173/−938) steht in der Karte (OSM), bleibt; kein Foto davon.
+- [x] 8 B Auslauf Raidillon: Farbflächen zu schmal, viel Grau
+  - Behoben 23.12.: Farbflächen breiter und von Anfang an fast voll, weniger Grau (Fotos 2022/2023, Luftbild); Anfang und Ende ohne harte Querkante, Randasphalt läuft schräg an.
+- [x] 9 B (m 860 rechts) leere graubraune Fläche, Randstreifen bricht ab
+  - Behoben 23.12.: Ursache: Asphalt der Bodenkarte war dunkler als der Randstreifen. Jetzt gleicher Asphalt bis zur Mauer (m 770 bis 918), Bodenkarten-Asphalt in Spa 22 % heller.
+- [x] 10 B (m 430 links) Fels weich und ohne Tiefe
+  - Behoben 23.12.: Fels von der Seite aufgelegt statt über den Hang gezogen, Schichtbänke, Klüfte, Relief, gelblich brauner Ton wie Foto 2022. Dabei gefunden und behoben: Felsfuß ragte bei m 1070 über die Reifenmauer.
+- [x] 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
+  - Behoben 23.12.: Mähstreifen in Spa auf 40 % und nicht am Hang, dort fleckig hohes Gras; Büsche aufrecht statt flach. Kein Vergleichsfoto für m 1900/3000.
+- [x] 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck
+  - Behoben 23.12.: Dunkle Plane mit Stützen statt Betonriegel, Sitzreihen offen (Foto 2022). Der Höhenunterschied der Oberkante bleibt: es sind zwei getrennte Tribünen, auf dem Foto ebenso verschieden hoch. Schwarzer Fleck in aktuellen Bildern nicht mehr zu sehen.
 
 Überarbeitung nach Runde 8 (23.12., an 8 Spielbildern angesehen, noch nicht erneut vom Kritiker geprüft):
 - 1: Fichten als breite, spitz zulaufende Kegel (`spitz` in `TREE_STYLE.spa`); Laubbäume bis auf die Mischung unverändert.
