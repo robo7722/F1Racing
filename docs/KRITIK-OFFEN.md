@@ -38,10 +38,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
 - [~] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge (feine Höhendaten drin)
 - [~] 3 A Boxen: oberstes Geschoss nach Luftbild nur x 88–174, 186–210, 222–246, 318–385, dazwischen Dachterrasse (23.12. 07:57 gebaut, ansehen)
-- [ ] 4 A grauer Bogenfleck am Hang hinter Kurve 1
+- [x] 4 A grauer Bogenfleck am Hang hinter Kurve 1
 - [ ] 5 A Weg endet abgeschnitten, Büsche darauf
 - [ ] 6 A Bodenränder Start-Ziel, gelbe Grasflecken
-- [~] 7 A dunkle Stirnwand der Hangtribüne
+- [x] 7 A dunkle Stirnwand der Hangtribüne
 - [ ] 8 B Mittelbau aus der Nähe prüfen
 - [ ] 9 B schwarze Reifenreihe wellig, strukturlos
 - [~] 10 B Kreisfläche und Teich dunkel
@@ -49,6 +49,8 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] A Infield: Haus mit verschachteltem Dach, das es im Luftbild nicht gibt; kleines Haus auf grauer Scheibe in der Hangwiese (Runde 1, nachsehen)
 - [ ] Eigene Funde 07:25: schwarzer Fleck auf dem Asphalt innen; Dreieckskanten im Gras; Böschung mit Facetten; Asphaltflächen gegen Luftbild prüfen
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
+- [x] 23.12. Empfangsgebäude und zwei Hallen schwebten (Höhe doppelt addiert); Seitenwangen aller Tribünen schräg statt getreppt; Grashänge gedämpft
+- [x] klipp 23.12.: 22 Funde; Sockel zu hoch m 482–726 und 3812–3858 liegen hinter der Grasböschung, von der Strecke nicht zu sehen
 
 ## Barcelona (Runde 10, 23.12.: 3 A)
 - [x] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)
