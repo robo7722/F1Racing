@@ -41,6 +41,8 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] Alle 12 Funde stehen einzeln in `docs/KRITIK-Autos.md`
 
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
+- [ ] NUTZER 23.12.: Hügel wirken unnatürlich: Keil unter der Tribüne nach Start-Ziel samt Wall (Blick m 330), Hang mit hellen Bändern unter dem Wald (m 3780), Hang unter der Osttribüne mit Stufen und Wegflecken (m 2010)
+- [~] gelbgrüne Grasbüschel an der Bande an den Rasen angeglichen
 - [x] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010: Luftbild zeigt dort Kies, so gebaut und 08:15 angesehen
 - [x] einzelne Bremsspuren (07:58 angesehen: gut)
 - [x] Boden ragt in die Sitzreihen der Tribüne bei m 818 (0,6 m; trib.js 23.12. 07:58): zwei weitere Messungen am aktuellen Stand (tribw.js, klipp.js) finden dort keinen Boden in den Reihen
@@ -60,6 +62,20 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Lücken zwischen den Böschungen der Hangtribünen geschlossen
 - [x] 23.12. Empfangsgebäude und zwei Hallen schwebten (Höhe doppelt addiert); Seitenwangen aller Tribünen schräg statt getreppt; Grashänge gedämpft
 - [x] klipp 23.12.: 22 Funde; Sockel zu hoch m 482–726 und 3812–3858 liegen hinter der Grasböschung, von der Strecke nicht zu sehen
+
+## Barcelona (Runde 11, 23.12.: durchgefallen, 3 A)
+- [ ] R11 1 A Kurve 10: Asphaltsichel fleckig und ausgefranst in Gras und Kies (spiel_5, 6); Luftbild: klare Kante, daneben Grasstreifen und Sand
+- [ ] R11 2 A Tribünen Kurve 10 direkt hinter schwarzem Band; foto_3: weiße Mauer, Grasböschung, dann Ränge (gleiche Tribünen: angenommen)
+- [ ] R11 3 A Gras grellgrüne, moosartige Flecken auf graubraunem Grund (Büschelfarbe 23.12. 11:05 für alle Strecken angeglichen, Barcelona noch nicht neu angesehen)
+- [ ] R11 4 B Baumkrone löst sich in Punktraster auf (spiel_1)
+- [ ] R11 5 B kugelige Büsche innen Kurve 10, Luftbild: trockene Wiese
+- [ ] R11 6 B Zeltbau: Wände wie Betonplatten
+- [ ] R11 7 B Stirnseite Haupttribüne zu geschlossen; foto_0: Stützen, Treppe, Geländer
+- [ ] R11 8 B Tribüne an der Geraden flach; foto_2: hoch auf dunklem Stahlgerüst
+- [ ] R11 9 C weiße Kastenbauten ohne Tiefe (spiel_0)
+- [ ] R11 10 B Gäste auf dem Boxenbalkon flacher Fotostreifen, evtl. zu groß (Proportionen nachmessen)
+- [ ] R11 11 B Mauer Kurve 10 wechselt abrupt grau/rot, evtl. Höhensprung
+- [ ] R11 12 B Bergkette hinter Turm und Tribüne fehlt praktisch
 
 ## Barcelona (Runde 10, 23.12.: 3 A)
 - [x] R10 1 A Schwarzes Feld im Dachbogen der Haupttribüne (spiel_2, spiel_3)

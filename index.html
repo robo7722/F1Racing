@@ -7363,14 +7363,15 @@ function grassTufts() {
   geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(new Array(36).fill(0).map((_, k) => k % 3 === 1 ? 1 : 0), 3)); geo.computeBoundingSphere();
   const mat = distFade(lam({ map: TEX.tuft, alphaTest: 0.4, alphaToCoverage: true, side: THREE.DoubleSide, roughness: .95, color: foto ? new THREE.Color(TH.groundTint ?? 0xffffff).multiply(new THREE.Color(...gain)) : TH.groundTint ?? 0xffffff }), 40, 68);
   { const prev = mat.onBeforeCompile, pk = mat.customProgramCacheKey;   /* Halme immer wie der Boden beleuchten (Normale nach oben) – sonst sind die Rückseiten der Flächen schwarz */
-    mat.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+    const wieBoden = !(FLA && (FLA.wueste || FLA.duene)); mat.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r);
+      if (wieBoden) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ), diffuseColor.rgb, 0.62 ) * vec3( 0.86, 0.90, 0.95 );');   /* dieselbe Entsättigung wie der Rasen darunter (groundVar) – sonst stechen die Büschel gelbgrün heraus */
       if (foto) sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
       #ifdef USE_INSTANCING
       { float gr = fract( sin( dot( instanceMatrix[ 3 ].xz, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); vMapUv.y -= ${dry ? 'gr < 0.7 ? 0.5 : 0.25' : kurz ? '0.0' : 'gr < 0.62 ? 0.0 : gr < 0.93 ? 0.25 : gr < 0.95 ? 0.5 : 0.75'}; }   // Sorte: kurz, lang, trocken, Wiesenrand
       #endif`);
       sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       normal = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );`); };
-    mat.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tuftUp' + (foto ? dry ? 'D' : kurz ? 'K' : 'F' : ''); }; }
+    mat.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|tuftUp2' + (wieBoden ? 'b' : '') + (foto ? dry ? 'D' : kurz ? 'K' : 'F' : ''); }; }
   const per = Math.max(4, Math.round(40 / DS)), dens = (S.gfx === 'ultra' ? 1.5 : 1) * (L > 9000 ? 0.4 : 1), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), cc = new THREE.Color();
   for (let a = 0; a < N; a += per) for (const sg of [-1, 1]) { const L0 = []; const Wd = sg < 0 ? WL : WR;
     for (let i = a; i < Math.min(N, a + per); i++) { const lo = HW[i] + 2.2, hi2 = Math.min(Wd[i] - 0.9, HW[i] + 24); if (hi2 - lo < 0.6 || (NOWALL[i] & (sg < 0 ? 1 : 2) && !POCK[i])) continue;
