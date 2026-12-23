@@ -12,3 +12,7 @@ Gesamt: DURCHGEFALLEN. Bestanden: Tribünen/Zuschauer (mit B), Licht/Himmel (mit
 - [~] (Dächer grau mit Attika, ansehen; Lichtmast offen) B10 (allg) Weiße Dächer/Wände überstrahlt; Lichtmast fast schwarz
 - [ ] B11 (allg) Zuschauer wie flache Karten, weiße/orange Vierecke; eine Tribüne ohne Zuschauer
 - [~] (Wald dichter, ansehen) B12 Ferne Hügel kahl/wüstenhaft (echt: dichter Wald); heller Streifen am Horizont wie Wasser
+
+# Runde 2 (23.12. 01:41): bestanden: Anzeigeturm, Himmel/Licht, keine Höhenstufen; übrige durchgefallen
+- [ ] A1 Bande steht mitten im lackierten Auslauf · A2 Kontrollturm: heller Bau mit großer Logotafel, Antennen, Fahnen · A3 Dachträger wie Striche · A4 Glasgeschoss hoch und geneigt · A5 Seitenstreifen der Zielgeraden: Gras statt Schotter
+- [ ] B7 weiße Betonmauern statt bunter Bahnen · B8 Boxen mit Terrassen und Fahnen, runder Startturm · B9 Bergketten · B10 Kugelbäume, Zypressen · B11 Zuschauer/Kies · B12 Autoheck
