@@ -136,3 +136,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Kritiker Runde 8 läuft (Mappe krit_bcn8 im Zwischenordner). Danach Spielberg.
 - Offen aus Bot B: Klipp-Prüfung der übrigen Strecken nach dem Umbau, Abu Dhabi ungesehen (docs/ETAPPE-2-GOLF-AMERIKA.md).
 - 23.12. 09:50: Wochenlimit bei 13 % (Woche begann 23.12. 03:00). Nutzer: Wochenlimit auf keinen Fall fürs Spiel aufbrauchen. Grenze 50 %, Regel in `CLAUDE.md`. KI-Server geprüft (Vault): kein Umzug, keine eigene Grafikkarte. Spielberg: Empfangsgebäude und Betriebshallen schwebten (Höhe doppelt addiert, `userData.fixed` fehlte), Sandflecken hinter Kurve 1 und am großen Kiesbett nach Luftbild ersetzt, Mauern dort weiter außen.
+
+- 23.12. 10:33: Fahrertexturen, Autolack (Klarlack weich, weniger satt, Sichtcarbon, Fugen, Dreck nimmt mit Verschleiß zu), Reifen (glatt -> rau, Schrift matter), Halo im Cockpit unsichtbar vor dem Himmel, Spiegel mit Horizont. Angesehen in Spielberg: Ferrari, McLaren, Mercedes, F2. Offen: Kritiker, Nacht, Regen, Leistung alt/neu.

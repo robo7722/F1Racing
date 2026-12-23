@@ -11,9 +11,9 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 | Nr. | Schritt | fertig spätestens bei | Stand |
 |---|---|---|---|
-| 1 | Spielberg: bekannte Funde | 16 % | 🔧 |
-| 2 | Gemeinsam: Bäume, Büsche, Zuschauer, Gras, Bodenränder, Asphalt, Garagen (wirkt auf alle Strecken, deshalb vorgezogen) | 23 % | ⬜ |
-| 3 | Gemeinsam: Autos, Fahrer, Reifen, Lenkrad, Cockpit, Hände | 27 % | ⬜ |
+| 1 | Spielberg: bekannte Funde | 16 % | 🔶 |
+| 2 | Gemeinsam: Bäume, Büsche, Zuschauer, Gras, Bodenränder, Asphalt, Garagen (wirkt auf alle Strecken, deshalb vorgezogen) | 23 % | 🔶 |
+| 3 | Gemeinsam: Autos, Fahrer, Reifen, Lenkrad, Cockpit, Hände | 27 % | 🔧 (Fahrer, Lack, Reifen, Dreck, Halo, Spiegel gebaut) |
 | 4 | Kritiker Barcelona R11 und Spielberg R7, A-Funde beheben | 30 % | ⬜ |
 | 5 | Spa (R8) und Zandvoort (R3) | 35 % | ⬜ |
 | 6 | Monza und Ungarn, erster Kritiker | 39 % | ⬜ |
