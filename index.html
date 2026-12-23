@@ -8209,7 +8209,11 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
   }
   // Gummispur auf der Ideallinie – nur ab Bremspunkt bis Kurvenausgang
   const RUB = new Uint8Array(N); { const pr = buildProfile(42, VTOP, 44, KR); for (let i = 0; i < N; i++) { if (KP[i] > 1 / 260) { RUB[i] = 1; continue; } for (let m = 2; m < Math.round(170 / DS); m += 3) if (pr[(i + m) % N] < pr[i] - 4) { RUB[i] = 1; break; } } const t2 = filt(RUB, 4, 'max'); for (let i = 0; i < N; i++) RUB[i] = t2[i] > .5 ? 1 : 0; }
-  hStrip(i => RL[i] - 0.9, i => RL[i] + 0.9, .023, .023, new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .2, depthWrite: false, ...po(-3) }), { uFixed: true, mask: i => RUB[i] });
+  /* Gummiabrieb auf der Ideallinie: zwei weich auslaufende Radspuren mit Schlieren statt eines schwarzen Bands mit harter Kante */
+  const gumT = canvasTex(256, 1024, (g, w, h) => { const I = g.createImageData(w, h), D = I.data, sp = new Float32Array(w); for (let k = 0; k < 46; k++) { const c = (Math.random() < .5 ? .33 : .67) * w + (Math.random() - .5) * w * .3, b = 1 + Math.random() * 5, a = (Math.random() - .35) * .32; for (let x = 0; x < w; x++) sp[x] += a * Math.exp(-((x - c) ** 2) / (2 * b * b)); }
+      for (let y = 0; y < h; y++) { const l = .86 + .14 * Math.sin(y / h * Math.PI * 2) * Math.sin(y / h * Math.PI * 6 + 1); for (let x = 0; x < w; x++) { const u = x / (w - 1), e = Math.min(1, Math.min(u, 1 - u) / .22), f = .42 * Math.exp(-((u - .5) ** 2) / .045) + .5 * Math.exp(-((u - .33) ** 2) / .009) + .5 * Math.exp(-((u - .67) ** 2) / .009), q = (y * w + x) * 4; D[q] = 14; D[q + 1] = 14; D[q + 2] = 16; D[q + 3] = 255 * Math.max(0, Math.min(1, (f + sp[x] * f) * l * e * e * (3 - 2 * e) + (Math.random() - .5) * .08 * f)); } } g.putImageData(I, 0, 0); });
+  gumT.userData.own = true; gumT.wrapS = THREE.ClampToEdgeWrapping; gumT.wrapT = THREE.RepeatWrapping; gumT.anisotropy = 8;
+  hStrip(i => RL[i] - 1.9, i => RL[i] + 1.9, .023, .023, new THREE.MeshBasicMaterial({ map: gumT, transparent: true, opacity: .34, depthWrite: false, ...po(-3) }), { uFixed: true, vScale: 46, mask: i => RUB[i] });
 
     if (MALFL[Object.keys(TRACKS).find(q => TRACKS[q] === TRK)]) for (const [f, P, txt] of MALFL[Object.keys(TRACKS).find(q => TRACKS[q] === TRK)]) { /* lackierte Ausläufe nach Luftbild: auf ein feines Netz gemalt, das dem Boden folgt */
       const x0 = Math.min(...P.map(q => q[0])) - 1, x1 = Math.max(...P.map(q => q[0])) + 1, z0 = Math.min(...P.map(q => q[1])) - 1, z1 = Math.max(...P.map(q => q[1])) + 1, b = x1 - x0, h = z1 - z0, px = Math.min(12, 1024 / Math.max(b, h));
@@ -8479,7 +8483,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
      zwei Ränge mit Logenband dazwischen und Membrandach aus aneinandergereihten Segeln mit Mastspitzen und Flutlicht darunter.
      Reihenfolge der Kinder bleibt: [0] Baukörper, [1] Rückwand, [2] Zuschauer, danach Dach (roofM) und Tragwerk (concM) – Strecken mit eigenem Dach entfernen diese beiden */
   const buildStand = (grp, len, dep, hgt, zwei = zelt && dep >= 18 && len >= 24) => {
-    if (TRK === TRACKS.zan && Math.hypot(grp.position.x, grp.position.z + 75) > 75) grp.userData.ohneDach = grp.userData.sockel = true;   /* Luftbild: nur die feste Haupttribüne hat ein Dach, die übrigen sind offene Gerüsttribünen zum Rennen */
+    if (TRK === TRACKS.zan && Math.hypot(grp.position.x, grp.position.z + 75) > 75) { grp.userData.ohneDach = grp.userData.offen = true; const P = [], st = col(0x9aa2a8), hb = hgt * .62, xe = dep * .86, nz = Math.max(2, Math.round(len / 2.6)); for (let k = 0; k <= nz; k++) { const z = -len / 2 + .12 + k * (len - .24) / nz; for (let x = 1.6; x <= xe; x += 2.4) { const y = Math.max(.4, hb * (x - 1.5) / (xe - 1.5) - .5); P.push([box(.08, y + 1, .08, x, (y - 1) / 2, z), st]); if (k === 0 || k === nz || k % 4 === 0) { P.push([box(2.4, .06, .06, x + 1.2, Math.max(.2, y * .5), z), st]); if (y > 1.4) P.push([new THREE.BoxGeometry(Math.hypot(2.4, y), .05, .05).rotateZ(Math.atan2(y, 2.4)).translate(x + 1.2, y / 2, z), st]); } } } const sk = new THREE.Mesh(mergeParts(P), lam({ vertexColors: true, roughness: .5, metalness: .4 })); sk.castShadow = true; grp.userData.geruest = sk; }   /* Luftbild: nur die feste Haupttribüne hat ein Dach, die übrigen sind offene Gerüsttribünen zum Rennen; Stahlgerüst sichtbar statt Betonkeil */
     grp.userData.stand = [len, dep]; (window.__standGroups = window.__standGroups || []).push(grp);   /* für die QC-Prüfung 'schwebende Tribünen' und tribuenenFrei */
     const fein = S.gfx !== 'low', parts = [], stahl = col(0x5d666f), hell = col(0xc9ced3), so = grp.userData.sockel ? .45 : hgt > 8 ? (zwei ? 2.7 : 1.7) : .7, x0 = 1.5, R = [];
     const add = (w, h, d, x, y, z, c) => parts.push([box(w, h, d, x, y, z), c]);
@@ -8530,6 +8534,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       if (fein) for (let k = 0; k < 5; k++) T2.push([rot(box(.12, .18, len + .6, -wR / 2 + .4 + k * (wR - .8) / 4, -.2, 0)), stahl]);
       T2.push([rot(box(.14, .8, len + 1.1, -wR / 2 - .02, -.2, 0)), hell]);
       const tw = new THREE.Mesh(mergeParts(T2), concM); tw.castShadow = true; grp.add(tw); }
+    if (grp.userData.geruest) { grp.add(grp.userData.geruest); delete grp.userData.geruest; }   /* zuletzt: die Reihenfolge der übrigen Kinder zählt */
   };
   const standP = [];
   const stand = (s, side, len, chain = false) => {
