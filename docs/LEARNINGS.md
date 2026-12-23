@@ -1,0 +1,21 @@
+# Learnings: Fehler, die sich wiederholt haben (Stand 23.12.2026)
+
+Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler hier ergänzen, nicht nur im Arbeitsstand.
+
+| Was schiefging | Warum | Was ich ab jetzt tue |
+|---|---|---|
+| Stellen als fertig gemeldet, die der Nutzer oder der Kritiker sofort bemängelt hat (grober Schotter, schwarzer Fleck, blauer Block) | Nur ein verkleinertes Übersichtsbild angesehen | Jedes Bild auch vergrößert ansehen, unten links/rechts und an Rändern, neben dem Originalfoto. Selbstprüfliste in `STRECKEN-ANLEITUNG.md` komplett abhaken |
+| Am Aussehen gedreht (Farbe, Helligkeit), statt die Ursache zu finden | Vermutet statt gemessen | Erst messen, was an der Stelle liegt (Netz, Material, Normale, Textur), dann ändern. Beispiele: Schotter = Grasrelief unter Asphalt; Fleck = Dreiecke mit Normale nach unten; helle Baumsäume = Hintergrund in der Maske |
+| Neues verschlechterte etwas anderes (neuer Randbelag zu hell, Kiesel riesig, Büschel weg) | Nach dem Austausch nur die eine Stelle geprüft | Vorher Mittelwert und Korngröße der alten Textur messen und treffen; danach feste Prüfblicke der Strecke rendern und eine zweite Strecke auf Ladefehler |
+| Derselbe Fehler auf jeder Strecke neu | Je Strecke Sonderlösungen gebaut | Fehler im gemeinsamen Baustein beheben, Sonderlösungen entfernen |
+| Muster über die ganze Fläche gelegt (Bremsspuren quer über die Bahn, Randbelag, Rauschen) | Nicht gefragt, wo es in echt vorkommt | Vor dem Bauen einen Satz notieren: wo, wie groß, warum dort. Dann erst bauen |
+| Zu früh zum Kritiker, dadurch viele Runden | Bekannte Funde waren noch offen | Kritiker erst, wenn die eigene Prüfliste ohne offene Punkte ist |
+| Zeitangaben („2 bis 4 Stunden“) nicht gehalten | Prüfrunden und neue Wünsche nicht eingerechnet | Restpunkte zählen und nennen; Zeit nur als grobe Schätzung mit dem größten Risiko dazu |
+| Viele Baustellen gleichzeitig | Neues begonnen, bevor Altes fertig war | Eine Strecke fertig machen. Neue Wünsche sofort notieren, dann der Reihe nach |
+
+## Technische Fallen
+- Netze mit eigener Höhe brauchen `userData.fixed = true`; Lambert ohne Umgebungslicht wirkt fast schwarz, `lam()` nehmen.
+- Enden von Streifen immer weich auslaufen lassen; Masken schalten hart.
+- Freigestellte Texturen: Lücken gehören in die Maske, unter der Maske muss die Farbe weiterlaufen.
+- Schattenvergleiche nie auf Texel runden, sonst Treppen.
+- Zwei Spielläufe gleichzeitig: Millisekunden nicht vergleichbar, Leistung immer allein messen.
