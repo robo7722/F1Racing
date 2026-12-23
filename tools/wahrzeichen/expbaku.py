@@ -33,5 +33,12 @@ for x in X:
     if f<=1: f=1
     if alt: f=min(f,3)
     out.append([st,x['i']%8,min(f,48),R(p,.5 if d<60 else 1.1)])
+_g=lambda r:Polygon([(r[i]/10,r[i+1]/10) for i in range(0,len(r),2)]).buffer(0)
+gv=_g(N['gov']); from shapely.geometry import box
+fp=unary_union([gv.convex_hull.buffer(9,join_style=2),Polygon([(846,-545),(872,-478),(985,-520),(962,-600)])]).difference(KO.buffer(1.2)).difference(gv.buffer(-.3)).difference(unary_union([_g(q[3]).buffer(.4) for q in out]))
+fp=max(fp.geoms if hasattr(fp,'geoms') else [fp],key=lambda q:q.area); fp=Polygon(fp.exterior) if fp.interiors and max(Polygon(i).area for i in fp.interiors)<30 else fp; print('Platz',round(fp.area),len(fp.interiors)); 
+if fp.interiors:   # Ring aufschneiden, Deckel kennt keine Löcher
+    x0=gv.centroid.x; c=LineString([(gv.centroid.x,gv.centroid.y),(x0-60,gv.centroid.y-160)]).buffer(.05); fp=max((lambda q:q.geoms if hasattr(q,'geoms') else [q])(fp.difference(c)),key=lambda q:q.area); print('nach Schnitt',round(fp.area),len(fp.interiors))
+N['fplatz']=R(fp,.3)
 js='/* Gebäude um den Baku City Circuit: Grundrisse und Geschosse aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL), Dezimeter; [Bauart, Spielart, Geschosse, Umriss] */\nconst WZA_BAKU = '+json.dumps(dict(T=out,N=N),separators=(',',':'))+';'
 open('wzA_src/data_baku.js','w').write(js); from collections import Counter; print(len(out),sum(len(q[3])//2 for q in out),len(js),Counter(q[0] for q in out),weg[:10])
