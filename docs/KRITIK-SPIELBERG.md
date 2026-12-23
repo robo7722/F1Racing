@@ -31,3 +31,13 @@ Bestanden: Wahrzeichen (eingeschränkt), Tribünen (eingeschränkt), Banden/Zäu
 - [ ] A5 Berge glatte Kuppen ohne erkennbaren Wald, heller Streifen am Fuß
 - [x] (23:31 angesehen) A6 Häuser mit rotem Satteldach im Infield, echt flache Hallen
 - [ ] B8 Bandenwechsel · B9 Keilwand der zweiten Hangtribüne · B10 Laub zu hell · B11 Zuschauer Konfetti · C12 Fahrbahn zu dunkel/bläulich
+
+# Runde 4 (23.12. 01:55): durchgefallen
+Bestanden (z. T. mit B-Mängeln): keine Höhenstufen (Tribünen, Banden, Zäune), Kiesbetten, Randsteine, Bäume, Zuschauer, Himmel/Licht.
+- [ ] A1 Mittelbau: schräg geschnittener, auskragender Metallkörper mit trapezförmigem Fensterband, Lamellen, Terrassen (statt Kasten mit weißem Würfel)
+- [ ] A2 Start-Ziel-Dach grau gerippt, reicht bis an den Mittelbau
+- [ ] A3 Rückseite Start-Ziel-Tribüne: Grasböschung mit Treppen statt 8–10 m Wand; Hangtribüne: Graskeil am Ende abflachen
+- [ ] A4 Berge steil und dicht bewaldet, heller Streifen davor weg
+- [ ] A5 gezackte/fleckige Bodenränder · A6 Auslauf hellgrau statt schwarz, dunkle Ovalfläche und grauer Körper in Kurve 1 klären
+- [ ] A7 Kurve 1 innen: Leitplanke weiter weg (breiter Grasstreifen); Reifenstapel dunkel-weiß-blau; Zaunpfosten oben abgeknickt
+- [ ] B8 Haus mit Fenstern, Boxenstirnseite, oberstes Boxengeschoss nur teilweise · B9 türkisgrüne Streifen an den Randsteinen, Teich dunkel · B10 100er-Schild mit Ständer, Kies unregelmäßig, Linie im Grashang
