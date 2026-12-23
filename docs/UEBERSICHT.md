@@ -1,10 +1,10 @@
 # Übersicht Grafik-Umbau: was erledigt ist, was ansteht
 
-**Zuerst lesen.** Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, gegen 21:45: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
+**Führende Aufgabenliste: `AUFGABEN.md`.** Diese Datei zeigt nur den Status je Strecke. Wird nach jedem Schritt aktualisiert (Nutzer 22.12.2026, gegen 21:45: „Verliere nicht den Überblick“). Einzelheiten: ARBEITSSTAND.md (Technik), OFFENE-PUNKTE.md (Wünsche und Ideen), WAHRZEICHEN.md (Einzelliste), CHAT-NOTIZEN.md (Aussagen des Nutzers).
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
 Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
-## TAFEL (führend; nur hier steht, was gerade dran ist) – 23.12.2026, 10:00
+## ALTE TAFEL bis zur Testversion 3.10 (nicht mehr führend; aktuell ist `AUFGABEN.md`) – 23.12.2026, 10:00
 **Welche Datei wofür:** KRITIK-OFFEN.md = Abhakliste aller Funde je Strecke · OFFENE-PUNKTE.md = Wünsche des Nutzers A bis D · ARBEITSSTAND.md = Technik und Verlauf. Neue Punkte sofort dort eintragen, nie nur im Chat.
 
 **Grenze (Nutzer 23.12.):** „50% des Wochenlimits dürfen wir nutzen“, „plane deine weitere arbeit so ein damit duz es bis 50% schaffst“. Stand 09:50: 13 %, Neustart 30.12. Höchstens EIN Bot.

@@ -1,0 +1,59 @@
+# Aufgaben: die einzige führende Liste (wird über CLAUDE.md automatisch geladen)
+
+**Grenzen:** Branch `grafik-modelle`; nichts auf `main` ohne ausdrückliches Go des Nutzers. Höchstens ein Bot. Halt bei 50 % Wochenverbrauch (zuletzt 24 %, 23.12.2026, vom Nutzer genannt; in der Cloud nicht ablesbar), ab 40 % keine neue Strecke. Neue Gestaltung erst als Bild. OneDrive/Vault darf immer benutzt werden (Nutzer 23.12.2026).
+
+**Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
+
+**Welche Datei wofür:** hier = was zu tun ist · `LEARNINGS.md` = Fehler und Lösungen · `KRITIK-OFFEN.md` = alle Funde je Strecke · `UEBERSICHT.md` = Status je Strecke · `OFFENE-PUNKTE.md` = Wünsche und Ideen · `CHAT-NOTIZEN.md` = Aussagen des Nutzers · `ARBEITSSTAND.md` = Technik und Verlauf.
+
+## Aufgabentafel (wer macht was, nach jedem Schritt nachführen)
+| Wer | Aufgabe | Stand |
+|---|---|---|
+| Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
+| Bot (Branch `grafik-funde`) | mittlere Funde Monza, dann Zandvoort, dann Spa | läuft seit 23.12. 22:20 UTC |
+| danach Kritiker | Ungarn Runde 1 | wartet |
+| danach Bot | `wahrzeichen-C` übernehmen (Silverstone, Shanghai, Montreal, Suzuka, Melbourne, Interlagos) | wartet |
+| danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
+
+## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
+- [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
+- [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
+- [~] (Wände blau, dunkle Felder und Türkis gebaut; offen: Schrift Kurve 1, rote Enden, Reifenstapel) U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
+- [ ] U3 Boxengebäude neu (Foto 2025)
+- [ ] U4 Haupttribüne neu (Foto 2025)
+- [ ] U5 alter runder Turm: am Luftbild prüfen, sonst weg
+- [ ] U6 fünf Brücken über die Strecke
+- [ ] U7 übrige Tribünen: Sockel, Sitzfarben (blau, einzelne rotbraun), Hang
+- [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
+- [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
+- [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
+- [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
+
+### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
+- [ ] N1 `sicht.js` lief in der Cloud vor keiner Strecke: ab Ungarn vor dem Bauen, Ergebnis hier eintragen
+- [ ] N2 `crowdEinzeln` gibt es nur in Spielberg: seitlich sichtbare Tribünen in Barcelona, Spa, Zandvoort, Monza, Ungarn umstellen (gemeinsam in `buildStand`)
+- [ ] N3 `klippf.js` Zandvoort nachholen
+- [ ] N4 Dreiecke und Zeichenaufrufe des Hintergrundbewuchses je Strecke vorher/nachher messen (Millisekunden in der Cloud wertlos)
+- [ ] N5 nach der Glättung der Bodenstreifen (alle Strecken) alle 25 Strecken laden, Kurven im Gefälle in Spielberg, Spa, Barcelona, Monza ansehen
+- [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
+- [x] N7 Chat-Notizen vom 23.12. nachgetragen
+
+## Je Strecke immer derselbe Ablauf
+1. Funde und Learnings zur Strecke lesen (`grep -i`), 2. `sicht.js`: was sieht man beim Fahren, 3. Fotos und Luftbild, 4. Punktliste hier anlegen, 5. bauen, jeden Punkt am Bild prüfen, 6. Selbstprüfliste, `klippf.js`, `klippd.js`, Ladefehler, 7. einmal Kritiker, A-Funde beheben, 8. Bilder an den Nutzer, Listen und Vault nachführen.
+
+## Reihenfolge der Strecken
+- [~] Spielberg, Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben, danach nicht erneut geprüft
+- [ ] Ungarn (läuft)
+- [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
+- [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
+- [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
+- [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid
+
+## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
+Vor der nächsten Testversion in der Cloud prüfbar:
+- [ ] V1 Spa: Ruckler am Startgitter mit 22 Autos (Zeichenaufrufe messen, Millisekunden nur am Handy)
+- [ ] V2 Gischt in Cockpit- und TV-Kamera, Nachtstrecken mit Regen ansehen
+- [ ] V3 Monza: erste Schikane wie im Original
+- [ ] V4 Abu Dhabi 1335 bis 1400 m und Monaco-Absturz: prüfen, ob behoben
+
+Nur der Nutzer kann es am Handy prüfen: Bildrate, Regen, Klassiker, Teamleiste, neue Strecken (Einzelheiten in der Vault-Liste).

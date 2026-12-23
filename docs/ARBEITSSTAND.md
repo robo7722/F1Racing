@@ -1,38 +1,9 @@
 # Arbeitsstand (wird nach jedem Teilschritt aktualisiert)
 
-**Nach einem Komprimieren zuerst lesen:** `UEBERSICHT.md` (Status je Strecke und Thema), diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
+**Nach einem Komprimieren zuerst lesen:** `AUFGABEN.md` (führend, wird automatisch geladen), dann `UEBERSICHT.md` (Status je Strecke und Thema), diese Datei, dann `OFFENE-PUNKTE.md`, `CHAT-NOTIZEN.md`, `WAHRZEICHEN.md`.
 
-## Aufgabentafel (wer macht was, nach jedem Schritt nachführen)
-| Wer | Aufgabe | Stand |
-|---|---|---|
-| Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
-| Bot (Branch `grafik-funde`) | mittlere Funde Monza, dann Zandvoort, dann Spa | läuft seit 23.12. 22:20 UTC |
-| danach Kritiker | Ungarn Runde 1 | wartet |
-| danach Bot | `wahrzeichen-C` übernehmen (Silverstone, Shanghai, Montreal, Suzuka, Melbourne, Interlagos) | wartet |
-| danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
-
-## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
-- [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
-- [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
-- [~] (Wände blau, dunkle Felder und Türkis gebaut; offen: Schrift Kurve 1, rote Enden, Reifenstapel) U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
-- [ ] U3 Boxengebäude neu (Foto 2025)
-- [ ] U4 Haupttribüne neu (Foto 2025)
-- [ ] U5 alter runder Turm: am Luftbild prüfen, sonst weg
-- [ ] U6 fünf Brücken über die Strecke
-- [ ] U7 übrige Tribünen: Sockel, Sitzfarben (blau, einzelne rotbraun), Hang
-- [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
-- [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
-- [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
-- [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
-
-### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
-- [ ] N1 `sicht.js` lief in der Cloud vor keiner Strecke: ab Ungarn vor dem Bauen, Ergebnis hier eintragen
-- [ ] N2 `crowdEinzeln` gibt es nur in Spielberg: seitlich sichtbare Tribünen in Barcelona, Spa, Zandvoort, Monza, Ungarn umstellen (gemeinsam in `buildStand`)
-- [ ] N3 `klippf.js` Zandvoort nachholen
-- [ ] N4 Dreiecke und Zeichenaufrufe des Hintergrundbewuchses je Strecke vorher/nachher messen (Millisekunden in der Cloud wertlos)
-- [ ] N5 nach der Glättung der Bodenstreifen (alle Strecken) alle 25 Strecken laden, Kurven im Gefälle in Spielberg, Spa, Barcelona, Monza ansehen
-- [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
-- [x] N7 Chat-Notizen vom 23.12. nachgetragen
+## Aufgaben
+Steht seit 23.12.2026 nur noch in `AUFGABEN.md` (Tafel, Punktliste der laufenden Strecke, Nachholliste). Hier stehen Technik, Messwerte und Verlauf.
 
 **Messwerte Ungarn (Luftbild 2025, Ursprung 47.58026 N, 19.245888 O, x Osten, z Süden):**
 - Fahrtrichtung Nordwest; Boxen rechts, Haupttribüne links. Boxengebäude rund s -310 bis +10, etwa 27 m tief, Front etwa 25 m von der Mittellinie.

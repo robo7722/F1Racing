@@ -3,7 +3,7 @@
 Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler hier ergänzen, nicht nur im Arbeitsstand.
 
 ## Pflicht nach jedem Komprimieren und vor jeder neuen Strecke (Nutzer 23.12.2026)
-1. Diese Datei ganz lesen, dazu das Ende von `STRECKEN-ANLEITUNG.md` (ab „Hintergrund nicht kahl“) und die Tafel in `ARBEITSSTAND.md`.
+1. Diese Datei ganz lesen, dazu das Ende von `STRECKEN-ANLEITUNG.md` (ab „Hintergrund nicht kahl“) und `AUFGABEN.md`.
 2. Vor jeder Änderung am Boden, an Farben, Bäumen, Tribünen oder Schatten hier nach dem Stichwort suchen (`grep -i`): Gibt es die Lösung oder den Baustein schon?
 3. Farb- und Materialwerte aus einer fertigen Strecke übernehmen (Spielberg `rbr`, Barcelona, Monza), nicht neu probieren.
 4. Eine Korrektur an einem gemeinsamen Baustein gilt sofort für alle Strecken und kommt im selben Schritt hier hinein, danach in den Vault.
