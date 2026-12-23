@@ -35,3 +35,8 @@ Bestanden: Anzeigeturm, Kies, Randsteine, Banden, Zäune, Zuschauer, Autos, Himm
 Bestanden: Haupttribüne (B), Sitz im Gelände/Stufen, offene Tribünen, Boxen (B), Kommandostände, Startbrücke, Kontrollturm (B), Anzeigeturm, Banden, Bäume, Zuschauer, Autos, Himmel und Licht.
 - [ ] 1 A Gras an der Geraden matter, kurz, Saum · 2 A Mauer direkt am inneren Randstein (spiel_4) · 3 A Bergzug beim Blick zurück · 4 A rote Fläche als hartes Dreieck
 - [ ] 5 B Dachende: Streben frei · 6 B gestreifter Flachbau neben der Geraden · 7 B Garagen · 8 B Turm: Sprossen, Logo wie Streckenumriss, Startkanzel · 9 B Reifenspuren, Schrift CATALUNYA · 10 C Anzeigeturm breiter
+
+## Hinweise des Nutzers 23.12.
+- [~] Haupttribüne Dachende: zwei Streben endeten frei in der Luft; jetzt eine steile Strebe vom oberen Rang unter das Dach, Stirn bis oben verglast (ansehen).
+- [~] Weißes Haus zwischen den Bäumen hinter der Haupttribüne (-83, 212) entfernt; Luftbild zeigt nur ein kleines Dach unter Bäumen (ansehen).
+- [~] Häuschen neben den Tribünen an Kurve 10 (-148, -250) steht laut Luftbild dort, jetzt grauer Technikbau (ansehen).
