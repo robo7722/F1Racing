@@ -29,7 +29,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
 - [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
 - [~] 2 A Berge: hohe bewaldete Rücken, dahinter Hochgebirge (feine Höhendaten drin)
-- [ ] 3 A Boxen: oberstes Geschoss endet, danach niedriger mit Dachterrassen
+- [~] 3 A Boxen: oberstes Geschoss nach Luftbild nur x 88–174, 186–210, 222–246, 318–385, dazwischen Dachterrasse (23.12. 07:57 gebaut, ansehen)
 - [ ] 4 A grauer Bogenfleck am Hang hinter Kurve 1
 - [ ] 5 A Weg endet abgeschnitten, Büsche darauf
 - [ ] 6 A Bodenränder Start-Ziel, gelbe Grasflecken
