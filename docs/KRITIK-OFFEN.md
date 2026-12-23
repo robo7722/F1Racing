@@ -1,5 +1,5 @@
 # Kritikerfunde: alle offenen Punkte auf einen Blick
-Stand 23.12.2026, 07:40. Einzelheiten und frühere Runden: `docs/KRITIK-<Strecke>.md`. Der Kritiker sieht eine Strecke erst wieder, wenn hier alle ihre Punkte abgehakt sind.
+Stand 23.12.2026, 07:35. Einzelheiten und frühere Runden: `docs/KRITIK-<Strecke>.md`. Der Kritiker sieht eine Strecke erst wieder, wenn hier alle ihre Punkte abgehakt sind.
 A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues Bild noch nicht geprüft · [x] im Bild geprüft.
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
 
