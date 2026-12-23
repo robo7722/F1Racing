@@ -61,3 +61,13 @@ Bestanden: Kommandostände, Kiesbetten, Randsteine/Farbstreifen, Asphalt, Banden
 - Schwarzer flacher Fleck auf der Asphaltfläche innen (Blick von m 640 Richtung m 570).
 - Harte Dreieckskanten im Gras innen (Blick von m 250 Richtung m 150), Gras dort zu grell; Böschung unter den Tribünen mit sichtbaren Facetten.
 - Graue Asphaltflächen innen mit welligem Rand: gegen das Luftbild prüfen.
+
+# Runde 7 (23.12. 13:05): durchgefallen, 4 A-Funde
+Bestanden: Himmel/Licht, Boxengebäude und kleine Gebäude (mit Mängeln), rot-weiße Flächen Kurve 1.
+- [ ] 1 A Fichten wie gestapelte Teller (m 3500, Kurve 1, Anstieg)
+- [ ] 2 A Kuppelhügel mit grauer Keilwand am Tribünenende Kurve 1
+- [ ] 3 A schwarze Keilfläche in der Wiese rechts der Zielgeraden (Blick m 250 zurück, Bild 1030-1130/325-365)
+- [ ] 4 A ausgefranste, fleckige Graskante (m 2010 rechts, m 2600 links)
+- [ ] 5 B Zuschauer nah wie flache Halbfiguren, fern Rauschen · 6 B Mittelbau dunkle Platte · 7 B Dachunterseite Betonraster statt Trapezblech, Stirnwand leer
+- [ ] 8 B Asphalt zu dunkel, Randstreifen zu grob · 9 B Reifenstapel glattes schwarzes Band · 10 B Wald hinter der Hangtribüne lückenhaft · 11 B Berge runde Buckelkette
+- [ ] 12 C Boxenbalkone leer, Zaunpfosten oben abgeknickt, Knick im grünen Streifen m 430

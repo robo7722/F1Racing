@@ -234,3 +234,4 @@ Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs 
 - [x] Spielberg: Tribünenwange Kurve 1 nachtblau, dunkle Naht im Rasen an Böschungen (23.12.)
 - [x] Spielberg: rote Fläche m 3780 ist eine Werbetafel, kein Fehler
 - [ ] Spielberg klipp: 9 Funde, darunter ein „steckt in“ bei (366, 326), m 4170
+- [ ] Spielberg Runde 7 (23.12. 13:05): 1 A Fichten · 2 A Hügel/Keilwand Kurve 1 · 3 A schwarze Fläche Zielgerade rechts · 4 A Graskanten · 5–11 B · 12 C, siehe KRITIK-SPIELBERG.md
