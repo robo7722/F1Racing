@@ -4,4 +4,4 @@
 - Anzeigen, die sich ändern: Lenkraddisplay, Boxenschilder, Startnummern, Namensschilder, Karten.
 - Licht und Masken: Lichthöfe, Schatten, Regenlicht, Verlaufsmasken.
 - Einfarbig ohne Bild: Glas (35424b, a8c0c4), kleine Metall- und Kunststoffteile.
-- Noch offen: Kart-Aufkleber, Helme der Ersatzfahrer, Windschlieren, F2-Boxenschilder.
+- Kart-Aufkleber: Schrift und Farbfelder, seit 23.12. mit fotografiertem Abrieb. Windschlieren zählen zu Licht und Masken, Nummern auf Helmen und F2-Boxenschilder zu den Anzeigen.

@@ -6051,8 +6051,8 @@ function kartStickerDraw(g, tk, T) { const ti = Math.max(0, Object.keys(KART_TEA
     word(cx, y0 + 73, 17, 48, 0, accInk);
     g.font = F + 8 + FF; g.textAlign = 'center'; g.fillStyle = ink; const tw = g.measureText(sp(1)).width; g.save(); g.translate(cx, y0 + 100); if (tw > 36) g.scale(36 / tw, 1); g.fillText(sp(1), 0, 0); g.restore(); }
   for (const r of KART_PLATES) plate(r); }
-function kartStickerTex(tk, T) { const t = canvasTex(2048, 1024, g => kartStickerDraw(g, tk, T)); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8;
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { kartStickerDraw(t.image.getContext('2d'), tk, T); t.needsUpdate = true; });   // noch einmal mit der Spielschrift, sobald sie geladen ist
+function kartStickerTex(tk, T) { const mal = g => { kartStickerDraw(g, tk, T); /* fotografierter Abrieb, nur auf den Aufklebern selbst */ const k = document.createElement('canvas'); k.width = 2048; k.height = 1024; k.getContext('2d').drawImage(g.canvas, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); abrieb(g, 2048, 1024, 4); g.globalCompositeOperation = 'destination-in'; g.drawImage(k, 0, 0); g.restore(); }, t = canvasTex(2048, 1024, mal); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 8;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { mal(t.image.getContext('2d')); t.needsUpdate = true; });   // noch einmal mit der Spielschrift, sobald sie geladen ist
   return t; }
 const KNUM_TEX = {};
 function kartNumMat(base, num) { if (num === undefined || !base.kartHook) return base; const nm = base.knm || (base.knm = {}); if (nm[num]) return nm[num];
@@ -16410,7 +16410,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.09'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.10'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;

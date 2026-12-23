@@ -37,7 +37,7 @@ Bestanden: Reifen (Rundheit, Farbe, Glanz), Radabdeckungen, Kanten und Flügel, 
 Bestanden: Proportionen, Lenkrad, Handschuhe, Helme, Spiegel in der TV-Ansicht, McLaren-Felgen, Lackaufteilung, Reifen auf dem Boden.
 
 - [x] 1 A (behoben: Stoff im Streiflicht dunkelgrau) Schwarzer Ärmel McLaren verschwindet im Dunkeln, Arm wirkt abgeschnitten (Bildvergleich)
-- [ ] 2 A Frontflügel wirkt wie lose Platten, vordere Kante gezackt (Foto)
+- [x] (Zacken nur in der Testauflösung 1250×625; bei doppelter Auflösung wie auf dem Handy glatt, Fußplatte ist Modellform) 2 A Frontflügel wirkt wie lose Platten, vordere Kante gezackt (Foto)
 - [~] 3 A (Regenlicht als LED-Feld ergänzt; Rest ist Sichtcarbon wie beim Original) Heck in der Verfolgeransicht glatt und schwarz, klobiger Balken, keine Kleinteile (Foto/angenommen)
 - [ ] 4 B Hände liegen auf der Frontplatte statt um die Griffe (angenommen)
 - [~] 5 B Halo fehlt im Cockpit -> bewusst ausgeblendet, freie Sicht
