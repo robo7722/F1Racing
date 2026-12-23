@@ -11763,6 +11763,7 @@ const fenceAt = (i, s) => !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos ||
       const c = Math.cos(rot), sn = Math.sin(rot), fp = [[-0.5, -len / 2 - 0.5], [dep + 0.5, -len / 2 - 0.5], [dep + 0.5, len / 2 + 0.5], [-0.5, len / 2 + 0.5]].map(([lx, lz]) => [fx + lx * c + lz * sn, fz - lx * sn + lz * c]);
       if (standP.some(P => polyHit(P, fp))) { window.__bcnSkip.push(st.n + ' (Überlappung)'); return; } standP.push(fp);
       const grp = new THREE.Group(); grp.position.set(fx, 0, fz); grp.rotation.y = rot; trackGroup.add(grp);
+      if (sp[1] !== 'main') grp.userData.ohneDach = grp.userData.sockel = true;   /* Foto: offene Gerüsttribünen, siehe buildStand */
       buildStand(grp, len, dep, sp[0], sp[1] === 'main' ? true : undefined);
       if (sp[1] !== 1) grp.children.filter(m => m.material === roofM || m.material === concM).forEach(m => grp.remove(m));   // offene Tribüne: Standarddach entfernen
       if (sp[1] === 'main') {   // Haupttribüne nach Fotos 2021/2022: zwei Ränge, darüber ein durchgehendes Glasgeschoss und ein weit auskragendes dunkelgraues Metalldach mit runder Vorderkante
@@ -13242,7 +13243,7 @@ function bakeShadows() {
   trackGroup.traverse(o => { if (!(o.isMesh || o.isInstancedMesh) || !o.visible) return; const m = o.material; if (!m || Array.isArray(m) || m.transparent || m.isMeshBasicMaterial || m.isShaderMaterial) return;
     const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius > 1500 && !o.userData.ground && !o.userData.tile) return;
     if (!o.userData.flat && !o.userData.ground && !o.userData.tile && !o.userData.noBake && !m.userData.noBake) { o.layers.enable(4); casters.push(o); }
-    if (!o.isInstancedMesh && !m.userData.noBake) { o.layers.enable(5); recvs.push(o); } });
+    if (!o.isInstancedMesh && !m.userData.noBake) { if (o.userData.flat || o.userData.ground || o.userData.tile) o.layers.enable(5);   /* nur Bodenflächen als Empfänger: sonst landete unter Vordächern und Terrassen das Licht der Dachfläche auf dem Boden (helle Fläche mit gezackter Kante, z. B. Boxengasse) */ recvs.push(o); } });
   // Render-Ziele
   const sunRT = new THREE.WebGLRenderTarget(2048, 2048, { depthBuffer: true }); sunRT.depthTexture = new THREE.DepthTexture(2048, 2048); sunRT.depthTexture.type = THREE.UnsignedIntType;
   const HPAD = 10, hRT = new THREE.WebGLRenderTarget(512, 512, { depthBuffer: true, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
