@@ -29,6 +29,30 @@ if k=='jed': fest|=(ab<70)&~gras&~wasser
 fest=nd.binary_closing(fest,iterations=2)&~wasser&~gras
 gl=lambda M,m2:gross(nd.gaussian_filter(M.astype(float),1.0)>.5,m2)
 gras=gl(gras,250); fest=gl(fest|o['fest'],500)&~gras; leer=~gras&~fest&~wasser; fest|=leer&~gross(leer,1500)
+if k=='yas':   # am Luftbild (Esri, Raster 20 m) von Hand abgegriffen: große geschlossene Rasenflächen, gerade Wege, Parkplätze, Sandstreifen hinter der Haupttribüne
+    from shapely.geometry import Polygon,box
+    from shapely.ops import unary_union
+    def glatt(M,mi,t):   # Flächen aus dem Luftbild zu Vielecken mit geraden Kanten begradigen
+        M=nd.binary_opening(nd.binary_closing(M,iterations=2),iterations=2); R=[]
+        for y in range(1024):
+            z=np.flatnonzero(np.diff(np.r_[0,M[y].astype(int),0])); R+=[box(u,y,v,y+1) for u,v in zip(z[::2],z[1::2])]
+        P=unary_union(R).buffer(t*.5,join_style=2).buffer(-t,join_style=2).buffer(t*.5,join_style=2).simplify(t); im_=Image.new('L',(1024,1024)); d_=ImageDraw.Draw(im_)
+        for g_ in getattr(P,'geoms',[P]):
+            if g_.geom_type!='Polygon' or g_.area*mm*mm<mi: continue
+            d_.polygon(list(g_.exterior.coords),fill=1)
+            for h_ in g_.interiors:
+                if Polygon(h_).area*mm*mm>mi: d_.polygon(list(h_.coords),fill=0)
+        return np.asarray(im_)>0
+    gras=glatt(gras&~o['fest'],1800,2.2)&~wasser; sand_=glatt(~gras&~fest&~wasser,4000,2.2); fest=~gras&~sand_&~wasser
+    LA=Image.fromarray(np.where(gras,2,np.where(fest,3,0)).astype('uint8')); dr=ImageDraw.Draw(LA); q_=lambda L:[px((u-828)/2.12,(v-530)/2.12-500) for u,v in L]
+    fl=lambda c,L:dr.polygon(q_(L),fill=c); weg=lambda L,b,c=3:(dr.line(q_(L),fill=c,width=max(1,round(b/mm)),joint='curve'))
+    fl(2,[(270,985),(420,420),(560,20),(900,20),(900,600),(860,480),(880,640),(1040,780),(1180,840),(1100,850),(1080,945),(750,960),(640,955),(560,945),(300,970)])
+    fl(2,[(980,40),(1130,140),(1150,310),(1145,470),(1090,560),(1000,600),(930,540),(915,320),(955,200)]); fl(0,[(960,530),(1055,585),(1085,650),(1000,650),(945,590)]); fl(2,[(1160,580),(1140,525),(1400,560),(1400,900),(1310,890),(1295,745),(1130,700)]); fl(3,[(1140,630),(1300,650),(1300,735),(1130,700)])
+    weg([(620,410),(735,378),(785,450),(792,560),(830,655),(880,725),(980,795),(1095,845)],9); weg([(735,378),(540,425),(472,460),(462,560),(470,650),(500,690)],8); weg([(500,690),(610,770),(700,850)],9)
+    fl(3,[(500,680),(580,745),(555,790),(400,905),(340,870),(470,740)]); fl(3,[(700,850),(830,890),(830,950),(740,945)]); weg([(270,970),(330,968),(420,935),(520,890),(590,890),(650,925)],12); dr.ellipse([*q_([(657,895)])[0],*q_([(747,985)])[0]],fill=3); dr.ellipse([*q_([(684,922)])[0],*q_([(720,958)])[0]],fill=2)
+    weg([(740,960),(860,970),(1060,945),(1085,860)],9); weg([(650,965),(480,1015),(340,1030),(255,1080),(245,1390)],9); fl(0,[(950,872),(1060,838),(1062,900),(952,925)])
+    fl(3,[(392,1055),(1140,972),(1185,1240),(420,1300)]); fl(2,[(270,1060),(385,1030),(390,1110),(270,1120)]); fl(3,[(265,1125),(400,1115),(415,1390),(265,1390)]); fl(0,[(425,1302),(1160,1215),(1195,1270),(480,1392),(375,1392)])
+    A_=np.asarray(LA); land=~wasser; gras=(A_==2)&land; fest=(A_==3)&land
 aus=np.stack([np.zeros_like(gras),gras,fest],-1).astype('uint8')*255; im=Image.fromarray(aus); im.save(S+f'boden_{k}.png'); json.dump([round(float(x0)),round(float(z0)),round(B)],open(S+f'boden_{k}.json','w'))
 V=Image.new('RGB',(2048,1024)); V.paste(Image.fromarray(I.astype('uint8')),(0,0)); W_=np.where(gras[...,None],[70,120,50],np.where(fest[...,None],[120,120,122],np.where(wasser[...,None],[20,50,90],[205,180,135]))).astype('uint8'); V.paste(Image.fromarray(W_),(1024,0)); d=ImageDraw.Draw(V); d.line([(a+1024,c) for a,c in Gp],fill=(220,30,30),width=1); V.save(S+f'../bodenw_{k}.jpg',quality=88)
 print(k,'m je Punkt %.2f'%mm,'Rasen %.2f befestigt %.2f Sand %.2f Wasser %.2f'%tuple(float(v.mean()) for v in (gras,fest,~gras&~fest&~wasser,wasser)))
