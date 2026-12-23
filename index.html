@@ -5395,7 +5395,7 @@ const _hInv = new THREE.Matrix4(), _hRel = new THREE.Matrix4();
 function histRel(o, root, dst) { _hInv.copy(root.matrixWorld).invert(); _hRel.multiplyMatrices(_hInv, o.matrixWorld); _hRel.decompose(dst.position, dst.quaternion, dst.scale); return dst; }
 function histLoad(team) {
   const H = HIST_CAR[team]; if (!H) return Promise.resolve(null); if (HIST.tpl[team]) return Promise.resolve(HIST.tpl[team]);
-  HIST.sichtP ||= fetch('modelle/klassiker/fahrer_sicht.json?v=6').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { HIST.sicht = j; });
+  HIST.sichtP ||= fetch('modelle/klassiker/fahrer_sicht.json?v=7').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { HIST.sicht = j; });
   return HIST.wait[team] ||= HIST.sichtP.then(() => import('three/addons/loaders/GLTFLoader.js')).then(({ GLTFLoader }) => new GLTFLoader().loadAsync('modelle/klassiker/' + H.file + '.glb?v=' + ({ mclaren_mp44: 4, ferrari_f2004: 2, mclaren_mp413: 2 }[H.file] || 1)))   /* MP4/13 v2: Reifen einfarbig (tools/klassiker/reifen_einfarbig.py) */   /* McLaren v3 / Ferrari v2: Aufkleber/Sponsoren = Originale des Nutzers mit echter Deckkraft (tools/klassiker/textur_ersetzen.py) */
     .then(gl => { const T = histPrep(gl.scene, H); HIST.tpl[team] = T; histDone(team); return T; })
     .catch(e => { console.warn('Klassiker ' + team, e); delete HIST.wait[team]; return null; });
@@ -5566,9 +5566,9 @@ function histDrvGeo(file) { const K = F1FAHRER, V = HIST.sicht && HIST.sicht[fil
   for (let t = 0; t < I.length / 3; t++) { const a = I[t * 3], b = I[t * 3 + 1], c = I[t * 3 + 2]; if ((bits[t >> 3] >> (t & 7)) & 1 || arm(a) || arm(b) || arm(c)) keep.push(a, b, c); }
   const g = new THREE.BufferGeometry(); for (const k in K.geo.attributes) g.setAttribute(k, K.geo.attributes[k]); g.setIndex(keep); g.boundingSphere = K.geo.boundingSphere;
   return (HIST.dgeo[file] = g); }
-const _hQ = new THREE.Quaternion();
+const _hQ = new THREE.Quaternion(); let HK = null;   // HK: Fahrerdaten mit der Faustlage für runde Kränze (F1_FIST_H)
 function histDriver(m, T, SD, hp, piv) {
-  const K = F1FAHRER, H = m.H; K.fist ||= f1Fist(K);
+  const K = HK ||= Object.assign(Object.create(F1FAHRER), { fist: f1Fist(F1FAHRER, F1_FIST_H) }), H = m.H;
   const mesh = new THREE.Mesh(window.__histFull ? K.geo : histDrvGeo(H.file), kartFahrerMat('F1S_' + m.hist, col(SD.base), col(SD.acc), { sec: col(SD.sec), style: SD.style, glove: col(SD.glove) }));
   const off = new THREE.Vector3(hp[0], hp[1] + 0.005, hp[2]).sub(new THREE.Vector3(...K.helm)); mesh.position.copy(off); m.g.add(mesh);   // am Auto, nicht an der Detailstufe: sonst verschwand der Körper ab 18 m und der Helm schwebte allein
   const AXb = new THREE.Vector3(0, 0, 1).applyQuaternion(_swQ), r0 = K.fist.c.clone().add(K.fist.o).sub(K.swC); r0.addScaledVector(AXb, -r0.dot(AXb));
@@ -5900,7 +5900,7 @@ function kartArmsIK(out, spin, K = KFAHRER, C = K.swC, AX = K.swAx, RIM = K.rimR
     const hand0 = _ikH0.copy(wr).sub(el).normalize();                                      // Unterarm-/Handrichtung in Bindhaltung
     let phi = out.prevPhi ? out.prevPhi[side] : 0, phU = 0, lastA = 0;   // vom letzten Bild weiter (stetig); phU: weich begrenzte Rolle (harte Grenze ließ die Hand im engen Cockpit springen)
     for (let it = 0; it < 10; it++) {
-      phU = FX ? F1_ROLL * Math.tanh(-spin / (SW_ROT * 0.35)) : 1.3 * Math.tanh(phi / 1.3);   // F1/F2: Rolle fest und weich aus dem Lenkwinkel (vorher nachgeregelt: sprang bei kleinen Lenkkorrekturen um die Mitte bis 2,3° je 0,01 Einschlag → Hand zitterte), höchstens ±F1_ROLL
+      phU = FX ? FX.roll * Math.tanh(-spin / (SW_ROT * 0.35)) : 1.3 * Math.tanh(phi / 1.3);   // F1/F2: Rolle fest und weich aus dem Lenkwinkel (vorher nachgeregelt: sprang bei kleinen Lenkkorrekturen um die Mitte bis 2,3° je 0,01 Einschlag → Hand zitterte), höchstens ±roll
       X.q2.setFromAxisAngle(tng, phU).multiply(X.r); if (FX) X.q2.multiply(FX.qc[side]);  // Handdrehung: (F1/F2: Korrektur auf die Griffachse,) Lenkrad, dann um das Rohr
       X.t.copy(wr).sub(G0).applyQuaternion(X.q2).add(G);                                   // Handgelenk-Ziel
       // IK: Ellbogen auf dem möglichen Kreis so wählen, dass der Unterarm in Linie mit der Hand steht (kein seitliches Abknicken),
@@ -6301,14 +6301,17 @@ function suitDesign(d, T) {   // F2: aus der Lackierung (Hauptfarbe, Unterteil b
 // Wagen-Lenkrad (SW-Gruppe, siehe drawWheel): Mitte, Drehachse und Griffradius im Fahrzeug-Rahmen
 const _swQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.45, Math.PI, 0));
 // Faustachse der rechten Hand im Lenkrad-Rahmen (lokal, vor swS): aus f1fahrer.bin vermessen (größter freier Zylinder in der Faust, r 3,1 cm lokal über ±7 cm).
-// Der Griff des Lenkrads liegt genau darauf (F1_GRIP_R: 4 mm Luft zu den Fingern); die Hand rollt beim Lenken nur um diese Achse, höchstens ±F1_ROLL.
-const F1_FIST = { c: [0.1939, -0.0161, 0.0380], d: [0.1375, 0.9331, 0.3324], d2: [-0.08, 1, 0.12], o: [0, -0.022, -0.010] }, F1_GRIP_R = 0.0265, F1_ROLL = 0.35;
+// Der Griff des Lenkrads liegt genau darauf (F1_GRIP_R: 4 mm Luft zu den Fingern); die Hand rollt beim Lenken nur um diese Achse, höchstens ±roll
+// (mehr als 0,08 drückte die Finger in Quersteg und Schaltwippen des Foto-Lenkrads).
+const F1_FIST = { c: [0.1939, -0.0161, 0.0380], d: [0.1375, 0.9331, 0.3324], d2: [-0.02, 1, 0.12], o: [-0.001, -0.037, -0.0118], r: -0.56, roll: 0.08 }, F1_GRIP_R = 0.0265,
+  F1_FIST_H = { ...F1_FIST, d2: [-0.08, 1, 0.12], o: [0, -0.022, -0.010], r: 0, roll: 0.35 };   // Klassiker: runder Kranz, Hand wie gebaut
 // d2: Griffachse des Lenkrads wie beim Vorbild (fast senkrecht, oben leicht nach innen, kaum zum Fahrer gekippt). Die Hand wird dafür fest um die Faustmitte
-// von d auf d2 gedreht (~18°, Korrektur qc in der Arm-IK) – sonst stünden die Griffe oben 8° nach außen und 20° zum Fahrer gekippt.
-// o: Griff samt Hand gegenüber der Bauhaltung tiefer (der Zeigefinger stieß sonst oben an die Ohren); die Arm-IK greift entsprechend tiefer.
-function f1Fist(K) {   // Faustachse im Fahrer-Rahmen (Bindhaltung: Lenkrad wie beim Bau von f1fahrer.bin, wheel_frame('f1') = MODELS.f1)
-  const d = new THREE.Vector3(...F1_FIST.d).normalize().applyQuaternion(_swQ), d2 = new THREE.Vector3(...F1_FIST.d2).normalize().applyQuaternion(_swQ), qc = new THREE.Quaternion().setFromUnitVectors(d, d2);
-  return { c: new THREE.Vector3(...F1_FIST.c).multiplyScalar(0.78).applyQuaternion(_swQ).add(new THREE.Vector3(0, 0.60, 0.665)), d: d2, qc: [qc, new THREE.Quaternion(qc.x, -qc.y, -qc.z, qc.w)], o: new THREE.Vector3(...F1_FIST.o).multiplyScalar(0.78).applyQuaternion(_swQ) }; }   // qc[1]: gespiegelt für die linke Hand
+// von d auf d2 gedreht (Korrektur qc in der Arm-IK) – sonst stünden die Griffe oben 8° nach außen und 20° zum Fahrer gekippt.
+// r: Hand zusätzlich um die Griffachse zum Fahrer gedreht (rad): der Ballen liegt vorn auf dem Griff, der Daumen über dem Griff im Schlitz, Finger hinten herum.
+// o: Hand gegenüber der Bauhaltung tiefer (sitzt mitten am Griff, Zeigefinger und Daumen im Schlitz über dem Quersteg); die Arm-IK greift entsprechend tiefer.
+function f1Fist(K, F = F1_FIST) {   // Faustachse im Fahrer-Rahmen (Bindhaltung: Lenkrad wie beim Bau von f1fahrer.bin, wheel_frame('f1') = MODELS.f1)
+  const d = new THREE.Vector3(...F.d).normalize().applyQuaternion(_swQ), d2 = new THREE.Vector3(...F.d2).normalize().applyQuaternion(_swQ), qc = new THREE.Quaternion().setFromUnitVectors(d, d2).premultiply(new THREE.Quaternion().setFromAxisAngle(d2, F.r));
+  return { roll: F.roll, c: new THREE.Vector3(...F.c).multiplyScalar(0.78).applyQuaternion(_swQ).add(new THREE.Vector3(0, 0.60, 0.665)), d: d2, qc: [qc, new THREE.Quaternion(qc.x, -qc.y, -qc.z, qc.w)], o: new THREE.Vector3(...F.o).multiplyScalar(0.78).applyQuaternion(_swQ) }; }   // qc[1]: gespiegelt für die linke Hand
 function f1Wheel(MD) { const s = MD.swS || 1; return { C: new THREE.Vector3(...(MD.swPos || [0, 0.605, 0.98])).add(new THREE.Vector3(0, -0.01, 0.02).multiplyScalar(s).applyQuaternion(_swQ)), AX: new THREE.Vector3(0, 0, 1).applyQuaternion(_swQ), R: 0.2 * s }; }
 function f1Driver(d, T, MD, g) {
   const K = F1FAHRER, D = suitDesign(d, T), key = 'F1S_' + (d.liv || d.team);
