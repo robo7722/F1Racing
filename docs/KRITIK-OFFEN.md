@@ -32,7 +32,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 
 ## Spielberg (Runde 6: 7 A, 8 von 13 bestanden)
-- [ ] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010
+- [x] (Blatt 07:58) graue Lappen mit rundem Rand: außen an Kurve 1 (links hinter der Bande), beidseits der Strecke m 900–1010: Luftbild zeigt dort Kies, so gebaut und 08:15 angesehen
 - [x] einzelne Bremsspuren (07:58 angesehen: gut)
 - [x] Boden ragt in die Sitzreihen der Tribüne bei m 818 (0,6 m; trib.js 23.12. 07:58): zwei weitere Messungen am aktuellen Stand (tribw.js, klipp.js) finden dort keinen Boden in den Reihen
 - [~] 1 A Haupttribüne hinten: flachere durchgehende Böschung, Stirnseite geschlossen
