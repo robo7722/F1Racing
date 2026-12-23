@@ -12,3 +12,12 @@ Umgesetzt: Bodenkarte (Fund 4), Hafen mit Kai, Stegen, Booten, Kanal (3), Hafenh
 - [ ] B Startbrücke dünn und dunkel statt hell und gerundet; Turm von der Zielgeraden aus nicht zu sehen
 - [ ] B Parkplatz nördlich der Haupttribüne und lange Piste am Ostufer fehlen; Wege im Innenfeld mit ausgefransten Enden
 - [ ] offen: greller Fleck an der Hauswand (9), Farbstreifen (5) und Asphaltkörnung (7) nicht bearbeitet
+
+# Runde 2 (23.12. 06:56): 5 A-Funde offen
+Bestanden: Tribünen, Boxengebäude, Hotel, Hafen, Häuser am Hafen, Randsteine, Asphalt, Zäune, Horizont, Palmen, Zuschauer, Himmel. Durchgefallen: Hallen/übrige Bauten, Boden, Ausläufe, Banden. Reifenstapel nicht beurteilbar (kein Bild).
+- [ ] 1 A Boden wie Tarnmuster: große geschlossene Rasenflächen, gerade Wege, Parkplätze; hinter der Haupttribüne sandig
+- [ ] 2 A Turm mit Zeltdach gehört genau in die Achse der Zielgeraden, steht rund 60-80 m zu weit nördlich (vom Kritiker geschätzt, nachmessen)
+- [ ] 3 A Türkis nur breit an einzelnen Kurven, dazwischen schmal; rechts an der Zielgeraden geschlossene Fläche
+- [ ] 4 A Ostufer: weiße runde Dächer statt grauer Hallen, heller Turm mit blauem Glaskopf, sandfarbene Kästen stecken in Hallen
+- [ ] 5 A Bandenschrift abgeschnitten (AS ISLAND), Boxenschild OTUS 1970
+- [ ] 6 B Startbrücke als silbernes Portal · 7 B Dach mit schwarzen Rechtecken, Treppenbauten zur Hafenseite · 8 B Ostende der Haupttribüne gerundet, Sitze heller · 9 B Yachten weiß und verschieden, Wasser spiegelt Himmel · 10 B Punktraster-Wand, rosa Kegel, schwarze Klötze am Horizont
