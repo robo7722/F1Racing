@@ -14729,6 +14729,7 @@ function shaderAnstossen() {
   const c0 = S.cam, prev = renderer.getRenderTarget(), order = [0, 1, 2].concat(pl.mesh.tv ? [3] : []).filter(c => c !== c0).concat([c0]), t0 = performance.now();
   try { for (const c of order.concat(order)) { S.cam = c; updateMeshes(0); updateCamera(0); drawWheel(0);
       const hid = []; for (const k of cars) if (k.mesh && k.mesh.g) k.mesh.g.traverse(o => { if ((o.isMesh || o.isGroup) && !o.visible) { o.visible = true; hid.push(o); } });
+      if (splitOn()) pl.mesh.g.traverse(o => { if (o.material && !o.userData.shpOnly) for (const m of [].concat(o.material)) fspMat(m); });   /* wie carPass(): eigenes Auto in Helm-/TV-Kamera */
       try { if (composer) renderer.setRenderTarget(composer.renderTarget1); renderer.compile(scene, camera); } finally { for (const o of hid) o.visible = false; } } }
   finally { S.cam = c0; updateMeshes(0); updateCamera(0); renderer.setRenderTarget(prev); }
   window.__shAn = [Math.round(performance.now() - t0), renderer.info.programs.length];
