@@ -45,3 +45,10 @@ for n in nur:
     dx, dy = np.roll(h, -1, 1) - np.roll(h, 1, 1), np.roll(h, -1, 0) - np.roll(h, 1, 0); v = np.stack([-dx * rel * .5, dy * rel * .5, np.ones_like(h)], 2); v /= np.linalg.norm(v, axis=2, keepdims=True)
     Image.fromarray(((v * .5 + .5) * 255).astype('uint8')).save(f'textures/eigen_{n}_n.jpg', quality=88)
     print(n, os.path.getsize(f'textures/eigen_{n}.jpg') // 1000, os.path.getsize(f'textures/eigen_{n}_n.jpg') // 1000, 'kB')
+
+# Randbelag: einfarbige Körnung (bunte Körnchen wirkten aus der Nähe braun), Kontrast 65 %
+if not sys.argv[2:] or 'rand' in sys.argv[2:]:
+    import numpy as _n
+    from PIL import Image as _I
+    _p = 'textures/eigen_rand.jpg'; _a = _n.asarray(_I.open(_p).convert('RGB')).astype(float); _m = _a.mean((0, 1)); _l = _a.mean(2) / _a.mean()
+    _I.fromarray(((1 + (_l - 1) * .65)[..., None] * _m).clip(0, 255).astype('uint8')).save(_p, quality=92)

@@ -19,3 +19,5 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - Freigestellte Texturen: Lücken gehören in die Maske, unter der Maske muss die Farbe weiterlaufen.
 - Schattenvergleiche nie auf Texel runden, sonst Treppen.
 - Zwei Spielläufe gleichzeitig: Millisekunden nicht vergleichbar, Leistung immer allein messen.
+- **Farbe ändert sich nicht oder springt (23.12.):** erst nachsehen, welcher Shader die Farbe setzt, dann verstellen. Randasphalt: `lam()` entfärbt `TEX.runoff` automatisch (`asphGrau`), wenn die Materialfarbe höchstens 10 % Buntheit hat; der Farbton steht dann in `asphGrau` und muss gleich `fac` in `groundVar` sein. Fünf Probeläufe umsonst, weil nur an der Materialfarbe gedreht wurde.
+- **Messfeld prüfen:** vor dem Messen das Feld im Bild ansehen; einmal lag es auf der Nachbarfläche und ergab „neutral“.
