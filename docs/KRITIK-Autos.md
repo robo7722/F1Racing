@@ -32,3 +32,19 @@ Bestanden: Reifen (Rundheit, Farbe, Glanz), Radabdeckungen, Kanten und Flügel, 
 - [~] 10 B Halo fehlt in der Helmansicht (bewusst ausgeblendet, freie Sicht)
 - [~] 11 C Rücklicht McLaren dunkel (blinkt, Standbild)
 - [~] 12 C Halo Ferrari schwarz (Design 2026)
+
+## Runde 3, 23.12.2026 12:15: durchgefallen (3 A)
+Bestanden: Proportionen, Lenkrad, Handschuhe, Helme, Spiegel in der TV-Ansicht, McLaren-Felgen, Lackaufteilung, Reifen auf dem Boden.
+
+- [ ] 1 A Schwarzer Ärmel McLaren verschwindet im Dunkeln, Arm wirkt abgeschnitten (Bildvergleich)
+- [ ] 2 A Frontflügel wirkt wie lose Platten, vordere Kante gezackt (Foto)
+- [ ] 3 A Heck in der Verfolgeransicht glatt und schwarz, klobiger Balken, keine Kleinteile (Foto/angenommen)
+- [ ] 4 B Hände liegen auf der Frontplatte statt um die Griffe (angenommen)
+- [~] 5 B Halo fehlt im Cockpit -> bewusst ausgeblendet, freie Sicht
+- [ ] 6 B Spiegelbild im Cockpit verwischt, in der TV-Kamera klar (Bildvergleich)
+- [ ] 7 B Reifenmarkierung wirkt wie kariertes Zierband (Foto: durchgezogene Linie mit Schriftzug)
+- [~] 8 B Halo Ferrari schwarz -> Design 2026
+- [ ] 9 B Schatten unter Unterboden und Frontflügel in der Nahansicht zu schwach (Foto)
+- [ ] 10 B Lack fast ohne Glanzkanten und Spiegelung (Foto)
+- [ ] 11 C Schriftzug auf der Nase im Cockpit zerrissen
+- [ ] 12 C Felgen Ferrari fast schwarz (kann am Baujahr liegen)
