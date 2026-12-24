@@ -199,6 +199,25 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Seite von Blöcken oder Stapeln an freien Wänden** nach der Auslauffläche bestimmen (`innenP`), nicht nach dem nächsten Streckenpunkt.
 - **Kunststoffblöcke waren hohl:** Reihenenden brauchen Stirnflächen (`stirn`, gilt für alle Strecken mit diesen Blöcken).
 
+### Monaco und Montréal (24.12.)
+- **`wzCBau(F, at, y0)`: `y0` ist die Grundhöhe.** In Monaco fehlte sie, Startportal und Brücke hatten nur rund 1 m lichte Höhe. Auf Strecken mit Gefälle `ELEV[i]` oder `placeY` übergeben.
+- **`surfH` ist zwischen zwei Streckenteilen auf verschiedener Höhe unbrauchbar** (Haarnadelinsel: 10 m zu tief). Dort `ELEV` des nächsten Streckenpunkts nehmen.
+- **Uferstreifen mit fester Stützstellenweite (10 m) schneiden Kurven als Sehne ab.** Bei Seitenwechsel des Hafens lag Pflaster quer über der Fahrbahn (m 2292, 2362, 2898), in der Schikane ragte es unter der Bande hervor. Prüfung: alle Dreiecke eigener Bauten gegen die Fahrbahnbreite halten; Zugabe zum Abstand rund 14 × Krümmung.
+- **Nachträgliche Mittellinien-Logik löscht `NOWALL`:** eigene Ausnahmen erst danach setzen, sonst bleiben Wandstücke im Scheitel stehen.
+- **Schikane mit Notausgang:** Der gemeinsame Baustein (`MC_CHIC`) baut zwei Bögen mit einem Knick dazwischen, dort steht die Wand als Zacke im Auslauf. Eine durchgehende Bande als `…_FREI` setzen und den Zwickel 3 cm unter den Streifen mit deren eigenem Werkstoff füllen; ein zweiter Werkstoff auf gleicher Höhe ergibt Flecken.
+- **Pflastertextur an steilen Böschungen wird gezogen:** `stadtStein()` schaltet nach Steigung auf Mauerwerk um und legt beides in Weltmetern aus.
+- **Farbe von `TEX.mauer`:** Die Textur ist ockergelb; für grauen Kalkstein die Farbe leicht bläulich ansetzen (`0xa9bcd8`).
+- **Kugelbüsche in der Stadt:** durch Baumtafeln ersetzen (`busch()` und `buschNetz()`, drei Netze für alle).
+- **Strahltest durch ein Bildpixel:** `__view` braucht alle sechs Werte, sonst ist das Kameraziel `null` und jeder Strahl geht ins Leere.
+- **`TypedArray` mit NaN aus halben Aufrufen:** Eine Tafel mit nur einer Seite (`[-.26]`) erzeugte sechs Punkte ohne Zahl; das meldet nur `page_errors` der Prüfläufe, nicht `FEHLER_SEITE`. Beide lesen.
+- **Farbe einer Wand ändern:** erst mit einem Strahl Netz und Schicht bestimmen. Die Quaderschicht (`quader`) trägt in Monaco die hellen Hausfassaden; ihr Umfärben machte Kasino und Hôtel de Paris lila, die Kaimauer (`n:mauer`) blieb ocker.
+- **`__wzWeg` hat zwei Bedeutungen:** bei `wzABau` die Zahl der entfernten Bäume, bei `wzCNah` eine Liste fehlender Häuser.
+- **`sicht.js`:** Mittelpunkte aus den Kartendaten nehmen, nicht schätzen.
+- **Fotos vom Zuschauerplatz:** Tribünenseiten der Veranstalter (z. B. gpcanada.ca, „grandstand“) liefern viele Bilder aus jeder Kurve.
+- **`fillGroundHoles`** legt auf ebenen, gemessenen Strecken eckige Asphaltflicken in die Wiese; je Strecke abschaltbar (Muster `mtl`).
+- **Bemalte Lackfläche schwarz gesprenkelt:** Die Zeichnung füllt nicht das ganze Vieleck; Hintergrund deutlich größer malen.
+- **Aufbauten zwischen zwei Streckenteilen** erst gegen den Abstand beider Wände prüfen (Großbildschirm stand in der Bande).
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

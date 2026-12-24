@@ -1,6 +1,6 @@
 # Shanghai: Punktliste und Funde (Stand 24.12.2026)
 
-Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
+Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist am 24.12. gelaufen (Runde 1, durchgefallen, Funde unten). „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
 
 Fotos nur zum Vergleich benutzt, nicht im Repository: Bilder des Architekten (Haupttribüne, Türme mit Flügelbauten, Boxen, Lotustribünen), dazu Luftbild.
 
@@ -30,4 +30,17 @@ Größter Sehwinkel beim Fahren: Haupttribüne vorn 60°, ihre Rückseite bzw. i
 - [ ] Stirnseiten der Tribünen an Kurve 1: geschlossene Betonrahmen; das Foto zeigt dort ein offenes Stahlgerüst
 - [ ] Zuschauerwälle an den Enden der Lotustribünen: dafür fehlen echte Höhendaten
 - [ ] `tex.js`: der größte gezeichnete Rest ist eine nicht zugeordnete Fläche (Z3946, 1,9 Mio.); nur gemessen, nicht geklärt
-- [ ] Kritiker
+
+## Kritiker Runde 1 (24.12.2026): durchgefallen
+- [ ] A1 schwarzbrauner Balken an der Boxenmauer verdeckt Boxenschilder (Blick Haupttribüne)
+- [ ] A2 Kurve 6: Betonmauer direkt hinter dem Innenrandstein, im Luftbild offene Fläche m 1360 bis 1475
+- [ ] A3 kahler grauer Klotz vor dem Turm (Zielkurve, ähnlich Kurve 3)
+- [ ] B4 Fensterband im Flügel zu lang und spitz (59 % statt rund 43 % der Breite)
+- [ ] B5 Stirnseite der Haupttribüne geschlossen statt offen mit Stützen
+- [ ] B6 Haupttribüne: Pfeiler und Lichtspalt zwischen letzter Reihe und Dach fehlen
+- [ ] B7 Lotustribüne: nur ein Rang statt zwei mit Quergang
+- [ ] B8 Lotusdächer: schwarzer Streifen statt dickem weißem Rohrring, Fußring und Mastspitzen zu dünn
+- [ ] B9 Kurve 1 innen: Asphaltstreifen und Leitplanke fehlen
+- [ ] B10 Betonmauern statt Leitplanken, Zaunpfosten gerade statt oben umgebogen
+- [ ] B11 hohe Laubbäume hinter der Tribüne an Kurve 1, dort ist offenes Land
+- [ ] C12 Aufsteller vor „JIADING“; Grassaum an der Boxenmauer; Kies Kurve 8 ohne Korn mit harter Kante

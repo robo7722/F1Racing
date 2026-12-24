@@ -16,15 +16,16 @@
 | erledigt | Zandvoort: alle 12 Funde aus Runde 4 behoben, `klippf` 8, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
 | erledigt | Interlagos Schritte 1 bis 4 (Branch `grafik-i`), neues Höhenprofil | übernommen 24.12.; `KRITIK-INTERLAGOS.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Silverstone: alle 12 Funde aus Runde 1 behoben, `klippf` 12, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
-| Bot (Branch `grafik-j`) | Monaco Schritte 1 bis 4 | läuft seit 24.12. |
+| erledigt | Monaco Schritte 1 bis 4 (Branch `grafik-j`) | übernommen 24.12.; `KRITIK-MONACO.md`, bessere Fotos für die Mappe, Kritiker und Probefahrt stehen aus |
+| Bot (Branch `grafik-k`) | Singapur Schritte 1 bis 4 | läuft seit 24.12. |
 | erledigt | Melbourne Schritte 1 bis 4 (Branch `grafik-h`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MELBOURNE.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | 38 `klippf`-Meldungen angesehen, sauber, vorerst fertig 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
-| danach Kritiker | Shanghai, Montréal, Suzuka, Melbourne, Interlagos | wartet |
-| danach Bot | Singapur, Baku (Branch `wahrzeichen-A` übernehmen) | wartet |
-| Hauptsitzung | Shanghai: Selbstprüfung fertig (Lackfelder, Lotusdächer 24.12.), wartet auf den Kritiker, sobald der Monaco-Bot fertig ist; danach Selbstprüfung Interlagos | läuft |
+| danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco | wartet |
+| danach Bot | Baku | wartet |
+| Hauptsitzung | Shanghai: 12 Funde aus Runde 1 beheben (`KRITIK-SHANGHAI.md`); danach Kritiker Interlagos | läuft |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
