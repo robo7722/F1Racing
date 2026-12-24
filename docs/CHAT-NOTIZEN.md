@@ -71,3 +71,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 
 - **24.12.2026:** Nutzer fragt: „Wie weit bist du über die Nacht gekommen?“ Antwort: keine weitere Strecke fertig, abgenommen nur Spielberg; Ungarn am weitesten, Barcelona und Spa in Nacharbeit, Silverstone, Shanghai, Montréal und Suzuka umgebaut, aber ungeprüft vom Kritiker.
 - **24.12.2026:** Nutzer fragt: „Wie viele Strecken bleiben noch?“ Antwort: 24 von 25 (5 in Nacharbeit, 4 umgebaut und ungeprüft, 15 noch umzubauen).
+- **24.12.2026:** Nutzer fragt, ob Ungarn, Barcelona, Spa, Zandvoort und Monza auf dem Stand sind, den Spielberg vor seinem Test hatte.
