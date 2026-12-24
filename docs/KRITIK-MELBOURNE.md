@@ -1,0 +1,49 @@
+# Melbourne (Albert Park): Punktliste und Funde (Stand 24.12.2026)
+
+Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
+
+Fotos und Luftbild nur zum Vergleich benutzt, nicht im Repository. Lage der Gebäude: OpenStreetMap.
+
+## Streckenlinie
+Neu nach Karte und Luftbild gelegt (Linie, Startlinie, Boxenseite rechts, 5.233,3 m). Abgerollt über die ganze Runde geprüft: Die Fahrbahn liegt auf der Straße. **Alte Bestzeiten und Geister dieser Strecke sind dadurch ungültig.** Eine Probefahrt steht aus.
+
+## Sichtmessung (`sicht.js`, größter Sehwinkel beim Fahren)
+MSAC 43°, Bootshaus Powerhouse 41°, Lakeside-Gebäude 37°, Schule 29°, übrige Parkbauten 5° bis 29°; Pavillon auf der anderen Seeseite nur 2° (schlicht gelassen).
+
+## Punktliste
+- [x] Boden und Ausläufe: `MEL_RAND` aus dem abgerollten Luftbild; Kiesbetten in Kurve 1, 3, 6 bis 14 an echter Lage, kein Kies hinter den Banden (20 Fahrerblicke)
+- [x] Randsteine gelb-grün mit Betonstreifen, gelbe Randlinie, rote Lackbänder nach Luftbild und Fotos
+- [x] Absperrungen an gemessener Lage, durchgehende Banden mit eigenen Marken, Schrift an den Übergängen nicht mehr angeschnitten
+- [x] Boxengebäude nach Luftfoto: fünf Abschnitte, Dachschrift, Balkon mit Gästen, höherer Kopfbau, Kommandostände
+- [x] Tribünen: Haupttribüne mit Dach, offene Tribünen, zwei Zeltdachtribünen in Kurve 1; keine fehlt (`__melTrib` leer)
+- [x] Startportal, drei Fußgängerbrücken, Spitzzelte; Füße hinter der Bande
+- [x] Parkbauten: Lakeside (rotes Dach), MSAC, Powerhouse, Schule, 280 Häuser aus der Karte
+- [x] Bäume: 2.983 einzeln nach Luftbild, Eukalypten mit hellen Stämmen, 39 Palmen am Ufer einzeln eingetragen
+- [x] See, Stege, Segeljollen, Skyline aus Fahrersicht
+- [x] Zuschauer: Einzelpersonen auf den Tribünen und stehend auf der Wiese
+- [x] Bremsspuren nur auf der Ideallinie (Vorwärts- und Rückblicke)
+- [x] Gegenrichtung: fünf Blicke, nichts schwarz
+- [x] Ladefehler keine, `FEHLER_SEITE []`, `__wzWeg` leer
+- [x] Klipp-Prüfung: `klippf` 8 Meldungen (vor der Nacharbeit 26). Fünf betreffen Stoßkanten 0,1 bis 0,2 m über dem Boden im gemeinsamen Boxenbaustein, eine das Dach des Powerhouse; aus Fahrersicht an beiden Stellen nichts zu sehen
+- [x] Spielberg unverändert (Eckpunktsumme mit festem Zufall gleich), Montréal lädt ohne Fehler
+
+## Kosten (12 Blicke, alter und neuer Stand mit derselben Messung)
+| | vorher | nachher |
+|---|---|---|
+| Zeichenaufrufe im Mittel | 339 | 329 |
+| Dreiecke im Mittel / höchstens | 640.000 / 1,16 Mio. | 567.000 / 0,95 Mio. |
+| ohne Autos: Zeichenaufrufe | 265 | 254 |
+| ohne Autos: Dreiecke im Mittel / höchstens | 322.000 / 482.000 | 328.000 / 461.000 |
+
+Die Werte mit Autos schwanken von Lauf zu Lauf (derselbe Umbau einmal 567.000, einmal 627.000).
+
+## Offen
+- [ ] **Boxengebäude, Entscheidung des Nutzers:** Der Bau von 1996 wurde nach dem Rennen 2026 abgerissen, der Neubau soll 2028 fertig sein. Gebaut ist das alte Gebäude nach Fotos.
+- [ ] Zuschauerzahl 9.549 (vorher 23.921): weniger Tribünen, weil nur noch die stehen, die es dort gibt; wirkt an der Strecke voll, ist aber weniger
+- [ ] Bemalte Wiese in Kurve 1 (Foto 2022) fehlt
+- [ ] Zaunpfosten oben gerade statt zur Strecke gebogen
+- [ ] Büsche hinter den Banden und Wiese recht gleichförmig
+- [ ] Parkbauten außer Lakeside, MSAC und Powerhouse: Umriss nach Karte, kein Abgleich mit einem Foto
+- [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft
+- [ ] `tex.js`: SPLITTERTEXT
+- [ ] Strecke nach dem Umbau nicht probegefahren
