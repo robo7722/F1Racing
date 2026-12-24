@@ -42,3 +42,17 @@ Alle Bauten sind beim Fahren zu sehen. Größter Sehwinkel: Reihe Woodcote 57°,
 - [ ] `klippd.js` meldet noch 10 Stellen: Innenflächen, Dachflächen von oben und drei Fehlalarme „steckt in“; Fahne am Clubhaus (2,8 cm Abstand der Farben, 25 m hoch) nicht aus der Nähe geprüft
 - [ ] Wiese im Spiel grüner als auf dem Foto aus dem trockenen Sommer (oversteer48, Copse); so gelassen
 - [ ] Hotel, Porsche Centre, UTC und Escapade-Häuser nur aus Fahrersicht angesehen, nicht neben einem Foto
+
+## Kritiker Runde 1 (24.12.2026): durchgefallen
+- [ ] A1 The Wing: Dachspitze stumpfe Haube mit olivbeiger Füllfläche (m01, m15), im Foto schlanke, scharfe, aufragende Spitze, innen hell weißgrau
+- [ ] A2 Tribüne National: Foto grüne Sitze, grüne Brüstung, offenes Stahlgerüst, schlanke Stützen vorn; Spiel blau, graue Wand (m08)
+- [ ] A3 Auslauf vor der National-Tribüne: Foto breites Kiesbett (Standort des Fotos erst klären), Wiesenkante gewellt
+- [ ] A4 Wiesenkanten wie ausgeschnitten: Stowe (m13), Vale (m14), kein Saum
+- [ ] A5 Brücke vor The Wing: Unterseite schwarz, linke Kante gestrichelt (m16)
+- [ ] B6 Fassade am Schriftzug: Fachwerk fehlt, Schriftzug blassgrau (m16)
+- [ ] B7 Karierte Podiumswand: Felder zu groß, wirkt wie dünne Platte (m01)
+- [ ] B8 Clubhaus: Terrasse leer, keine Balkone, Zeltdach ohne Zeichnung (m09)
+- [ ] B9 Grüne Farbflächen halb durchsichtig (m04), gelbgrüne Linie am Startband (m01)
+- [ ] B10 dünne gelbgrüne Linie im Asphalt (m14)
+- [ ] B11 Rasen zu gleichmäßig, keine Mähstreifen und trockenen Stellen (m15, m07)
+- [ ] C12 Startplätze: orange Markierungen fehlen (m01)
