@@ -34,3 +34,18 @@ Kein Foto aus Fahrersicht für die Bilder m 5700, 1300, 1850, 2250, 3100; dort n
 - **11 Turm:** Pfeiler und Bodenplatte aus grauem Beton, unter dem Glas graue Blechkassetten (Foto `turm_2007`). Büsche: alle 3.764 Pflanzen gemessen, keine steht in oder bis 5 m vor einer Tribüne; auch am Bild keine zu sehen.
 - **12 Saum:** Ursache war die Erdschürze unter der Leitplanke, die 4 cm über die Wiese ragte und nicht verschattet wird. Sie endet jetzt unter der Wiese, der Rasen reicht bis unter die Planke.
 - Klipp-Prüfung: 11 Meldungen (nur „flimmern“), 7 davon aus Fahrersicht angesehen, nichts sichtbar; die übrigen 4 (2 an der Haupttribüne m 5760, 2 an Werbebrücken) betreffen unveränderte Bauteile. Ladefehler: keine.
+
+# Runde 2 (24.12.2026): durchgefallen, 4 A, 7 B, 1 C
+Vorher gebaut: Absperrungen, Kiesbetten, Notausgänge und Lack nach abgerolltem Luftbild (`MONZA_RAND`, `MONZA_FREI`, `MONZA_FLAECHE`), Parabolica-Tribüne gemessen, Kabel nicht mehr als Brücken. `klippf` 6, `klippd` 4 Meldungen, dazu 6 von `splitter.js`: alle aus Fahrersicht angesehen, sauber.
+- [ ] R2 1 A (m 5000) grünes Band mitten auf der Fahrbahn, gehört außerhalb der weißen Linie
+- [ ] R2 2 A (m 5000, Ferne) Rest der Steilkurve ragt wie eine Schanze in die Bäume
+- [ ] R2 3 A (m 5700) rechts der Boxenmauer kein Boxengebäude, nur Baracken
+- [ ] R2 4 A (m 3620) Kiesbett rechts mit gerader Kante und spitzer Ecke, ohne Saum
+- [ ] R2 5 B (m 300) Publikum der rechten Tribüne fast schwarz, freie Streben am Ende
+- [ ] R2 6 B (Ziellinie) Turmhals als Kegel mit Rand, gelbe Treppenläufe fehlen
+- [ ] R2 7 B (m 5300) Zeitnahmeturm zu schlank, runde Ecke und Treppe fehlen
+- [ ] R2 8 B (Boxengasse) Boxenbild flach, Vorplatz braun statt heller Beton mit Spuren
+- [ ] R2 9 B (m 4850, 2250) heller Himmel zwischen den Stämmen unter den Kronen
+- [ ] R2 10 B (m 3850, 3620) Randsteinenden spitz oder abgesägt, Naht im Gras davor
+- [ ] R2 11 B (m 590) erste Schikane ohne gelb-schwarze Schwellen, Kugelbäume
+- [ ] R2 12 C (Ziellinie) rote Linie zu dünn

@@ -12,15 +12,16 @@
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
-| Hauptsitzung | Monza: Ränder, Notausgänge, Kies und Lack gebaut, `klippf` 6 und `klippd` 4 Meldungen angesehen, sauber; Kritiker Runde 2 | läuft seit 24.12. |
+| Hauptsitzung | Monza: Ränder, Notausgänge, Kies und Lack gebaut, `klippf` 6 und `klippd` 4 Meldungen angesehen, sauber; Kritiker Runde 2: 12 Funde, werden behoben | läuft seit 24.12. |
 | erledigt | Zandvoort: alle 12 Funde aus Runde 4 behoben, `klippf` 8, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
+| Bot (Branch `grafik-i`) | Interlagos Schritte 1 bis 4, danach Monaco, Singapur, Baku | läuft seit 24.12. |
 | erledigt | Melbourne Schritte 1 bis 4 (Branch `grafik-h`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MELBOURNE.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | 38 `klippf`-Meldungen angesehen, sauber, vorerst fertig 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | danach Kritiker | Silverstone, Shanghai, Montréal, Suzuka, Melbourne | wartet |
-| danach Bot | Interlagos, dann Monaco, Singapur, Baku (Branch `wahrzeichen-A` übernehmen) | wartet |
+| danach Bot | Monaco, Singapur, Baku (Branch `wahrzeichen-A` übernehmen) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
