@@ -68,6 +68,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Tribünen im Gegenlicht schwarz:** gemeinsamer Werkstoff `standSolidM` war Lambert ohne Umgebungslicht, seit 24.12. `lam` mit `envMapIntensity` .6, gilt für alle Strecken. Prüfblicke immer in beide Fahrtrichtungen zur Sonne aufnehmen.
 - **Gebäude fehlt still:** `window.__wzWeg` nach jedem Bau abfragen. **Farbstich:** zuerst im `look` der Strecke suchen. **„steckt in“** ist bei offenen Netzen oft falsch, Abstand zu senkrechten Wänden messen.
 - **Relief aus `dFdx`** nur mit stetigen Höhen, sonst Kacheln. **`new THREE.Mesh(null)`** bricht das Laden ab, `undefined` nehmen. **Fahnen im Publikum** werden mitgefärbt, eigene Farbe setzen.
+- **Randasphalt wird durch nachträgliche Farbe nicht dunkler (Shanghai 24.12.):** Die Farbe muss schon beim Erzeugen an `lam()` gehen, sonst greift `asphGrau` mit seinem Sockel.
+- **Harte Naht im Rasen:** Füllstreifen (`gfm`, Kachel 14 m) und Schmalstreifen (`wM`, 5 m) hatten verschiedenes Korn. Beide gleich einstellen (Muster `gU`), auf anderen Strecken beim Umbau darauf achten.
+- **Büsche haben zwei Quellen:** `bu` hinter den Banden und `U` neben den Bäumen. Sperrflächen immer in beiden eintragen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
