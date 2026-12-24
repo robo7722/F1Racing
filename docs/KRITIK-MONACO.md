@@ -104,3 +104,7 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [~] Mappe: Fotos ergänzt zu Beau Rivage, Hôtel de Paris, Casino, Mirabeau bis Haarnadel (monacolife.net, ohne Rennaufbau), Casino, Tunnel und Hafengerade hinter der Schikane im Rennen (Motorsport Images). Offen: Portier und die Schikane selbst; Fotos liegen nicht im Repository
 - [x] Schlussprüfung 24.12.: `klippf` 94 (vorher 101), `klippd` 91 Meldungen, weitgehend dieselben Stellen wie in der früheren Prüfung (Stoßflächen der Boxen und Stände, Tribünen auf Gerüst); 24 Blicke an gemeldeten Stellen angesehen, nicht jede Meldung einzeln. `splitter` 0, `ecken` 57 Meldungen, zwölf Blicke angesehen, glatt. `page_errors` und `FEHLER_SEITE` leer, Spielberg unverändert. `klippf`, `klippd`, `splitter` und `ecken` liefen vor der letzten Änderung (nur die Lichtnormale am Rocher)
 - [x] Kosten mit derselben Messung: ohne Autos 273 auf 250 Zeichenaufrufe, 806.000 auf 731.000 Dreiecke; mit Autos 352 auf 337 und 1.154.000 auf 1.122.000
+
+## Beim Zeigen gefunden (24.12.)
+- [x] Haarnadel-Ausgang (m 1290): Klinkerfläche zog sich als steile rote Rampe an der Stützmauer hoch. Jetzt Stufe hinter der Beetmauer und verputzte Stützmauer bis zum Bruchstein; am Bild geprüft
+- [ ] Tunneleingang: Himmel hinter der Stützenreihe und Notausgangsstraße der Schikane schlicht, Fotos mit Rennaufbau fehlen
