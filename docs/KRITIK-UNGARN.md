@@ -12,11 +12,11 @@ Grundlage: 23 Spielbilder aus Fahrkameras, Fotos nach dem Umbau 2025 (Boxen, Hau
 - [x] (behoben 24.12., am Bild geprüft) A6 Hocker am Kommandostand schweben
 
 ### B
-- [ ] B7 Boxengasse ohne Materialwechsel: Foto zeigt dunkle Fahrspur und helle Betonplatten mit Fugen
-- [ ] B8 Tore braun statt anthrazit, Torfenster gelbe Rechtecke, Zeichen neben der Schrift grob
-- [ ] B9 sattgrüner Rasen beidseits der Start-Ziel-Geraden, hohe weiße Wand vor der ersten Reihe; Foto: brauner Erdstreifen, niedrige Betonmauer, keine Wiese auf der Boxenseite
-- [ ] B10 Außenrandsteine ohne grünen Streifen, Banden zu einheitlich blau (Luftbild 2025 prüfen, Mappe belegt es nicht)
-- [ ] B11 dunkler Belag mit weißen Strichen im Auslauf hinter Kurve 1 (HUNGARORING-Malerei laut Luftbild; Lesbarkeit prüfen)
+- [x] B7 Boxengasse ohne Materialwechsel: Foto zeigt dunkle Fahrspur und helle Betonplatten mit Fugen → 24.12.: dunkle Fahrspur, helle Platten mit Fugen, zweite Linie
+- [x] B8 Tore braun statt anthrazit, Torfenster gelbe Rechtecke, Zeichen neben der Schrift grob → 24.12.: Stürze kupferbraun wie im Foto 2025, Torfenster gedämpft, Zeichen nachgezeichnet, Schrift frei vom Balkon
+- [x] B9 sattgrüner Rasen beidseits der Start-Ziel-Geraden, hohe weiße Wand vor der ersten Reihe; Foto: brauner Erdstreifen, niedrige Betonmauer, keine Wiese auf der Boxenseite → 24.12.: brauner Erdstreifen links, Boxenseite ohne Rasen
+- [x] B10 Außenrandsteine ohne grünen Streifen, Banden zu einheitlich blau (Luftbild 2025 prüfen, Mappe belegt es nicht) → 24.12.: laut Luftbild 2025 hinter dem Außenrandstein dunkler Asphalt statt Grün, im Scheitel gar kein Randstein; blaue Wand belegt
+- [x] B11 dunkler Belag mit weißen Strichen im Auslauf hinter Kurve 1 (HUNGARORING-Malerei laut Luftbild; Lesbarkeit prüfen) → 24.12.: Malerei belegt; Fläche geglättet und angehoben, Schrift aus Fahrersicht lesbar
 
 ### C
 - [ ] C12 Nebengebäude als flache weiße Kästen

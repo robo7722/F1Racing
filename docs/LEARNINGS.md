@@ -70,6 +70,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Relief aus `dFdx`** nur mit stetigen Höhen, sonst Kacheln. **`new THREE.Mesh(null)`** bricht das Laden ab, `undefined` nehmen. **Fahnen im Publikum** werden mitgefärbt, eigene Farbe setzen.
 - **Saum oder Aufkleber am Boden unsichtbar (24.12.):** `polygonOffsetFactor` vergleichen; liegt der Belag bei −3, verliert ein Saum mit −2 still. Probe: Werkstoff magenta färben.
 - **Tribünenlücken und Sockel (24.12.):** Lücken unter 9 m schließt jetzt `standSchief` mit einer Erdböschung (alle Strecken außer Spielberg). Gebäude an fallendem Boden bis unter das Gelände ziehen, sonst schwarzer Spalt.
+- **`TRK.hun`, `TRK.bull`, `TRK.nos` sind Datenobjekte der Strecke (24.12.):** nie blind durch `TRK === TRACKS.x` ersetzen (`const H = TRK.hun` bricht dann den Aufbau ab, Meldung nur mit `probe.py` ohne `--bleib`).
+- **Schrift auf dem Boden in flacher Sicht angeschnitten:** Wellen von wenigen Zentimetern verdecken sie; Höhen des Malnetzes glätten und rund 10 cm anheben.
+- **`KERBL` und `KERBR` können dieselbe Liste sein:** vor einseitigen Änderungen `slice()`.
 - **Gras nur an Grenzen zu Wiese oder Mauer,** zwischen zwei Asphaltsorten nur grauer Staub.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
