@@ -12,13 +12,14 @@
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
-| Hauptsitzung | Ungarn: Funde aus Runde 6 alle behoben, `klippd` 7 Meldungen angesehen und sauber, Mappe `mappe_hun7` bereit, Runde 7 startet, sobald der Bot an Spa fertig ist. Barcelona: aus Runde 14 noch C11 und C12 offen, dann `klippd` und Runde 15 | läuft seit 24.12. |
-| Bot (Branch `grafik-g`) | Spa: Runde 11 durchgefallen (4 A, 6 B, 2 C), Funde beheben | läuft seit 24.12. |
+| Hauptsitzung | Zandvoort: Kritiker Runde 4 (4 A, 6 B, 2 C) beheben, siehe `KRITIK-ZANDVOORT.md`; danach Monza Schritte 4 bis 7 | läuft seit 24.12. |
+| Bot (Branch `grafik-h`) | Melbourne Schritte 1 bis 4, danach Interlagos | läuft seit 24.12. |
+| erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | `klippf`-Rest ansehen |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
-| danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
-| danach Bot | Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
+| danach Kritiker | Monza, dann Silverstone, Shanghai, Montréal, Suzuka | wartet |
+| danach Bot | Interlagos, dann Monaco, Singapur, Baku (Branch `wahrzeichen-A` übernehmen) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
@@ -62,7 +63,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Spielberg: vom Nutzer abgenommen (3.10 am Handy, 23.12.2026) und Maßstab für alle anderen
 - [x] Ungarn: vorerst fertig (Stand Spielberg, 24.12.); Endabnahme durch den Nutzer im Spiel
 - [x] Barcelona: vorerst fertig (Stand Spielberg, 24.12.); kleine Reste C11, C12 in `KRITIK-BARCELONA.md`
-- [~] Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Schritte 4 bis 7
+- [~] Spa: Kritiker gelaufen, A-Funde behoben, nur `klippf`-Rest offen. Zandvoort: Funde Runde 4 offen. Monza: Schritte 4 bis 7 offen
 - [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)

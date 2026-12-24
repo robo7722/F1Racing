@@ -76,3 +76,17 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - [x] F6 Stahlwand der Schlusskurve, Asphalt bis an die Wand, Düne dahinter aus amtlichen Laserhöhen (`ZAN_DUENE`, bis 17,7 m)
 - [x] F7 Lackflächen Kurve 1 und Kurve 3 (Höhe jetzt mit Querneigung)
 - [ ] offen: `klippf` nach dem Umbau, Kritiker Runde 4
+
+## Kritiker Runde 4 (24.12.2026): durchgefallen, 4 A, 6 B, 2 C
+- [ ] A1 Lackbänder nach Kurve 3 (m 880): Asphaltflicken im blauen Band, rotes Band aufgerissen, Knick der Trennlinie
+- [ ] A2 Kurve 1 (m 260): glatte graue spitze Flächen hinter der Bande im Dünenhang
+- [ ] A3 Kurve 3 (m 700 bis 760): harte schräge Kante auf der Fahrbahn, Reifenspuren versetzt
+- [ ] A4 Dünenbewuchs: flache Polster auf glattem Boden, im Original geschlossen mit hohem Gras und Buschwerk
+- [ ] B1 Büsche zerfallen in Punktraster
+- [ ] B2 Lackflächen blass, Blau wirkt lila; braune Flecken im Blau
+- [ ] B3 große weiße Sandflächen mit Rillen, im Original kleine beige Stellen
+- [ ] B4 Randsteine am Innenrand Kurve 13 und 14 fehlen (foto_kurve14b)
+- [ ] B5 Kiesbetten überall mit weiß-oranger Wand, im Original Werbebanden
+- [ ] B6 Fahrzeuge im Innenfeld (m 3090) grobe Klötze
+- [ ] C1 grüner Streifen und geprägtes Muster im Auslauf (m 1350)
+- [ ] C2 kugelrunder Baum an der Brücke m 2700
