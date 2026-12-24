@@ -240,7 +240,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve
 - [x] Monza R1 und R2: alle A-Funde und auffälligen B-Funde behoben (24.12.), Reste (Kronenform, runde Ecke des Zeitnahmeturms, Kleinteile in Notausgängen) in `KRITIK-MONZA.md`
 - [~] (24.12. Kiesbetten nach Luftbild fertig) Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
-- [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal
+- [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Suzuka, Melbourne, Montreal
 - [ ] Alle Strecken: Die Bodenkarte (boden.bin, grob gerastert) malt Asphalt oder Kies hinter der Mauer auf die Grasstreifen vor der Mauer (graue Flecken mit Zacken). In Barcelona behoben mit SAFTIG = 2; auf den anderen Strecken im Bild prüfen.
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
 
@@ -254,7 +254,7 @@ Einzelheiten: `_bots/wzA/docs/UEBERGABE-MONACO-SINGAPUR-BAKU.md`. Seit den letzt
 ## Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Etappe 2; Übergabe Bot C, 23.12.; Branch `wahrzeichen-C`, Commit f96cfa2, noch NICHT übernommen)
 Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs im letzten Kritikerlauf durchgefallen, danach teils nachgebessert, nicht neu geprüft. Montréal, Suzuka, Melbourne auf diesem Stand noch nicht gerendert.
 - [x] Silverstone R1: alle 12 Funde behoben (24.12.), vorerst fertig, Reste in `KRITIK-SILVERSTONE.md`
-- [~] A Shanghai (24.12. umgebaut, `KRITIK-SHANGHAI.md`, Kritiker steht aus): Boxen-Stirnseite und Boxenseite behoben; offen: Wälle an den Enden der Lotustribünen, Stirnseiten Kurve 1, Meldung an der Dachkante des Flügelbaus
+- [x] A Shanghai (Kritiker Runde 1 behoben, vorerst fertig 24.12., `KRITIK-SHANGHAI.md`): Boxen-Stirnseite und Boxenseite behoben; offen: Wälle an den Enden der Lotustribünen, Stirnseiten Kurve 1, Meldung an der Dachkante des Flügelbaus
 - [~] A Montréal (24.12. umgebaut, `KRITIK-MONTREAL.md`, Kritiker steht aus): Streckenlinie, Boxen, Tribünen, Absperrungen neu; offen: Habitat 67 zu geschlossen, Casino-Vorbau zu flach, Hafenfront dünn bebaut
 - [~] A Suzuka (24.12. umgebaut, `KRITIK-SUZUKA.md`, Kritiker steht aus): Hangtribünen, Fahrerlager, Tribünenende am Riesenrad und Kreuzungsmauer behoben; offen: Flimmern an den Boxendächern in Bewegung, Nebengebäude ohne Foto
 - [ ] A Melbourne: Säulenpappeln am Ufer · [ ] A Interlagos: Boxenmembran zu hoch gewölbt

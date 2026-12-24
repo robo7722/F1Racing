@@ -218,6 +218,13 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Bemalte Lackfläche schwarz gesprenkelt:** Die Zeichnung füllt nicht das ganze Vieleck; Hintergrund deutlich größer malen.
 - **Aufbauten zwischen zwei Streckenteilen** erst gegen den Abstand beider Wände prüfen (Großbildschirm stand in der Bande).
 
+### Shanghai (24.12.)
+- **Boxengenerator baut ab `PIT0` (m −300),** auch wenn die echten Boxen kürzer sind: grauer Klotz. Anfang je Strecke aus dem Kartenumriss begrenzen.
+- **Abgerolltes Luftbild ist in Haarnadeln gefaltet und führt in die Irre:** dort die Draufsicht mit eingezeichneten Wänden nehmen.
+- **Leitplanke oder Beton je Abschnitt:** `wallKind` setzt die ganze Strecke; Ausnahmen über eine Maske wie `chnMauer`.
+- **Offene Tribünenstirn:** `userData.stirn = [Seiten]`, Quergang `userData.gang`; beides nur auf Anforderung, andere Strecken unverändert.
+- **Dunkle Dachunterseite:** `envMapIntensity` anheben (2,6), nicht selbst leuchten lassen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

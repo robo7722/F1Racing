@@ -25,7 +25,8 @@
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco | wartet |
 | danach Bot | Baku | wartet |
-| Hauptsitzung | Shanghai: 12 Funde aus Runde 1 beheben (`KRITIK-SHANGHAI.md`); danach Kritiker Interlagos | läuft |
+| erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
+| Hauptsitzung | Montréal: Mappe, REGELN, Klipp-Prüfung; Interlagos: vier `klippf`-Stellen; danach Kritiker (erst wenn der Bot fertig ist) | läuft |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
@@ -71,7 +72,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Spa und Zandvoort: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SPA.md` und `KRITIK-ZANDVOORT.md`
 - [x] Monza: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONZA.md`
 - [x] Silverstone: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SILVERSTONE.md`
-- [ ] Shanghai, Montréal, Suzuka, Melbourne, Interlagos
+- [x] Shanghai: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SHANGHAI.md`
+- [ ] Montréal, Suzuka, Melbourne, Interlagos
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid

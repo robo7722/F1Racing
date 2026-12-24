@@ -52,7 +52,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔶 | ⬜ | Bot B |
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
 | Silverstone | ✅ | ✅ | ✅ | ✅ | ✅ | R1 behoben, vorerst fertig 24.12. | Nutzer im Spiel |
-| Shanghai | ✅ 24.12. | ✅ | – | ✅ wz_chn | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-d` |
+| Shanghai | ✅ 24.12. | ✅ | – | ✅ wz_chn | ✅ Runde 1, alle Funde behoben | vorerst fertig 24.12. | Bot, Branch `grafik-d` |
 | Montréal | ✅ 24.12. | ✅ | – | ✅ wz_mtl | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-e` |
 | Suzuka | ✅ 24.12. | ✅ | ✅ | ✅ wz_suz | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-f` |
 | Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔶 | ⬜ | Bot C |

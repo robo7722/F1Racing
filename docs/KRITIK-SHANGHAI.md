@@ -32,15 +32,21 @@ Größter Sehwinkel beim Fahren: Haupttribüne vorn 60°, ihre Rückseite bzw. i
 - [ ] `tex.js`: der größte gezeichnete Rest ist eine nicht zugeordnete Fläche (Z3946, 1,9 Mio.); nur gemessen, nicht geklärt
 
 ## Kritiker Runde 1 (24.12.2026): durchgefallen
-- [ ] A1 schwarzbrauner Balken an der Boxenmauer verdeckt Boxenschilder (Blick Haupttribüne)
-- [ ] A2 Kurve 6: Betonmauer direkt hinter dem Innenrandstein, im Luftbild offene Fläche m 1360 bis 1475
-- [ ] A3 kahler grauer Klotz vor dem Turm (Zielkurve, ähnlich Kurve 3)
-- [ ] B4 Fensterband im Flügel zu lang und spitz (59 % statt rund 43 % der Breite)
-- [ ] B5 Stirnseite der Haupttribüne geschlossen statt offen mit Stützen
-- [ ] B6 Haupttribüne: Pfeiler und Lichtspalt zwischen letzter Reihe und Dach fehlen
-- [ ] B7 Lotustribüne: nur ein Rang statt zwei mit Quergang
-- [ ] B8 Lotusdächer: schwarzer Streifen statt dickem weißem Rohrring, Fußring und Mastspitzen zu dünn
-- [ ] B9 Kurve 1 innen: Asphaltstreifen und Leitplanke fehlen
-- [ ] B10 Betonmauern statt Leitplanken, Zaunpfosten gerade statt oben umgebogen
-- [ ] B11 hohe Laubbäume hinter der Tribüne an Kurve 1, dort ist offenes Land
-- [ ] C12 Aufsteller vor „JIADING“; Grassaum an der Boxenmauer; Kies Kurve 8 ohne Korn mit harter Kante
+- [x] A1 schwarzbrauner Balken an der Boxenmauer verdeckt Boxenschilder (Blick Haupttribüne)
+- [x] A2 Kurve 6: Betonmauer direkt hinter dem Innenrandstein, im Luftbild offene Fläche m 1360 bis 1475
+- [x] A3 kahler grauer Klotz vor dem Turm (Zielkurve, ähnlich Kurve 3)
+- [x] B4 Fensterband im Flügel zu lang und spitz (59 % statt rund 43 % der Breite)
+- [x] B5 Stirnseite der Haupttribüne geschlossen statt offen mit Stützen
+- [x] B6 Haupttribüne: Pfeiler und Lichtspalt zwischen letzter Reihe und Dach fehlen
+- [x] B7 Lotustribüne: nur ein Rang statt zwei mit Quergang
+- [x] B8 Lotusdächer: schwarzer Streifen statt dickem weißem Rohrring, Fußring und Mastspitzen zu dünn
+- [x] B9 Kurve 1 innen: Asphaltstreifen und Leitplanke fehlen
+- [x] B10 Betonmauern statt Leitplanken, Zaunpfosten gerade statt oben umgebogen
+- [x] B11 hohe Laubbäume hinter der Tribüne an Kurve 1, dort ist offenes Land
+- [~] C12 Aufsteller vor „JIADING“; Grassaum an der Boxenmauer; Kies Kurve 8 ohne Korn mit harter Kante
+
+### Behoben am 24.12.2026 (am Bild neben den Fotos geprüft, 24 Fahrerblicke, keine Ladefehler)
+Kurve 6 nach Luftbild mit freiem Auslauf und Kiesbett (`CHN_FREI`, `CHN_FLAECHE`); Boxen beginnen erst bei m −157 statt −305; Kommandostände aus `boxenStaende`; Flügel mit rundem Fensterband; offene Tribünenstirn (`userData.stirn`), Pfeilerreihe, helle Dachunterseite; Quergang in den Lotustribünen (`userData.gang`); Rohrring, Fuß und Mast der Schirme; Leitplanken statt Beton, nur die Boxenmauer bleibt Beton (`chnMauer`); Zaun oben umgebogen; Wand Kurve 1 innen näher; Bäume hinter der Kurve-1-Tribüne weg.
+C12: Der „Aufsteller“ ist die seitlich gesehene Bremstafel und bleibt, der Grassaum an der Boxenmauer ist weg, offen ist nur das Korn im Kies von Kurve 8.
+`klippf` 7, `klippd` ebenfalls 7 Meldungen: Flügelkante aus der Nähe ohne sichtbares Flimmern; Sturz über den Boxentoren (3 Stellen, 5,1 m hoch) am Bild ohne Befund.
+Neu als kleiner Rest: kein Asphaltstreifen und kein Schriftzug hinter der Leitplanke in Kurve 1 (liegt hinter der Absperrung, nach der Regel weggelassen).
