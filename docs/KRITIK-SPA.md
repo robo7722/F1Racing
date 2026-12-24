@@ -162,4 +162,4 @@ Maßgeblich ist jetzt Runde 8 plus E1 bis E4, alles davon behoben. Die offenen K
 - [x] 11 C Kieskante mit Stufen (spiel_17), Lackfläche endet abgeschnitten am grauen Fleck (spiel_19) → 24.12.: Kieskante: Asphalt und Kies überlappten mit gleichem Tiefenversatz, lagen abwechselnd oben (behoben für alle Strecken mit gemessenen Rändern). Bus-Stop: gefaltete Streifen entfernt, Asphaltfläche bis an den Innenbogen, weiße Linie durchgehend
 - [x] 12 C Randsteinenden als flache rote Spitzen (spiel_13, 14) → 24.12.: flache graue Rampen, 4 m lang (nur Spa)
 
-KLIPP
+**Prüfung am 24.12.:** 20 Fahrerblicke am Endstand neu aufgenommen, keine Ladefehler. `klippf`: 37 Meldungen (Runde 9: 28). Aus der Nähe angesehen: neue Boxen, Fachwerkhaus, Tribünen der Kemmel- und Eau-Rouge-Seite, Haus bei m 6349; dort flimmert nichts sichtbar. Behoben: ein Zelt steckte im Tribünengerüst, zwei Sträucher im Anbau des Fachwerkhauses (danach Bild, kein neuer Klipp-Lauf). „Sockel zu hoch“ sind die Tribünen auf Gerüst oder Hang. Spielberg und Monza: Eckpunktsummen gleich wie 84036dc. Beim grünen Feld der Bus-Stop-Schikane (spiel_19) ist der graue Fleck dahinter das echte Kiesbett, flach gesehen.
