@@ -24,7 +24,9 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 **Regeln dazu:** Zahlen sind geplante Obergrenzen, keine Messwerte. Nach jedem Schritt `get_usage` und die Tafel nachführen. Ist ein Budget verbraucht: Rest in KRITIK-OFFEN.md stehen lassen und weiter zum nächsten Schritt. Reicht es nicht, wird Schritt 7 gekürzt, nie Schritt 8. Je Strecke höchstens zwei Kritikerläufe. Der gründliche Umbau der übrigen Strecken (früher Etappe 2) passt nicht hinein; darüber entscheidet der Nutzer nach Schritt 8.
 
 ## Stand 23.12.2026, 07:21 (gilt vor den älteren Tabellen darunter)
-Vom Kritiker geprüft: 7 von 25 Strecken, keine ganz bestanden. Barcelona Runde 5 (13 von 20 Bereichen), Spielberg Runde 6 (8 von 13), Abu Dhabi Runde 2 (12 bestanden, 5 A-Funde), Las Vegas Runde 5 (Bellagio, Caesars, Cosmopolitan, Venetian, Paris-Ballon, Eiffelturm, Horseshoe bestanden), Spa Runde 7, Zandvoort Runde 2, Nordschleife Runde 3.
+**Vorerst fertig (Stand Spielberg, 24.12.2026): Spielberg (abgenommen), Ungarn, Barcelona, Spa, Zandvoort. Endabnahme durch den Nutzer im Spiel.**
+
+Vom Kritiker geprüft (Stand 23.12.): 7 von 25 Strecken, keine ganz bestanden. Barcelona Runde 5 (13 von 20 Bereichen), Spielberg Runde 6 (8 von 13), Abu Dhabi Runde 2 (12 bestanden, 5 A-Funde), Las Vegas Runde 5 (Bellagio, Caesars, Cosmopolitan, Venetian, Paris-Ballon, Eiffelturm, Horseshoe bestanden), Spa Runde 7, Zandvoort Runde 2, Nordschleife Runde 3.
 Noch nicht als Ganzes geprüft: die übrigen 18 Strecken, dazu Fahrer, Reifen, Lenkrad, Cockpit und Hände.
 Leistung (Bot D, 4 Strecken, vor dem Umbau der Reifenstapel): Dreiecke hoch +58 %, niedrig +46 %; Nachmessung läuft.
 Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.

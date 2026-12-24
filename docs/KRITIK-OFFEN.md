@@ -38,7 +38,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
 - [~] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 ### Spa Runde 10 (24.12.): 5 A, 5 B, 2 C, alle bearbeitet und am Bild geprüft, Kritiker Runde 11 steht aus
-### Spa Runde 11 (24.12.): durchgefallen, 4 A, 6 B, 2 C, Liste in `KRITIK-SPA.md`
+### Spa Runde 11 (24.12.): 4 A, 6 B, 2 C, behoben (A3 Erdhang teilweise), Liste in `KRITIK-SPA.md`; vorerst fertig
 - [x] Funde 1 bis 4 und 6 bis 12 (Einzelheiten in `KRITIK-SPA.md`)
 - [~] 5 A Wiese rechts der alten Boxengeraden: bleibt wegen der Nutzerregel, nur Zelte aus dem Luftbild ergänzt
 
@@ -61,6 +61,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] (24.12. überarbeitet, Kritiker offen) 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
 - [~] (24.12. überarbeitet, Kritiker offen) 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck
 
+## Zandvoort Runde 4 (24.12.): 4 A, 6 B, 2 C, alle behoben und am Bild geprüft; vorerst fertig, kleine Reste in `KRITIK-ZANDVOORT.md`
 ## Zandvoort Runde 3 (23.12.): 5 A, alle überarbeitet, noch nicht erneut geprüft
 - [x] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
 - [x] 2 A (spiel_9, 10, 6) Dünen als klumpige kahle Kuppen, steile linke Kante

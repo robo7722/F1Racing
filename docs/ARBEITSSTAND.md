@@ -229,3 +229,8 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Luftbild in Spielkoordinaten: `tools/gelaende/luftbild_cloud.py` (Barcelona: Ursprung 41.570034, 2.261221). Fotos von Wikimedia sind aus der Cloud derzeit gesperrt (429).
 - Wochenverbrauch ist in der Cloud nicht ablesbar, daher sparsam.
 - 23.12. 19:03 UTC: Wochenverbrauch 22 % (vom Nutzer abgelesen, in der Cloud nicht abfragbar). Barcelona fertig, Spa und Zandvoort beginnen. Plan: ab etwa 40 % ohne Bot und keine neue Strecke, bei 50 % sichern und aufhören. Nach Spa und Zandvoort den Nutzer erneut nach dem Wert fragen.
+
+### 24.12.2026, vormittags
+- Zandvoort (12 Funde aus Runde 4) und Spa (38 Klippmeldungen angesehen) vorerst fertig. Gemeinsame Bausteine korrigiert: Splitter am Ende gemessener Kiesbetten, weicher Auslauf der Reifenspuren (`spurAuslauf`); Spielberg nicht betroffen (eigener Zweig).
+- Als Nächstes Monza: Ränder am abgerollten Luftbild messen, dann Schritte 4 bis 7. Bot: Melbourne (Branch `grafik-h`).
+- ElevenLabs: Nutzer hat dauerhafte Erlaubnis bestätigt, Probeaufruf ohne Abfrage durchgelaufen.
