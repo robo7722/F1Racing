@@ -161,6 +161,13 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Aufbauten auf Lackflächen:** Lack liegt bis 20 cm über `placeY`; niedrige Teile sonst unsichtbar.
 - **Kies neben Randsteinrampen** erst hinter der Rampe an die Fahrbahn führen, sonst liegt er stückweise darüber.
 
+- **Aufnahmedatum des Luftbilds prüfen (Silverstone 24.12.):** Ein Wayback-Stand „April 2025“ zeigte ein Bild vom 29.06.2018. Datum über die Metadatenabfrage holen, bevor nach dem Bild gebaut wird.
+- **Neue Streckenlinie in den alten Spielrahmen drehen,** sonst liegen Wahrzeichen und Kartendaten daneben. OSM-Mittellinie kann bis 2 m neben der Fahrbahnmitte liegen, Start und Ziel sind oft versetzt.
+- **Bodenflächen aus Farbsegmentierung:** als Vielecke, gegenseitig ausschneiden (shapely), Gras zwischen Asphalt und Kies schließen (Puffer 3 m, nicht näher als 12 m an der Fahrbahnmitte). Schatten von Tribünen und Dächern werden als Wiese erkannt: Start und Ziel von Hand nachmessen.
+- **Draufsicht-Mosaik neben das Luftbild** (`silverstone_mos.py`, `silverstone_paar.py`): findet in Minuten, was 24 Fahrerblicke nicht zeigten.
+- **Lücken (`null`) in Wandtabellen** ziehen den Nachbarwert schräg durch Kies und Wiese: über die Lücke hinweg verbinden, den freien Zug danach setzen.
+- **Werbetafeln auf Stelzen** stehen alle 120 m, auch in Boxengassen eigener Bauten: dort ausnehmen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
