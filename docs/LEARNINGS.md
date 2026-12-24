@@ -225,6 +225,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Offene Tribünenstirn:** `userData.stirn = [Seiten]`, Quergang `userData.gang`; beides nur auf Anforderung, andere Strecken unverändert.
 - **Dunkle Dachunterseite:** `envMapIntensity` anheben (2,6), nicht selbst leuchten lassen.
 
+### Interlagos und Montréal, Selbstprüfung (24.12.)
+- **Boxenfront flimmert am Sockel:** Pfeiler und Sockel hatten deckungsgleiche Seiten; Pfeiler beginnen jetzt auf dem Sockel (alle Strecken außer Spielberg).
+- **Werbetafel hinter einer Bremstafel:** Lage gegen `window.__brakeBoards` prüfen.
+- **Gelber Lack wirkt ocker:** `TEX.runoff` ist bräunlich; für Gelb rund (5,2 / 4,75 / 0,06), für Marineblau (0,03 / 0,24 / 1,05) mit Rauheit 1, sonst grauer Schleier.
+- **Banden vor Reifenstapeln:** Baustein aus Zandvoort, je Strecke nur eine Tabelle (`ZAN_WERB`, `BRA_WERB`).
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

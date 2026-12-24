@@ -46,10 +46,14 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 
 ## Fotoabgleich mit Bildern des Veranstalters (gpcanada.ca, 24.12.2026)
 Quelle: Tribünenseiten von gpcanada.ca (Grandstand 1, 11, 12, 24, 31, 34, 46, 47) und Mercedes-Galerien 2025/2026.
-- [ ] M1 Kurve 2: Wiesenkeil hinter dem inneren Randstein schwarz bemalt, gelbe Schrift
-- [ ] M2 Haarnadel: Auslauf außen blau, zur Mauer hin grün, große weiße Schrift (statt grauem Asphalt mit kleiner Schrift)
-- [ ] M3 Haarnadel innen: abgesperrte Fläche mit Banden, Großbildschirm auf dunkelrotem Pfosten mit Lautsprechern
-- [ ] M4 Kurve 8/9: Wiesendreieck mit grünem Lackfeld
-- [ ] M5 Tribünen: helle Treppengänge zwischen den Blöcken, blaue Verkleidung unten, volle Ränge
-- [ ] M6 Hochhäuser der Innenstadt und Biosphère über den Bäumen aus der Haarnadel sichtbar
-- [ ] M7 Mauern in Kurve 1/2, 8/9 und Haarnadel durchgehend mit Banden (Fotos zeigen dort kein nacktes Beton)
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M1 Kurve 2: Wiesenkeil hinter dem inneren Randstein schwarz bemalt, gelbe Schrift
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M2 Haarnadel: Auslauf außen blau, zur Mauer hin grün, große weiße Schrift (statt grauem Asphalt mit kleiner Schrift)
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M3 Haarnadel innen: abgesperrte Fläche mit Banden, Großbildschirm auf dunkelrotem Pfosten mit Lautsprechern
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M4 Kurve 8/9: Wiesendreieck mit grünem Lackfeld
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M5 Tribünen: helle Treppengänge zwischen den Blöcken, blaue Verkleidung unten, volle Ränge
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M6 Hochhäuser der Innenstadt und Biosphère über den Bäumen aus der Haarnadel sichtbar
+- [x] (24.12. gebaut, am Bild neben dem Foto geprüft) M7 Mauern in Kurve 1/2, 8/9 und Haarnadel durchgehend mit Banden (Fotos zeigen dort kein nacktes Beton)
+
+## Selbstprüfung 24.12.
+- [x] `klippf` 65 auf 6 Meldungen gesenkt: Pfeiler und Sockel der Boxenfront sowie Bildfläche und Gehäuse des Großbildschirms lagen deckungsgleich
+- [ ] die übrigen 6 (m 126 zweimal, 188 zweimal, 4036, 4328) aus der Nähe ansehen

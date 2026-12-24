@@ -54,3 +54,6 @@ Rund ein Viertel mehr Dreiecke als vorher (ohne Autos); gemessen vor dem Entfern
 - [ ] Helle Mauer links m 2105 bis 2145 und 2307 bis 2347 bewusst weggelassen
 - [ ] Hang im Infield um m 2000 etwas braun
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft
+- [x] Selbstprüfung 24.12., zweiter Teil: alle offenen `klippf`-Stellen (m 210, 274, 290 bis 294, 306, 2464, 3538, 4258) aus Fahrersicht und Nähe angesehen, nichts sichtbar; Werbetafel hinter der 50-m-Bremstafel (m 3540) entfernt; blaue und weiße Banden vor den Reifenstapeln im S do Senna und bei Kurve 4 (`BRA_WERB`); Lackfeld Senna-S: Form am Ende bis an die Mauer geführt
+- [ ] Farben Lackfeld (Gelb war ocker, Blau grau) geändert, nach dem Neuladen am Bild prüfen
+- [ ] `klippf` m 912 nicht eigens angesehen, `klippd` nach diesen Änderungen nicht neu gelaufen
