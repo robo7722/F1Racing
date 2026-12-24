@@ -8,6 +8,8 @@ import os,sys,io,json,math,re,urllib.request
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
+# WAYBACK=27982 (Umgebungsvariable) nimmt eine ältere Aufnahme (hier April 2025), wenn die aktuelle Wolken zeigt; Nummern: waybackconfig.json von Esri
+BASIS='https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+os.environ['WAYBACK'] if os.environ.get('WAYBACK') else 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile'
 A=json.loads(re.search(r'ABROLL(.*?)ENDE',open(sys.argv[1]).read().replace('\\"','"'),re.S).group(1)); la,lo=float(sys.argv[2]),float(sys.argv[3]); ziel=sys.argv[4]
 V=json.load(open(sys.argv[5])) if len(sys.argv)>5 else [[0,0]]
 z=int(os.environ.get('ZOOM',19)); n=2**z*256; mg=float(os.environ.get('GRAD',0)); mx,my=(mg or 111320)*math.cos(math.radians(la)),mg or 110574; T={}
@@ -19,7 +21,7 @@ U=((lo+X/mx+180)/360*n).astype(int); La=np.radians(la-Y/my); Vv=((1-np.arcsinh(n
 K=set(map(tuple,np.unique(np.stack([(U//256).ravel(),(Vv//256).ravel()],1),axis=0)))
 def h(t):
     for _ in range(4):
-        try: return t,np.array(Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request((f'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{t[0]}/{t[1]}.jpg' if os.environ.get('KARTE')=='gsi' else f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{t[1]}/{t[0]}'),headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())).convert('RGB'))
+        try: return t,np.array(Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request((f'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{t[0]}/{t[1]}.jpg' if os.environ.get('KARTE')=='gsi' else BASIS+f'/{z}/{t[1]}/{t[0]}'),headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())).convert('RGB'))
         except Exception: pass
     return t,np.zeros((256,256,3),np.uint8)
 B=np.zeros((H,len(s),3),np.uint8)
