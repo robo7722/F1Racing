@@ -5,7 +5,7 @@ Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufe
 Fotos und Luftbild nur zum Vergleich benutzt, nicht im Repository. Luftbild und Höhen: Geospatial Information Authority of Japan; Lage der Gebäude: OpenStreetMap.
 
 ## Streckenlinie
-Gegen Luftbild und Karte gelegt: Sie stimmt und blieb unverändert (5.802,7 m). Anpassungen nur am Gelände daneben.
+Gegen Luftbild und Karte gelegt: Der Verlauf stimmt und blieb unverändert (5.802,7 m). Neu ist das Höhenprofil der Fahrbahn nach dem amtlichen Höhenmodell (GSI DEM5A): Höhenunterschied 40.3 m (vorher 46.3 m). Alte Bestzeiten und Geister sind dadurch nur noch bedingt vergleichbar.
 
 ## Sichtmessung (`sicht.js`, größter Sehwinkel beim Fahren)
 Boxen 27° (ab 58 m), Haupttribüne 26° (ab 62 m), Riesenrad 23° (ab 105 m), Center House 21° (ab 105 m), Nordende der Boxen 17° (ab 52 m), Haus über Tribüne Q2 8° (ab 109 m), Südende der Boxen 6° (ab 162 m), Hotel und Südtor je 2° (ab 974 und 442 m). Ein weiteres Hotel und die Schule sind nie zu sehen.
