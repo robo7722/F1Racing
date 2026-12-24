@@ -118,3 +118,9 @@ Kein Vergleichsfoto für m 1900, 3000, 4350, 5500.
 - 2: Hang bricht an der Ecke als steile Felskante ab. 3: geschlossener dunkler Sockel, davor Felshang. 5: Boxendach flacher, helle Stirnfelder.
 - 4: Gelände reicht bis kurz unter die Sitzreihen, schmale Wange bleibt sichtbar. 6: Gerüst bis in den Boden, offene Rückseite, Bäume freigeräumt.
 - Klipp-Meldungen nach dem Umbau (28 am Fahrbahnrand): m 548, 634, 1102, 1206, 4691 und 6747 aus Fahrersicht angesehen, keine sichtbare Durchdringung.
+
+# Eigene Prüfung 24.12. (20 Fahrerblicke rundum, 26 Klippmeldungen einzeln angesehen: keine sichtbare Durchdringung)
+- [x] E1 Fichten: Zwiebelspitze; Wipfel schmaler, Krone darunter voller (24.12. am Bild geprüft)
+- [x] E2 Fahrbahn: Korn zu grob, Farbton zu blau; jetzt Belag „fein“, neutrales Grau
+- [x] E3 gelb-rote Bemalung vor den Boxen (m 6750 bis 6830) mit gezackten Enden; feineres Netz, Schnitt liegt hinter der Bande
+- [x] E4 Graszacken am Fuß der Reifenmauer (m 196 links); Matte reicht jetzt bis in den Boden (alle Leitplanken-Strecken außer Spielberg)
