@@ -69,3 +69,7 @@ Die Werte mit Autos schwanken von Lauf zu Lauf (Umbau in drei Läufen 567.000 bi
 - [x] M10 B Zuschauer am Hang nur dünnes Band, bricht ab, kein durchgehender Zaun (spiel_10, 09)
 - [x] M11 B Zaun: Pfosten dichter, Netz feiner, Drähte wellig (spiel_13)
 - [x] M12 C Startportal: Ampelkästen abgehängt, Bildschirm
+
+## Klipp-Prüfung nach den Kritikerfunden (24.12.)
+- [x] `klippf` 8 (vorher 54), `klippd` 1 Meldung; sechs Stellen aus Fahrersicht angesehen, nichts sichtbar; keine Ladefehler
+- [ ] Reste: M1 Laub der Eukalypten, Asphaltflicken (M7), Probefahrt

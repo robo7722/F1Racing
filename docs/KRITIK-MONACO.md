@@ -82,3 +82,8 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] `klippf` 101 Meldungen, 48 verschiedene Stellen aus Fahrersicht angesehen: sauber bis auf eine. Die Stämme der beiden Pinien von Sainte-Dévote kamen eine Ebene tiefer (m 2359, 2369) unten aus der Stützmauer; jetzt 2,7 m weiter von der Kante weg, am Bild geprüft. „Sockel zu hoch“ sind Tribünen auf Gerüst, wie in echt
 - [ ] `tex`: Rumpf und Aufbau der Yachten (Z6718), kleinere Schilder und Fensterflächen (Z8919, Z4219) sind noch per Code gezeichnet
 - [x] Tunnel (24.12., am Bild gefunden, nicht von `klippf` gemeldet): Betonblende des Hotels hing 10 cm unter der Tunneldecke, eine Ecke des Auditoriums kam bei m 1729 durch die Innenwand, Steinsockel der Stützen steckten im Geländer der Meerseite; alle drei behoben, acht Blicke durch den Tunnel geprüft
+
+## Nachtrag 24.12. (Hauptsitzung)
+- [x] m 1290, 2130, 3044, 2060 aus Fahrersicht angesehen: kein Sandfleck, Brückenunterseite hell genug, Mauer links mit Struktur
+- Gezackte Pflasterkante in der Boxengasse bleibt: nur bei einer Kamera in der Boxengasse zu sehen, dort fährt im Spiel niemand
+- [x] `klippd` 91 Meldungen: Bäume am Boxendach, Hafentribünen auf Gerüsten, Boxenaufbauten; zehn Stellen aus Fahrersicht angesehen, nichts sichtbar. Bereit für den Kritiker

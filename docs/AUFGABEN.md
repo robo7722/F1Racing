@@ -28,7 +28,7 @@
 | Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Behebung läuft; Monaco, Montréal, Singapur warten |
 | Bot (Branch `grafik-m`) | Baku BK1 bis BK12, danach Interlagos IK1 bis IK12 beheben | läuft |
 | Hauptsitzung | Melbourne M1 (Laub, nach der Bot-Übernahme), Rest gebaut | läuft |
-| Hauptsitzung | Boxenfront gegen Baukörper prüfen (Fund aus Baku) auf den übrigen Strecken mit Standardboxen; Singapur Dächer ansehen | offen |
+| erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | danach Bot | Abu Dhabi | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
 | Hauptsitzung | Montréal: Mappe, REGELN, Klipp-Prüfung; Interlagos: vier `klippf`-Stellen; danach Kritiker (erst wenn der Bot fertig ist) | läuft |
