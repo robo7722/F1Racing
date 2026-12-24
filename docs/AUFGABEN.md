@@ -17,15 +17,16 @@
 | erledigt | Interlagos Schritte 1 bis 4 (Branch `grafik-i`), neues Höhenprofil | übernommen 24.12.; `KRITIK-INTERLAGOS.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Silverstone: alle 12 Funde aus Runde 1 behoben, `klippf` 12, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
 | erledigt | Monaco Schritte 1 bis 4 (Branch `grafik-j`) | übernommen 24.12.; `KRITIK-MONACO.md`, bessere Fotos für die Mappe, Kritiker und Probefahrt stehen aus |
-| Bot (Branch `grafik-k`) | Singapur Schritte 1 bis 4 | läuft seit 24.12. |
+| erledigt | Singapur Schritte 1 bis 4 (Branch `grafik-k`) | übernommen 24.12.; `KRITIK-SINGAPUR.md`, Kritiker und Probefahrt stehen aus |
+| Bot (Branch `grafik-l`) | Baku Schritte 1 bis 4 | läuft seit 24.12. |
 | erledigt | Melbourne Schritte 1 bis 4 (Branch `grafik-h`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MELBOURNE.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | 38 `klippf`-Meldungen angesehen, sauber, vorerst fertig 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
-| danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco | wartet |
-| danach Bot | Baku | wartet |
+| danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco, Singapur | wartet |
+| danach Bot | Abu Dhabi | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
 | Hauptsitzung | Montréal: Mappe, REGELN, Klipp-Prüfung; Interlagos: vier `klippf`-Stellen; danach Kritiker (erst wenn der Bot fertig ist) | läuft |
 
@@ -58,9 +59,9 @@
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
-- [ ] K2 Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
+- [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
 - [ ] K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur
-- [ ] K5 (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
+- [~] K5 (Ursache 24.12. gemeinsam behoben: Boden war in 2-m-Treppen gebaut, jetzt stetig; Strecken einzeln nachmessen) (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
 - [ ] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
 ## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)
