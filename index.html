@@ -2194,7 +2194,7 @@ function wzABau(opt = {}) {
     LIST.forEach(([im, x, y, w, h, tint, f], k) => { FF.push(new THREE.Vector4(...f)); let gain = new THREE.Vector3(1, 1, 1); if (im) { g.save(); g.setTransform(1, 0, 0, -1, 0, s); g.drawImage(im, x, y, w, h, 0, 0, s, s); g.restore(); const d = g.getImageData(0, 0, s, s).data; { const l = new Float32Array(s * s), o = k * s * s * 4; for (let q = 0; q < l.length; q++) l[q] = d[q * 4] * .3 + d[q * 4 + 1] * .59 + d[q * 4 + 2] * .11; D.set(d, o);   /* Normal Map ohne Zusatzspeicher: Höhe aus dem Foto im freien Alphakanal */
       for (let y = 0; y < s; y++) { const a = ((y + s - 1) % s) * s, b = y * s, c = ((y + 1) % s) * s; for (let x = 0; x < s; x++) { const u = (x + s - 1) % s, v = (x + 1) % s; D[o + (b + x) * 4 + 3] = Math.min(255, 1 + (l[a + u] + l[a + v] + l[c + u] + l[c + v] + 2 * (l[a + x] + l[c + x] + l[b + u] + l[b + v]) + 4 * l[b + x]) / 16); } } } if (tint) { const m = [0, 0, 0]; for (let q = 0; q < d.length; q += 64) for (let j = 0; j < 3; j++) { const c = d[q + j] / 255; m[j] += c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); } const z = d.length / 64; gain = new THREE.Vector3(z / m[0], z / m[1], z / m[2]); } } G.push(gain); });
     const t = new THREE.DataArrayTexture(D, s, s, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = maxAniso; t.needsUpdate = true;
-    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: 0, envMapIntensity: 1, side: THREE.DoubleSide });
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: 0, envMapIntensity: 1, side: THREE.DoubleSide }); m.userData.nlBau = 1;
     m.onBeforeCompile = sh => { sh.uniforms.uA = { value: t }; sh.uniforms.uG = { value: G }; sh.uniforms.uF = { value: FF }; sh.uniforms.uN = { value: nacht }; sh.uniforms.uS = { value: new THREE.Color(opt.flut || 0xf6f3ee) };
       sh.vertexShader = 'attribute vec2 aU; attribute vec4 aK; varying vec2 vU; varying vec4 vK;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vU = aU; vK = aK;');
       sh.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray uA; uniform vec3 uG[${n}]; uniform vec4 uF[${n}]; uniform float uN; uniform vec3 uS; varying vec2 vU; varying vec4 vK; float wH(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -15273,15 +15273,15 @@ function bakeMat(m) {
 // traf Hochhäuser genauso stark wie den Asphalt. Hier nimmt es mit dem Abstand hinter der Bande und mit der Höhe über der Strecke ab.
 // Karte: R = Meter hinter der Bande, G = Streckenhöhe. Eigenes Leuchten (Fenster, Schilder, B.flut) bleibt unberührt.
 const NACHT = { t: null, u: { nlTex: { value: null }, nlG: { value: new THREE.Vector4(0, 0, 1, 1) }, nlP: { value: new THREE.Vector4(0, 6.5, 3, 13) }, nlM: { value: new THREE.Vector2(.02, .18) } } };
-function nachtMat(m) {
+function nachtMat(m) { /* nlBau: Bauten neben der Strecke stehen außerhalb des Lichtkegels der Strahler, die auf die Fahrbahn zielen; sonst war die National Gallery heller als die Bahn */
   if (!m || m.userData.nl || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return;
   m.userData.nl = 1; const prev = m.onBeforeCompile, pk = m.customProgramCacheKey, pkey = prev ? prev.toString() : '';
   m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); Object.assign(sh.uniforms, NACHT.u);
     sh.fragmentShader = 'uniform sampler2D nlTex; uniform vec4 nlG, nlP; uniform vec2 nlM;\n' + sh.fragmentShader.replace('#include <aomap_fragment>', `if (nlP.x > 0.5) { vec3 nlW = cameraPosition - transpose(mat3(viewMatrix)) * vViewPosition; vec2 nlU = (nlW.xz - nlG.xy) * nlG.zw;
         vec2 nlV = texture2D(nlTex, clamp(nlU, 0.002, 0.998)).rg; float nlD = max(nlV.r - 1.0, 0.0) / nlP.y, nlH = max(nlW.y - nlV.g - nlP.z, 0.0) / nlP.w * 2.0;
-        float nlF = 1.0 / (1.0 + nlD * nlD) / (1.0 + nlH * nlH); reflectedLight.directDiffuse *= mix(nlM.x, 1.0, nlF); reflectedLight.directSpecular *= nlF; float nlA = mix(nlM.y, 1.0, sqrt(nlF)); reflectedLight.indirectDiffuse *= nlA; reflectedLight.indirectSpecular *= nlA; }
+        float nlF = 1.0 / (1.0 + nlD * nlD) / (1.0 + nlH * nlH); reflectedLight.directDiffuse *= mix(nlM.x, 1.0, nlF); reflectedLight.directSpecular *= nlF; float nlA = mix(nlM.y, 1.0, sqrt(nlF)); reflectedLight.indirectDiffuse *= nlA; reflectedLight.indirectSpecular *= nlA;${m.userData.nlBau ? ' reflectedLight.directDiffuse *= 0.36; reflectedLight.indirectDiffuse *= 0.6;' : ''} }
       #include <aomap_fragment>`); };
-  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|nl|' + pkey; }; m.needsUpdate = true;
+  m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + (m.userData.nlBau ? '|nlb|' : '|nl|') + pkey; }; m.needsUpdate = true;
 }
 function nachtLicht() {
   if (NACHT.t) { NACHT.t.dispose(); NACHT.t = null; } NACHT.u.nlP.value.x = 0; if (!TH.night) return;

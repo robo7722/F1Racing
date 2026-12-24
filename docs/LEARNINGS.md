@@ -260,6 +260,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Beim Umbau gehen bewegte Teile leicht verloren** (Riesenrad Singapur stand still): nach jedem Umbau `BW`, `FLYER`, `WHEEL_ROT` prüfen, zwei Bilder zu verschiedenen Zeiten vergleichen.
 - **Koordinaten in Bereichen mit `B.ort` sind lokal,** eigene Netze (Strahlen, Ballons) brauchen Weltkoordinaten; die Lichtstrahlen standen deshalb 900 m falsch.
 - **Lampen:** `strahlerMat` und `lampenFeld` statt gemalter Tafel, nach unten geneigt; Lichthof fast neutral und mit begrenzter Reichweite, sonst wird er in der Ferne zur Wolke.
+- **Helle Hauswand direkt an der Bande:** Abnahme mit Abstand reicht dort nicht. Bauten aus `wzABau` (`nlBau`) bekommen in `nachtMat` nur gut ein Drittel des Flutlichts, weil die Strahler auf die Fahrbahn zielen; gilt für alle Nachtstrecken. `B.flut` bleibt davon unberührt.
+- **Keil auf angestrahlten Bauteilen:** `B.flut` mit einer Funktion je Eckpunkt statt einem Wert je Stück.
+- **Lichthof ohne Lampe:** `raeume` entfernte Lampen neben Gebäuden; `userData.bleibt` schützt sie. Lichthöfe brauchen eine Abstrahlrichtung.
+- **Skyline eintönig:** `krone(...)` setzt Lichtkanten, Kronenbänder oder Leuchtschilder; Türme kommen aus `W.T` und `B.ferne`, beide bedenken. Angestrahlte Vollflächen als Krone wirkten wie goldene Klötze.
 - **Textersetzung per Skript kann still fehlschlagen:** Fundstellen zählen und danach `git diff` ansehen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
