@@ -70,15 +70,15 @@ Quelle: Tribünenseiten von gpcanada.ca (Grandstand 1, 11, 12, 24, 31, 34, 46, 4
 
 ## Kritiker Runde 1 (24.12.2026): durchgefallen, 4 A, 6 B, 2 C
 Bildnamen aus `tools/pruefen/mappen/mtl.js`, Bildpunkte bei 1280 × 520.
-- [ ] MT1 (A) Schwarze glatte Löcher in Baumkronen: 09 (1040, 95), 17 (1190, 195), 10 (145, 180); in 10 steckt ein Gerüst scheinbar in der Krone
-- [ ] MT2 (A) Gebäude nach dem Boxentrakt: geschlossener Block statt langem weißem Zelt mit Satteldach, schlanken Stützen und offener Seite: 03 (0–380, 190–290), 04 (0–510, 185–270)
-- [ ] MT3 (A) Wasser wie gestreiftes Wellblech: 15 (1100–1215, 258–292), (945–985, 275–287)
-- [ ] MT4 (A) Hellgrauer Kasten mit schwarzem Halbkreis neben der Brücke: 12 (385–560, 187–275)
-- [ ] MT5 (B) Tribüne letzte Schikane: dunkler Keil hängt über die letzte Stütze: 18 (680–1015, 105–270)
-- [ ] MT6 (B) Tribüne hinter der Brücke wirkt leer: 12 (685–770, 212–270)
-- [ ] MT7 (B) Bildschirminhalt wirkt gezeichnet: 16 (985–1280, 40–170)
-- [ ] MT8 (B) Kurve 2 außen nur glatte Wiese, im Foto Zuschauer und Posten auf getretenem Boden: 07 (0–850, 260–520)
-- [ ] MT9 (B) Harte Ecken am Auslauf und Knick in der Mauer: 07 (1030, 398) bis (1200, 500), (1200, 298), (598, 430)
-- [ ] MT10 (B) Publikum dünn und eintönig: 11 (975–1240, 365–520), 15 (0–1280, 350–520, viele gleiche Strohhüte)
-- [ ] MT11 (C) Randsteinende Haarnadel hart: 14 (270–335, 290–300)
-- [ ] MT12 (C) Einzelner Kugelbaum zwischen zwei Tribünen: 04 (950, 222), 03 (495, 250)
+- [x] MT1 (A) Schwarze glatte Löcher in Baumkronen: 09 (1040, 95), 17 (1190, 195), 10 (145, 180); in 10 steckt ein Gerüst scheinbar in der Krone → Ursache: Der Kronenkern trug eine kleine, über Meter gezogene Kachel. Er zeigt jetzt dieselben Blätter bzw. Nadelzweige wie die Krone (`treeMat`, alle Strecken außer Spielberg). Kameratürme bekommen Abstand zu Bäumen und Sträuchern (24.12.)
+- [x] MT2 (A) Gebäude nach dem Boxentrakt: geschlossener Block statt langem weißem Zelt mit Satteldach, schlanken Stützen und offener Seite: 03 (0–380, 190–290), 04 (0–510, 185–270) → Paddock-Zelt neu: weißes Dach mit First längs, schlanke Stützen, offenes Deck mit Gästen, dunkles Untergeschoss (24.12.)
+- [x] MT3 (A) Wasser wie gestreiftes Wellblech: 15 (1100–1215, 258–292), (945–985, 275–287) → Ursache: regelmäßige Sinuswellen. `wellenNeu` mit Rauschen und Böenfeldern (alle Strecken mit Wasser außer Spielberg) (24.12.)
+- [x] MT4 (A) Hellgrauer Kasten mit schwarzem Halbkreis neben der Brücke: 12 (385–560, 187–275) → Es ist der frühere Pavillon Tunesien der Expo 67; der Bogen war erfunden. Jetzt fensterloser weißer Quader mit Kachelsockel und Holzportal. Lage des Portals an der Streckenseite ist nicht belegt, ein heutiges Foto fehlt (24.12.)
+- [x] MT5 (B) Tribüne letzte Schikane: dunkler Keil hängt über die letzte Stütze: 18 (680–1015, 105–270) → Ursache: Das alte Gerüst folgte nicht den Sitzreihen. Neues Gerüst aus den Reihen mit Stützen, Riegeln, Kreuzen (24.12.)
+- [x] MT6 (B) Tribüne hinter der Brücke wirkt leer: 12 (685–770, 212–270) → Ursache: Man sah durch die Reihen in den Himmel. Dunkle Untersicht unter den Reihen (24.12.)
+- [x] MT7 (B) Bildschirminhalt wirkt gezeichnet: 16 (985–1280, 40–170) → Bildschirm zeigt eine Aufnahme aus dem Spiel ohne lesbare echte Marken (`wz_mtl_tv.jpg`) (24.12.)
+- [x] MT8 (B) Kurve 2 außen nur glatte Wiese, im Foto Zuschauer und Posten auf getretenem Boden: 07 (0–850, 260–520) → Zuschauer am Zaun, getretener Boden nur in ihrem Streifen, Hochsitz für Posten (24.12.)
+- [x] MT9 (B) Harte Ecken am Auslauf und Knick in der Mauer: 07 (1030, 398) bis (1200, 500), (1200, 298), (598, 430) → Freie Mauern in Kurve 1/2 als glatte Kurve, Wiese beginnt als spitzer Keil (24.12.)
+- [x] MT10 (B) Publikum dünn und eintönig: 11 (975–1240, 365–520), 15 (0–1280, 350–520, viele gleiche Strohhüte) → Ursache: feste Hutfarben und wenige auffällige Figuren. Hüte je Figur gefärbt, breite Hüte selten, Hemden kräftiger, Reihen 1,12 m statt 1,55 m tief (24.12.)
+- [x] MT11 (C) Randsteinende Haarnadel hart: 14 (270–335, 290–300) → Randsteine laufen auf 10 m spitz und flach aus (alle Enden der Strecke) (24.12.)
+- [x] MT12 (C) Einzelner Kugelbaum zwischen zwei Tribünen: 04 (950, 222), 03 (495, 250) → Luftbild zeigt dort mehrere Bäume; Gruppe an den gemessenen Plätzen ergänzt (24.12.)
