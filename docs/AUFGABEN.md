@@ -18,14 +18,15 @@
 | erledigt | Silverstone: alle 12 Funde aus Runde 1 behoben, `klippf` 12, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
 | erledigt | Monaco Schritte 1 bis 4 (Branch `grafik-j`) | übernommen 24.12.; `KRITIK-MONACO.md`, bessere Fotos für die Mappe, Kritiker und Probefahrt stehen aus |
 | erledigt | Singapur Schritte 1 bis 4 (Branch `grafik-k`) | übernommen 24.12.; `KRITIK-SINGAPUR.md`, Kritiker und Probefahrt stehen aus |
-| Bot (Branch `grafik-l`) | Baku Schritte 1 bis 4 | läuft seit 24.12. |
+| erledigt | Baku Schritte 1 bis 4 (Branch `grafik-l`), neue Streckenlinie und Höhen | übernommen 24.12.; `KRITIK-BAKU.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Melbourne Schritte 1 bis 4 (Branch `grafik-h`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MELBOURNE.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | 38 `klippf`-Meldungen angesehen, sauber, vorerst fertig 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
-| danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco, Singapur | wartet |
+| Kritiker | Suzuka läuft (24.12.); danach Melbourne, Baku, Interlagos, Monaco, Montréal, Singapur | nacheinander |
+| Hauptsitzung | Boxenfront gegen Baukörper prüfen (Fund aus Baku) auf den übrigen Strecken mit Standardboxen; Singapur Dächer ansehen | offen |
 | danach Bot | Abu Dhabi | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
 | Hauptsitzung | Montréal: Mappe, REGELN, Klipp-Prüfung; Interlagos: vier `klippf`-Stellen; danach Kritiker (erst wenn der Bot fertig ist) | läuft |
