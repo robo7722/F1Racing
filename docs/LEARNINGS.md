@@ -76,6 +76,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gras nur an Grenzen zu Wiese oder Mauer,** zwischen zwei Asphaltsorten nur grauer Staub.
 - **Randasphalt wird durch nachträgliche Farbe nicht dunkler (Shanghai 24.12.):** Die Farbe muss schon beim Erzeugen an `lam()` gehen, sonst greift `asphGrau` mit seinem Sockel.
 - **Harte Naht im Rasen:** Füllstreifen (`gfm`, Kachel 14 m) und Schmalstreifen (`wM`, 5 m) hatten verschiedenes Korn. Beide gleich einstellen (Muster `gU`), auf anderen Strecken beim Umbau darauf achten.
+- **Versenkte Bäume stehen wieder auf Stielen (Ungarn 24.12.):** `snapTreesToGround` hebt jeden Baum auf den Boden. Tiefe in `SENK` eintragen (macht `.he` jetzt selbst). Vor dem Verändern von Breite und Höhe die wirkliche Lage messen.
+- **Häuser an unmöglicher Stelle:** Kartenrechtecke unter 45 m² sind Schuppen, keine Wohnhäuser; in den `OSM_…`-Listen ausfiltern.
+- **Bauteile an der Boxenmauer** brauchen die Bodenhöhe dort, nicht die am Gebäude (`bo(s)`).
+- **Einer Kritik an „falschen“ Asphaltflächen erst das Luftbild gegenüberstellen:** dunkle Flickstücke gibt es wirklich (Ungarn m 2490).
 - **Büsche haben zwei Quellen:** `bu` hinter den Banden und `U` neben den Bäumen. Sperrflächen immer in beiden eintragen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)

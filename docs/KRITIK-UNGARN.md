@@ -28,11 +28,12 @@ Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlte
 - [x] R2 2 A Kurve 1 innen: Leitplanke und Zaun 2 bis 3 m hinter dem Randstein; Luftbild: offene Wiese, nächste Absperrung nach rund 20 m (spiel_30) — behoben, am Bild geprüft 24.12.
 - [x] R2 3 A kahler, runder Buckel neben dem Tribünenende, anderer Grünton (spiel_21, spiel_09) — behoben, am Bild geprüft 24.12.
 - [x] R2 4 A zwei schmale weiße Häuser mit rotem Dach auf der Wiese hinter der blauen Wand (spiel_04) — behoben, am Bild geprüft 24.12.
-- [ ] R2 5 B Tribünenende links: Wange in Stufen, Sitze ragen darüber, Knick in der Unterkante (spiel_10, spiel_22)
-- [ ] R2 6 B Rückseite und Stirnseite der Boxen flach, ohne Tiefe (spiel_00, 07, 10)
-- [ ] R2 7 B Asphaltflächen neben der Strecke mit ausgeschnittener Kante, dunkler Keil läuft spitz aus (spiel_12, 07, 05)
-- [ ] R2 8 B ferner Höhenzug: flacher brauner Streifen, treppenförmige Oberkante (spiel_30)
-- [ ] R2 9 B Kugelbäume aufgereiht auf dem Kamm über glatter Wiese (spiel_13, 12, 01)
-- [ ] R2 10 B Schriftzug am roten Feld schmaler als auf dem Foto (breit, kursiv), Zeichen unklar; Tore wie aufgemalt (spiel_40)
+- [x] R2 5 B Tribünenende links: Wange in Stufen, Sitze ragen darüber, Knick in der Unterkante (spiel_10, spiel_22) — Wangen reichen jetzt über die Sitzlehnen, Böschung kurz (alle Strecken außer Spielberg), am Bild geprüft 24.12.
+- [x] R2 6 B Rückseite und Stirnseite der Boxen flach, ohne Tiefe (spiel_00, 07, 10) — Deckenplatten, Lisenen, Fensterpfosten, Tore und Dachüberstand hinten und an den Stirnseiten, am Bild geprüft 24.12.
+- [x] R2 7 B Asphaltflächen neben der Strecke mit ausgeschnittener Kante, dunkler Keil läuft spitz aus (spiel_12, 07, 05) — geprüft: dunkles Asphaltstück liegt im Luftbild genauso (m 2490), bleibt, am Bild geprüft 24.12.
+- [x] R2 8 B ferner Höhenzug: flacher brauner Streifen, treppenförmige Oberkante (spiel_30) — Hänge und Baumreihen grün wie Foto 2022, kein brauner Streifen, am Bild geprüft 24.12.
+- [x] R2 9 B Kugelbäume aufgereiht auf dem Kamm über glatter Wiese (spiel_13, 12, 01) — Bäume waren versenkt, wurden aber von snapTreesToGround wieder angehoben; behoben (SENK), am Bild geprüft 24.12.
+- [x] R2 10 B Schriftzug am roten Feld schmaler als auf dem Foto (breit, kursiv), Zeichen unklar; Tore wie aufgemalt (spiel_40) — Schrift breit, kursiv, größer wie Foto 2025, am Bild geprüft 24.12.
 - [ ] R2 11 C Zaundrähte rechts vom Pfosten wellig (spiel_13)
 - [ ] R2 12 C dünne weiße Stütze unter der Dachecke der Haupttribüne, Vermutung (spiel_10)
+- [x] Selbst gefunden: Schrift schien spiegelverkehrt durch die Rückseite der Boxenmauer (Baustein `rueckGrau`, gilt für alle Strecken), behoben
