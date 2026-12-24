@@ -54,6 +54,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Helle Querstreifen auf der Fahrbahn in Kurven am Gefälle (Nutzerfund 23.12.2026, Ungarn Kurve 1):** keine Reifenspur und keine Textur, sondern harte Dreiecksnormalen von `hStrip` (gemessen 3° und 5,5° im Wechsel). Die Glättung gab es seit Zandvoort, sie griff aber nur bei Strecken mit `TRK.bank` (Zandvoort, Madrid) und stand nicht in dieser Liste. Jetzt gilt sie für alle Strecken. Lehre: Jede Korrektur an einem gemeinsamen Baustein sofort für alle Strecken freischalten und hier eintragen.
 - **Learnings nach dem Komprimieren nicht gelesen (Nutzer 23.12.2026):** Beim Ungarn-Auslauf lief ich in die oben beschriebene Farbfalle (über 10 % Buntheit wird Sand statt Asphalt), obwohl sie schon hier stand. Darum gibt es jetzt die Pflichtliste oben.
 - **Fehlende Texturdatei fällt nicht auf (23.12.2026):** `ROADTEX` von 14 Strecken zeigte auf gelöschte Gratis-Dateien, das Spiel nahm still den Standardbelag. Nach jedem Texturtausch alle Verweise gegen `textures/` prüfen. Vor dem Kritiker `tex.js` je Strecke laufen lassen und `docs/REGELN.md` ganz durchgehen; der Nutzer musste an Bremsspuren- und Texturregel erinnern.
+- **Kies: es gibt eine fertige Lösung (Nutzer 24.12.2026):** `KM` 7 (Kachel 7 m) und `kiesHarke` (Harkrillen, Staub, Fahrspuren), gebaut für Zandvoort und dort liegen geblieben. Gilt jetzt für alle Strecken außer dem abgenommenen Spielberg.
+- **Kiesbetten sind selten Bänder:** erst das Luftbild ansehen. Dreiecke und Keile als Vielecke bauen (Muster `HUN_BETT`, Umriss muss konvex sein, sonst verschwindet die Fläche fast ganz), Zaun dahinter mit `freierZug(run)`.
+- **Fläche liegt im Gelände und Grün sticht durch:** zuerst mit einem Strahl von oben messen, welches Netz höher liegt. Das grobe Geländeband weicht bis 15 cm ab; die Fläche zur Mitte hin um 17 cm anheben, am Rand bündig lassen.
+- **Buckel zwischen zwei Streckenteilen einer Schikane:** Höhe kommt vom jeweils nächsten Streckenpunkt. Dort eine eigene glatte Fläche in `surfH` vorgeben (`hunEben`).
+- **Kiesflecken hinter den Banden:** kommen aus dem Rotkanal der Bodenkarte (Feldwege). Je Strecke mit `F.kies` außerhalb von WL/WR zählen und auf null setzen.
+- **`ZELTE` aus dem Luftbild enthält Fehlerkennungen:** jedes Zelt an einem Foto gegenprüfen.
+- **Graubraune Flächen neben hellem Rand:** `fac`/`staub` in `groundVar` sind dunkler als `TEX.runoff` (Spa: Faktor 1,22).
+- **Relief aus `dFdx`** nur mit stetigen Höhen, sonst Kacheln. **`new THREE.Mesh(null)`** bricht das Laden ab, `undefined` nehmen. **Fahnen im Publikum** werden mitgefärbt, eigene Farbe setzen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

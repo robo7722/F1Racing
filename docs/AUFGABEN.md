@@ -10,10 +10,11 @@
 | Wer | Aufgabe | Stand |
 |---|---|---|
 | Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
-| Bot (Branch `grafik-funde`) | mittlere Funde Monza, dann Zandvoort, dann Spa | läuft seit 23.12. 22:20 UTC |
+| Bot (Branch `grafik-c`) | `wahrzeichen-C` zusammenführen, dann Silverstone Schritte 1 bis 4 | läuft seit 24.12. |
+| erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | danach Kritiker | Ungarn Runde 1 | wartet |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
-| danach Bot | `wahrzeichen-C` übernehmen (Silverstone, Shanghai, Montreal, Suzuka, Melbourne, Interlagos) | wartet |
+| danach Bot | Shanghai, Montreal, Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)

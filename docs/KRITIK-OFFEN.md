@@ -44,12 +44,12 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] 4 A (Rückblick m 1120 rechts, m 430, m 950) Tribünen enden in hohen glatten Betonwangen; echt offene Stützen, Geländer, Gerüst
 - [x] 5 A (Start/Ziel, Boxendach) Reihe schwarzer Wellenbögen über der Dachkante; echt helle flache Dächer
 - [x] 6 A (m 950 rechts) Zelttribüne ohne sichtbaren Unterbau, steckt in Bäumen, Baum als Punktraster dahinter
-- [ ] 7 B (Rückblick m 1120) Langhaus, Einzelhaus, kleine Tribünen verstreut auf leerer Wiese; weißes Dach überstrahlt
-- [ ] 8 B Auslauf Raidillon: Farbflächen zu schmal, viel Grau
-- [ ] 9 B (m 860 rechts) leere graubraune Fläche, Randstreifen bricht ab
-- [ ] 10 B (m 430 links) Fels weich und ohne Tiefe
-- [ ] 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
-- [ ] 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck
+- [~] (24.12. überarbeitet, Kritiker offen) 7 B (Rückblick m 1120) Langhaus, Einzelhaus, kleine Tribünen verstreut auf leerer Wiese; weißes Dach überstrahlt
+- [~] (24.12. überarbeitet, Kritiker offen) 8 B Auslauf Raidillon: Farbflächen zu schmal, viel Grau
+- [~] (24.12. überarbeitet, Kritiker offen) 9 B (m 860 rechts) leere graubraune Fläche, Randstreifen bricht ab
+- [~] (24.12. überarbeitet, Kritiker offen) 10 B (m 430 links) Fels weich und ohne Tiefe
+- [~] (24.12. überarbeitet, Kritiker offen) 11 B Wiesen gleichmäßig grün mit Streifen, Büsche plattgedrückt (m 1900, m 3000)
+- [~] (24.12. überarbeitet, Kritiker offen) 12 B (m 230) Betonriegel unter Tribünen, Sprung der Oberkante, schwarzer Schattenfleck
 
 ## Zandvoort Runde 3 (23.12.): 5 A, alle überarbeitet, noch nicht erneut geprüft
 - [x] 1 A (Hugenholtz innen) Düne glatter olivgrüner Buckel mit zwei Büschen
@@ -58,10 +58,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] 4 A (spiel_11) Oberkanten der Tribünenblöcke mit Stufen und Lücken (Original ungeklärt)
 - [x] 5 A (spiel_4) Absperrung wechselt Block/Leitplanke/Banner mit Höhensprung; Banner taucht ab; rechts offener schwarzer Kasten
 - [~] 6 B Boxengebäude: Stirnseite und Schmalseite strukturlos, grellblaue Kästen (die „Kästen“ sind geparkte Team-Lkw; Lack gedämpft, Stirnseite noch offen)
-- [ ] 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
-- [ ] 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
-- [ ] 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
-- [ ] 10 B Zuschauer: große orange Rechtecke zwischen den Personen
+- [~] (24.12. überarbeitet, Kritiker offen) 7 B (spiel_4) Übergang zur Steilkurve wie graue Wand, harte Kante im Asphalt
+- [~] (24.12. überarbeitet, Kritiker offen) 8 B Gras an der Strecke wie Kunstrasen, kein Übergang zur Düne
+- [~] (24.12. überarbeitet, Kritiker offen) 9 B Kiesbetten glatt, ohne Spuren und Randverwehung
+- [~] (24.12. überarbeitet, Kritiker offen) 10 B Zuschauer: große orange Rechtecke zwischen den Personen
 - [x] 11 B (spiel_1) fast leere Fläche hinter dem Zaun mit drei Kugelbüschen; (spiel_3) ein zu heller Busch
 - [ ] 12 C Riesenrad, Hallen, Fahnen fehlen (Sichtbarkeit offen); Postenunterstand wiederholt sich
 
@@ -113,7 +113,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] R10 4 B kein klarer Schlagschatten von Tribüne und Boxen auf der Geraden (Tageszeit kann abweichen)
 - [x] R10 5 B Bergkette am Ende der Geraden zu niedrig (foto_2 lange Brennweite; an Höhendaten prüfen) -> gemessen, siehe R11 12
 - [ ] R10 6 B Zuschauer (gemeinsame Etappe)
-- [ ] R10 7 B Kies zu glatt, keine Körnung
+- [~] (24.12. feines Korn mit Harkrillen, Kritiker offen) R10 7 B Kies zu glatt, keine Körnung
 - [x] R10 8 B Gras neben der Geraden gleichmäßig, ohne trockene Stellen -> Boden wechselt zwischen grün und strohig, Büschel folgen dem Boden (R11 1–3)
 - [ ] R10 9 B Asphalt zu gleichmäßig
 - [ ] R10 10 B rosa Schimmer auf der Fahrbahn (spiel_2), vermutlich vom rosa Auto; Ursache prüfen
@@ -228,7 +228,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 ## Noch nie beim Kritiker, bekannte eigene Funde
 - [x] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve
 - [~] Monza R1 (23.12.): durchgefallen, 6 A, alle überarbeitet (Reste bei 3 Tribünenende und 5 Kronenform), nicht erneut geprüft; B7 bis B11 und C12 offen, siehe `KRITIK-MONZA.md`
-- [ ] Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
+- [~] (24.12. Kiesbetten nach Luftbild fertig) Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
 - [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Shanghai, Suzuka, Melbourne, Montreal, Silverstone, Ungarn
 - [ ] Alle Strecken: Die Bodenkarte (boden.bin, grob gerastert) malt Asphalt oder Kies hinter der Mauer auf die Grasstreifen vor der Mauer (graue Flecken mit Zacken). In Barcelona behoben mit SAFTIG = 2; auf den anderen Strecken im Bild prüfen.
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
