@@ -107,7 +107,8 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [x] Jacques-Cartier-Brücke
 - [~] Pavillons Kanada/Tunesien, Straßenbrücke, Nebengebäude: Umrisse am Luftbild geprüft; Foto-Abgleich offen
 - [x] Inselumrisse, Seen, Seeweg und Innenstadt nach OSM (22.12.)
-- [ ] Boxengebäude (steht laut OSM links der Geraden, im Spiel rechts)
+- [x] Boxengebäude von 2019, links der Geraden (24.12.)
+- [x] Mauer der Champions mit Schriftzug, Fußgängerbrücken (24.12.; Farbe der Schrift nicht belegt)
 
 ## mel
 - [x] Skyline (410 Umrisse und Höhen aus OSM, gleicher Blickwinkel wie Foto)

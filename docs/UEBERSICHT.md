@@ -51,7 +51,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
 | Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔶 | ⬜ | Bot C |
 | Shanghai | ✅ 24.12. | ✅ | – | ✅ wz_chn | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-d` |
-| Montréal | 🔶 echtes Ufer | ✅ | 🔶 | ✅ wz_mtl | 🔶 | ⬜ | Bot C |
+| Montréal | ✅ 24.12. | ✅ | – | ✅ wz_mtl | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-e` |
 | Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔶 | ⬜ | Bot C |
 | Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔶 | ⬜ | Bot C |
 | Interlagos | ✅ | 🔶 geholt | 🔶 | ✅ wz_bra | 🔶 | ⬜ | Bot C |

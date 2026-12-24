@@ -77,6 +77,15 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Randasphalt wird durch nachträgliche Farbe nicht dunkler (Shanghai 24.12.):** Die Farbe muss schon beim Erzeugen an `lam()` gehen, sonst greift `asphGrau` mit seinem Sockel.
 - **Harte Naht im Rasen:** Füllstreifen (`gfm`, Kachel 14 m) und Schmalstreifen (`wM`, 5 m) hatten verschiedenes Korn. Beide gleich einstellen (Muster `gU`), auf anderen Strecken beim Umbau darauf achten.
 - **Büsche haben zwei Quellen:** `bu` hinter den Banden und `U` neben den Bäumen. Sperrflächen immer in beiden eintragen.
+- **Streckenlinie zuerst gegen Luftbild und Karte legen (Montréal 24.12.):** Die alte Linie lag bis 40 m neben der Fahrbahn und die Boxen auf der falschen Seite. Alles andere richtet sich danach, also vor jedem Bau prüfen. Meter je Breitengrad überall gleich ansetzen (110574).
+- **Absperrungen aus der Karte:** OpenStreetMap enthält oft Mauern und Zäune (`barrier`); daraus folgen `WL` und `WR` direkt. Antwortet Overpass leer, liefert die OSM-API denselben Ausschnitt.
+- **Luftbild richtig lesen:** Ein roter Saum um rote Teile ist Bildschärfung, keine Farbfläche. Weiße Flächen mit Reihen dunkler Löcher sind offene Tribünen. Wasser wird leicht als Wald erkannt.
+- **Baumbestand:** als 6-m-Raster aus dem Luftbild (`MTL_WALD`), nicht nach Zufall streuen.
+- **Fehlende Seiten im Bausatz:** in `box(...)` von `wzCBau` heißen sie v V u U y Y, nicht x X z Z; sonst fehlt still die falsche Wand.
+- **Prüfskripte in einer offenen Strecke:** `window.__K` setzen und `__build` leer überschreiben, sonst bauen sie die Strecke kaputt.
+- **Ports beim Prüfen:** Jede Instanz belegt mehrere Ports hintereinander; für die nächste Strecke mindestens vier weitergehen.
+- **Rasennaht auf ebenen Strecken (`FLAT`):** Dort gibt es keinen Füllstreifen. Ist der Asphaltauslauf schmaler als der Abstand zur Mauer, liegt die grobe Grundebene frei. Mit Strahlen von oben rundum abtasten (`userData.tile` darf zwischen Fahrbahn und Mauer nie oben liegen).
+- **Ist Spielberg unverändert?** Bilder allein täuschen, Bäume und Büsche sind je Bau zufällig. Summe der Eckpunkte aller festen Netze vergleichen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
