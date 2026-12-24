@@ -82,3 +82,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 24.12.2026: Lichtscheinwerfer an der Marina animiert, Riesenrad soll sich drehen, „und das bei jeder Strecke wo es Sinn macht“ (Punkt BEWEGT in AUFGABEN)
 - 24.12.2026: „Sieht das nicht unnatürlich hell aus?“ (Bild Singapur, eingekreist: National Gallery, Publikum an Esplanade und Kurve 17).
 - 24.12.2026: „Und auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“.
+- 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen, nehme dir das als negativ Beispiel für Sachen die du noch prüfen musst“.
