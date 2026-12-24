@@ -153,3 +153,17 @@ Erledigt damit auch: R1 A3 und B8 (Lackzonen, Kies), R1 B9 (Brücke), R2 A1 (Ban
 - [x] 10 B Kies wie Bretter: zu gleichmäßige Rillen, kaum Korn (spiel_18, 40); gemeinsam → Rillen wandern und brechen ab, Körnung in der Nähe
 - [x] 11 C Mast des Anzeigeturms steckt in der Tafel (spiel_01), Tafel ohne Abstände (spiel_32) → Säule endet unter Kopfplatte, Tafel mit Abständen
 - [x] 12 C Zaunpfosten ragen über die Tribüne (spiel_13) → waren Stützen des Stahlgerüsts, enden jetzt unter den Sitzreihen (gemeinsamer Baustein)
+
+# Runde 14 (24.12.2026): DURCHGEFALLEN, 3 A, 6 B, 3 C (Bilder: mappe_bcn)
+- [ ] 1 A Rand- und Lackende links abgeschnitten, weiße Zacke (spiel_19 x 0–320 y 305–420); harte Querkanten auch spiel_04 (x 1145–1280, y 388), spiel_02 (x 530–570, y 276, Rot stößt auf Gras)
+- [ ] 2 A Tribünen leer und als graues Rauschmuster (spiel_14 x 160–505 y 193–243, spiel_09 x 525–643 y 238–262)
+- [ ] 3 A Kiefernkronen aus der Nähe als lange Striche verschmiert (spiel_08 x 1040–1280, spiel_05 x 90–430, spiel_07 x 880–1280); gemeinsamer Baustein
+- [ ] 4 B Gestrichelte schwarze Linien im Himmel über der Dachterrasse (spiel_32 x 810–980 y 135–190, spiel_31 x 1190–1250 y 35–60)
+- [ ] 5 B Gäste auf Balkonen als graublaue Schattenrisse, schwebende Fahnenstücke (spiel_32, spiel_01)
+- [ ] 6 B Ausgefranste Bodenkante (spiel_17 x 1050–1250 y 322–352; Grasflecken x 915–1000 y 250–275)
+- [ ] 7 B Publikum wiederholt sich, Büsten ohne Unterkörper (spiel_34, 00); gemeinsamer Baustein
+- [ ] 8 B Boxen wie Fototapete, grellweiß, gleiche Innenräume, keine Menschen in der Gasse (spiel_31, 00)
+- [ ] 9 B Auslauf in drei Grautönen mit harten Grenzen (spiel_05 x 0–400 y 270–345); Luftbild gegenprüfen
+- [ ] 10 C Rote Lackbänder zu blassrosa (spiel_13, 20, 35)
+- [ ] 11 C Punktraster am Baumrand (spiel_06 x 805–830, spiel_08 x 880–890)
+- [ ] 12 C Hang vor den Tribünen glatt und leer (spiel_16 x 380–800); Zuordnung zum Foto unsicher

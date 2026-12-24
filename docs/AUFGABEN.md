@@ -12,10 +12,9 @@
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
-| Hauptsitzung | Ungarn: Kritiker Runde 5 (3 A, 6 B, 3 C) beheben, dann Runde 6; danach Barcelona Runde 13 (4 A, 6 B, 2 C) | läuft seit 24.12. |
-| Bot (Branch `grafik-g`) | Spa: Runde 9 übernommen; Funde aus Kritiker Runde 10 (5 A, 5 B, 2 C) beheben | läuft seit 24.12. |
+| Hauptsitzung | Ungarn: Runde 6 durchgefallen (3 A, 6 B, 3 C), Barcelona: Runde 14 durchgefallen (3 A, 6 B, 3 C); erst die gemeinsamen Bausteine (Kiefern, Gäste, Publikum), dann je Strecke, dann Runde 7 und 15 | läuft seit 24.12. |
+| Kritiker | Spa Runde 11 (`mappe_spa3`), Runde 10 behoben und übernommen | läuft seit 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
-| Hauptsitzung | Barcelona: alle 12 Funde aus Runde 13 behoben und am Bild geprüft; offen: Klipp-Prüfung nach dem Umbau, neue Mappe, Kritiker Runde 14 | wartet auf freien Kritiker |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
@@ -43,7 +42,7 @@
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
 - [x] N1 `sicht.js` für Ungarn gelaufen (23.12.): Boxen, Haupttribüne samt Stirnseiten, Turmstandort und alle fünf Brücken sind beim Fahren zu sehen, Rückseiten nur flach (6 bis 10 Grad): dort schlicht bauen. Ab jetzt vor jeder Strecke
 - [~] N2 Einzelpersonen jetzt gemeinsam in `buildStand` für alle Strecken; offen: Barcelona, Spa, Zandvoort, Monza ansehen, Personenzahl je Strecke messen (`window.__leute`, Ungarn 11.437)
-- [ ] N3 `klippf.js` Zandvoort nachholen
+- [~] N3 `klippf.js` Zandvoort gelaufen: 16 Meldungen, noch aus der Nähe ansehen (`zk.js`); `klippd` offen
 - [ ] N4 Dreiecke und Zeichenaufrufe des Hintergrundbewuchses je Strecke vorher/nachher messen (Millisekunden in der Cloud wertlos)
 - [~] N5 Glättung der Bodenstreifen: Spielberg und Ungarn angesehen, gut; offen: übrige Strecken laden, Spa, Barcelona, Monza ansehen
 - [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
