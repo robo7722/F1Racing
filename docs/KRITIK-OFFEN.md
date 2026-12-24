@@ -304,3 +304,9 @@ Sechs A-, fünf B- und ein C-Fund, Liste zum Abhaken in `KRITIK-UNGARN.md`.
 
 ## Ungarn, Runde 3 (24.12.2026)
 Vier A-, sechs B- und zwei C-Funde offen, Liste zum Abhaken in `KRITIK-UNGARN.md`.
+
+## Ungarn, Runde 4 (24.12.2026)
+Drei A-, sechs B- und drei C-Funde, Liste zum Abhaken in `KRITIK-UNGARN.md`; alle behoben und am Bild geprüft, Kritiker Runde 5 steht aus.
+
+## Spa, Runde 9 (24.12.2026)
+Fünf A-, sechs B- und ein C-Fund, Liste in `KRITIK-SPA.md`; in Arbeit (Branch `grafik-g`).

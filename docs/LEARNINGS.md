@@ -107,6 +107,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Werbetafeln zwischen zwei Streckenteilen** zeigen dem anderen Teil ihre leere Rückseite: dort weglassen.
 - **Schmale Bänder vor Schaumblöcken** verschwinden stellenweise dahinter: Versatz aus der Tiefe der Blöcke nehmen.
 
+- **Prüft man wirklich den neuen Stand? (24.12.)** Nach jedem Neubau `S/auf.log` ansehen: Steht dort nichts, antwortet noch die alte Instanz. Gegenprobe: `curl` auf den Port und nach einem neuen Kommentar suchen.
+- **Ränge am Hang:** Gras läuft in gleichem Abstand knapp unter den Sitzreihen mit (0,7 m), Seitenneigung flach (0,22). Anteilige Höhe schneidet die Stirnwand schräg an und ergibt lose Dreiecke. Sitze der Randreihen enden innerhalb der Wange.
+- **Kartenumrisse (`umfeld.json`, `OSM_…`) am Luftbild prüfen:** in Ungarn waren drei „Häuser“ Tribünen und acht gar nicht vorhanden.
+- **`sink().q`:** die ersten beiden Punkte dürfen nicht gleich sein, sonst Loch oder falsche Seite. Metall mit Umgebungslicht wirkt viel greller als der Farbwert, dunkler ansetzen.
+- **Weiß auf `TEX.runoff`** braucht über 10 % Buntheit, sonst wird es grau. Reifenmatten bis in den Boden ziehen. Stamm unter der Krone dunkel auslaufen lassen, sonst wirkt er wie ein Stumpf.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
