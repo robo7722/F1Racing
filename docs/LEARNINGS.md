@@ -299,6 +299,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Wellige Lackkanten, Treppen und Dreiecke im Gefälle, alle Strecken (24.12.):** `surfH` nahm die Höhe eines einzelnen Streckenpunkts; der Boden sprang alle 2 m (Interlagos bis 14 cm). Jetzt `elevBei()` zwischen den Querlinien, gemeinsam für alle Strecken außer Spielberg (abgenommen) und Monaco (`mcNear`). Lehre: bei Wellen zuerst die Höhe jeder Schicht Meter für Meter messen (Strahl von oben), nicht an der Farbe oder am Umriss drehen.
 - **Umrisse aus Farberkennung glättet `kanteGlatt()`** beim Laden (alle `…_FLAECHE`-Tabellen); nicht von Hand nachziehen.
 
+- **Baum ragt über die Bande (Ungarn 24.12.):** Nicht der Stamm steht falsch, die Krone hat bis 11 m Radius. Begrenzt jetzt gemeinsam `KRONE` (alle Strecken außer Spielberg); Sträucher aus anderen Quellen einzeln prüfen.
+- **Vor dem Entfernen dunkler Streifen im Auslauf das Luftbild ansehen:** In Ungarn war der Streifen echt, falsch war die Lücke im Randstein davor.
+
 ### Singapur, Nachtstrecke (24.12.)
 - **Nachtstrecke, Licht:** Selbst leuchten in `wzABau` nur Fenster-, Fassaden-, `licht`- und `glas`-Lagen über `lit`. Matte Flächen (Beton, Putz, Bewuchs), die angestrahlt werden, brauchen `B.flut(stärke, Auslaufhöhe)` und danach `B.flut(0)`; `lit` auf Beton tut still nichts.
 - **Schwarzer Nachthimmel statt Blaustich:** `TH.abend = [1, .9]` und `clouds[0] = 0`.

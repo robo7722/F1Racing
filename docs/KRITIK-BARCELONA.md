@@ -169,3 +169,6 @@ Erledigt damit auch: R1 A3 und B8 (Lackzonen, Kies), R1 B9 (Brücke), R2 A1 (Ban
 - [ ] 12 C Hang vor den Tribünen glatt und leer (spiel_16 x 380–800); Zuordnung zum Foto unsicher
 
 **24.12.:** `klippd` 71 Meldungen (54 Stellen) aus Fahrersicht und aus 14 m angesehen: nur Stoßflächen, Dächer und Rückseiten, beim Fahren nichts sichtbar. Vorerst fertig (Stand Spielberg); offen als kleine Reste C11 (Punktraster am Baumrand) und C12 (glatter Hang).
+
+## Nachprüfung 24.12.2026 (Kanten, Dreiecke)
+- [x] `ecken.js` 31 Meldungen, kein Höhensprung; 24 Fahrerblicke angesehen: Randsteine, Lackflächen und Wiesen glatt
