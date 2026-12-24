@@ -163,3 +163,18 @@ Maßgeblich ist jetzt Runde 8 plus E1 bis E4, alles davon behoben. Die offenen K
 - [x] 12 C Randsteinenden als flache rote Spitzen (spiel_13, 14) → 24.12.: flache graue Rampen, 4 m lang (nur Spa)
 
 **Prüfung am 24.12.:** 20 Fahrerblicke am Endstand neu aufgenommen, keine Ladefehler. `klippf`: 37 Meldungen (Runde 9: 28). Aus der Nähe angesehen: neue Boxen, Fachwerkhaus, Tribünen der Kemmel- und Eau-Rouge-Seite, Haus bei m 6349; dort flimmert nichts sichtbar. Behoben: ein Zelt steckte im Tribünengerüst, zwei Sträucher im Anbau des Fachwerkhauses (danach Bild, kein neuer Klipp-Lauf). „Sockel zu hoch“ sind die Tribünen auf Gerüst oder Hang. Spielberg und Monza: Eckpunktsummen gleich wie 84036dc. Beim grünen Feld der Bus-Stop-Schikane (spiel_19) ist der graue Fleck dahinter das echte Kiesbett, flach gesehen.
+
+## Kritiker Runde 11 (24.12.2026): durchgefallen, 4 A, 6 B, 2 C
+Bilder aus `mappe_spa3`. Ohne Foto bewertet: spiel_00 bis 02 und 12 bis 19.
+- [ ] A1 Nadelbäume: glatte spitze Kegel wie Zypressen, keine Aststufen (`spiel_19` 175–340, 40–200; `spiel_16` 110–300, 30–250; `spiel_08` 225–320, 100–230); im Foto 2023 lockere, ausgefranste Fichten
+- [ ] A2 Rohrgerüst frei vor dem Fachwerkhaus (`spiel_11` 235–285, 230–330); auf den Fotos steht dort nichts
+- [ ] A3 Hang rechts hinter Eau Rouge: glatte Wiese mit schmalem, aufgesetztem Felsband (`spiel_10` 700–900, 200–260; `spiel_11` 740–1210, 222–335); Foto: gestufter brauner Erd- und Felshang
+- [ ] A4 Felswand unter der Tribüne wie gelbes Mauerwerk, oben gerade, endet mit senkrechter Kante (`spiel_04` 0–560, 175–270; `spiel_05` 0–300, 155–270)
+- [ ] B5 Punktraster am Waldrand (`spiel_14` 745–785, 217–228; 705–715, 230–237; 1035–1060, 155–165)
+- [ ] B6 Tribünendach Raidillon: Untersicht ohne Träger, Fugen, Lautsprecher (`spiel_09` 515–715, 170–245; `spiel_08` 590–720, 182–222)
+- [ ] B7 Alte Boxen und Turmbau fast schwarz, Stirnwand leer (`spiel_05` 830–1050, 120–280; `spiel_07` 720–1280, 60–300)
+- [ ] B8 Boxengebäude: schräge Platten schweben vor der Fassade, sollen Außentreppen sein (`spiel_03` ab 1055, 150–228)
+- [ ] B9 Kahle Hänge mit einzelnen Kugelbüschen (`spiel_00` 0–410, 150–270; `spiel_01` 0–480, 115–270; `spiel_13` 0–390, 205–272)
+- [ ] B10 Grüne Fläche in der Schikane mit harter Kante (`spiel_19` 670–800, 264–306)
+- [ ] C11 Werbebrücke vor Eau Rouge fehlt (Foto 2022 „TotalEnergies“, 860–1060, 325–340)
+- [ ] C12 Randsteinrampen: verwaschene Streifen, andere Helligkeit (`spiel_18` 925–1150, 335–402; `spiel_14` 170–400, 362–465)

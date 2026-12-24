@@ -38,6 +38,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
 - [~] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
 ### Spa Runde 10 (24.12.): 5 A, 5 B, 2 C, alle bearbeitet und am Bild geprüft, Kritiker Runde 11 steht aus
+### Spa Runde 11 (24.12.): durchgefallen, 4 A, 6 B, 2 C, Liste in `KRITIK-SPA.md`
 - [x] Funde 1 bis 4 und 6 bis 12 (Einzelheiten in `KRITIK-SPA.md`)
 - [~] 5 A Wiese rechts der alten Boxengeraden: bleibt wegen der Nutzerregel, nur Zelte aus dem Luftbild ergänzt
 

@@ -13,7 +13,7 @@
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
 | Hauptsitzung | Ungarn: Runde 6 durchgefallen (3 A, 6 B, 3 C), Barcelona: Runde 14 durchgefallen (3 A, 6 B, 3 C); erst die gemeinsamen Bausteine (Kiefern, Gäste, Publikum), dann je Strecke, dann Runde 7 und 15 | läuft seit 24.12. |
-| Kritiker | Spa Runde 11 (`mappe_spa3`), Runde 10 behoben und übernommen | läuft seit 24.12. |
+| Bot (Branch `grafik-g`) | Spa: Runde 11 durchgefallen (4 A, 6 B, 2 C), Funde beheben | läuft seit 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
