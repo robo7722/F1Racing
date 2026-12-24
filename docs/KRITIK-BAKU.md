@@ -39,3 +39,17 @@ Philharmonie 53 Grad (m 3562), Four Seasons 45 Grad (m 4082), Ismailiyya 34 Grad
 - [ ] Lackfeld Kurve 3 (m 1400 rechts) wirkt blass violett
 - [ ] Tribüne m 4640 steht dicht vor dem Puppentheater (in echt ebenso)
 - [ ] Zwei Häuser aus der Karte fehlen, weil sie in die Wandlinie ragen
+
+## Kritiker Runde 1 (24.12.): durchgefallen (5 A, 5 B, 2 C; Pixel im jeweiligen `spiel_`-Bild)
+- [ ] BK1 A Doppeltor m 2800 (spiel_13 485/268 und 555/268; spiel_12 895/205): Tore schwarze Löcher, Foto zeigt Grün und Menschen dahinter; Türme zu kurz und eckig, im Foto mächtige Rundtürme mit Fensteröffnung weit über der Mauer; Pechnasen zu schwach
+- [ ] BK2 A Altstadtmauer m 2652 (spiel_11, x 0–580): gleichförmige ockerfarbene Tapete; Foto einzelne Quader, Verwitterung, Flickstellen, Schießscharten unter den Zinnen, breite Rundbogenzinnen dicht an dicht, Turm springt vor
+- [ ] BK3 A Häuserzeilen (spiel_05, 06, 07, 09, 10, 15, 17, 18): überall derselbe Baukasten, „LIBRAIRIE“ viermal; Foto gegliederte Sandsteinfassaden, Quaderung, Säulen, Loggien, Gesimse, Balkone, warme Farbe
+- [ ] BK4 A Philharmonie m 3620 (spiel_14): Turm zu niedrig, Rund als Vieleck, Dachrand Wulst statt Gesims, Wände ohne waagerechte Fugen, Erker dunkel mit rundem Abschluss
+- [ ] BK5 A Kurve 1 von der Tribüne (spiel_04 1000–1280/230–350, 450/281, 80–170/235; spiel_12 800/293): dunkelbraunes Band vor den Glasbauten, leere graue Fläche, braune Linsenflecken in der Wiese
+- [ ] BK6 B Hotel (spiel_01, 03, 04): Foto zwei runde Glasecken mit Balkonringen, glatte Mittelfläche, heller auskragender Dachring
+- [ ] BK7 B Glastürme (spiel_02, 03): grobes Kachelraster, keine Spiegelung
+- [ ] BK8 B Boxengasse (spiel_02): menschenleer, Lackband, Reifen, Gerät fehlen; Kommandostand grellrote glatte Kästen
+- [ ] BK9 B Bodenschrift Kurve 12 (spiel_13 605/317) winzig, Belag fleckig, Randstein am Ende des Auslaufs fehlt
+- [ ] BK10 B Rasenkeil zwischen Tribüne und Zaun (spiel_12), Zypressen fehlen
+- [ ] BK11 C Lackfelder beginnen mit ausgeschnittener Spitze (spiel_07, 08, 15)
+- [ ] BK12 C Puppentheater (spiel_16) zu wenig gegliedert, zweite Kuppel, Brüstung

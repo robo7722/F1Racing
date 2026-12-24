@@ -45,10 +45,27 @@ Die Werte mit Autos schwanken von Lauf zu Lauf (Umbau in drei Läufen 567.000 bi
 ## Offen
 - [ ] **Boxengebäude, Entscheidung des Nutzers:** Der Bau von 1996 wurde nach dem Rennen 2026 abgerissen, der Neubau soll 2028 fertig sein. Gebaut ist das alte Gebäude nach Fotos.
 - [ ] Zuschauerzahl 9.549 (vorher 23.921): weniger Tribünen, weil nur noch die stehen, die es dort gibt; wirkt an der Strecke voll, ist aber weniger
-- [ ] Bemalte Wiese in Kurve 1 (Foto 2022) fehlt
-- [ ] Zaunpfosten oben gerade statt zur Strecke gebogen
+- [x] (24.12.) Bemalte Wiese in Kurve 1 (Foto 2022) fehlt
+- [x] (24.12.) Zaunpfosten oben gerade statt zur Strecke gebogen
 - [ ] Büsche hinter den Banden und Wiese recht gleichförmig
 - [ ] Parkbauten außer Lakeside, MSAC und Powerhouse: Umriss nach Karte, kein Abgleich mit einem Foto
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft
-- [ ] Stämme einzelner naher Eukalypten im Gegenlicht noch leicht grünlich (m 840)
+- [x] (24.12.) Stämme einzelner naher Eukalypten im Gegenlicht noch leicht grünlich (m 840)
 - [ ] Strecke nach dem Umbau nicht probegefahren
+
+## Klipp-Prüfung 24.12.
+`klippf` 6, `klippd` 3 Meldungen, alle Stellen aus der Nähe angesehen, unauffällig; keine Ladefehler.
+
+## Kritiker Runde 1 (24.12.): durchgefallen
+- [ ] M1 A Laub aus der Nähe: klumpige Lappen mit runden Löchern (spiel_08, 10, 12); Foto: feine dichte Kronen
+- [ ] M2 A Randsteinanfang gerade abgeschnitten, blaugrüner Keil in der Wiese (spiel_12, 09); Foto: spitz auslaufend, Kunstrasen dunkler (29/59/39)
+- [ ] M3 A Kopfbau der Boxen glatter Quader (spiel_03); foto_02: abgestuft, türkise Fenster, Treppenturm mit Emblem, verglaste Ecke
+- [ ] M4 A Bemalte Wiese wie verzerrte Pinselstreifen (spiel_07); Foto: gleichmäßig eingefärbter kurzer Rasen
+- [ ] M5 A Schwarzer Keil unter dem Dachbogen des weißen Gebäudes, Dachplatte stumpf (spiel_13, 690–750 / 200–215)
+- [ ] M6 B Tribünendächer Kurve 1: Foto weiße Zeltdächer mit Giebeln, kräftige Stützen
+- [ ] M7 B Straßenmarkierungen des Parkkurses fehlen, Asphalt ohne Flicken
+- [ ] M8 B Palmen: Krone dichter, dunkler, hängende Wedel, dickerer Stamm
+- [ ] M9 B Bande im Gegenlicht fast schwarz (spiel_11 rechts)
+- [ ] M10 B Zuschauer am Hang nur dünnes Band, bricht ab, kein durchgehender Zaun (spiel_10, 09)
+- [ ] M11 B Zaun: Pfosten dichter, Netz feiner, Drähte wellig (spiel_13)
+- [ ] M12 C Startportal: Ampelkästen abgehängt, Bildschirm

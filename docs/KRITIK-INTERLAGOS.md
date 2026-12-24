@@ -65,3 +65,17 @@ Rund ein Viertel mehr Dreiecke als vorher (ohne Autos); gemessen vor dem Entfern
 - [x] 24 Fahrerblicke, Senna-S, „SAO PAULO“, „BRASIL“ vergrößert: glatt, keine Treppen oder Dreiecke. Gelb liegt jetzt 2,5 cm statt 1,5 cm über Blau (Grenze war fein gezahnt).
 - [x] `ecken.js`: Lichtkanten m 2260 bis 2300 und 3920 bis 3980 sowie Sprünge m 4028 bis 4112 liegen hinter Kuppe, Tribüne oder Bande und sind beim Fahren nicht zu sehen.
 - [x] `klippf`-Stellen m 274, 290, 514, 2464, 3212, 4080, 4248 aus Fahrersicht angesehen: nichts flimmert oder schwebt.
+
+## Kritiker Runde 1 (24.12.): durchgefallen (5 A, 5 B, 2 C; Pixel im jeweiligen `spiel_`-Bild)
+- [ ] IK1 A Braune faltige Mulde mit kantigen Dreiecken vor dem Wandbild (spiel_10 780–1230/262–300, 1200–1270/245–265; spiel_08 820–930/270–295); Hügelrand verdeckt die Gesichter unten; Foto: flache Wiese, Wand bis zum Fuß frei
+- [ ] IK2 A Bäume mit langen geraden Blattstreifen (spiel_18 85–310/50–205; spiel_06 185–215/5–50): Bildtafeln von der Kante
+- [ ] IK3 A Ferner Horizont braun, kahl, treppenförmig (spiel_13 165–760/218–235; spiel_16 920–1170/236–250; spiel_11 560–1280/258–275); Foto Hochhäuser und dunkelgrüner Wald
+- [ ] IK4 A Häuser über dem Senna-S wie Baukasten auf kahler Kante (spiel_04 400–960/190–245; spiel_03 870–1280/190–225); Foto dicht gestaffelt, rote Ziegeldächer, Mauern, Palmen
+- [ ] IK5 A Bäume: überall runde Kugelkrone in Reihe (spiel_07, 08, 16); Foto hohe, unregelmäßige, lichte Kronen, Schirme, Palmen, geschlossener Bestand
+- [ ] IK6 B Wandbild: Köpfe wiederholen sich, zu klein, zu blass; Foto sieben verschiedene wandhohe Gesichter in kräftigen Farbflächen
+- [ ] IK7 B Zweig durch die Leitplanke (spiel_06 310–330/300–335)
+- [ ] IK8 B Farbflächen im Auslauf blass, schnurgerade, ohne Reifenspuren (spiel_07 915–1280/285–327; spiel_12 590–1280/280–430)
+- [ ] IK9 B Wiesenhänge kahl und gleichmäßig (spiel_07, spiel_05); Luftbild fleckig mit trockenen und rotbraunen Stellen
+- [ ] IK10 B Boxen innen wie unscharfes Graufoto, Nummern gepixelt (spiel_02 0–420/180–340; spiel_03)
+- [ ] IK11 C Punktraster in der Baumkrone (spiel_11 118–200/185–245)
+- [ ] IK12 C Wasserturm zu flach und blass (spiel_14 750–782/220–258); Foto tiefer blauer Trichter, Antenne
