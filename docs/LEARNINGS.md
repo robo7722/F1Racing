@@ -323,3 +323,4 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`buschNetz()` erst nach dem letzten `busch(...)` rufen,** sonst werden spätere Einträge still nicht gezeichnet.
 - **Knick in einer Innenbande:** Sprung in `WL`/`WR` am Rand eines Sonderbereichs suchen, der Bereich braucht eine einheitliche Wand.
 - **Tafel rechts der Strecke:** U läuft gegen die Fahrtrichtung (`1 - k / n`), sonst Spiegelschrift.
+- **Bäume dicht vor einer Stützmauer:** erst mit einem waagerechten Strahl den Abstand Fahrbahn bis Mauer messen, Krone seitlich mit einer Grenze (`lim`) davor enden lassen; zwei Stämme steckten sonst in der Mauer.

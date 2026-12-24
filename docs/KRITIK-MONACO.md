@@ -72,3 +72,10 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [ ] MF7 Schirmkiefern hinter Sainte-Dévote mit dunkler flacher Krone
 - [x] MF8 (selbst gefunden 24.12.) rund 2.000 Büsche (Hangfuß, Hanggrün, Gärten) wurden nie gezeichnet und 87 Palmenstämme standen ohne Krone; behoben
 - [ ] MF9 Rasenkante der Gärten in 4-m-Zacken (nur aus der Luft gesehen, Sicht beim Fahren prüfen)
+
+
+### Nachtrag 24.12. (Hauptsitzung)
+- [x] MF7 Schirmpinien Sainte-Dévote rechts (m 286, 300), am Bild geprüft; ebenso Pinienreihe rechts an der Hafengeraden (m 2304 bis 2373), Kronen enden vor der Stützmauer
+- [x] Tunnelausgang rechts (m 2078 bis 2134): Zypressen und Gebüsch vor der hohen Mauer
+- [x] Hangwald am Rocher und Hanggrün dunkler, wie auf den Fotos
+- [ ] Bougainvillea an der Mauer: mit den Buschkarten nicht überzeugend, weggelassen
