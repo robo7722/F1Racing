@@ -4,6 +4,8 @@
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
 Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
+**Stand 24.12.2026:** vorerst fertig sind Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Melbourne, Interlagos, Baku (12 von 25). Monaco in Behebung, Montréal und Singapur warten auf den Kritiker. Bei Widerspruch gilt `AUFGABEN.md`, nicht die Tabellen unten.
+
 ## ALTE TAFEL bis zur Testversion 3.10 (nicht mehr führend; aktuell ist `AUFGABEN.md`) – 23.12.2026, 10:00
 **Welche Datei wofür:** KRITIK-OFFEN.md = Abhakliste aller Funde je Strecke · OFFENE-PUNKTE.md = Wünsche des Nutzers A bis D · ARBEITSSTAND.md = Technik und Verlauf. Neue Punkte sofort dort eintragen, nie nur im Chat.
 

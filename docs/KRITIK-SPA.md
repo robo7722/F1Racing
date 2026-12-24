@@ -180,3 +180,4 @@ Bilder aus `mappe_spa3`. Ohne Foto bewertet: spiel_00 bis 02 und 12 bis 19.
 - [x] C12 Randsteinrampen: verwaschene Streifen, andere Helligkeit (`spiel_18` 925–1150, 335–402; `spiel_14` 170–400, 362–465) → 24.12.: Rampen aus dem Asphalt des Auslaufs statt aus gestrecktem Beton; in `spiel_18` und `spiel_14` ohne Streifen
 
 **Prüfung am 24.12.:** 20 Fahrerblicke in `mappe_spa4`, keine Ladefehler. `klippf`: 48 Meldungen (Runde 10: 37), `klippd`: 43. Neun Stellen aus der Nähe angesehen: Büsche in der Tribünenlücke bei m 810 und am Haus bei m 2680 steckten in der Wand und sind entfernt; an den alten Boxen flimmert nichts sichtbar. Kritiker Runde 12 steht aus.
+- [x] Schwarzgrüner Hügel vor der Tribünenstirn m 446 (eigener Fund 24.12.) → Böschungen beschatteten sich beim Einbacken selbst, gemeinsam behoben, am Bild geprüft

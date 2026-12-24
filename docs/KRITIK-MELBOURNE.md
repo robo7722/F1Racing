@@ -57,7 +57,7 @@ Die Werte mit Autos schwanken von Lauf zu Lauf (Umbau in drei Läufen 567.000 bi
 `klippf` 6, `klippd` 3 Meldungen, alle Stellen aus der Nähe angesehen, unauffällig; keine Ladefehler.
 
 ## Kritiker Runde 1 (24.12.): durchgefallen
-- [ ] M1 A Laub aus der Nähe: klumpige Lappen mit runden Löchern (spiel_08, 10, 12); Foto: feine dichte Kronen
+- [x] (24.12., Fototafeln bekommen aus der Nähe einzelne Blätter, am Bild geprüft) M1 A Laub aus der Nähe: klumpige Lappen mit runden Löchern (spiel_08, 10, 12); Foto: feine dichte Kronen
 - [x] M2 A Randsteinanfang gerade abgeschnitten, blaugrüner Keil in der Wiese (spiel_12, 09); Foto: spitz auslaufend, Kunstrasen dunkler (29/59/39)
 - [x] M3 A Kopfbau der Boxen glatter Quader (spiel_03); foto_02: abgestuft, türkise Fenster, Treppenturm mit Emblem, verglaste Ecke
 - [x] M4 A Bemalte Wiese wie verzerrte Pinselstreifen (spiel_07); Foto: gleichmäßig eingefärbter kurzer Rasen
@@ -72,4 +72,4 @@ Die Werte mit Autos schwanken von Lauf zu Lauf (Umbau in drei Läufen 567.000 bi
 
 ## Klipp-Prüfung nach den Kritikerfunden (24.12.)
 - [x] `klippf` 8 (vorher 54), `klippd` 1 Meldung; sechs Stellen aus Fahrersicht angesehen, nichts sichtbar; keine Ladefehler
-- [ ] Reste: M1 Laub der Eukalypten, Asphaltflicken (M7), Probefahrt
+- [ ] Reste: Asphaltflicken (M7), Probefahrt

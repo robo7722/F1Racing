@@ -25,10 +25,10 @@
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | Kritikerfunde behoben, vorerst fertig 24.12.; Reste in `KRITIK-SUZUKA.md` |
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
-| Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Suzuka, Baku, Interlagos behoben, Melbourne nur noch M1; Monaco durchgefallen, Behebung läuft; Montréal, Singapur warten |
-| erledigt | Baku BK1 bis BK12 und Interlagos IK1 bis IK12 behoben (Branch `grafik-m`), übernommen 24.12. | letzter Ladetest nach der Übernahme, dann vorerst fertig |
+| Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Suzuka, Baku, Interlagos behoben, Melbourne behoben; Monaco durchgefallen, Behebung läuft; Montréal, Singapur warten |
+| erledigt | Baku BK1 bis BK12 und Interlagos IK1 bis IK12 behoben (Branch `grafik-m`), übernommen 24.12. | vorerst fertig 24.12. |
 | Bot (Branch `grafik-n`) | Monaco MK1 bis MK12 beheben (Kritiker Runde 1 durchgefallen) | läuft |
-| Hauptsitzung | Melbourne M1 (Laub, nach der Bot-Übernahme), Rest gebaut | läuft |
+| erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | danach Bot | Abu Dhabi | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
@@ -87,8 +87,10 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Silverstone: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SILVERSTONE.md`
 - [x] Shanghai: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SHANGHAI.md`
 - [x] Suzuka: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SUZUKA.md`
-- [ ] Montréal, Melbourne, Interlagos
-- [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
+- [x] Melbourne, Interlagos: vorerst fertig (Stand Spielberg, 24.12.); Reste in den `KRITIK-…`-Dateien
+- [ ] Montréal (umgebaut, Kritiker wartet)
+- [x] Baku: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-BAKU.md`
+- [ ] Monaco (Kritikerfunde in Arbeit), Singapur (umgebaut, Kritiker wartet)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid
 
