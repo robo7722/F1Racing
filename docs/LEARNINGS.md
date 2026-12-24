@@ -317,6 +317,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Tafeln vor Kästen:** Abstand mindestens 5 cm, 2 cm meldet `klippf` als Flimmern.
 - **Fotoquelle:** Die Tribünen- und Hospitality-Seiten des Veranstalters zeigen fast jede Kurve bei Nacht; Lageplan des Veranstalters für Tribünen nehmen, denn das Luftbild (Mai) zeigt keine Rennaufbauten.
 
+### Suzuka, Fotoabgleich (24.12.)
+- **`TAB` der Suzuka-Tribünen zählt in Streckenpunkten (2 m), nicht in Metern:** B2 steht bei m 636 bis 718. Vor „fehlt“ erst am richtigen Meter nachsehen.
+- **Tafelschrift auf langen Bändern wird gezogen:** Seitenverhältnis der Zeichenfläche gegen Länge × Höhe der Tafel rechnen und die Schrift quer stauchen (Muster `tafel` in Suzuka).
+- **Graue Kästen am Zaun** sind oft Kartenhäuschen: als Streckenposten nach Foto bauen (`__suzPosten`).
+
 ### Monaco-Haarnadel (24.12.)
 - **Straßenhöhe stimmt, Gelände daneben trotzdem falsch:** `mcCone` zog den Hang auf die tiefere Nachbarstraße, bis 15 m zu tief. Querprofil des Höhenmodells gegen `surfH` legen; Lösung `MC_HAAR`/`mcHaar` (6-m-Raster mit weichem Rand).
 - **Pfähle ohne Krone:** `WB.raeume` entfernte nur Kronen, weil Stämme `CylinderGeometry` sind. Behoben für alle Strecken mit `raeume` (Monaco, Baku, Abu Dhabi). Prüfen: Stämme ohne Krone am selben Ort zählen.

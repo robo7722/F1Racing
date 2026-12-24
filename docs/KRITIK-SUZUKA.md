@@ -29,6 +29,9 @@ Boxen 27° (ab 58 m), Haupttribüne 26° (ab 62 m), Riesenrad 23° (ab 105 m), C
 - [x] Zeichenaufrufe an sieben Blicken 140 bis 516 (vorher 128 bis 434), Dreiecke 0,34 bis 1,18 Mio. (vorher 0,33 bis 1,14 Mio.)
 - [x] `tex.js`: einfarbig nur Wasser, Glas, dunkle Kleinteile und Netze mit Eckfarben; gezeichnet nur Linien, Randsteine, Schriften, Banner, Mauerband und das ferne Hügelband
 
+- [x] Abgleich mit den Sitzplatzfotos des Betreibers (24.12.): Oberrang B2 mit Werbetafeln auf der Oberkante und am Vorderband, weiße Reifenstapel, 16 Kartenhäuschen dicht an der Strecke als weiße Streckenposten mit blauem Dach; am Bild geprüft
+- [x] Kantenprüfung: 24 Fahrerblicke glatt
+
 ## Regeln und Selbstprüfliste
 Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüft, 8 mit den Meldungen oben. Aus `REGELN.md` offen: Nr. 1 (gezeichnetes Mauerband und Hügelband mit `AUSNAHMEN-TEXTUREN.md` abgleichen), Nr. 3 (Flimmern in Bewegung), Nr. 5 (Bauten ohne Foto), Nr. 9 (Kosten des Hintergrundbewuchses nicht einzeln gemessen), Nr. 12 (Licht ohne Vergleichsfoto), Nr. 17 (Leistung am Handy).
 
