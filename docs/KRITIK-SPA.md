@@ -133,15 +133,17 @@ Maßgeblich ist jetzt Runde 8 plus E1 bis E4, alles davon behoben. Die offenen K
 - Mappe für den nächsten Kritikerlauf ist vorbereitet (20 Spielbilder, 3 Fotos).
 
 # Runde 9 (24.12.2026): DURCHGEFALLEN, 5 A, 6 B, 1 C (Bildmappe `mappe_spa`)
-- [ ] 1 A Werbetafeln am Sockel der Haupttribüne stecken im Boden, unteres Drittel der Schrift fehlt (spiel_06)
-- [ ] 2 A Hang vor der Tribüne endet als gerader, messerscharfer Schnitt am Unterbau (spiel_05, x 300–325)
-- [ ] 3 A Felsböschung: runder Buckel mit bogenförmig aufgemaltem Fels und grünem Fleck (spiel_03); harter Schnitt am Betonpfeiler, fleckig in Gras (spiel_04); foto_2023_rueckblick: unregelmäßiger Erd- und Felsanschnitt
-- [ ] 4 A Boxenausfahrt am Fachwerkhaus: nackte Betonwand auf dem Fahrbahnrand, eckig geknickte Randlinie, spitze Kehre in der Wiese (spiel_11, spiel_10); Foto: geschwungene Ausfahrt mit Leitplanke
-- [ ] 5 A rechts vor Eau Rouge glatte Wiese mit Wohnhaus, Hütte und drei schräg im Hang steckenden Tribünenblöcken; Fotos 2022/2023: ebene Fläche, dahinter Felsanschnitt, kein Haus (spiel_10, 11). Kein Kies/Asphalt hinter den Banden (Nutzerregel), Haus und Buckel aber ohne Beleg
-- [ ] 6 B Fachwerkhaus: Foto 2022 über dem Vorbau nur ein niedriges Fachwerkgeschoss mit großen Fenstern, hohes verwinkeltes Dach, Anbau, breiter Steinkamin; Balkenenden hängen über den Sockel (spiel_08, 11)
-- [ ] 7 B Kontrollturm: Foto 2023 bräunliches, abgeschrägtes Dach, offene Geschosse mit Geländern, eigener Gerüst- und Treppenturm (spiel_05)
-- [ ] 8 B gelbgrüne, spitze Fetzen im Waldhang, darunter zwei graue abgeschnittene Teile (spiel_15)
-- [ ] 9 B dunkle Keile auf hellem Asphalt (spiel_08, 860–1280)
-- [ ] 10 B nackter Stamm im Astkranz am Boden (spiel_17); Laubbaum löst sich in ein Punktraster auf (spiel_18)
-- [ ] 11 B Häuser am Hang wie Kästen, Gelände schneidet Fenster (spiel_16, 19)
-- [ ] 12 C fast schwarze Tafelrückseite am linken Rand (spiel_00)
+- [x] 1 A Werbetafeln am Sockel der Haupttribüne stecken im Boden, unteres Drittel der Schrift fehlt (spiel_06) → 24.12.: Untergeschoss dunkel und zurückgesetzt, keine Tafeln mehr im Sockel
+- [x] 2 A Hang vor der Tribüne endet als gerader, messerscharfer Schnitt am Unterbau (spiel_05, x 300–325) → 24.12.: Felsnetz schließt mit Abstand an den Unterbau an
+- [x] 3 A Felsböschung: runder Buckel mit bogenförmig aufgemaltem Fels und grünem Fleck (spiel_03); harter Schnitt am Betonpfeiler, fleckig in Gras (spiel_04); foto_2023_rueckblick: unregelmäßiger Erd- und Felsanschnitt → 24.12.: neues Felsnetz mit Absätzen (`felsNetz`); läuft am freien Tribünenende um die Ecke und über 9,5 m in die Wiese aus
+- [x] 4 A Boxenausfahrt am Fachwerkhaus: nackte Betonwand auf dem Fahrbahnrand, eckig geknickte Randlinie, spitze Kehre in der Wiese (spiel_11, spiel_10); Foto: geschwungene Ausfahrt mit Leitplanke → 24.12.: geschwungene Ausfahrt mit Leitplanke
+- [x] 5 A rechts vor Eau Rouge glatte Wiese mit Wohnhaus, Hütte und drei schräg im Hang steckenden Tribünenblöcken; Fotos 2022/2023: ebene Fläche, dahinter Felsanschnitt, kein Haus (spiel_10, 11). Kein Kies/Asphalt hinter den Banden (Nutzerregel), Haus und Buckel aber ohne Beleg → 24.12.: ebene Fläche, dahinter Erd- und Felsanschnitt (`spaAnschnitt`), Tribünen nach Luftbild, Häuser ohne Beleg entfernt. Rest: von m 700 aus einzelne Grasflecken im Anschnitt
+- [x] 6 B Fachwerkhaus: Foto 2022 über dem Vorbau nur ein niedriges Fachwerkgeschoss mit großen Fenstern, hohes verwinkeltes Dach, Anbau, breiter Steinkamin; Balkenenden hängen über den Sockel (spiel_08, 11) → 24.12.: nach Foto 2022 neu gebaut. Nicht belegt: Höhe des Steinsockels
+- [x] 7 B Kontrollturm: Foto 2023 bräunliches, abgeschrägtes Dach, offene Geschosse mit Geländern, eigener Gerüst- und Treppenturm (spiel_05) → 24.12.: nach Foto 2023 neu gebaut
+- [x] 8 B gelbgrüne, spitze Fetzen im Waldhang, darunter zwei graue abgeschnittene Teile (spiel_15) → 24.12.: Waldfläche geschlossen
+- [x] 9 B dunkle Keile auf hellem Asphalt (spiel_08, 860–1280) → 24.12.: Ursache: zwei Asphaltstreifen auf genau gleicher Höhe; doppelter entfernt
+- [ ] 10 B nackter Stamm im Astkranz am Boden (spiel_17); Laubbaum löst sich in ein Punktraster auf (spiel_18) → 24.12. nur Ursache gefunden, nicht geändert: Der Astkranz sind Unterholzbüsche (`bushGeo`, Block „Unterholz am Waldrand“) rund um den Stamm, am Steilhang schwebt ihre flache Unterseite, und sie bekommen keinen Baumschatten. Das Punktraster ist die Überblendung `distFade` zwischen 3D-Baum und Bild. Gemeinsame Bausteine.
+- [x] 11 B Häuser am Hang wie Kästen, Gelände schneidet Fenster (spiel_16, 19) → 24.12.: Zweckbau an die Lage im Luftbild gesetzt, ebener Hof (`spaHof`); vier Häuser ohne Beleg oder im Wald verdeckt entfernt
+- [x] 12 C fast schwarze Tafelrückseite am linken Rand (spiel_00) → 24.12.: Tafel dort weggelassen
+
+**Selbst geprüft 24.12.:** 20 Fahrerblicke, `page_errors` leer, Bildmappe `mappe_spa2`. Beim Prüfen zusätzlich gefunden und behoben: Am Raidillon lag die Böschung einer Stehtribüne über den vorderen Reihen der Nachbartribüne. `klippf`: 28 Meldungen (vorher 25), „Boden in Tribüne“ ist weg; offen 7 zu hohe Sockel (vorher 8) und die Flimmer-Meldungen, davon nur zwei Stellen aus der Nähe angesehen (kein Flimmern im Standbild). Kritiker Runde 10 steht aus.

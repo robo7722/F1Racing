@@ -106,6 +106,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Keine zweite Asphaltplatte über die Bodenkarte legen:** Sie sticht in Flecken durch und hat eine andere Helligkeit.
 - **Werbetafeln zwischen zwei Streckenteilen** zeigen dem anderen Teil ihre leere Rückseite: dort weglassen.
 - **Schmale Bänder vor Schaumblöcken** verschwinden stellenweise dahinter: Versatz aus der Tiefe der Blöcke nehmen.
+- **Dunkle oder helle Keile auf Asphalt (Spa 24.12.):** kein Schatten, sondern zwei Flächen auf genau gleicher Höhe. Mit einem Strahl von oben alle Lagen samt Höhe auflisten, die doppelte entfernen.
+- **Tribüne aus `STAND_KARTE` fehlt:** eigene Sperrkreise in `KART_X` verdrängen sie; `st:true` setzen und `window.__standWeg` abfragen.
+- **Felsnetze:** mindestens 0,65 m vor die Tribünenwand (der Sockel steht 0,3 m vor), Gelände dahinter 1,8 m zurücksetzen, am freien Ende um die Ecke führen und auslaufen lassen. In `standSchief` ist das Kennzeichen für Spa `erdig`, nicht `fels`.
+- **Kurze Hänge mit `hangNetz`:** die Glättung schiebt den Fuß über die Leitplanke.
+- **Häuser aus `umfeld.json`** können 8 m daneben liegen: Luftbild prüfen, am Hang eine ebene Hoffläche geben (Muster `spaHof`).
+- **Gras über den vorderen Sitzreihen:** zwei Nachbartribünen mit je einer freien Böschung; `standSchief` schließt Lücken nur unter 9 m (Spa jetzt 12 m).
+- **Ist eine andere Strecke unverändert?** Zufall fest vorgeben (`Math.random` ersetzen), Strecke bauen, Summe aller Eckpunkte mit dem alten Stand vergleichen.
+- **Eigene Hilfsskripte mit Vorsilbe** (`spa_…`) ablegen, sonst überschreiben sich Bot und Hauptsitzung.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
