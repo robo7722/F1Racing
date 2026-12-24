@@ -95,6 +95,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Fernstufen gleich lang bauen wie die Nahstufe:** ein kürzerer Reifenstapel ließ die Stirnplatte in der Ferne lose schweben.
 - **Nebengebäude am Hang:** Sockel bis zum Boden (`zweck` in `bau`), und am Luftbild prüfen, ob der Kartenumriss überhaupt ein Haus ist.
 - **`klippf` meldet bei verschmolzenen Netzen oft nur Stoßflächen:** erst aus der Nähe ansehen, dann umbauen.
+- **Absperrungen jeder Strecke gegen das abgerollte Luftbild legen (Ungarn 24.12.):** Trotz Draufsicht-Vergleich standen sieben Wände bis zu 18 m zu nah. `abroll.js` + `abrollen.py` zeigt es in einem Bild; Werte in eine Tabelle (`HUN_WAND`, `SPA_RAND`). Nach dem Versetzen Baumabstand zur schrägen Wandlinie prüfen (Filter vor `TAFELN`).
+- **Bodenschrift:** Leserichtung am gedrehten Luftbild prüfen; am Hungaroring zeigt die Oberkante zur Fahrbahn.
+- **Senkrechte Streifen im Gras steiler Böschungen:** Textur war von oben projiziert; am Hang abwickeln (`hangNetz`, alle Strecken außer Spielberg).
+- **Heller Schlitz oder weißer Streifen an Bauten:** meist fehlt ein Stück Rückwand oder Untersicht, der Himmel scheint durch. Glas ohne UV zeigt das ganze Kachelraster.
+- **Lücke oder Stufe am Beginn eines freien Zauns (24.12.):** `vStrip` zieht das letzte Wandstück bis zum Punkt i + 1. Dieser Punkt darf für den Aufprall nicht versetzt werden (Schleife ab `a + 1`) und muss auf dem Anfang des freien Zugs liegen. `freierZug` hat dieselbe Zaunhöhe (3,2 m) und Maschenweite wie der Zaun an der Strecke.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
