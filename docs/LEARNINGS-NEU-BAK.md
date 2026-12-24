@@ -1,0 +1,25 @@
+# Neue Lehren aus Baku (24.12.2026), zum Übernehmen in `LEARNINGS.md`
+
+- **Streckenlinie aus Positionsdaten:** OpenF1 liefert die gefahrene Linie samt Höhe. Die Ideallinie liegt am Scheitel innen, die Fahrbahnmitte also weiter außen; Hausumrisse aus OpenStreetMap sind die harte Grenze.
+- **Meter je Grad:** Ost-West und Nord-Süd müssen im selben Kugelmaß stehen, sonst verzieht sich die Linie.
+- **Linienfehler zeigt nur die Draufsicht je Kurve:** Linie, Fahrbahnrand und Wände über das Luftbild zeichnen (links Bild, rechts Bild mit Linien). In Baku lagen zwei Äste an Kurve 7/19 nur 4,6 m auseinander, die Wände sprangen; aus Fahrersicht sah es wie ein Bandenfehler aus.
+- **Nach dem Verschieben der Linie** Wandtabellen um denselben Betrag gegenrechnen, sonst wandern die Mauern mit.
+- **Zwei Äste Rücken an Rücken:** Beide Wände brauchen dieselbe Regel (halber Abstand) im selben Bereich. Rechnet eine Seite anders, kreuzen sich die Wände und die graue Rückseite der fremden Bande steht vor der eigenen.
+- **Warme Sonnenfarbe färbt alles braun oder orange:** zuerst `sunCol`, `hi`, `tint`, `warm` der Strecke neutral stellen, erst danach Fassaden und Asphalt abstimmen.
+- **`TREE_STYLE.<strecke>` kann später überschrieben werden:** mit `grep` nach einer zweiten Zuweisung weiter unten suchen (in Baku galt dadurch still der Wert von Silverstone).
+- **Fassadenfotos (`w:…`, `h:ital`) sind bereits farbig:** nicht mit der Wandfarbe des Hauses multiplizieren (wird orange), sondern mit fast neutralem Grau.
+- **`n:mauer` ist ockergelb:** für Kalkstein bei neutraler Sonne rund (.93/.86/.80); bläuliche Werte kippen ins Violette.
+- **Bäume einzeln aus dem Luftbild:** Grünfilter plus Schatten- und Rauheitsfilter gegen Rasen, Mindestabstand 6 m.
+- **Wayback-Stände nach Lagegenauigkeit wählen,** nicht nur nach Datum; Dächer hoher Häuser sind zusätzlich versetzt.
+- **Türme auf Fotos** über Namen und Höhe in OpenStreetMap bestimmen, dann erst bauen.
+- **`pitSide` gibt es nur in `buildTrack`;** globale Funktionen brauchen den Wert als eigene Konstante.
+- **Streckenposten alle 270 m** können auf dem Auslauf des Nachbarasts landen: ansehen und ausnehmen.
+- **`frei(R)` kann fehlschlagen, obwohl der Platz frei ist:** Zähler für ausgelassene Bauten führen (`window.__bakWegBau`), dann `trackFree` allein prüfen.
+- **Bauwerk, das der Streckenmauer folgt (Altstadtmauer):** nicht über `trackFree` an der Bande entlang erzeugen; schon 10 cm andere Fahrbahnbreite ließen Mauerstücke erscheinen und verschwinden, das Doppeltor stand 40 m falsch. Verlauf und Türme stehen oft als eigener Umriss in OpenStreetMap (`building=yes` mit runden Ausbuchtungen): als feste Tabelle übernehmen (`BAK_MAUER`, `BAK_TURM`, `BAK_TOR`).
+- **Kartenumriss, der kein Haus ist:** unterirdisches Bad (`location=underground`, Name „Bath“) und die Festungsmauer selbst wurden als Häuser gebaut (`BAK_LEER`).
+- **Haus ragt um Dezimeter in den Wandstreifen und fehlt deshalb:** bis 5 m vom Rand wegschieben statt weglassen (`window.__bakVers`), sonst klafft in der Häuserzeile eine Lücke von 120 m.
+- **Engstellen der Fahrbahnbreite** (`HW`) weich auslaufen lassen (Minimum, dann zweimal mitteln), sonst knickt die weiße Randlinie.
+- **Klimageräte auf Winkelbauten** schwebten neben dem Haus: `flach` setzt sie jetzt nur, wenn alle Ecken im Dachumriss liegen (alle Strecken).
+- **Boxenfront versetzt (Pfeiler doppelt, Schild halb verdeckt, weiße Leiste in der Bande):** Front und Baukörper hatten verschiedene Bezugslinien, sobald die Boxenmauer schräg zur Strecke läuft. Front auf die Kante von `trackPrism` legen (Muster `fL`, bisher nur Baku); andere Strecken mit Standardboxen darauf ansehen.
+- **`klippf` „flimmern“ an den Boxen nicht als harmlos abtun:** aus der Boxengasse nah ansehen, hier steckte ein echter Fehler dahinter.
+- **Gebäude nach einem einzigen Foto:** zuerst Kamerastandort bestimmen, dann Höhen über den Kartenumriss ausrechnen; so passte die Philharmonie beim ersten Bau.
