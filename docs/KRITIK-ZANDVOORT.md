@@ -59,3 +59,12 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - **9 Kies:** Harkrillen, hellere und dunklere Stellen, einzelne Fahrspuren, verwehte Ränder. Spuren und Rillen sind ohne Foto angelegt.
 - **10 orange Rechtecke:** Ursache waren 7 Fahnen je 72 Plätze, die mit der Kleidung orange eingefärbt wurden. 6 davon entfallen, nur bei eingefärbtem Publikum (nur Zandvoort). Dunkelorange Flächen in Lücken sind leere Sitze.
 - Klipp-Prüfung: 14 Meldungen (vorher 17), keine neue Art; Tribünen bei m 830, 1680 und 3480 aus Fahrersicht ohne sichtbaren Spalt. Ladefehler: keine.
+
+## Eigener Vergleich mit dem Streckenrundgang auf Fahrerhöhe (24.12.2026, 53 Fotos von auto-motor-und-sport.de)
+- [ ] F1 m 1330 rechts: Gras sticht in Dreiecken durch den Asphalt
+- [ ] F2 Randsteine orange-weiß statt rot-weiß
+- [ ] F3 Schilderbrücken bei m 1870 und m 2770 (Luftbild und Foto) fehlen
+- [ ] F4 Zaun auch dort, wo das Foto nur eine Leitplanke zeigt (Kurveninnenseiten, Dünen)
+- [ ] F5 Arena-Tribünen rund um Kurve 11/12 (dunkle Ränge hinter dem Kiesbett)
+- [ ] F6 Kurve 14 außen: hohe graue Stahlwand mit Zaun, dahinter Grasdüne, dort keine Tribüne
+- [ ] F7 Lackflächen Kurve 1 (blau, grün) und Kurve 3 außen (rot, orange, blau)
