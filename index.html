@@ -4132,7 +4132,11 @@ const FAC_C = `#include <color_fragment>
       else if (uRail < 1.5) fCol = mix(wand, uFrame, 0.5) * fTint; else { fCol = uGl1 * 0.6; fGl = 0.7; } }
     else fCol = mix(uFrame, uBalc, 0.5) * (0.75 + 0.25 * stein);
     if (vFk > 2.5) { fN = normalize(cross(dFdx(-vViewPosition), dFdy(-vViewPosition)) + vec3(0.0, 0.0, 1e-12)); }
-    fN = reliefN(fN, -vViewPosition, dot(fCol, vec3(0.33)) * (1.0 - fGl), vFk > 2.5 && vFk < 3.5 ? 0.1 : 0.045);
+    float fK = vFk > 2.5 && vFk < 3.5 ? 0.1 : 0.045;
+#ifdef FAC_SAUM
+    if (vFk < 0.5) { vec2 rk = (0.5 - abs(fract(vFp / uCell) - 0.5)) * uCell / fw; fK *= smoothstep(0.8, 2.5, min(rk.x, rk.y)); }   /* an der Geschossgrenze springt die Farbe: das Relief ergab dort eine gestrichelte schwarze Linie */
+#endif
+    fN = reliefN(fN, -vViewPosition, dot(fCol, vec3(0.33)) * (1.0 - fGl), fK);
     diffuseColor.rgb = fCol;
 #ifndef FAC_GLAS
     { vec3 himmel = vec3(0.55, 0.66, 0.8);
@@ -4152,7 +4156,7 @@ function facadeMat(o) {
     uPal: { value: Array.from({ length: 6 }, (_, k) => C(pal ? pal[k % pal.length] : o.wall)) }, uPalN: { value: pal ? pal.length : 0 }, uShut: { value: Array.from({ length: 5 }, (_, k) => C(o.shutter ? o.shutter[k % o.shutter.length] : '#777')) }, uShN: { value: o.shutter ? Math.min(5, o.shutter.length) : 0 },
     uLit: { value: C(o.emi ?? 0xffffff).multiplyScalar(o.emiI ?? 1) }, uWash: { value: wash }, uWm: { value: o.wm ?? 0 }, uRoofT: { value: 0 }, uDeck: { value: o.deck ?? 7 }, uLitP: { value: abend ? (o.litP ?? .45) : 0 }, uWarm: { value: o.warmP ?? (glas ? .3 : .75) }, uRail: { value: o.rail ?? 1 }, uShop: { value: o.shop ? .5 + o.shop : 0 } };
   const mo = { color: o.tint ?? 0xffffff }, m = o.pbr ? new THREE.MeshStandardMaterial({ ...mo, roughness: o.rough ?? .3, metalness: o.metal ?? .45, envMapIntensity: 1.2 }) : new THREE.MeshLambertMaterial(mo);
-  if (o.side) m.side = o.side; m.userData.bay = o.bayM || 4; m.userData.flo = o.floorM || 3.5; m.userData.fac = ++HAUS.n; if (!glas && !(o.balcony && !o.kit)) { m.userData.rF = C(o.frame || '#efe6d4').getHex(); m.userData.rW = o.winW || .5; m.userData.rH = o.winH || .64; m.userData.rS = o.shop ? 1 : 0; m.userData.rL = o.shutter ? o.shutter.join('|') : ''; m.userData.rP = C(pal ? pal[0] : o.wall).getHex(); } m.defines = { ...(m.defines || {}), PROBE_I: '0.8' }; if (glas) m.defines.FAC_GLAS = 1; const nacht = glas && TH.night && ACG.wz_nacht && !o.eigen; if (nacht) { m.defines.FAC_NACHT = 1; U.uNacht = { value: nachtTex() }; }
+  if (o.side) m.side = o.side; m.userData.bay = o.bayM || 4; m.userData.flo = o.floorM || 3.5; m.userData.fac = ++HAUS.n; if (!glas && !(o.balcony && !o.kit)) { m.userData.rF = C(o.frame || '#efe6d4').getHex(); m.userData.rW = o.winW || .5; m.userData.rH = o.winH || .64; m.userData.rS = o.shop ? 1 : 0; m.userData.rL = o.shutter ? o.shutter.join('|') : ''; m.userData.rP = C(pal ? pal[0] : o.wall).getHex(); } m.defines = { ...(m.defines || {}), PROBE_I: '0.8' }; if (glas) m.defines.FAC_GLAS = 1; if (TRK && TRK.mc) m.defines.FAC_SAUM = 1; const nacht = glas && TH.night && ACG.wz_nacht && !o.eigen; if (nacht) { m.defines.FAC_NACHT = 1; U.uNacht = { value: nachtTex() }; }
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
     sh.vertexShader = FAC_V + sh.vertexShader.replace('#include <uv_vertex>', FAC_UV).replace('#include <begin_vertex>', '#include <begin_vertex>\n  transformed += facD;');
     let f = sh.fragmentShader; const k = f.indexOf('void main() {'); f = f.slice(0, k) + FAC_F + f.slice(k);
