@@ -131,6 +131,17 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gefaltete Streifen auch in Spa (Bus-Stop):** Wiese und Asphalt lagen bis 20 cm über der gemeinsamen Fläche; Dreiecke im Vieleck entfernen (Zähler `__spaFalten`).
 - **Randsteinenden:** flache graue Rampe statt hart endendem Farbfeld; bisher nur Spa, Muster steht vor den Kiesbetten.
 
+- **Zuschauer (24.12.):** Figuren kommen aus `tools/texturen/leute.py`, Gäste auf Balkonen aus `gaesteNetz(L,d)`. Wirkt die Menge orange, sind es Haut und Strohhüte: nur in großer Ferne per `fwidth` entsättigen, nah nie, sonst werden die Hemden grau.
+- **„Leere“ graue Tribünen** waren Rückseiten: dunkle Untersicht geben, nicht mehr Publikum.
+- **Lange Striche in Kiefern:** Bildkarten von der Kante gesehen; Ausschnitt der Textur ändern, nicht die Dichte.
+- **Schwarzer Schlitz an einem Bodensaum:** falsche Dreiecksreihenfolge bei `DoubleSide` (Normale nach unten). Reihenfolge drehen, `DoubleSide` weg.
+- **Säume mit `polygonOffset` −6 scheinen durch Reifenmatten:** an deren Vorderkante enden lassen (`BANDFUSS`).
+- **Wiese zwischen Rängen** als gleichmäßiger Hang, nicht den Reihen nachführen (Grasstufen, dunkler Keil).
+- **Gehölze in der Form mischen** (schlank, breit, niedrig), sonst Reihen gleicher Kuppeln. Gefräste Asphaltfelder haben saubere Kanten.
+- **Boxeninneres am Tag** kaum selbst leuchten lassen, Personen davor stellen.
+- **Himmel scheint am Ende eines Baus durch:** Boden oder Umgang hinter der letzten Reihe fehlt (Haupttribüne Ungarn).
+- **Prüfwerkzeuge:** Raycast über die Szene braucht `r.camera = camera` (Sprites); `trackAt` hat kein `y`, Höhe mit `surfH`; volle Klippliste in `qc-reports/lauf/<strecke>/res.json`. Luftbildursprung je Strecke prüfen (Zandvoort 52.3884, 4.5405). Neue Texturen vor dem Commit einzeln mit `git add` aufnehmen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

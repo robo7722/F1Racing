@@ -87,15 +87,15 @@ Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlte
 
 ## Kritiker Runde 6 (24.12.2026): durchgefallen, 3 A, 6 B, 3 C
 Bilder aus `mappe_hun6` (1280 × 520).
-- [ ] A1 Dachende des Boxengebäudes hängt frei in der Luft (`spiel_00` 1125–1280, 0–122; `spiel_02` 947–965, 175–202); im Foto läuft der schräge Rahmen bis in das untere weiße Band
-- [ ] A2 Kiesbett mit dunkler, gezackter Kante, wirkt wie ein Schlitz in der Wiese (`spiel_10` 980–1280, 302–338)
-- [ ] A3 Kugelige Bäume auf kahlen Hügeln, scharfe Unterkante (`spiel_10` 345–650, 185–250; `spiel_24` 700–893, 240–270; `spiel_13` 535–720, 215–248)
-- [ ] B4 Blaue Wand scheint unter dem Bodensaum durch (`spiel_24` 0–300, 358–373; `spiel_21` 0–200, 340–367)
-- [ ] B5 Geländer der roten Brücke ohne Pfosten und Anschluss (`spiel_08` 320–360, 152–164 und 1110–1158, 140–154)
-- [ ] B6 Lichtspalte an der Stirnseite der Haupttribüne (`spiel_25` 160–222, 165–200)
-- [ ] B7 Zuschauer wiederholen sich, Sitze als durchgehende Klötze (`spiel_41` 0–400, 60–250; `spiel_22` 0–70, 110–275)
-- [ ] B8 Kommandostand: löchriger Beton statt Metall (`spiel_40` 0–300, 145–305)
-- [ ] B9 Glasfronten der Boxen gelblich und flach, Balkonbänder sandfarben statt grau (`spiel_40` 700–1280, 0–245; `spiel_43` 780–1280, 130–270)
-- [ ] C10 Dunkle Bahn im Auslauf mit ausgefranster Unterkante (`spiel_12` 0–400, 275–358; `spiel_09` 0–260, 300–335)
-- [ ] C11 Große Halle ohne Gliederung (`spiel_14` 935–1145, 215–280; `spiel_13` 880–1010, 195–245); am Luftbild prüfen, ob es sie gibt
-- [ ] C12 Tribünenecke: schwarzes Dreieck, überstehendes Geländer (`spiel_24` 590–615, 292–312)
+- [x] A1 Dachende des Boxengebäudes hängt frei in der Luft (`spiel_00` 1125–1280, 0–122; `spiel_02` 947–965, 175–202); im Foto läuft der schräge Rahmen bis in das untere weiße Band
+- [x] A2 Kiesbett mit dunkler, gezackter Kante, wirkt wie ein Schlitz in der Wiese (`spiel_10` 980–1280, 302–338)
+- [x] A3 Kugelige Bäume auf kahlen Hügeln, scharfe Unterkante (`spiel_10` 345–650, 185–250; `spiel_24` 700–893, 240–270; `spiel_13` 535–720, 215–248)
+- [x] B4 Blaue Wand scheint unter dem Bodensaum durch (`spiel_24` 0–300, 358–373; `spiel_21` 0–200, 340–367)
+- [x] B5 Geländer der roten Brücke ohne Pfosten und Anschluss (`spiel_08` 320–360, 152–164 und 1110–1158, 140–154)
+- [x] B6 Lichtspalte an der Stirnseite der Haupttribüne (`spiel_25` 160–222, 165–200)
+- [x] B7 Zuschauer wiederholen sich, Sitze als durchgehende Klötze (`spiel_41` 0–400, 60–250; `spiel_22` 0–70, 110–275)
+- [x] B8 Kommandostand: löchriger Beton statt Metall (`spiel_40` 0–300, 145–305)
+- [x] B9 Glasfronten der Boxen gelblich und flach, Balkonbänder sandfarben statt grau (`spiel_40` 700–1280, 0–245; `spiel_43` 780–1280, 130–270)
+- [x] C10 Dunkle Bahn im Auslauf mit ausgefranster Unterkante (`spiel_12` 0–400, 275–358; `spiel_09` 0–260, 300–335)
+- [x] (Halle steht laut Luftbild dort, etwa 28 × 17 m, graues Dach: kein Fehler) C11 Große Halle ohne Gliederung (`spiel_14` 935–1145, 215–280; `spiel_13` 880–1010, 195–245); am Luftbild prüfen, ob es sie gibt
+- [x] C12 Tribünenecke: schwarzes Dreieck, überstehendes Geländer (`spiel_24` 590–615, 292–312)

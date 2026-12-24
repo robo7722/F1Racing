@@ -68,3 +68,5 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - „Was war der Grund, dass du es ignoriert hast? Und was hast du noch ignoriert“ → Nachholliste N1–N7 in ARBEITSSTAND.
 - „Hast du jetzt alles und sorgst dafür, dass wir mit Ordnung weiterarbeiten können und nichts mehr untergeht?“ → es gab zwei Tafeln, die sich widersprachen; jetzt nur noch `AUFGABEN.md`, automatisch geladen.
 - „Du darfst immer auf OneDrive zugreifen“ → Regel in CLAUDE.md.
+
+- **24.12.2026:** Nutzer fragt: „Wie weit bist du über die Nacht gekommen?“ Antwort: keine weitere Strecke fertig, abgenommen nur Spielberg; Ungarn am weitesten, Barcelona und Spa in Nacharbeit, Silverstone, Shanghai, Montréal und Suzuka umgebaut, aber ungeprüft vom Kritiker.

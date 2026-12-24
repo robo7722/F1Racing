@@ -320,3 +320,9 @@ Drei A-, sechs B- und drei C-Funde, Liste zum Abhaken in `KRITIK-UNGARN.md`; all
 
 ## Spa, Runde 9 (24.12.2026)
 Fünf A-, sechs B- und ein C-Fund, Liste in `KRITIK-SPA.md`; in Arbeit (Branch `grafik-g`).
+
+## Ungarn, Runde 6 (24.12.2026)
+Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-UNGARN.md`; alle behoben und am Bild geprüft (C11 war kein Fehler), Runde 7 steht aus.
+
+## Barcelona, Runde 14 (24.12.2026)
+Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C11 (Punktraster am Baumrand) und C12 (glatter Hang), Runde 15 steht aus.
