@@ -68,3 +68,11 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - [ ] F5 Arena-Tribünen rund um Kurve 11/12 (dunkle Ränge hinter dem Kiesbett)
 - [ ] F6 Kurve 14 außen: hohe graue Stahlwand mit Zaun, dahinter Grasdüne, dort keine Tribüne
 - [ ] F7 Lackflächen Kurve 1 (blau, grün) und Kurve 3 außen (rot, orange, blau)
+
+### Stand F1 bis F7 (24.12.2026, am Bild neben den Rundgangfotos geprüft)
+- [x] F1 Splitter m 1310 bis 1345: Flächenkanten alle 3 m unterteilt; `faltenWeg` riss Löcher in die Wiese, die `fillGroundHoles` eckig stopfte (nur noch ganz bedeckte oder herausstehende Dreiecke entfallen)
+- [x] F2 orange Randsteine, F3 Schilderbrücken, F4 Dünenseiten ohne Zaun
+- [x] F5 Arena-Tribünen und Bildschirmwürfel auf Gittermast in der Haarnadel
+- [x] F6 Stahlwand der Schlusskurve, Asphalt bis an die Wand, Düne dahinter aus amtlichen Laserhöhen (`ZAN_DUENE`, bis 17,7 m)
+- [x] F7 Lackflächen Kurve 1 und Kurve 3 (Höhe jetzt mit Querneigung)
+- [ ] offen: `klippf` nach dem Umbau, Kritiker Runde 4

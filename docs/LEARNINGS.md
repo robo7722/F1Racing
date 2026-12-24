@@ -179,3 +179,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Punktraster in Bäumen:** 3D-Baum und Tafel haben nie denselben Umriss. Tafel 6 m früher voll einblenden, 3D-Baum in 3 m ausblenden; keine langen Überblendungen.
 - **Stäbe über der Tribüne:** Stahlgerüst rechnete mit `hgt * .62`, die Reihen sind aber auf 92 cm Stufe begrenzt. Bauteile unter Reihen immer aus `R` ableiten.
 - **Kies wie Bretter:** Rillen mit fester Phase sind Streifen; Phase stark wandern lassen, stellenweise ausblenden, Körnung nur nah (`kiesHarke`).
+- **Fahrerhöhe-Fotos zuerst suchen (Zandvoort 24.12.):** Streckenrundgänge (auto-motor-und-sport) zeigen jede Kurve vom Asphalt aus; danach fielen Fehler auf, die Luftbilder nie zeigten.
+- **`elevStetig` enthält keine Querneigung:** Flächen in überhöhten Kurven brauchen `+ bankY(j, seitlich)`, sonst liegen sie bis 2,5 m unter der Bahn.
+- **Eckige Asphaltflicken neben einer Fläche:** kommen von `fillGroundHoles` (`holeFill`), weil ein anderer Schritt (`faltenWeg`) ein Loch gerissen hat. Das Loch beheben, nicht den Flicken.
+- **Düne oder Hang neben der Strecke fehlt:** 15-m-Raster und Blende glätten sie weg. Amtliche Höhen im 8-m-Raster einsetzen und `feinBoden` dazu (Muster `ZAN_DUENE`).
+- **`RAND.A` mit `mitte: true` zählt ab der Streckenmitte,** nicht ab der Fahrbahnkante.
