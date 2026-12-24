@@ -50,14 +50,18 @@ for x in X:
     art='h' if x['t'].get('building') in('hotel',) and f<7 else 'v' if ville else 'm' if f>=8 or (x['i']%5==0 and x['A']>300) else 'b'
     if x['t'].get('building') in('school','hospital','public','commercial','retail'): art='o'
     if math.hypot(c.x-364,c.y+329)<9: art,f='o',1   # Vorfahrt des Fairmont: niedriger Glaspavillon (Foto)
-    d=x['d']; out.append([art,x['i']%9,min(f,26),R(p,.45 if d<60 else .9)])
-pz=Polygon([(196,-212),(214,-232),(262,-292),(300,-322),(262,-345),(240,-326),(224,-256),(188,-281),(170,-262),(168,-236),(184,-214)]).difference(KO.buffer(.4)).difference(by[2647]['p'].buffer(-.5)).difference(by[2638]['p'].buffer(-.5)); N['platz']=R(max(teil(pz),key=lambda g:g.area),.4); print('Platz',round(max(teil(pz),key=lambda g:g.area).area))
+    vv=x['i']%9
+    if math.hypot(c.x+171,c.y-507)<6: f=2   # Restaurant an der Rascasse
+    if math.hypot(c.x+121,c.y-498)<6: art,f='o',1
+    if x['A']>4000 and -60<c.x<30 and 470<c.y<520: art,f,vv='b',6,1   # langer Bau am Quai Antoine Ier (Foto: lachsfarben, sechs Geschosse)
+    d=x['d']; out.append([art,vv,min(f,26),R(p,.45 if d<60 else .9)])
+pz=Polygon([(196,-212),(214,-232),(256,-284),(243,-292),(224,-256),(188,-281),(170,-262),(168,-236),(184,-214)]).difference(KO.buffer(.4)).difference(by[2647]['p'].buffer(-.5)).difference(by[2638]['p'].buffer(-.5)); N['platz']=R(max(teil(pz),key=lambda g:g.area),.4); print('Platz',round(max(teil(pz),key=lambda g:g.area).area))
 _p=px(k)['p']; _q=[]
 for _i in range(len(_p)):
     a,b,c=_p[_i-1],_p[_i],_p[(_i+1)%len(_p)]; f=lambda u,v:(lambda dx,dz,h:(-dz/h,dx/h))(v[0]-u[0],v[1]-u[1],math.hypot(v[0]-u[0],v[1]-u[1]) or 1); n0,n1=f(a,c),f(b,_p[(_i+2)%len(_p)])
     for sg,w in((-1,3),(1,4)): _q.append(Polygon([(b[0],b[1]),(b[0]+n0[0]*sg*(b[w]+.45),b[1]+n0[1]*sg*(b[w]+.45)),(c[0]+n1[0]*sg*(c[w]+.45),c[1]+n1[1]*sg*(c[w]+.45)),(c[0],c[1])]).buffer(.02))
 KW=unary_union(_q)   # Fahrbahn bis genau hinter die Absperrung
-qi=Polygon([(q[0],q[1]) for q in px(k)['p']]).buffer(0).intersection(box(-360,16,-150,450)).difference(KW); _q9=max(teil(qi),key=lambda g:g.area); _q9=Polygon(_q9.exterior).segmentize(9); N['quai']=[round(v*10) for c in list(_q9.exterior.coords)[:-1] for v in c]; print('Quai',round(max(teil(qi),key=lambda g:g.area).area),max(teil(qi),key=lambda g:g.area).bounds)
+qi=Polygon([(q[0],q[1]) for q in px(k)['p']]).buffer(0).intersection(box(-360,16,-150,520)).difference(KW); _q9=max(teil(qi),key=lambda g:g.area); _q9=Polygon(_q9.exterior).segmentize(9); N['quai']=[round(v*10) for c in list(_q9.exterior.coords)[:-1] for v in c]; print('Quai',round(max(teil(qi),key=lambda g:g.area).area),max(teil(qi),key=lambda g:g.area).bounds)
 _n=lambda q:unary_union([Polygon([(z[i]/10,z[i+1]/10) for i in range(0,len(z),2)]).buffer(0) for z in (q if isinstance(q[0],list) else [q])])
 tz=Polygon([(205,-172),(222,-126),(262,-150),(300,-186),(317,-215),(320,-248),(312,-262),(296,-268)]).difference(KO.buffer(1.5)).difference(_n(N['cas']).buffer(-.6)).difference(unary_union([_n(N[q]).buffer(1) for q in ('faiF','faiG','aud','star') if N.get(q)])); g=max(teil(tz),key=lambda g:g.area); N['terr']=R(g,.4); print('Terrasse',round(g.area),g.bounds,len(teil(tz)))
 N['rock']=[round(q*10) for pt in list(rock.exterior.coords)[:-1] for q in pt]
