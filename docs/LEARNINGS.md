@@ -231,6 +231,30 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gelber Lack wirkt ocker:** `TEX.runoff` ist bräunlich; für Gelb rund (5,2 / 4,75 / 0,06), für Marineblau (0,03 / 0,24 / 1,05) mit Rauheit 1, sonst grauer Schleier.
 - **Banden vor Reifenstapeln:** Baustein aus Zandvoort, je Strecke nur eine Tabelle (`ZAN_WERB`, `BRA_WERB`).
 
+### Monaco, Kritikerfunde (24.12.)
+- **Berge wie Kugelhügel:** Das Fernraster hatte 200-m-Felder und glättete Grate weg. Feineres Raster aus dem Höhenmodell, Fels nach Steigung, sonst Buschwald; danach neben dem Foto prüfen.
+- **Fernhäuser am Hang ohne Fenster:** Fotofassade im Shader, nicht einfarbige Kästen. Am Hang talseitig ganze Untergeschosse statt einer hohen Sockelwand (`wzHaus`).
+- **Helle Fläche vor einer Hauswand (La Rascasse):** Ein Umriss mit wenigen Ecken ergibt Riesendreiecke, deren Höhe von einer anderen Straße kommt. Fläche in kleine Felder teilen und die Höhe auf die nahe Fahrbahn begrenzen, auch dort, wo die obere Straße näher liegt (sonst Steinpyramiden vor den Häusern der Hafengeraden).
+- **Schirmkiefern:** `pinie()` und `pinienNetz()` (gebogener Stamm, Gabelung, Krone aus Nadelballen), alle zusammen zwei Zeichenaufrufe. Bildkarten von der Kante im Shader ausblenden, sonst stehen dunkle Klingen in der Krone.
+- **Palmenkronen neben oder unter dem Stamm:** `applyElevation` senkt breite Instanzen auf ihren tiefsten Eckpunkt; die Krone lag am Hang bis 9 m unter dem Stamm. Behoben nur für Monaco (`ch.geometry.userData.tree`). Andere Strecken mit Palmen und Gefälle prüfen (Baku, Jeddah, Miami, Abu Dhabi).
+- **Schwarzes Gerät in der Baumkrone:** war der glatte Kern der Platane, der bei schlank skalierten Kronen herausragt; Kern mit Laubbild belegen.
+- **Dunkle Blattfetzen am Felsen:** war der Boden zwischen den Kronen, nicht das Laub. Unterwuchs dichter, und vor allem die Normale der bewachsenen Wand nach oben drehen (`Qn`): Im Gegenlicht ist die senkrechte Nordwand schwarz, Farbe allein half nicht aus jedem Blick.
+- **Gestrichelte schwarze Linie an jeder Geschossgrenze:** `reliefN` im Fassaden-Shader sieht dort einen Farbsprung und kippt die Normale. Für Monaco läuft das Relief an den Feldgrenzen aus (`FAC_SAUM`); andere Strecken mit `facadeMat` nah an der Bande könnten es ebenso gebrauchen.
+- **Gesims endet als Spitze im Leeren:** kleine Rücksprünge (unter 1 m) im Kartenumriss. Punkte aus dem Umriss nehmen, nicht am Gesims drehen.
+- **Ladenfotos mit eigener Markise** nicht hinter gebaute Markisen setzen.
+- **`muldeNetze()`** läuft nicht für jede Strecke von selbst; nach einem neuen Eintrag in `MULDE` das Höhenprofil quer über den Auslauf messen (hier 21 cm Sprung).
+- **Randsteinrampe dunkler als der Auslauf:** denselben Werkstoff wie der Auslaufstreifen verwenden (Klon samt `onBeforeCompile` und `customProgramCacheKey`), nicht an der Farbe drehen.
+- **Randlinie, die an eine Fläche geklemmt wird,** ergibt Punkte statt einer Linie; Bereich vorher enden lassen.
+- **Ersetzungen per Skript** immer auf genau eine Fundstelle prüfen; eine traf drei fremde Strecken und musste zurückgenommen werden.
+- **Skript antwortet nicht nach dem Neuladen:** `ps` nach `probe.py mc` ansehen; fehlt der Prozess, ist der Aufbau abgebrochen (hier eine nicht deklarierte Variable, `node --check` meldet das nicht).
+
+### Nachtlicht, Lampen, Bewegtes (24.12.)
+- **Flutlicht ist ein Richtungslicht und trifft sonst alles gleich hell:** Abnahme mit Abstand und Höhe über `nachtLicht()`, gilt für alle Strecken mit `night: true`; danach mit `nachthell.py` messen.
+- **Beim Umbau gehen bewegte Teile leicht verloren** (Riesenrad Singapur stand still): nach jedem Umbau `BW`, `FLYER`, `WHEEL_ROT` prüfen, zwei Bilder zu verschiedenen Zeiten vergleichen.
+- **Koordinaten in Bereichen mit `B.ort` sind lokal,** eigene Netze (Strahlen, Ballons) brauchen Weltkoordinaten; die Lichtstrahlen standen deshalb 900 m falsch.
+- **Lampen:** `strahlerMat` und `lampenFeld` statt gemalter Tafel, nach unten geneigt; Lichthof fast neutral und mit begrenzter Reichweite, sonst wird er in der Ferne zur Wolke.
+- **Textersetzung per Skript kann still fehlschlagen:** Fundstellen zählen und danach `git diff` ansehen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

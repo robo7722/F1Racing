@@ -88,7 +88,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Shanghai: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SHANGHAI.md`
 - [x] Suzuka: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SUZUKA.md`
 - [x] Melbourne, Interlagos: vorerst fertig (Stand Spielberg, 24.12.); Reste in den `KRITIK-…`-Dateien
-- [ ] Montréal (umgebaut, Kritiker wartet)
+- [ ] Montréal (Kritiker 24.12. durchgefallen, MT1 bis MT12 in Arbeit beim Bot, Branch `grafik-o`)
 - [x] Baku: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-BAKU.md`
 - [ ] NACHT-Licht (Nutzer 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“): Flutlicht nimmt mit Abstand und Höhe zur Strecke ab, gemeinsamer Baustein; auf jeder Nachtstrecke am Bild prüfen
   - [ ] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [ ], Las Vegas [ ], Bahrain [ ], Jeddah [ ], Katar [ ], Abu Dhabi (Dämmerung) [ ]
@@ -102,7 +102,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [~] LAMPEN (Nutzer 24.12.2026: „Sind die nur viereckige Sprites?“): `strahlerMat` mit Linsen und Reflektorrand, `lampenFeld` statt gemalter Tafel. Singapur am Bild geprüft; Las Vegas, Bahrain, Jeddah, Katar, Abu Dhabi noch ansehen
 - [x] Leuchtballons der Sky Suites Singapur nach Foto (Nutzer 24.12.2026: „Was sind die?“)
 - [ ] SG-Licht (Nutzer 24.12.2026: „Singapur sieht noch zu hell aus, die Beleuchtung passt noch nicht ganz“): Helligkeit von Publikum, Fassaden, Asphalt, Bäumen an Nachtfotos messen und anpassen, erst danach Kritiker Nutzer markiert 24.12.: National Gallery m 2480, Publikum m 3380 und Kurve 17 zu hell; Soll laut Fotos: Publikum 26 bis 77, Bahn 120 bis 180, Fassaden dunkler als die Bahn
-- [ ] Monaco (Kritikerfunde in Arbeit), Singapur (umgebaut, Kritiker wartet)
+- [x] Monaco: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONACO.md`
+- [ ] Singapur (umgebaut, Licht wird angepasst, dann Kritiker)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid
 

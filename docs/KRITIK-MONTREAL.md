@@ -67,3 +67,18 @@ Quelle: Tribünenseiten von gpcanada.ca (Grandstand 1, 11, 12, 24, 31, 34, 46, 4
 - [x] Sträucher aus Tribünen und Bauten ausgesperrt; `klippf` 5 Meldungen, aus Fahrersicht angesehen, nichts sichtbar
 - [x] Schwarzes Lackfeld Kurve 2 als Sichel am Randstein um die ganze Spitze (vorher loses Dreieck in der Mitte), neben Foto geprüft
 - [x] Unterseite der Straßenbrücke m 1900 war tiefschwarz: Baustein `unterLicht(m, s)`, am Bild geprüft
+
+## Kritiker Runde 1 (24.12.2026): durchgefallen, 4 A, 6 B, 2 C
+Bildnamen aus `tools/pruefen/mappen/mtl.js`, Bildpunkte bei 1280 × 520.
+- [ ] MT1 (A) Schwarze glatte Löcher in Baumkronen: 09 (1040, 95), 17 (1190, 195), 10 (145, 180); in 10 steckt ein Gerüst scheinbar in der Krone
+- [ ] MT2 (A) Gebäude nach dem Boxentrakt: geschlossener Block statt langem weißem Zelt mit Satteldach, schlanken Stützen und offener Seite: 03 (0–380, 190–290), 04 (0–510, 185–270)
+- [ ] MT3 (A) Wasser wie gestreiftes Wellblech: 15 (1100–1215, 258–292), (945–985, 275–287)
+- [ ] MT4 (A) Hellgrauer Kasten mit schwarzem Halbkreis neben der Brücke: 12 (385–560, 187–275)
+- [ ] MT5 (B) Tribüne letzte Schikane: dunkler Keil hängt über die letzte Stütze: 18 (680–1015, 105–270)
+- [ ] MT6 (B) Tribüne hinter der Brücke wirkt leer: 12 (685–770, 212–270)
+- [ ] MT7 (B) Bildschirminhalt wirkt gezeichnet: 16 (985–1280, 40–170)
+- [ ] MT8 (B) Kurve 2 außen nur glatte Wiese, im Foto Zuschauer und Posten auf getretenem Boden: 07 (0–850, 260–520)
+- [ ] MT9 (B) Harte Ecken am Auslauf und Knick in der Mauer: 07 (1030, 398) bis (1200, 500), (1200, 298), (598, 430)
+- [ ] MT10 (B) Publikum dünn und eintönig: 11 (975–1240, 365–520), 15 (0–1280, 350–520, viele gleiche Strohhüte)
+- [ ] MT11 (C) Randsteinende Haarnadel hart: 14 (270–335, 290–300)
+- [ ] MT12 (C) Einzelner Kugelbaum zwischen zwei Tribünen: 04 (950, 222), 03 (495, 250)
