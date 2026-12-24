@@ -55,12 +55,12 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 3. Bauen, jeden Punkt am vergrößerten Bild neben dem Foto prüfen, erst dann abhaken.
 4. Selbstprüfliste (`STRECKEN-ANLEITUNG.md`), `klippf.js`, `klippd.js`, Ladefehler.
 5. Kritiker mit Mappe aus Spielbild und Foto. Alle A-Funde beheben, Ursache statt Aussehen, B-Funde so weit sie auffallen.
-6. Kritiker erneut, bis kein A-Fund mehr übrig ist (Spielberg brauchte dafür mehrere Runden). Ein einmaliger Lauf mit anschließender Nachbesserung genügt nicht.
-7. Bilder aus Spielkameras an den Nutzer, offene Kleinigkeiten ehrlich dazu; Listen und Vault nachführen. Abgenommen ist die Strecke erst durch den Nutzer; ich mache inzwischen mit der nächsten weiter.
+6. (Nutzer 24.12.2026) Sind nach einer Kritikerrunde alle A-Funde und die auffälligen B-Funde behoben und am Bild geprüft, hat die Strecke den Stand von Spielberg und ist vorerst fertig. Erneut zum Kritiker nur, wenn danach viel umgebaut wurde.
+7. Bilder aus Spielkameras an den Nutzer, offene Kleinigkeiten ehrlich dazu; Listen und Vault nachführen. Die Endabnahme macht der Nutzer im Spiel; ich mache inzwischen mit der nächsten weiter.
 
 ## Reihenfolge der Strecken
 - [x] Spielberg: vom Nutzer abgenommen (3.10 am Handy, 23.12.2026) und Maßstab für alle anderen
-- [ ] Ungarn (läuft)
+- [x] Ungarn: vorerst fertig (Stand Spielberg, 24.12.); Endabnahme durch den Nutzer im Spiel
 - [~] Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Schritte 4 bis 7
 - [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
