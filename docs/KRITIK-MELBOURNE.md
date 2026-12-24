@@ -29,6 +29,9 @@ MSAC 43°, Bootshaus Powerhouse 41°, Lakeside-Gebäude 37°, Schule 29°, übri
 - [x] `tex.js`: gezeichnet nur Banden, Schriften, Randsteine und Zielflagge; einfarbig ein Lambert-Werkstoff (9.800 m²), Glas und Kleinteile, der Lambert-Werkstoff ist nicht einzeln zugeordnet
 - [x] Spielberg unverändert (Eckpunktsumme mit festem Zufall gleich), Montréal lädt ohne Fehler (vor der Übernahme von `grafik-modelle` geprüft)
 
+- [x] Tribüne m 72 bis 172 rechts: leeres Dachgestänge durch Zeltdach ersetzt, Planen von unten heller (24.12., drei Fahrerblicke, `__perr []`)
+- [x] Kantige Kurven und Dreiecke: 24 Fahrerblicke angesehen, glatt (24.12.)
+
 ## Kosten (12 Blicke, alter und neuer Stand mit derselben Messung)
 | | vorher | nachher |
 |---|---|---|
