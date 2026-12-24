@@ -10,7 +10,7 @@
 | Wer | Aufgabe | Stand |
 |---|---|---|
 | Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
-| Bot (Branch `grafik-c`) | `wahrzeichen-C` zusammenführen, dann Silverstone Schritte 1 bis 4 | läuft seit 24.12. |
+| Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | danach Kritiker | Ungarn Runde 1 | wartet |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
@@ -28,7 +28,7 @@
 - [x] U6 fünf Übergänge gebaut (m 694, 2224, 2987, 3417, 3591), am Bild geprüft, Tafeln an den Stützen entfernt
 - [x] U7 übrige Tribünen: Einzelpersonen, Sitze blau, zwei Ränge rotbraun, am Bild geprüft (Klipp-Prüfung folgt in U9)
 - [x] U8 Umgebung: Waldrand am Kamm geschlossen, Hecken bis zum Boden, erfundene und doppelte Häuser entfernt; an 24 Fahrerblicken geprüft
-- [ ] U8a Texturen (Nutzer 23.12.2026, Regel wiederholt): `tex.js` für Ungarn, alles Gezeichnete oder Einfarbige an neuen Bauten durch eigene Texturen ersetzen; Asphaltnamen von 14 Strecken korrigiert, laden prüfen
+- [x] (gemessen 24.12.: nur vereinbarte Ausnahmen übrig) U8a Texturen (Nutzer 23.12.2026, Regel wiederholt): `tex.js` für Ungarn, alles Gezeichnete oder Einfarbige an neuen Bauten durch eigene Texturen ersetzen; Asphaltnamen von 14 Strecken korrigiert, laden prüfen
 - [x] U8b Bremsspuren: alle 16 Anbremszonen in Ungarn angesehen, liegen auf der Ideallinie
 - [ ] U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
 - [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`

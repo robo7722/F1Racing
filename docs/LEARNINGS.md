@@ -65,6 +65,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Graue Flecken hinter den Banden:** kommen aus dem Asphaltkanal der Bodenkarte. Außerhalb des Fahrerlagers nullen (Muster `hun` in `flaechenLaden`). Mähstreifen nur, wo das Luftbild sie zeigt (`wild` in `groundVar`).
 - **Häuser doppelt:** `umfeld.json` und die `OSM_…`-Listen der Strecke enthalten dieselben Häuser; Einträge unter 6 m Abstand filtern.
 - **Hecken und Waldränder:** Merkmal `.he` am Baumplatz (breit, versenkt), sonst Kugeln auf Stielen.
+- **Tribünen im Gegenlicht schwarz:** gemeinsamer Werkstoff `standSolidM` war Lambert ohne Umgebungslicht, seit 24.12. `lam` mit `envMapIntensity` .6, gilt für alle Strecken. Prüfblicke immer in beide Fahrtrichtungen zur Sonne aufnehmen.
+- **Gebäude fehlt still:** `window.__wzWeg` nach jedem Bau abfragen. **Farbstich:** zuerst im `look` der Strecke suchen. **„steckt in“** ist bei offenen Netzen oft falsch, Abstand zu senkrechten Wänden messen.
 - **Relief aus `dFdx`** nur mit stetigen Höhen, sonst Kacheln. **`new THREE.Mesh(null)`** bricht das Laden ab, `undefined` nehmen. **Fahnen im Publikum** werden mitgefärbt, eigene Farbe setzen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
