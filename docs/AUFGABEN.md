@@ -15,7 +15,7 @@
 | erledigt | Monza: alle 12 Funde aus Runde 2 behoben, `klippf` 17 Meldungen angesehen, neue Gebäude nach den Boxen | vorerst fertig 24.12. |
 | erledigt | Zandvoort: alle 12 Funde aus Runde 4 behoben, `klippf` 8, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
 | erledigt | Interlagos Schritte 1 bis 4 (Branch `grafik-i`), neues Höhenprofil | übernommen 24.12.; `KRITIK-INTERLAGOS.md`, Kritiker und Probefahrt stehen aus |
-| Hauptsitzung | Silverstone: 12 Funde aus Runde 1 beheben (`KRITIK-SILVERSTONE.md`) | läuft seit 24.12. |
+| erledigt | Silverstone: alle 12 Funde aus Runde 1 behoben, `klippf` 12, `klippd` 11 Meldungen angesehen | vorerst fertig 24.12. |
 | Bot (Branch `grafik-j`) | Monaco Schritte 1 bis 4 | läuft seit 24.12. |
 | erledigt | Melbourne Schritte 1 bis 4 (Branch `grafik-h`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MELBOURNE.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | 38 `klippf`-Meldungen angesehen, sauber, vorerst fertig 24.12. |
@@ -24,7 +24,7 @@
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | danach Kritiker | Shanghai, Montréal, Suzuka, Melbourne, Interlagos | wartet |
 | danach Bot | Singapur, Baku (Branch `wahrzeichen-A` übernehmen) | wartet |
-| Hauptsitzung | Shanghai: Streckenlinie, Wände und Boden gegen das Luftbild, Selbstprüfung vor dem Kritiker | nach Silverstone; Linie stimmt, offen sind Wände im Haarnadelteil, Lackfelder, Lotusdächer |
+| Hauptsitzung | Shanghai: Selbstprüfung fertig (Lackfelder, Lotusdächer 24.12.), wartet auf den Kritiker, sobald der Monaco-Bot fertig ist; danach Selbstprüfung Interlagos | läuft |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
@@ -69,7 +69,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Barcelona: vorerst fertig (Stand Spielberg, 24.12.); kleine Reste C11, C12 in `KRITIK-BARCELONA.md`
 - [x] Spa und Zandvoort: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SPA.md` und `KRITIK-ZANDVOORT.md`
 - [x] Monza: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONZA.md`
-- [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
+- [x] Silverstone: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SILVERSTONE.md`
+- [ ] Shanghai, Montréal, Suzuka, Melbourne, Interlagos
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid

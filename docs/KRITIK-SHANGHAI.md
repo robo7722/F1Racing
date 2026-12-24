@@ -22,6 +22,9 @@ Größter Sehwinkel beim Fahren: Haupttribüne vorn 60°, ihre Rückseite bzw. i
 - [x] Klipp-Prüfung: `klippd` 21 auf 1, `klippf` 22 auf 1; Ladefehler keine, `__wzWeg` leer
 - [x] Dreiecke und Zeichenaufrufe (sechs Blicke, vorher und nachher): 0,33 bis 1,07 Mio. statt 0,38 bis 1,03 Mio.; 136 bis 416 statt 148 bis 400 Aufrufe
 
+- [x] (24.12.) Lackfelder nach Luftbild ergänzt: dunkelgrün m 2595 bis 2664 rechts und m 3437 bis 3582 links, türkis m 4612 bis 4708 links
+- [x] (24.12.) Lotusdächer neben den Fotos: Membran beige statt weiß, deutliche Nähte, dunkle Randleiste
+
 ## Offen
 - [ ] Gemeldetes Flimmern an der Dachkante des Flügelbaus (−169, 38 m hoch, m 184): aus zwei Fahrerblicken im Standbild nicht zu sehen, Ursache nicht behoben, in Bewegung nicht geprüft
 - [ ] Stirnseiten der Tribünen an Kurve 1: geschlossene Betonrahmen; das Foto zeigt dort ein offenes Stahlgerüst

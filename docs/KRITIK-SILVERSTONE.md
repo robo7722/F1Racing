@@ -1,6 +1,6 @@
 # Silverstone: Punktliste und Funde (Stand 24.12.2026)
 
-Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben einem Foto, soweit eines vorlag.
+Ablauf wie Spielberg, Schritte 1 bis 4. Kritiker Runde 1 am 24.12. durchgefallen, alle 12 Funde danach behoben und am Bild geprüft: vorerst fertig (Stand Spielberg). „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben einem Foto, soweit eines vorlag.
 
 Fotos nur zum Vergleich benutzt, nicht im Repository: Tribünen National Pits, Woodcote und Copse, Clubhaus, The Wing. Luftbild: Ursprung 52.06831 / -1.02331.
 
@@ -38,7 +38,8 @@ Alle Bauten sind beim Fahren zu sehen. Größter Sehwinkel: Reihe Woodcote 57°,
 
 ## Offen
 - [ ] Gelände ist eben gebaut, in echt rund 11 m Höhenunterschied
-- [ ] Kritikerlauf
+- [x] Kritikerlauf (Runde 1, Funde unten)
+- [ ] Kleine Reste 24.12.: `klippf` 12 und `klippd` 11 bekannte Meldungen (Flaggenfarben 3 cm übereinander, Stoßflächen); winziger grüner Zipfel an der Kiesspitze m 5449; Zaunzacke m 5357 bis 5400; Teich fehlt; Kartenhaus links m 2500 und 2800 ohne Foto
 - [ ] `klippd.js` meldet noch 10 Stellen: Innenflächen, Dachflächen von oben und drei Fehlalarme „steckt in“; Fahne am Clubhaus (2,8 cm Abstand der Farben, 25 m hoch) nicht aus der Nähe geprüft
 - [ ] Wiese im Spiel grüner als auf dem Foto aus dem trockenen Sommer (oversteer48, Copse); so gelassen
 - [ ] Hotel, Porsche Centre, UTC und Escapade-Häuser nur aus Fahrersicht angesehen, nicht neben einem Foto
