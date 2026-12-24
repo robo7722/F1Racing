@@ -63,10 +63,19 @@ Die Werte mit Autos schwanken von Lauf zu Lauf.
 
 ## Vergleich mit neuen Fotos (Hauptsitzung 24.12.2026, Galerien 2024 bis 2026)
 Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Mappe (nicht im Repository).
-- [ ] MF1 Boxen: drei offene Geschosse mit Gästen, abschnittsweise hellrote Dächer, Markisen; gebaut ist die graue Generatorform
-- [ ] MF2 Haarnadel: Verkehrsinsel mit heller Steinmauer, dichten Blumen und Palmfarnen fehlt bzw. ist kaum bepflanzt; Randstein innen rot-weiß rundum
-- [ ] MF3 Haarnadel, linke Innenbande: Knick und Versatz in der Schrift (spiel_07, Bildmitte links)
-- [ ] MF4 Haarnadel außen: große dunkle Werbetafel über der Bande und Gerüsttribüne im Hang fehlen (Sicht prüfen)
-- [ ] MF5 Bäume am Felsen zu hell und gelbgrün, im Foto dunkles Grün mit Häuserreihe darüber
+- [x] MF1 Boxen: drei offene Geschosse mit Gästen, abschnittsweise hellrote Dächer, Markisen; gebaut ist die graue Generatorform → am Bild geprüft 24.12.
+- [x] MF2 Haarnadel: Verkehrsinsel mit heller Steinmauer, dichten Blumen und Palmfarnen fehlt bzw. ist kaum bepflanzt; Randstein innen rot-weiß rundum → Insel als durchgehender Tropfen mit Mauer, Palmfarnen und rundum laufendem Randstein, am Bild geprüft 24.12.
+- [x] MF3 Haarnadel, linke Innenbande: Knick und Versatz in der Schrift (spiel_07, Bildmitte links) → Ursache war ein Wandsprung von 2,3 m an den Inselenden, behoben 24.12.
+- [~] MF4 Haarnadel außen: große dunkle Werbetafel über der Bande und Gerüsttribüne im Hang fehlen (Sicht prüfen) → Tafel (30 m) und Bruchsteinmauer gebaut 24.12.; Gerüsttribüne im Hang fehlt noch
+- [x] MF5 Bäume am Felsen zu hell und gelbgrün, im Foto dunkles Grün mit Häuserreihe darüber → Gelände rechts der Anfahrt nach amtlichen Höhen (lag bis 15 m zu tief), dunkler Laubwald darauf, 24.12.
 - [ ] MF6 Tribünen am Hafen: blaue Sitze, Stahlgerüst sichtbar
 - [ ] MF7 Schirmkiefern hinter Sainte-Dévote mit dunkler flacher Krone
+- [x] MF8 (selbst gefunden 24.12.) rund 2.000 Büsche (Hangfuß, Hanggrün, Gärten) wurden nie gezeichnet und 87 Palmenstämme standen ohne Krone; behoben
+- [ ] MF9 Rasenkante der Gärten in 4-m-Zacken (nur aus der Luft gesehen, Sicht beim Fahren prüfen)
+
+
+### Nachtrag 24.12. (Hauptsitzung)
+- [x] MF7 Schirmpinien Sainte-Dévote rechts (m 286, 300), am Bild geprüft; ebenso Pinienreihe rechts an der Hafengeraden (m 2304 bis 2373), Kronen enden vor der Stützmauer
+- [x] Tunnelausgang rechts (m 2078 bis 2134): Zypressen und Gebüsch vor der hohen Mauer
+- [x] Hangwald am Rocher und Hanggrün dunkler, wie auf den Fotos
+- [ ] Bougainvillea an der Mauer: mit den Buschkarten nicht überzeugend, weggelassen

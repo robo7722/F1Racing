@@ -99,3 +99,9 @@ Bilder aus `mappe_hun6` (1280 × 520).
 - [x] C10 Dunkle Bahn im Auslauf mit ausgefranster Unterkante (`spiel_12` 0–400, 275–358; `spiel_09` 0–260, 300–335)
 - [x] (Halle steht laut Luftbild dort, etwa 28 × 17 m, graues Dach: kein Fehler) C11 Große Halle ohne Gliederung (`spiel_14` 935–1145, 215–280; `spiel_13` 880–1010, 195–245); am Luftbild prüfen, ob es sie gibt
 - [x] C12 Tribünenecke: schwarzes Dreieck, überstehendes Geländer (`spiel_24` 590–615, 292–312)
+
+## Nachprüfung 24.12.2026 nach dem stetigen Boden (Kanten, Dreiecke, 24 Fahrerblicke)
+- [x] Baumkronen und Sträucher ragten über die blaue Bande in den Auslauf (m 2262 bis 2300 rechts, 1330 links, 1345 rechts): Kronenbreite jetzt durch den Platz bis zur Absperrung begrenzt, gemeinsam für alle Strecken außer Spielberg (`KRONE`, Zähler `__krone`, Ungarn 76 Bäume)
+- [x] Randstein außen am Ausgang von Kurve 1 hatte eine Lücke (m 404 bis 440); im Luftbild 2025 durchgehend. Innen ab m 402 entfernt, dort gibt es keinen
+- [x] dunkler Streifen hinter diesem Randstein: laut Luftbild echt, samt geradem Ende; nur die schuppige Oberfläche entfernt
+- [x] gemeldete Höhensprünge m 328 bis 380 und m 2124 bis 2176, Lichtkanten m 2000 und m 3900: aus Fahrersicht nichts zu sehen

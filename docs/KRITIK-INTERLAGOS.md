@@ -60,3 +60,8 @@ Rund ein Viertel mehr Dreiecke als vorher (ohne Autos); gemessen vor dem Entfern
 
 ## Fund des Nutzers (24.12.2026)
 - [x] (behoben 24.12., Bild geprüft) NF1 Senna-S, blaue Lackfläche rechts (Fahrerblick l3, m ~440 bis 480): weiße Bodenschrift aus Fahrersicht zerhackt und angeschnitten; auch l2 und l6 zeigen Bruchstücke. Ursache messen (Höhe der Schrift gegen Lack und Gelände), am vergrößerten Bild prüfen. Interlagos ist bis dahin nicht fertig.
+
+## Nachprüfung 24.12.2026 nach dem stetigen Boden
+- [x] 24 Fahrerblicke, Senna-S, „SAO PAULO“, „BRASIL“ vergrößert: glatt, keine Treppen oder Dreiecke. Gelb liegt jetzt 2,5 cm statt 1,5 cm über Blau (Grenze war fein gezahnt).
+- [x] `ecken.js`: Lichtkanten m 2260 bis 2300 und 3920 bis 3980 sowie Sprünge m 4028 bis 4112 liegen hinter Kuppe, Tribüne oder Bande und sind beim Fahren nicht zu sehen.
+- [x] `klippf`-Stellen m 274, 290, 514, 2464, 3212, 4080, 4248 aus Fahrersicht angesehen: nichts flimmert oder schwebt.
