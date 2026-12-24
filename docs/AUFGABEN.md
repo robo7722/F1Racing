@@ -19,7 +19,7 @@
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
-- [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
+- [x] U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, Türkis nur an den Außenrandsteinen wie im Luftbild; Draufsicht neben Luftbild verglichen, Ausläufe m 1520 bis 1725 und 2775 bis 2990 auf echte Breite, graue Kartenflecken und Mähstreifen weg; aus Fahrersicht geprüft
 - [x] U1a (Nutzer, „Schau dir auch die Kies-Lösung an“): Kiesbetten nach Luftbild 2025 als Dreiecke, feines Korn und Harkrillen wie Zandvoort, dunkler Asphaltkeil, Zaun hinter dem Bett, Kartenkies hinter den Banden weg; am Bild geprüft. Baustein danach für alle Strecken außer Spielberg
 - [x] U2 Farben: Wände durchgehend blau mit roten Enden, Schrift HUNGARORING und rotes Zeichen in Kurve 1, Wand dort auf 43 m gerückt; am Bild geprüft
 - [x] U3 Boxengebäude neu (Foto 2025): Schrift, Balkone am roten Feld, Tore, Kommandostände, Stirnwände am Bild geprüft

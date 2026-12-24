@@ -61,6 +61,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Kiesflecken hinter den Banden:** kommen aus dem Rotkanal der Bodenkarte (Feldwege). Je Strecke mit `F.kies` außerhalb von WL/WR zählen und auf null setzen.
 - **`ZELTE` aus dem Luftbild enthält Fehlerkennungen:** jedes Zelt an einem Foto gegenprüfen.
 - **Graubraune Flächen neben hellem Rand:** `fac`/`staub` in `groundVar` sind dunkler als `TEX.runoff` (Spa: Faktor 1,22).
+- **Boden prüfen:** Draufsicht des Spiels direkt neben das Luftbild legen (gleicher Ausschnitt). Zeigt zu schmale Ausläufe, falsche Wände und graue Kartenflecken sofort; danach aus Fahrersicht bestätigen.
+- **Graue Flecken hinter den Banden:** kommen aus dem Asphaltkanal der Bodenkarte. Außerhalb des Fahrerlagers nullen (Muster `hun` in `flaechenLaden`). Mähstreifen nur, wo das Luftbild sie zeigt (`wild` in `groundVar`).
+- **Häuser doppelt:** `umfeld.json` und die `OSM_…`-Listen der Strecke enthalten dieselben Häuser; Einträge unter 6 m Abstand filtern.
+- **Hecken und Waldränder:** Merkmal `.he` am Baumplatz (breit, versenkt), sonst Kugeln auf Stielen.
 - **Relief aus `dFdx`** nur mit stetigen Höhen, sonst Kacheln. **`new THREE.Mesh(null)`** bricht das Laden ab, `undefined` nehmen. **Fahnen im Publikum** werden mitgefärbt, eigene Farbe setzen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
