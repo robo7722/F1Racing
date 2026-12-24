@@ -4,21 +4,21 @@ Kurzfassung zum Abhaken. Der volle Wortlaut steht in `CLAUDE.md` und gilt bei Wi
 Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]` teilweise, `[ ]` noch offen, `–` Arbeitsregel.
 
 ## Aussehen
-1. [~] Nur eigene Texturen, nichts gezeichnet, keine Gratis-Texturen; Ausnahmen in `AUSNAHMEN-TEXTUREN.md`. Ungarn: neue Boxen, Haupttribüne und Übergänge noch nicht mit `tex.js` gemessen. Fund 23.12.: 14 Strecken verwiesen beim Asphalt auf gelöschte Gratis-Dateien, umgestellt, Ladeprüfung läuft.
-2. [~] Gummi- und Bremsspuren auf der Ideallinie, kräftig nur in den Anbremszonen; gemeinsamer Baustein. Ungarn: Baustein aktiv, nicht jede Anbremszone angesehen.
-3. [ ] Nichts klippt, flimmert, schwebt oder hat Lücken (`klippd.js`, `klippf.js` und Nahansicht).
-4. [~] Keine Stufen bei Tribünen, Banden, Reifenstapeln, Leitplanken, Zäunen, Mauern, Boxen.
-5. [~] Jedes Bauwerk nach Originalfoto und Luftbild, nichts erfunden.
-6. [~] Bauten sitzen im Gelände, keine Sockelwände, keine erfundenen Wälle.
-7. [~] Hänge laufen natürlich aus (`hangNetz`, `hangFuss`).
-8. [~] Natürliche Landschaft aus Höhendaten, keine Kugelhügel.
+1. [x] Nur eigene Texturen, nichts gezeichnet, keine Gratis-Texturen; Ausnahmen in `AUSNAHMEN-TEXTUREN.md`. Ungarn 24.12. mit `tex.js` gemessen, nur vereinbarte Ausnahmen. Fund 23.12.: 14 Strecken verwiesen beim Asphalt auf gelöschte Gratis-Dateien, umgestellt, Ladeprüfung läuft.
+2. [x] Gummi- und Bremsspuren auf der Ideallinie, kräftig nur in den Anbremszonen; gemeinsamer Baustein. Ungarn: Baustein aktiv, alle 16 Anbremszonen angesehen.
+3. [x] Nichts klippt, flimmert, schwebt oder hat Lücken (`klippd.js`, `klippf.js` und Nahansicht). Ungarn 24.12.: 4 Meldungen übrig, alle angesehen und unauffällig (drei Tribünensockel, ein Kasten).
+4. [x] Keine Stufen bei Tribünen, Banden, Reifenstapeln, Leitplanken, Zäunen, Mauern, Boxen.
+5. [x] Jedes Bauwerk nach Originalfoto und Luftbild, nichts erfunden.
+6. [x] Bauten sitzen im Gelände, keine Sockelwände, keine erfundenen Wälle.
+7. [x] Hänge laufen natürlich aus (`hangNetz`, `hangFuss`).
+8. [x] Natürliche Landschaft aus Höhendaten, keine Kugelhügel.
 9. [~] Hintergrund nicht kahl, Bewuchs passend zur Region und fast kostenlos. Ungarn: Laubwald auf den fernen Hügeln neu, nahe Hänge offen, Kosten nicht gemessen.
-10. [~] Nur echte Gebäude, Wald und Wiese an echter Lage, keine Zufallshäuser.
-11. [~] Hinter den Banden kein Kies, keine Straßen, Wege oder Parkplätze; Ausnahme echtes Kiesbett und Fahrerlager.
-12. [ ] Licht wie im Foto derselben Tageszeit, selbst leuchten nur echte Lichtquellen.
+10. [x] Nur echte Gebäude, Wald und Wiese an echter Lage, keine Zufallshäuser.
+11. [x] Hinter den Banden kein Kies, keine Straßen, Wege oder Parkplätze; Ausnahme echtes Kiesbett und Fahrerlager.
+12. [ ] Licht wie im Foto derselben Tageszeit, selbst leuchten nur echte Lichtquellen. Ungarn: Tribünen im Gegenlicht behoben, Vergleich mit Foto macht der Kritiker.
 13. [x] Proportionen, vor allem Zuschauer zu Sitzen und Geländern; Einzelpersonen statt Fotostreifen.
 14. [x] Nur bauen, was man beim Fahren sieht (`sicht.js` zuerst).
-15. [~] Gemeinsame Bausteine statt Sonderlösungen; jede Korrektur daran gilt für alle Strecken.
+15. [x] Gemeinsame Bausteine statt Sonderlösungen; jede Korrektur daran gilt für alle Strecken.
 16. – Neue Gestaltung zuerst als Bild zur Abnahme.
 17. – Flüssig auf dem Galaxy S26, nicht deutlich mehr Leistung als vorher.
 

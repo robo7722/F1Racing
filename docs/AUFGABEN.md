@@ -30,8 +30,8 @@
 - [x] U8 Umgebung: Waldrand am Kamm geschlossen, Hecken bis zum Boden, erfundene und doppelte Häuser entfernt; an 24 Fahrerblicken geprüft
 - [x] (gemessen 24.12.: nur vereinbarte Ausnahmen übrig) U8a Texturen (Nutzer 23.12.2026, Regel wiederholt): `tex.js` für Ungarn, alles Gezeichnete oder Einfarbige an neuen Bauten durch eigene Texturen ersetzen; Asphaltnamen von 14 Strecken korrigiert, laden prüfen
 - [x] U8b Bremsspuren: alle 16 Anbremszonen in Ungarn angesehen, liegen auf der Ideallinie
-- [ ] U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
-- [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
+- [x] (24.12., offen nur Nr. 9 Kosten und Nr. 12 Licht) U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
+- [x] (24.12., 4 statt 14 Meldungen, angesehen) U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
 - [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
 - [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
 
