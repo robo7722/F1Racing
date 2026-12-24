@@ -1,6 +1,7 @@
 """Luftbild entlang der Strecke abgerollt (nur zum Vermessen, nicht fürs Spiel): je Zeile 500 m, oben links der Fahrbahn, unten rechts.
    python3 tools/gelaende/abrollen.py <ausgabe von abroll.js> <lat0> <lon0> <ziel ohne .jpg> [versatz.json]
 versatz.json = [[s, quer], …]: um wie viele Meter die Fahrbahn im Luftbild nach rechts versetzt liegt (dazwischen linear).
+GRAD=111194.93 (Umgebungsvariable) für Zandvoort: dort gilt dieser Wert je Grad in beide Richtungen, Ursprung 52.3884 4.5405.
 KARTE=gsi (Umgebungsvariable) nimmt das amtliche Luftbild Japans, ZOOM=18 eine gröbere Stufe (Japan hat bei Esri nur 18).
 Linien: weiß Fahrbahnrand, cyan Absperrung im Spiel. Farbleisten unter jeder Zeile: Belag im Spiel links und rechts (gelb Kies, grau Asphalt, grün Wiese, rot Randstein)."""
 import os,sys,io,json,math,re,urllib.request
@@ -9,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
 A=json.loads(re.search(r'ABROLL(.*?)ENDE',open(sys.argv[1]).read().replace('\\"','"'),re.S).group(1)); la,lo=float(sys.argv[2]),float(sys.argv[3]); ziel=sys.argv[4]
 V=json.load(open(sys.argv[5])) if len(sys.argv)>5 else [[0,0]]
-z=int(os.environ.get('ZOOM',19)); n=2**z*256; mx,my=111320*math.cos(math.radians(la)),110574; T={}
+z=int(os.environ.get('ZOOM',19)); n=2**z*256; mg=float(os.environ.get('GRAD',0)); mx,my=(mg or 111320)*math.cos(math.radians(la)),mg or 110574; T={}
 def px(x,y): a=la-y/my; return (lo+x/mx+180)/360*n,(1-math.asinh(math.tan(math.radians(a)))/math.pi)/2*n
 S=np.array([a[0] for a in A]); L=S[-1]+4; Q=45; F=3.2; W,H=int(500*F),int(2*Q*F)
 f=lambda k,s: np.interp(s,S,[a[k] for a in A]); s=np.arange(0,math.ceil(L/500)*500,1/F); q=np.linspace(-Q,Q,H); sm=np.minimum(s,S[-1])
