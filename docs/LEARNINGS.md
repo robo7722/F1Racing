@@ -324,3 +324,5 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Knick in einer Innenbande:** Sprung in `WL`/`WR` am Rand eines Sonderbereichs suchen, der Bereich braucht eine einheitliche Wand.
 - **Tafel rechts der Strecke:** U läuft gegen die Fahrtrichtung (`1 - k / n`), sonst Spiegelschrift.
 - **Bäume dicht vor einer Stützmauer:** erst mit einem waagerechten Strahl den Abstand Fahrbahn bis Mauer messen, Krone seitlich mit einer Grenze (`lim`) davor enden lassen; zwei Stämme steckten sonst in der Mauer.
+- **Baum an einer Geländekante:** auch von der tieferen Straße aus ansehen; der Stamm kam unten aus der Stützmauer. Ein Baum, der dort zu schweben scheint, gehört oft zur oberen Straße (mit einem Strahl durch den Bildpunkt prüfen).
+- **Gäste auf Booten:** `gaesteNetz` mit Deckflächen je Bootstyp (`DK` neben `LI` im Monaco-Hafen), Baustein auch für Miami, Abu Dhabi, Jeddah.

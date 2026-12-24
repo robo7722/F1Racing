@@ -52,9 +52,9 @@ Die Werte mit Autos schwanken von Lauf zu Lauf.
 - [ ] 24 bis 27 Zeichenaufrufe mehr als vorher; insgesamt bleibt Monaco mit über 1 Mio. Dreiecken eine der schwersten Strecken
 - [ ] m 2130 rechts: kleiner sandfarbener Fleck an der Bande des Notausgangs
 - [ ] Boxengebäude: Bauform nach dem gemeinsamen Generator; auf Fotos ist die Glasfront schräg und durchgehend
-- [ ] Kurve 1: die große Schirmpinie am Straßenrand (Foto) fehlt, Hügelhäuser ferner Bauart oft braun und gleichförmig
+- [~] Kurve 1: die große Schirmpinie am Straßenrand (Foto) steht seit 24.12.; offen: Hügelhäuser ferner Bauart oft braun und gleichförmig
 - [ ] Portier und Hafenkai: gepflasterte Flächen hinter der Bande wirken leer, keine Laternen, Zelte und Fahrzeuge
-- [ ] Keine Menschen auf Balkonen und Yachten, auf Fotos sind sie voll besetzt
+- [~] (Yachten seit 24.12. mit rund 3.500 Gästen, offen: Balkone) Keine Menschen auf Balkonen und Yachten, auf Fotos sind sie voll besetzt
 - [ ] m 2060 rechts: Pflasterrampe hinter dem Notausgang leicht wellig
 - [ ] m 1290: Mauer oben links glatt grau statt Bruchstein
 - [ ] m 3044: Unterseite der Brücke sehr dunkel
@@ -68,8 +68,8 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] MF3 Haarnadel, linke Innenbande: Knick und Versatz in der Schrift (spiel_07, Bildmitte links) → Ursache war ein Wandsprung von 2,3 m an den Inselenden, behoben 24.12.
 - [~] MF4 Haarnadel außen: große dunkle Werbetafel über der Bande und Gerüsttribüne im Hang fehlen (Sicht prüfen) → Tafel (30 m) und Bruchsteinmauer gebaut 24.12.; Gerüsttribüne im Hang fehlt noch
 - [x] MF5 Bäume am Felsen zu hell und gelbgrün, im Foto dunkles Grün mit Häuserreihe darüber → Gelände rechts der Anfahrt nach amtlichen Höhen (lag bis 15 m zu tief), dunkler Laubwald darauf, 24.12.
-- [ ] MF6 Tribünen am Hafen: blaue Sitze, Stahlgerüst sichtbar
-- [ ] MF7 Schirmkiefern hinter Sainte-Dévote mit dunkler flacher Krone
+- [x] MF6 (24.12. am Bild geprüft) Tribünen am Hafen: blaue Sitze, Stahlgerüst sichtbar
+- [x] MF7 Schirmkiefern hinter Sainte-Dévote mit dunkler flacher Krone
 - [x] MF8 (selbst gefunden 24.12.) rund 2.000 Büsche (Hangfuß, Hanggrün, Gärten) wurden nie gezeichnet und 87 Palmenstämme standen ohne Krone; behoben
 - [ ] MF9 Rasenkante der Gärten in 4-m-Zacken (nur aus der Luft gesehen, Sicht beim Fahren prüfen)
 
@@ -79,3 +79,5 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] Tunnelausgang rechts (m 2078 bis 2134): Zypressen und Gebüsch vor der hohen Mauer
 - [x] Hangwald am Rocher und Hanggrün dunkler, wie auf den Fotos
 - [ ] Bougainvillea an der Mauer: mit den Buschkarten nicht überzeugend, weggelassen
+- [x] `klippf` 101 Meldungen, 48 verschiedene Stellen aus Fahrersicht angesehen: sauber bis auf eine. Die Stämme der beiden Pinien von Sainte-Dévote kamen eine Ebene tiefer (m 2359, 2369) unten aus der Stützmauer; jetzt 2,7 m weiter von der Kante weg, am Bild geprüft. „Sockel zu hoch“ sind Tribünen auf Gerüst, wie in echt
+- [ ] `tex`: Rumpf und Aufbau der Yachten (Z6718), kleinere Schilder und Fensterflächen (Z8919, Z4219) sind noch per Code gezeichnet
