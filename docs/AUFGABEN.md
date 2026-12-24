@@ -27,7 +27,7 @@
 - [x] U5 alter runder Turm entfernt (im Luftbild 2025 nicht mehr da)
 - [x] U6 fünf Übergänge gebaut (m 694, 2224, 2987, 3417, 3591), am Bild geprüft, Tafeln an den Stützen entfernt
 - [x] U7 übrige Tribünen: Einzelpersonen, Sitze blau, zwei Ränge rotbraun, am Bild geprüft (Klipp-Prüfung folgt in U9)
-- [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
+- [x] U8 Umgebung: Waldrand am Kamm geschlossen, Hecken bis zum Boden, erfundene und doppelte Häuser entfernt; an 24 Fahrerblicken geprüft
 - [ ] U8a Texturen (Nutzer 23.12.2026, Regel wiederholt): `tex.js` für Ungarn, alles Gezeichnete oder Einfarbige an neuen Bauten durch eigene Texturen ersetzen; Asphaltnamen von 14 Strecken korrigiert, laden prüfen
 - [x] U8b Bremsspuren: alle 16 Anbremszonen in Ungarn angesehen, liegen auf der Ideallinie
 - [ ] U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
