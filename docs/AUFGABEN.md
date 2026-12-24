@@ -62,7 +62,7 @@
 - [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
 - [ ] K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur
 - [~] K5 (Ursache 24.12. gemeinsam behoben: Boden war in 2-m-Treppen gebaut, jetzt stetig; Strecken einzeln nachmessen) (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
-- [ ] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
+- [x] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
 ## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)
 Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet immer ein Bot (nur während eines Kritikerlaufs nicht).
