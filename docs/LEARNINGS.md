@@ -153,3 +153,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Harte Querkante an Asphaltfeldern:** Breite über 14 m auslaufen lassen (`feld`).
 - **Konflikte in sehr langen Zeilen:** `git checkout --conflict=diff3 index.html`, dann `tools/pruefen/konflikte_wort.py` (führt wortweise zusammen).
 - **Kritikerberichte:** Der Prüfer verwechselt gelegentlich Bildnamen; jede Stelle vor dem Umbau selbst im genannten Bild nachsehen.
+- **Farbige Rechtecke im Publikum (24.12.):** Jeder Platz schnitt 1/24 des Fotostreifens aus, dadurch schwebten Fahnenstücke und Arme. Jetzt `personen()` mit der Liste `LEUTE` (nur saubere Einzelfiguren) und wechselnden Hemdfarben im Shader; alle Strecken außer Spielberg.
+- **Umriss wie ein Glasring:** Glasscheiben über die ganze Form einer offenen Schale gelegt. Offene Kabinen ohne Scheiben bauen.
+- **Bauteil im Schatten aufhellen (`multiplyScalar`)** macht helle Teile grellweiß; helle Farben davon ausnehmen.
+- **Stufen an Lackbändern:** Außenkanten benachbarter Bänder als eine geglättete Linie führen, nicht je Band.
