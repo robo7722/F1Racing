@@ -37,3 +37,4 @@ Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlte
 - [ ] R2 11 C Zaundrähte rechts vom Pfosten wellig (spiel_13)
 - [ ] R2 12 C dünne weiße Stütze unter der Dachecke der Haupttribüne, Vermutung (spiel_10)
 - [x] Selbst gefunden: Schrift schien spiegelverkehrt durch die Rückseite der Boxenmauer (Baustein `rueckGrau`, gilt für alle Strecken), behoben
+- [x] Selbst gefunden: Nebengebäude am Hang hatten unter den Fenstern eine kahle weiße Wand; jetzt Betonsockel bis zum Boden, Wand gedämpft (Baustein für alle Strecken außer Spielberg). „Haus“ bei (607, 188) ist im Luftbild ein Materiallager, entfernt
