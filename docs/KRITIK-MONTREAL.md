@@ -56,4 +56,4 @@ Quelle: Tribünenseiten von gpcanada.ca (Grandstand 1, 11, 12, 24, 31, 34, 46, 4
 
 ## Selbstprüfung 24.12.
 - [x] `klippf` 65 auf 6 Meldungen gesenkt: Pfeiler und Sockel der Boxenfront sowie Bildfläche und Gehäuse des Großbildschirms lagen deckungsgleich
-- [ ] die übrigen 6 (m 126 zweimal, 188 zweimal, 4036, 4328) aus der Nähe ansehen
+- [x] die übrigen 6 (m 126 zweimal, 188 zweimal, 4036, 4328) aus Fahrersicht und Nähe angesehen: Tribünenrückseite, Baum hinter der Tribüne, Kante des Boxendachs, nichts davon beim Fahren zu sehen
