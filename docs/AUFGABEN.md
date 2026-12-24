@@ -25,14 +25,14 @@
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | Kritikerfunde behoben, vorerst fertig 24.12.; Reste in `KRITIK-SUZUKA.md` |
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
-| Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Suzuka, Baku, Interlagos behoben, Melbourne behoben; Monaco durchgefallen, Behebung läuft; Montréal, Singapur warten |
+| Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Suzuka, Baku, Interlagos behoben, Melbourne behoben; Monaco durchgefallen, inzwischen behoben; Montréal behoben; Singapur wartet |
 | erledigt | Baku BK1 bis BK12 und Interlagos IK1 bis IK12 behoben (Branch `grafik-m`), übernommen 24.12. | vorerst fertig 24.12. |
+| erledigt | Montréal MT1 bis MT12 behoben (Branch `grafik-o`), übernommen 24.12. | vorerst fertig 24.12. |
 | erledigt | Monaco MK1 bis MK12 behoben (Branch `grafik-n`), übernommen 24.12. | vorerst fertig 24.12. |
 | erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | danach Bot | Abu Dhabi | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
-| Hauptsitzung | Montréal: Mappe, REGELN, Klipp-Prüfung; Interlagos: vier `klippf`-Stellen; danach Kritiker (erst wenn der Bot fertig ist) | läuft |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
@@ -90,7 +90,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Shanghai: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SHANGHAI.md`
 - [x] Suzuka: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SUZUKA.md`
 - [x] Melbourne, Interlagos: vorerst fertig (Stand Spielberg, 24.12.); Reste in den `KRITIK-…`-Dateien
-- [ ] Montréal (Kritiker 24.12. durchgefallen, MT1 bis MT12 in Arbeit beim Bot, Branch `grafik-o`)
+- [x] Montréal: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONTREAL.md`
 - [x] Baku: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-BAKU.md`
 - [ ] NACHT-Licht (Nutzer 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“): Flutlicht nimmt mit Abstand und Höhe zur Strecke ab, gemeinsamer Baustein; auf jeder Nachtstrecke am Bild prüfen
   - [ ] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [ ], Las Vegas [ ], Bahrain [ ], Jeddah [ ], Katar [ ], Abu Dhabi (Dämmerung) [ ]

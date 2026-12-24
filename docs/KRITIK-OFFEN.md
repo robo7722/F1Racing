@@ -331,6 +331,6 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 ## Stand 24.12.: gültige Fundlisten je Strecke
 - [x] Melbourne, Interlagos, Baku: Kritikerrunde 1 behoben, vorerst fertig; Reste in `KRITIK-MELBOURNE.md`, `KRITIK-INTERLAGOS.md`, `KRITIK-BAKU.md` (ersetzt die Einträge der Etappe 2 oben)
 - [x] Monaco: MK1 bis MK12 behoben (24.12.), Reste in `KRITIK-MONACO.md`
-- [ ] Montréal: MT1 bis MT12 in `KRITIK-MONTREAL.md`, in Arbeit (Branch `grafik-o`)
+- [x] Montréal: MT1 bis MT12 in `KRITIK-MONTREAL.md`, behoben 24.12.
 - [ ] Singapur: umgebaut, Licht wird angepasst, Kritiker steht aus
 - [x] Spa: schwarzgrüner Hügel vor der Tribüne m 446 (eingebackener Schatten der Böschungen), behoben und am Bild geprüft

@@ -4,7 +4,7 @@
 Zeichen: ✅ fertig und angesehen · 🔶 gebaut, Prüfung fehlt · 🔧 in Arbeit · ⬜ offen
 Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts auf `main`.
 
-**Stand 24.12.2026:** vorerst fertig sind Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Melbourne, Interlagos, Baku, Monaco (13 von 25). Montréal in Behebung (MT1 bis MT12), und Singapur warten auf den Kritiker. Bei Widerspruch gilt `AUFGABEN.md`, nicht die Tabellen unten.
+**Stand 24.12.2026:** vorerst fertig sind Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Melbourne, Interlagos, Baku, Monaco, Montréal (14 von 25). Singapur wartet auf den Kritiker. Bei Widerspruch gilt `AUFGABEN.md`, nicht die Tabellen unten.
 
 ## ALTE TAFEL bis zur Testversion 3.10 (nicht mehr führend; aktuell ist `AUFGABEN.md`) – 23.12.2026, 10:00
 **Welche Datei wofür:** KRITIK-OFFEN.md = Abhakliste aller Funde je Strecke · OFFENE-PUNKTE.md = Wünsche des Nutzers A bis D · ARBEITSSTAND.md = Technik und Verlauf. Neue Punkte sofort dort eintragen, nie nur im Chat.
@@ -55,7 +55,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
 | Silverstone | ✅ | ✅ | ✅ | ✅ | ✅ | R1 behoben, vorerst fertig 24.12. | Nutzer im Spiel |
 | Shanghai | ✅ 24.12. | ✅ | – | ✅ wz_chn | ✅ Runde 1, alle Funde behoben | vorerst fertig 24.12. | Bot, Branch `grafik-d` |
-| Montréal | ✅ 24.12. | ✅ | – | ✅ wz_mtl | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-e` |
+| Montréal | ✅ 24.12. | ✅ | – | ✅ wz_mtl | ✅ Funde behoben | ⬜ | vorerst fertig |
 | Suzuka | ✅ 24.12. | ✅ | ✅ | ✅ wz_suz | ✅ vorerst fertig 24.12. | ⬜ | Bot, Branch `grafik-f` |
 | Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔶 | ⬜ | Bot C |
 | Interlagos | ✅ | 🔶 geholt | 🔶 | ✅ wz_bra | 🔶 | ⬜ | Bot C |
