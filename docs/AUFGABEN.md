@@ -25,8 +25,9 @@
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | Kritikerfunde behoben, vorerst fertig 24.12.; Reste in `KRITIK-SUZUKA.md` |
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
-| Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Behebung läuft; Monaco, Montréal, Singapur warten |
-| Bot (Branch `grafik-m`) | Baku BK1 bis BK12, danach Interlagos IK1 bis IK12 beheben | läuft |
+| Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Suzuka, Baku, Interlagos behoben, Melbourne nur noch M1; Monaco durchgefallen, Behebung läuft; Montréal, Singapur warten |
+| erledigt | Baku BK1 bis BK12 und Interlagos IK1 bis IK12 behoben (Branch `grafik-m`), übernommen 24.12. | letzter Ladetest nach der Übernahme, dann vorerst fertig |
+| Bot (Branch `grafik-n`) | Monaco MK1 bis MK12 beheben (Kritiker Runde 1 durchgefallen) | läuft |
 | Hauptsitzung | Melbourne M1 (Laub, nach der Bot-Übernahme), Rest gebaut | läuft |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | danach Bot | Abu Dhabi | wartet |

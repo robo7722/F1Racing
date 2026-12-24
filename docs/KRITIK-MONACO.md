@@ -87,3 +87,18 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] m 1290, 2130, 3044, 2060 aus Fahrersicht angesehen: kein Sandfleck, Brückenunterseite hell genug, Mauer links mit Struktur
 - Gezackte Pflasterkante in der Boxengasse bleibt: nur bei einer Kamera in der Boxengasse zu sehen, dort fährt im Spiel niemand
 - [x] `klippd` 91 Meldungen: Bäume am Boxendach, Hafentribünen auf Gerüsten, Boxenaufbauten; zehn Stellen aus Fahrersicht angesehen, nichts sichtbar. Bereit für den Kritiker
+
+## Kritiker Runde 1 (24.12.): durchgefallen
+- [ ] MK1 A Tunnel (spiel_09): orange Querlatten links gibt es im Foto nicht (helle Rundsäulen, niedrige Mauer, Geländer); rechts kleinteilige spiegelnde Kacheln statt Großplatten; dichte Reihe eckiger Strahler an der Wandoberkante statt runder Deckenlampen; Decke fleckiger Beton
+- [ ] MK2 A La Rascasse (spiel_15, 1000–1280/250–300): helle ansteigende Fläche läuft vor die Hauswand bis an die untere Fensterreihe
+- [ ] MK3 A Berg als glatter Kugelhügel (spiel_10, 11, 16), darauf fensterlose Klötze; Foto: lange unregelmäßige Bergkette mit Fels und Wald, Häuser mit Fenstern
+- [ ] MK4 A Schirmkiefern (spiel_12, 02): kantiger Stamm mit Absatz, brettartige Äste, Krone wie ein Deckel, alle gleich
+- [ ] MK5 A Hang an der Haarnadel (spiel_07, 750–1060/100–275): schwarzgrüne glatte Fläche mit gerader Kante; Foto: dichtes geschichtetes Grün, Treppen, Mauern
+- [ ] MK6 A Schikane (spiel_11): Auslauf leer und strukturlos, Busch direkt auf dem Belag (1160–1280/283–325), Randstein endet in roter Spitze
+- [ ] MK7 B Ste Dévote (spiel_02): hohes Wohnhaus mit vollen Balkonen, Pfeilergang, Balustrade fehlt; Balkone leer
+- [ ] MK8 B Start (spiel_01): schwarzes Gerät hängt in der Baumkrone (1018/55), graue Pfeilerstücke mit Zackenkante neben dem Kommandostand
+- [ ] MK9 B Hôtel de Paris (spiel_04): dunkelgraue eckige Fläche hinter den Palmen (638–667/224–248), Laubklumpen; links leeres dunkelgrünes Feld mit Steinbalken quer hindurch
+- [ ] MK10 B Portier (spiel_08): Mauer rechts eintönig mit wiederkehrenden Steinen und Helligkeitsnaht bei x 945; links Palmen auf nackter grauer Ebene
+- [ ] MK11 B Casino-Ausgang (spiel_05): Gesims endet als Spitze im Leeren (965–985/88–110), rote Markisen vor türkisen verdecken ein Schild
+- [ ] MK12 B Rascasse-Anfahrt (spiel_15, 935–985/100–145): dunkle Blattfetzen neben der Dachecke
+- [ ] Mappe: Fotos zu Beau Rivage, Hôtel de Paris, Casino, Mirabeau, Portier und Schikane fehlen
