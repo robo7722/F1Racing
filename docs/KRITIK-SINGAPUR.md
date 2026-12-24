@@ -33,6 +33,7 @@ Riesenrad 50 Grad (m 4419), Esplanade 36 und 26 Grad, Gerichtshof 26 Grad, Marin
 - Spielberg unverändert (Eckpunktsumme gleich), Monaco beim vorletzten Stand ebenfalls
 
 ## Offen
+- [ ] Nutzer 24.12.: insgesamt noch zu hell (National Gallery m 2480, Publikum m 3380, Kurve 17). Licht umgebaut (`nachtLicht()`), Lampen mit Linsen, Marina-Strahlen, Riesenrad, Leuchtballons gebaut; Messung mit `nachthell.py` und neue Mappe stehen aus
 - [ ] Kritiker und Probefahrt des Nutzers (Fahrgefühl mit den neuen Wänden)
 - [ ] Lackfeld Kurve 1: am Beginn des rechten Randsteins (m 332) ein kleiner grauer Zwickel zwischen Blau und Randstein, aus dem Cockpit kaum zu sehen
 - [ ] Ende der blauen Lackfläche vor Kurve 17 (m 4562) als gerade Schrägkante; in meinen Fotos ist die Stelle nicht zu erkennen

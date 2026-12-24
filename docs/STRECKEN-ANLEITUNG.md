@@ -755,6 +755,9 @@ Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild
 6. Schatten: keine Treppen oder Klötze auf der Fahrbahn.
 7. Zuschauer: Größe zu Sitzen und Geländern, untere Reihen besetzt.
 8. Klipp-Prüfung und Ladefehler: null offene sichtbare Funde.
+9. Weißabgleich mit `weiss.js`/`weiss.py`: Farbstich der Fahrbahn und der hellen Stellen, R−G und B−G höchstens rund ±4.
+10. Nachtstrecken: `nachthell.py`, nichts außer Lichtquellen heller als die Fahrbahn; Lampen nah und fern ansehen.
+11. Bewegtes (Räder, Strahlen, Fahnen, Boote): zwei Bilder zu verschiedenen Zeiten vergleichen.
 
 ### Bausteine aus Spielberg für alle Strecken (23.12.2026)
 - Bäume: Fototafeln `textures/wz_wald_*` (`tools/baum/waldbild.py`), gelten bis 9 m vor der Kamera; ferner Bergwald über `FERN_WALD`.

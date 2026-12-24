@@ -46,3 +46,6 @@ Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]`
 36. – Repository ist öffentlich: keine persönlichen Angaben, keine Schlüssel.
 37. – Keine kantigen Kurven: Ränder, Randsteine, Lackflächen, Bodenschrift und Asphaltkanten verlaufen glatt (Nutzer 24.12.2026); mit `ecken.js` messen und vergrößert ansehen.
 38. – Keine Dreiecke im Gelände sehen: keine Facetten, keine durchstechenden Bodendreiecke, keine zackigen Übergänge (Nutzer 24.12.2026).
+39. – Nachtstrecken: Was keine Lichtquelle ist, ist nie heller als die Fahrbahn (Nutzer 24.12.2026); mit `nachthell.py` messen.
+40. – Weißabgleich: Fahrbahn, weiße Linien, Beton und Lampen ohne Farbstich (Nutzer 24.12.2026); mit `weiss.js` und `weiss.py` messen, mit Foto derselben Tageszeit vergleichen.
+41. – Bewegte Umgebung, wo es sie in echt gibt; Lampen als Körper mit Linsen statt flacher Tafeln (Nutzer 24.12.2026).
