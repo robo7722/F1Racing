@@ -336,3 +336,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Baum an einer Geländekante:** auch von der tieferen Straße aus ansehen; der Stamm kam unten aus der Stützmauer. Ein Baum, der dort zu schweben scheint, gehört oft zur oberen Straße (mit einem Strahl durch den Bildpunkt prüfen).
 - **Gäste auf Booten:** `gaesteNetz` mit Deckflächen je Bootstyp (`DK` neben `LI` im Monaco-Hafen), Baustein auch für Miami, Abu Dhabi, Jeddah.
 - **Gebäude über einem Tunnel (24.12.):** `klippf` meldet nicht, wenn Hausteile durch Tunneldecke oder Wand kommen. Alle 40 m durch den Tunnel sehen; Sockelwände in 0,5-m-Stücken gegen `trackFree` prüfen, nie nur in der Wandmitte.
+
+### Suzuka, Mappe erneuert (24.12.)
+- **Unterer Rang fehlt unter einem Oberrang:** Die Karte lässt verdeckte Stücke weg. Umriss des Eintrags in Streckenmetern ausgeben und das Stück in `TAB` ergänzen (Muster Eintrag 20).
+- **Kiesflecken auf dem Randsteinanfang:** Saum `ks` richtet sich nach `K[i]`, der Randstein beginnt aber etwas früher. `nahK` hält jetzt Abstand (alle Strecken außer Spielberg).
+- **Ferner Wald wie eine dunkle Mauer:** `fernBaeume` hatte überall die gleiche Kronenhöhe; jetzt wechselnd (außer Spielberg), Farbe je Strecke am Bild prüfen.
