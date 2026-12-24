@@ -90,6 +90,14 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Melbourne, Interlagos: vorerst fertig (Stand Spielberg, 24.12.); Reste in den `KRITIK-…`-Dateien
 - [ ] Montréal (umgebaut, Kritiker wartet)
 - [x] Baku: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-BAKU.md`
+- [ ] NACHT-Licht (Nutzer 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“): Flutlicht nimmt mit Abstand und Höhe zur Strecke ab, gemeinsamer Baustein; auf jeder Nachtstrecke am Bild prüfen
+- [ ] BEWEGT (Nutzer 24.12.2026: „z. B. bei der Marina Lichtscheinwerfer animiert, Riesenrad soll sich drehen usw., und das bei jeder Strecke wo es Sinn macht“): bewegte Umgebung, nur was es dort wirklich gibt, ein gemeinsamer Baustein, fast ohne Kosten. Liste je Strecke:
+  - [ ] (Nutzer 24.12.2026: „auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“) alle 25 Strecken einzeln durchgehen und hier abhaken, fertige zuerst
+  - [ ] Singapur: Lichtstrahlen am Marina Bay Sands (Lichtschau), Riesenrad Singapore Flyer dreht
+  - [ ] Suzuka: Riesenrad dreht · Las Vegas: High Roller dreht, Lichtstrahl der Luxor-Pyramide, Bellagio-Brunnen (Sphere bleibt unverändert)
+  - [ ] Baku: Flame Towers (Flammenbild wechselt), Riesenrad · Bahrain, Jeddah, Katar, Abu Dhabi: Scheinwerfer und Fontäne prüfen
+  - [ ] Montréal: Riesenrad La Ronde bzw. Alter Hafen, Boote · Monaco, Miami, Melbourne: Boote · übrige: Fahnen, Hubschrauber; vorher prüfen, was es schon gibt
+- [ ] SG-Licht (Nutzer 24.12.2026: „Singapur sieht noch zu hell aus, die Beleuchtung passt noch nicht ganz“): Helligkeit von Publikum, Fassaden, Asphalt, Bäumen an Nachtfotos messen und anpassen, erst danach Kritiker Nutzer markiert 24.12.: National Gallery m 2480, Publikum m 3380 und Kurve 17 zu hell; Soll laut Fotos: Publikum 26 bis 77, Bahn 120 bis 180, Fassaden dunkler als die Bahn
 - [ ] Monaco (Kritikerfunde in Arbeit), Singapur (umgebaut, Kritiker wartet)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid

@@ -76,3 +76,9 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 
 - 24.12.2026, Nutzer zum Senna-S in Interlagos (Bild mit roter Markierung): „Ist die Stelle bereits final?“, „Das ist mega verbuggt bei dir, so kantig“, „Halte Ausschau nach solchen kantigen / eckigen Kurven, auch bei anderen Strecken“. Regel in CLAUDE.md, Punkte K1 bis K4 in AUFGABEN.md.
 - 24.12.2026: „ich will keine Dreiecke beim Terraforming sehen“ → Regel in CLAUDE.md, K5 in AUFGABEN.md.
+
+- 24.12.2026: „Singapur sieht noch zu hell aus, die Beleuchtung passt noch nicht ganz.“ (Punkt SG-Licht in AUFGABEN)
+- 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“ (Regel in CLAUDE.md, Punkt NACHT-Licht)
+- 24.12.2026: Lichtscheinwerfer an der Marina animiert, Riesenrad soll sich drehen, „und das bei jeder Strecke wo es Sinn macht“ (Punkt BEWEGT in AUFGABEN)
+- 24.12.2026: „Sieht das nicht unnatürlich hell aus?“ (Bild Singapur, eingekreist: National Gallery, Publikum an Esplanade und Kurve 17).
+- 24.12.2026: „Und auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“.
