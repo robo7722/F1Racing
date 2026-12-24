@@ -67,15 +67,21 @@ Rund ein Viertel mehr Dreiecke als vorher (ohne Autos); gemessen vor dem Entfern
 - [x] `klippf`-Stellen m 274, 290, 514, 2464, 3212, 4080, 4248 aus Fahrersicht angesehen: nichts flimmert oder schwebt.
 
 ## Kritiker Runde 1 (24.12.): durchgefallen (5 A, 5 B, 2 C; Pixel im jeweiligen `spiel_`-Bild)
-- [ ] IK1 A Braune faltige Mulde mit kantigen Dreiecken vor dem Wandbild (spiel_10 780–1230/262–300, 1200–1270/245–265; spiel_08 820–930/270–295); Hügelrand verdeckt die Gesichter unten; Foto: flache Wiese, Wand bis zum Fuß frei
-- [ ] IK2 A Bäume mit langen geraden Blattstreifen (spiel_18 85–310/50–205; spiel_06 185–215/5–50): Bildtafeln von der Kante
-- [ ] IK3 A Ferner Horizont braun, kahl, treppenförmig (spiel_13 165–760/218–235; spiel_16 920–1170/236–250; spiel_11 560–1280/258–275); Foto Hochhäuser und dunkelgrüner Wald
-- [ ] IK4 A Häuser über dem Senna-S wie Baukasten auf kahler Kante (spiel_04 400–960/190–245; spiel_03 870–1280/190–225); Foto dicht gestaffelt, rote Ziegeldächer, Mauern, Palmen
-- [ ] IK5 A Bäume: überall runde Kugelkrone in Reihe (spiel_07, 08, 16); Foto hohe, unregelmäßige, lichte Kronen, Schirme, Palmen, geschlossener Bestand
-- [ ] IK6 B Wandbild: Köpfe wiederholen sich, zu klein, zu blass; Foto sieben verschiedene wandhohe Gesichter in kräftigen Farbflächen
-- [ ] IK7 B Zweig durch die Leitplanke (spiel_06 310–330/300–335)
-- [ ] IK8 B Farbflächen im Auslauf blass, schnurgerade, ohne Reifenspuren (spiel_07 915–1280/285–327; spiel_12 590–1280/280–430)
-- [ ] IK9 B Wiesenhänge kahl und gleichmäßig (spiel_07, spiel_05); Luftbild fleckig mit trockenen und rotbraunen Stellen
-- [ ] IK10 B Boxen innen wie unscharfes Graufoto, Nummern gepixelt (spiel_02 0–420/180–340; spiel_03)
-- [ ] IK11 C Punktraster in der Baumkrone (spiel_11 118–200/185–245)
-- [ ] IK12 C Wasserturm zu flach und blass (spiel_14 750–782/220–258); Foto tiefer blauer Trichter, Antenne
+- [x] IK1 A Braune faltige Mulde mit kantigen Dreiecken vor dem Wandbild (spiel_10 780–1230/262–300, 1200–1270/245–265; spiel_08 820–930/270–295); Hügelrand verdeckt die Gesichter unten; Foto: flache Wiese, Wand bis zum Fuß frei → **behoben: Ursache war die Ersatzbreite ohne Bande (38 m als ebene Fläche, 9 m über dem Höhenmodell); das Innenfeld m 1850 bis 2470 folgt jetzt dem Höhenmodell (`braInnen`), Faltkante und Dreiecke weg. Von m 1950 aus bleibt der Fuß der Wand teilweise verdeckt: die Wiese steigt laut amtlichem Höhenmodell wirklich 12 m an, das Foto ist von oben aufgenommen**
+- [x] IK2 A Bäume mit langen geraden Blattstreifen (spiel_18 85–310/50–205; spiel_06 185–215/5–50): Bildtafeln von der Kante → **behoben, gemeinsam außer Spielberg: Zweigkarten von der Kante werden ausgeblendet**
+- [x] IK3 A Ferner Horizont braun, kahl, treppenförmig (spiel_13 165–760/218–235; spiel_16 920–1170/236–250; spiel_11 560–1280/258–275); Foto Hochhäuser und dunkelgrüner Wald → **behoben: ferne Hügel grün bewachsen, Baumreihen laufen an den Enden aus**
+- [x] IK4 A Häuser über dem Senna-S wie Baukasten auf kahler Kante (spiel_04 400–960/190–245; spiel_03 870–1280/190–225); Foto dicht gestaffelt, rote Ziegeldächer, Mauern, Palmen → **behoben: Klötze kamen aus der Stiltabelle `ST`; jetzt Putzfarben, kleine Häuser mit Ziegeldach, Grundstücksmauern, Bäume und Palmen**
+- [x] IK5 A Bäume: überall runde Kugelkrone in Reihe (spiel_07, 08, 16); Foto hohe, unregelmäßige, lichte Kronen, Schirme, Palmen, geschlossener Bestand → **behoben: eigene Kronenformen mit gestreuter Breite und Höhe, Unterholz; Laubart nach früherem Nutzerwunsch beibehalten**
+- [x] IK6 B Wandbild: Köpfe wiederholen sich, zu klein, zu blass; Foto sieben verschiedene wandhohe Gesichter in kräftigen Farbflächen → **behoben: neues Wandbild mit sechs verschiedenen, wandhohen Gesichtern**
+- [x] IK7 B Zweig durch die Leitplanke (spiel_06 310–330/300–335) → **behoben, gemeinsam außer Spielberg: Abstand der Büsche nach ihrer Größe**
+- [x] IK8 B Farbflächen im Auslauf blass, schnurgerade, ohne Reifenspuren (spiel_07 915–1280/285–327; spiel_12 590–1280/280–430) → **behoben: kräftigeres Grün und Blau mit Reifenspuren**
+- [x] IK9 B Wiesenhänge kahl und gleichmäßig (spiel_07, spiel_05); Luftbild fleckig mit trockenen und rotbraunen Stellen → **behoben: Wiese fleckig mit trockenen Stellen, Rotbraun nur schwach**
+- [x] IK10 B Boxen innen wie unscharfes Graufoto, Nummern gepixelt (spiel_02 0–420/180–340; spiel_03) → **behoben: Raumtiefe in den Garagen, Mechaniker davor, scharfe Nummern; dabei weiße Punktlinie an den Dachbögen beseitigt**
+- [x] IK11 C Punktraster in der Baumkrone (spiel_11 118–200/185–245) → **behoben, gemeinsam außer Spielberg: weiches Ausblenden statt Punktraster**
+- [x] IK12 C Wasserturm zu flach und blass (spiel_14 750–782/220–258); Foto tiefer blauer Trichter, Antenne → **behoben: blauer Trichter mit Kabine und Antenne**
+
+### Prüfungen nach der Behebung (24.12.)
+- [x] `klippf` 20 Meldungen (vorher 21; 13 Stoßkanten, vier Büsche an oder hinter Tribünen, drei Tribünensockel); neue Stellen m 80, 328, 366, 4062, 4182 aus Fahrersicht angesehen, nichts zu sehen. 48 Meldungen der neuen Boxennummern (1,2 cm Abstand) behoben. `klippd` 61, davon 48 dieselben Nummern, danach nicht neu gelaufen
+- [x] `splitter` 0; `ecken` 88 Meldungen, Lackflächen in der Form unverändert; 16 Fahrerblicke rundum glatt
+- [x] `FEHLER_SEITE []`, `page_errors []`
+- Kosten vorher → nachher: mit 22 Autos 319 → 355 Zeichenaufrufe, 934.000 → 1.063.000 Dreiecke im Mittel; ohne Autos 258 → 282, 674.000 → 726.000, Höchstwert 953.000 → 1.005.000

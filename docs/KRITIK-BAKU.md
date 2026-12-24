@@ -41,15 +41,20 @@ Philharmonie 53 Grad (m 3562), Four Seasons 45 Grad (m 4082), Ismailiyya 34 Grad
 - [ ] Zwei Häuser aus der Karte fehlen, weil sie in die Wandlinie ragen
 
 ## Kritiker Runde 1 (24.12.): durchgefallen (5 A, 5 B, 2 C; Pixel im jeweiligen `spiel_`-Bild)
-- [ ] BK1 A Doppeltor m 2800 (spiel_13 485/268 und 555/268; spiel_12 895/205): Tore schwarze Löcher, Foto zeigt Grün und Menschen dahinter; Türme zu kurz und eckig, im Foto mächtige Rundtürme mit Fensteröffnung weit über der Mauer; Pechnasen zu schwach
-- [ ] BK2 A Altstadtmauer m 2652 (spiel_11, x 0–580): gleichförmige ockerfarbene Tapete; Foto einzelne Quader, Verwitterung, Flickstellen, Schießscharten unter den Zinnen, breite Rundbogenzinnen dicht an dicht, Turm springt vor
-- [ ] BK3 A Häuserzeilen (spiel_05, 06, 07, 09, 10, 15, 17, 18): überall derselbe Baukasten, „LIBRAIRIE“ viermal; Foto gegliederte Sandsteinfassaden, Quaderung, Säulen, Loggien, Gesimse, Balkone, warme Farbe
-- [ ] BK4 A Philharmonie m 3620 (spiel_14): Turm zu niedrig, Rund als Vieleck, Dachrand Wulst statt Gesims, Wände ohne waagerechte Fugen, Erker dunkel mit rundem Abschluss
-- [ ] BK5 A Kurve 1 von der Tribüne (spiel_04 1000–1280/230–350, 450/281, 80–170/235; spiel_12 800/293): dunkelbraunes Band vor den Glasbauten, leere graue Fläche, braune Linsenflecken in der Wiese
-- [ ] BK6 B Hotel (spiel_01, 03, 04): Foto zwei runde Glasecken mit Balkonringen, glatte Mittelfläche, heller auskragender Dachring
-- [ ] BK7 B Glastürme (spiel_02, 03): grobes Kachelraster, keine Spiegelung
-- [ ] BK8 B Boxengasse (spiel_02): menschenleer, Lackband, Reifen, Gerät fehlen; Kommandostand grellrote glatte Kästen
-- [ ] BK9 B Bodenschrift Kurve 12 (spiel_13 605/317) winzig, Belag fleckig, Randstein am Ende des Auslaufs fehlt
-- [ ] BK10 B Rasenkeil zwischen Tribüne und Zaun (spiel_12), Zypressen fehlen
-- [ ] BK11 C Lackfelder beginnen mit ausgeschnittener Spitze (spiel_07, 08, 15)
-- [ ] BK12 C Puppentheater (spiel_16) zu wenig gegliedert, zweite Kuppel, Brüstung
+- [x] BK1 A Doppeltor m 2800 (spiel_13 485/268 und 555/268; spiel_12 895/205): Tore schwarze Löcher, Foto zeigt Grün und Menschen dahinter; Türme zu kurz und eckig, im Foto mächtige Rundtürme mit Fensteröffnung weit über der Mauer; Pechnasen zu schwach
+- [x] BK2 A Altstadtmauer m 2652 (spiel_11, x 0–580): gleichförmige ockerfarbene Tapete; Foto einzelne Quader, Verwitterung, Flickstellen, Schießscharten unter den Zinnen, breite Rundbogenzinnen dicht an dicht, Turm springt vor
+- [x] BK3 A Häuserzeilen (spiel_05, 06, 07, 09, 10, 15, 17, 18): überall derselbe Baukasten, „LIBRAIRIE“ viermal; Foto gegliederte Sandsteinfassaden, Quaderung, Säulen, Loggien, Gesimse, Balkone, warme Farbe
+- [x] BK4 A Philharmonie m 3620 (spiel_14): Turm zu niedrig, Rund als Vieleck, Dachrand Wulst statt Gesims, Wände ohne waagerechte Fugen, Erker dunkel mit rundem Abschluss
+- [x] BK5 A Kurve 1 von der Tribüne (spiel_04 1000–1280/230–350, 450/281, 80–170/235; spiel_12 800/293): dunkelbraunes Band vor den Glasbauten, leere graue Fläche, braune Linsenflecken in der Wiese
+- [x] BK6 B Hotel (spiel_01, 03, 04): Foto zwei runde Glasecken mit Balkonringen, glatte Mittelfläche, heller auskragender Dachring
+- [x] BK7 B Glastürme (spiel_02, 03): grobes Kachelraster, keine Spiegelung
+- [x] BK8 B Boxengasse (spiel_02): menschenleer, Lackband, Reifen, Gerät fehlen; Kommandostand grellrote glatte Kästen
+- [x] BK9 B Bodenschrift Kurve 12 (spiel_13 605/317) winzig, Belag fleckig, Randstein am Ende des Auslaufs fehlt
+- [x] BK10 B Rasenkeil zwischen Tribüne und Zaun (spiel_12), Zypressen fehlen
+- [x] BK11 C Lackfelder beginnen mit ausgeschnittener Spitze (spiel_07, 08, 15)
+- [x] BK12 C Puppentheater (spiel_16) zu wenig gegliedert, zweite Kuppel, Brüstung
+
+**Behoben 24.12. (Branch `grafik-m`), alle 18 Kamerablicke danach neu aufgenommen und neben dem Foto angesehen.**
+- Reste: zweiter kleiner Glockenturm der Philharmonie fehlt; Puppentheater von der Tribüne davor teils verdeckt (wie in echt); hinter den Torbögen des Doppeltors stehen keine Menschen.
+- `klippf` 14 Meldungen „steckt in“ und zwei „flimmern“ an den Boxen (vorher 21), `klippd` 3; aus der Boxengasse bei m 5895 und m 80 nah angesehen, nichts flimmert sichtbar. `splitter` 0, `ecken` 14 Meldungen (Fahrbahnlinie und Wiese), Stelle m 202 angesehen, glatt. `FEHLER_SEITE []`, `page_errors []`.
+- Kosten im Mittel über 12 Blicke, vorher → nachher: mit Autos 294 → 294 Aufrufe, 1.095.000 → 1.035.000 Dreiecke; ohne Autos 229 → 230 Aufrufe, 827.000 → 768.000 Dreiecke, höchstens 1.221.000 → 1.120.000.
