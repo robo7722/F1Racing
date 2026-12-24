@@ -60,7 +60,7 @@
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
 - [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
-- [ ] K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur. Erledigt 24.12.: Interlagos, Ungarn, Barcelona
+- [ ] K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur. Erledigt 24.12.: Interlagos, Ungarn, Barcelona, Spa, Zandvoort (24 Fahrerblicke angesehen, glatt); Monaco-Haarnadel behoben, Rest von Monaco offen
 - [~] K5 (Ursache 24.12. gemeinsam behoben: Boden war in 2-m-Treppen gebaut, jetzt stetig; Strecken einzeln nachmessen) (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
 - [x] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
