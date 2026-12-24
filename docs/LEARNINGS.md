@@ -68,6 +68,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Tribünen im Gegenlicht schwarz:** gemeinsamer Werkstoff `standSolidM` war Lambert ohne Umgebungslicht, seit 24.12. `lam` mit `envMapIntensity` .6, gilt für alle Strecken. Prüfblicke immer in beide Fahrtrichtungen zur Sonne aufnehmen.
 - **Gebäude fehlt still:** `window.__wzWeg` nach jedem Bau abfragen. **Farbstich:** zuerst im `look` der Strecke suchen. **„steckt in“** ist bei offenen Netzen oft falsch, Abstand zu senkrechten Wänden messen.
 - **Relief aus `dFdx`** nur mit stetigen Höhen, sonst Kacheln. **`new THREE.Mesh(null)`** bricht das Laden ab, `undefined` nehmen. **Fahnen im Publikum** werden mitgefärbt, eigene Farbe setzen.
+- **Saum oder Aufkleber am Boden unsichtbar (24.12.):** `polygonOffsetFactor` vergleichen; liegt der Belag bei −3, verliert ein Saum mit −2 still. Probe: Werkstoff magenta färben.
+- **Tribünenlücken und Sockel (24.12.):** Lücken unter 9 m schließt jetzt `standSchief` mit einer Erdböschung (alle Strecken außer Spielberg). Gebäude an fallendem Boden bis unter das Gelände ziehen, sonst schwarzer Spalt.
+- **Gras nur an Grenzen zu Wiese oder Mauer,** zwischen zwei Asphaltsorten nur grauer Staub.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

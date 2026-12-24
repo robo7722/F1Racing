@@ -4,12 +4,12 @@
 Grundlage: 23 Spielbilder aus Fahrkameras, Fotos nach dem Umbau 2025 (Boxen, Haupttribüne), ältere Fotos 2015 bis 2022.
 
 ### A
-- [ ] A1 Haupttribüne: breite Betonscheiben stehen vor dem Oberrang; auf dem Foto stehen sie hinter den oberen Sitzen unter dem Glasband, nur am Ende sind sie frei zu sehen
-- [ ] A2 Hangtribünen (m 1922, 1996, 3300, Start) mit hohen weißen Stirnwänden wie Keile auf der Wiese; in echt liegen die Sitzreihen flach im Hang
-- [ ] A3 fast schwarzer Streifen unter der Haupttribüne von hinten (Blick von m 600)
-- [ ] A4 Kugelbäume einzeln auf glattem Hang; Fotos zeigen Gehölze, Buschwerk und Terrassen
-- [ ] A5 Auslauf: Asphaltkeile und Grasgrenzen messerscharf, ohne Saum, Staub oder Büschel (m 2490, 1700, 3300)
-- [ ] A6 Hocker am Kommandostand schweben
+- [x] (behoben 24.12., am Bild geprüft) A1 Haupttribüne: breite Betonscheiben stehen vor dem Oberrang; auf dem Foto stehen sie hinter den oberen Sitzen unter dem Glasband, nur am Ende sind sie frei zu sehen
+- [x] (behoben 24.12., am Bild geprüft) A2 Hangtribünen (m 1922, 1996, 3300, Start) mit hohen weißen Stirnwänden wie Keile auf der Wiese; in echt liegen die Sitzreihen flach im Hang
+- [x] (behoben 24.12., am Bild geprüft) A3 fast schwarzer Streifen unter der Haupttribüne von hinten (Blick von m 600)
+- [x] (behoben 24.12., am Bild geprüft) A4 Kugelbäume einzeln auf glattem Hang; Fotos zeigen Gehölze, Buschwerk und Terrassen
+- [x] (behoben 24.12., am Bild geprüft) A5 Auslauf: Asphaltkeile und Grasgrenzen messerscharf, ohne Saum, Staub oder Büschel (m 2490, 1700, 3300)
+- [x] (behoben 24.12., am Bild geprüft) A6 Hocker am Kommandostand schweben
 
 ### B
 - [ ] B7 Boxengasse ohne Materialwechsel: Foto zeigt dunkle Fahrspur und helle Betonplatten mit Fugen
