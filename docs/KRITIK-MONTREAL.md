@@ -1,0 +1,43 @@
+# Montréal: Punktliste und Funde (Stand 24.12.2026)
+
+Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
+
+Fotos und Luftbild nur zum Vergleich benutzt, nicht im Repository. Lage der Strecke, Absperrungen, Gebäude und Gewässer aus OpenStreetMap.
+
+## Wichtigste Änderung: Streckenverlauf
+Die alte Linie lag bis 40 m neben der echten Fahrbahn, die Boxen standen auf der falschen Seite. Beides ist neu nach OpenStreetMap: Länge 4.329,9 m (vorher 4.352 m, echt 4.361 m), Boxen links. Alte Bestzeiten und Geister sind damit nicht mehr vergleichbar; gefahren wurde die neue Linie noch nicht.
+
+## Sichtmessung (`sicht.js`, größter Sehwinkel beim Fahren)
+Zelt 76° (Dach, ab 49 m), Boxen 59° (ab 24 m), Tribünen nah, Pavillon Kanada 40° hoch (ab 82 m), Pavillon Tunesien 32° (ab 39 m), Casino 28° (ab 151 m), Turm m 3042 23° (ab 38 m), Jacques-Cartier-Brücke 18° (ab 1,2 km), Biosphère 13° (ab 336 m), Habitat 67 6° (ab 1,2 km), Hafen 5° (ab 1,4 km), Hochhäuser der Innenstadt als Reihe über dem Wasser. Biosphère, Habitat 67 und Hafen blieben deshalb unverändert.
+
+## Punktliste
+- [x] Boden: Wiese, Asphaltausläufe und fünf Notausgänge nach Luftbild (`MTL_RAND`, `MTL_FREI`), Draufsicht daneben gelegt; ein Belag je Auslauf
+- [x] Randsteine rot-weiß nach Luftbild
+- [x] Absperrungen: Mauer und Zaun an der Lage aus der Karte, 0 Stufen; rot-weiße Kunststoffblöcke vor den Notausgängen
+- [x] Mauer der Champions mit Schrift „BIENVENUE AU QUÉBEC“; der Text ist belegt, Farbe und heutiger Zustand nicht
+- [x] Boxengebäude von 2019: Holzdach auf schrägen Stützen, Glasbrüstung, Teamschilder je Team zusammen
+- [x] Zelt am Ende der Boxen mit Glasfront
+- [x] 26 Tribünen nach Luftbild, Haupttribüne mit Dach, Gerüste offen; keine Büsche und kein Baum mehr darin
+- [x] Fünf Fußgängerbrücken (m 485, 2232, 2418, 3015, 3705)
+- [x] Zuschauer: Einzelpersonen, 19.622 (vorher 9.714)
+- [x] Bäume: Bestand als 6-m-Raster aus dem Luftbild; 24 Fahrerblicke rundum angesehen
+- [x] Wasser, Ruderbecken, Inselufer und Häuser an echter Lage; Schuppen unter 45 m² und der offene Parkpavillon an der Haupttribüne entfernt
+- [x] Bremsspuren: sechs Anbremsstellen angesehen, nur auf der Ideallinie
+- [x] Gegenrichtung: vier Blicke, nichts schwarz
+- [~] Klipp-Prüfung: `klippd` und `klippf` je 46 Meldungen (vorher 51), alle „Flimmern“ an der Boxenfront. 44 davon liegen am Fuß der Garagenpfeiler, vermutlich verdeckte Stoßflächen zwischen den Einheiten; im Standbild aus der Nähe nichts zu sehen, in Bewegung nicht geprüft. Alle echten Durchdringungen (fünf Büsche, ein Baum, ein Brückenbanner) behoben
+- [x] Rasennaht bei m 1300 behoben; danach 4.332 Punkte zwischen Fahrbahn und Mauer abgetastet, nirgends liegt die Grundebene frei
+- [x] Ladefehler keine, `__wzWeg` leer, `FEHLER_SEITE []`
+- [x] Zeichenaufrufe an fünf Blicken 280 bis 652 (vorher 236 bis 460), Dreiecke 0,68 bis 1,33 Mio. (vorher 0,50 bis 1,50 Mio.); Spielberg an fünf Blicken 342 bis 664 Aufrufe und 1,0 bis 2,2 Mio. Dreiecke
+- [x] `tex.js`: einfarbig sind nur noch Glas (Casino, Habitat), Wasser und Netze mit Eckfarben; gezeichnet sind Schriften und Planen
+
+## Regeln und Selbstprüfliste
+Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüft, 8 mit den Meldungen oben. Aus `REGELN.md` offen: Nr. 3 (Flimmern in Bewegung), Nr. 5 (Pavillons ohne Foto), Nr. 12 (Licht ohne Vergleichsfoto), Nr. 17 (Leistung am Handy).
+
+## Offen
+- [ ] Zeichenaufrufe auf den Geraden um rund die Hälfte gestiegen (m 3100: 652 statt 424); am Handy messen
+- [ ] Neue Streckenlinie einmal fahren (Ideallinie, Gegner, Boxenein- und -ausfahrt)
+- [ ] Alte Funde: Habitat 67 zu geschlossen, Hafenfront dünn bebaut, Vorbau des Casinos zu flach, Kugelgitter der Biosphère zu grob; nicht bearbeitet
+- [ ] Pavillons Kanada und Tunesien: Umrisse nach Karte, kein Abgleich mit einem Foto
+- [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen
+- [ ] Belag im Fahrerlager in der Draufsicht grün statt grau; aus Fahrersicht nicht aufgefallen
+- [ ] Kritiker
