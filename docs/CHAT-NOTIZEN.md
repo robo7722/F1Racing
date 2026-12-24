@@ -75,3 +75,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - **24.12.2026:** „Wenn eine Strecke den Stand von Spielberg erreicht dann ist die erstmal fertig. Finale Abnahme mache ich dann im Spiel“ (als Regel in `CLAUDE.md`).
 
 - 24.12.2026, Nutzer zum Senna-S in Interlagos (Bild mit roter Markierung): „Ist die Stelle bereits final?“, „Das ist mega verbuggt bei dir, so kantig“, „Halte Ausschau nach solchen kantigen / eckigen Kurven, auch bei anderen Strecken“. Regel in CLAUDE.md, Punkte K1 bis K4 in AUFGABEN.md.
+- 24.12.2026: „ich will keine Dreiecke beim Terraforming sehen“ → Regel in CLAUDE.md, K5 in AUFGABEN.md.

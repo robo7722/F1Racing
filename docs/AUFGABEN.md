@@ -23,7 +23,7 @@
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
-| Hauptsitzung | Interlagos: Bodenschrift im Senna-S zerhackt (Nutzerfund 24.12., NF1), vor dem Kritiker beheben | offen |
+| Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
 | danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco | wartet |
 | danach Bot | Baku | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
@@ -57,9 +57,10 @@
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
-- [ ] K1 Interlagos Senna-S: Lackfläche und Schrift neu, glatt wie im Foto; ebenso Kurve 4 und die dritte Schrift („BRASIL“)
+- [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
 - [ ] K2 Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
 - [ ] K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur
+- [ ] K5 (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
 - [ ] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
 ## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)

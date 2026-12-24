@@ -45,3 +45,4 @@ Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]`
 35. – Nichts Unfertiges ankündigen oder als fertig melden; messen statt vermuten.
 36. – Repository ist öffentlich: keine persönlichen Angaben, keine Schlüssel.
 37. – Keine kantigen Kurven: Ränder, Randsteine, Lackflächen, Bodenschrift und Asphaltkanten verlaufen glatt (Nutzer 24.12.2026); mit `ecken.js` messen und vergrößert ansehen.
+38. – Keine Dreiecke im Gelände sehen: keine Facetten, keine durchstechenden Bodendreiecke, keine zackigen Übergänge (Nutzer 24.12.2026).

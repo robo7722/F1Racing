@@ -59,4 +59,4 @@ Rund ein Viertel mehr Dreiecke als vorher (ohne Autos); gemessen vor dem Entfern
 - [ ] `klippf` m 912 nicht eigens angesehen, `klippd` nach diesen Änderungen nicht neu gelaufen
 
 ## Fund des Nutzers (24.12.2026)
-- [ ] NF1 Senna-S, blaue Lackfläche rechts (Fahrerblick l3, m ~440 bis 480): weiße Bodenschrift aus Fahrersicht zerhackt und angeschnitten; auch l2 und l6 zeigen Bruchstücke. Ursache messen (Höhe der Schrift gegen Lack und Gelände), am vergrößerten Bild prüfen. Interlagos ist bis dahin nicht fertig.
+- [x] (behoben 24.12., Bild geprüft) NF1 Senna-S, blaue Lackfläche rechts (Fahrerblick l3, m ~440 bis 480): weiße Bodenschrift aus Fahrersicht zerhackt und angeschnitten; auch l2 und l6 zeigen Bruchstücke. Ursache messen (Höhe der Schrift gegen Lack und Gelände), am vergrößerten Bild prüfen. Interlagos ist bis dahin nicht fertig.

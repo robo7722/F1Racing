@@ -290,3 +290,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Lokale Bauvariablen (`KART_X`, `excl`)** gibt es in globalen Funktionen nicht; der Fehler verschwindet im `try`. Nach jeder neuen Funktion einen Zähler abfragen. Sperrflächen stehen in `trackGroup.userData.sperr`.
 - **Hohes Gras** braucht eine eigene Halmtextur (`strandhafer.py`), Rasentextur ergibt weiße Schirmchen. Farbe eher dunkel und grün ansetzen, in der Sonne wirkt sie sonst orange.
 - **Prüfskript beendet, Chromium läuft weiter:** nach dem Beenden nach eigenen verwaisten Prozessen sehen (Port im Profilnamen).
+
+### Dreiecke und Kanten im Boden (Interlagos Senna-S, 24.12.)
+- **Zackige Dreiecke, Riss oder Buckel auf der Innenseite einer Kurve am Hang:** Jede Fläche nimmt die Höhe des nächsten Streckenpunkts; in der Mitte zwischen Ein- und Ausfahrt springt der Boden (hier 4 m). Lösung: ein Eintrag in `MULDE` (Mitte, Radius, Meter von/bis, Seite), dazu `muldeNetze()`. Nicht Flächen einzeln anheben. Suchen: Höhensprung zum nächsten Streckenpunkt innerhalb von WL/WR.
+- **Bodenschrift** aus den Dreiecken der Lackfläche bauen, gerade in Weltlage, nie um die Kurve biegen und nie den Höchstwert der Nachbarzellen nehmen (gab 1-m-Stufen).
+- **Lackflächen** nicht aus wenigen Handpunkten: Kanten dicht (2 bis 4 m) und mit weichem An- und Auslauf vorgeben, Abstand zur Bande lassen.
+- **Prüfbilder vor der Aufnahme löschen,** sonst beurteilt man alte Bilder.
