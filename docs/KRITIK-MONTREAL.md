@@ -86,7 +86,7 @@ Bildnamen aus `tools/pruefen/mappen/mtl.js`, Bildpunkte bei 1280 × 520.
 ### Selbstprüfung nach der Behebung (24.12.)
 - [x] `klippf` 6 und `klippd` 3 Meldungen, alle aus Fahrersicht angesehen, nichts sichtbar; `splitter` 0
 - [x] `ecken` 16 Knicke, die auffälligen angesehen, glatt; `FEHLER_SEITE []`, `page_errors []`, `__wzWeg` und `__standWeg` leer
-- [x] Leistung vorher/nachher: 249/250 Aufrufe und 537.000/552.000 Dreiecke, Cockpit 253/254 und 655.000/670.000 (gemessen vor dem Entfernen von vier Bäumen an den Kameratürmen)
+- [x] Leistung vorher/nachher: 249/250 Aufrufe und 537.000/552.000 Dreiecke, Cockpit 253/254 und 655.000/670.000
 - [x] Spielberg unverändert (245 Netze, gleiche Eckpunktsumme); Shanghai und Suzuka je acht Blicke, sauber
 - [ ] `tex`: weiter offen Z9174 (9.200 m²), Z4333 (5.800), Z9311 (3.100), einfarbig ffffff und 1c252b
 - [ ] Pavillon Tunesien: heutiges Foto fehlt, Lage des Portals nicht belegt
