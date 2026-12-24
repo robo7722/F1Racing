@@ -64,3 +64,9 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [x] R1-11 C Spoon: Kiesbett endet als spitze Zunge → 24.12.: Ende schmal auslaufend; die schräge Kante ist laut Luftbild echt, am Bild geprüft
 - [x] R1-12 C Zielkurve: Unterkante der Tribüne trifft in Wellen auf die Wiese → 24.12.: Graskante liegt jetzt unter der ersten Stufe, am Bild geprüft
 
+
+## Abschluss 24.12.: vorerst fertig (Stand Spielberg)
+- `klippf` 16, `klippd` 12 Meldungen: Boxendach und Haupttribünendach (Teile liegen verdeckt aneinander) aus Fahrersicht ohne sichtbares Flimmern; `splitter` 7 Meldungen, alle an der Unterführung der Kreuzung, Fehlalarm.
+- [x] Kreuzungsbrücke: Unterseite war rein schwarz, Grassaum hing darunter, dunkler Spalt am Widerlager, Fangzaun stieß in die Platte; alles behoben und am Bild geprüft.
+- [x] Kiesbett m 975 läuft spitz an wie im Luftbild; die gerade Kante bei m 2650 ist echt.
+- [ ] Reste: kleiner Wiesenkeil zwischen den rechten Blöcken der Schikane, Punktraster am stehenden nahen Auto, Hallen m 1880/2300 ohne Foto, Kieskante m 2300 rechts, Zeichenaufrufe 15 bis 23 % höher als vor dem Umbau, Probefahrt.

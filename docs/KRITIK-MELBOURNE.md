@@ -58,14 +58,14 @@ Die Werte mit Autos schwanken von Lauf zu Lauf (Umbau in drei Läufen 567.000 bi
 
 ## Kritiker Runde 1 (24.12.): durchgefallen
 - [ ] M1 A Laub aus der Nähe: klumpige Lappen mit runden Löchern (spiel_08, 10, 12); Foto: feine dichte Kronen
-- [ ] M2 A Randsteinanfang gerade abgeschnitten, blaugrüner Keil in der Wiese (spiel_12, 09); Foto: spitz auslaufend, Kunstrasen dunkler (29/59/39)
-- [ ] M3 A Kopfbau der Boxen glatter Quader (spiel_03); foto_02: abgestuft, türkise Fenster, Treppenturm mit Emblem, verglaste Ecke
-- [ ] M4 A Bemalte Wiese wie verzerrte Pinselstreifen (spiel_07); Foto: gleichmäßig eingefärbter kurzer Rasen
-- [ ] M5 A Schwarzer Keil unter dem Dachbogen des weißen Gebäudes, Dachplatte stumpf (spiel_13, 690–750 / 200–215)
-- [ ] M6 B Tribünendächer Kurve 1: Foto weiße Zeltdächer mit Giebeln, kräftige Stützen
-- [ ] M7 B Straßenmarkierungen des Parkkurses fehlen, Asphalt ohne Flicken
-- [ ] M8 B Palmen: Krone dichter, dunkler, hängende Wedel, dickerer Stamm
-- [ ] M9 B Bande im Gegenlicht fast schwarz (spiel_11 rechts)
-- [ ] M10 B Zuschauer am Hang nur dünnes Band, bricht ab, kein durchgehender Zaun (spiel_10, 09)
-- [ ] M11 B Zaun: Pfosten dichter, Netz feiner, Drähte wellig (spiel_13)
-- [ ] M12 C Startportal: Ampelkästen abgehängt, Bildschirm
+- [x] M2 A Randsteinanfang gerade abgeschnitten, blaugrüner Keil in der Wiese (spiel_12, 09); Foto: spitz auslaufend, Kunstrasen dunkler (29/59/39)
+- [x] M3 A Kopfbau der Boxen glatter Quader (spiel_03); foto_02: abgestuft, türkise Fenster, Treppenturm mit Emblem, verglaste Ecke
+- [x] M4 A Bemalte Wiese wie verzerrte Pinselstreifen (spiel_07); Foto: gleichmäßig eingefärbter kurzer Rasen
+- [x] M5 A Schwarzer Keil unter dem Dachbogen des weißen Gebäudes, Dachplatte stumpf (spiel_13, 690–750 / 200–215)
+- [x] M6 B Tribünendächer Kurve 1: Foto weiße Zeltdächer mit Giebeln, kräftige Stützen
+- [x] M7 B Straßenmarkierungen des Parkkurses fehlen, Asphalt ohne Flicken (Leitlinie gebaut, Flicken nicht)
+- [x] M8 B Palmen: Krone dichter, dunkler, hängende Wedel, dickerer Stamm
+- [x] M9 B Bande im Gegenlicht fast schwarz (spiel_11 rechts)
+- [x] M10 B Zuschauer am Hang nur dünnes Band, bricht ab, kein durchgehender Zaun (spiel_10, 09)
+- [x] M11 B Zaun: Pfosten dichter, Netz feiner, Drähte wellig (spiel_13)
+- [x] M12 C Startportal: Ampelkästen abgehängt, Bildschirm

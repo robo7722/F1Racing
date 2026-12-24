@@ -23,11 +23,11 @@
 | erledigt | Spa: Funde aus Runde 11 behoben (Branch `grafik-g`), übernommen 24.12. | 38 `klippf`-Meldungen angesehen, sauber, vorerst fertig 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
-| erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
+| erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | Kritikerfunde behoben, vorerst fertig 24.12.; Reste in `KRITIK-SUZUKA.md` |
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
 | Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Behebung läuft; Monaco, Montréal, Singapur warten |
 | Bot (Branch `grafik-m`) | Baku BK1 bis BK12, danach Interlagos IK1 bis IK12 beheben | läuft |
-| Hauptsitzung | Suzuka R1-2 bis R1-12, danach Melbourne M1 bis M12 | läuft |
+| Hauptsitzung | Melbourne M1 (Laub, nach der Bot-Übernahme), Rest gebaut | läuft |
 | Hauptsitzung | Boxenfront gegen Baukörper prüfen (Fund aus Baku) auf den übrigen Strecken mit Standardboxen; Singapur Dächer ansehen | offen |
 | danach Bot | Abu Dhabi | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
@@ -85,7 +85,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Monza: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONZA.md`
 - [x] Silverstone: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SILVERSTONE.md`
 - [x] Shanghai: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SHANGHAI.md`
-- [ ] Montréal, Suzuka, Melbourne, Interlagos
+- [x] Suzuka: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SUZUKA.md`
+- [ ] Montréal, Melbourne, Interlagos
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid

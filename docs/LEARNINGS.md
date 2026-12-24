@@ -381,3 +381,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Weißer Beton im Schatten wird blaugrau:** warme, helle Farbe (2,5 / 2,4 / 2,2 auf `TEX.concrete`) und `envMapIntensity` 1,7.
 - **Haus im Hang ohne passende Form:** am Luftbild die Dachform ablesen; Lagerhallen als `halle` mit Satteldach bauen statt mit Bürofassade.
 - **Objekt mit `JSON.stringify(m.userData)` ausgeben** bricht ab (Ringbezug), `Object.keys` nehmen.
+- **Brücke über der eigenen Strecke (24.12.):** von unten ansehen, auch schräg. Unterseite braucht `envMapIntensity` 2,6, sonst ist sie schwarz; Platte tiefer als die Grasschürzen des oberen Asts und bis hinter das Widerlager bauen; Fangzaun des unteren Asts darunter weglassen (`suzBr`).
+
+### Melbourne, Kritikerfunde (24.12.)
+- **Dächer über mehrere Tribünenstücke** mit gemeinsamen Stoßpunkten durchgehend bauen, Giebel nur an den Enden, sonst zackt der First.
+- **Randsteinenden:** Breite je Streckenpunkt über fünf Punkte einlaufen lassen; der Kunstrasen dahinter ist ein eigener Streifen mit eigenem Auslauf.
+- **Rippen und Tafeln auf Flächen:** Abstand mindestens 5 cm; das allein senkte `klippf` von 54 auf 8.

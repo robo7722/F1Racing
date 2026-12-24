@@ -256,7 +256,7 @@ Einzelheiten: `_bots/wzC/docs/UEBERGABE-SIL-CHN-MTL-SUZ-MEL-BRA.md`. Alle sechs 
 - [x] Silverstone R1: alle 12 Funde behoben (24.12.), vorerst fertig, Reste in `KRITIK-SILVERSTONE.md`
 - [x] A Shanghai (Kritiker Runde 1 behoben, vorerst fertig 24.12., `KRITIK-SHANGHAI.md`): Boxen-Stirnseite und Boxenseite behoben; offen: Wälle an den Enden der Lotustribünen, Stirnseiten Kurve 1, Meldung an der Dachkante des Flügelbaus
 - [~] A Montréal (24.12. umgebaut, `KRITIK-MONTREAL.md`, Kritiker steht aus): Streckenlinie, Boxen, Tribünen, Absperrungen neu; offen: Habitat 67 zu geschlossen, Casino-Vorbau zu flach, Hafenfront dünn bebaut
-- [~] A Suzuka (24.12. umgebaut, `KRITIK-SUZUKA.md`, Kritiker steht aus): Hangtribünen, Fahrerlager, Tribünenende am Riesenrad und Kreuzungsmauer behoben; offen: Flimmern an den Boxendächern in Bewegung, Nebengebäude ohne Foto
+- [x] A Suzuka (vorerst fertig 24.12., Reste in `KRITIK-SUZUKA.md`): Hangtribünen, Fahrerlager, Tribünenende am Riesenrad und Kreuzungsmauer behoben; offen: Flimmern an den Boxendächern in Bewegung, Nebengebäude ohne Foto
 - [ ] A Melbourne: Säulenpappeln am Ufer · [ ] A Interlagos: Boxenmembran zu hoch gewölbt
 - Werkzeug: `tools/gelaende/luftbild_umriss.py` gleicht den Versatz der Luftbilder aus (Shanghai 36 m, Silverstone 16 m, Montréal 12 m)
 
