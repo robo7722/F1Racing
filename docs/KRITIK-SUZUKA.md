@@ -49,3 +49,18 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [x] Kiesflecken auf dem Randsteinanfang entfernt, ferner Wald heller und mit wechselnder Höhe
 - [x] `klippf` 8, `klippd` 10 Meldungen, alle angesehen: Frontmauer der Haupttribüne, Kirschbaum m 1680, Uferbewuchs am Teich m 984. Boxendächer werden nicht mehr gemeldet
 - [ ] offen: Kritiker, Probefahrt, Bänke im Oberrang türkis, gleichförmige Baumkronen, Hallen bei m 1880 und 2300
+
+## Kritiker Runde 1 (24.12.2026): durchgefallen, 3 A-Funde
+- [ ] R1-1 **A** Tribüne C (Blick vom Rang): Wiese sticht zwischen den Sitzreihen durch die Stufen
+- [ ] R1-2 **A** Schikane: spitzer grüner Keil zwischen zwei Tribünenblöcken, flaches Grasstück vor grauer Front
+- [ ] R1-3 **A** Innenseite der Zielkurve: große leere Wiese, auf dem Foto Fahrerlager mit weißen Zelten, Hallen, Masten
+- [ ] R1-4 B Stirnseite des Boxengebäudes: fensterloser Kasten, im Foto gerundete Nase mit Fensterbändern und Terrassen
+- [ ] R1-5 B Haarnadel: graues Haus steckt schräg im Hang, zwei übereinander sitzende Buschkugeln davor
+- [ ] R1-6 B Zielkurve: grauer Betonkasten auf der Oberkante der Tribüne R vor dem Riesenrad
+- [ ] R1-7 B Rasen durchgehend sattgrün; zur Kirschblüte strohgelb mit grünen Flecken
+- [ ] R1-8 B S-Kurven: Baumgruppe aus Kugelkronen auf dünnen Stämmen, Himmel darunter
+- [ ] R1-9 B Punktraster am nahen Auto (Startaufstellung, Überblendung an der stehenden Prüfkamera)
+- [ ] R1-10 B Tribüne D/E: Zuschauerweg und türkisgrüner Innenzaun fehlen vor den Rängen
+- [ ] R1-11 C Spoon: Kiesbett endet als spitze Zunge
+- [ ] R1-12 C Zielkurve: Unterkante der Tribüne trifft in Wellen auf die Wiese
+
