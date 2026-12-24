@@ -157,3 +157,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Umriss wie ein Glasring:** Glasscheiben über die ganze Form einer offenen Schale gelegt. Offene Kabinen ohne Scheiben bauen.
 - **Bauteil im Schatten aufhellen (`multiplyScalar`)** macht helle Teile grellweiß; helle Farben davon ausnehmen.
 - **Stufen an Lackbändern:** Außenkanten benachbarter Bänder als eine geglättete Linie führen, nicht je Band.
+- **Planungsbilder sind keine Fotos (Barcelona 24.12.):** Der Kritiker bemängelte Bauteile, die nur im Entwurf stehen. In die Mappe nur Fotos des fertigen Baus legen.
+- **Punktraster in Bäumen:** 3D-Baum und Tafel haben nie denselben Umriss. Tafel 6 m früher voll einblenden, 3D-Baum in 3 m ausblenden; keine langen Überblendungen.
+- **Stäbe über der Tribüne:** Stahlgerüst rechnete mit `hgt * .62`, die Reihen sind aber auf 92 cm Stufe begrenzt. Bauteile unter Reihen immer aus `R` ableiten.
+- **Kies wie Bretter:** Rillen mit fester Phase sind Streifen; Phase stark wandern lassen, stellenweise ausblenden, Körnung nur nah (`kiesHarke`).

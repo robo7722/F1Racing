@@ -15,7 +15,7 @@
 | Hauptsitzung | Ungarn: Kritiker Runde 5 (3 A, 6 B, 3 C) beheben, dann Runde 6; danach Barcelona Runde 13 (4 A, 6 B, 2 C) | läuft seit 24.12. |
 | Bot (Branch `grafik-g`) | Spa: Runde 9 übernommen; Funde aus Kritiker Runde 10 (5 A, 5 B, 2 C) beheben | läuft seit 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
-| Hauptsitzung | Barcelona: Ränder, Randsteine, Lackbänder, Bäume nach Luftbild, neue VIP-Brücke (Rooftop 2024), Boxengebäude, Podium, Kontrollturm, Gästehaus und Anzeigeturm nach Fotos 2025 gebaut und am Bild geprüft; Lackfelder (Circuit de Barcelona, RACC, Streckenumriss, Catalunya) und alte Schikane nach Luftbild, `klippf`/`klippd` gelaufen und angesehen; offen: zwei Tribünensockel 3,6 m, kleine Reste, Mappe, Kritiker | läuft seit 24.12. |
+| Hauptsitzung | Barcelona: alle 12 Funde aus Runde 13 behoben und am Bild geprüft; offen: Klipp-Prüfung nach dem Umbau, neue Mappe, Kritiker Runde 14 | wartet auf freien Kritiker |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
