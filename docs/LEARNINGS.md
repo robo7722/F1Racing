@@ -187,6 +187,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Hallen eigener Bauten stehen nicht in `inBld`** (Silverstone 24.12.): Büsche aus `bu` steckten in den National-Boxen. Gepflasterte Flächen vor Bauten beim Setzen sperren.
 - **`splitter.js` prüft nur echte Vierecke:** Vielecknetze (freie Flächen) ergaben 16 Fehlalarme.
 - **Lichte Baumreihen:** ohne Hecke wirken die Kronen wie Kugeln auf Stielen; Muster `__silHolz`.
+- **Mappe vor dem Kritiker prüfen (Silverstone 24.12.):** Spielbild und Foto müssen denselben Standort zeigen; zwei A-Funde entstanden nur, weil das Foto der National-Tribüne neben Woodcote lag.
+- **Grüne Linien hinter Randsteinen, wo keine hingehören:** `TH.gruen` malt automatisch Grünstreifen samt Halmsaum. Weglassen, sobald das Grün aus gemessenen Flächen (`ct`) kommt. Grasschlitz zwischen Randstein und Fläche: schmales Asphaltband darunter (Muster nach `__mzSaum`).
+- **Flächen aus Farberkennung** erst zusammenfassen und glätten (Silverstone: 113 Asphaltstücke wurden 27); bei Wolken eine ältere Aufnahme daneben abrollen.
+- **Tabellen per Skript umschreiben:** Ende genau bestimmen, danach `git diff` auf Nachbartabellen prüfen; ein falsches Endzeichen löschte drei Strecken.
+- **„mx is not a function“** ist nur die Folge: der Aufbau brach vorher ab (hier ein Index mit Komma).
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

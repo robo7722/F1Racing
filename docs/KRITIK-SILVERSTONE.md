@@ -44,15 +44,15 @@ Alle Bauten sind beim Fahren zu sehen. Größter Sehwinkel: Reihe Woodcote 57°,
 - [ ] Hotel, Porsche Centre, UTC und Escapade-Häuser nur aus Fahrersicht angesehen, nicht neben einem Foto
 
 ## Kritiker Runde 1 (24.12.2026): durchgefallen
-- [ ] A1 The Wing: Dachspitze stumpfe Haube mit olivbeiger Füllfläche (m01, m15), im Foto schlanke, scharfe, aufragende Spitze, innen hell weißgrau
-- [ ] A2 Tribüne National: Foto grüne Sitze, grüne Brüstung, offenes Stahlgerüst, schlanke Stützen vorn; Spiel blau, graue Wand (m08)
-- [ ] A3 Auslauf vor der National-Tribüne: Foto breites Kiesbett (Standort des Fotos erst klären), Wiesenkante gewellt
-- [ ] A4 Wiesenkanten wie ausgeschnitten: Stowe (m13), Vale (m14), kein Saum
-- [ ] A5 Brücke vor The Wing: Unterseite schwarz, linke Kante gestrichelt (m16)
-- [ ] B6 Fassade am Schriftzug: Fachwerk fehlt, Schriftzug blassgrau (m16)
-- [ ] B7 Karierte Podiumswand: Felder zu groß, wirkt wie dünne Platte (m01)
-- [ ] B8 Clubhaus: Terrasse leer, keine Balkone, Zeltdach ohne Zeichnung (m09)
-- [ ] B9 Grüne Farbflächen halb durchsichtig (m04), gelbgrüne Linie am Startband (m01)
-- [ ] B10 dünne gelbgrüne Linie im Asphalt (m14)
-- [ ] B11 Rasen zu gleichmäßig, keine Mähstreifen und trockenen Stellen (m15, m07)
-- [ ] C12 Startplätze: orange Markierungen fehlen (m01)
+- [x] A1 The Wing: Dachspitze stumpfe Haube mit olivbeiger Füllfläche (m01, m15), im Foto schlanke, scharfe, aufragende Spitze, innen hell weißgrau → Dachblatt neu mit scharfer Spitze, innen hell
+- [x] A2 Tribüne National: Foto grüne Sitze, grüne Brüstung, offenes Stahlgerüst, schlanke Stützen vorn; Spiel blau, graue Wand (m08) → offenes Stahlgerüst, grüne Sitze und Blende (m 2548 bis 2596 links; Mappenblick m08 zeigte vorher Woodcote)
+- [x] A3 Auslauf vor der National-Tribüne: Foto breites Kiesbett (Standort des Fotos erst klären), Wiesenkante gewellt → war der falsche Bildstandort; Kiesbett vor der Tribüne sitzt
+- [x] A4 Wiesenkanten wie ausgeschnitten: Stowe (m13), Vale (m14), kein Saum → Flächenumrisse geglättet, Woodcote, Copse, Vale, Stowe am Luftbild neu eingemessen, schmaler grüner Saum
+- [x] A5 Brücke vor The Wing: Unterseite schwarz, linke Kante gestrichelt (m16) → helle Untersicht
+- [x] B6 Fassade am Schriftzug: Fachwerk fehlt, Schriftzug blassgrau (m16) → Fachwerk, blaue Folie, weißer Schriftzug, Wappen
+- [x] B7 Karierte Podiumswand: Felder zu groß, wirkt wie dünne Platte (m01) → Felder kleiner
+- [x] B8 Clubhaus: Terrasse leer, keine Balkone, Zeltdach ohne Zeichnung (m09) → 358 Gäste auf Terrasse, Balkonen und Vorplatz, Streben und Nähte im Zeltdach, Wappen über den Segeln
+- [x] B9 Grüne Farbflächen halb durchsichtig (m04), gelbgrüne Linie am Startband (m01) → automatischer Grünstreifen entfernt
+- [x] B10 dünne gelbgrüne Linie im Asphalt (m14) → gleiche Ursache wie B9; Grasschlitz hinter Randsteinen mit Asphaltband geschlossen
+- [x] B11 Rasen zu gleichmäßig, keine Mähstreifen und trockenen Stellen (m15, m07) → trockene Stellen (`dryGrass` .42); Mähbahnen zeigt das Luftbild nicht
+- [x] C12 Startplätze: orange Markierungen fehlen (m01) → orange Linien ergänzt
