@@ -11,7 +11,7 @@ Neu nach Karte und Luftbild gelegt (Linie, Startlinie, Boxenseite rechts, 5.233,
 MSAC 43°, Bootshaus Powerhouse 41°, Lakeside-Gebäude 37°, Schule 29°, übrige Parkbauten 5° bis 29°; Pavillon auf der anderen Seeseite nur 2° (schlicht gelassen).
 
 ## Punktliste
-- [x] Boden und Ausläufe: `MEL_RAND` aus dem abgerollten Luftbild; Kiesbetten in Kurve 1, 3, 6 bis 14 an echter Lage, kein Kies hinter den Banden (20 Fahrerblicke)
+- [x] Boden und Ausläufe: `MEL_RAND` aus dem abgerollten Luftbild; Kiesbetten links bei m 390 bis 475, 1105 bis 1165, 3455 bis 3535, 4130 bis 4200 und 4395 bis 4515, kein Kies hinter den Banden (20 Fahrerblicke)
 - [x] Randsteine gelb-grün mit Betonstreifen, gelbe Randlinie, rote Lackbänder nach Luftbild und Fotos
 - [x] Absperrungen an gemessener Lage, durchgehende Banden mit eigenen Marken, Schrift an den Übergängen nicht mehr angeschnitten
 - [x] Boxengebäude nach Luftfoto: fünf Abschnitte, Dachschrift, Balkon mit Gästen, höherer Kopfbau, Kommandostände
@@ -24,18 +24,20 @@ MSAC 43°, Bootshaus Powerhouse 41°, Lakeside-Gebäude 37°, Schule 29°, übri
 - [x] Bremsspuren nur auf der Ideallinie (Vorwärts- und Rückblicke)
 - [x] Gegenrichtung: fünf Blicke, nichts schwarz
 - [x] Ladefehler keine, `FEHLER_SEITE []`, `__wzWeg` leer
-- [x] Klipp-Prüfung: `klippf` 8 Meldungen (vor der Nacharbeit 26). Fünf betreffen Stoßkanten 0,1 bis 0,2 m über dem Boden im gemeinsamen Boxenbaustein, eine das Dach des Powerhouse; aus Fahrersicht an beiden Stellen nichts zu sehen
-- [x] Spielberg unverändert (Eckpunktsumme mit festem Zufall gleich), Montréal lädt ohne Fehler
+- [x] Klipp-Prüfung: `klippf` 9 Meldungen, alle „Flimmern“ (vor der Nacharbeit 26); `klippd` zuletzt vor den letzten Korrekturen gelaufen (14, dieselben Stellen). Sieben betreffen Stoßkanten 0,1 bis 0,2 m über dem Boden an den Boxen, eine das Dach des Powerhouse, eine zwei Baumkronen; an Boxen und Powerhouse ist aus Fahrersicht nichts zu sehen, die Baumkronen sind nicht einzeln angesehen
+- [x] Splitter: ein Kiesstreifen bei m 4513 lag unter der Fahrbahn, mit dem Stand von `grafik-modelle` behoben
+- [x] `tex.js`: gezeichnet nur Banden, Schriften, Randsteine und Zielflagge; einfarbig ein Lambert-Werkstoff (9.800 m²), Glas und Kleinteile, der Lambert-Werkstoff ist nicht einzeln zugeordnet
+- [x] Spielberg unverändert (Eckpunktsumme mit festem Zufall gleich), Montréal lädt ohne Fehler (vor der Übernahme von `grafik-modelle` geprüft)
 
 ## Kosten (12 Blicke, alter und neuer Stand mit derselben Messung)
 | | vorher | nachher |
 |---|---|---|
-| Zeichenaufrufe im Mittel | 339 | 329 |
-| Dreiecke im Mittel / höchstens | 640.000 / 1,16 Mio. | 567.000 / 0,95 Mio. |
-| ohne Autos: Zeichenaufrufe | 265 | 254 |
-| ohne Autos: Dreiecke im Mittel / höchstens | 322.000 / 482.000 | 328.000 / 461.000 |
+| Zeichenaufrufe im Mittel | 339 | 321 |
+| Dreiecke im Mittel / höchstens | 640.000 / 1,16 Mio. | 629.000 / 1,10 Mio. |
+| ohne Autos: Zeichenaufrufe | 265 | 247 |
+| ohne Autos: Dreiecke im Mittel / höchstens | 322.000 / 482.000 | 310.000 / 429.000 |
 
-Die Werte mit Autos schwanken von Lauf zu Lauf (derselbe Umbau einmal 567.000, einmal 627.000).
+Die Werte mit Autos schwanken von Lauf zu Lauf (Umbau in drei Läufen 567.000 bis 629.000).
 
 ## Offen
 - [ ] **Boxengebäude, Entscheidung des Nutzers:** Der Bau von 1996 wurde nach dem Rennen 2026 abgerissen, der Neubau soll 2028 fertig sein. Gebaut ist das alte Gebäude nach Fotos.
@@ -45,5 +47,5 @@ Die Werte mit Autos schwanken von Lauf zu Lauf (derselbe Umbau einmal 567.000, e
 - [ ] Büsche hinter den Banden und Wiese recht gleichförmig
 - [ ] Parkbauten außer Lakeside, MSAC und Powerhouse: Umriss nach Karte, kein Abgleich mit einem Foto
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft
-- [ ] `tex.js`: SPLITTERTEXT
+- [ ] Stämme einzelner naher Eukalypten im Gegenlicht noch leicht grünlich (m 840)
 - [ ] Strecke nach dem Umbau nicht probegefahren
