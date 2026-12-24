@@ -141,6 +141,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Boxeninneres am Tag** kaum selbst leuchten lassen, Personen davor stellen.
 - **Himmel scheint am Ende eines Baus durch:** Boden oder Umgang hinter der letzten Reihe fehlt (Haupttribüne Ungarn).
 - **Prüfwerkzeuge:** Raycast über die Szene braucht `r.camera = camera` (Sprites); `trackAt` hat kein `y`, Höhe mit `surfH`; volle Klippliste in `qc-reports/lauf/<strecke>/res.json`. Luftbildursprung je Strecke prüfen (Zandvoort 52.3884, 4.5405). Neue Texturen vor dem Commit einzeln mit `git add` aufnehmen.
+- **„Brücken“ aus den Laserdaten unter 5 m Breite sind Kabel oder Werbeportale (Monza 24.12.):** `TRK.ref.bridges` am Luftbild prüfen. Zerstückelte Tribünen aus `TRK.ref.stands` durch eine gemessene ersetzen; `st.u` legt die Blickrichtung fest.
+- **Luftbildursprung ist nicht der Wetterort (Monza):** über zwei bekannte Bauten aus OpenStreetMap bestimmen. Monza 45.6234474580131, 9.28658262409052 mit `GRAD=111194.93`.
+- **Lackfeld neben Randstein oder Asphalt ausgefranst:** Flächen genau an den Randsteinen enden lassen (1,45 bis 1,5 m), zwei gleich hohe Flächen nie überlappen.
+- **`splitter.js`** zählte bis 24.12. auch Flächen ab der Fahrbahnkante (Suzuka 626, Shanghai 609 Fehlalarme); jetzt nur, was wirklich auf die Fahrbahn reicht.
+- **Grasrelief 0,5 (`GRF`)** gilt seit 24.12. für alle Strecken außer Spielberg und Ungarn.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
@@ -194,3 +199,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gehölzinseln:** erst sammeln, dann nur Gruppen ab drei Pflanzen setzen; einzelne Reste wirken wie Kugeln.
 - **Rampen und Schrägen:** den Belag daneben nehmen und in Metern auslegen; gestreckter Beton wirkt verwaschen.
 - **Luftbild Spa:** Ursprung 50.434665 / 5.968656, im Bus-Stop liegt das Spiel rund 6 m neben dem Bild.
+- **Splitter quer über die Fahrbahn (24.12.):** `hStrip` liest am letzten Stück den Wert des Punktes danach. Wer Tabellen nur innerhalb eines Bereichs füllt, muss den Punkt dahinter mitfüllen, sonst springt der Rand auf 0. Prüfung für jede Strecke: `JS=splitter.js bash tools/pruefen/lauf.sh <strecke> <port>`.
+- **Reifenspuren immer mit `spurAuslauf` beenden,** eine Maske allein schneidet sie gerade ab.
+- **Steilkurven:** Querneigung aus dem Höhenmodell messen (`bankProfil`); zu kurze Übergänge wirken wie eine Kuppe auf der Fahrbahn.
+- **Wandtabellen mit steilen Sprüngen** werden durch die Glättung verengt: dort `freierZug` nehmen.
+- **Lokale Bauvariablen (`KART_X`, `excl`)** gibt es in globalen Funktionen nicht; der Fehler verschwindet im `try`. Nach jeder neuen Funktion einen Zähler abfragen. Sperrflächen stehen in `trackGroup.userData.sperr`.
+- **Hohes Gras** braucht eine eigene Halmtextur (`strandhafer.py`), Rasentextur ergibt weiße Schirmchen. Farbe eher dunkel und grün ansetzen, in der Sonne wirkt sie sonst orange.
+- **Prüfskript beendet, Chromium läuft weiter:** nach dem Beenden nach eigenen verwaisten Prozessen sehen (Port im Profilnamen).
