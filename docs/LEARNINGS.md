@@ -326,3 +326,4 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Bäume dicht vor einer Stützmauer:** erst mit einem waagerechten Strahl den Abstand Fahrbahn bis Mauer messen, Krone seitlich mit einer Grenze (`lim`) davor enden lassen; zwei Stämme steckten sonst in der Mauer.
 - **Baum an einer Geländekante:** auch von der tieferen Straße aus ansehen; der Stamm kam unten aus der Stützmauer. Ein Baum, der dort zu schweben scheint, gehört oft zur oberen Straße (mit einem Strahl durch den Bildpunkt prüfen).
 - **Gäste auf Booten:** `gaesteNetz` mit Deckflächen je Bootstyp (`DK` neben `LI` im Monaco-Hafen), Baustein auch für Miami, Abu Dhabi, Jeddah.
+- **Gebäude über einem Tunnel (24.12.):** `klippf` meldet nicht, wenn Hausteile durch Tunneldecke oder Wand kommen. Alle 40 m durch den Tunnel sehen; Sockelwände in 0,5-m-Stücken gegen `trackFree` prüfen, nie nur in der Wandmitte.
