@@ -1,0 +1,41 @@
+# Suzuka: Punktliste und Funde (Stand 24.12.2026)
+
+Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
+
+Fotos und Luftbild nur zum Vergleich benutzt, nicht im Repository. Luftbild und Höhen: Geospatial Information Authority of Japan; Lage der Gebäude: OpenStreetMap.
+
+## Streckenlinie
+Gegen Luftbild und Karte gelegt: Sie stimmt und blieb unverändert (5.802,7 m). Anpassungen nur am Gelände daneben.
+
+## Sichtmessung (`sicht.js`, größter Sehwinkel beim Fahren)
+Boxen 27° (ab 58 m), Haupttribüne 26° (ab 62 m), Riesenrad 23° (ab 105 m), Center House 21° (ab 105 m), Nordende der Boxen 17° (ab 52 m), Haus über Tribüne Q2 8° (ab 109 m), Südende der Boxen 6° (ab 162 m), Hotel und Südtor je 2° (ab 974 und 442 m). Ein weiteres Hotel und die Schule sind nie zu sehen.
+
+## Punktliste
+- [x] Boden: Wiese, Asphalt, Kies und grüner Lack aus dem abgerollten Luftbild (`SUZ_RAND`), freie Flächen als Vielecke (`SUZ_FLAECHE`), Draufsicht daneben gelegt
+- [x] Casio-Dreieck mit Motorradschikane: Asphalt, grüne Insel und Kies sauber; gefaltete Wiese über dem Belag entfernt
+- [x] Randsteine nach Luftbild
+- [x] Absperrungen an gemessener Lage; Mauerband rot-weiß-grün in Kurve 2 (m 965 bis 1185); Zaunpfosten dunkelgrün
+- [x] Boxengebäude: Rückseite, Röhren und verglaste Rundschale am Nordende nach Foto; erfundene Zusatzboxen und Portale entfernt
+- [x] Fahrerlager: Belag aus der Bodenkarte, doppelte Platte entfernt
+- [x] Tribünen: Hangtribünen sitzen im echten Hang, Sitze anthrazit, keine Blöcke mehr am Riesenrad
+- [x] Kreuzung: Brücke und Flügelmauern ohne Lücke
+- [x] Zuschauer: Einzelpersonen, 54.773 (vorher 32.456)
+- [x] Bäume: Bestand als Raster aus dem Luftbild (`SUZ_WALD`), Laubwald statt Nadelbäumen, Gehölzsaum am Teich
+- [x] Werbetafeln zwischen zwei Streckenteilen entfernt (zeigten eine leere Rückseite)
+- [x] Bremsspuren nur auf der Ideallinie (16 Fahrerblicke)
+- [x] Gegenrichtung: fünf Blicke, nichts schwarz
+- [~] Klipp-Prüfung: `klippd` 14, `klippf` 12 Meldungen (nach der Übernahme von `grafik-modelle`). Fünf „Sockel zu hoch“ (1,6 bis 2,1 m) sind die Frontmauer der Haupttribüne; zwei „steckt in“ bei m 1680 betreffen einen Kirschbaum auf freier Wiese (Falschmeldung); fünf „Flimmern“ an Boxendächern und Rundschale: im Standbild nichts zu sehen, in Bewegung nicht geprüft
+- [x] Ladefehler keine, `FEHLER_SEITE []`. `__wzWeg` enthält 16 Einträge: Häuser aus der Karte, die beim Bau bewusst wegfallen
+- [x] Zeichenaufrufe an sieben Blicken 140 bis 516 (vorher 128 bis 434), Dreiecke 0,34 bis 1,18 Mio. (vorher 0,33 bis 1,14 Mio.)
+- [x] `tex.js`: einfarbig nur Wasser, Glas, dunkle Kleinteile und Netze mit Eckfarben; gezeichnet nur Linien, Randsteine, Schriften, Banner, Mauerband und das ferne Hügelband
+
+## Regeln und Selbstprüfliste
+Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüft, 8 mit den Meldungen oben. Aus `REGELN.md` offen: Nr. 1 (gezeichnetes Mauerband und Hügelband mit `AUSNAHMEN-TEXTUREN.md` abgleichen), Nr. 3 (Flimmern in Bewegung), Nr. 5 (Bauten ohne Foto), Nr. 9 (Kosten des Hintergrundbewuchses nicht einzeln gemessen), Nr. 12 (Licht ohne Vergleichsfoto), Nr. 17 (Leistung am Handy).
+
+## Offen
+- [ ] Zeichenaufrufe an vier Blicken um 15 bis 23 % gestiegen; am Handy messen
+- [ ] Hotels, Parkhaus und Nebengebäude: Umrisse nach Karte, kein Abgleich mit einem Foto
+- [ ] Rückwände der Tribünen ohne Zugänge
+- [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen
+- [ ] Strecke nach dem Umbau nicht probegefahren
+- [ ] Kritiker

@@ -98,7 +98,8 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [x] Haupttribüne mit VIP-Kanzel
 - [x] Boxen-Obergeschoss, Medienzentrum, Anzeigeturm (Fotokamera zurückgerechnet)
 - [~] Hotel und Parkgebäude: Umrisse am Luftbild geprüft; Fassadenfoto fehlt
-- [~] Kreuzungsbauwerk: Flügelmauern verlängert (23.12.); offen: Lücke am Maueranfang neben der Brücke, nur von oben gesehen, kein Foto
+- [~] Kreuzungsbauwerk: Flügelmauern verlängert (23.12.), aus Fahrersicht ohne Lücke (24.12.); kein Foto, Kritiker steht aus
+- [~] Boxengebäude: Rückseite, Röhren und verglaste Rundschale am Nordende nach Foto (24.12.); Kritiker steht aus
 
 ## mtl
 - [x] Biosphère
