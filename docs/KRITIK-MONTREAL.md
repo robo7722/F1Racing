@@ -82,3 +82,11 @@ Bildnamen aus `tools/pruefen/mappen/mtl.js`, Bildpunkte bei 1280 × 520.
 - [x] MT10 (B) Publikum dünn und eintönig: 11 (975–1240, 365–520), 15 (0–1280, 350–520, viele gleiche Strohhüte) → Ursache: feste Hutfarben und wenige auffällige Figuren. Hüte je Figur gefärbt, breite Hüte selten, Hemden kräftiger, Reihen 1,12 m statt 1,55 m tief (24.12.)
 - [x] MT11 (C) Randsteinende Haarnadel hart: 14 (270–335, 290–300) → Randsteine laufen auf 10 m spitz und flach aus (alle Enden der Strecke) (24.12.)
 - [x] MT12 (C) Einzelner Kugelbaum zwischen zwei Tribünen: 04 (950, 222), 03 (495, 250) → Luftbild zeigt dort mehrere Bäume; Gruppe an den gemessenen Plätzen ergänzt (24.12.)
+
+### Selbstprüfung nach der Behebung (24.12.)
+- [x] `klippf` 6 und `klippd` 3 Meldungen, alle aus Fahrersicht angesehen, nichts sichtbar; `splitter` 0
+- [x] `ecken` 16 Knicke, die auffälligen angesehen, glatt; `FEHLER_SEITE []`, `page_errors []`, `__wzWeg` und `__standWeg` leer
+- [x] Leistung vorher/nachher: 249/250 Aufrufe und 537.000/552.000 Dreiecke, Cockpit 253/254 und 655.000/670.000 (gemessen vor dem Entfernen von vier Bäumen an den Kameratürmen)
+- [x] Spielberg unverändert (245 Netze, gleiche Eckpunktsumme); Shanghai und Suzuka je acht Blicke, sauber
+- [ ] `tex`: weiter offen Z9174 (9.200 m²), Z4333 (5.800), Z9311 (3.100), einfarbig ffffff und 1c252b
+- [ ] Pavillon Tunesien: heutiges Foto fehlt, Lage des Portals nicht belegt
