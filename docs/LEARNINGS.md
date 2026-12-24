@@ -195,6 +195,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 - **Strahl von oben zur Höhenbestimmung (Interlagos 24.12.):** nur Treffer nahe der erwarteten Höhe (`placeY` ± 0,5 m) gelten lassen; ein fremder Streifen zog eine Böschung 12 m hoch. Flächen auf Tabellen immer am Ende (letzte Zeile) nachmessen.
 - **Farbnaht im Infield:** Der schmale Rasenstreifen in Zeile „Grasstreifen `wM`“ hat eigene Farbe und Kachel; je Strecke `TH.groundTint`, `GRF`, Kachel 14 setzen (Muster Interlagos).
+- **Blaustich im Asphalt (Montréal 24.12.):** nicht am Belag drehen, sondern `look` der Strecke messen (`sh`, `tint`, `warm`); Asphalt im Bild soll fast neutral sein (Blau höchstens rund 10 über Rot).
+- **Seite von Blöcken oder Stapeln an freien Wänden** nach der Auslauffläche bestimmen (`innenP`), nicht nach dem nächsten Streckenpunkt.
+- **Kunststoffblöcke waren hohl:** Reihenenden brauchen Stirnflächen (`stirn`, gilt für alle Strecken mit diesen Blöcken).
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

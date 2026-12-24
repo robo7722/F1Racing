@@ -30,6 +30,8 @@ Zelt 76° (Dach, ab 49 m), Boxen 59° (ab 24 m), Tribünen nah, Pavillon Kanada 
 - [x] Zeichenaufrufe an fünf Blicken 280 bis 652 (vorher 236 bis 460), Dreiecke 0,68 bis 1,33 Mio. (vorher 0,50 bis 1,50 Mio.); Spielberg an fünf Blicken 342 bis 664 Aufrufe und 1,0 bis 2,2 Mio. Dreiecke
 - [x] `tex.js`: einfarbig sind nur noch Glas (Casino, Habitat), Wasser und Netze mit Eckfarben; gezeichnet sind Schriften und Planen
 
+- [x] Selbstprüfung Hauptsitzung 24.12.: Blaustich aus der Farbabstimmung genommen (Asphalt vorher 46/58/72, jetzt 55/58/64), Grasschlitz am Randstein m 400 bis 420 geschlossen, 46 Kunststoffblöcke standen auf der falschen Mauerseite in der Wiese, Blockenden haben jetzt Stirnflächen
+
 ## Regeln und Selbstprüfliste
 Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüft, 8 mit den Meldungen oben. Aus `REGELN.md` offen: Nr. 3 (Flimmern in Bewegung), Nr. 5 (Pavillons ohne Foto), Nr. 12 (Licht ohne Vergleichsfoto), Nr. 17 (Leistung am Handy).
 
