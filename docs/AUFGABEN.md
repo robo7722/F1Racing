@@ -19,6 +19,7 @@
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
 - [x] U0 Fotos, Luftbild (alle Kurven), Fotos vom Umbau 2025 gesichtet
 - [~] (gebaut; offen: jede Auslauf- und Kiesfläche einzeln vergrößert ansehen, grüner Streifen hinter den Randsteinen entscheiden) U1 Boden: Kies nur an zwei Stellen, heller Asphaltauslauf außen, Wiese innen, grüner Streifen hinter Randsteinen, Gras bis zur Linie samt Säumen
+- [x] U1a (Nutzer, „Schau dir auch die Kies-Lösung an“): Kiesbetten nach Luftbild 2025 als Dreiecke, feines Korn und Harkrillen wie Zandvoort, dunkler Asphaltkeil, Zaun hinter dem Bett, Kartenkies hinter den Banden weg; am Bild geprüft. Baustein danach für alle Strecken außer Spielberg
 - [~] (Wände blau, dunkle Felder und Türkis gebaut; offen: Schrift Kurve 1, rote Enden, Reifenstapel) U2 Farben: Reifenstapel und Schutzwände blau, Enden rot; dunkle Asphaltfelder, Schrift HUNGARORING in Kurve 1
 - [x] U3 Boxengebäude neu (Foto 2025): Schrift, Balkone am roten Feld, Tore, Kommandostände, Stirnwände am Bild geprüft
 - [x] U4 Haupttribüne neu (Foto 2025): Publikum natürlich gemischt, Dachuntersicht heller, Tafeln aus den Sitzen entfernt; am Bild geprüft
@@ -27,7 +28,7 @@
 - [x] U7 übrige Tribünen: Einzelpersonen, Sitze blau, zwei Ränge rotbraun, am Bild geprüft (Klipp-Prüfung folgt in U9)
 - [ ] U8 Umgebung: Waldhügel statt kahler Hänge, Dreieckspitze bei 3/4 der Runde
 - [ ] U8a Texturen (Nutzer 23.12.2026, Regel wiederholt): `tex.js` für Ungarn, alles Gezeichnete oder Einfarbige an neuen Bauten durch eigene Texturen ersetzen; Asphaltnamen von 14 Strecken korrigiert, laden prüfen
-- [ ] U8b Bremsspuren: jede Anbremszone in Ungarn ansehen (gemeinsamer Baustein, nichts Neues bauen)
+- [x] U8b Bremsspuren: alle 16 Anbremszonen in Ungarn angesehen, liegen auf der Ideallinie
 - [ ] U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
 - [ ] U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
 - [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
