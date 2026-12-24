@@ -27,7 +27,7 @@
 | Hauptsitzung | Interlagos: Bodenschrift und Bodensprung im Senna-S (Nutzerfund 24.12., NF1) | behoben 24.12. |
 | Kritiker 24.12. | Suzuka, Melbourne, Baku, Interlagos durchgefallen, Funde in den `KRITIK-…`-Dateien | Suzuka, Baku, Interlagos behoben, Melbourne behoben; Monaco durchgefallen, Behebung läuft; Montréal, Singapur warten |
 | erledigt | Baku BK1 bis BK12 und Interlagos IK1 bis IK12 behoben (Branch `grafik-m`), übernommen 24.12. | vorerst fertig 24.12. |
-| Bot (Branch `grafik-n`) | Monaco MK1 bis MK12 beheben (Kritiker Runde 1 durchgefallen) | läuft |
+| erledigt | Monaco MK1 bis MK12 behoben (Branch `grafik-n`), übernommen 24.12. | vorerst fertig 24.12. |
 | erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | danach Bot | Abu Dhabi | wartet |
@@ -94,10 +94,13 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
   - [ ] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [ ], Las Vegas [ ], Bahrain [ ], Jeddah [ ], Katar [ ], Abu Dhabi (Dämmerung) [ ]
 - [ ] BEWEGT (Nutzer 24.12.2026: „z. B. bei der Marina Lichtscheinwerfer animiert, Riesenrad soll sich drehen usw., und das bei jeder Strecke wo es Sinn macht“): bewegte Umgebung, nur was es dort wirklich gibt, ein gemeinsamer Baustein, fast ohne Kosten. Liste je Strecke:
   - [ ] (Nutzer 24.12.2026: „auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“) alle 25 Strecken einzeln durchgehen und hier abhaken, fertige zuerst
-  - [ ] Singapur: Lichtstrahlen am Marina Bay Sands (Lichtschau), Riesenrad Singapore Flyer dreht
+  - [x] Singapur: Lichtstrahlen am Marina Bay Sands (Lichtschau), Riesenrad Singapore Flyer dreht (am Bild zu zwei Zeiten geprüft 24.12.)
   - [ ] Suzuka: Riesenrad dreht · Las Vegas: High Roller dreht, Lichtstrahl der Luxor-Pyramide, Bellagio-Brunnen (Sphere bleibt unverändert)
   - [ ] Baku: Flame Towers (Flammenbild wechselt), Riesenrad · Bahrain, Jeddah, Katar, Abu Dhabi: Scheinwerfer und Fontäne prüfen
   - [ ] Montréal: Riesenrad La Ronde bzw. Alter Hafen, Boote · Monaco, Miami, Melbourne: Boote · übrige: Fahnen, Hubschrauber; vorher prüfen, was es schon gibt
+- [ ] WEISS (Nutzer 24.12.2026: „übernehme bei allen Strecken den richtigen Weißabgleich bei den Strecken und Lichtern“): Fahrbahn, weiße Linien und Lampen ohne Farbstich, gemessen mit `tools/pruefen/weiss.py`, Vergleich mit Foto derselben Tageszeit; alle 25 Strecken einzeln abhaken
+- [~] LAMPEN (Nutzer 24.12.2026: „Sind die nur viereckige Sprites?“): `strahlerMat` mit Linsen und Reflektorrand, `lampenFeld` statt gemalter Tafel. Singapur am Bild geprüft; Las Vegas, Bahrain, Jeddah, Katar, Abu Dhabi noch ansehen
+- [x] Leuchtballons der Sky Suites Singapur nach Foto (Nutzer 24.12.2026: „Was sind die?“)
 - [ ] SG-Licht (Nutzer 24.12.2026: „Singapur sieht noch zu hell aus, die Beleuchtung passt noch nicht ganz“): Helligkeit von Publikum, Fassaden, Asphalt, Bäumen an Nachtfotos messen und anpassen, erst danach Kritiker Nutzer markiert 24.12.: National Gallery m 2480, Publikum m 3380 und Kurve 17 zu hell; Soll laut Fotos: Publikum 26 bis 77, Bahn 120 bis 180, Fassaden dunkler als die Bahn
 - [ ] Monaco (Kritikerfunde in Arbeit), Singapur (umgebaut, Kritiker wartet)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)

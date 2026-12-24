@@ -83,3 +83,7 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 24.12.2026: „Sieht das nicht unnatürlich hell aus?“ (Bild Singapur, eingekreist: National Gallery, Publikum an Esplanade und Kurve 17).
 - 24.12.2026: „Und auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“.
 - 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen, nehme dir das als negativ Beispiel für Sachen die du noch prüfen musst“.
+- 24.12.2026: „Schau dir mal die Scheinwerfer Texturen an, sind das nur Sprites die sich drehen?“ Antwort: Strahlen am Marina Bay Sands waren einfarbige Kegel ohne Textur (seit dem Umbau verloren), Flutlichtkegel sind 3D-Formen, nur der Lichthof um die Lampen ist ein Sprite. Strahlen werden neu gebaut (weicher Rand, Auslauf, Dunst, Lampenkopf).
+- 24.12.2026: „Und die Lampen als solche? Sind die nur Viereckinge Sprites?“ (Nachfrage zu den Scheinwerfern; Lampenbau aller Nachtstrecken prüfen)
+- 24.12.2026: „Was sind die?“ mit zwei eingekreisten weißen Scheiben über den Sky Suites (Singapur, Zielgerade). Es sind die Leuchtballons vom Foto, wirken aber wie flache Scheiben ohne Halt: neu bauen (Farben, Verlauf, Halteseil).
+- 24.12.2026: „Und übernehme bei allen strecken auf den richtigen Weißabgleich bei den Strecken und Lichtern“: Fahrbahn und Lampen auf allen 25 Strecken auf Farbstich messen und am Foto derselben Tageszeit abgleichen (AUFGABEN, Punkt WEISS).
