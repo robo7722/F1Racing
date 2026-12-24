@@ -141,6 +141,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Boxeninneres am Tag** kaum selbst leuchten lassen, Personen davor stellen.
 - **Himmel scheint am Ende eines Baus durch:** Boden oder Umgang hinter der letzten Reihe fehlt (Haupttribüne Ungarn).
 - **Prüfwerkzeuge:** Raycast über die Szene braucht `r.camera = camera` (Sprites); `trackAt` hat kein `y`, Höhe mit `surfH`; volle Klippliste in `qc-reports/lauf/<strecke>/res.json`. Luftbildursprung je Strecke prüfen (Zandvoort 52.3884, 4.5405). Neue Texturen vor dem Commit einzeln mit `git add` aufnehmen.
+- **„Brücken“ aus den Laserdaten unter 5 m Breite sind Kabel oder Werbeportale (Monza 24.12.):** `TRK.ref.bridges` am Luftbild prüfen. Zerstückelte Tribünen aus `TRK.ref.stands` durch eine gemessene ersetzen; `st.u` legt die Blickrichtung fest.
+- **Luftbildursprung ist nicht der Wetterort (Monza):** über zwei bekannte Bauten aus OpenStreetMap bestimmen. Monza 45.6234474580131, 9.28658262409052 mit `GRAD=111194.93`.
+- **Lackfeld neben Randstein oder Asphalt ausgefranst:** Flächen genau an den Randsteinen enden lassen (1,45 bis 1,5 m), zwei gleich hohe Flächen nie überlappen.
+- **`splitter.js`** zählte bis 24.12. auch Flächen ab der Fahrbahnkante (Suzuka 626, Shanghai 609 Fehlalarme); jetzt nur, was wirklich auf die Fahrbahn reicht.
+- **Grasrelief 0,5 (`GRF`)** gilt seit 24.12. für alle Strecken außer Spielberg und Ungarn.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
