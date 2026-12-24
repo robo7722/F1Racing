@@ -408,3 +408,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Kiessaum quer auf der Fahrbahn (Ungarn m 2190):** Das Kiesbett wird an die Fahrbahnkante geklemmt, der Saum darum wurde es nicht. `splitter.js` hat es nicht gemeldet. Säume immer mit derselben Grenze bauen wie die Fläche.
 - **Baumkronen aus der Nähe wie glatte Kleckse:** Die Maske der Fototafeln hat nur 256 Bildpunkte je Baum. Nicht die Textur vergrößern: In `treeSprites` (Zeile mit `LAUB`) kommen nah einzelne Blätter in Maske und Farbe, Stämme bleiben ausgenommen. Gilt für Laubbäume aller Strecken außer Spielberg. Zu weiches Vorzeichnen der Maske ergibt lose Punkte.
 - **Schwarzgrüner Hügel neben einer Tribüne (Spa m 446):** gemeinsame Böschungen (`boesch`) fehlte `userData.flat`, sie beschatteten sich beim Einbacken selbst. Behoben für alle Strecken außer Spielberg. Eingrenzen: Werkstoff durch einen neuen ohne `bakeMat` ersetzen; wird die Fläche hell, ist es der eingebackene Schatten.
+
+### Montréal, Vorprüfung (24.12.)
+- **Schwarze Unterseite an Brücken, Dächern, Vorsprüngen:** `unterLicht(material, .2)` gibt nur nach unten zeigenden Flächen das Licht vom Boden zurück; Oberseiten bleiben unverändert. Besser als `envMapIntensity` anzuheben.
+- **Randasphalt aufhellen:** Der Werkstoff sitzt an vier Stellen (`CHN_A`, `rm`, `a:` in `M`, `MTL_M.a`); alle zugleich ändern, sonst bleibt ein dunkler Streifen neben der weißen Linie.
+- **Unterholz (`.he`) braucht eine eigene Tribünensperre** über `window.__standGroups`; `tribuenenFrei` erfasst es nicht.
+- **Lackfelder am Randstein** aus Streckenpunkten (`HW + 1,42`) bauen, nur die Innenkante von Hand; Handvielecke lassen einen Asphaltstreifen frei.

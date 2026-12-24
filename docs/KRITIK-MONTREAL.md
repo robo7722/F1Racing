@@ -63,3 +63,7 @@ Quelle: Tribünenseiten von gpcanada.ca (Grandstand 1, 11, 12, 24, 31, 34, 46, 4
 - [x] Belag nach Fotos heller (Fahrbahn, Randasphalt und Ausläufe gemeinsam), kein dunkler Streifen mehr neben der weißen Linie
 - [x] Baumreihen wirkten wie einzelne Kugeln: 4.947 Sträucher als Unterholz, nur wo das Luftbild Gehölz zeigt und höchstens 110 m neben der Strecke; danach 247 Aufrufe und 537.000 Dreiecke im Schnitt (Cockpit 251 und 654.000)
 - Kamerastandorte der Mappe: `tools/pruefen/mappen/mtl.js`
+
+- [x] Sträucher aus Tribünen und Bauten ausgesperrt; `klippf` 5 Meldungen, aus Fahrersicht angesehen, nichts sichtbar
+- [x] Schwarzes Lackfeld Kurve 2 als Sichel am Randstein um die ganze Spitze (vorher loses Dreieck in der Mitte), neben Foto geprüft
+- [x] Unterseite der Straßenbrücke m 1900 war tiefschwarz: Baustein `unterLicht(m, s)`, am Bild geprüft
