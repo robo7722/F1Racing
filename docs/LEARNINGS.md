@@ -387,3 +387,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Dächer über mehrere Tribünenstücke** mit gemeinsamen Stoßpunkten durchgehend bauen, Giebel nur an den Enden, sonst zackt der First.
 - **Randsteinenden:** Breite je Streckenpunkt über fünf Punkte einlaufen lassen; der Kunstrasen dahinter ist ein eigener Streifen mit eigenem Auslauf.
 - **Rippen und Tafeln auf Flächen:** Abstand mindestens 5 cm; das allein senkte `klippf` von 54 auf 8.
+
+### Boxengasse (24.12.)
+- **Boxengasse auch von innen ansehen (`S`-Blicke bei m −230 bis −20, seitlich 13 m):** Belag endete 10 bis 40 cm vor Mauer und Boxenfront (grüner Saum); reicht jetzt auf allen Strecken außer Spielberg bis darunter. Leuchtende Banden der Nachtstrecken zeigten hinten Spiegelschrift, behoben in `rueckGrau`.
