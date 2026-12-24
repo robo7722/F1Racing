@@ -75,18 +75,27 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - [x] F5 Arena-Tribünen und Bildschirmwürfel auf Gittermast in der Haarnadel
 - [x] F6 Stahlwand der Schlusskurve, Asphalt bis an die Wand, Düne dahinter aus amtlichen Laserhöhen (`ZAN_DUENE`, bis 17,7 m)
 - [x] F7 Lackflächen Kurve 1 und Kurve 3 (Höhe jetzt mit Querneigung)
-- [ ] offen: `klippf` nach dem Umbau, Kritiker Runde 4
+- [x] `klippf` nach dem Umbau (8 Meldungen, angesehen), Kritiker Runde 4 gelaufen
 
-## Kritiker Runde 4 (24.12.2026): durchgefallen, 4 A, 6 B, 2 C
-- [ ] A1 Lackbänder nach Kurve 3 (m 880): Asphaltflicken im blauen Band, rotes Band aufgerissen, Knick der Trennlinie
-- [ ] A2 Kurve 1 (m 260): glatte graue spitze Flächen hinter der Bande im Dünenhang
-- [ ] A3 Kurve 3 (m 700 bis 760): harte schräge Kante auf der Fahrbahn, Reifenspuren versetzt
-- [ ] A4 Dünenbewuchs: flache Polster auf glattem Boden, im Original geschlossen mit hohem Gras und Buschwerk
-- [ ] B1 Büsche zerfallen in Punktraster
-- [ ] B2 Lackflächen blass, Blau wirkt lila; braune Flecken im Blau
-- [ ] B3 große weiße Sandflächen mit Rillen, im Original kleine beige Stellen
-- [ ] B4 Randsteine am Innenrand Kurve 13 und 14 fehlen (foto_kurve14b)
-- [ ] B5 Kiesbetten überall mit weiß-oranger Wand, im Original Werbebanden
-- [ ] B6 Fahrzeuge im Innenfeld (m 3090) grobe Klötze
-- [ ] C1 grüner Streifen und geprägtes Muster im Auslauf (m 1350)
-- [ ] C2 kugelrunder Baum an der Brücke m 2700
+## Kritiker Runde 4 (24.12.2026): durchgefallen, 4 A, 6 B, 2 C; alle 12 am 24.12. behoben und am Bild geprüft
+- [x] A1 Lackbänder nach Kurve 3 (m 880): Asphaltflicken im blauen Band, rotes Band aufgerissen, Knick der Trennlinie
+- [x] A2 Kurve 1 (m 260): glatte graue spitze Flächen hinter der Bande im Dünenhang
+- [x] A3 Kurve 3 (m 700 bis 760): harte schräge Kante auf der Fahrbahn, Reifenspuren versetzt
+- [x] A4 Dünenbewuchs: flache Polster auf glattem Boden, im Original geschlossen mit hohem Gras und Buschwerk
+- [x] B1 Büsche zerfallen in Punktraster
+- [x] B2 Lackflächen blass, Blau wirkt lila; braune Flecken im Blau
+- [x] B3 große weiße Sandflächen mit Rillen, im Original kleine beige Stellen
+- [x] B4 Randsteine am Innenrand Kurve 13 und 14 fehlen (foto_kurve14b)
+- [x] B5 Kiesbetten überall mit weiß-oranger Wand, im Original Werbebanden
+- [x] B6 Fahrzeuge im Innenfeld (m 3090) grobe Klötze
+- [x] C1 grüner Streifen und geprägtes Muster im Auslauf (m 1350)
+- [x] C2 kugelrunder Baum an der Brücke m 2700
+
+### Behoben (24.12.2026)
+A1/B2 Lack 5,5 cm über dem Asphalt, feines Netz, kräftigere Farben. A2 freier Zug statt gestufter Wandtabelle. A3 Querneigung nach amtlichem Höhenmodell (`bankProfil`), falsche Kuppe weg. A4 Strandhafer (`duenenGras`, eigene Textur, rund 11.600 Büschel), Gras und Sand unregelmäßig. B1 Büsche schrumpfen statt zu rastern. B3 Sand seltener und beiger. B4 Randsteine nach Luftbild. B5 Werbebanden mit erfundenen Marken. B6 Fenster graublau. C1 Grasmuster im Auslauf weg. C2 Bäume breiter.
+Dabei selbst gefunden: Splitter eines Kiesbetts über der Fahrbahn (m 746) und hart beginnende Reifenspur in den Steilkurven, beide im gemeinsamen Baustein behoben.
+
+### Kleine Reste
+- [ ] Dünen m 1737, 2316 und 3700 etwas kahler als auf den Fotos
+- [ ] Lastwagen und Teamgebäude im Fahrerlager vereinfacht
+

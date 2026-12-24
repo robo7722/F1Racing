@@ -194,3 +194,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gehölzinseln:** erst sammeln, dann nur Gruppen ab drei Pflanzen setzen; einzelne Reste wirken wie Kugeln.
 - **Rampen und Schrägen:** den Belag daneben nehmen und in Metern auslegen; gestreckter Beton wirkt verwaschen.
 - **Luftbild Spa:** Ursprung 50.434665 / 5.968656, im Bus-Stop liegt das Spiel rund 6 m neben dem Bild.
+- **Splitter quer über die Fahrbahn (24.12.):** `hStrip` liest am letzten Stück den Wert des Punktes danach. Wer Tabellen nur innerhalb eines Bereichs füllt, muss den Punkt dahinter mitfüllen, sonst springt der Rand auf 0. Prüfung für jede Strecke: `JS=splitter.js bash tools/pruefen/lauf.sh <strecke> <port>`.
+- **Reifenspuren immer mit `spurAuslauf` beenden,** eine Maske allein schneidet sie gerade ab.
+- **Steilkurven:** Querneigung aus dem Höhenmodell messen (`bankProfil`); zu kurze Übergänge wirken wie eine Kuppe auf der Fahrbahn.
+- **Wandtabellen mit steilen Sprüngen** werden durch die Glättung verengt: dort `freierZug` nehmen.
+- **Lokale Bauvariablen (`KART_X`, `excl`)** gibt es in globalen Funktionen nicht; der Fehler verschwindet im `try`. Nach jeder neuen Funktion einen Zähler abfragen. Sperrflächen stehen in `trackGroup.userData.sperr`.
+- **Hohes Gras** braucht eine eigene Halmtextur (`strandhafer.py`), Rasentextur ergibt weiße Schirmchen. Farbe eher dunkel und grün ansetzen, in der Sonne wirkt sie sonst orange.
+- **Prüfskript beendet, Chromium läuft weiter:** nach dem Beenden nach eigenen verwaisten Prozessen sehen (Port im Profilnamen).
