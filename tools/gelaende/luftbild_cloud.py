@@ -6,12 +6,14 @@ linie.json = [[x,z],…] wird gelb eingezeichnet (Streckenlinie: zur Kontrolle d
 import os,sys,io,json,math,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
+# WAYBACK=<Nummer> nimmt eine andere Aufnahme, wenn die aktuelle Wolken zeigt. Achtung: das Datum der Veröffentlichung ist nicht das der Aufnahme! 27982 zeigt Silverstone vom 29.06.2018 (0,5 m), 32246 vom 18.06.2025 (0,34 m); Aufnahmedatum immer über metadataLayerUrl/4 (SRC_DATE2) abfragen
+BASIS='https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+os.environ['WAYBACK'] if os.environ.get('WAYBACK') else 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile'
 la,lo,X,Z,R=map(float,sys.argv[1:6]); z=int(sys.argv[6]); n=2**z*256; mx,my=111320*math.cos(math.radians(la)),110574
 def px(x,y): a=la-y/my; return (lo+x/mx+180)/360*n,(1-math.asinh(math.tan(math.radians(a)))/math.pi)/2*n
 a,b=px(X-R,Z-R),px(X+R,Z+R); T=[(i,j) for i in range(int(a[0]//256),int(b[0]//256)+1) for j in range(int(a[1]//256),int(b[1]//256)+1)]
 def h(t):
     for _ in range(3):
-        try: return t,Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request((f'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{t[0]}/{t[1]}.jpg' if os.environ.get('KARTE')=='gsi' else f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{t[1]}/{t[0]}'),headers={'User-Agent':'map-lookup/1.0'}),timeout=20).read())).convert('RGB')
+        try: return t,Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request((f'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{t[0]}/{t[1]}.jpg' if os.environ.get('KARTE')=='gsi' else BASIS+f'/{z}/{t[1]}/{t[0]}'),headers={'User-Agent':'map-lookup/1.0'}),timeout=20).read())).convert('RGB')
         except Exception: pass
     return t,None
 W=Image.new('RGB',(int(b[0]-a[0]),int(b[1]-a[1])))
