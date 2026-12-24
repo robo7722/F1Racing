@@ -372,3 +372,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Grünliche Stämme trotz neutraler Instanzfarbe:** Die Farbe steckt in der Baumtafel-Textur (`wz_wald_mel.jpg`), dort umrechnen.
 - **Malerei auf der Wiese:** Grasbüschel (`tuft`) dort abschalten, sonst verdecken sie dunkle Flecken; Farben matter als auf dem Foto ansetzen.
 - **Kamerastandorte der Kritiker-Mappen** liegen in `tools/pruefen/mappen/<strecke>.js`; nach jedem Umbau damit neu aufnehmen.
+
+### Suzuka, Kritikerfunde (24.12.)
+- **Gras sticht durch Tribünenstufen oder über einen Weg davor:** Wiesendreiecke am Rand der Ränge erst fein teilen, dann absenken. Die Grenze der Absenkung muss unter einem Bauteil liegen (erste Stufe) oder die Wiese davor als eigener Streifen (`hangNetz`) in einer Linie an die Kante führen; sonst zackt die Graskante.
+- **Höhensprung zwischen den Ästen einer Schikane:** `MULDE` glättet nur `surfH`. Fertige Streifennetze brauchen zusätzlich `muldeNetze()` und `userData.lack` oder `wieseHoch` am Werkstoff.
+- **Feine Linien in Lackflächen sind Risse:** Eckpunkte, die sich mehrere Dreiecke teilen, bei einer Bearbeitung nur einmal verschieben (Menge `fertig`).
+- **Zuschnitt an `WL`/`WR` während des Flächenbaus** nutzt vorläufige Wandabstände und reißt Kerben; in Mulden nicht zuschneiden.
+- **Weißer Beton im Schatten wird blaugrau:** warme, helle Farbe (2,5 / 2,4 / 2,2 auf `TEX.concrete`) und `envMapIntensity` 1,7.
+- **Haus im Hang ohne passende Form:** am Luftbild die Dachform ablesen; Lagerhallen als `halle` mit Satteldach bauen statt mit Bürofassade.
+- **Objekt mit `JSON.stringify(m.userData)` ausgeben** bricht ab (Ringbezug), `Object.keys` nehmen.

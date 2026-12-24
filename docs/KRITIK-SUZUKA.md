@@ -51,16 +51,16 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [ ] offen: Kritiker, Probefahrt, Bänke im Oberrang türkis, gleichförmige Baumkronen, Hallen bei m 1880 und 2300
 
 ## Kritiker Runde 1 (24.12.2026): durchgefallen, 3 A-Funde
-- [ ] R1-1 **A** Tribüne C (Blick vom Rang): Wiese sticht zwischen den Sitzreihen durch die Stufen
-- [ ] R1-2 **A** Schikane: spitzer grüner Keil zwischen zwei Tribünenblöcken, flaches Grasstück vor grauer Front
-- [ ] R1-3 **A** Innenseite der Zielkurve: große leere Wiese, auf dem Foto Fahrerlager mit weißen Zelten, Hallen, Masten
-- [ ] R1-4 B Stirnseite des Boxengebäudes: fensterloser Kasten, im Foto gerundete Nase mit Fensterbändern und Terrassen
-- [ ] R1-5 B Haarnadel: graues Haus steckt schräg im Hang, zwei übereinander sitzende Buschkugeln davor
-- [ ] R1-6 B Zielkurve: grauer Betonkasten auf der Oberkante der Tribüne R vor dem Riesenrad
-- [ ] R1-7 B Rasen durchgehend sattgrün; zur Kirschblüte strohgelb mit grünen Flecken
-- [ ] R1-8 B S-Kurven: Baumgruppe aus Kugelkronen auf dünnen Stämmen, Himmel darunter
+- [x] R1-1 **A** Tribüne C (Blick vom Rang): Wiese sticht zwischen den Sitzreihen durch die Stufen → 24.12.: Wiese unter die Stufen gezogen, Bänke dünner und blasser, am Bild geprüft
+- [x] R1-2 **A** Schikane: spitzer grüner Keil zwischen zwei Tribünenblöcken, flaches Grasstück vor grauer Front → 24.12.: gerade Blöcke mit Umgang; ein kleines Wiesen-V zwischen den rechten Blöcken bleibt als Rest, am Bild geprüft
+- [x] R1-3 **A** Innenseite der Zielkurve: große leere Wiese, auf dem Foto Fahrerlager mit weißen Zelten, Hallen, Masten → 24.12.: Boxeneinfahrt, weiße Mauern, Zelthallen, Zaun, Masten, Nadelbäume, am Bild geprüft
+- [x] R1-4 B Stirnseite des Boxengebäudes: fensterloser Kasten, im Foto gerundete Nase mit Fensterbändern und Terrassen → 24.12.: Obergeschoss mit Fensterband und Terrassengeländer, am Bild geprüft
+- [x] R1-5 B Haarnadel: graues Haus steckt schräg im Hang, zwei übereinander sitzende Buschkugeln davor → 24.12.: drei Hallen mit Satteldach nach Luftbild, gestapelte Büsche weg, am Bild geprüft
+- [x] R1-6 B Zielkurve: grauer Betonkasten auf der Oberkante der Tribüne R vor dem Riesenrad → 24.12.: flacher heller Bau und Zelte, am Bild geprüft
+- [x] R1-7 B Rasen durchgehend sattgrün; zur Kirschblüte strohgelb mit grünen Flecken → 24.12.: Strohanteil .5 und wärmere Tönung, Randstreifen angeglichen, am Bild geprüft
+- [x] R1-8 B S-Kurven: Baumgruppe aus Kugelkronen auf dünnen Stämmen, Himmel darunter → 24.12.: Unterholz an den Baumgruppen (`__suzHolz`), am Bild geprüft
 - [ ] R1-9 B Punktraster am nahen Auto (Startaufstellung, Überblendung an der stehenden Prüfkamera)
-- [ ] R1-10 B Tribüne D/E: Zuschauerweg und türkisgrüner Innenzaun fehlen vor den Rängen
-- [ ] R1-11 C Spoon: Kiesbett endet als spitze Zunge
-- [ ] R1-12 C Zielkurve: Unterkante der Tribüne trifft in Wellen auf die Wiese
+- [x] R1-10 B Tribüne D/E: Zuschauerweg und türkisgrüner Innenzaun fehlen vor den Rängen → 24.12.: Betonweg und türkisgrüner Zaun vor D und E (`__suzWeg`), am Bild geprüft
+- [x] R1-11 C Spoon: Kiesbett endet als spitze Zunge → 24.12.: Ende schmal auslaufend; die schräge Kante ist laut Luftbild echt, am Bild geprüft
+- [x] R1-12 C Zielkurve: Unterkante der Tribüne trifft in Wellen auf die Wiese → 24.12.: Graskante liegt jetzt unter der ersten Stufe, am Bild geprüft
 
