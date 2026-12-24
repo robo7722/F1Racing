@@ -61,13 +61,13 @@ Für kein Spielbild gibt es ein Foto aus Fahrersicht; Tribünen, Boxen, Banden n
 - Klipp-Prüfung: 14 Meldungen (vorher 17), keine neue Art; Tribünen bei m 830, 1680 und 3480 aus Fahrersicht ohne sichtbaren Spalt. Ladefehler: keine.
 
 ## Eigener Vergleich mit dem Streckenrundgang auf Fahrerhöhe (24.12.2026, 53 Fotos von auto-motor-und-sport.de)
-- [ ] F1 m 1330 rechts: Gras sticht in Dreiecken durch den Asphalt
-- [ ] F2 Randsteine orange-weiß statt rot-weiß
-- [ ] F3 Schilderbrücken bei m 1870 und m 2770 (Luftbild und Foto) fehlen
-- [ ] F4 Zaun auch dort, wo das Foto nur eine Leitplanke zeigt (Kurveninnenseiten, Dünen)
-- [ ] F5 Arena-Tribünen rund um Kurve 11/12 (dunkle Ränge hinter dem Kiesbett)
-- [ ] F6 Kurve 14 außen: hohe graue Stahlwand mit Zaun, dahinter Grasdüne, dort keine Tribüne
-- [ ] F7 Lackflächen Kurve 1 (blau, grün) und Kurve 3 außen (rot, orange, blau)
+- [x] F1 m 1330 rechts: Gras sticht in Dreiecken durch den Asphalt
+- [x] F2 Randsteine orange-weiß statt rot-weiß
+- [x] F3 Schilderbrücken bei m 1870 und m 2770 (Luftbild und Foto) fehlen
+- [x] F4 Zaun auch dort, wo das Foto nur eine Leitplanke zeigt (Kurveninnenseiten, Dünen)
+- [x] F5 Arena-Tribünen rund um Kurve 11/12 (dunkle Ränge hinter dem Kiesbett)
+- [x] F6 Kurve 14 außen: hohe graue Stahlwand mit Zaun, dahinter Grasdüne, dort keine Tribüne
+- [x] F7 Lackflächen Kurve 1 (blau, grün) und Kurve 3 außen (rot, orange, blau)
 
 ### Stand F1 bis F7 (24.12.2026, am Bild neben den Rundgangfotos geprüft)
 - [x] F1 Splitter m 1310 bis 1345: Flächenkanten alle 3 m unterteilt; `faltenWeg` riss Löcher in die Wiese, die `fillGroundHoles` eckig stopfte (nur noch ganz bedeckte oder herausstehende Dreiecke entfallen)
