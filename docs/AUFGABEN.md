@@ -61,7 +61,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 ## Reihenfolge der Strecken
 - [x] Spielberg: vom Nutzer abgenommen (3.10 am Handy, 23.12.2026) und Maßstab für alle anderen
 - [x] Ungarn: vorerst fertig (Stand Spielberg, 24.12.); Endabnahme durch den Nutzer im Spiel
-- [~] Barcelona, Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Schritte 4 bis 7
+- [x] Barcelona: vorerst fertig (Stand Spielberg, 24.12.); kleine Reste C11, C12 in `KRITIK-BARCELONA.md`
+- [~] Spa, Zandvoort, Monza: umgebaut, letzte A-Funde behoben. Vor Silverstone nachholen: Schritte 4 bis 7
 - [ ] Silverstone, Shanghai, Montréal, Suzuka, Melbourne, Interlagos (Branch `wahrzeichen-C`)
 - [ ] Monaco, Singapur, Baku (Branch `wahrzeichen-A`)
 - [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
