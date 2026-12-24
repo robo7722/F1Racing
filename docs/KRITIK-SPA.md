@@ -131,3 +131,17 @@ Maßgeblich ist jetzt Runde 8 plus E1 bis E4, alles davon behoben. Die offenen K
 - Bewusst so: Reifenstapel am Raidillon (Foto zeigt sie), Fahrerlager vereinfacht (vom Fahren aus nur über den Zaun zu sehen), Erdwege entfallen (Regel „keine Wege hinter den Banden“).
 - Weiter offen (B/C): Fahrerlager mit weniger Ebenen als auf dem Foto, Kiesspritzer auf dem Asphalt (C12), mehr Laubbäume zwischen den Fichten rechts der alten Boxen.
 - Mappe für den nächsten Kritikerlauf ist vorbereitet (20 Spielbilder, 3 Fotos).
+
+# Runde 9 (24.12.2026): DURCHGEFALLEN, 5 A, 6 B, 1 C (Bildmappe `mappe_spa`)
+- [ ] 1 A Werbetafeln am Sockel der Haupttribüne stecken im Boden, unteres Drittel der Schrift fehlt (spiel_06)
+- [ ] 2 A Hang vor der Tribüne endet als gerader, messerscharfer Schnitt am Unterbau (spiel_05, x 300–325)
+- [ ] 3 A Felsböschung: runder Buckel mit bogenförmig aufgemaltem Fels und grünem Fleck (spiel_03); harter Schnitt am Betonpfeiler, fleckig in Gras (spiel_04); foto_2023_rueckblick: unregelmäßiger Erd- und Felsanschnitt
+- [ ] 4 A Boxenausfahrt am Fachwerkhaus: nackte Betonwand auf dem Fahrbahnrand, eckig geknickte Randlinie, spitze Kehre in der Wiese (spiel_11, spiel_10); Foto: geschwungene Ausfahrt mit Leitplanke
+- [ ] 5 A rechts vor Eau Rouge glatte Wiese mit Wohnhaus, Hütte und drei schräg im Hang steckenden Tribünenblöcken; Fotos 2022/2023: ebene Fläche, dahinter Felsanschnitt, kein Haus (spiel_10, 11). Kein Kies/Asphalt hinter den Banden (Nutzerregel), Haus und Buckel aber ohne Beleg
+- [ ] 6 B Fachwerkhaus: Foto 2022 über dem Vorbau nur ein niedriges Fachwerkgeschoss mit großen Fenstern, hohes verwinkeltes Dach, Anbau, breiter Steinkamin; Balkenenden hängen über den Sockel (spiel_08, 11)
+- [ ] 7 B Kontrollturm: Foto 2023 bräunliches, abgeschrägtes Dach, offene Geschosse mit Geländern, eigener Gerüst- und Treppenturm (spiel_05)
+- [ ] 8 B gelbgrüne, spitze Fetzen im Waldhang, darunter zwei graue abgeschnittene Teile (spiel_15)
+- [ ] 9 B dunkle Keile auf hellem Asphalt (spiel_08, 860–1280)
+- [ ] 10 B nackter Stamm im Astkranz am Boden (spiel_17); Laubbaum löst sich in ein Punktraster auf (spiel_18)
+- [ ] 11 B Häuser am Hang wie Kästen, Gelände schneidet Fenster (spiel_16, 19)
+- [ ] 12 C fast schwarze Tafelrückseite am linken Rand (spiel_00)

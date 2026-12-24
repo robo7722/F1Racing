@@ -12,7 +12,8 @@
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
-| Kritiker | Ungarn Runde 4 (Funde aus Runde 3 behoben), direkt danach Spa (Mappe fertig) | läuft seit 24.12. |
+| Hauptsitzung | Ungarn: Funde aus Kritiker Runde 4 (3 A, 6 B, 3 C) beheben, dann Runde 5 | läuft seit 24.12. |
+| Bot (Branch `grafik-g`) | Spa: Funde aus Kritiker Runde 9 (5 A, 6 B, 1 C) beheben | läuft seit 24.12. |
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; wartet auf Kritiker |
 | Hauptsitzung | Barcelona: Ränder, Randsteine, Lackbänder, Bäume nach Luftbild, neue VIP-Brücke (Rooftop 2024) gebaut und am Bild geprüft; offen: `klippf`/`klippd`, Kontrollturm gegen Foto 2025, Mappe, Kritiker | läuft seit 24.12. |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |

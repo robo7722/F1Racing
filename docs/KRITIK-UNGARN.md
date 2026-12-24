@@ -54,3 +54,17 @@ Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlte
 - [ ] (offen, kleiner Punkt) R3 11 C Wiese zu gleichmäßig, auf Fotos trockener und fleckiger
 - [x] (Säume liegen nie mehr auf Randsteinen) R3 12 C grünlicher Schleier auf dem Randstein, Übergang Gras zu Asphalt unscharf (spiel_05)
 
+
+# Runde 4 (24.12.2026): DURCHGEFALLEN, 3 A, 6 B, 3 C
+- [ ] 1 A Tribünenenden: Sitze der untersten Reihen ragen seitlich über die Betonstufe ins Leere (spiel_22, spiel_10; gemeinsamer Baustein)
+- [ ] 2 A Lücken zwischen Tribünen: glatte Grasrampe schneidet die weißen Stirnwände schräg ab, loses weißes Dreieck mit schwarzem Fleck (spiel_22, 10, 23)
+- [ ] 3 A Baumstämme am Zaun enden gezackt im Dunkeln, wirken wie Stümpfe unter schwebendem Laub (spiel_03, spiel_04)
+- [ ] 4 B Kopfende der Haupttribüne: glatte Platte neben den Rängen, Himmelsspalt, dünne Stange; Foto: schräge Betonpfeiler, offene Ränge (spiel_41, 10)
+- [ ] 5 B Boxenglas milchig hellblau mit Vorhangmuster; Foto oben kräftig blau, unten dunkel spiegelnd (spiel_40, 11)
+- [ ] 6 B Boxen-Erdgeschoss einheitlich Betonputz; Foto: glatte Metalltore mit leuchtenden Fenstern, Kupfersturz, geriffelte schwarze Pfeiler, weiße gezackte Brüstung unter dem Schriftzug (spiel_40)
+- [ ] 7 B Wiese läuft schräg an der Stirnseite des Boxengebäudes hoch (spiel_00)
+- [ ] 8 B Nebengebäude wie Kartons ohne Tür, Sockel, Dachdetail (spiel_09, 01, 04, 06)
+- [ ] 9 B Büsche als einzelne Klumpen auf kahler Wiese (spiel_06, 01, 05)
+- [ ] 10 C Ende der blauen Wand mit schwarzem Spalt, zwei Rottöne (spiel_07)
+- [ ] 11 C Bremstafel 100 verschmilzt mit der Wand (spiel_22)
+- [ ] 12 C Dachuntersicht der Haupttribüne innen fast schwarz (spiel_11, 41)
