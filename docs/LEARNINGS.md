@@ -124,6 +124,13 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gemeinsamer Scratchpad (24.12.):** Bot und Hauptsitzung nie gleiche Skriptnamen; ein Bot-Skript hatte `auf.sh` ersetzt, danach prüfte ich den alten Stand und schloss die Instanz des Bots.
 - **Tore und Türen am Hang** auf die Bodenhöhe davor setzen, sonst schweben sie über dem Sockel.
 
+- **Grashügel vor Fels oder Mauer (Spa 24.12.):** Das Bodenraster hat 17-m-Zellen und überspannt Geländeschnitte (bis 4 m zu hoch). Dort `feinBoden` mit einem feinen Rechteck einsetzen, nicht am Fels drehen.
+- **Kieskante in Stufen:** Asphalt und Kies überlappen 40 cm; bei gleichem `polygonOffset` liegt je Stück ein anderer oben. Der Asphalt hat jetzt −1,5 (Strecken mit gemessenen Rändern).
+- **`MALFL` legt Lackabrieb auf jede Fläche:** auf Asphalt (`d`) sieht das schuppig aus, dort weglassen.
+- **Asphaltfläche plötzlich schwarz:** Bodenflächen mit eigener Höhe brauchen `userData.flat = true`, sonst werfen sie beim Einbacken (`bakeShadows`) den Schatten auf das tiefere Raster darunter.
+- **Gefaltete Streifen auch in Spa (Bus-Stop):** Wiese und Asphalt lagen bis 20 cm über der gemeinsamen Fläche; Dreiecke im Vieleck entfernen (Zähler `__spaFalten`).
+- **Randsteinenden:** flache graue Rampe statt hart endendem Farbfeld; bisher nur Spa, Muster steht vor den Kiesbetten.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

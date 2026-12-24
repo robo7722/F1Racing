@@ -37,6 +37,10 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [~] 10 B Büsche auf der Wiese, Keil am Übergang, grauer Fleck am Randstein
 - [~] B Raidillon-Tribüne: Untergeschosse heller mit Betondecken, Glas, Geländern; Grasflecken im Asphalt daneben
 - [~] B Endurance-Tribüne: Schmalseite, Hang dahinter grün statt braun
+### Spa Runde 10 (24.12.): 5 A, 5 B, 2 C, alle bearbeitet und am Bild geprüft, Kritiker Runde 11 steht aus
+- [x] Funde 1 bis 4 und 6 bis 12 (Einzelheiten in `KRITIK-SPA.md`)
+- [~] 5 A Wiese rechts der alten Boxengeraden: bleibt wegen der Nutzerregel, nur Zelte aus dem Luftbild ergänzt
+
 ### Spa Runde 9 (24.12.): 5 A, 6 B, 1 C; 11 behoben, Kritiker Runde 10 steht aus
 - [x] Funde 1 bis 9, 11 und 12 (Einzelheiten in `KRITIK-SPA.md`)
 - [ ] 10 B Unterholzbüsche am Steilhang schweben und stehen zu hell unter den Fichten; Punktraster beim Überblenden der Bäume (gemeinsame Bausteine, Ursache in `KRITIK-SPA.md`)

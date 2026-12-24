@@ -149,15 +149,17 @@ Maßgeblich ist jetzt Runde 8 plus E1 bis E4, alles davon behoben. Die offenen K
 **Selbst geprüft 24.12.:** 20 Fahrerblicke, `page_errors` leer, Bildmappe `mappe_spa2`. Beim Prüfen zusätzlich gefunden und behoben: Am Raidillon lag die Böschung einer Stehtribüne über den vorderen Reihen der Nachbartribüne. `klippf`: 28 Meldungen (vorher 25), „Boden in Tribüne“ ist weg; offen 7 zu hohe Sockel (vorher 8) und die Flimmer-Meldungen, davon nur zwei Stellen aus der Nähe angesehen (kein Flimmern im Standbild). Kritiker Runde 10 steht aus.
 
 # Runde 10 (24.12.2026): DURCHGEFALLEN, 5 A, 5 B, 2 C (Bilder: mappe_spa2)
-- [ ] 1 A Tribüne an der Eau Rouge hängt in der Luft: Stufenunterseiten frei über der Wiese, kein Gerüst, keine Rückwand; Frontwand unten schräg mit Spalt (spiel_11 x 790–1065, spiel_08 x 30–490)
-- [ ] 2 A Felsabbruch wie aufgeklebter brauner Teppich, senkrecht gefasert, glatte Wand, Grashügel schneidet hinein; Foto 2022: hell, geschichtet, Absätze, Schotter (spiel_11, 10, 04, 03)
-- [ ] 3 A Rote Auslauffläche: zwei ausgefranste Streifen auf Wiese; Foto 2022: zusammenhängendes Asphaltfeld mit geraden Kanten, 2023 grau (spiel_11 x 648–715, spiel_10)
-- [ ] 4 A Fachwerkhaus auf hoher leerer Wand, Fenster ohne Rahmen (spiel_08 x 1030–1280, spiel_11)
-- [ ] 5 A Rechts der alten Boxengeraden leere Wiese; Fotos: befestigte Fläche, Container, Zäune (spiel_10, 11). Gegen Regel „keine Kiesflächen hinter den Banden“ abwägen
-- [ ] 6 B Alte Boxen zu glatt und hell; Foto fast schwarz, kleinteilig, heller Kopfbau (spiel_11, 07, 05)
-- [ ] 7 B Fahrerlager links kahl; Foto: hohe Bäume, dicht belegt (spiel_11)
-- [ ] 8 B Zwei Tribünen vor der Raidillon-Tribüne mit hohen weißen Seitenwänden, eher Gerüst (spiel_09, 14)
-- [ ] 9 B Bäume schablonenhaft, Nadeln verschmiert, rötliche Fäden (spiel_12, 08)
-- [ ] 10 B Lkw wie Spielzeug (spiel_03)
-- [ ] 11 C Kieskante mit Stufen (spiel_17), Lackfläche endet abgeschnitten am grauen Fleck (spiel_19)
-- [ ] 12 C Randsteinenden als flache rote Spitzen (spiel_13, 14)
+- [x] 1 A Tribüne an der Eau Rouge hängt in der Luft: Stufenunterseiten frei über der Wiese, kein Gerüst, keine Rückwand; Frontwand unten schräg mit Spalt (spiel_11 x 790–1065, spiel_08 x 30–490) → 24.12.: Aluminiumgerüst mit Riegeln und Diagonalen, dahinter ringsum dunkle Plane bis in den Boden (`spaG` in `buildStand`)
+- [x] 2 A Felsabbruch wie aufgeklebter brauner Teppich, senkrecht gefasert, glatte Wand, Grashügel schneidet hinein; Foto 2022: hell, geschichtet, Absätze, Schotter (spiel_11, 10, 04, 03) → 24.12.: neu in Bänken mit Absätzen, Fugen und Geröllfuß (`felsNetz`), ockerhell wie Foto 2022. Grashügel: Ursache war das 17-m-Bodenraster, das bis 4 m über dem Gelände lag; dort jetzt feines Netz (`feinBoden`)
+- [x] 3 A Rote Auslauffläche: zwei ausgefranste Streifen auf Wiese; Foto 2022: zusammenhängendes Asphaltfeld mit geraden Kanten, 2023 grau (spiel_11 x 648–715, spiel_10) → 24.12.: zusammenhängendes Asphaltfeld bis zur Reifenmauer (`SPA_RAND`), grau wie 2023, gerade Kanten, ohne Lackabrieb
+- [x] 4 A Fachwerkhaus auf hoher leerer Wand, Fenster ohne Rahmen (spiel_08 x 1030–1280, spiel_11) → 24.12.: Bruchsteinsockel mit Türen und Sprossenfenstern, helle Fensterrahmen. Höhe und Aussehen des Sockels nicht durch ein Foto belegt
+- [x] 5 A Rechts der alten Boxengeraden leere Wiese; Fotos: befestigte Fläche, Container, Zäune (spiel_10, 11). Gegen Regel „keine Kiesflächen hinter den Banden“ abwägen → 24.12.: bewusst Wiese. Laut Luftbild ist es der Platz der Zuschauer, nicht das Fahrerlager (das liegt links der Geraden); Nutzerregel: keine befestigten Flächen hinter den Banden. Ergänzt sind nur die Zelte und Container aus dem Luftbild. Der Kritiker wird die Abweichung vom Foto vermutlich wieder nennen
+- [x] 6 B Alte Boxen zu glatt und hell; Foto fast schwarz, kleinteilig, heller Kopfbau (spiel_11, 07, 05) → 24.12.: fast schwarz, Pfosten, Riegel, Schilder, Klimageräte, heller Kopfbau
+- [x] 7 B Fahrerlager links kahl; Foto: hohe Bäume, dicht belegt (spiel_11) → 24.12.: rund 45 Bäume nach dem Luftbild, dazu Sträucher am Haus
+- [x] 8 B Zwei Tribünen vor der Raidillon-Tribüne mit hohen weißen Seitenwänden, eher Gerüst (spiel_09, 14) → 24.12.: Gerüst und Plane statt weißer Wangen; ebenso die beiden Tribünen in Pouhon (m 3218, 3274)
+- [x] 9 B Bäume schablonenhaft, Nadeln verschmiert, rötliche Fäden (spiel_12, 08) → 24.12.: Fichten und Laubbäume in Gruppen gemischt, Größe und Breite gestreut, rötliche Fäden nicht mehr zu sehen. Die gemeinsamen Baumtafeln selbst sind unverändert, aus der Nähe bleiben die Nadeln etwas weich
+- [x] 10 B Lkw wie Spielzeug (spiel_03) → 24.12.: neuer Sattelzug mit abgesetzter Kabine, Fugen und einzelnen Rädern (nur Spa)
+- [x] 11 C Kieskante mit Stufen (spiel_17), Lackfläche endet abgeschnitten am grauen Fleck (spiel_19) → 24.12.: Kieskante: Asphalt und Kies überlappten mit gleichem Tiefenversatz, lagen abwechselnd oben (behoben für alle Strecken mit gemessenen Rändern). Bus-Stop: gefaltete Streifen entfernt, Asphaltfläche bis an den Innenbogen, weiße Linie durchgehend
+- [x] 12 C Randsteinenden als flache rote Spitzen (spiel_13, 14) → 24.12.: flache graue Rampen, 4 m lang (nur Spa)
+
+**Prüfung am 24.12.:** 20 Fahrerblicke am Endstand neu aufgenommen, keine Ladefehler. `klippf`: 37 Meldungen (Runde 9: 28). Aus der Nähe angesehen: neue Boxen, Fachwerkhaus, Tribünen der Kemmel- und Eau-Rouge-Seite, Haus bei m 6349; dort flimmert nichts sichtbar. Behoben: ein Zelt steckte im Tribünengerüst, zwei Sträucher im Anbau des Fachwerkhauses (danach Bild, kein neuer Klipp-Lauf). „Sockel zu hoch“ sind die Tribünen auf Gerüst oder Hang. Spielberg und Monza: Eckpunktsummen gleich wie 84036dc. Beim grünen Feld der Bus-Stop-Schikane (spiel_19) ist der graue Fleck dahinter das echte Kiesbett, flach gesehen.
