@@ -322,6 +322,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Tafelschrift auf langen Bändern wird gezogen:** Seitenverhältnis der Zeichenfläche gegen Länge × Höhe der Tafel rechnen und die Schrift quer stauchen (Muster `tafel` in Suzuka).
 - **Graue Kästen am Zaun** sind oft Kartenhäuschen: als Streckenposten nach Foto bauen (`__suzPosten`).
 
+### Löcher zwischen zwei Hängen (Suzuka, 24.12., alle Strecken)
+- **Dunkles Dreieck im Hang hinter der Bande:** Die Wiesenstreifen zweier Streckenteile treffen sich nicht, man sieht durch den Spalt auf das 8 m tiefer liegende Raster. Schließt jetzt `hangSpalten()` gemeinsam (außer Spielberg, ebene Strecken und Nordschleife); Liste in `window.__hangSpalt`. Muss nach `tileGround` laufen. `ecken.js` und Rundblicke hatten es nicht gemeldet: Prüfblicke auch in Kurven mit Gegenhang ansehen.
+
 ### Monaco-Haarnadel (24.12.)
 - **Straßenhöhe stimmt, Gelände daneben trotzdem falsch:** `mcCone` zog den Hang auf die tiefere Nachbarstraße, bis 15 m zu tief. Querprofil des Höhenmodells gegen `surfH` legen; Lösung `MC_HAAR`/`mcHaar` (6-m-Raster mit weichem Rand).
 - **Pfähle ohne Krone:** `WB.raeume` entfernte nur Kronen, weil Stämme `CylinderGeometry` sind. Behoben für alle Strecken mit `raeume` (Monaco, Baku, Abu Dhabi). Prüfen: Stämme ohne Krone am selben Ort zählen.
