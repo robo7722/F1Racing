@@ -13,7 +13,7 @@
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | Bot (Branch `grafik-d`) | Shanghai Schritte 1 bis 4 | läuft seit 24.12. |
-| danach Kritiker | Ungarn Runde 2 | wartet auf Behebung |
+| danach Kritiker | Ungarn Runde 2 | Funde behoben, wartet nur noch auf das Ende des Bots |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
 | danach Bot | Montreal, Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
@@ -33,7 +33,7 @@
 - [x] U8b Bremsspuren: alle 16 Anbremszonen in Ungarn angesehen, liegen auf der Ideallinie
 - [x] (24.12., offen nur Nr. 9 Kosten und Nr. 12 Licht) U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
 - [x] (24.12., 4 statt 14 Meldungen, angesehen) U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
-- [~] (Runde 1 am 24.12.: durchgefallen, 6 A, 5 B; Funde in `KRITIK-UNGARN.md`, werden behoben) U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
+- [~] (Runde 1 am 24.12.: durchgefallen, 6 A, 5 B; alle 6 A und 5 B behoben und am Bild geprüft; Mappe für Runde 2 liegt bereit, startet, sobald der Bot fertig ist) U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
 - [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
 
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
