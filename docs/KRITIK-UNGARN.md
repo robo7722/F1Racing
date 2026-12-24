@@ -22,3 +22,17 @@ Grundlage: 23 Spielbilder aus Fahrkameras, Fotos nach dem Umbau 2025 (Boxen, Hau
 - [ ] C12 Nebengebäude als flache weiße Kästen
 
 Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlten in der Mappe (nächste Runde beilegen).
+
+## Kritiker Runde 2 (24.12.2026): durchgefallen, 4 A
+- [ ] R2 1 A Hocker der Kommandostände: Fuß endet über dem Boden, kein Standfuß (spiel_40)
+- [ ] R2 2 A Kurve 1 innen: Leitplanke und Zaun 2 bis 3 m hinter dem Randstein; Luftbild: offene Wiese, nächste Absperrung nach rund 20 m (spiel_30)
+- [ ] R2 3 A kahler, runder Buckel neben dem Tribünenende, anderer Grünton (spiel_21, spiel_09)
+- [ ] R2 4 A zwei schmale weiße Häuser mit rotem Dach auf der Wiese hinter der blauen Wand (spiel_04)
+- [ ] R2 5 B Tribünenende links: Wange in Stufen, Sitze ragen darüber, Knick in der Unterkante (spiel_10, spiel_22)
+- [ ] R2 6 B Rückseite und Stirnseite der Boxen flach, ohne Tiefe (spiel_00, 07, 10)
+- [ ] R2 7 B Asphaltflächen neben der Strecke mit ausgeschnittener Kante, dunkler Keil läuft spitz aus (spiel_12, 07, 05)
+- [ ] R2 8 B ferner Höhenzug: flacher brauner Streifen, treppenförmige Oberkante (spiel_30)
+- [ ] R2 9 B Kugelbäume aufgereiht auf dem Kamm über glatter Wiese (spiel_13, 12, 01)
+- [ ] R2 10 B Schriftzug am roten Feld schmaler als auf dem Foto (breit, kursiv), Zeichen unklar; Tore wie aufgemalt (spiel_40)
+- [ ] R2 11 C Zaundrähte rechts vom Pfosten wellig (spiel_13)
+- [ ] R2 12 C dünne weiße Stütze unter der Dachecke der Haupttribüne, Vermutung (spiel_10)

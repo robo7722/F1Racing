@@ -13,9 +13,10 @@
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
-| Kritiker | Ungarn Runde 2 | läuft seit 24.12. |
+| Hauptsitzung | Ungarn: Funde aus Kritiker Runde 2 (4 A, 6 B, 2 C, `KRITIK-UNGARN.md`) | läuft seit 24.12. |
+| Bot (Branch `grafik-e`) | Montréal Schritte 1 bis 4 | läuft seit 24.12. |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
-| danach Bot | Montreal, Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
+| danach Bot | Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
