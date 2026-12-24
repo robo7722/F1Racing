@@ -42,3 +42,10 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen
 - [ ] Strecke nach dem Umbau nicht probegefahren
 - [ ] Kritiker
+
+## Nachtrag 24.12. (Hauptsitzung), bereit für den Kritiker
+- [x] Löcher zwischen zwei Hängen geschlossen (`hangSpalten`), über 30 Stellen
+- [x] Unterer Rang unter Tribüne B2 läuft jetzt durch (m 636 bis 722, Foto B1/B2)
+- [x] Kiesflecken auf dem Randsteinanfang entfernt, ferner Wald heller und mit wechselnder Höhe
+- [x] `klippf` 8, `klippd` 10 Meldungen, alle angesehen: Frontmauer der Haupttribüne, Kirschbaum m 1680, Uferbewuchs am Teich m 984. Boxendächer werden nicht mehr gemeldet
+- [ ] offen: Kritiker, Probefahrt, Bänke im Oberrang türkis, gleichförmige Baumkronen, Hallen bei m 1880 und 2300
