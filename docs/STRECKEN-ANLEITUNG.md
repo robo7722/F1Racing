@@ -749,6 +749,7 @@ Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild
 1. Boden: Körnung von Asphalt, Randbelag, Kies, Gras so fein wie im Foto; keine dunklen Flecken oder Fetzen; Büschel vorhanden.
 2. Streifen und Randsteine: keine Knicke, Sprünge oder offenen Enden (Anfang und Ende jedes Streifens ansehen).
 2a. Keine kantigen Kurven, keine Dreiecke im Gelände (Nutzer 24.12.2026): `JS=ecken.js` laufen lassen, jede Meldung `sprung`, `lichtkante`, `knick`, `zack` vergrößert ansehen; dazu `rundblick.js` (24 Fahrerblicke). Höhensprünge in Kurven über `MULDE`, nie Fläche für Fläche.
+2b. Mauern und Relief (Nutzer 24.12.2026): Rundgang alle 40 m in beide Richtungen (`rundgang.js`), jedes Bild vergrößert. Lichtkante oben am Stein, eine Mauer aus einer Steinart, keine harten Wechsel, kein Gesims, Pfeiler oder Busch in der Wand
 3. Reifen- und Bremsspuren nur auf der Ideallinie.
 4. Bäume nah: keine hellen Säume, keine Riesenzweige; Hintergrund bewachsen, nichts schwebt.
 5. Tribünen und Boxen: Stirnseiten, Sockel, Unterseiten; keine einfarbigen Blöcke, nichts fast schwarz.

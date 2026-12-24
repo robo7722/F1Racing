@@ -108,6 +108,13 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 ## Beim Zeigen gefunden (24.12.)
 - [x] Haarnadel-Ausgang (m 1290): Klinkerfläche zog sich als steile rote Rampe an der Stützmauer hoch. Jetzt Stufe hinter der Beetmauer und verputzte Stützmauer bis zum Bruchstein; am Bild geprüft
 - [ ] Tunneleingang: Himmel hinter der Stützenreihe und Notausgangsstraße der Schikane schlicht, Fotos mit Rennaufbau fehlen
-- [ ] Nutzerfund 24.12.: Tunneleingang rechts (um m 1520): Reste einer Mauerkrone und Büsche stecken in der Steinwand, Pfeiler davor
-- [ ] Nutzerfund 24.12.: Stützmauer nach der Haarnadel (um m 1340 bis 1400) wechselt hart zwischen drei Steinarten
+- [x] Nutzerfund 24.12.: Tunneleingang rechts: Gesims läuft an den Wandstücken entlang bis in die Pfeiler, lose Büsche entfernt; am Bild geprüft
+- [x] Nutzerfund 24.12.: Stützmauer nach der Haarnadel: überall dieselbe Steinart, Relief nicht mehr umgekehrt; am Bild geprüft
 - [ ] ganze Strecke danach alle 20 m in beide Richtungen auf solche Mauerstellen durchsehen
+
+### Rundgang 24.12. (Nutzer: „Achte auf solche Fehler“)
+- [x] Haarnadel m 1306 (Nutzerfund): Bruchsteinmauer endete frei, dahinter Lücke mit loser roter Kante. Quermauer, Deckel und Mauerkrone gebaut, am Bild geprüft
+- [x] Hôtel de Paris m 840: leere Stirnseite des Ladenvorbaus, jetzt Schaufenster mit Markise
+- [x] m 1000 links: verzerrte Klimageräte in den Fenstern, jetzt hohe Fenster mit passendem Seitenverhältnis
+- [x] Portier m 1426: nackte Stirnwand, jetzt Lisenen, Gesimse und Krone wie an der Front, eine Steinart
+- [ ] m 0 bis 560 und m 1640 bis 3290 ansehen
