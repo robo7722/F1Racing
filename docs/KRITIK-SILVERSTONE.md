@@ -34,6 +34,8 @@ Alle Bauten sind beim Fahren zu sehen. Größter Sehwinkel: Reihe Woodcote 57°,
 - [x] (24.12.) Bäume wie Kugeln auf Stielen: Hecken und Unterholz ergänzt (3.562 Sträucher, `__silHolz`); weit hinten in Blick f22 noch einzelne freie Stämme
 - [x] (24.12.) `splitter.js`: 16 Meldungen waren Fehlalarme (Vielecknetze), Skript berichtigt, jetzt 0
 
+- [x] (24.12.) Büsche steckten in den Wänden der National-Boxen, am Wing und bei Stowe: dort entfernt; `klippf` jetzt 17 Meldungen, alle angesehen
+
 ## Offen
 - [ ] Gelände ist eben gebaut, in echt rund 11 m Höhenunterschied
 - [ ] Kritikerlauf
