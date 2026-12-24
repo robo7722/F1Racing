@@ -1,0 +1,30 @@
+# Shanghai: Punktliste und Funde (Stand 24.12.2026)
+
+Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus einer Spielkamera vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
+
+Fotos nur zum Vergleich benutzt, nicht im Repository: Bilder des Architekten (Haupttribüne, Türme mit Flügelbauten, Boxen, Lotustribünen), dazu Luftbild.
+
+## Sichtmessung (`qc/sicht.js`)
+Größter Sehwinkel beim Fahren: Haupttribüne vorn 60°, ihre Rückseite bzw. ihr Dach 42°, Flügelbauten 27°, Boxenrückseite 9° (ab 260 m), Pavillons im See 5° (ab 180 m). Boxenrückseite und Pavillons bleiben deshalb schlicht; die Baumreihe zwischen Boxen und See entfiel.
+
+## Punktliste
+- [x] Boden: Ausläufe, Kiesbetten, Farbflächen und Absperrungen nach Luftbild (`CHN_RAND`), Draufsicht daneben gelegt; Boxenseite von Start/Ziel Asphalt bis zur Mauer
+- [x] Rasen einheitlich: harte Naht zwischen zwei Körnungen entfernt (m 255, 3015)
+- [x] Randsteine rot-weiß; Bremsspuren an zwölf Stellen angesehen, nur auf der Ideallinie
+- [x] Boxen: Obergeschoss als hohes Glasband, grauer Sichtbeton, roter Streifen in der Boxengasse, Stirnseiten mit Fenstern
+- [x] Türme mit Flügelbauten: heller blaugrüner Glaszylinder, Treppenskelett dunkler, Stützen enden an der obersten Plattform
+- [x] Haupttribüne: zwei Ränge, gemischte Schalensitze (gelb, creme, weinrot, orangerot), Farbkreise unter dem Dach
+- [x] Lotustribünen: helle Membran mit Nähten und hellem Ring, keine Büsche, Posten und Tafel mehr in der Tribüne
+- [x] Zuschauer: Einzelpersonen, 34.396 (vorher 39.005)
+- [x] Bäume und Hintergrund: 24 Blicke rund um die Strecke, runde Laubbäume, nichts kahl
+- [x] Kleine weiße Bauten als offene Zeltpavillons, keine unter einer Werbetafel
+- [x] Wasser im Umland: eigene Textur statt gezeichneter
+- [x] Klipp-Prüfung: `klippd` 21 auf 1, `klippf` 22 auf 1; Ladefehler keine, `__wzWeg` leer
+- [x] Dreiecke und Zeichenaufrufe (sechs Blicke, vorher und nachher): 0,33 bis 1,07 Mio. statt 0,38 bis 1,03 Mio.; 136 bis 416 statt 148 bis 400 Aufrufe
+
+## Offen
+- [ ] Gemeldetes Flimmern an der Dachkante des Flügelbaus (−169, 38 m hoch, m 184): aus zwei Fahrerblicken im Standbild nicht zu sehen, Ursache nicht behoben, in Bewegung nicht geprüft
+- [ ] Stirnseiten der Tribünen an Kurve 1: geschlossene Betonrahmen; das Foto zeigt dort ein offenes Stahlgerüst
+- [ ] Zuschauerwälle an den Enden der Lotustribünen: dafür fehlen echte Höhendaten
+- [ ] `tex.js`: der größte gezeichnete Rest ist eine nicht zugeordnete Fläche (Z3946, 1,9 Mio.); nur gemessen, nicht geklärt
+- [ ] Kritiker

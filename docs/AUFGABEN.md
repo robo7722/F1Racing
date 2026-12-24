@@ -12,8 +12,8 @@
 | Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
-| Bot (Branch `grafik-d`) | Shanghai Schritte 1 bis 4 | läuft seit 24.12. |
-| danach Kritiker | Ungarn Runde 2 | Funde behoben, wartet nur noch auf das Ende des Bots |
+| erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
+| Kritiker | Ungarn Runde 2 | läuft seit 24.12. |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
 | danach Bot | Montreal, Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |

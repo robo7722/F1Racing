@@ -90,7 +90,7 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [x] Haupttribüne mit Metalldach und Flügelbrücken (gleicher Blickwinkel wie zwei Fotos geprüft)
 - [x] Lotusdächer der Haarnadel-Tribünen H und K (je 13, Luftbild)
 - [x] Pavillons im See
-- [ ] Zuschauerwälle an den Enden von H/K (echte Höhendaten nötig); Boden an den Brückentürmen ist noch Gras statt Asphalt (keine Bodenkarte für Shanghai)
+- [ ] Zuschauerwälle an den Enden von H/K (echte Höhendaten nötig)
 - [ ] Garagenzeile (gemeinsames Boxengebäude)
 
 ## suz

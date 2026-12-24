@@ -74,6 +74,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Schrift auf dem Boden in flacher Sicht angeschnitten:** Wellen von wenigen Zentimetern verdecken sie; Höhen des Malnetzes glätten und rund 10 cm anheben.
 - **`KERBL` und `KERBR` können dieselbe Liste sein:** vor einseitigen Änderungen `slice()`.
 - **Gras nur an Grenzen zu Wiese oder Mauer,** zwischen zwei Asphaltsorten nur grauer Staub.
+- **Randasphalt wird durch nachträgliche Farbe nicht dunkler (Shanghai 24.12.):** Die Farbe muss schon beim Erzeugen an `lam()` gehen, sonst greift `asphGrau` mit seinem Sockel.
+- **Harte Naht im Rasen:** Füllstreifen (`gfm`, Kachel 14 m) und Schmalstreifen (`wM`, 5 m) hatten verschiedenes Korn. Beide gleich einstellen (Muster `gU`), auf anderen Strecken beim Umbau darauf achten.
+- **Büsche haben zwei Quellen:** `bu` hinter den Banden und `U` neben den Bäumen. Sperrflächen immer in beiden eintragen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
