@@ -13,6 +13,12 @@ Steht seit 23.12.2026 nur noch in `AUFGABEN.md` (Tafel, Punktliste der laufenden
 - Dunkle Asphaltfelder: Kurve 1 mit Schrift (-285,-235), Kurve 2 Bogen (190,-90), Kurve 4 (350,-740), Kurve 8 (612,-500), Kurve 9 (750,-475), vor Kurve 12 (485,160).
 - Fotos vom Umbau: planetf1.com und f1i.com (nur zum Vergleich, nicht ins Repo).
 
+## Stand 24.12.2026, 05:15 UTC
+- **Ungarn:** alle Funde aus Runde 4 behoben und am Bild geprüft. Läuft: `klippf`, `klippd`, danach Ladetest gemeinsamer Bausteine und Vergleich Spielberg (Eckpunktsumme). Dann Kritiker Runde 5 (Mappe liegt bereit), sobald der Spa-Bot fertig ist.
+- **Spa:** Bot behebt Runde 9 auf `grafik-g`; danach übernehmen, laden, Runde 10.
+- **Danach:** Barcelona Reste und Runde 13; Bot: Melbourne, dann Interlagos.
+- Hilfsskripte im Scratchpad: Hauptsitzung `haupt_auf.sh`, Bot mit eigenem Präfix; gleiche Namen haben sich gegenseitig überschrieben.
+
 ## Stand Cloud-Sitzung (23.12.2026, Branch `grafik-modelle`, nichts auf `main`)
 - **Barcelona:** fertig umgebaut, Kritiker R12 durchgefallen, A-Funde behoben, nicht erneut geprüft.
 - **Spa:** Runde 8 durchgefallen (6 A), alle sechs überarbeitet (`59a2813`), B7 bis B12 offen. Davor: alle Funde bis Runde 7 umgebaut (Fahrerlager, langer weißer Bau, Schieferhang unter dem offenen Rang, Betonsockel, Boxenausfahrt mit Wiese, Lacklinien glatt, grünes Band direkt vor der Tribüne). Klipp-Prüfung: 35 Meldungen, an den Stellen aus Fahrersicht bisher nichts sichtbar. Kritiker läuft.

@@ -760,3 +760,13 @@ Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild
 - Zuschauer auf seitlich sichtbaren Tribünen: `crowdEinzeln(ton)`.
 - Kurz gemähter Rasen: Strecke bei `kurz` in `grassTufts` eintragen.
 - Höfe und Häuser der Alpen: Zweig `alpin` in `bau` (Sockel, Tore, Läden, Hofbäume).
+
+### Ränder messen statt schätzen (24.12.2026)
+1. Spiel und Luftbild entlang der Strecke abrollen: `tools/pruefen/abroll.js` in der offenen Strecke ausführen, Ergebnis an `tools/gelaende/abrollen.py <datei> <Breite> <Länge> <Ziel>` geben (Ursprung der Strecke). Beide Streifen liegen dann untereinander.
+2. Abstände zur Fahrbahnkante ablesen und in eine Tabelle je Strecke eintragen (Muster `BCN_RAND`, `SPA_RAND`, `CHN_RAND`, `MTL_RAND`), in `RAND` anmelden. Felder: `kante` = Werte zählen ab Fahrbahnkante, `A` = Asphaltauslauf links/rechts, `S` = Randsteine je Seite, `F` = lackierte Bänder.
+3. Kies- und Asphaltkanal der Bodenkarte zwischen den Banden abschalten, Bäume je 50 m gegen das Luftbild zählen.
+4. Wände nach dem Versetzen gegen Tribünen, Tafeln und Bäume prüfen.
+5. Fahrtrichtung, Boxenseite und Streckenlinie zuerst prüfen, danach erst bauen.
+
+### Hallen und Nebengebäude am Hang (24.12.2026)
+Tore sitzen auf der Bodenhöhe unmittelbar davor (`placeY` am Tor), nicht auf der höchsten Bodenhöhe des Hauses; der Sockel reicht bis unter das Gelände.

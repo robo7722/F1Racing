@@ -113,6 +113,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`sink().q`:** die ersten beiden Punkte dürfen nicht gleich sein, sonst Loch oder falsche Seite. Metall mit Umgebungslicht wirkt viel greller als der Farbwert, dunkler ansetzen.
 - **Weiß auf `TEX.runoff`** braucht über 10 % Buntheit, sonst wird es grau. Reifenmatten bis in den Boden ziehen. Stamm unter der Krone dunkel auslaufen lassen, sonst wirkt er wie ein Stumpf.
 
+- **Gemeinsamer Scratchpad (24.12.):** Bot und Hauptsitzung nie gleiche Skriptnamen; ein Bot-Skript hatte `auf.sh` ersetzt, danach prüfte ich den alten Stand und schloss die Instanz des Bots.
+- **Tore und Türen am Hang** auf die Bodenhöhe davor setzen, sonst schweben sie über dem Sockel.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
