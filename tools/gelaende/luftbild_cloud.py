@@ -6,7 +6,7 @@ linie.json = [[x,z],…] wird gelb eingezeichnet (Streckenlinie: zur Kontrolle d
 import os,sys,io,json,math,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
-# WAYBACK=27982 (Umgebungsvariable) nimmt eine ältere Aufnahme (hier April 2025), wenn die aktuelle Wolken zeigt; Nummern: waybackconfig.json von Esri
+# WAYBACK=<Nummer> nimmt eine andere Aufnahme, wenn die aktuelle Wolken zeigt. Achtung: das Datum der Veröffentlichung ist nicht das der Aufnahme! 27982 zeigt Silverstone vom 29.06.2018 (0,5 m), 32246 vom 18.06.2025 (0,34 m); Aufnahmedatum immer über metadataLayerUrl/4 (SRC_DATE2) abfragen
 BASIS='https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+os.environ['WAYBACK'] if os.environ.get('WAYBACK') else 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile'
 la,lo,X,Z,R=map(float,sys.argv[1:6]); z=int(sys.argv[6]); n=2**z*256; mx,my=111320*math.cos(math.radians(la)),110574
 def px(x,y): a=la-y/my; return (lo+x/mx+180)/360*n,(1-math.asinh(math.tan(math.radians(a)))/math.pi)/2*n
