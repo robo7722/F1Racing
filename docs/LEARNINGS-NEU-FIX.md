@@ -13,3 +13,4 @@
 - **Zwei Reihen Kommandostände übereinander (Baku):** Standardbaustein und eigener Bau standen am selben Ort; einen abschalten.
 - **Grundebene bei `ground: 'city'` ist asphaltbraun:** Lücken im Belag wirken wie Erdflecken.
 - **Farbe auf Fotofassaden:** Werkstofffarbe = Zielwert geteilt durch Mittelwert der Textur, nicht nach Gefühl.
+- **Kiessaum quer auf der Fahrbahn (Ungarn m 2190):** Das Kiesbett wird an die Fahrbahnkante geklemmt, der Saum darum wurde es nicht. `splitter.js` hat es nicht gemeldet. Säume immer mit derselben Grenze bauen wie die Fläche.
