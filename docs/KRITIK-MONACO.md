@@ -60,3 +60,13 @@ Die Werte mit Autos schwanken von Lauf zu Lauf.
 - [ ] m 3044: Unterseite der Brücke sehr dunkel
 - [ ] Altfunde aus `wahrzeichen-A` nicht nachgearbeitet: Kasino (Figuren, Stuck), Hôtel de Paris (glatte Rundtürme), Fairmont (Vorfahrt)
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft
+
+## Vergleich mit neuen Fotos (Hauptsitzung 24.12.2026, Galerien 2024 bis 2026)
+Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Mappe (nicht im Repository).
+- [ ] MF1 Boxen: drei offene Geschosse mit Gästen, abschnittsweise hellrote Dächer, Markisen; gebaut ist die graue Generatorform
+- [ ] MF2 Haarnadel: Verkehrsinsel mit heller Steinmauer, dichten Blumen und Palmfarnen fehlt bzw. ist kaum bepflanzt; Randstein innen rot-weiß rundum
+- [ ] MF3 Haarnadel, linke Innenbande: Knick und Versatz in der Schrift (spiel_07, Bildmitte links)
+- [ ] MF4 Haarnadel außen: große dunkle Werbetafel über der Bande und Gerüsttribüne im Hang fehlen (Sicht prüfen)
+- [ ] MF5 Bäume am Felsen zu hell und gelbgrün, im Foto dunkles Grün mit Häuserreihe darüber
+- [ ] MF6 Tribünen am Hafen: blaue Sitze, Stahlgerüst sichtbar
+- [ ] MF7 Schirmkiefern hinter Sainte-Dévote mit dunkler flacher Krone

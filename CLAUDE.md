@@ -43,6 +43,7 @@
 - **Alle Strecken auf den Stand von Spielberg (Anweisung vom 23.12.2026):** Spielberg ist vom Nutzer abgenommen und der Maßstab. Jede Strecke wird mit derselben kritischen Prüfung (Selbstprüfliste, Klipp-Prüfung, Foto daneben, Kritiker, A-Funde behoben) fertig gemacht und dann mit Bildern übergeben, danach ohne Pause die nächste. Die Arbeit immer mit einem Bot teilen.
 - **Wann eine Strecke fertig ist (Anweisung vom 24.12.2026):** „Wenn eine Strecke den Stand von Spielberg erreicht, dann ist die erstmal fertig. Finale Abnahme mache ich dann im Spiel.“ Stand von Spielberg heißt: Kritiker ist gelaufen, alle A-Funde und die auffälligen B-Funde sind behoben und am Bild geprüft, `klippf` und `klippd` angesehen, keine Ladefehler; kleine Reste stehen ehrlich in der Liste. Danach keine weitere Kritikerrunde, sondern sofort die nächste Strecke.
 - **OneDrive (Anweisung vom 23.12.2026):** Auf OneDrive und den Vault darf immer zugegriffen werden; Notizen dort ohne Rückfrage lesen und nachführen.
+- **Keine kantigen Kurven (Anweisung vom 24.12.2026, gilt für alle Strecken):** „Halte Ausschau nach solchen kantigen / eckigen Kurven, auch bei anderen Strecken.“ Fahrbahnrand, Randsteine, Lackflächen, Bodenschrift, Asphalt- und Kieskanten verlaufen glatt, ohne Ecken, Zacken, Knicke oder unruhige Höhen. Auf jeder Strecke mit `tools/pruefen/ecken.js` messen und aus Fahrersicht vergrößert ansehen, auch auf den schon vorerst fertigen. Anlass: Senna-S in Interlagos.
 
 ## Aufgaben und Learnings (werden automatisch mitgeladen)
 @docs/AUFGABEN.md

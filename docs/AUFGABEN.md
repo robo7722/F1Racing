@@ -23,6 +23,7 @@
 | erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; Kritiker Runde 10 durchgefallen |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
 | erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
+| Hauptsitzung | Interlagos: Bodenschrift im Senna-S zerhackt (Nutzerfund 24.12., NF1), vor dem Kritiker beheben | offen |
 | danach Kritiker | Interlagos, Montréal, Suzuka, Melbourne, Monaco | wartet |
 | danach Bot | Baku | wartet |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
@@ -54,6 +55,12 @@
 - [~] N5 Glättung der Bodenstreifen: Spielberg und Ungarn angesehen, gut; offen: übrige Strecken laden, Spa, Barcelona, Monza ansehen
 - [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
+
+## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
+- [ ] K1 Interlagos Senna-S: Lackfläche und Schrift neu, glatt wie im Foto; ebenso Kurve 4 und die dritte Schrift („BRASIL“)
+- [ ] K2 Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
+- [ ] K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur
+- [ ] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
 ## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)
 Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet immer ein Bot (nur während eines Kritikerlaufs nicht).

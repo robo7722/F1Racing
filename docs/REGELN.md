@@ -44,3 +44,4 @@ Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]`
 34. – Aufräumen: Testprofile, hängende Prozesse, alte Bilder; nur Eigenes löschen.
 35. – Nichts Unfertiges ankündigen oder als fertig melden; messen statt vermuten.
 36. – Repository ist öffentlich: keine persönlichen Angaben, keine Schlüssel.
+37. – Keine kantigen Kurven: Ränder, Randsteine, Lackflächen, Bodenschrift und Asphaltkanten verlaufen glatt (Nutzer 24.12.2026); mit `ecken.js` messen und vergrößert ansehen.
