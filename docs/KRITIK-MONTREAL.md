@@ -43,3 +43,13 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen
 - [ ] Belag im Fahrerlager in der Draufsicht grün statt grau; aus Fahrersicht nicht aufgefallen
 - [ ] Kritiker
+
+## Fotoabgleich mit Bildern des Veranstalters (gpcanada.ca, 24.12.2026)
+Quelle: Tribünenseiten von gpcanada.ca (Grandstand 1, 11, 12, 24, 31, 34, 46, 47) und Mercedes-Galerien 2025/2026.
+- [ ] M1 Kurve 2: Wiesenkeil hinter dem inneren Randstein schwarz bemalt, gelbe Schrift
+- [ ] M2 Haarnadel: Auslauf außen blau, zur Mauer hin grün, große weiße Schrift (statt grauem Asphalt mit kleiner Schrift)
+- [ ] M3 Haarnadel innen: abgesperrte Fläche mit Banden, Großbildschirm auf dunkelrotem Pfosten mit Lautsprechern
+- [ ] M4 Kurve 8/9: Wiesendreieck mit grünem Lackfeld
+- [ ] M5 Tribünen: helle Treppengänge zwischen den Blöcken, blaue Verkleidung unten, volle Ränge
+- [ ] M6 Hochhäuser der Innenstadt und Biosphère über den Bäumen aus der Haarnadel sichtbar
+- [ ] M7 Mauern in Kurve 1/2, 8/9 und Haarnadel durchgehend mit Banden (Fotos zeigen dort kein nacktes Beton)
