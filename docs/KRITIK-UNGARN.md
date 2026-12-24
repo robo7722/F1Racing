@@ -41,16 +41,16 @@ Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlte
 
 ## Kritiker Runde 3 (24.12.2026): durchgefallen, 4 A
 (Dateinamen des Kritikers teils verschoben, Stellen am Bild zugeordnet)
-- [ ] R3 1 A Schriftfläche Kurve 1: Schrift rechts angeschnitten, rotes Zeichen in zwei Flecken, heller Streifen zwischen Linie und dunkler Fläche (Luftbild: dunkel bis an die Linie)
-- [ ] R3 2 A Erdbuckel an Tribünenenden: rund, olivfarben, heben sich von der Wiese ab (spiel_21, spiel_09)
-- [ ] R3 3 A Gebäude am Hang auf 3 bis 4 m hohen grauen Sockeln (spiel_09, 06, 13, 04)
-- [ ] R3 4 A Stirn- und Rückseite der Boxen wie ein beklebter Kasten (spiel_00, 10, 07)
-- [ ] R3 5 B ferne Bäume als gleichförmige Kugeln mit harten Umrissen (spiel_08, 05, 06, 31)
-- [ ] R3 6 B blaue Streckenbegrenzung ohne Material; Luftbild: einzelne Segmente, helle und dunkle Abschnitte
-- [ ] R3 7 B Boxenfront: Schriftform, Zeichen als Klecks, Tore fast schwarz statt braun-metallisch, Feldbeschriftung, heller Schlitz über den Toren (spiel_40)
-- [ ] R3 8 B Haupttribüne: grellweiße Streifen über den dunklen Öffnungen, Dachuntersicht einheitlich grau (spiel_41)
-- [ ] R3 9 B Überführung am Ende der Geraden: glatte Platte, Böschungen senkrecht abgeschnitten, streifiges Gras (spiel_00)
-- [ ] R3 10 B dunkles Asphaltfeld mit scharfer Spitze (spiel_12); im Luftbild vorhanden, Spitze trotzdem brechen
-- [ ] R3 11 C Wiese zu gleichmäßig, auf Fotos trockener und fleckiger
-- [ ] R3 12 C grünlicher Schleier auf dem Randstein, Übergang Gras zu Asphalt unscharf (spiel_05)
+- [x] (Schrift und Zeichen vom Luftbild abgelesen, dunkel bis an die Linie) R3 1 A Schriftfläche Kurve 1: Schrift rechts angeschnitten, rotes Zeichen in zwei Flecken, heller Streifen zwischen Linie und dunkler Fläche (Luftbild: dunkel bis an die Linie)
+- [x] (Enden flach, Farbe wie die Wiese) R3 2 A Erdbuckel an Tribünenenden: rund, olivfarben, heben sich von der Wiese ab (spiel_21, spiel_09)
+- [x] (Untergeschosse mit Fenstern, niedriger Sockel) R3 3 A Gebäude am Hang auf 3 bis 4 m hohen grauen Sockeln (spiel_09, 06, 13, 04)
+- [x] (Glasbänder, Lamellen, anthrazites Erdgeschoss wie die Front) R3 4 A Stirn- und Rückseite der Boxen wie ein beklebter Kasten (spiel_00, 10, 07)
+- [ ] (gemeinsamer Baum-Baustein wie im abgenommenen Spielberg, bleibt) R3 5 B ferne Bäume als gleichförmige Kugeln mit harten Umrissen (spiel_08, 05, 06, 31)
+- [x] (Farbe gleichmäßiger, Relief, leicht matt) R3 6 B blaue Streckenbegrenzung ohne Material; Luftbild: einzelne Segmente, helle und dunkle Abschnitte
+- [x] (Schrift, Tore, Nummern, Schlitz geschlossen) R3 7 B Boxenfront: Schriftform, Zeichen als Klecks, Tore fast schwarz statt braun-metallisch, Feldbeschriftung, heller Schlitz über den Toren (spiel_40)
+- [x] (Rückwand bis unter den Oberrang, Untersicht gegliedert) R3 8 B Haupttribüne: grellweiße Streifen über den dunklen Öffnungen, Dachuntersicht einheitlich grau (spiel_41)
+- [x] (Textur am Hang abgewickelt, keine Streifen mehr) R3 9 B Überführung am Ende der Geraden: glatte Platte, Böschungen senkrecht abgeschnitten, streifiges Gras (spiel_00)
+- [x] (im Luftbild ein gerades Ende wie bei uns, Spitze ist nur der flache Blick; dafür Wände an sieben Stellen nach Luftbild bis 18 m nach außen gesetzt) R3 10 B dunkles Asphaltfeld mit scharfer Spitze (spiel_12); im Luftbild vorhanden, Spitze trotzdem brechen
+- [ ] (offen, kleiner Punkt) R3 11 C Wiese zu gleichmäßig, auf Fotos trockener und fleckiger
+- [x] (Säume liegen nie mehr auf Randsteinen) R3 12 C grünlicher Schleier auf dem Randstein, Übergang Gras zu Asphalt unscharf (spiel_05)
 
