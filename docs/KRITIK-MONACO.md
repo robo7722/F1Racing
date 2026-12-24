@@ -1,0 +1,62 @@
+# Monaco: Punktliste und Funde (Stand 24.12.2026)
+
+Ablauf wie Spielberg, Schritte 1 bis 4. Der Kritiker ist hier noch NICHT gelaufen. „Geprüft“ heißt: Bild aus Fahrersicht vergrößert angesehen, neben Foto oder Luftbild, soweit vorhanden.
+
+Fotos und Luftbild nur zum Vergleich benutzt, nicht im Repository. Lage der Gebäude: OpenStreetMap. Höhen: IGN RGE ALTI. Luftbild: Esri World Imagery, Aufnahme 07.08.2025 (ohne Rennaufbauten).
+
+## Streckenlinie
+Linie im Mittel (Median) 0,57 m neben der Karte, Fahrtrichtung und Startlinie richtig, nicht verändert. Das Höhenprofil ist neu nach dem amtlichen Höhenmodell. **Alte Bestzeiten sind dadurch nur bedingt vergleichbar; eine Probefahrt steht aus.**
+
+## Sichtmessung (`sicht.js`, größter Sehwinkel beim Fahren)
+Hafenkai 84°, Auditorium 76°, Fürstenfelsen 72°, Fairmont 72°, Yachtclub 70°, Hôtel de Paris 55°, Café de Paris 50°, Boxen 48°, Kasino 48°, Kirche Sainte-Dévote nur 12° (an 2 von 50 Standorten). Palast, Ozeanographisches Museum und Kathedrale verdeckt: schlicht gelassen.
+
+## Punktliste
+- [x] Höhenprofil nach dem Höhenmodell, Stützmauern und Böschungen folgen ihm
+- [x] Leitplanken an gemessener Lage, Randsteine und Auslaufflächen nach dem abgerollten Luftbild, keine erfundenen Kiesflächen
+- [x] Banden mit Planen in eigenen, erfundenen Marken; Schrift nicht angeschnitten
+- [x] Neue Schikane: durchgehende Bande um den Notausgang (`MC_FREI`), Asphaltfläche ohne Knick und ohne Flimmern (m 2060 bis 2170)
+- [x] Haarnadel: bepflanzte Insel mit Mauer, roter Belag, Mauer außen
+- [x] Tunnel: Lamellen zur Seeseite, runde Stützen, Leuchtenreihen
+- [x] Rascasse: Restaurant mit Terrasse nach Foto
+- [x] Boxengebäude auf die echte Länge begrenzt, Stirnseite mit Glasfront, Platanen davor schlank (steckten im Gebäude)
+- [x] Gerüsttribünen am Hafen, an der Start-Ziel-Geraden und in Kurve 1, Einzelpersonen als Zuschauer
+- [x] Startportal und Brücken auf richtiger Höhe (vorher nur rund 1 m lichte Höhe)
+- [x] Pflaster des Hafenkais lag bei m 2292, 2362 und 2898 quer über der Fahrbahn: entfernt, mit `mco_i.js` über die ganze Runde gegengeprüft
+- [x] Mauern als Bruchstein in Metern ausgelegt, Pflaster an steilen Stellen nicht mehr gezogen, Farbe grauer
+- [x] Kugelbüsche durch Baumtafeln ersetzt
+- [x] Reifenspuren nur auf der Ideallinie (24 Fahrerblicke)
+- [x] Ladefehler: `FEHLER_SEITE []`; ein Netz mit ungültigen Zahlen (Rückseite der Tafel an der Boxenstirn) gefunden und behoben
+- [x] Lochsuche: 3.469 Strahlen zwischen den Absperrungen, kein Loch, keine tiefer liegende Fläche
+- [x] `splitter.js`: 0 Splitter auf der Fahrbahn
+- [~] Klipp-Prüfung: `klippf` 91 Meldungen am vorletzten Stand (danach nur noch Mauer- und Fassadenfarbe geändert), `klippd` 86 (vor den letzten Korrekturen), weitgehend dieselben Stellen. Aus Fahrersicht an 24 Blicken in der Nähe der Stellen angesehen, dort nichts sichtbar; **nicht jede Meldung einzeln aus der Nähe geprüft**.
+  - „Steckt in“ an den Boxen (Platanen): nachgemessen, Kronen reichen bis rund 13,6 m, die Fassade beginnt bei 15,0 m
+  - „Sockel zu hoch“ (17): Gerüsttribünen auf Stahlrohr, in echt ebenfalls aufgeständert
+  - „Flimmern“ (19): Stoßkanten an Boxen, Hausfronten und Tunneldecke; in Standbildern nicht zu sehen, in Bewegung nicht geprüft
+- [x] `tex.js`: gezeichnet nur Banden, Schriften, Randsteine und Zielflagge; einfarbig Wasser, Glas, Kleinteile und ein Lambert-Werkstoff, der nicht einzeln zugeordnet ist
+- [x] `__wzWeg` (Altpunkt): die Zahl zählt in Monaco nur Bäume und Büsche, die aus Häusern entfernt werden, keine fehlenden Gebäude. `__standWeg` ist leer
+- [x] Spielberg unverändert (Eckpunktsumme bei festem Zufall gleich: 245 Netze, 11.324.171 Eckpunkte), Singapur und Baku laden ohne Fehler (nur geladen, nicht angesehen)
+
+## Kosten (gleiche Blicke, alter und neuer Stand mit derselben Messung)
+| | vorher (fc72abb) | nachher |
+|---|---|---|
+| Zeichenaufrufe im Mittel | 299 | 323 |
+| Dreiecke im Mittel / höchstens | 1,10 Mio. / 1,83 Mio. | 1,04 Mio. / 1,77 Mio. |
+| ohne Autos: Zeichenaufrufe | 227 | 254 |
+| ohne Autos: Dreiecke im Mittel / höchstens | 782.000 / 1,11 Mio. | 745.000 / 1,10 Mio. |
+
+Die Werte mit Autos schwanken von Lauf zu Lauf.
+
+## Offen
+- [ ] **Lage der Boxengasse:** In echt liegen die Garagen zur Hafenseite, die Boxengasse zwischen Gebäude und altem Kai. Im Spiel liegt die Boxengasse an der Geraden, weil die gemeinsame Boxenfahrt das so braucht
+- [ ] Altpunkt V4 „Monaco-Absturz“: in der Cloud nicht nachgestellt (alle Ladeläufe dieser Sitzung ohne Absturz). Ob das Handy genug Speicher hat, zeigt nur ein Test dort
+- [ ] 24 bis 27 Zeichenaufrufe mehr als vorher; insgesamt bleibt Monaco mit über 1 Mio. Dreiecken eine der schwersten Strecken
+- [ ] m 2130 rechts: kleiner sandfarbener Fleck an der Bande des Notausgangs
+- [ ] Boxengebäude: Bauform nach dem gemeinsamen Generator; auf Fotos ist die Glasfront schräg und durchgehend
+- [ ] Kurve 1: die große Schirmpinie am Straßenrand (Foto) fehlt, Hügelhäuser ferner Bauart oft braun und gleichförmig
+- [ ] Portier und Hafenkai: gepflasterte Flächen hinter der Bande wirken leer, keine Laternen, Zelte und Fahrzeuge
+- [ ] Keine Menschen auf Balkonen und Yachten, auf Fotos sind sie voll besetzt
+- [ ] m 2060 rechts: Pflasterrampe hinter dem Notausgang leicht wellig
+- [ ] m 1290: Mauer oben links glatt grau statt Bruchstein
+- [ ] m 3044: Unterseite der Brücke sehr dunkel
+- [ ] Altfunde aus `wahrzeichen-A` nicht nachgearbeitet: Kasino (Figuren, Stuck), Hôtel de Paris (glatte Rundtürme), Fairmont (Vorfahrt)
+- [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft
