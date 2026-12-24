@@ -52,7 +52,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Silverstone | ✅ | ✅ | 🔶 | ✅ wz_sil_wing | 🔶 | ⬜ | Bot C |
 | Shanghai | ✅ 24.12. | ✅ | – | ✅ wz_chn | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-d` |
 | Montréal | ✅ 24.12. | ✅ | – | ✅ wz_mtl | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-e` |
-| Suzuka | 🔶 Seen neu | ✅ | ✅ | ✅ wz_suz | 🔶 | ⬜ | Bot C |
+| Suzuka | ✅ 24.12. | ✅ | ✅ | ✅ wz_suz | 🔶 Kritiker steht aus | ⬜ | Bot, Branch `grafik-f` |
 | Melbourne | ⬜ Höhen | OSM der Bots | – | ✅ wz_mel | 🔶 | ⬜ | Bot C |
 | Interlagos | ✅ | 🔶 geholt | 🔶 | ✅ wz_bra | 🔶 | ⬜ | Bot C |
 | Nürburgring | 🔶 Laserscan-Gelände | ⬜ | – | ✅ wz_nos | 🔶 | ⬜ | Bot D |
@@ -89,7 +89,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | **Überall gleich** | Autos ❌ | Fahrer ⬜ | Reifen ⬜ | Lenkrad ⬜ | Cockpit ⬜ | Hände ⬜ | Regen, Nacht ⬜ |
 
 ## Ohne Stufen (Nutzer 22.12.2026: Tribünen, Banden, Reifenstapel, Absperrungen)
-- Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg, Ungarn (23:26 angesehen) · 🔶 Spa, Barcelona umgebaut · ⬜ Suzuka, Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
+- Tribünen: `standSchief`, Abgleich mit Fotos in TRIBUENEN-HANG.md. ✅ Spielberg, Ungarn (23:26 angesehen) · 🔶 Spa, Barcelona, Suzuka umgebaut · ⬜ Interlagos (Bot C), Madrid, Austin, Mexiko (Bot B)
 - Reifenstapel/Blöcke gemessen, größte Stufe 0,000 m: Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Interlagos, Suzuka, Austin, Madrid; Montréal, Monza, Silverstone, Melbourne im Spiel eben; Mexiko und Abu Dhabi ebenfalls 0,000 m; Las Vegas, Singapur 0,000 m; Monaco und Baku ohne Reifenreihen; Nordschleife und übrige Golfstrecken noch zu messen
 - Schwebende Gebäude (gültige Prüfung, Testkiste erkannt): 0 in Spa, Spielberg, Barcelona, Ungarn, Zandvoort, Monza (23.12., Lauf vor 1:20 Uhr)
 - Leitplanken, Mauern, Zäune: durchgehende Linienzüge, bauartbedingt stufenlos

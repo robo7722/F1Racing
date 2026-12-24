@@ -100,6 +100,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Senkrechte Streifen im Gras steiler Böschungen:** Textur war von oben projiziert; am Hang abwickeln (`hangNetz`, alle Strecken außer Spielberg).
 - **Heller Schlitz oder weißer Streifen an Bauten:** meist fehlt ein Stück Rückwand oder Untersicht, der Himmel scheint durch. Glas ohne UV zeigt das ganze Kachelraster.
 - **Lücke oder Stufe am Beginn eines freien Zauns (24.12.):** `vStrip` zieht das letzte Wandstück bis zum Punkt i + 1. Dieser Punkt darf für den Aufprall nicht versetzt werden (Schleife ab `a + 1`) und muss auf dem Anfang des freien Zugs liegen. `freierZug` hat dieselbe Zaunhöhe (3,2 m) und Maschenweite wie der Zaun an der Strecke.
+- **Gelände neben der Strecke zuerst gegen das amtliche Höhenmodell legen (Suzuka 24.12.):** Steht eine Tribüne auf einem Sockel, ist oft der Hang falsch, nicht die Tribüne. Der Rückhang einer Tribüne kann die dahinterliegende begraben.
+- **Gefaltete Grasstreifen in engen Kurven:** Der Streifen überschlägt sich und liegt dann als Wiese über dem Asphalt. Mit einem Strahl von oben suchen und die Dreiecke entfernen (Zähler `__suzFalten`).
+- **Boxenende in der Draufsicht ansehen, beide Enden:** Der gemeinsame Boxengenerator baut sonst erfundene Boxen weiter. Bereich je Strecke mit `pit0` und `pitE` begrenzen.
+- **Keine zweite Asphaltplatte über die Bodenkarte legen:** Sie sticht in Flecken durch und hat eine andere Helligkeit.
+- **Werbetafeln zwischen zwei Streckenteilen** zeigen dem anderen Teil ihre leere Rückseite: dort weglassen.
+- **Schmale Bänder vor Schaumblöcken** verschwinden stellenweise dahinter: Versatz aus der Tiefe der Blöcke nehmen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

@@ -1,14 +1,15 @@
 """Luftbild entlang der Strecke abgerollt (nur zum Vermessen, nicht fürs Spiel): je Zeile 500 m, oben links der Fahrbahn, unten rechts.
    python3 tools/gelaende/abrollen.py <ausgabe von abroll.js> <lat0> <lon0> <ziel ohne .jpg> [versatz.json]
 versatz.json = [[s, quer], …]: um wie viele Meter die Fahrbahn im Luftbild nach rechts versetzt liegt (dazwischen linear).
+KARTE=gsi (Umgebungsvariable) nimmt das amtliche Luftbild Japans, ZOOM=18 eine gröbere Stufe (Japan hat bei Esri nur 18).
 Linien: weiß Fahrbahnrand, cyan Absperrung im Spiel. Farbleisten unter jeder Zeile: Belag im Spiel links und rechts (gelb Kies, grau Asphalt, grün Wiese, rot Randstein)."""
-import sys,io,json,math,re,urllib.request
+import os,sys,io,json,math,re,urllib.request
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
 A=json.loads(re.search(r'ABROLL(.*?)ENDE',open(sys.argv[1]).read().replace('\\"','"'),re.S).group(1)); la,lo=float(sys.argv[2]),float(sys.argv[3]); ziel=sys.argv[4]
 V=json.load(open(sys.argv[5])) if len(sys.argv)>5 else [[0,0]]
-z=19; n=2**z*256; mx,my=111320*math.cos(math.radians(la)),110574; T={}
+z=int(os.environ.get('ZOOM',19)); n=2**z*256; mx,my=111320*math.cos(math.radians(la)),110574; T={}
 def px(x,y): a=la-y/my; return (lo+x/mx+180)/360*n,(1-math.asinh(math.tan(math.radians(a)))/math.pi)/2*n
 S=np.array([a[0] for a in A]); L=S[-1]+4; Q=45; F=3.2; W,H=int(500*F),int(2*Q*F)
 f=lambda k,s: np.interp(s,S,[a[k] for a in A]); s=np.arange(0,math.ceil(L/500)*500,1/F); q=np.linspace(-Q,Q,H); sm=np.minimum(s,S[-1])
@@ -17,7 +18,7 @@ U=((lo+X/mx+180)/360*n).astype(int); La=np.radians(la-Y/my); Vv=((1-np.arcsinh(n
 K=set(map(tuple,np.unique(np.stack([(U//256).ravel(),(Vv//256).ravel()],1),axis=0)))
 def h(t):
     for _ in range(4):
-        try: return t,np.array(Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{t[1]}/{t[0]}',headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())).convert('RGB'))
+        try: return t,np.array(Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request((f'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{t[0]}/{t[1]}.jpg' if os.environ.get('KARTE')=='gsi' else f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{t[1]}/{t[0]}'),headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read())).convert('RGB'))
         except Exception: pass
     return t,np.zeros((256,256,3),np.uint8)
 B=np.zeros((H,len(s),3),np.uint8)

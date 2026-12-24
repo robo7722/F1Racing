@@ -1,8 +1,9 @@
 """Esri-Luftbild in Spielkoordinaten (nur zum Vermessen, nicht fürs Spiel), ohne Kartendateien des Surface.
    python3 tools/gelaende/luftbild_cloud.py <lat0> <lon0> <x> <z> <halbe_breite> <zoom> <ziel.jpg> [linie.json]
 lat0/lon0 = Koordinaten des Ursprungs (steht im Kopf der Streckendaten in index.html), x = Osten, z = Süden in Metern.
+KARTE=gsi (Umgebungsvariable) nimmt das amtliche Luftbild Japans (bis Zoom 18).
 linie.json = [[x,z],…] wird gelb eingezeichnet (Streckenlinie: zur Kontrolle der Ausrichtung). Gitter 20 m bzw. 100 m."""
-import sys,io,json,math,urllib.request
+import os,sys,io,json,math,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw
 la,lo,X,Z,R=map(float,sys.argv[1:6]); z=int(sys.argv[6]); n=2**z*256; mx,my=111320*math.cos(math.radians(la)),110574
@@ -10,7 +11,7 @@ def px(x,y): a=la-y/my; return (lo+x/mx+180)/360*n,(1-math.asinh(math.tan(math.r
 a,b=px(X-R,Z-R),px(X+R,Z+R); T=[(i,j) for i in range(int(a[0]//256),int(b[0]//256)+1) for j in range(int(a[1]//256),int(b[1]//256)+1)]
 def h(t):
     for _ in range(3):
-        try: return t,Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{t[1]}/{t[0]}',headers={'User-Agent':'map-lookup/1.0'}),timeout=20).read())).convert('RGB')
+        try: return t,Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request((f'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{t[0]}/{t[1]}.jpg' if os.environ.get('KARTE')=='gsi' else f'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{t[1]}/{t[0]}'),headers={'User-Agent':'map-lookup/1.0'}),timeout=20).read())).convert('RGB')
         except Exception: pass
     return t,None
 W=Image.new('RGB',(int(b[0]-a[0]),int(b[1]-a[1])))
