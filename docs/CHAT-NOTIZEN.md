@@ -87,3 +87,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 24.12.2026: „Und die Lampen als solche? Sind die nur Viereckinge Sprites?“ (Nachfrage zu den Scheinwerfern; Lampenbau aller Nachtstrecken prüfen)
 - 24.12.2026: „Was sind die?“ mit zwei eingekreisten weißen Scheiben über den Sky Suites (Singapur, Zielgerade). Es sind die Leuchtballons vom Foto, wirken aber wie flache Scheiben ohne Halt: neu bauen (Farben, Verlauf, Halteseil).
 - 24.12.2026: „Und übernehme bei allen strecken auf den richtigen Weißabgleich bei den Strecken und Lichtern“: Fahrbahn und Lampen auf allen 25 Strecken auf Farbstich messen und am Foto derselben Tageszeit abgleichen (AUFGABEN, Punkt WEISS).
+- 24.12.2026: „KEINE DREIECKE“ (Monaco, Stützmauer m 1400 rückwärts), „Das bei allen strecken“, „Als learning und Kriterium schreiben“: eingetragen in LEARNINGS, REGELN Nr. 43, Selbstprüfliste 2c und beim Kritiker als Punkt 13 (A-Fund).

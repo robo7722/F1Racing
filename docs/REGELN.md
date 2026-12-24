@@ -50,3 +50,4 @@ Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]`
 40. – Weißabgleich: Fahrbahn, weiße Linien, Beton und Lampen ohne Farbstich (Nutzer 24.12.2026); mit `weiss.js` und `weiss.py` messen, mit Foto derselben Tageszeit vergleichen.
 41. – Bewegte Umgebung, wo es sie in echt gibt; Lampen als Körper mit Linsen statt flacher Tafeln (Nutzer 24.12.2026).
 42. – Mauern und Texturen: Relief und Textur richtig herum, eine Mauer aus einer Steinart, nichts steckt stückweise in Wänden (Nutzer 24.12.2026: „Achte auf solche Fehler“); Rundgang mit `rundgang.js`.
+43. – Keine Dreiecke: weder im Gelände noch auf Mauern, Dächern und Fassaden Keile oder Facetten (Nutzer 24.12.2026: „KEINE DREIECKE“, alle Strecken); mit `dreiecke.js` messen und ansehen. Abnahmekriterium: ein sichtbarer Keil heißt nicht fertig.

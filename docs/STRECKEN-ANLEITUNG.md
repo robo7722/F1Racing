@@ -750,6 +750,7 @@ Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild
 2. Streifen und Randsteine: keine Knicke, Sprünge oder offenen Enden (Anfang und Ende jedes Streifens ansehen).
 2a. Keine kantigen Kurven, keine Dreiecke im Gelände (Nutzer 24.12.2026): `JS=ecken.js` laufen lassen, jede Meldung `sprung`, `lichtkante`, `knick`, `zack` vergrößert ansehen; dazu `rundblick.js` (24 Fahrerblicke). Höhensprünge in Kurven über `MULDE`, nie Fläche für Fläche.
 2b. Mauern und Relief (Nutzer 24.12.2026): Rundgang alle 40 m in beide Richtungen (`rundgang.js`), jedes Bild vergrößert. Lichtkante oben am Stein, eine Mauer aus einer Steinart, keine harten Wechsel, kein Gesims, Pfeiler oder Busch in der Wand
+2c. Keine Dreiecke (Nutzer 24.12.2026: „KEINE DREIECKE“, „Das bei allen Strecken“, „Als Learning und Kriterium schreiben“): Gelände, Böschungen, Mauern, Stützwände, Dächer und Fassaden zeigen keine Keile, Facetten oder hell-dunkel springenden Dreiecke. Messen mit `tools/pruefen/dreiecke.js`, jede Meldung mit „keil“ bis 60 m neben der Strecke aus Fahrersicht vergrößert ansehen, in beide Fahrtrichtungen. **Ist ein Keil zu sehen, ist die Strecke nicht fertig.**
 3. Reifen- und Bremsspuren nur auf der Ideallinie.
 4. Bäume nah: keine hellen Säume, keine Riesenzweige; Hintergrund bewachsen, nichts schwebt.
 5. Tribünen und Boxen: Stirnseiten, Sockel, Unterseiten; keine einfarbigen Blöcke, nichts fast schwarz.
