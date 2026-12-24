@@ -155,6 +155,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Prüfsumme der ausgelieferten Seite** weicht immer von der Datei ab (der Prüfserver ergänzt etwas). Stattdessen nach einem neuen Textstück suchen.
 - **`splitter.js` in einer offenen Strecke** braucht sehr lange (über zwei Minuten): im Hintergrund starten.
 - **Umfeld ohne Gebäudeliste:** `umfeld.json` hatte für Melbourne keinen Eintrag; Häuser aus OpenStreetMap im Umkreis von 230 m reichen für die Sicht beim Fahren.
+- **`RAND.G` zählt ab der Streckenmitte (Monza 24.12.),** solange die Strecke kein `RAND.kante` hat; sonst liegt das Farbband auf der Fahrbahn.
+- **Boxenseite komplett am Luftbild abgehen:** In Monza fehlten hinter dem Boxentrakt zwei große Gebäude, die erst dem Kritiker auffielen. Einträge aus `umfeld.json` ohne gebautes Gegenstück prüfen.
+- **Heller Himmel zwischen den Stämmen:** Sträucher (`.he`) 24 bis 44 m hinter dem Zaun setzen, nur wo schon Bäume stehen (Muster `__mzHolz`).
+- **Aufbauten auf Lackflächen:** Lack liegt bis 20 cm über `placeY`; niedrige Teile sonst unsichtbar.
+- **Kies neben Randsteinrampen** erst hinter der Rampe an die Fahrbahn führen, sonst liegt er stückweise darüber.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

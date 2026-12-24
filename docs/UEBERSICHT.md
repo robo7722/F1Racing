@@ -38,7 +38,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Barcelona | ✅ | ✅ | ✅ | – | – | ⬜ | ich |
 | Ungarn | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
 | Spielberg | ✅ | ✅ | 🔶 | – | – | ⬜ | ich |
-| Monza | ✅ | ✅ | ✅ | – | – | R1 ✗, A überarbeitet | ich |
+| Monza | ✅ | ✅ | ✅ | ✅ | ✅ | R2 behoben, vorerst fertig 24.12. | Nutzer im Spiel |
 | Zandvoort | ✅ Dünen, Teiche | ✅ | 🔶 Ziellinie 125 m vor, Boxen ansehen | – | – | ⬜ | ich |
 | Abu Dhabi | ✅ | ✅ | – | ✅ yasglas | ✅ | Hotel ✅, Rest ⬜ | ich |
 | Monaco | ✅ | ✅ | – | ✅ wz_mc | 🔶 | ⬜ | Bot A |

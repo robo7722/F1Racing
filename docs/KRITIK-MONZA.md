@@ -37,15 +37,23 @@ Kein Foto aus Fahrersicht für die Bilder m 5700, 1300, 1850, 2250, 3100; dort n
 
 # Runde 2 (24.12.2026): durchgefallen, 4 A, 7 B, 1 C
 Vorher gebaut: Absperrungen, Kiesbetten, Notausgänge und Lack nach abgerolltem Luftbild (`MONZA_RAND`, `MONZA_FREI`, `MONZA_FLAECHE`), Parabolica-Tribüne gemessen, Kabel nicht mehr als Brücken. `klippf` 6, `klippd` 4 Meldungen, dazu 6 von `splitter.js`: alle aus Fahrersicht angesehen, sauber.
-- [ ] R2 1 A (m 5000) grünes Band mitten auf der Fahrbahn, gehört außerhalb der weißen Linie
-- [ ] R2 2 A (m 5000, Ferne) Rest der Steilkurve ragt wie eine Schanze in die Bäume
-- [ ] R2 3 A (m 5700) rechts der Boxenmauer kein Boxengebäude, nur Baracken
-- [ ] R2 4 A (m 3620) Kiesbett rechts mit gerader Kante und spitzer Ecke, ohne Saum
-- [ ] R2 5 B (m 300) Publikum der rechten Tribüne fast schwarz, freie Streben am Ende
-- [ ] R2 6 B (Ziellinie) Turmhals als Kegel mit Rand, gelbe Treppenläufe fehlen
-- [ ] R2 7 B (m 5300) Zeitnahmeturm zu schlank, runde Ecke und Treppe fehlen
-- [ ] R2 8 B (Boxengasse) Boxenbild flach, Vorplatz braun statt heller Beton mit Spuren
-- [ ] R2 9 B (m 4850, 2250) heller Himmel zwischen den Stämmen unter den Kronen
-- [ ] R2 10 B (m 3850, 3620) Randsteinenden spitz oder abgesägt, Naht im Gras davor
-- [ ] R2 11 B (m 590) erste Schikane ohne gelb-schwarze Schwellen, Kugelbäume
-- [ ] R2 12 C (Ziellinie) rote Linie zu dünn
+- [x] R2 1 A (m 5000) grünes Band mitten auf der Fahrbahn, gehört außerhalb der weißen Linie
+- [x] R2 2 A (m 5000, Ferne) Rest der Steilkurve ragt wie eine Schanze in die Bäume
+- [x] R2 3 A (m 5700) rechts der Boxenmauer kein Boxengebäude, nur Baracken
+- [x] R2 4 A (m 3620) Kiesbett rechts mit gerader Kante und spitzer Ecke, ohne Saum
+- [x] R2 5 B (m 300) Publikum der rechten Tribüne fast schwarz, freie Streben am Ende
+- [x] R2 6 B (Ziellinie) Turmhals als Kegel mit Rand, gelbe Treppenläufe fehlen
+- [x] R2 7 B (m 5300) Zeitnahmeturm zu schlank, runde Ecke und Treppe fehlen
+- [x] R2 8 B (Boxengasse) Boxenbild flach, Vorplatz braun statt heller Beton mit Spuren
+- [x] R2 9 B (m 4850, 2250) heller Himmel zwischen den Stämmen unter den Kronen
+- [x] R2 10 B (m 3850, 3620) Randsteinenden spitz oder abgesägt, Naht im Gras davor
+- [x] R2 11 B (m 590) erste Schikane ohne gelb-schwarze Schwellen, Kugelbäume
+- [x] R2 12 C (Ziellinie) rote Linie zu dünn
+
+### Überarbeitung nach Runde 2 (24.12.2026), am Bild neben den Fotos geprüft
+- **1** `MONZA_RAND.G` zählt ab Streckenmitte; Band, Asphalt und Kies nach dem Luftbild 2,5 m nach außen gelegt. **2** Rest der Steilkurve entfernt.
+- **3** Der Kritiker hatte recht: Nach dem Boxentrakt fehlten das Hospitality-Haus (90 m, Foto `p6_monza` von 2020, Lage und Tiefe aus dem Luftbild) samt rundem Turm und der Stahlpavillon. Höhe des Turms geschätzt.
+- **4** Kiesumriss der Ascari-Schikane nachgemessen, Saum aus Steinen und Halmen um alle Kiesbetten. **5** Menge im Baumschatten heller (alle Strecken außer Spielberg, nur bei Tag).
+- **6** Turmhals fließend, gelbe Treppenläufe. **7** Zeitnahmeturm 1,7-mal so breit, mehr Sprossen; gerundete Ecke und Außentreppe fehlen weiter. **8** Vorplatz neutral grau.
+- **9** 911 Sträucher tief im Bestand schließen die Lücke unter den Kronen. **10** graue Rampen an allen Randsteinenden. **11** orange Wülste und gelb-schwarze Schwellen nach Foto; Lage der Schwellen aus dem Foto abgeschätzt. **12** rote Linie 36 cm.
+- Bewusst weggelassen: Fußgängerbrücken m 4113 und 4403 (vermutlich Provisorien), Schrägfeld der Boxeneinfahrt. Offen (Kleinigkeiten): gelbe Linien im Roggia-Notausgang, Styroporblöcke im Notausgang der ersten Schikane, runde Ecke des Zeitnahmeturms.
