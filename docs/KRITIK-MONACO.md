@@ -108,3 +108,6 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 ## Beim Zeigen gefunden (24.12.)
 - [x] Haarnadel-Ausgang (m 1290): Klinkerfläche zog sich als steile rote Rampe an der Stützmauer hoch. Jetzt Stufe hinter der Beetmauer und verputzte Stützmauer bis zum Bruchstein; am Bild geprüft
 - [ ] Tunneleingang: Himmel hinter der Stützenreihe und Notausgangsstraße der Schikane schlicht, Fotos mit Rennaufbau fehlen
+- [ ] Nutzerfund 24.12.: Tunneleingang rechts (um m 1520): Reste einer Mauerkrone und Büsche stecken in der Steinwand, Pfeiler davor
+- [ ] Nutzerfund 24.12.: Stützmauer nach der Haarnadel (um m 1340 bis 1400) wechselt hart zwischen drei Steinarten
+- [ ] ganze Strecke danach alle 20 m in beide Richtungen auf solche Mauerstellen durchsehen

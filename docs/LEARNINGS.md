@@ -248,6 +248,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Ersetzungen per Skript** immer auf genau eine Fundstelle prüfen; eine traf drei fremde Strecken und musste zurückgenommen werden.
 - **Skript antwortet nicht nach dem Neuladen:** `ps` nach `probe.py mc` ansehen; fehlt der Prozess, ist der Aufbau abgebrochen (hier eine nicht deklarierte Variable, `node --check` meldet das nicht).
 
+### Mauern, Relief und Bauteile in Wänden (Nutzerfunde Monaco, 24.12.: „Achte auf solche Fehler“)
+- **Steine wirken auf dem Kopf oder von unten beleuchtet:** Das Relief war auf allen Flächen umgekehrt, die man von ihrer Rückseite sieht (`DoubleSide`); three.js dreht die Tangenten dort doppelt. Gemeinsam behoben in `normal_fragment_begin`, gilt für alle Strecken. Prüfen: Lichtkante muss oben am Stein liegen, Schatten unten; `flipY` und UV zuerst messen (`v` steigt mit der Höhe).
+- **Steinart wechselt hart in einer Mauer:** Drei Bausteine (Schürze der Bande `skirtM`, Hangstreifen, `mcTerraceWalls`) lagen abwechselnd vorn, jeder mit eigener Textur und Kachelgröße. Teile, die zusammen eine Mauer bilden, bekommen denselben Werkstoff in Weltmetern (`stadtStein`).
+- **Gesims, Pfeiler oder Büsche stecken stückweise in einer Wand:** Beide folgen verschiedenen Stützstellen. Vorsprung größer als die Sehnenabweichung (0,3 m statt 0,12 m), Enden an Pfeilern schließen, keine Büsche ohne Beet an die Wand hängen.
+- **Vor dem Zeigen** jedes Bild vergrößert auf Mauern, Übergänge und Hintergrund ansehen und je Strecke einen Rundgang alle 40 m in beide Richtungen machen; drei Fehler standen in Bildern, die ich als gut gemeldet hatte.
+
 ### Nachtlicht, Lampen, Bewegtes (24.12.)
 - **Flutlicht ist ein Richtungslicht und trifft sonst alles gleich hell:** Abnahme mit Abstand und Höhe über `nachtLicht()`, gilt für alle Strecken mit `night: true`; danach mit `nachthell.py` messen.
 - **Beim Umbau gehen bewegte Teile leicht verloren** (Riesenrad Singapur stand still): nach jedem Umbau `BW`, `FLYER`, `WHEEL_ROT` prüfen, zwei Bilder zu verschiedenen Zeiten vergleichen.
