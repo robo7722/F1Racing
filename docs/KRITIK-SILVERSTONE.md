@@ -27,8 +27,15 @@ Alle Bauten sind beim Fahren zu sehen. Größter Sehwinkel: Reihe Woodcote 57°,
 - [x] B Flimmern der Tribünen: Dachstützen lagen 2 cm hinter der Rückwand, jetzt 10 cm (alle Strecken); Sockel benachbarter Blöcke überlappen kaum noch
 - [x] B Rotes Band zu breit
 - [x] B Clubhaus-Proportion: nachgemessen, war richtig
+- [x] (24.12.) Streckenlinie, Wände, Tribünen, Hallen und alle Bodenflächen nach Luftbild vom 18.06.2025 neu vermessen
+- [x] (24.12.) Mauern liefen an sechs Stellen schräg durch Kies und Wiese (m 410, 680, 1196, 1755, 3068, 5306)
+- [x] (24.12.) Startaufstellung links: Wiese zwischen Lack und Kies war falsch, jetzt Asphalt; grüner Streifen 3 statt 10 m; Boxeneinfahrt als glatte Fläche; graue Kartenflecken weg
+- [x] (24.12.) Schriftzug SILVERSTONE am Wing ergänzt; Werbetafel aus der Boxengasse entfernt; Zelt und Gerüsttribüne an Copse entfernt (im Luftbild nicht vorhanden)
+- [x] (24.12.) Bäume wie Kugeln auf Stielen: Hecken und Unterholz ergänzt (3.562 Sträucher, `__silHolz`); weit hinten in Blick f22 noch einzelne freie Stämme
+- [x] (24.12.) `splitter.js`: 16 Meldungen waren Fehlalarme (Vielecknetze), Skript berichtigt, jetzt 0
 
 ## Offen
+- [ ] Gelände ist eben gebaut, in echt rund 11 m Höhenunterschied
 - [ ] Kritikerlauf
 - [ ] `klippd.js` meldet noch 10 Stellen: Innenflächen, Dachflächen von oben und drei Fehlalarme „steckt in“; Fahne am Clubhaus (2,8 cm Abstand der Farben, 25 m hoch) nicht aus der Nähe geprüft
 - [ ] Wiese im Spiel grüner als auf dem Foto aus dem trockenen Sommer (oversteer48, Copse); so gelassen
