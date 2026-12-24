@@ -68,3 +68,19 @@ Ohne Foto geprüft: Übergänge, Kommandostände, Stirnseiten. Kiesbetten fehlte
 - [x] (geschlossener Block; am Bild geprüft 24.12.) 10 C Ende der blauen Wand mit schwarzem Spalt, zwei Rottöne (spiel_07)
 - [x] (Tafel auf Pfosten über der Wand; am Bild geprüft 24.12.) 11 C Bremstafel 100 verschmilzt mit der Wand (spiel_22)
 - [x] (Untersicht heller; am Bild geprüft 24.12.) 12 C Dachuntersicht der Haupttribüne innen fast schwarz (spiel_11, 41)
+
+
+# Runde 5 (24.12.2026): DURCHGEFALLEN, 3 A, 6 B, 3 C
+(Der Prüfer hat spiel_21 und spiel_22 vertauscht; hier richtig zugeordnet, Stellen selbst nachgesehen.)
+- [ ] 1 A Schriftzug HUNGARORING am roten Feld: Brüstung schneidet „RING“ ab, glatte Rampe statt Platten mit Knick (spiel_40)
+- [ ] 2 A Stirnseite der Haupttribüne: schwarze Platte mit Bogenkante, Himmel blitzt durch (spiel_10)
+- [ ] 3 A Boxengebäude am Hang: Erdgeschoss wird zur Ecke immer höher, dunkler Keil im Gras (spiel_00)
+- [ ] 4 B Grasstreifen zwischen zwei Tribünen als steile glatte Rampe, Stufe an der Wange, schwarzer Fleck (spiel_22)
+- [ ] 5 B Wiese vor der Tribüne steigt als glatter Buckel mit scharfer Oberkante (spiel_21)
+- [ ] 6 B Streifen vor der Haupttribüne ockerfarben mit gezogenen Linien, sonst sattgrün (spiel_41)
+- [ ] 7 B dunkle Flächen im Auslauf mit messerscharfem Rand, ohne Struktur (spiel_12, spiel_07)
+- [ ] 8 B Boxentore fleckig braun, Fenster beige, Bänder zu orange, Brüstung wie Putz (spiel_40)
+- [ ] 9 B Zuschauer aus der Nähe gleichförmig, Sitze nur Rechtecke (spiel_22, spiel_23)
+- [ ] 10 C Kommandostände grob, ohne Dach und Teamfarben (spiel_40)
+- [ ] 11 C gepunktete helle Linien an den Balkonunterkanten (spiel_40)
+- [ ] 12 C Bäume am Horizont gleich groß und rund (spiel_23, spiel_13)

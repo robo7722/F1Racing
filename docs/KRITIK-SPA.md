@@ -147,3 +147,17 @@ Maßgeblich ist jetzt Runde 8 plus E1 bis E4, alles davon behoben. Die offenen K
 - [x] 12 C fast schwarze Tafelrückseite am linken Rand (spiel_00) → 24.12.: Tafel dort weggelassen
 
 **Selbst geprüft 24.12.:** 20 Fahrerblicke, `page_errors` leer, Bildmappe `mappe_spa2`. Beim Prüfen zusätzlich gefunden und behoben: Am Raidillon lag die Böschung einer Stehtribüne über den vorderen Reihen der Nachbartribüne. `klippf`: 28 Meldungen (vorher 25), „Boden in Tribüne“ ist weg; offen 7 zu hohe Sockel (vorher 8) und die Flimmer-Meldungen, davon nur zwei Stellen aus der Nähe angesehen (kein Flimmern im Standbild). Kritiker Runde 10 steht aus.
+
+# Runde 10 (24.12.2026): DURCHGEFALLEN, 5 A, 5 B, 2 C (Bilder: mappe_spa2)
+- [ ] 1 A Tribüne an der Eau Rouge hängt in der Luft: Stufenunterseiten frei über der Wiese, kein Gerüst, keine Rückwand; Frontwand unten schräg mit Spalt (spiel_11 x 790–1065, spiel_08 x 30–490)
+- [ ] 2 A Felsabbruch wie aufgeklebter brauner Teppich, senkrecht gefasert, glatte Wand, Grashügel schneidet hinein; Foto 2022: hell, geschichtet, Absätze, Schotter (spiel_11, 10, 04, 03)
+- [ ] 3 A Rote Auslauffläche: zwei ausgefranste Streifen auf Wiese; Foto 2022: zusammenhängendes Asphaltfeld mit geraden Kanten, 2023 grau (spiel_11 x 648–715, spiel_10)
+- [ ] 4 A Fachwerkhaus auf hoher leerer Wand, Fenster ohne Rahmen (spiel_08 x 1030–1280, spiel_11)
+- [ ] 5 A Rechts der alten Boxengeraden leere Wiese; Fotos: befestigte Fläche, Container, Zäune (spiel_10, 11). Gegen Regel „keine Kiesflächen hinter den Banden“ abwägen
+- [ ] 6 B Alte Boxen zu glatt und hell; Foto fast schwarz, kleinteilig, heller Kopfbau (spiel_11, 07, 05)
+- [ ] 7 B Fahrerlager links kahl; Foto: hohe Bäume, dicht belegt (spiel_11)
+- [ ] 8 B Zwei Tribünen vor der Raidillon-Tribüne mit hohen weißen Seitenwänden, eher Gerüst (spiel_09, 14)
+- [ ] 9 B Bäume schablonenhaft, Nadeln verschmiert, rötliche Fäden (spiel_12, 08)
+- [ ] 10 B Lkw wie Spielzeug (spiel_03)
+- [ ] 11 C Kieskante mit Stufen (spiel_17), Lackfläche endet abgeschnitten am grauen Fleck (spiel_19)
+- [ ] 12 C Randsteinenden als flache rote Spitzen (spiel_13, 14)

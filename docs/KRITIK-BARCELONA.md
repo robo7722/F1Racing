@@ -139,3 +139,17 @@ Erledigt damit auch: R1 A3 und B8 (Lackzonen, Kies), R1 B9 (Brücke), R2 A1 (Ban
 - [x] Gästehaus am Kurve-1-Ende (Streckenschild, Balkone, Sonnensegel) statt fünf erfundener Spitzdachzelte; Anzeigeturm mit rotem Kopf statt gelber Tafel
 - [ ] offen: schwarzer zweigeschossiger Hospitality-Bau im Foto vor Kurve 1, Lage unklar, nicht gebaut; Startaufstellung liegt im Spiel um m 0 statt vor m −138 (Spielmechanik)
 - [ ] weiße Querstreifen im Auslauf Kurve 3 nur schwach zu sehen, RACC-Feld und Schachfeld fehlen (C)
+
+# Runde 13 (24.12.2026): DURCHGEFALLEN, 4 A, 6 B, 2 C (Bilder: mappe_bcn)
+- [ ] 1 A Rote Lackbänder abgehackt, graues Loch, zweites Dreieck (spiel_19 x 0–215, spiel_40); Luftbild m 4000–4038: ein Band, ein sauberes Ende
+- [ ] 2 A Zerfranste Ränder des zweiten Asphaltstreifens, Grasfetzen auf Kies (spiel_17 x 715–1280)
+- [ ] 3 A Stirnseite Haupttribüne: Bogen wie Folie, türkise Fläche, geschlossene Wand; Foto: gerippter Metallring auf Stützen, offen mit Treppen (spiel_21)
+- [ ] 4 A Zuschauer als abgeschnittene Oberkörper, dazwischen farbige Rechtecke (spiel_34, 00)
+- [ ] 5 B Startstand vor dem Podium: durchsichtiger Glasring statt weißer Kabine mit Dach (spiel_30)
+- [ ] 6 B Kontrollturm: rote Wandscheibe und weiße Wandflächen fehlen, Sockel mit grobem Kachelraster (spiel_30)
+- [ ] 7 B Bäume lösen sich in Punktraster auf (spiel_05, 14); gemeinsam, `distFade`
+- [ ] 8 B VIP-Brücke: unteres Fensterband mit V-Streben, schräge Scheiben, Treppe fehlen (spiel_15)
+- [ ] 9 B Kahle Kästen als Gebäude (spiel_19 x 70–255, spiel_09 x 1018–1170)
+- [ ] 10 B Kies wie Bretter: zu gleichmäßige Rillen, kaum Korn (spiel_18, 40); gemeinsam
+- [ ] 11 C Mast des Anzeigeturms steckt in der Tafel (spiel_01), Tafel ohne Abstände (spiel_32)
+- [ ] 12 C Zaunpfosten ragen über die Tribüne (spiel_13)
