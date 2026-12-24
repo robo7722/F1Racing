@@ -30,6 +30,8 @@ Alle Bauten sind beim Fahren zu sehen, außer den Häusern im Westen (−420, 10
 - [x] `tex.js`: gezeichnete Fläche von 44,8 auf 3,8 Mio. m²; Rest Banden und Schriften, einfarbige Kleinteile, Horizontring
 - [x] Spielberg unverändert (Eckpunktsumme mit festem Zufall gleich), Silverstone lädt ohne Fehler (acht Blicke)
 
+- [x] Selbstprüfung Hauptsitzung 24.12.: Erdkeil am Ende des Wandbilds (12 m zu hoch, Strahl traf einen fremden Streifen) behoben; Farbnaht zwischen schmalem Rasenstreifen und Infield behoben; Tafelrückseiten zwischen Streckenteilen entfernt; Wandbild kräftigeres Blau; `klippf` 21, alle an schon angesehenen Stoßkanten; Mappe neu
+
 ## Kosten (12 Blicke, alter und neuer Stand mit derselben Messung)
 | | vorher | nachher |
 |---|---|---|

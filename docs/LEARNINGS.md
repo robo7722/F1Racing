@@ -193,6 +193,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Tabellen per Skript umschreiben:** Ende genau bestimmen, danach `git diff` auf Nachbartabellen prüfen; ein falsches Endzeichen löschte drei Strecken.
 - **„mx is not a function“** ist nur die Folge: der Aufbau brach vorher ab (hier ein Index mit Komma).
 
+- **Strahl von oben zur Höhenbestimmung (Interlagos 24.12.):** nur Treffer nahe der erwarteten Höhe (`placeY` ± 0,5 m) gelten lassen; ein fremder Streifen zog eine Böschung 12 m hoch. Flächen auf Tabellen immer am Ende (letzte Zeile) nachmessen.
+- **Farbnaht im Infield:** Der schmale Rasenstreifen in Zeile „Grasstreifen `wM`“ hat eigene Farbe und Kachel; je Strecke `TH.groundTint`, `GRF`, Kachel 14 setzen (Muster Interlagos).
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
