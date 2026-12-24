@@ -120,3 +120,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - Durchsichtige, beidseitige Materialien brauchen `forceSinglePass`, sonst zeichnet three.js sie doppelt.
 - Muster, die fest am Bildschirm stehen, kommen aus einem Raster in Bildschirmkoordinaten, nicht aus einer Textur.
 - Vor dem Bauen prüfen, ob es die Funktion schon gibt (ein zweiter Regenmodus war umsonst).
+- **Randsteine und Lackbänder ebenfalls am abgerollten Luftbild messen (Barcelona 24.12.):** Außen lag statt Randsteinen meist ein rotes Band. Muster `BCN_RAND.S` (Randsteine je Seite) und `.F` (Bänder), Streifen in vergrößerten 250-m-Stücken ablesen, Lage zur Fahrbahnkante statt zur Mittellinie.
+- **Grasstreifen `wM` an der Start-Ziel-Geraden liegt 5,5 cm hoch** und verdeckt alles darunter; Bereiche mit Lack dort ausnehmen (`inL`).
+- **Bauten seit 2024 prüfen:** neue Brücken und Boxen stehen oft nur auf Hospitality-Seiten im Bild (Barcelona Rooftop).
+- **`wzCBau`: v soll in Fahrtrichtung zeigen** (`+ RZ*v, - RX*v`, Werkstoffe `DoubleSide`), sonst steht das Bauwerk seitenverkehrt und Schrift gespiegelt.
+- **Bäume je 50 m zählen** und gegen das abgerollte Luftbild halten; Farbklassifikation verwechselt Wiese mit Wald, Handliste ist sicherer.
+- **Lack: Netzweite `FN` 1,2 m und 8 bis 9 cm Höhe,** sonst sticht Gras durch; Ecken von Malflächen vor der Wand enden lassen.

@@ -126,3 +126,12 @@ Nur ein Originalfoto (Kurve 10); übrige Bereiche ohne Fotovergleich geprüft.
 - [x] 10 B Hang rechts m 3480 glatte grüne Fläche ohne Büsche und Erdstellen -> so belassen: Foto 2021 und Luftbild zeigen dort Wiese ohne Büsche
 - [ ] 11 B nahe Bäume mit spitzen Blattfetzen, harte Ränder (gemeinsame Etappe)
 - [x] 12 C 50-m-Schild m 2300 ohne erkennbaren Pfosten -> Aufstelltafel mit Fuß am Boden, so gewollt
+
+## Umbau nach Luftbild und Fotos 2025 (24.12.2026, vor Runde 13)
+Erledigt damit auch: R1 A3 und B8 (Lackzonen, Kies), R1 B9 (Brücke), R2 A1 (Bande im Auslauf), R3 A4, R4 5 (Wald neben der Geraden), R5 2 und 4, R10 12.
+- [x] Absperrungen, Ausläufe, Kiesbetten am abgerollten Luftbild gemessen (`BCN_RAND`)
+- [x] Randsteine und ausgeblichene rote Lackbänder gemessen (`BCN_RAND.S`, `.F`), dunkle Asphaltfelder (`.D`)
+- [x] VIP-Brücke neu als „Rooftop“ (2024) nach Fotos
+- [x] Baumstreifen neben der Strecke nach Luftbild
+- [ ] Kontrollturm gegen Foto 2025: rotes Dachschild mit weißer Streckenlinie, farbige Planen um die Geschosse
+- [ ] weiße Querstreifen im Auslauf Kurve 3 nur schwach zu sehen, RACC-Feld und Schachfeld fehlen (C)

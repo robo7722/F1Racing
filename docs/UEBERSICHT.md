@@ -121,7 +121,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 
 **C. Übrige Flächen**
 - ✅ Boxen innen, Lack, Reifen, Banden, Zaun, Gras, Publikum haben Fototexturen (Endkontrolle offen)
-- ⬜ Restliche gezeichnete Flächen (Messung `tools/pruefen/tex.js`): Schilder, Werbeplanen, Yachten, VIP-Brücke Barcelona
+- ⬜ Restliche gezeichnete Flächen (Messung `tools/pruefen/tex.js`): Schilder, Werbeplanen, Yachten
 - ⬜ Monaco: Felsblock vor der Rascasse, Gesamteindruck
 - ⬜ Endkontrolle: Banden, Reifenstapel, Zuschauer, Boxengasse, Fahrer, Reifen, Lenkrad, Cockpit
 

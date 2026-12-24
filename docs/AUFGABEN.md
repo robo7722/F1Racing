@@ -9,14 +9,14 @@
 ## Aufgabentafel (wer macht was, nach jedem Schritt nachführen)
 | Wer | Aufgabe | Stand |
 |---|---|---|
-| Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
 | erledigt | Shanghai Schritte 1 bis 4 (Branch `grafik-d`) | übernommen 24.12.; `KRITIK-SHANGHAI.md`, Kritiker steht aus |
-| Hauptsitzung | Ungarn: Funde aus Kritiker Runde 3 (4 A, 6 B, 2 C, `KRITIK-UNGARN.md`) | läuft seit 24.12. |
-| erledigt | Spa: Kies, Ausläufe, Absperrungen und Bus-Stop nach Luftbild gemessen (`SPA_RAND`) | 24.12.; `klippf` danach noch offen |
+| Kritiker | Ungarn Runde 4 (Funde aus Runde 3 behoben), direkt danach Spa (Mappe fertig) | läuft seit 24.12. |
+| erledigt | Spa: Ränder nach Luftbild (`SPA_RAND`), `klippf` und `klippd` angesehen, 20 Fahrerblicke stimmig | 24.12.; wartet auf Kritiker |
+| Hauptsitzung | Barcelona: Ränder, Randsteine, Lackbänder, Bäume nach Luftbild, neue VIP-Brücke (Rooftop 2024) gebaut und am Bild geprüft; offen: `klippf`/`klippd`, Kontrollturm gegen Foto 2025, Mappe, Kritiker | läuft seit 24.12. |
 | erledigt | Montréal Schritte 1 bis 4 (Branch `grafik-e`), neue Streckenlinie | übernommen 24.12.; `KRITIK-MONTREAL.md`, Kritiker und Probefahrt stehen aus |
-| Bot (Branch `grafik-f`) | Suzuka Schritte 1 bis 4 | läuft seit 24.12. |
+| erledigt | Suzuka Schritte 1 bis 4 (Branch `grafik-f`) | übernommen 24.12.; `KRITIK-SUZUKA.md`, Kritiker und Probefahrt (neues Höhenprofil) stehen aus |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
 | danach Bot | Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
