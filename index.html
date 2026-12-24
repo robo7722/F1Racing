@@ -8192,6 +8192,24 @@ function pocketFill(P, mat) {
   const nr = g.attributes.normal; for (let k = 0; k < nr.count; k++) nr.setXYZ(k, 0, 1, 0);
   const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.userData.strip = true; m.userData.flat = true; trackGroup.add(m); return m;
 }
+/* Mauern, Schürzen und steile Hangstreifen: Jedes Dreieck hatte seine eigene Lichtrichtung, sobald das Viereck in der Kurve leicht verdreht ist, sah man abwechselnd helle und dunkle Keile
+   (Nutzer 24.12.: „KEINE DREIECKE“, alle Strecken). Hier bekommen Dreiecke, die sich einen Eckpunkt teilen und weniger als 48° voneinander abweichen, dort dieselbe Normale; echte Ecken bleiben scharf.
+   Nur Bodenstreifen und Wände (userData.strip), flache Flächen bleiben unberührt (außer Monaco: Hangstreifen aus Stein) */
+function wandGlatt() {
+  const grenz = Math.cos(48 * Math.PI / 180), nyMax = TRK.mc ? .985 : .85; let zahl = 0;
+  for (const o of trackGroup.children) {
+    if (!o.isMesh || o.isInstancedMesh || !o.userData.strip || Array.isArray(o.material) || o.material.transparent || o.material.alphaTest > 0) continue;
+    const g = o.geometry, P = g.attributes.position, Q = g.attributes.normal; if (!P || !Q || g.index || P.isInterleavedBufferAttribute) continue;
+    const p = P.array, n = P.count, tri = n / 3 | 0, G = new Float32Array(tri * 4), E = new Map(); let c = 0;
+    for (let t = 0; t < tri; t++) { const k = t * 9, ax = p[k + 3] - p[k], ay = p[k + 4] - p[k + 1], az = p[k + 5] - p[k + 2], bx = p[k + 6] - p[k], by = p[k + 7] - p[k + 1], bz = p[k + 8] - p[k + 2], x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx, l = Math.hypot(x, y, z); if (l < 1e-6 || Math.abs(y / l) > nyMax) continue; G[t * 4] = x / l; G[t * 4 + 1] = y / l; G[t * 4 + 2] = z / l; G[t * 4 + 3] = l; c++;
+      for (let e = 0; e < 3; e++) { const q = k + e * 3, s = (Math.round(p[q] * 50) + 262144) * 8589934592 + (Math.round(p[q + 2] * 50) + 262144) * 16384 + ((Math.round(p[q + 1] * 50) + 4096) & 16383), L2 = E.get(s); if (L2) L2.push(t * 3 + e); else E.set(s, [t * 3 + e]); } }
+    if (!c) continue;
+    for (const L2 of E.values()) { if (L2.length < 2) continue;
+      for (const v of L2) { const a = (v / 3 | 0) * 4; let x = 0, y = 0, z = 0; for (const w of L2) { const b = (w / 3 | 0) * 4; if (G[a] * G[b] + G[a + 1] * G[b + 1] + G[a + 2] * G[b + 2] < grenz) continue; x += G[b] * G[b + 3]; y += G[b + 1] * G[b + 3]; z += G[b + 2] * G[b + 3]; } const l = Math.hypot(x, y, z); if (l > 1e-6) { Q.setXYZ(v, x / l, y / l, z / l); zahl++; } } }
+    Q.needsUpdate = true;
+  }
+  window.__wandGlatt = zahl;
+}
 function hStrip(o1, o2, Y1, Y2, mat, opt = {}) {
   const f1 = typeof o1 === 'function' ? o1 : () => o1, f2 = typeof o2 === 'function' ? o2 : () => o2;
   const pos = [], uv = [], colr = [], vs = opt.vScale || 14;
@@ -15135,6 +15153,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
   try { HOLES = fillGroundHoles(); } catch (e) { console.warn('fillGroundHoles', e); }
   tileGround(trackGroup);
   if (!FLAT && TRK !== TRACKS.rbr) try { hangSpalten(); } catch (e) { console.warn('hangSpalten', e); }   /* Spielberg abgenommen, bleibt unverändert */
+  try { wandGlatt(); } catch (e) { console.warn('wandGlatt', e); }
   mergeGroups(trackGroup, TRK.nos ? 1000 : 350);   /* Nordschleife (v2.64): größere Kacheln – an der schwersten Stelle lagen ~20–29 Kleinteil-Netze je Material im Bild */
   trackGroup.traverse(o => { const n = o.geometry && o.geometry.attributes && o.geometry.attributes.normal; if (!n || !n.array) return; const A = n.array; for (let i = 0; i + 2 < A.length; i += 3) if (!A[i] && !A[i + 1] && !A[i + 2]) A[i + 1] = n.normalized && !(A instanceof Float32Array) ? 127 : 1; });   /* Null-Normalen (entartete Dreiecke) geben ungültige Lichtwerte */
   chunkStrips(trackGroup, TRK.nos ? 1800 : 900);   /* Nordschleife: Streifen in 1800-m-Stücken – halb so viele Zeichenaufrufe (an der schwersten Stelle ~110 weniger) */
