@@ -135,3 +135,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`wzCBau`: v soll in Fahrtrichtung zeigen** (`+ RZ*v, - RX*v`, Werkstoffe `DoubleSide`), sonst steht das Bauwerk seitenverkehrt und Schrift gespiegelt.
 - **Bäume je 50 m zählen** und gegen das abgerollte Luftbild halten; Farbklassifikation verwechselt Wiese mit Wald, Handliste ist sicherer.
 - **Lack: Netzweite `FN` 1,2 m und 8 bis 9 cm Höhe,** sonst sticht Gras durch; Ecken von Malflächen vor der Wand enden lassen.
+- **Lage der Wahrzeichen zuerst prüfen (Barcelona 24.12.):** Der Kontrollturm stand 320 m falsch, trotz zwölf Kritikerrunden; der Kritiker sieht nur Form, nicht Lage. Boxenseite am Luftbild abrollen und Streckenmeter ablesen. Fotos aus der Mediathek des Betreibers nehmen, Baustellenfotos nicht nachbauen.
+- **Lange Gebäude an der Strecke:** Baustein `hunBau` (folgt dem Gefälle), Kommandostände `boxenStaende`. Danach Kartenhäuser an derselben Stelle in `WEG` eintragen (`umfeld.json`), sonst stecken sie im Neubau.
+- **Gäste hinter einer Brüstung** auf Hüfthöhe anheben, sonst sind sie aus Fahrersicht unsichtbar. Metall: `bauStruktur(…, 3)`, Art 0 sieht nach Beton aus.

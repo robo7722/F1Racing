@@ -133,5 +133,9 @@ Erledigt damit auch: R1 A3 und B8 (Lackzonen, Kies), R1 B9 (Brücke), R2 A1 (Ban
 - [x] Randsteine und ausgeblichene rote Lackbänder gemessen (`BCN_RAND.S`, `.F`), dunkle Asphaltfelder (`.D`)
 - [x] VIP-Brücke neu als „Rooftop“ (2024) nach Fotos
 - [x] Baumstreifen neben der Strecke nach Luftbild
-- [ ] Kontrollturm gegen Foto 2025: rotes Dachschild mit weißer Streckenlinie, farbige Planen um die Geschosse
+- [x] Kontrollturm stand am falschen Ende der Boxen (m 185 statt m −133): neu nach Betreiberfotos 2025 am Startende, roter Kopf mit Streckenumriss, vier Glasgeschosse, schräge Werbebänder, Balkon mit Gästen (die „farbigen Planen“ stammten von einem Baustellenfoto, werden nicht gebaut)
+- [x] Boxengebäude neu nach Fotos 2025 und Luftbild (m −121 bis 180): braunes Glasband, schräge Metallbrüstung mit Gästen, sechs silberne Dachschalen, Anbau; Podium mit roten Bühnen und Karoboden; Startkanzel an die richtige Stelle versetzt
+- [x] Boxengasse: rotes Band und Betonvorplatz auf gemessene Breite
+- [x] Gästehaus am Kurve-1-Ende (Streckenschild, Balkone, Sonnensegel) statt fünf erfundener Spitzdachzelte; Anzeigeturm mit rotem Kopf statt gelber Tafel
+- [ ] offen: schwarzer zweigeschossiger Hospitality-Bau im Foto vor Kurve 1, Lage unklar, nicht gebaut; Startaufstellung liegt im Spiel um m 0 statt vor m −138 (Spielmechanik)
 - [ ] weiße Querstreifen im Auslauf Kurve 3 nur schwach zu sehen, RACC-Feld und Schachfeld fehlen (C)
