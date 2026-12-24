@@ -298,3 +298,6 @@ Maßgeblich für Spielberg ist Runde 11 in `KRITIK-SPIELBERG.md` (ältere Spielb
 - [x] R12 10 B Hang rechts m 3480 glatte grüne Fläche ohne Büsche und Erdstellen -> so belassen: Foto 2021 und Luftbild zeigen dort Wiese ohne Büsche
 - [ ] R12 11 B nahe Bäume mit spitzen Blattfetzen, harte Ränder (gemeinsame Etappe)
 - [x] R12 12 C 50-m-Schild m 2300 ohne erkennbaren Pfosten -> Aufstelltafel mit Fuß am Boden, so gewollt
+
+## Ungarn, Runde 1 (24.12.2026)
+Sechs A-, fünf B- und ein C-Fund, Liste zum Abhaken in `KRITIK-UNGARN.md`.

@@ -12,9 +12,10 @@
 | Hauptsitzung | Ungarn nach dem Umbau 2025: neue Boxen, neue Haupttribüne, Kies/Asphalt, Farben | läuft seit 23.12. 22:15 UTC |
 | Bot (Branch `grafik-c`) | `wahrzeichen-C` und Silverstone Schritte 1 bis 4 | fertig und übernommen 24.12.; `KRITIK-SILVERSTONE.md`, Kritiker steht aus |
 | erledigt | mittlere Funde Monza, Zandvoort, Spa (Branch `grafik-funde`) | übernommen, vom Kritiker noch nicht geprüft |
-| danach Kritiker | Ungarn Runde 1 | wartet |
+| Bot (Branch `grafik-d`) | Shanghai Schritte 1 bis 4 | läuft seit 24.12. |
+| danach Kritiker | Ungarn Runde 2 | wartet auf Behebung |
 | danach Kritiker | Barcelona, Spa, Zandvoort, Monza nachprüfen, dann Bilder zur Abnahme | wartet |
-| danach Bot | Shanghai, Montreal, Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
+| danach Bot | Montreal, Suzuka, Melbourne, Interlagos (Schritte 1 bis 4) | wartet |
 | danach Hauptsitzung | Silverstone, dann die übrigen | wartet |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)
@@ -32,7 +33,7 @@
 - [x] U8b Bremsspuren: alle 16 Anbremszonen in Ungarn angesehen, liegen auf der Ideallinie
 - [x] (24.12., offen nur Nr. 9 Kosten und Nr. 12 Licht) U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
 - [x] (24.12., 4 statt 14 Meldungen, angesehen) U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
-- [ ] U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
+- [~] (Runde 1 am 24.12.: durchgefallen, 6 A, 5 B; Funde in `KRITIK-UNGARN.md`, werden behoben) U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
 - [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
 
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
