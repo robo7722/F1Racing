@@ -31,7 +31,8 @@
 | erledigt | Monaco MK1 bis MK12 behoben (Branch `grafik-n`), übernommen 24.12. | vorerst fertig 24.12. |
 | erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
-| danach Bot | Abu Dhabi | wartet |
+| Bot | Abu Dhabi Schritte 1 bis 4 (Branch `grafik-p`) | läuft seit 24.12. |
+| Hauptsitzung | Singapur: Funde SK1 bis SK12 aus Kritikerrunde 1 beheben | läuft |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
 
 ## Ungarn, Schritt für Schritt (abhaken, sobald gebaut UND am Bild geprüft)

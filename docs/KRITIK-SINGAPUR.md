@@ -40,3 +40,17 @@ Riesenrad 50 Grad (m 4419), Esplanade 36 und 26 Grad, Gerichtshof 26 Grad, Marin
 - [ ] Einzelne Palmen- und Baumkronen berühren Bauten hinter der ersten Reihe; aus der Fahrt nicht zu sehen
 - [ ] Großbildschirm m 4470 entfällt, kein Platz zwischen Wand und Ufer
 - [ ] Für Hochstraße m 600, Überbau m 1340 und die Kurven 5, 7, 11 und 13 fehlen Nachtfotos aus gleichem Standort
+
+## Kritiker Runde 1 (24.12.2026): durchgefallen
+- [ ] SK1 A Marina Bay Sands: Türme enden unten im Leeren (Blick Tribüne Kurve 17), Dachdeck wie lose blaue Platte, Strahlen treffen sich neben dem Deck (m 3380)
+- [ ] SK2 A Hochstraße m 4230: schwarze Pfeiler stecken in der Platte, kein Querträger, keine Rippen; auch m 600 und m 870 glatt
+- [ ] SK3 A Hochstraße m 600: harter dunkler Keil auf der Untersicht, helle Punktlinie an der Unterkante
+- [ ] SK4 A Tribünen nah (Kurve 17, m 3380): Schlitze zwischen den Stufen, Menschen direkt auf Beton, keine Schalensitze, leere Stufen, weiße Punktlinie in der Luft
+- [ ] SK5 A Baumkronen: lose Blattfetzen (m 2480, 2690, 2075), giftig gelbgrüne Ballen (m 3900, Kurve 17)
+- [ ] SK6 B National Gallery noch zu hell, runde Lichtflecken ohne Lampe
+- [ ] SK7 B Umgebung stellenweise tiefschwarz ohne Boden (m 330 rückwärts, m 3900 rechts)
+- [ ] SK8 B Skyline aus gleichen Fensterrastern, keine Konturen, Kronen, Leuchtschriften
+- [ ] SK9 B Lichthöfe verschmelzen zur milchigen Wolke mit hartem Rand, Lampen selbst fast schwarz
+- [ ] SK10 B Esplanade bronze statt grau, Schuppen flach
+- [ ] SK11 C heller Balken über dem Teamschild m 40
+- [ ] SK12 C Überbau m 1340 wie Stoff
