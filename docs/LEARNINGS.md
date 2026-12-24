@@ -147,3 +147,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Lange Gebäude an der Strecke:** Baustein `hunBau` (folgt dem Gefälle), Kommandostände `boxenStaende`. Danach Kartenhäuser an derselben Stelle in `WEG` eintragen (`umfeld.json`), sonst stecken sie im Neubau.
 - **Gäste hinter einer Brüstung** auf Hüfthöhe anheben, sonst sind sie aus Fahrersicht unsichtbar. Metall: `bauStruktur(…, 3)`, Art 0 sieht nach Beton aus.
 - **Mehrere Lackfelder nebeneinander (24.12.):** als ein Eintrag in `MALFL` mit fünftem Feld (`ex`: Vielecke, Linien, Schriften in fester Reihenfolge) malen, nicht als einzelne Flächen: ein Zeichenaufruf, keine Reihenfolgefehler. Kanten entlang der Fahrbahn alle 6 m mit einem Punkt versehen, sonst schneidet die gerade Sehne in Kurven ab. Beim Ablesen auf den Abrollbildern die Skala quer (9,1 px/m) und längs (12,2 px/m) getrennt messen.
+- **Beton oder heller Belag wirkt braun oder rosa (Ungarn 24.12.):** Farbe über 10 % Buntheit wählen (sonst `asphGrau`) und am Bild messen; für neutrales Grau auf `TEX.runoff` rund (2,65 / 3 / 4).
+- **Gepunktete helle Linie an einer Unterkante:** zwei Bauteile stoßen genau an derselben Kante oder Höhe aneinander; eines 3 bis 4 cm überlappen lassen.
+- **Zwei Buckel mit Mulde zwischen Tribünen:** Lücke im Abstand der freien Böschungen; Grenze in `standSchief` erhöhen (Ungarn 26 m), dann liegt eine Wiese in der Neigung der Ränge.
+- **Harte Querkante an Asphaltfeldern:** Breite über 14 m auslaufen lassen (`feld`).
+- **Konflikte in sehr langen Zeilen:** `git checkout --conflict=diff3 index.html`, dann `tools/pruefen/konflikte_wort.py` (führt wortweise zusammen).
+- **Kritikerberichte:** Der Prüfer verwechselt gelegentlich Bildnamen; jede Stelle vor dem Umbau selbst im genannten Bild nachsehen.
