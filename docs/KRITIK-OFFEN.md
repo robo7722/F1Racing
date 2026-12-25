@@ -230,6 +230,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B greller Fleck an der Hauswand; Reifenstapel (kein Bild, noch nicht beurteilt); Parkplatz nördlich der Haupttribüne
 
 ## Las Vegas (Runde 5: 7 A; die Sphere bleibt unverändert)
+Stand 25.12.: Strecke seither neu gebaut (`KRITIK-LASVEGAS.md`). 16 Fahrerblicke m 2500 bis 4040 angesehen, keine groben Fehler; ob die Punkte unten erledigt sind, entscheidet der nächste Kritikerlauf.
 - [ ] 1 A Treasure Island: Piratenhäuser, Masten, breitere weiße Fensterbahnen
 - [ ] 2 A Flamingo: dunkle Front mit hellen Bändern, große Federblüte
 - [ ] 3 A Casino Royale: Kupferkuppel mit Rippen, Schindeldächer, Mansardturm

@@ -357,6 +357,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Laub ragt durch Werbetafeln:** Der Abstand muss den Kronenradius decken (jetzt 8,5 m).
 - **Brücke von unten:** Werkstoff mit einem Strahl nach oben von der Streckenmitte bestimmen, nicht raten. `unterLicht` am Tag: .3 bei hellem Stahl, .38 bei glattem Grau, .5 mit Plattentextur; .55 wirkt weiß. Bündig stoßende Trägerflächen fransen aus, 20 cm überlappen.
 - **Harte Asphaltkante erst am Luftbild prüfen:** Shanghai m 2660 ist echt.
+- **`userData.tree` tragen auch Laubbäume, `raeum` dazu nur Palmen:** Ausnahmen für Palmen an beide Merkmale binden, sonst ändert sich Spielberg. Palmenkronen bleiben jetzt auf allen Strecken am Stamm.
+- **Leuchten scheinen nachts frei am Himmel zu hängen:** Die Decke darüber ist völlig schwarz (Singapur m 1385). Decke mit `B.flut` knapp sichtbar machen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
