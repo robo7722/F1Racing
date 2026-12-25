@@ -318,6 +318,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Böschung wie Kunstrasen:** Relief der gemeinsamen Böschungen (`BOESCH`) stand auf 1,8, jetzt 0,55 (alle außer Spielberg). Bei grellem Gras zuerst `normalScale` ansehen, nicht die Farbe.
 - **Graues Rechteck am Ende eines Kiesbetts:** Der Sperrbereich für den Rasenstreifen war 7 m länger als das Bett. Nach jedem Kiesbett beide Enden von oben ansehen. Dieselbe Bedingung steht für Streifen und Saum getrennt, beide ändern.
 
+### Barcelona-Rundgang (25.12.)
+- **Braune Striche in Lackflächen:** halb versunkene Grasbüschel, kein Loch im Netz. Büschel meiden jetzt alle Vielecke aus `MALFL` (alle Strecken außer Spielberg, Zähler `__lackBueschel`; Barcelona 8.166 weniger). Eingrenzen: Instanznetze im Umkreis ausblenden und dieselbe Ansicht noch einmal aufnehmen.
+
 ### Abu Dhabi, Kritikerfunde (25.12.)
 - **Auslauf wirkt wie Holzbretter:** Beton-Kachel, flach gesehen. `TEX.runoff` mit über 10 % Buntheit nehmen.
 - **Glatte graue Fläche hinter dem Zaun:** kommt aus dem Asphaltkanal der Bodenkarte (`fac` in `groundVar`), nicht vom Belag. In Abu Dhabi dort sandig gemischt; bei einer Änderung je Strecke den `customProgramCacheKey` mit ändern.
