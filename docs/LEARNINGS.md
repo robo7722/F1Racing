@@ -389,6 +389,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Harte Kante zwischen Streifen und Raster:** der Streifen hatte keine Eckpunktfarbe, das Raster schon.
 - **Türen und Kellerfenster** vor den Sockel setzen, nicht in die Wandebene dahinter.
 - **Baumfilter für Werbetafeln** auch auf Bäume aus dem Laserscan anwenden.
+- **Randsteine im Baumschatten falsch gelegt:** Die Suche nach Rot versagt im Schatten. Der Wechsel hell/dunkel bleibt messbar: Rhythmus (hier 3,7 m) entlang der Fahrbahnkante im abgerollten Luftbild suchen (`tools/gelaende/nordschleife/nos_k7.py`), Enden am Kontrast abschneiden. Breite und Feldlänge gleich mitmessen (Nordschleife 0,85 m und 1,85 m statt 1,5 m und 1,4 m).
+- **Dunkle Büschel auf gemähter Wiese:** dort keine Grasbüschel; hohes Gras an Hängen als Flecken im Shader (`groundVar`).
+- **Brückenhöhe aus dem Foto:** lichte Weite zwischen den Leitplanken als Maßstab nehmen, daraus alle Höhen und Flügelbreiten rechnen; die Postbrücke passte so beim ersten Bau.
 - **Wandschrift:** feste Felder je Schriftzug, Zeichenfläche im Seitenverhältnis der Wand.
 - **Linie in der Steilkurve zackt:** Streifen und Fahrbahn werden an verschiedenen Knickstellen geteilt; Linie dort 3,5 cm höher legen (`yL`, `yR`).
 

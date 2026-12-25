@@ -34,7 +34,10 @@ Quellen: DOP20 und DGM1 der GeoBasis-DE / LVermGeoRP (dl-de/by-2-0), OpenStreetM
 - [x] Leistung ohne Autos, 24 Blicke: Aufrufe im Mittel 236 auf 243, Dreiecke 694.000 auf 612.000
 - [x] Spielberg unverändert: Eckpunktsumme vor dem Umbau und danach gleich (245 Netze, 11.324.171 Eckpunkte)
 Offen (kleine Reste):
-- [ ] Randsteine enden teils stumpf (m 3790, 9000, 13700)
+- [x] (25.12.) Randsteine neu nach Luftbild gemessen: Lage, Breite 0,85 m, Felder 1,85 m, Enden laufen über 10 m aus; m 3790, 9000, 13700 am Bild geprüft
+- [x] (25.12.) Postbrücke m 3996 neu nach Foto: Widerlager, Betonträger, Werbefeld, Gittergeländer; am Bild geprüft
+- [x] (25.12.) Asphaltsaum neben der weißen Linie 28 statt 70 cm
+- [ ] Metzgesfeld: Zuschauerzaun, Tafel und Reifenstapel am Ausgang; Pflanzgarten: Zaun links hinter der Leitplanke
 - [ ] Glatte Wiese zwischen den Bäumen am Kesselchen (m 10700 links) und über Breidscheid
 - [ ] A6: Höfe und Gärten in Breidscheid nicht ausgebaut
 - [ ] A1, A3, B7: Burg und Turm sind vom Auto aus nur fern oder verdeckt zu sehen, Mauerwerk deshalb nicht aus der Nähe geprüft
