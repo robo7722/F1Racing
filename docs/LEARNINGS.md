@@ -283,6 +283,29 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Prüfen je Team:** Halofarben der Lackierung (Alpine pink) leuchten nachts, deshalb zu Schwarz gemischt.
 - **Cockpit prüfen:** `F1DRV=LEC F1SER=f1` vor dem Öffnen der Strecke setzen, dann `tools/pruefen/cockpit.js`; im laufenden Rennen den Fahrer nicht wechseln.
 
+### Bewegte Umgebung (25.12.)
+- **Bewegtes steht still, obwohl der Code läuft:** `mergeGroups` verschmilzt Teile aus `wzCBau` und wirft die bewegten Netze weg (Jollen in Melbourne). Nach jedem Einbau `BW[i][0].parent` prüfen; besser Bewegung im Shader (`fahnenNetz`, `gleiter`/`gleitNetz`, `wehMat`, `schaukelMat`), ein Zeichenaufruf für alle.
+- **Fahnen wirken steif,** wenn nur die Form wellt: Licht und Schatten der Falten wandern jetzt in `wehMat` mit.
+- **Prüfen:** zwei Bilder im Abstand; `WELLE_T` läuft nach der echten Uhr, `bewegtTick` lässt sich vorspulen.
+- **Nur Bewegtes, das es dort gibt:** In Miami stehen die Boote in echt auf gemaltem Wasser, also still.
+
+### Abu Dhabi (25.12.)
+- **„Ebene“ Strecke vor dem Bauen gegen echte Höhen halten:** Abu Dhabi galt als `FLAT`. Die Höhen aus den Positionsdaten (OpenF1) zeigen an Kurve 2 bis 4 eine Kuppe von rund 10 m. Satellitenhöhenmodelle helfen dort nicht, sie enthalten Bauten.
+- **Nach dem Einschalten von Höhen (`ELEV`) auf einer bisher ebenen Strecke:** Alle gemalten Flächen mit fester Höhe verschwinden unter der Kuppe (Zeichnungen, Schriften, Betonkanten). Sie brauchen ein Raster von 2,5 m auf `surfH`. Außerdem baut das Spiel dann den Grasstreifen `gfm`, der über Lackflächen liegt.
+- **Dunkle Dreiecke auf der Fahrbahn:** Auslauffläche und Fahrbahn lagen auf gleicher Höhe. Auslauf 8 mm bis 28 mm darunter, dazu `polygonOffset` 1.
+- **Klötze am Horizont:** Die gezeichnete Horizontlinie ergab bei grober Stützweite rotbraune Kästen. Fein stützen (3000 Punkte), Bauten gestuft, Wipfel unregelmäßig, kleine Fensterlichter.
+- **Weiße Wände nachts:** Die Flächen am Hotel waren heller als die Fahrbahn. Weiß (f1f1ee) erscheint im Flutlicht mit 164 bis 182, bei 0xbcbcb8 liegt es deutlich darunter; mit `nachthell.py` nachmessen.
+- **`nachthell.py` bei Dämmerung:** Der Himmel ist dort in echt heller als die Bahn und wird rot markiert; nur Bauten und Boden werten.
+- **`klippf` und `klippd` melden am Hotel 266 Mal „flimmern“ (m 4450): Fehlalarm.** Geschossbänder und geschlossene Fassade (`wandfeld`) liegen in einer Ebene und im selben Material, `ohneBruecke` zeichnet je Stelle nur eines davon. Vor einer Änderung erst nachsehen, ob beide Flächen dort überhaupt gezeichnet werden; ein Versatz von 3 cm an der falschen Stelle änderte nichts und wurde zurückgenommen.
+- **Freier Zug statt Wandtabelle an spitzen Auslaufecken:** Wo der Auslauf im Luftbild eine Ecke hat, macht `WR` je Streckenpunkt eine gezackte Bande. Bereich in `YAS_OFFEN` öffnen und die Bande als `YAS_ZUG` mit Koordinaten führen.
+- **Kartenhäuser ohne Gegenstück im Luftbild** (`umfeld.json`): in Abu Dhabi mehrere; vor dem Bauen löschen, echte Bauten mit eigener Liste setzen.
+- **Fotos aus Zuschauersicht je Block** (gpdestinations.com, Tribünenseiten) zeigen fast jede Kurve des Kurses; Zustand und Aufnahmejahr prüfen.
+- **Skripte für `dauer.sh js`:** Spielvariablen sind nur in `window.__stkEval('…')` sichtbar, sonst ReferenceError.
+- **Feines Bodenraster verdoppelt die Dreiecke:** Ein Raster mit fester Kantenlänge über alle großen Flächen kostete 430.000 Dreiecke. Jetzt wird eine Kante nur geteilt, wenn die Gerade mehr als 3 mm vom Gelände abweicht; der Rest bleibt grob. Entscheidung immer je Kante treffen, dann gibt es keine Risse zum Nachbarn. Nach jedem Netzumbau Dreiecke je Werkstoff zählen, nicht erst am Ende.
+- **Lochsuche trifft die Wandlinie:** Strahlen genau auf der Bande melden Löcher, die keine sind; die Stelle aus Fahrersicht ansehen.
+- **Graben hinter den Banden und vor der Boxengasse, sobald eine ebene Strecke Höhen bekommt:** `groundY` senkt das Bodenraster neben der Strecke um 4 m (`LOWER`), weil dort sonst ein Geländeband darüber liegt. Auf Strecken ohne dieses Band entsteht ein offener Graben. In Abu Dhabi beträgt die Absenkung jetzt 6 cm (an der Kuppe gut 1 m). Prüfen: Boxengasse von innen ansehen und den Boden bis 75 m neben der Strecke flächig mit Strahlen von oben abtasten, nicht nur zwischen den Banden.
+- **Zerfranste Randstein- oder Lackflicken in der Wiese:** kommen von `fillGroundHoles` (`userData.holeFill`), das eine schmale Lücke mit dem Werkstoff des nächsten Nachbarn füllt, hier dem Randstein. Bei gemessenen Flächen je Strecke abschalten (Montréal, Abu Dhabi) und danach mit Strahlen nachmessen, dass wirklich kein Loch bleibt. `ecken.js`, `klippf` und der Rundgang hatten es nicht gemeldet, erst die Draufsicht zeigte es deutlich.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

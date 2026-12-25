@@ -1,23 +1,54 @@
-# Kritik Abu Dhabi, Runde 1 (23.12.2026, 02:39): durchgefallen
-Bestanden: Tribünen (Form, Dach, Sitz, keine Stufe), Hotel (Lage/Grundform), Zäune, Zuschauer, Himmel.
-- [ ] 8 B (vorgezogen) Reifenstapel: blaue Blöcke wirken höher als graue; Übergang Reifenwand/Mauer; schwarzer Block vor der Mauer – auf Stufe prüfen
-- [ ] 1 A Boxendach gliedern (gezackte Kante, Aufbauten) · 2 A Hafenhäuser: dichte sandfarbene Bebauung auf befestigtem Grund
-- [ ] 3 A Hafen: gerades Becken mit Kai und Stegen, Boote in Reihen, Wasser feiner · 4 A Sand zwischen Tribüne und Strecke, um die Häuser: Asphalt/Pflaster, Innenfeld Rasen
-- [ ] 5 A Farbstreifen vor allem in Kurven; türkis/weiß/sandbraune Felder am Rand · 6 A Horizont: dunkler Saum mit Lichtpunkten statt Würfel im Sand
-- [ ] 7 B Asphalt: Körnung, geschwungene Reifenspuren · 9 B Palmen und Tribünendach zu hell, greller Fleck an Hauswand · 10 B Dachträger enden frei
+# Abu Dhabi: Punktliste und Funde (Stand 25.12.2026)
 
-## Runde 2 (23.12.2026, 06:41): durchgefallen, danach nachgebessert (nicht erneut vom Kritiker geprüft)
-Umgesetzt: Bodenkarte (Fund 4), Hafen mit Kai, Stegen, Booten, Kanal (3), Hafenhäuser (2), Zeltdach der Boxen (1), Horizontsaum mit Lichtern (6), Tribünendach und Palmen dunkler, Dachträger an der Membran (9, 10).
-- [x] A Palmen in der Halle am Kanal, A flimmernde Hallendächer, A Stege zu weit vom Kai, A Wolkenflecken im Wasser: behoben, im Bild nachgesehen
-- [ ] B Startbrücke dünn und dunkel statt hell und gerundet; Turm von der Zielgeraden aus nicht zu sehen
-- [ ] B Parkplatz nördlich der Haupttribüne und lange Piste am Ostufer fehlen; Wege im Innenfeld mit ausgefransten Enden
-- [ ] offen: greller Fleck an der Hauswand (9), Farbstreifen (5) und Asphaltkörnung (7) nicht bearbeitet
+Grundlage: Luftbild Esri (Aufnahme 18.10.2025, 0,46 m je Bildpunkt, ohne Rennaufbauten), OpenStreetMap, Fahrhöhen aus den Positionsdaten von OpenF1 (Qualifikation 2025), Fotos von den Tribünen (gpdestinations.com) und vom Rennwochenende 2025 (motorsport.com). Fotos liegen nicht im Repository. Ursprung 24,469355 N, 54,605582 E. Die Blicke der Mappe stehen in `tools/pruefen/mappen/yas.js`.
 
-# Runde 2 (23.12. 06:56): 5 A-Funde offen
-Bestanden: Tribünen, Boxengebäude, Hotel, Hafen, Häuser am Hafen, Randsteine, Asphalt, Zäune, Horizont, Palmen, Zuschauer, Himmel. Durchgefallen: Hallen/übrige Bauten, Boden, Ausläufe, Banden. Reifenstapel nicht beurteilbar (kein Bild).
-- [ ] 1 A Boden wie Tarnmuster: große geschlossene Rasenflächen, gerade Wege, Parkplätze; hinter der Haupttribüne sandig
-- [ ] 2 A Turm mit Zeltdach gehört genau in die Achse der Zielgeraden, steht rund 60-80 m zu weit nördlich (vom Kritiker geschätzt, nachmessen)
-- [ ] 3 A Türkis nur breit an einzelnen Kurven, dazwischen schmal; rechts an der Zielgeraden geschlossene Fläche
-- [ ] 4 A Ostufer: weiße runde Dächer statt grauer Hallen, heller Turm mit blauem Glaskopf, sandfarbene Kästen stecken in Hallen
-- [ ] 5 A Bandenschrift abgeschnitten (AS ISLAND), Boxenschild OTUS 1970
-- [ ] 6 B Startbrücke als silbernes Portal · 7 B Dach mit schwarzen Rechtecken, Treppenbauten zur Hafenseite · 8 B Ostende der Haupttribüne gerundet, Sitze heller · 9 B Yachten weiß und verschieden, Wasser spiegelt Himmel · 10 B Punktraster-Wand, rosa Kegel, schwarze Klötze am Horizont
+## Gebaut und am vergrößerten Bild geprüft
+- [x] Y1 Streckenlinie nach OpenStreetMap und Luftbild: die alte lag meist bis 4 oder 5 m, höchstens 8,4 m neben der Fahrbahn. Länge 5260 m (echt 5281 m), Fahrbahnbreite je Punkt gemessen (11 bis 22 m). Fahrtrichtung, Start und Boxenseite (rechts) stimmen
+- [x] Y2 Höhen: Kuppe von rund 10 m in Kurve 2 bis 4 (m 360 bis 1520). Die übrigen Unterschiede bleiben unter rund 2,5 m und sind bewusst eben gebaut
+- [x] Y3 Banden, Ausläufe, Randsteine, Türkisbänder und Lackfelder am abgerollten Luftbild gemessen; Auslauf Kurve 14 mit eigener Bande durch die Ecke
+- [x] Y4 Boxengebäude mit Zeltdach, Startportal silbern und gerundet, Shams Tower in der Achse der Zielgeraden
+- [x] Y5 Haupt-, West-, Nord- und Südtribüne mit Zeltdächern, Fahnen, Einzelpersonen
+- [x] Y6 Hotel mit Netzschale und Brücke, acht Brücken, Yas Plaza, Hallen, Yachthafen mit Kai, Stegen, Booten und Gästen
+- [x] Y7 Palmen in den echten Reihen, Rasen und Boden nach Luftbild, keine gezeichneten Straßen hinter den Banden
+- [x] Y8 Dämmerung: Fahrbahn neutral (Rot gegen Grün +1,9, Blau gegen Grün +2,0), Strahler als Körper mit Linsen, neuer Horizont mit Bauten und Wipfeln
+- [x] Y9 Bewegt: Fahnen und Boote. Riesenrad, Lichtstrahlen und Fontänen sind an der Strecke auf keinem Foto zu finden und deshalb nicht gebaut
+- [x] Y10 Punkt V4 (m 1335 bis 1400): im Rundgang in beide Richtungen unauffällig
+
+## Sichtbarkeit beim Fahren (`sicht.js`, größter Sehwinkel)
+Straßenbrücke m 2757 91 Grad, Betriebshaus Ost 86, Fußgängersteg am Hafen 77, Hotel Landflügel 72, Hotel Hafenflügel 68, Shams Tower 63, Yas Plaza und Hallen 59 Grad. Alle Bauten sind also zu sehen.
+
+## Prüfläufe
+- Rundgang alle 40 m in beide Richtungen (263 Bilder), gefundene Mängel behoben
+- `klippf`: 273 Meldungen. 266 davon „flimmern“ am Hotel (Geschossbänder in derselben Ebene mit demselben Werkstoff, aus der Nähe kein Flimmern zu sehen); 7 „steckt in“ sind Pflanzen, deren Orte je Bau wechseln. An einem früheren Bau nachgemessen: von 229 Pflanzen ragte nur eine in ein Teil über 0,5 m Höhe, 104 m neben der Strecke. Beim letzten Bau nicht einzeln angesehen
+- `klippd` (vor den letzten Bodenänderungen): 271 Meldungen, 265 davon wie oben, 5 „steckt in“, 1 an der Startampel
+- `dreiecke`: 9 Meldungen (m 3720 bis 3740 und 4360, 47 bis 146 m entfernt), aus der Fahrt nichts zu sehen. `ecken`: 90 Meldungen, alle angesehen, glatt
+- `splitter` 0, `FEHLER_SEITE []`, `__perr` leer, `__standWeg` leer, `__wzWeg` 0
+- Lochsuche mit 4734 Strahlen quer zur Fahrbahn: 5 Treffer genau auf der Bandenlinie (m 2840 bis 2860, 3380), aus der Fahrt keine Lücke
+- Bodenlöcher (25.12.): Graben bis 4 m tief zwischen Boxenmauer und Boxengasse und Löcher hinter den Banden behoben (`groundY`); danach rund 21.000 Strahlen zwischen Fahrbahn und Banden: ein einzelner Punkt 8 cm tief (m 2680). Hinter den Banden bleiben zehn Stellen an der Kuppe (m 480 bis 640, 1320, 1400), wo die Wiese rund 1 m unter der Fahrbahn liegt
+- Zerfranste Randsteinflicken in der Wiese (m 1820 bis 1960) aus der automatischen Lochfüllung entfernt, von oben und aus Fahrersicht geprüft
+- `tex`: gezeichnet sind nur Lack, Markierungen, Spuren, Randsteine, Banden, Schilder und die ferne Horizontlinie
+- `nachthell`: außer dem Dämmerungshimmel nichts heller als die Fahrbahn; die Hotelsockel (vorher 164 bis 182) sind danach abgedunkelt worden
+- Spielberg unverändert (Eckpunktsumme gleich)
+- Leistung, gleiche Messung vorher und nachher: Kamera 0 298 auf 346 Zeichenaufrufe, 696.000 auf 911.000 Dreiecke (höchstens 909.000 auf 1.151.000); Kamera 2 297 auf 349 und 811.000 auf 1.027.000 (höchstens 1.127.000 auf 1.381.000); Texturen 138 auf 150. Bildrate am Handy nicht geprüft
+
+## Offen
+- [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Kuppe, Banden)
+- [ ] Heller Belag in Kurve 14: Beton oder Kies ist auf den Bildern nicht zu entscheiden, gebaut ist heller Belag
+- [ ] Fast alle Vergleichsfotos sind bei Tageslicht oder am Nachmittag; in der Dämmerung gibt es nur wenige
+- [ ] Tunnel der Boxenausfahrt nicht gebaut: liegt hinter der Innenbande nach Kurve 1, aus Autohöhe verdeckt
+- [ ] Häuser am Hafen (m 4560 bis 4600) schlicht; Versatz zwischen Betonmauer und Kunststoffblöcken bei m 3976 links
+- [ ] Westtribüne von den Plätzen aus: Schattenzacken am Fuß der Betonmauer (m 2440 bis 2520); aus dem Auto verdeckt
+
+## Alte Funde (Runden 1 und 2 vom 23.12.2026), abgeglichen mit dem Neubau
+Runde 1
+- [x] 1 A Boxendach gliedern · [x] 2 A Hafenhäuser · [x] 3 A Hafen mit Kai und Stegen · [x] 4 A Sand durch Rasen und Pflaster ersetzt · [x] 5 A Farbstreifen nach Luftbild · [x] 6 A Horizont
+- [x] 7 B Asphalt und Spuren · [x] 8 B Reifenstapel ohne Stufe · [x] 9 B Palmen und Dach gedämpft · [x] 10 B Dachträger enden an der Membran
+
+Runde 2
+- [x] 1 A Boden wie Tarnmuster · [x] 2 A Turm in der Achse der Zielgeraden · [x] 3 A Türkis nach Luftbild · [x] 5 A Bandenschrift
+- [~] 4 A Ostufer: Hallen neu, runde helle Dächer und heller Turm dort nicht einzeln nachgebaut (in der Fahrt sehr klein)
+- [x] 6 B Startbrücke silbern
+- [~] 7 B Boxendach neu, Treppenbauten zur Hafenseite nicht gebaut (Rückseite)
+- [~] 8 B Ostende der Haupttribüne nicht gerundet
+- [x] 9 B Yachten verschieden · [x] 10 B Punktraster, Kegel und Klötze am Horizont
+- [~] Parkplatz nördlich der Haupttribüne nur angedeutet, Piste am Ostufer entfällt (keine Straßen hinter den Banden)
