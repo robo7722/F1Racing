@@ -32,17 +32,19 @@ Straßenbrücke m 2757 91 Grad, Betriebshaus Ost 86, Fußgängersteg am Hafen 77
 - Leistung, gleiche Messung vorher und nachher: Kamera 0 298 auf 346 Zeichenaufrufe, 696.000 auf 911.000 Dreiecke (höchstens 909.000 auf 1.151.000); Kamera 2 297 auf 349 und 811.000 auf 1.027.000 (höchstens 1.127.000 auf 1.381.000); Texturen 138 auf 150. Bildrate am Handy nicht geprüft
 
 ## Kritiker Runde 3 (25.12.2026, Neubau): durchgefallen, 5 A, 5 B, 2 C
-- [ ] YK1 A Stirnseiten an Start und Ziel kahl: Ende des Boxengebäudes ohne Glasbänder, Dachterrasse und Zeltdach; Ende der Haupttribüne ohne überspannendes Zeltdach
-- [ ] YK2 A Bauten zu hell für die Dämmerung (Flachbau m 4560, Boxenstirn, Zeltdächer); Fahrbahn 55 bis 68, Wände bis 164
-- [ ] YK3 A helle Ausläufe wie Holzbretter (gezogene Textur, harte Kanten), helle Flecken in der Wiese
-- [ ] YK4 A Hotelbrücke: Enden frei in der Luft und im Gebäude, zwei dünne Säulen statt einer mächtigen Trichterstütze
-- [ ] YK5 A Zacken am Rand der Hotelhülle, weiße Punktlinie an der Brückenunterkante
-- [ ] YK6 B kantige Farbstreifen und stumpfer Randsteinanfang an der Zielgeraden
-- [ ] YK7 B Startportal silbergrau mit Platten, breiter Werbefläche und hängenden Ampeln
-- [ ] YK8 B Yachten: Rumpf harter Wechsel weiß/grau, Wasser nicht erkennbar, Menschen als Block
-- [ ] YK9 B Fangzaun in der Ferne milchig, Kanten von Feld zu Feld
-- [ ] YK10 B leere graue Fläche zwischen Tribüne und Zaun
-- [ ] YK11 C türkiser Lack schuppig · [ ] YK12 C Lampenköpfe schwarz mit Lichthof, Masten zu dunkel
+- [x] YK1 A Stirnseiten an Start und Ziel kahl: Ende des Boxengebäudes ohne Glasbänder, Dachterrasse und Zeltdach; Ende der Haupttribüne ohne überspannendes Zeltdach
+- [x] YK2 A Bauten zu hell für die Dämmerung (Flachbau m 4560, Boxenstirn, Zeltdächer); Fahrbahn 55 bis 68, Wände bis 164
+- [x] YK3 A helle Ausläufe wie Holzbretter (gezogene Textur, harte Kanten), helle Flecken in der Wiese
+- [x] YK4 A Hotelbrücke: Enden frei in der Luft und im Gebäude, zwei dünne Säulen statt einer mächtigen Trichterstütze
+- [~] YK5 A Zacken am Rand der Hotelhülle, weiße Punktlinie an der Brückenunterkante
+- [x] YK6 B kantige Farbstreifen und stumpfer Randsteinanfang an der Zielgeraden
+- [x] YK7 B Startportal silbergrau mit Platten, breiter Werbefläche und hängenden Ampeln
+- [~] YK8 B Yachten: Rumpf harter Wechsel weiß/grau, Wasser nicht erkennbar, Menschen als Block
+- [x] YK9 B Fangzaun in der Ferne milchig, Kanten von Feld zu Feld
+- [x] YK10 B leere graue Fläche zwischen Tribüne und Zaun
+- [x] YK11 C türkiser Lack schuppig · [x] YK12 C Lampenköpfe schwarz mit Lichthof, Masten zu dunkel
+
+Reste (25.12.): YK5 gezackter Rand der Hotelhülle am rechten Bildrand direkt unter der Brücke; YK8 Yachten einfacher als im Foto, Wasser hinter der Kaimauer aus dem Auto nicht zu sehen.
 
 ## Offen
 - [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Kuppe, Banden)
@@ -65,3 +67,10 @@ Runde 2
 - [~] 8 B Ostende der Haupttribüne nicht gerundet
 - [x] 9 B Yachten verschieden · [x] 10 B Punktraster, Kegel und Klötze am Horizont
 - [~] Parkplatz nördlich der Haupttribüne nur angedeutet, Piste am Ostufer entfällt (keine Straßen hinter den Banden)
+
+## Abschlussprüfung 25.12.: vorerst fertig (Stand Spielberg)
+- [x] Nachtmessung: Bahn 78 bis 90, heller sind nur Abendhimmel, Fenster, Hotelhülle, Lampen und weiße Lack- und Werbeflächen
+- [x] Weißabgleich: Fahrbahn R-G 0,0, B-G +3,1
+- [x] `klippf` 269, `klippd` 271 Meldungen: 266 am Hotel sind der bekannte Fehlalarm, die übrigen Stellen aus der Nähe angesehen, sauber
+- [x] Rundgang alle 40 m in beide Richtungen (m 0 bis 5000) angesehen, keine Keile, keine Risse; Katar geladen, unverändert; Spielberg-Prüfsumme gleich
+- [~] Reste: Yachten einfacher als im Foto, Rand der Hotelhülle aus einem Blick gezackt, Ostende der Haupttribüne; feine Linie bei m 2000 nur, wenn die Kamera genau auf der Mittellinie steht; Probefahrt am Handy

@@ -306,6 +306,29 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Graben hinter den Banden und vor der Boxengasse, sobald eine ebene Strecke Höhen bekommt:** `groundY` senkt das Bodenraster neben der Strecke um 4 m (`LOWER`), weil dort sonst ein Geländeband darüber liegt. Auf Strecken ohne dieses Band entsteht ein offener Graben. In Abu Dhabi beträgt die Absenkung jetzt 6 cm (an der Kuppe gut 1 m). Prüfen: Boxengasse von innen ansehen und den Boden bis 75 m neben der Strecke flächig mit Strahlen von oben abtasten, nicht nur zwischen den Banden.
 - **Zerfranste Randstein- oder Lackflicken in der Wiese:** kommen von `fillGroundHoles` (`userData.holeFill`), das eine schmale Lücke mit dem Werkstoff des nächsten Nachbarn füllt, hier dem Randstein. Bei gemessenen Flächen je Strecke abschalten (Montréal, Abu Dhabi) und danach mit Strahlen nachmessen, dass wirklich kein Loch bleibt. `ecken.js`, `klippf` und der Rundgang hatten es nicht gemeldet, erst die Draufsicht zeigte es deutlich.
 
+### Monaco-Rundgang (25.12.)
+- **Glasfront wird schwarz oder zeigt ein enges Gitter:** `zimmerGlas` erwartet eigene UV-Werte. In `wzCBau` liegen sie in Metern, deshalb `g.userData.uvF = e => [(e[0] + 400) / 18, (e[1] + 7.4) / 14.4]` setzen.
+- **Meldungsliste vergleichen ersetzt nicht das Ansehen:** „dieselben Stellen wie zuvor“ hätte die offenen Türnischen im Tunnel (Sturzunterseite fehlte, Himmel schien durch) verdeckt. Jede Meldung aus Fahrersicht ansehen, Nischen immer mit fünf Flächen bauen.
+- **Schwebender dunkler Kasten in der Ferne** kann eine Werbetafel von der Kante sein: erst aus einem zweiten Blick ansehen, dann ändern. Fehlende Buchstaben auf Tafeln sind in Übersichtsblättern oft nur Bildkanten oder Zaunpfosten.
+
+- **Eingeschnürte Stämme oder Rohre:** Der Hilfsvektor für den Querschnitt sprang bei steiler Richtung um. Querschnitt von Ring zu Ring mitführen (`rohr` in `pinienNetz`).
+- **Portal oder Brücke neben einer Stützmauer:** Füße unter die Straßenhöhe verlängern (`ab` in `fuss`), auch von der unteren Straße ansehen.
+
+### Ungarn-Rundgang (25.12.)
+- **Böschung wie Kunstrasen:** Relief der gemeinsamen Böschungen (`BOESCH`) stand auf 1,8, jetzt 0,55 (alle außer Spielberg). Bei grellem Gras zuerst `normalScale` ansehen, nicht die Farbe.
+- **Graues Rechteck am Ende eines Kiesbetts:** Der Sperrbereich für den Rasenstreifen war 7 m länger als das Bett. Nach jedem Kiesbett beide Enden von oben ansehen. Dieselbe Bedingung steht für Streifen und Saum getrennt, beide ändern.
+
+### Barcelona-Rundgang (25.12.)
+- **Braune Striche in Lackflächen:** halb versunkene Grasbüschel, kein Loch im Netz. Büschel meiden jetzt alle Vielecke aus `MALFL` (alle Strecken außer Spielberg, Zähler `__lackBueschel`; Barcelona 8.166 weniger). Eingrenzen: Instanznetze im Umkreis ausblenden und dieselbe Ansicht noch einmal aufnehmen.
+
+### Abu Dhabi, Kritikerfunde (25.12.)
+- **Auslauf wirkt wie Holzbretter:** Beton-Kachel, flach gesehen. `TEX.runoff` mit über 10 % Buntheit nehmen.
+- **Glatte graue Fläche hinter dem Zaun:** kommt aus dem Asphaltkanal der Bodenkarte (`fac` in `groundVar`), nicht vom Belag. In Abu Dhabi dort sandig gemischt; bei einer Änderung je Strecke den `customProgramCacheKey` mit ändern.
+- **Lücke vor dem Randsteinanfang:** Lackband unter das spitz auslaufende Ende führen, nicht davor enden lassen.
+- **Brücken und Stege** an beiden Enden mit Turm oder Stütze abschließen, Stirnseiten langer Gebäude immer eigens gestalten: Man fährt darauf zu.
+- **Fangzaun in der Ferne milchig:** Farbe dunkler und Deckkraft rund 0,7, bei Monaco 0,6.
+- **Bauten ohne `wzABau`** bekommen das gedämpfte Nachtlicht (`nlBau`) nicht von selbst; weiße Planendächer nachts abdunkeln, dabei nicht überkorrigieren.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

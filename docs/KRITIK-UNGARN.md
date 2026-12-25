@@ -105,3 +105,8 @@ Bilder aus `mappe_hun6` (1280 × 520).
 - [x] Randstein außen am Ausgang von Kurve 1 hatte eine Lücke (m 404 bis 440); im Luftbild 2025 durchgehend. Innen ab m 402 entfernt, dort gibt es keinen
 - [x] dunkler Streifen hinter diesem Randstein: laut Luftbild echt, samt geradem Ende; nur die schuppige Oberfläche entfernt
 - [x] gemeldete Höhensprünge m 328 bis 380 und m 2124 bis 2176, Lichtkanten m 2000 und m 3900: aus Fahrersicht nichts zu sehen
+
+## Rundgang alle 40 m, beide Richtungen (25.12.2026, 220 Bilder)
+- [x] Brücke m 694: Böschungen wirkten wie Kunstrasen; Relief von 1,8 auf 0,55 (gemeinsamer Baustein, alle Strecken außer Spielberg), Wiese in Ungarn von 1,4 auf 0,5; am Bild geprüft
+- [x] Kiesbett m 2190: graues Asphaltrechteck am Ende, weil der Rasenstreifen erst bei m 2196 begann; beginnt jetzt bei m 2189, von oben und aus Fahrersicht geprüft
+- übrige Bilder ohne Fund
