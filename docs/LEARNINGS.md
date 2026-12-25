@@ -361,6 +361,25 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`userData.tree` tragen auch Laubbäume, `raeum` dazu nur Palmen:** Ausnahmen für Palmen an beide Merkmale binden, sonst ändert sich Spielberg. Palmenkronen bleiben jetzt auf allen Strecken am Stamm.
 - **Leuchten scheinen nachts frei am Himmel zu hängen:** Die Decke darüber ist völlig schwarz (Singapur m 1385). Decke mit `B.flut` knapp sichtbar machen.
 
+### Nordschleife (25.12.)
+- **Senkrechte Graswand mit Falten zwischen zwei Streckenteilen:** Beide Äste liegen nah und verschieden hoch, die Höhe springt in der Mitte (`mulde` hilft nur in einer Kurve). Muster `nosZwischen()`: Höhe von Zaun zu Zaun nach Abstand mischen, an den Enden über 60 m auslaufen. Suchen: Höhenunterschied benachbarter Bodenpunkte dort, wo der nächste Streckenpunkt wechselt.
+- **Spielinstanz stirbt still beim Aufbau:** `log.txt` bleibt leer, der Zeichenprozess fehlt in `ps`: Speicher war voll. Vor dem Öffnen mindestens 5 GB frei abwarten; danach alte `probe.py` prüfen.
+- **Prüfskripte in offener Strecke:** `splitter.js`, `tex.js` und `klippf.js` bauen sonst neu; `__K`, `__build` und `__race` leer vorgeben.
+- **Lange Strecke, viel Wald:** Baumart und Höhe als Lauflängen im 6-m-Band ablegen (72 KB für 20 km), nicht als Liste.
+- **Grasbüschel auf großen ebenen Wiesen** (Karussell innen) liegen als dunkle Bögen: dort weglassen.
+- **Zuschauer an der Strecke:** Abstand zu Streckenposten halten (`trackGroup.userData.posten`).
+- **Klipp-Prüfung meldet 0, prüft aber fast nichts:** Auf der langen Strecke sind ferne Netze ausgeblendet. Vor dem Lauf alles sichtbar machen und immer auf die Zahl der geprüften Punkte sehen.
+- **`splitter.js` ohne leeres `__build` in der offenen Strecke beendet die Instanz.** Danach erst neu starten, vorhandene Bilder sind weg.
+- **Längsstreifen auf der Fahrbahn, parallel zur Fahrtrichtung:** eingebackener Schatten mit groben Bildpunkten. Gegenprobe `BAKE.u.bakeOn.value = 0`; Lösung `BAKE_WEICH` (kubisch gelesen), nicht die Schattenkarte vergrößern.
+- **Büsche haben eine dritte Quelle:** neben `bu` und den Laserscan-Bäumen das Unterholz `wzWald.U`. Sperrflächen in allen dreien eintragen.
+- **Kahler Hang trotz Wald:** Bäume standen auf dem um 4 m abgesenkten Raster. Höhe gegen den gezeichneten Boden messen; dasselbe gilt für ferne Tafeln.
+- **Straßen und Feldwege in der Ferne** flimmern als dunkle Striche: weglassen.
+- **Harte Kante zwischen Streifen und Raster:** der Streifen hatte keine Eckpunktfarbe, das Raster schon.
+- **Türen und Kellerfenster** vor den Sockel setzen, nicht in die Wandebene dahinter.
+- **Baumfilter für Werbetafeln** auch auf Bäume aus dem Laserscan anwenden.
+- **Wandschrift:** feste Felder je Schriftzug, Zeichenfläche im Seitenverhältnis der Wand.
+- **Linie in der Steilkurve zackt:** Streifen und Fahrbahn werden an verschiedenen Knickstellen geteilt; Linie dort 3,5 cm höher legen (`yL`, `yR`).
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
