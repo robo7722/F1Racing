@@ -67,7 +67,7 @@
 
 ## Cockpit (Nutzer 25.12.2026, mit Handybild Spielberg, Mercedes: „allgemeine Fehler, notiere sie dir und arbeite die auch ab“)
 - [x] (25.12., F1 und F2, Tag und Nacht am Bild geprüft) CP1 Halbtransparenter Halo fehlt in der Cockpitansicht: wieder einbauen, alle Autos mit Halo
-- [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft; Regen offen) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
+- [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
@@ -108,7 +108,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
   - [x] (25.12. am Bild geprüft) Suzuka: Riesenrad dreht · Las Vegas: High Roller dreht, Bellagio-Brunnen tanzen (Sphere unverändert) · Interlagos und Silverstone: Fahnen wehen · Melbourne: neun Jollen segeln · Bahrain: Fahne auf dem Turm weht
   - [ ] Baku: Flame Towers (Flammenbild wechselt), Riesenrad · Bahrain, Jeddah, Katar, Abu Dhabi: Scheinwerfer und Fontäne prüfen
   - [~] Montréal: Riesenräder liegen außer Sicht, entfällt · Monaco, Jeddah: Boote schaukeln im Hafen (Bewegung klein, am Bild nicht eindeutig) · Miami: Boote stehen in echt still · Baku: Rad und Fahne aus dem Auto nicht zu sehen · übrige: Fahnen, Hubschrauber; vorher prüfen, was es schon gibt
-- [x] WEISS (Nutzer 24.12.2026: „übernehme bei allen Strecken den richtigen Weißabgleich bei den Strecken und Lichtern“): Fahrbahn, weiße Linien und Lampen ohne Farbstich, gemessen mit `tools/pruefen/weiss.py`, Vergleich mit Foto derselben Tageszeit; 24 Strecken gemessen und neutral (25.12.), Spielberg nur gemeldet (Rot 7 unter Grün, abgenommen)
+- [x] WEISS (Nutzer 24.12.2026: „übernehme bei allen Strecken den richtigen Weißabgleich bei den Strecken und Lichtern“): Fahrbahn, weiße Linien und Lampen ohne Farbstich, gemessen mit `tools/pruefen/weiss.py`, Vergleich mit Foto derselben Tageszeit; 24 Strecken gemessen und neutral (25.12.; Singapur war nach dem Umbau der Lichtflecken wieder blau, am 25.12. behoben und nachgemessen), Spielberg nur gemeldet (Rot 7 unter Grün, abgenommen)
 - [x] LAMPEN (Nutzer 24.12.2026: „Sind die nur viereckige Sprites?“): `strahlerMat` mit Linsen und Reflektorrand, `lampenFeld` statt gemalter Tafel. Singapur, Las Vegas, Bahrain, Jeddah, Katar am Bild geprüft; Abu Dhabi Rest YK12
 - [x] Leuchtballons der Sky Suites Singapur nach Foto (Nutzer 24.12.2026: „Was sind die?“)
 - [x] SG-Licht (Nutzer 24.12.2026: „Singapur sieht noch zu hell aus, die Beleuchtung passt noch nicht ganz“): Helligkeit von Publikum, Fassaden, Asphalt, Bäumen an Nachtfotos messen und anpassen, erst danach Kritiker Nutzer markiert 24.12.: National Gallery m 2480, Publikum m 3380 und Kurve 17 zu hell; Soll laut Fotos: Publikum 26 bis 77, Bahn 120 bis 180, Fassaden dunkler als die Bahn
@@ -121,7 +121,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
 Vor der nächsten Testversion in der Cloud prüfbar:
 - [ ] V1 Spa: Ruckler am Startgitter mit 22 Autos (Zeichenaufrufe messen, Millisekunden nur am Handy)
-- [ ] V2 Gischt in Cockpit- und TV-Kamera, Nachtstrecken mit Regen ansehen
+- [x] V2 Gischt in Cockpit- und TV-Kamera, Nachtstrecken mit Regen ansehen (25.12.: Spielberg am Tag, Singapur bei Nacht)
 - [x] V3 Monza: erste Schikane wie im Original (24.12., Luftbild und Foto)
 - [ ] V4 Abu Dhabi 1335 bis 1400 m und Monaco-Absturz: prüfen, ob behoben
 
