@@ -1,0 +1,50 @@
+# Miami: Punktliste und Funde (Stand 25.12.2026)
+
+Grundlage: Luftbild Esri World Imagery (Aufnahme 05.04.2023), OpenStreetMap, gefahrene Linie aus den Positionsdaten von OpenF1, Geländehöhen USGS 3DEP, Fotos der Rennwochenenden 2024 bis 2026 (racefans.net, motorsport.com, f1destinations.com, f1experiences.com) und Tribünenseiten von f1miamigp.com. Fotos liegen nicht im Repository.
+
+## Gebaut und am vergrößerten Bild geprüft
+- [x] MI1 Streckenlinie und Höhen neu, Start- und Ziellinie, Startplätze
+- [x] MI2 Banden je Seite nach Luftbild, freie Züge an offenen Ausläufen, nur fiktive Marken
+- [x] MI3 Asphaltausläufe, Randsteine und Bemalung nach Luftbild und Rennfotos; Türkis an elf Fotos gemessen, Kurve 1 in Blau nach Fotos 2026
+- [x] MI4 Boxengasse an Ein- und Ausfahrt geschlossen
+- [x] MI5 Stadion mit Dach, vier Masten und Rampen, Boxengebäude mit Terrassen und Gästen, Haupttribüne
+- [x] MI6 Tribünen Kurve 1, 11, 12, 17 und Tennistribüne, Klubs an Kurve 1, 3, 5, 10, 14, 19 und Nord, Terrassenhaus an der Ziellinie, Strandklub, Zeltreihe
+- [x] MI7 Marina mit gemaltem Wasser, stehenden Booten, Pavillon und Halle; Fußgängerbrücken, Autobahnbrücken, Kanal, Rundbau, Trainingshalle
+- [x] MI8 Palmen und Laubbäume nach Luftbild, Parkplätze hinter den Banden als Wiese, Sichtschutz an der langen Geraden
+- [x] MI9 Seilbahn entfällt
+
+## Alte Funde
+- [x] Dachunterseiten schwarz · [x] Betonmauern bläulich (Himmelslicht neutral gestellt) · [x] Boxenschild teils verdeckt · [x] Tribüne auf der Auslauffläche · [x] Unterbau leer · [x] durchgehendes Türkis · [x] echte Marke am Stadion durch erfundene ersetzt
+
+## Sichtbarkeit beim Fahren (`sicht.js`, größter Sehwinkel)
+Tribüne Kurve 12 73 Grad, Klub Kurve 3 68, Zeltreihe 66, Haupttribüne 60, Tribünen Kurve 1 und 17 60, Klub Kurve 14 59, Tribüne Kurve 11 59, Klub Kurve 5 58, Strandklub 55, Klub Kurve 1 54, Klub Kurve 10 53, Terrassenhaus 49, Tennistribüne 48, Boxen 45, Klub Nord 44, Klub Kurve 19 43, Marinapavillon 40, Marina 36, Rundbau 33, Trainingshalle 23, Brücken 20 bis 39, Bürobau 9.
+
+## Prüfläufe
+| Prüfung | Ergebnis |
+|---|---|
+| Rundgang alle 40 m, beide Richtungen | vollständig angesehen (vor den letzten Änderungen), vier Funde behoben; Kurve 1 und Terrassenhaus danach einzeln angesehen |
+| `boxen_flutung` | geschlossen (118.307 m² befahrbar, Endstand); Gegenprobe mit weggeklappter Bande schlägt an (736.813 m²). `boxendicht` gibt an den offenen Ausläufen Fehlalarme |
+| `gras_im_auslauf` | 31.808 Punkte, 1 Treffer am Bandenfuß m 5116 (vorher 69) |
+| Lochsuche | 9.877 Punkte, 1 Treffer m 3320 genau unter der Wandlinie, verdeckt |
+| `innen_bande` | auf der befahrbaren Seite nur Schaumblöcke und Bremstafeln |
+| `weiss` | Fahrbahn Rot gegen Grün +2,3, Blau gegen Grün +1,8 |
+| `klippf` (alles sichtbar geschaltet, Endstand) | 19 Meldungen an 4.510 Punkten und 582 Objekten; die Stellen des vorigen Laufs (22) alle angesehen, eine echt und behoben; die neuen am Terrassenhaus aus Fahrersicht angesehen, kein Flimmern zu sehen |
+| `klippd` | dieselben Stellen wie `klippf`; vor den letzten Änderungen gelaufen |
+| `splitter` | 0 Meldungen (Endstand) |
+| `ecken` | 90 Meldungen im Endstand; 20 des vorigen Laufs (73) angesehen, meist Wiesenkanten hinter Banden, dazu Kurve 1 im Endstand; die übrigen nicht einzeln |
+| `dreiecke` | 16 Keile am Stadion in rund 100 m Entfernung, nicht zu erkennen |
+| `tex` | gezeichnet nur Schilder, einfarbig nur Kanalwasser und Kleinteile |
+| Ladefehler | `FEHLER_SEITE []`, keine ausgelassenen Bauten |
+| Andere Strecken | Spielberg: Eckpunktsumme unverändert (245 Netze, 11.324.171 Punkte); übrige Strecken nicht geladen |
+| Leistung mit 22 Autos | 281 auf 260 Zeichenaufrufe, 757.000 auf 638.000 Dreiecke im Mittel, höchstens 1.538.000 auf 1.334.000 |
+| Leistung ohne Autos | 227 auf 206 Zeichenaufrufe, 543.000 auf 419.000 Dreiecke, höchstens 866.000 auf 662.000 |
+
+## Offen
+- [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
+- [ ] Bildrate am Handy nicht geprüft
+- [ ] Bemalung wechselt je Jahr: Grundlage Luftbild 2023, nur Kurve 1 auf den Stand 2026 gebracht. Lage und Breite des blauen Felds am Ausgang von Kurve 1 sind aus Fotos geschätzt, nicht gemessen
+- [ ] Klub an Kurve 1: im Foto 2026 höher, breiter und gerundet, dicht an der Boxenausfahrt; im Spiel kleiner und kantig
+- [ ] Marina-Pavillon: im Foto zwei breite Ebenen mit hellen Stoffkabinen, im Spiel schmaler und höher
+- [ ] Tribüne Kurve 17 steht im Blick weiter weg und wirkt kleiner als auf dem Foto
+- [ ] Brücke an Kurve 3 und Kurve 16: kein Foto vom selben Standort gefunden, deshalb nicht in der Mappe
+- [ ] Ein Bildschirm bei m −330 ausgelassen, weil er zu nah an der Fahrbahn stünde
