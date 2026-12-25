@@ -416,6 +416,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 - **Dunkler Block vor der Boxenfront, halbe Teamschilder (Bahrain m 14 bis 65):** Front und Baukörper folgten verschiedenen Linien, sobald die Boxenmauer schräg zur Strecke läuft (wie Baku). Front, Terrasse und Baukörper auf die Sehne zwischen den Feldenden legen. Bei jedem Boxenbau alle Felder einzeln schräg ansehen; ein abgeschnittenes Teamschild ist der Hinweis.
 - **Bild fehlt still (Großbildschirme Bahrain):** Der Name muss in der Ladeliste der Strecke stehen.
+- **Bodenflächen aus Farberkennung sehen aus wie Nieren und Amöben (Kritiker 25.12.):** Umrisse samt Banden über das Luftbild legen und die Zonen durch Handvielecke ersetzen (`tools/gelaende/bhr_hand.py`). Beim Ausschneiden immer den Belag darunter nachfüllen, danach Wiese und Asphalt an den Absperrungen abschneiden (`bhr_rand.py`, prüft auch, ob die Banden rundum dicht sind).
+- **Fachwerk sticht durch ein gewölbtes Dach:** Der Obergurt lag nur an den Knoten unter der Haut, dazwischen nicht. Auch die Stabmitten prüfen und 0,7 m Abstand halten.
+- **Einzelne Schalensitze statt Bänke:** `grp.userData.schale` (Farben) und `grp.userData.stufe` (Stufenfarbe) in `buildStand`, für jede Strecke nutzbar. Hexfarben wirken auf der Stufentextur viel satter: für braunen Beton eher 0x93806a als 0xb08a4e.
+- **`grp` gibt es nur innerhalb von `buildStand`,** `nearestDist` noch nicht beim Laden der Bodenkarte; beides bricht den Aufbau ab.
+- **Offene Tribünendächer nachts schwarz:** Untersicht warm und schwach leuchten lassen, Träger hellbeige mit `boxLicht(…, .3)`.
 - **Lampenlinsen:** mindestens 5 cm vor dem Gehäuse (`lampenFeld` jetzt 7 cm) und am Gehäuse, nicht frei darunter; `klippf` sank erst danach.
 
 ### Kleine Sammlung (25.12.)
