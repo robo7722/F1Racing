@@ -55,3 +55,5 @@ Haupttribüne 67 Grad, Tribüne Kurve 1 67, Boxengebäude 66, Batelco-Tribüne 6
 - [x] (25.12.) Boxenfront m 14 bis 65: Baukörper ragte vor Tore und Schilder, jetzt eine gemeinsame Linie
 - [x] (25.12.) Lampen unter dem Segeldach hingen frei, sitzen jetzt am Gehäuse
 - [ ] Anzeigetafel am Boxenende und drei hochkante Bildschirme (Fotos 01, 08) nicht gebaut
+- [ ] Klein: sandfarbene Streifen auf dem Belag der Boxengasse m 110 bis 150 (hinter der Mauer, aus dem Auto nicht zu sehen), Kommandostand innen schwarz
+- [x] (25.12.) Prüfläufe nach dem Boxenumbau: `klippf` 24 (592 Objekte), `klippd` 26, 20 Nahblicke sauber; Bahn nachts 116 bis 135, Weißabgleich neutral

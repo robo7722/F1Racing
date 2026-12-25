@@ -37,7 +37,8 @@ Offen (kleine Reste):
 - [x] (25.12.) Randsteine neu nach Luftbild gemessen: Lage, Breite 0,85 m, Felder 1,85 m, Enden laufen über 10 m aus; m 3790, 9000, 13700 am Bild geprüft
 - [x] (25.12.) Postbrücke m 3996 neu nach Foto: Widerlager, Betonträger, Werbefeld, Gittergeländer; am Bild geprüft
 - [x] (25.12.) Asphaltsaum neben der weißen Linie 28 statt 70 cm
-- [ ] Metzgesfeld: Zuschauerzaun, Tafel und Reifenstapel am Ausgang; Pflanzgarten: Zaun links hinter der Leitplanke
+- [x] (25.12., am Bild geprüft) Metzgesfeld: Zuschauerzaun und rot-weißer Reifenstapel am Ausgang; Pflanzgarten: Zaun links. Kleine Tafel am Ausgang entfällt
+- [x] (25.12.) Postbrücke: bewachsene Böschungen beidseits (`nosPost`), vorher standen die Enden frei; `splitter` 0 mit neuen Randsteinen
 - [ ] Glatte Wiese zwischen den Bäumen am Kesselchen (m 10700 links) und über Breidscheid
 - [ ] A6: Höfe und Gärten in Breidscheid nicht ausgebaut
 - [ ] A1, A3, B7: Burg und Turm sind vom Auto aus nur fern oder verdeckt zu sehen, Mauerwerk deshalb nicht aus der Nähe geprüft
