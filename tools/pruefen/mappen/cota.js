@@ -1,0 +1,10 @@
+// Spielbilder für die Kritiker-Mappe; Aufruf: bash tools/pruefen/dauer.sh js cota tools/pruefen/mappen/cota.js
+await 0; document.querySelectorAll('body *').forEach(e=>{if(!e.children.length&&/QC-Bot|Nur Werkzeuge/.test(e.textContent)){let p=e;while(p.parentElement&&p.parentElement!==document.body&&p.parentElement.textContent.length<90)p=p.parentElement;p.style.visibility='hidden'}});
+// [Name, Meter, quer, Höhe, Ziel-Meter, quer, Höhe, Bildwinkel]; Namen mit Zahl wie die Fotos gleicher Nummer, alle aus Kameras, die es im Spiel gibt
+const V=[
+['01_start_huegel',5440,2,1.2,130,0,4,14],['02_kurve1_huegel',100,-13,6,270,8,9,28],['03_haupttribuene',5130,-9,7,5420,14,6,34],['04_boxengebaeude',5434,9,1.8,5444,-22,7,45],
+['07_kurve9_tribuene',1690,-4,1.3,1790,20,4,55],['08_schwarze_bruecke',1800,22,9,1960,0,2,45],
+['09_kurve12_tribuene',3370,-6,1.8,3400,20,4,45],['10_kurve15_tribuene',3985,-3,1.5,4090,18,6,50],['11_kurve15_ausgang',4060,-2,1.5,4140,16,4,50],['12_turm_buehne',4215,-3,1.8,4330,16,12,60],
+['13_kurve12_turm',3440,22,9,3560,-20,4,45],['14_kurve19',4750,18,8,4830,-26,4,30],['15_kurve20',4790,14,8,4960,-8,3,26]];
+const FO=window.__stkEval('camera.fov');const NUR=window.__NUR;window.__NUR=null; // __NUR=['05','06']: nur diese Blicke
+for(const [n,...v] of V){if(NUR&&NUR.length&&!NUR.some(x=>n.startsWith(x)))continue;__view(...v);__camFix.fov=v[6];await new Promise(r=>setTimeout(r,900));await shot('mp_'+n)} __camFix.fov=FO;return 'ok'
