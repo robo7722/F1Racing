@@ -20,6 +20,40 @@ Grundlage: Luftbild Esri (Aufnahme 12.09.2025, ohne Rennaufbauten), Positionsdat
 - [x] V9 Sieben Überwege und zwei Einschienenbahnen an echter Lage
 - [x] V10 Hard Rock: Gitarrenturm und Bauzaun; Vulkan, Lagune und alte Mirage-Schriften entfernt, das Hotelhaus steht noch
 - [x] V11 Licht: Fahrbahn heller, Flutlicht fast senkrecht, Sockelbauten von Venetian, Palazzo und Forum Shops nicht heller als die Bahn
-- [x] V12 Mond (brauner Fleck) entfernt, Luxor-Strahl weich, Stadtlichter am Horizont
+- [x] V12 Himmel: an der gemeldeten Stelle m 2060 ist kein Mond und kein brauner Fleck mehr zu sehen, Luxor-Strahl weich, Stadtlichter am Horizont
 - [x] V13 Felsen ohne Keile; Palmen auf dem Mittelstreifen
 - [x] V14 Brückenverkleidung und Boxenschriftband ohne deckungsgleiche Flächen
+- [x] V15 Boxenausfahrt: Boxenmauer endet offen (vorher Querwand mit verzerrter Schrift über der Ausfahrt), Vorfeld durchgehend Asphalt, Innenseite der Boxenmauer nicht mehr schwarz
+- [x] V16 Fontänen warm goldweiß wie auf den Fotos, vorher kaltweiß
+
+## Sichtbarkeit beim Fahren (`sicht.js`)
+Geprüft wurden 48 Bauten sowie High Roller und Sphere. Alle sind von der Strecke aus zu sehen, am größten Expo-Halle, Palazzo-Sockel, Fashion Show und Miracle Mile (57 bis 70 Grad). Kaum zu sehen: Fontainebleau (3 Grad), dort nichts weiter bauen.
+
+## Prüfläufe am Endstand
+| Prüfung | vorher | jetzt |
+|---|---|---|
+| `dreiecke.js` Keile | 1362 | 3 |
+| `klippd` | 37 | 20, Stellen aus Fahrersicht angesehen, nichts zu sehen |
+| `klippf` | 51 | 74: 41 Stoßflächen in der Brückenverkleidung, 33 Laternen, Palmen und Bäume an Bauten; aus Fahrersicht angesehen, kein Flimmern und kein Durchstechen zu sehen |
+| `ecken.js` | 16 | 19: 14 am Gehwegpflaster hinter den Banden, 5 am Rand der Auslaufflächen; Fahrbahn und Banden glatt |
+| `splitter.js` | – | 0 |
+| Lochsuche zwischen den Banden (6366 Strahlen) | – | 0 |
+| `weiss.py` Fahrbahn | – | R−G −1,2, B−G +2,4 |
+| `nachthell.py` | – | Bahn 85 bis 110; heller sind Lichtquellen, weiße Linien und Schriften sowie kleine angestrahlte Stellen |
+| Aufrufe / Dreiecke Kamera 0 | 255 / 602.000 | 238 / 553.000 |
+| Aufrufe / Dreiecke Kamera 2 | 259 / 724.000 | 244 / 681.000 |
+| Texturen | 138 | 209 |
+| Spielberg, Summe der Eckpunkte | 11.324.171 | gleich |
+
+`FEHLER_SEITE` und `page_errors` leer. High Roller dreht, die Fontänen ändern ihre Höhe (beides an Werten gemessen). Leistung vor V15 und V16 gemessen.
+
+## Offen
+- [ ] Kritiker und Probefahrt stehen aus
+- [ ] Strecke ist eben gebaut, in echt 16 m Spanne und höchstens 3 % Gefälle
+- [ ] Bellagio Fountain Club und der Steg bei m 2490 fehlen
+- [ ] Globus vor Harrah's und Abriss des Casino Royale: kein Beleg gefunden, Stand unverändert
+- [ ] Umspannwerk m 1010 bis 1060 und Baumreihen an Koval und Sands nicht gebaut
+- [ ] Kurve 3, Koval und Harmon: keine Fotos vom gleichen Standort, nur nach Luftbild und Karte geprüft
+- [ ] Pfeiler zwischen den Garagen und Kommandostände sind nachts sehr dunkel
+- [ ] Laternenkugeln wirken vor schwarzem Himmel stellenweise ohne Mast
+- [ ] Das Gesicht der Sphere schaut zur Zielseite, auf den Fotos zur Kurve (Sphere laut Vorgabe unverändert)

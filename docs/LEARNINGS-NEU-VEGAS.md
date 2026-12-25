@@ -13,3 +13,6 @@
 - **Schmale Verkleidungen an Brücken:** Folie, Pfosten und Handlauf hatten dieselbe Außenebene, `klippf` meldete 75 Mal „flimmern“. Jede Lage um 1 bis 3 cm versetzen und in die Platte einlassen.
 - **Vorgabe „heutiger Stand“ bei Hotels:** Luftbild und Pressefotos nennen Abriss und Neubau (Mirage, Hard Rock); erst Datum klären, dann bauen.
 - **Blicke mit `vgs_v.sh`/`dauer.sh`:** nach einem Containerneustart zuerst `git status` und die Ergebnisdateien ansehen, Teilergebnisse waren noch da.
+- **Seite der Lichttraverse je Abschnitt am Foto ablesen:** An der Sphere-Kurve stand sie zuerst auf der falschen Seite; danach passte der Blick sofort zum Foto.
+- **Boxenausfahrt immer aus der Boxengasse ansehen:** Eine freie Bande (`FREI`) schloss die Ausfahrt mit einer Querwand, von der Strecke aus fiel nur die verzerrte Schrift auf. `ecken`, `klippf` und Lochsuche melden so etwas nicht.
+- **Farbe von Wasserspielen am Nachtfoto prüfen:** Die Fontänen waren kaltweiß, in echt sind sie goldweiß angestrahlt.
