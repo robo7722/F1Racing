@@ -36,7 +36,8 @@
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Katar Schritte 1 bis 4 (Branch `grafik-u`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
 | Hauptsitzung | Jeddah Schritte 1 bis 4 (Branch `grafik-t`) übernommen 25.12. | Kritiker steht aus |
-| Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung fertig, Kritiker läuft |
+| Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Kritiker 25.12. durchgefallen, Funde NK1 bis NK12 werden behoben |
+| Bot | Miami Schritte 1 bis 4 (Branch `grafik-v`) | läuft seit 25.12. |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |

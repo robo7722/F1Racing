@@ -46,3 +46,17 @@ Offen (kleine Reste):
 - [ ] Kritiker und Probefahrt stehen aus; Vergleichsfotos stammen von 2015, mehrere Standorte sind nur vermutet
 - [x] (25.12.) `klippf` nach Randsteinen, Brücke und Zäunen: 2 Meldungen, beide aus Fahrersicht angesehen, nichts zu sehen; Mappe mit 21 Spielbildern neu aufgenommen, bereit für den Kritiker
 - [x] (25.12.) Randsteine m 8821 bis 8988 rechts verlängert, erfundener Randstein m 15835 links entfernt (abgerolltes Luftbild, am Bild geprüft)
+
+## Kritiker Runde 1 der neuen Strecke (25.12.2026): durchgefallen, 4 A, 6 B, 2 C
+- [ ] NK1 (A) Karussell und kleines Karussell: Betonplatten mit langen Schlieren wie Marmor, bläulich; Foto: stumpf, graubeige, feinkörnig
+- [ ] NK2 (A) Karussell innen: Asphaltstreifen, weiße Linie und Bordstein nicht durchgehend, Bordstein fehlt ganz
+- [ ] NK3 (A) Breidscheid m 7800: kahler Buckel mit einzelnen Baumgruppen statt geschlossenem Waldhang
+- [ ] NK4 (A) Fuchsröhre m 4180 rechts, Postbrücke m 3915 rechts, Eiskurve m 14690: Parkrasen unter den Bäumen statt dichtem Wald und Böschung
+- [ ] NK5 (B) Kameraturm m ~3830 links steckt in einer Fichte
+- [ ] NK6 (B) Brünnchen m 14230: Zaunende frei in der Luft, einzelner Zuschauer außerhalb des Zauns
+- [ ] NK7 (B) Karussell: Reihen weißer Pünktchen in der Wiese
+- [ ] NK8 (B) Breidscheid: langer orangefarbener Flachbau wie ein Platzhalter; ähnlicher Block Antoniusbuche m 19880
+- [ ] NK9 (B) Leitplanken fabrikneu und bläulich, Randsteine ohne Fugen und Abplatzungen
+- [ ] NK10 (B) Asphalt zu sauber, Bodenschrift zu spärlich und zu ordentlich
+- [ ] NK11 (C) Randasphalt springt zurück, loser weißer Strich am Randsteinanfang (m 7800, m 760)
+- [ ] NK12 (C) Außenkante des Betons in beiden Karussells mit Knicken

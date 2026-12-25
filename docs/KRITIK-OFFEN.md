@@ -243,6 +243,9 @@ Runde 6 (25.12.): durchgefallen, 6 A, 6 B, 1 C; VK1 bis VK12 behoben und am Bild
 - [ ] 9 B Riesenrad blau-violett, Kapseln · 10 B Passanten abwechslungsreicher
 - [ ] B Harrah's Globus, Planet Hollywood gestaffelt, Platinum Balkone, Mirage-Lagune, Büsche unten ausgefranst
 
+## Nordschleife neu (25.12., Runde 1 nach dem Umbau: 4 A, 6 B, 2 C)
+- [ ] NK1 bis NK12, Einzelheiten in `KRITIK-NORDSCHLEIFE.md`
+
 ## Nordschleife (Runde 3: 6 A)
 - [~] A1 Mauerwerk · A3 Hügel am Turm · A4 Hotelsockel · A5 Straßenschrift · B7 Mauerkronen · C10 weißer Strich am Hang (geändert, nicht erneut beim Kritiker)
 - [ ] A2 Laubwald aus runden Klumpen · B8 Fichten, Punktraster (siehe Gemeinsam)
