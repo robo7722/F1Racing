@@ -59,7 +59,7 @@
 - [x] (24.12., offen nur Nr. 9 Kosten und Nr. 12 Licht) U8c `docs/REGELN.md` Punkt für Punkt für Ungarn abhaken
 - [x] (24.12., 4 statt 14 Meldungen, angesehen) U9 Selbstprüfliste, `klippd.js` und `klippf.js`, gemeldete Stellen ansehen, `FEHLER_SEITE []`
 - [x] (durchgefallene Funde behoben und am Bild geprüft; nach der Regel vom 24.12. keine weitere Runde) U10 Kritiker einmal (Bot muss fertig sein), A-Funde beheben
-- [ ] U11 Bilder an den Nutzer, KRITIK-UNGARN, KRITIK-OFFEN, UEBERSICHT, LEARNINGS, Vault
+- [x] (25.12.) U11 Bilder an den Nutzer, Listen nachgeführt
 
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
 - [x] N1 `sicht.js` für Ungarn gelaufen (23.12.): Boxen, Haupttribüne samt Stirnseiten, Turmstandort und alle fünf Brücken sind beim Fahren zu sehen, Rückseiten nur flach (6 bis 10 Grad): dort schlicht bauen. Ab jetzt vor jeder Strecke
