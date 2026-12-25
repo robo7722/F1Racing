@@ -9,3 +9,7 @@
 - **Felder zwischen Schildern** an einem Gebäude in der Farbe der Schilder halten, sonst wirken sie wie fehlende Tafeln.
 - **Metall ohne passende Textur wird fast schwarz** (Tennistribüne): Trapezblech mit eigener Farbe statt des dunklen Brückenwerkstoffs.
 - **Holzhaus nach Foto statt aus dem Klub-Baustein:** Ein gemeinsamer Baustein für alle Terrassenhäuser traf Farbe, Pfosten und Dach des Hauses an der Ziellinie nicht. Fotos vor dem Kritiker noch einmal Bau für Bau daneben legen.
+- **Lackfarbe an mehreren Rennfotos messen, nicht am Luftbild:** Das Türkis war nach dem Luftbild deutlich zu matt. Dazu das Aufnahmejahr beachten, Kurve 1 war 2026 blau statt dunkel.
+- **Lackband entlang einer engen Kurve:** Zwischen den 2-m-Punkten auf einem Bogen verfeinern (`rund` in `miaLack`), Außenkante mit dem Abstand zur wirklichen Bande begrenzen (auch `ZWALL`), sonst liegt Farbe hinter der Bande auf der Wiese.
+- **`klippall` schaltet alle Netze sichtbar:** Leistung erst nach einem Neuladen messen (442 statt 260 Aufrufe).
+- **Prüfbilder mit gleicher Nummer, aber neuem Namen** bleiben neben den alten liegen; vor dem Paarblatt löschen.
