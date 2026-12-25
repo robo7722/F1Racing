@@ -68,7 +68,8 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Stand | Strecken |
 |---|---|
 | vorerst fertig (17 von 25) | Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas |
-| umgebaut, Kritiker steht aus | Nordschleife, Bahrain, Jeddah |
+| umgebaut, Kritiker steht aus | Nordschleife, Jeddah |
+| vorerst fertig 25.12. | Bahrain |
 | noch nicht begonnen | Katar, Miami, Austin, Mexiko, Madrid |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)

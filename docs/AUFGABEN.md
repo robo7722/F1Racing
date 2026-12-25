@@ -33,7 +33,7 @@
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
-| Hauptsitzung | Bahrain: Kritiker 25.12. durchgefallen, HK1 bis HK12 in `KRITIK-BAHRAIN.md` | in Arbeit |
+| erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Bot (Branch `grafik-u`) | Katar Schritte 1 bis 4 | läuft seit 25.12. |
 | Hauptsitzung | Jeddah Schritte 1 bis 4 (Branch `grafik-t`) übernommen 25.12. | Kritiker steht aus |
 | Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
@@ -70,7 +70,7 @@
 
 ## Cockpit (Nutzer 25.12.2026, mit Handybild Spielberg, Mercedes: „allgemeine Fehler, notiere sie dir und arbeite die auch ab“)
 - [x] (25.12., F1 und F2, Tag und Nacht am Bild geprüft) CP1 Halbtransparenter Halo fehlt in der Cockpitansicht: wieder einbauen, alle Autos mit Halo
-- [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
+- [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera; Ferrari und Alpine nachts zusätzlich angesehen, sauber) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
 
 - [~] (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
 - [x] (25.12., Mercedes vorher und nachher verglichen) CP4 Ärmel bei vollem Lenkeinschlag nicht mehr körnig
@@ -129,7 +129,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Abu Dhabi: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-ABUDHABI.md`
 - [x] Las Vegas: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-LASVEGAS.md`
 - [ ] Nordschleife (Selbstprüfung, dann Kritiker)
-- [ ] Bahrain und Jeddah (umgebaut, Kritiker steht aus)
+- [x] Bahrain: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-BAHRAIN.md`
+- [ ] Jeddah (umgebaut, Kritiker steht aus)
 - [ ] Katar, Miami, Austin, Mexiko, Madrid
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
