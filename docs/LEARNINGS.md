@@ -266,6 +266,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Skyline eintönig:** `krone(...)` setzt Lichtkanten, Kronenbänder oder Leuchtschilder; Türme kommen aus `W.T` und `B.ferne`, beide bedenken. Angestrahlte Vollflächen als Krone wirkten wie goldene Klötze.
 - **Textersetzung per Skript kann still fehlschlagen:** Fundstellen zählen und danach `git diff` ansehen.
 
+- **Fahrbahn nachts fleckig (Las Vegas, Jeddah, Katar 25.12.):** Starke additive Lichtflecken bei schwachem Flutlicht. Flecken fast abschalten, `flood` 7 bis 9, danach den Weißabgleich neu messen (die Flecken hatten eine eigene Farbe).
+- **Nachthimmel blau nach dem Weißabgleich:** `TH.abend = [1, .9]` setzen und `look.lift` neutral stellen.
+- **Banden und Mauern auf der lichtabgewandten Seite schwarz:** schwaches Eigenleuchten mit derselben Textur, gilt für alle Nachtstrecken. Masten brauchen leichte Eigenhelligkeit, sonst schweben die Lampen.
 - **Dachkasten ragt frei in die Luft (Baku m 1780, 25.12.):** `flach` prüfte nur den Mittelpunkt. Dachaufbau schrumpft jetzt, bis er ganz auf dem Dach liegt, sonst entfällt er (alle Strecken).
 
 ### Gemeinsame Bausteine und Spielberg (25.12.)
