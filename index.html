@@ -7313,7 +7313,7 @@ function fillGroundHoles(dry = false) {
     if (isFill(o)) { raster(o, (x, z) => F.add(key(x, z))); continue; }
     if (!(o.userData.strip || o.userData.flat) || o.material.transparent || o.material.alphaTest > 0 || !(o.material.map || o.material.userData.belag)) continue;
     raster(o, (x, z, y) => { const k = key(x, z), q = C.get(k); if (!q || y < q.y) C.set(k, { y, m: o.material }); }); }   /* je Zelle den TIEFSTEN Belag merken: Kies/Auslauf liegt unter Kerbs und Linien */
-  if (!C.size || TRK === TRACKS.mtl) return 0; /* Montréal: Flächen gemessen; die Füllung legte eckige Asphaltflicken in die Wiese vor Kurve 8 */ const groups = new Map(), XZ = new Map(), done = new Set();
+  if (!C.size || TRK === TRACKS.mtl || TRK === TRACKS.yas) return 0; /* Abu Dhabi: Flächen gemessen; die Füllung legte zerfranste Randsteinflicken in die Wiese (m 1820 bis 1960). Montréal: Flächen gemessen; die Füllung legte eckige Asphaltflicken in die Wiese vor Kurve 8 */ const groups = new Map(), XZ = new Map(), done = new Set();
   // Material je Belagsart: Kies = Kiesstreifen, Auslauf = tiefster asphaltierter Nachbar (aus den gerasterten Flächen ermittelt)
   const isTex = (m, t) => !!(m.map && t && m.map.source === t.source);
   const pick = (x, z, want) => { let any = null; for (let r = 1; r <= 6 * Q; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== r) continue; const c = C.get(key(x + a, z + b)); if (!c) continue;
