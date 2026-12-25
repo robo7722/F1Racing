@@ -306,6 +306,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Graben hinter den Banden und vor der Boxengasse, sobald eine ebene Strecke Höhen bekommt:** `groundY` senkt das Bodenraster neben der Strecke um 4 m (`LOWER`), weil dort sonst ein Geländeband darüber liegt. Auf Strecken ohne dieses Band entsteht ein offener Graben. In Abu Dhabi beträgt die Absenkung jetzt 6 cm (an der Kuppe gut 1 m). Prüfen: Boxengasse von innen ansehen und den Boden bis 75 m neben der Strecke flächig mit Strahlen von oben abtasten, nicht nur zwischen den Banden.
 - **Zerfranste Randstein- oder Lackflicken in der Wiese:** kommen von `fillGroundHoles` (`userData.holeFill`), das eine schmale Lücke mit dem Werkstoff des nächsten Nachbarn füllt, hier dem Randstein. Bei gemessenen Flächen je Strecke abschalten (Montréal, Abu Dhabi) und danach mit Strahlen nachmessen, dass wirklich kein Loch bleibt. `ecken.js`, `klippf` und der Rundgang hatten es nicht gemeldet, erst die Draufsicht zeigte es deutlich.
 
+### Monaco-Rundgang (25.12.)
+- **Glasfront wird schwarz oder zeigt ein enges Gitter:** `zimmerGlas` erwartet eigene UV-Werte. In `wzCBau` liegen sie in Metern, deshalb `g.userData.uvF = e => [(e[0] + 400) / 18, (e[1] + 7.4) / 14.4]` setzen.
+- **Schwebender dunkler Kasten in der Ferne** kann eine Werbetafel von der Kante sein: erst aus einem zweiten Blick ansehen, dann ändern. Fehlende Buchstaben auf Tafeln sind in Übersichtsblättern oft nur Bildkanten oder Zaunpfosten.
+
 ### Abu Dhabi, Kritikerfunde (25.12.)
 - **Auslauf wirkt wie Holzbretter:** Beton-Kachel, flach gesehen. `TEX.runoff` mit über 10 % Buntheit nehmen.
 - **Glatte graue Fläche hinter dem Zaun:** kommt aus dem Asphaltkanal der Bodenkarte (`fac` in `groundVar`), nicht vom Belag. In Abu Dhabi dort sandig gemischt; bei einer Änderung je Strecke den `customProgramCacheKey` mit ändern.

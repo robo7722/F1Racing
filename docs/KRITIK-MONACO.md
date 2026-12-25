@@ -117,10 +117,11 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] Hôtel de Paris m 840: leere Stirnseite des Ladenvorbaus, jetzt Schaufenster mit Markise
 - [x] m 1000 links: verzerrte Klimageräte in den Fenstern, jetzt hohe Fenster mit passendem Seitenverhältnis
 - [x] Portier m 1426: nackte Stirnwand, jetzt Lisenen, Gesimse und Krone wie an der Front, eine Steinart
-- [ ] m 0 bis 560 und m 1640 bis 3290 ansehen
+- [x] m 0 bis 560 und m 1640 bis 3290 ansehen (25.12.)
 
 ### Rundgang-Reste 25.12.
 - [x] Dunkle Fensterwand unter der MONACO-Tafel (m 2840): Glas mit Himmelsspiegelung (`zimmerGlas`)
 - [x] „Schwebender Kasten“ am Hang: HELIOS-Tafel von der Kante gesehen, steht auf Stützen, in Ordnung
 - [x] Graue Platte an der Leitplanke m 1632: Rückseite der 50er-Tafel, in Ordnung
 - [~] Leeres Endstück der dunkelblauen Bande vor dem Tunnel (m 1506), einfarbige hohe Mauer m 2120: klein, bleibt
+- [x] `klippf` 25.12. nach den Maueränderungen: 104 Meldungen, dieselben Stellen wie zuvor (Stoßflächen der Boxen, Platanen an der Boxengasse, Tribünen auf Gerüst), nichts Neues
