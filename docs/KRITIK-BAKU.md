@@ -58,3 +58,6 @@ Philharmonie 53 Grad (m 3562), Four Seasons 45 Grad (m 4082), Ismailiyya 34 Grad
 - Reste: zweiter kleiner Glockenturm der Philharmonie fehlt; Puppentheater von der Tribüne davor teils verdeckt (wie in echt); hinter den Torbögen des Doppeltors stehen keine Menschen.
 - `klippf` 14 Meldungen „steckt in“ und zwei „flimmern“ an den Boxen (vorher 21), `klippd` 3; aus der Boxengasse bei m 5895 und m 80 nah angesehen, nichts flimmert sichtbar. `splitter` 0, `ecken` 14 Meldungen (Fahrbahnlinie und Wiese), Stelle m 202 angesehen, glatt. `FEHLER_SEITE []`, `page_errors []`.
 - Kosten im Mittel über 12 Blicke, vorher → nachher: mit Autos 294 → 294 Aufrufe, 1.095.000 → 1.035.000 Dreiecke; ohne Autos 229 → 230 Aufrufe, 827.000 → 768.000 Dreiecke, höchstens 1.221.000 → 1.120.000.
+
+### Nachprüfung 25.12.
+- [x] Gestrichelte dunkle Linien an Geschossgrenzen (wie früher in Monaco): 18 Blicke auf die Fassaden angesehen, in Baku nicht vorhanden, nichts geändert
