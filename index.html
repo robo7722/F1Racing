@@ -6744,6 +6744,9 @@ function zoneH(x, z) { for (const Z of ZONEH) { const fx = (x - Z.x0) / Z.bw * Z
 let BANK = null, KSD = 1, NOSQ = null;   /* NOSQ: Nordschleife, obere Kante der Betonbahn (seitlich in m, innen positiv) je Streckenpunkt */
 // Querneigung (Steilkurve): Höhenversatz bei seitlichem Abstand lat (außen flach, innen abfallend)
 const BK_IN = 1.6, BK_OUT = 8;   // Betonstreifen innen hinter der Fahrbahn, Rückböschung
+/* Zuschauerplätze an der Nordschleife (Seite, von, bis in m): Adenauer Forst, Karussell, Wippermann, Brünnchen, Pflanzgarten; dort Menschen am Zaun, sonst keine Fangzäune */
+const NOS_PUBL = [[-1, 5410, 5620], [1, 11950, 12090], [-1, 13900, 14000], [1, 14230, 14480], [-1, 14250, 14490], [-1, 15120, 15260]];
+const nosPubl = (s, sg, z = 0) => NOS_PUBL.some(p => p[0] === sg && s > p[1] - z && s < p[2] + z);
 const NOS_KB = 3.1;   // Breite der steilen Betonbahn in den beiden Karussells (Luftbild)
 /* Querschnitt nach DGM1: außen flach geneigter Asphalt, dann steile Betonbahn, innen eben; Nullpunkt ist die Fahrbahnmitte */
 function nosKaru(i, b, q) { const qo = NOSQ[i], g = x => x <= qo ? .5 * (qo - x) : -Math.min(x - qo, NOS_KB), h = HW[i], qi = Math.max(h, qo + NOS_KB) + .6, f = q < -h ? Math.max(0, 1 - (-h - q) / BK_OUT) : q > qi ? Math.max(0, 1 - (q - qi) / BK_OUT) : 1; return b * (g(clamp(q, -h, qi)) - g(0)) * f; }
@@ -9140,7 +9143,7 @@ const ZAN_OZ = [[[262, 470], [1740, 2300]], [[280, 440], [1480, 3160], [3390, 38
 const zanStahl = (i, s) => TRK === TRACKS.zan && s < 0 && i * DS >= 3586 && i * DS <= 3904;   /* überhöhte Schlusskurve außen: verzinkte Stahlwand (Rundgangfotos) */
 /* Suzuka: unter der Kreuzungsbrücke kein Fangzaun (er stieß in die Platte) */
 const suzBr = (i, s) => { if (TRK !== TRACKS.suz) return false; const X = xc(); if (!xcIn(X.lo, i)) return false; const w = (s < 0 ? -WL[i] : WR[i]), U = xcNear(X.up, PX[i] + RX[i] * w, PZ[i] + RZ[i] * w); return !U.edge && Math.abs(U.lat) < (U.lat < 0 ? WL : WR)[U.j] + 1.6; };
-const fenceAt = (i, s) => !suzEinf(i, s) && !suzBr(i, s) && !(TRK === TRACKS.baku && bakZiegel(i, s)) && !(TRK === TRACKS.zan && ZAN_OZ[s > 0 ? 1 : 0].some(([a, b]) => i * DS >= a && i * DS <= b)) && !boxMauer(i, s) && !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos || i * DS < 320 || i * DS > L - 320 || (Math.abs(i * DS - TRK.nos.hotel) < 220 && TRK.nos[s < 0 ? 'fl' : 'fr'].charCodeAt(MJ[i]) === 49));   // Nordschleife: Fangzäune nur an Start/Ziel und am Hotel (wie in echt)
+const fenceAt = (i, s) => !suzEinf(i, s) && !suzBr(i, s) && !(TRK === TRACKS.baku && bakZiegel(i, s)) && !(TRK === TRACKS.zan && ZAN_OZ[s > 0 ? 1 : 0].some(([a, b]) => i * DS >= a && i * DS <= b)) && !boxMauer(i, s) && !inTunMC(i) && !(s > 0 && inChicMC(i)) && (!TRK.nos || nosPubl(i * DS, s, 10) || i * DS < 320 || i * DS > L - 320 || (Math.abs(i * DS - TRK.nos.hotel) < 220 && TRK.nos[s < 0 ? 'fl' : 'fr'].charCodeAt(MJ[i]) === 49));   // Nordschleife: Fangzäune nur an Start/Ziel und am Hotel (wie in echt)
 
   profP = buildProfile(30, VTOP, 36);
   { const dd = DIFF[S.diff] || DIFF.mid; profAI = buildProfile(dd.aLat, VTOP * Math.max(1, dd.top), dd.brake, KR); }
@@ -11987,10 +11990,10 @@ const fenceAt = (i, s) => !suzEinf(i, s) && !suzBr(i, s) && !(TRK === TRACKS.bak
       window.__nosSchrift = k; for (const L2 of G.values()) decal(L2, gm); }
 
     // --- Karussell: Betonplatten in der Steilkurve, Fugen und Graffiti ---
-    { const im = TEX.concrete.image, kt = canvasTex(256, 1024, (g, w, h) => { g.drawImage(im, 0, 0, w, h); for (let k = 0; k < 4; k++) { g.fillStyle = ['rgba(255,255,250,.10)', 'rgba(30,30,30,.10)', 'rgba(255,255,250,.04)', 'rgba(30,30,30,.17)'][k]; g.fillRect(0, k * h / 4, w, h / 4); g.fillStyle = 'rgba(34,33,30,.8)'; g.fillRect(0, k * h / 4, w, 5); g.fillStyle = 'rgba(255,255,250,.18)'; g.fillRect(0, k * h / 4 + 5, w, 3); }
+    { const im = TEX.concrete.image, kt = canvasTex(256, 1024, (g, w, h) => { g.drawImage(im, 0, 0, w, h); g.fillStyle = 'rgba(150,145,134,.55)'; g.fillRect(0, 0, w, h); for (let k = 0; k < 4; k++) { g.fillStyle = ['rgba(255,255,250,.10)', 'rgba(30,30,30,.10)', 'rgba(255,255,250,.04)', 'rgba(30,30,30,.17)'][k]; g.fillRect(0, k * h / 4, w, h / 4); g.fillStyle = 'rgba(34,33,30,.8)'; g.fillRect(0, k * h / 4, w, 5); g.fillStyle = 'rgba(255,255,250,.18)'; g.fillRect(0, k * h / 4 + 5, w, 3); }
         g.fillStyle = 'rgba(34,33,30,.55)'; g.fillRect(w * .5 - 1, 0, 3, h); for (const [x, b2, o] of [[.2, 34, .16], [.33, 26, .1], [.66, 34, .16], [.8, 26, .1]]) { const q = g.createLinearGradient(x * w - b2, 0, x * w + b2, 0); q.addColorStop(0, 'rgba(22,22,22,0)'); q.addColorStop(.5, 'rgba(22,22,22,' + o + ')'); q.addColorStop(1, 'rgba(22,22,22,0)'); g.fillStyle = q; g.fillRect(x * w - b2, 0, b2 * 2, h); } });
       kt.userData.own = true; kt.wrapS = kt.wrapT = THREE.RepeatWrapping; kt.anisotropy = maxAniso;
-      const km = lam({ map: kt, normalMap: TEX.concreteN, normalScale: new THREE.Vector2(.5, .5), roughness: .9, color: new THREE.Color(1.12, 1.1, 1.05), ...po(-4) });
+      const km = lam({ map: kt, normalMap: TEX.concreteN, normalScale: new THREE.Vector2(.5, .5), roughness: .95, color: new THREE.Color(.98, .95, .88), ...po(-4) });
       for (const K of [NOS_K1, NOS_K2]) { const ia = iAt(K[0][0]), ib = iAt(K[K.length - 1][0]); hStrip(i => -(NOSQ[i] + NOS_KB), i => -NOSQ[i], .03, .03, km, { mask: i => i >= ia && i < ib, uScale: NOS_KB, vScale: 22, uFixed: true }); } }
 
     // --- Kiesbetten: nur die vier, die das Luftbild zeigt (Aremberg, Eiskurve, Pflanzgarten, vor dem Kleinen Karussell) ---
@@ -12044,6 +12047,10 @@ const fenceAt = (i, s) => !suzEinf(i, s) && !suzBr(i, s) && !(TRK === TRACKS.bak
         const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); gg.computeVertexNormals();
         const gm2 = new THREE.Mesh(gg, gwm); gm2.userData.fixed = true; gm2.castShadow = true; trackGroup.add(gm2); }
     }
+
+    // --- Zuschauer in Gruppen hinter dem Zaun, vorn dicht, nach hinten lichter ---
+    { const zf = (a, b) => Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1; let n = 0; for (const [sg, s0, s1] of NOS_PUBL) { const G = []; for (let s = s0, k = 0; s < s1; s += .62, k++) { const dicht = .25 + .75 * (.5 + .5 * Math.sin(s * .11 + s0)) * (.5 + .5 * Math.sin(s * .37)); for (let r = 0; r < 9; r++) { if (zf(k + s0, r + 1) > dicht * [.85, .8, .55, .4, .28, .2, .13, .09, .06][r]) continue; const ss = s + .5 * zf(k, r + 31), i = iAt(ss), p = trackAt(ss, sg * (wallAt(i, sg) + 1.7 + r * .95 + .5 * zf(k, r + 61))), w = nosWald(p.x, p.z) || 0; if (w > 5 && w < 24 && r > 1 || nearestDist(p.x, p.z)[0] < HW[i] + 2.5) continue; G.push([p.x, placeY(p.x, p.z), p.z]); } }
+        const m = trackAt((s0 + s1) / 2, 0); if (G.length) gaesteNetz(G, [-sg * RX[m.i], -sg * RZ[m.i]]); n += G.length; } window.__nosPubl = n; }
 
     // --- Tribüne T13 direkt an Start und Ziel (rechts, Blick zur Burg) ---
     { const side = 1;
@@ -12124,7 +12131,7 @@ const fenceAt = (i, s) => !suzEinf(i, s) && !suzBr(i, s) && !(TRK === TRACKS.bak
         const baum = v < 24, rand = !vor; vor = 1; const m = baum ? 1 : 2; for (let q = 0; q < m; q++) { const f = wzDz(k, 301 + q), s2 = (r + wzDz(k, 303 + q)) / 2592 * L, y = sd * (4 + 7 * (c + .12 + .76 * wzDz(k, 305 + q))), P = trackAt(s2, y); if (baum && f > (rang < 2 ? 1 : rang < 4 ? .62 : .34) * spar) continue;
           const [d, j] = nearestDist(P.x, P.z); if (Math.abs(d - Math.abs(y)) > 3) continue; const W = (P.x - PX[j]) * RX[j] + (P.z - PZ[j]) * RZ[j] < 0 ? WL[j] : WR[j]; if (d < W + 2.4 || aufWeg(P.x, P.z) || D.frei.some(e => Math.hypot(P.x - e[0], P.z - e[1]) < e[2]) || (d > 14 && (D.haus2 || []).some(h => Math.abs(P.x - h[0]) < 20 && Math.abs(P.z - h[1]) < 20 && Math.hypot(P.x - h[0], P.z - h[1]) < Math.hypot(h[3], h[4]) / 2 + 3))) continue;
           const nd = v > 12 && v < 24, h = baum ? 3.5 * (nd ? v - 12 : v) * (.8 + .32 * wzDz(k, 307)) : 1.8 + 2.4 * f; wald.L.push([P.x, P.z, h, nd ? 1 : 0, 0, k % 3 ? 0 : -1, { platz: d - W - .3, br: rang > 3 ? 1.25 : 1, busch: !baum, sch: d < 46 }]);
-          if (baum && rand && c < 8 && d > W + 3.2) wald.U.push([P.x - (P.x - PX[j]) / d * 1.6, P.z - (P.z - PZ[j]) / d * 1.6]); } if (baum) rang++; } } window.__nosBaum = [wald.L.length, wald.U.length]; }
+          if (baum && rand && c < 8 && d > W + 3.2) wald.U.push([P.x - (P.x - PX[j]) / d * 1.6, P.z - (P.z - PZ[j]) / d * 1.6]); } if (baum) rang++; } } wald.U = wald.U.filter(([x, z]) => { const [, j] = nearestDist(x, z); return !nosPubl(j * DS, (x - PX[j]) * RX[j] + (z - PZ[j]) * RZ[j] < 0 ? -1 : 1, 3); }); window.__nosBaum = [wald.L.length, wald.U.length]; }
     // Wiesen und Äcker als schräge Parzellen mit eigener Farbe (frisch, gemäht, strohgelb)
     const wzDfeld = (x, z) => { const u = x * .83 + z * .56 + 14 * Math.sin(z / 170), v = -x * .56 + z * .83 + 11 * Math.sin(x / 210), a = Math.floor(u / 150), b = Math.floor(v / 62 + wzDz(a, 5) * .7), h = wzDz(a * 1.3, b * 2.1), g = .94 + .12 * wzDz(Math.floor(x / 11), Math.floor(z / 11)); return new THREE.Color(...(h < .4 ? [1, 1, 1] : h < .62 ? [1.22, 1.08, .92] : h < .8 ? [1.62, 1.22, .92] : [.86, .92, .9])).multiplyScalar(g); };
     for (const t of wald.L) { const d = Math.hypot(t[0] - BF[0], t[1] - BF[1]); if (d < 125) t[2] = Math.max(t[1] < 1655 ? 6.5 + 3 * wzDz(t[0], t[1]) : 4.2, Math.min(t[2], (t[1] < 1655 ? 156 : 154) + Math.max(0, d - 70) * .1 - placeY(t[0], t[1]))); }   // Burg bleibt über den Kronen sichtbar (Streckenfoto)
