@@ -30,7 +30,7 @@ Stand: 22.12.2026, 23:09 Uhr. Alles nur auf dem Branch `grafik-modelle`, nichts 
 
 Vom Kritiker geprüft (Stand 23.12.): 7 von 25 Strecken, keine ganz bestanden. Barcelona Runde 5 (13 von 20 Bereichen), Spielberg Runde 6 (8 von 13), Abu Dhabi Runde 2 (12 bestanden, 5 A-Funde), Las Vegas Runde 5 (Bellagio, Caesars, Cosmopolitan, Venetian, Paris-Ballon, Eiffelturm, Horseshoe bestanden), Spa Runde 7, Zandvoort Runde 2, Nordschleife Runde 3.
 
-**Stand 25.12.: 16 von 25 vorerst fertig** (Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi). Führend ist `AUFGABEN.md`.
+**Stand 25.12.: 18 von 25 vorerst fertig** (Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain). Führend ist `AUFGABEN.md`.
 Noch nicht als Ganzes geprüft: die übrigen 18 Strecken, dazu Fahrer, Reifen, Lenkrad, Cockpit und Hände.
 Leistung (Bot D, 4 Strecken, vor dem Umbau der Reifenstapel): Dreiecke hoch +58 %, niedrig +46 %; Nachmessung läuft.
 Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
@@ -48,8 +48,8 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Monaco | ✅ | ✅ | – | ✅ wz_mc | ✅ 24.12. | ⬜ | Bot, Branch `grafik-n` |
 | Singapur | ⬜ Höhen | OSM der Bots | – | ✅ wz_sgp, wz_nacht | 🔶 | ⬜ | Bot A |
 | Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔶 | ⬜ | Bot A |
-| Bahrain | ⬜ Wüstenboden | ✅ | – | ✅ wz_bhr | 🔶 | ⬜ | Bot B |
-| Jeddah | ⬜ Wüstenboden | ✅ | – | ✅ wz_jed, wz_nacht | 🔶 | ⬜ | Bot B |
+| Bahrain | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
+| Jeddah | ✅ | ✅ | – | ✅ | ✅ | ✅ | Kritiker steht aus |
 | Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔶 | ⬜ | Bot B |
 | Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔶 | ⬜ | Bot B |
 | Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
@@ -67,9 +67,8 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 ## Aktueller Stand (25.12.2026, ersetzt die älteren Tabellen darüber und darunter)
 | Stand | Strecken |
 |---|---|
-| vorerst fertig (17 von 25) | Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas |
+| vorerst fertig (18 von 25) | Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain |
 | umgebaut, Kritiker steht aus | Nordschleife, Jeddah |
-| vorerst fertig 25.12. | Bahrain |
 | noch nicht begonnen | Katar, Miami, Austin, Mexiko, Madrid |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)

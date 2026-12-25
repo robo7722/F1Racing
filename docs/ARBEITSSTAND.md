@@ -13,6 +13,11 @@ Steht seit 23.12.2026 nur noch in `AUFGABEN.md` (Tafel, Punktliste der laufenden
 - Dunkle Asphaltfelder: Kurve 1 mit Schrift (-285,-235), Kurve 2 Bogen (190,-90), Kurve 4 (350,-740), Kurve 8 (612,-500), Kurve 9 (750,-475), vor Kurve 12 (485,160).
 - Fotos vom Umbau: planetf1.com und f1i.com (nur zum Vergleich, nicht ins Repo).
 
+## Stand 25.12.2026, 16:30 UTC
+- **18 von 25 vorerst fertig,** zuletzt Bahrain. **Nordschleife** und **Jeddah:** Selbstprüfung abgeschlossen, Mappen für den Kritiker liegen bereit.
+- **Katar:** Bot auf `grafik-u`, kurz vor der Fertigmeldung. Danach übernehmen, dann Kritiker nacheinander: Nordschleife, Jeddah, Katar. Anschließend Miami, Austin, Mexiko, Madrid.
+- **Wartet auf den Nutzer:** Go für das neue Cockpit (CP2, CP3) und für eine Testversion auf `main`.
+
 ## Stand 24.12.2026, 05:15 UTC
 - **Ungarn:** alle Funde aus Runde 4 behoben und am Bild geprüft. Läuft: `klippf`, `klippd`, danach Ladetest gemeinsamer Bausteine und Vergleich Spielberg (Eckpunktsumme). Dann Kritiker Runde 5 (Mappe liegt bereit), sobald der Spa-Bot fertig ist.
 - **Spa:** Bot behebt Runde 9 auf `grafik-g`; danach übernehmen, laden, Runde 10.
