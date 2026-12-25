@@ -55,3 +55,19 @@ Haupttribüne 76 Grad, Nordtribüne 74, Boxengebäude 71, Haus im Innenfeld 59, 
 - [x] Weißabgleich: Fahrbahn Rot 3, Blau 1,5 über Grün, helle Stellen 2,6 und 0; Helligkeit 85
 - [x] Nachthelligkeit an 18 Blicken: heller als die Bahn sind nur Lack, Banden im Flutlicht, Sand am Rand und beleuchtete Boxen
 - [ ] Bereit für den Kritiker
+
+## Kritiker, Runde 1 (25.12.2026): durchgefallen, 5 A, 6 B, 1 C
+Mappe `mappe_qat`; Koordinaten x/y im Spielbild.
+- [ ] QK1 A: ausgefranster grüner Grasfleck mit gelbem Saum und kahle graubraune Fläche vor der Nordtribüne; Foto: Betonmauer, Geländer, Weg, Zaun, kein Gras (spiel_04 500–550/315–445, spiel_05 720–775/315–375)
+- [ ] QK2 A: tiefschwarzer Keil zwischen Bande und Boden dahinter (spiel_04 600–770/290–520, spiel_05 510–650/300–520); Ursache messen: Loch, Graben oder Schatten
+- [ ] QK3 A: Randsteinfelder viel zu lang, Fotos zeigen schmale, dicht gereihte Streifen; weiße Felder schwimmen als Schollen im weinroten Lack (spiel_12, 08, 09, 10); Feldlänge an Foto und Luftbild messen
+- [ ] QK4 A: Boxengebäude nachts zu dunkel, Violett nur an Deckenunterseiten mit harten Kanten; Foto_06: Stützen, Decken, Rückwände violett, Gesimse hell, Reihen weißer Strahler unter den Dachkanten (spiel_06, 18, 02)
+- [ ] QK5 A: Lusail Club: Dach dichtes gleichmäßiges Wabennetz und insgesamt orange, Foto_01: wenige unregelmäßige eckige Linien auf dunkler Untersicht, große schräge Y-Stützen, umlaufende Terrassen mit Gästen; davor niedriges Buschwerk statt Laubbäumen (spiel_01, 12)
+- [ ] QK6 B: Zuschauer auf den Boxenterrassen schwarz und starr, kein Geländer; Foto_06 dichte beleuchtete Reihen, viele in Weiß (spiel_18, 02, 06)
+- [ ] QK7 B: Boxenfront: helle Kalksteinpfeiler, weiße Tore mit großen Nummern, Bildschirme darüber, heller Betonstreifen davor fehlen (spiel_03, foto_03)
+- [ ] QK8 B: Sand und Kies graubraun und matt, Fotos hell sandgelb; echter Kies grau und grobkörnig (spiel_11, 07, 16; foto_01, 06, 07, 11)
+- [ ] QK9 B: Flutlichtmasten uneinheitlich (nahe nur winzige Punkte, ferne runde Kugeln), kein Lichtdunst am Himmel (spiel_10, 07, 17; foto_10, 01)
+- [ ] QK10 B: gelbes Portal zu klein und einseitig behängt, Foto_09 hohe Tafel über die ganze Fahrbahnbreite (spiel_09, 16)
+- [ ] QK11 B: leere beige Rahmenbauten in Kurve 16 (spiel_15 78–460/237–278, 858–1280/234–280): am Luftbild klären, was es ist
+- [ ] QK12 C: gelbe Fläche ohne Träger (spiel_11 60–97/243–250, spiel_17 827–845/254–262), helle zerrissene Formen am Himmel (spiel_05 52–92/210–238)
+- [ ] Beobachtung (kein Fund): Haus spiel_08 (555–1003/150–290) wirkt wie ein Rohbau

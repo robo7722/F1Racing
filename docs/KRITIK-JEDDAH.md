@@ -55,3 +55,18 @@ Haupttribüne 67 Grad, Stahltribüne 64, Tribüne m 5250 61, Hospitality West 57
 - [x] Publikum überwiegend dunkel gekleidet (Fotos vom Rennabend), Stufen und Gerüst sichtbar
 - [x] weiße Dächer der Kommandostände, Pfeiler, Kanten und Rolltor nicht mehr heller als die Fahrbahn
 - [ ] Bremstafel 150 bei m 3900 steht vor der VELOCE-Schrift (klein)
+
+## Kritiker, Runde 1 (25.12.2026): durchgefallen, 5 A, 6 B, 1 C
+Mappe `mappe_jed`; Koordinaten x/y im Spielbild.
+- [ ] JK1 A: Innenfläche der Südkehre leer und sandfarben, im Foto vollflächig bunt bemalt (spiel_10, 640–1280/260–420)
+- [ ] JK2 A: Brunnen in der Südkehre: flacher Kegelstumpf statt gestaffelter Zylinder, Bögen und Arkadenring kaum sichtbar statt kräftig magenta, Strahlerkranz fehlt (spiel_10, 775–875/170–290)
+- [ ] JK3 A: Lackflächen Kurve 1 blasse Flecken statt sattem Violett mit klaren Formen (spiel_05); Nordkehre im Foto durchgehend blau (spiel_09, 1020–1280/310–520)
+- [ ] JK4 A: drei schwebende Lichtbögen über schwarzer Fläche, dahinter schwarze Stämme ohne Kronen (spiel_09, 15–395/308–350)
+- [ ] JK5 A: Hospitality-Bauten: gleichförmige petrolgrüne und gelbe Felder, Terrassen, Geländer, Gäste nicht erkennbar (spiel_08, spiel_07)
+- [ ] JK6 B: Gebäudebrücke rechts fast schwarz, Lichtlinie hängt frei, Fassade wie Schachbrett (spiel_12, spiel_06)
+- [ ] JK7 B: Moschee am Wasser: große Kuppel und Reihe kleiner Kuppeln nicht erkennbar (spiel_09, 640–800/175–280)
+- [ ] JK8 B: kleine Moschee gleichmäßig mattgrau, im Foto punktuell angestrahlt (spiel_07, 600–885/195–290)
+- [ ] JK9 B: Boxeneinfahrt eckige rote Fläche, im Foto geschwungener Keil mit weißem Rand, grünen Pfeilen, Magenta (spiel_01); vorher Luftbild 2026 daneben
+- [ ] JK10 B: Boxenlounge leere gelbgrüne Wände, ausgefranste Farbgrenze, Obergeschoss schwarz (spiel_02, 25–345/0–310)
+- [ ] JK11 B: Fahrbahn zu hell, 98 bis 110 statt 50 bis 75 auf den Fotos
+- [ ] JK12 C: Randsteinanfang mit abgeschnittenem grünem Stück, blaue Keile im weißen Feld, dunkler Schlitz (spiel_12, 1140–1280/445–495)

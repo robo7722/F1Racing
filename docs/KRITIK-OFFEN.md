@@ -354,3 +354,7 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 - [x] Spa: schwarzgrüner Hügel vor der Tribüne m 446 (eingebackener Schatten der Böschungen), behoben und am Bild geprüft
 
 - Bahrain (25.12.2026): Runde 1 durchgefallen, HK1 bis HK12 behoben (HK3, HK12 mit Rest), vorerst fertig, Einzelheiten in `KRITIK-BAHRAIN.md`.
+
+## Jeddah und Katar, Kritiker Runde 1 (25.12.2026)
+- [ ] Jeddah JK1 bis JK12 (5 A, 6 B, 1 C), Einzelheiten in `KRITIK-JEDDAH.md`
+- [ ] Katar QK1 bis QK12 (5 A, 6 B, 1 C), Einzelheiten in `KRITIK-KATAR.md`

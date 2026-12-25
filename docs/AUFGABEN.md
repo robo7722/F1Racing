@@ -34,8 +34,8 @@
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
-| Hauptsitzung | Katar Schritte 1 bis 4 (Branch `grafik-u`) übernommen 25.12. | Selbstprüfung fertig 25.12., Kritiker steht aus |
-| Kritiker | Jeddah Schritte 1 bis 4 (Branch `grafik-t`) übernommen 25.12. | Kritiker läuft seit 25.12. |
+| Bot (Branch `grafik-qk`) | Katar: Kritikerfunde QK1 bis QK12 beheben | läuft seit 25.12. |
+| Hauptsitzung | Jeddah: Kritikerfunde JK1 bis JK12 beheben | läuft seit 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Miami Schritte 1 bis 4 (Branch `grafik-v`) übernommen 25.12. | Selbstprüfung läuft, Kritiker steht aus |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
