@@ -2395,8 +2395,8 @@ const THEMES = {
     ads: ['MONZA', "GRAN PREMIO D'ITALIA", 'AUTODROMO', 'TEMPIO DELLA VELOCITÀ', 'PARABOLICA', 'LESMO', 'ASCARI'], adCols: ['#c8102e', '#ffffff', '#0b6e3a', '#111111', '#f2c200', '#0b3a8a'],
     trees: 'forest', kerb: [0xc8202a, 0xf0f0ee, 0x12804e, 0xf0f0ee], /* Fotos 2018/2019: rot-weiß-grün */ belt: ['#c8102e', '#f2f2f2'],
     flare: .8, look: { sh: [0.98, 0.96, 1.02], hi: [1.11, 1.03, 0.87], sat: 1.13, con: 1.09, vig: .3, tint: [1.04, 1.0, .93], lift: [.004, .002, 0], bloom: .35, thr: .95, rad: .4, warm: .38, fade: [.012, .008, 0], grain: .012 } },
-  yas: { asph: 'yas', phys: { turb: 9, ray: 4.0, mie: .0042, g: .955, gain: .4 }, sky: [0x2c3044, 0x665452, 0xe0935a], abend: [1, .92], fog: 0x8d7468, fogNear: 300, fogFar: 2600, haze: .42, hazeCol: 0xc48a62,   /* nach Fotos vom Abend (tools/vorlagen/nacht): oben tiefblau, darunter violett, am Horizont orange, kaum Wolken */ fireworks: true, sunDir: [-0.75, 0.05, 0.45], sunCol: 0xff7a30, lightCol: 0xfff0e2, sunI: 1.0, sunCos: 0.9999965, sunExp: 9000, clouds: [0, 0.66, 0.5, 0], cloudCol: 0x4e4a66,   /* wolkenlos wie auf allen Rennfotos, Flutlicht neutralweiß */
-    hemi: [0xbcbcc8, 0x565250, 0.5], flood: 1.3, exposure: 1.0, ground: 'sand', wall: 11, runoff: 18, wallH: 1.2, wallKind: 'concrete', runoffKind: 'asphalt',
+  yas: { asph: 'yas', phys: { turb: 9, ray: 4.0, mie: .0042, g: .955, gain: .4 }, sky: [0x2c3044, 0x665452, 0xe0935a], abend: [1, .92], fog: 0x8d7468, fogNear: 300, fogFar: 2600, haze: .42, hazeCol: 0xc48a62,   /* nach Fotos vom Abend (tools/vorlagen/nacht): oben tiefblau, darunter violett, am Horizont orange, kaum Wolken */ fireworks: true, sunDir: [-0.75, 0.05, 0.45], sunCol: 0xff7a30, lightCol: 0xf2f4ff, floodCol: 0xeaf1ff, probeNeutral: .8, sunI: 1.0, sunCos: 0.9999965, sunExp: 9000, clouds: [0, 0.66, 0.5, 0], cloudCol: 0x4e4a66,   /* wolkenlos wie auf allen Rennfotos, Flutlicht neutralweiß */
+    hemi: [0xbcbcc8, 0x525252, 0.5], flood: 1.65, exposure: 1.0, ground: 'sand', wall: 11, runoff: 18, wallH: 1.2, wallKind: 'concrete', runoffKind: 'asphalt',
     ads: ['YAS MARINA', 'ABU DHABI GP', 'YAS ISLAND', 'TWILIGHT RACE', 'SAADIYAT', 'CORNICHE'], adCols: ['#0a3d91', '#d4af37', '#ffffff', '#c8102e', '#111111', '#00857c'],
     trees: 'palms', kerb: [0xd42a1e, 0xf4f4f4], belt: ['#1450b4', '#f2f2f2'], poles: true, tents: true, runoffCol: 0x62aaa4, noBlue: true,
     flare: .9, rays: .7, look: { sh: [1, 1, 1], hi: [1, 1, 1], sat: 1.06, con: 1.08, vig: .38, tint: [1, 1, 1], lift: [.004, .004, .004], bloom: .4, thr: .92, rad: .42, warm: 0, fade: [.003, .003, .004], grain: .013 } },
@@ -3294,7 +3294,7 @@ function applyAtmo() {
   scene.fog = new THREE.Fog(TH.fog, TH.fogNear, TH.fogFar);
   hemi.color.setHex(TH.hemi[0]); hemi.groundColor.setHex(TH.hemi[1]); hemi.intensity = TH.hemi[2];
   sun.color.setHex(TH.lightCol ?? TH.sunCol); sun.intensity = TH.sunI;
-  flood.intensity = TH.flood;
+  flood.intensity = TH.flood; flood.color.setHex(TH.floodCol ?? 0xfff4e6);
   sun.castShadow = TH.flood === 0; flood.castShadow = TH.flood > 0; flood.visible = TH.flood > 0;   /* Licht mit Stärke 0 nicht mitrechnen (sonst wertet jeder Pixel ein zweites Sonnenlicht aus) */
   renderer.toneMappingExposure = TH.exposure;
 }
@@ -3611,6 +3611,7 @@ function envProbe(es) {   // Umgebung -> Kugelflächenfunktionen (9 Koeffiziente
     const nm = 4 * Math.PI / tw; C.forEach(c => c.multiplyScalar(nm));
     const ok = C[0].x + C[0].y + C[0].z > 1e-4 && C.every(c => isFinite(c.x) && isFinite(c.y) && isFinite(c.z));
     if (!ok) C.forEach(c => c.set(0, 0, 0));
+    if (ok && TH && TH.probeNeutral) { /* Abendrot: Kameras gleichen auf das Flutlicht ab, das Umgebungslicht färbt Fahrbahn und Beton nicht orange (gemessen mit weiss.py) */ const a = C[0].clone(), mi = (a.x + a.y + a.z) / 3, f = [a.x, a.y, a.z].map(v => 1 + (mi / v - 1) * TH.probeNeutral); C.forEach(c => c.set(c.x * f[0], c.y * f[1], c.z * f[2])); }
     return ok;
   } catch (e) { console.warn('probe', e); ENVP.probe.sh.zero(); return false; }
 }
@@ -11104,6 +11105,7 @@ const fenceAt = (i, s) => !suzEinf(i, s) && !suzBr(i, s) && !(TRK === TRACKS.bak
   if (TRK.tower) {
     let i1 = 0; for (let i = Math.round(60 / DS); i < N / 4; i++) if (Math.abs(KS[i]) > 1 / 70) { i1 = i; break; }
     const p0 = trackAt(0, 0), t1 = trackAt(i1 * DS, 0); let x = t1.x + Math.sin(p0.h) * 55, z = t1.z + Math.cos(p0.h) * 55; if (TRK.osm && TRK.osm.tower) [x, z] = TRK.osm.tower;   /* Lage aus OSM */
+    if (TRK === TRACKS.yas) { x = 321; z = -118; }   /* Shams Tower: Standort aus Luftbild und OpenStreetMap, zwischen den beiden Solardächern */
     for (let t = 0; t < 40 && !trackFree(x, z, TRK === TRACKS.yas ? 11 : 17); t++) { x += Math.sin(p0.h) * 6; z += Math.cos(p0.h) * 6; }
     // Shams Tower (nach Streckenfoto ausgemessen): taillierter Schaft aus weißen Dreieckstafeln, ausgestellter dunkler Glaskranz im selben Raster, helles Geschoss, Zeltdach mit gezacktem Saum
     { const NA = 30, hd = S.gfx !== 'low', prof = [[0, 10.6], [6, 10.1], [12, 10.5], [18, 12.3], [25, 15.2], [32, 18.4], [39, 21.6]], rad = y => { let k = 0; while (k < prof.length - 2 && y > prof[k + 1][0]) k++; const p = prof[Math.max(0, k - 1)], a = prof[k], b = prof[k + 1], n = prof[Math.min(prof.length - 1, k + 2)], h = b[0] - a[0], f = clamp((y - a[0]) / h, 0, 1), f2 = f * f, f3 = f2 * f, ma = (b[1] - p[1]) / (b[0] - p[0]) * h, mb = (n[1] - a[1]) / (n[0] - a[0]) * h; return a[1] * (2 * f3 - 3 * f2 + 1) + ma * (f3 - 2 * f2 + f) + b[1] * (3 * f2 - 2 * f3) + mb * (f3 - f2); };
@@ -15399,7 +15401,7 @@ function nachtMat(m) {
   m.customProgramCacheKey = function () { return (pk ? pk.call(this) : '') + '|nl|' + pkey; }; m.needsUpdate = true;
 }
 function nachtLicht() {
-  if (NACHT.t) { NACHT.t.dispose(); NACHT.t = null; } NACHT.u.nlP.value.x = 0; if (!TH.night) return;
+  if (NACHT.t) { NACHT.t.dispose(); NACHT.t = null; } NACHT.u.nlP.value.x = 0; const ym = TRK === TRACKS.yas; if (!TH.night && !ym) return; NACHT.u.nlP.value.set(0, ym ? 24 : 6.5, ym ? 7 : 3, ym ? 24 : 13); NACHT.u.nlM.value.set(ym ? .12 : .02, ym ? .62 : .18);   /* Abu Dhabi: Abenddämmerung, der Himmel hellt die Bauten noch auf */
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < N; i++) { x0 = Math.min(x0, PX[i]); x1 = Math.max(x1, PX[i]); z0 = Math.min(z0, PZ[i]); z1 = Math.max(z1, PZ[i]); }
   const R = 160; x0 -= R; x1 += R; z0 -= R; z1 += R; const n = 384, D = new Uint16Array(n * n * 4), H = THREE.DataUtils.toHalfFloat, w = x1 - x0, h = z1 - z0;
   for (let b = 0, o = 0; b < n; b++) for (let a = 0; a < n; a++, o += 4) { const [d, j] = nearestDist(x0 + (a + .5) / n * w, z0 + (b + .5) / n * h), q = (x0 + (a + .5) / n * w - PX[j]) * RX[j] + (z0 + (b + .5) / n * h - PZ[j]) * RZ[j];
