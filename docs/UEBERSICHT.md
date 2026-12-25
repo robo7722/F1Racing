@@ -50,7 +50,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Baku | ⬜ Höhen | OSM der Bots | – | ✅ wz_baku | 🔶 | ⬜ | Bot A |
 | Bahrain | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
 | Jeddah | ✅ | ✅ | – | ✅ | ✅ | ✅ | Kritiker steht aus |
-| Katar | ⬜ Wüstenboden | ✅ | – | ✅ wz_qat | 🔶 | ⬜ | Bot B |
+| Katar | ✅ | ✅ | – | ✅ | ✅ | ✅ | Kritiker steht aus |
 | Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔶 | ⬜ | Bot B |
 | Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
 | Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔶 | ⬜ | Bot B |
@@ -68,8 +68,8 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Stand | Strecken |
 |---|---|
 | vorerst fertig (18 von 25) | Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain |
-| umgebaut, Kritiker steht aus | Nordschleife, Jeddah |
-| noch nicht begonnen | Katar, Miami, Austin, Mexiko, Madrid |
+| umgebaut, Kritiker steht aus | Nordschleife, Jeddah, Katar |
+| noch nicht begonnen | Miami, Austin, Mexiko, Madrid |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
