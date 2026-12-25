@@ -360,6 +360,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Tribünen nachts von hinten schwarz:** Gerüst und Publikum mit `boxLicht(…, .1)` schwach sichtbar machen, sonst schneiden sie Gebäude dahinter ab.
 - **Unsichtbaren Verdecker finden:** Objekte halbierend ausblenden, nicht nur Raycast.
 
+- **„Boxengasse ist zu“ falsch gemeldet (Nutzerfund 25.12.):** Messstrahlen quer zur Strecke übersehen eine Ausfahrt, die sich schräg nach hinten öffnet. `boxendicht.js` flutet jetzt vom Asphalt aus und wurde mit entfernter Bande gegengeprüft. Jedes Prüfskript zuerst an einem bekannten Fehler testen und Ein- und Ausfahrt immer selbst ansehen.
+- **Dunkler Boden nachts vor einem Gebäude** ist meist die Abnahme des Flutlichts, kein Bauschatten: Gegenprobe `BAKE.u.bakeOn.value = 0`.
+- **Vor neuem Bewegtem prüfen, ob es das schon gibt** (Bellagio hatte zwei Fontänen übereinander). Lackierte Bleche: `bauStruktur(m, 4)`.
+- **Bilder für ein Blatt neu benennen oder vorher löschen;** gleiche Namen zeigten alte Aufnahmen.
+
 ### Hänge, Brücken und Tafeln, gemeinsam (25.12.)
 - **Büsche am Hang schweben talseitig:** Die Höhe galt nur für die Mitte. Jetzt nach dem tiefsten Boden unter dem Rand (`userData.busch`, Zähler `__buschHang`), alle Strecken außer Spielberg.
 - **Laub ragt durch Werbetafeln:** Der Abstand muss den Kronenradius decken (jetzt 8,5 m).

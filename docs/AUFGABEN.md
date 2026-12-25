@@ -74,8 +74,9 @@
 - [ ] CP4 Ärmel (Mercedes) bei vollem Lenkeinschlag körnig: Strickmuster in der Ferne ausblenden
 
 ## Boxengasse (Nutzer 25.12.2026, wörtlich: „Achste darauf das Boxengasse zu sind bei allen strecken“)
-Verstanden als: Einfahrt und Ausfahrt geschlossen, keine Lücke zum Hineinfahren (Rückfrage gestellt, ob „zu sehen sind“ gemeint war).
+Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist doch offen hier“) bestätigt: Einfahrt und Ausfahrt sind geschlossen, keine Lücke zum Hineinfahren. Prüfung: `tools/pruefen/boxendicht.js` (muss 0 Stellen melden) UND Bilder von Ein- und Ausfahrt.
 - [ ] BG1 Bestand auf allen 25 Strecken messen: Wo ist die Bande an Ein- und Ausfahrt offen, kommt man mit dem Auto hinein?
+- [x] Las Vegas: Ausfahrt und Einfahrt geschlossen, am Bild geprüft 25.12.
 - [ ] BG2 offene Stellen schließen, gemeinsamer Baustein, je Strecke aus Fahrersicht ansehen; Spielberg nur melden
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken

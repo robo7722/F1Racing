@@ -1,15 +1,19 @@
-// Boxengasse geschlossen? Waagerechte Strahlen von der Streckenmitte zur Boxenseite (alle 4 m, zwei Höhen):
-// meldet Stücke, an denen keine gezeichnete Absperrung an der Aufprallgrenze (WL/WR) steht. 
-// Neubau: JS=boxendicht.js bash tools/pruefen/lauf.sh <strecke> <port>; in offener Strecke: window.__OFFEN = 1 davor.
+// Boxengasse geschlossen? Füllt wie Wasser vom Asphalt aus alles, was ein Auto erreicht (Raster 0,5 m, Lücken unter rund 1,5 m gelten als zu),
+// und meldet Stellen auf der Boxenseite, an denen man hinter die Aufprallgrenze (WL/WR + 3 m) kommt. Bereich m -760 bis 560. Querstrahlen allein übersehen schräg nach hinten offene Ausfahrten (Las Vegas 25.12.).
+// JS=boxendicht.js bash tools/pruefen/lauf.sh <strecke> <port>; in offener Strecke: window.__OFFEN = 1 davor.
 if (!window.__OFFEN) { window.__stkEval('S.sound=false;S.music=false;1'); await window.__race(window.__build(window.__K), 'f1'); }
-const erg = window.__stkEval(`(() => { const R = new THREE.Raycaster(), sd = pitSideDbg, W = sd < 0 ? WL : WR, bit = sd < 0 ? 1 : 2, O = []; trackGroup.updateMatrixWorld(true);
-  trackGroup.traverse(o => { if (!o.isMesh || o.isInstancedMesh || !o.material || !o.geometry) return; let q = o; while (q) { if (q.visible === false && !q.userData.lodTeil) break; q = q.parent; } if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); O.push([o, o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld)]); });
-  const Z = [], alle = [];
-  for (let s = -760; s <= 560; s += 4) { const i = ((Math.round(s / DS) % N) + N) % N, w = W[i], e = FLAT ? 0 : ELEV[i] || 0; let d = 999;
-    for (const h of [.35, .8]) { const p = new THREE.Vector3(PX[i], e + h, PZ[i]), v = new THREE.Vector3(RX[i] * sd, 0, RZ[i] * sd); R.set(p, v); R.near = HW[i] * .6; R.far = w + 40; R.camera = camera;
-      const N2 = O.filter(([, b]) => R.ray.distanceSqToPoint(b.center) < b.radius * b.radius && b.center.distanceTo(p) - b.radius < R.far).map(x => x[0]); const T = R.intersectObjects(N2, false).filter(t => t.face && Math.abs(t.face.normal.y) < .7)[0]; if (T) d = Math.min(d, T.distance); }
-    alle.push([s, +w.toFixed(1), d > 900 ? null : +d.toFixed(1)]);
-    if (d > w + 2.6) Z.push([s, +w.toFixed(1), d > 900 ? null : +d.toFixed(1), NOWALL[i] & bit ? 1 : 0]); }
-  let L = []; for (const z of Z) { const l = L[L.length - 1]; if (l && z[0] - l.bis <= 4) { l.bis = z[0]; l.n++; } else L.push({ von: z[0], bis: z[0], n: 1, grenze: z[1], sicht: z[2], nowall: z[3] }); }
-  return JSON.stringify({ seite: sd, netze: O.length, probe: alle.filter((_, k) => k % 30 === 0), L }); })()`);
+const erg = window.__stkEval(`(() => { const t0 = performance.now(), sd = pitSideDbg, W = Array.from(sd < 0 ? WL : WR, w => w > 0 && w < 90 ? w : 90), C = .5, F = new Map(), ky = (x, z) => (x + 20000) * 50000 + z + 20000, ix = s => ((Math.round(s / DS) % N) + N) % N;
+  /* Felder: zu jedem Punkt der nächste Streckenpunkt im Bereich */
+  for (let s = -760; s <= 560; s += DS) { const i = ix(s); for (let l = -HW[i]; l <= 46; l += .4) for (const o of [0, .5, 1, 1.5]) { const x = PX[i] + RX[i] * sd * l + TX[i] * o, z = PZ[i] + RZ[i] * sd * l + TZ[i] * o, k = ky(Math.floor(x / C), Math.floor(z / C)), f = F.get(k); if (!f || l < f.l) F.set(k, { l, s: Math.round(s), i, x: Math.floor(x / C), z: Math.floor(z / C), zu: 0, da: 0 }); } }
+  trackGroup.updateMatrixWorld(true); const V = [0, 1, 2].map(() => new THREE.Vector3()), nah = f => f && (FLAT ? 0 : ELEV[f.i] || 0); let waende = 0;
+  const teil = (o, M) => { const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count; for (let k = 0; k + 2 < n; k += 3) { for (let j = 0; j < 3; j++) V[j].fromBufferAttribute(P, I ? I.getX(k + j) : k + j).applyMatrix4(M);
+      const mx = (V[0].x + V[1].x + V[2].x) / 3, mz = (V[0].z + V[1].z + V[2].z) / 3; let f = null; for (const p of [[mx, mz], [V[0].x, V[0].z], [V[1].x, V[1].z], [V[2].x, V[2].z]]) if (f = F.get(ky(Math.floor(p[0] / C), Math.floor(p[1] / C)))) break; if (!f) continue; const e = nah(f);
+      for (const h of [.25, .55, .85]) { const y = e + h, Q = []; for (let j = 0; j < 3; j++) { const a = V[j], b = V[(j + 1) % 3]; if ((a.y - y) * (b.y - y) < 0) { const t = (y - a.y) / (b.y - a.y); Q.push([a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t]); } } if (Q.length < 2) continue; waende++;
+        const L = Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]), m = Math.min(400, Math.ceil(L / .25)); for (let q = 0; q <= m; q++) { const g = F.get(ky(Math.floor((Q[0][0] + (Q[1][0] - Q[0][0]) * q / Math.max(m, 1)) / C), Math.floor((Q[0][1] + (Q[1][1] - Q[0][1]) * q / Math.max(m, 1)) / C))); if (g) g.zu = 1; } } } };
+  const mi = new THREE.Matrix4(); trackGroup.traverse(o => { if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || o.isInstancedMesh) return; teil(o, o.matrixWorld); });
+  const D = [...F.values()], dick = D.filter(f => f.zu); for (const f of dick) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const g = F.get(ky(f.x + a, f.z + b)); if (g) g.zu = 1; }
+  const O = D.filter(f => !f.zu && f.l < HW[f.i] - 1 && (f.da = 1)); for (let q = 0; q < O.length; q++) { const f = O[q]; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const g = F.get(ky(f.x + a, f.z + b)); if (g && !g.da && !g.zu) { g.da = 1; g.v = f; O.push(g); } } }
+  /* erreichte Felder hinter der Grenze, geordnet nach der Stelle, an der der Weg hinausführt */
+  const E = {}; let fl = 0; for (const f of O) { if (f.l < W[f.i] + 3) continue; fl++; let g = f; while (g.v && g.l >= W[g.i] + 3) g = g.v; const k = Math.round(g.s / 10) * 10; const e = E[k] = E[k] || { felder: 0, von: f.s, bis: f.s, weit: 0 }; e.felder++; e.von = Math.min(e.von, f.s); e.bis = Math.max(e.bis, f.s); e.weit = Math.max(e.weit, +f.l.toFixed(0)); }
+  return JSON.stringify({ sek: Math.round((performance.now() - t0) / 1000), seite: sd, felder: D.length, waende, offen_m2: fl * C * C, stellen: Object.entries(E).filter(x => x[1].felder > 40).map(([m, e]) => ({ m: +m, m2: e.felder / 4, von: e.von, bis: e.bis, weit: e.weit })) }); })()`);
 return 'BOXENDICHT ' + window.__K + ' ' + erg;
