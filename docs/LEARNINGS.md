@@ -284,6 +284,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Prüfen je Team:** Halofarben der Lackierung (Alpine pink) leuchten nachts, deshalb zu Schwarz gemischt.
 - **Cockpit prüfen:** `F1DRV=LEC F1SER=f1` vor dem Öffnen der Strecke setzen, dann `tools/pruefen/cockpit.js`; im laufenden Rennen den Fahrer nicht wechseln.
 
+- **Kein Stoff im Cockpit (Nutzer 25.12.):** Der Kopfschutz links und rechts war mit Handschuhgewebe und Naht bezogen. In echt ist es Schaum unter einer glatten Hülle: matt, ohne Gewebe, ohne Naht. Material eines Bauteils vor dem Bauen klären, nicht die nächstliegende Textur nehmen.
+
 ### Bewegte Umgebung (25.12.)
 - **Bewegtes steht still, obwohl der Code läuft:** `mergeGroups` verschmilzt Teile aus `wzCBau` und wirft die bewegten Netze weg (Jollen in Melbourne). Nach jedem Einbau `BW[i][0].parent` prüfen; besser Bewegung im Shader (`fahnenNetz`, `gleiter`/`gleitNetz`, `wehMat`, `schaukelMat`), ein Zeichenaufruf für alle.
 - **Fahnen wirken steif,** wenn nur die Form wellt: Licht und Schatten der Falten wandern jetzt in `wehMat` mit.
@@ -352,6 +354,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Weiße Bodenmarkierungen** bei `TH.flood > 5` dunkler ansetzen, sonst überstrahlen sie.
 - **Tafelreihen** immer auf einer ganzen Tafel enden lassen.
 - **Palmenkronen** brauchen 5 bis 7 m Abstand zu Tribünen.
+
+- **Fenster rauschen in der Ferne:** Zufallszahl im Shader nie aus einem interpolierten Wert ohne Runden bilden (`floor(vI + .5)`).
+- **Weiße Randlinie eckig in engen Kurven:** `hStrip` zieht 2-m-Sehnen; Option `fein` teilt sie als Bogen, gilt für die Randlinien aller Strecken außer Spielberg.
+- **Tribünen nachts von hinten schwarz:** Gerüst und Publikum mit `boxLicht(…, .1)` schwach sichtbar machen, sonst schneiden sie Gebäude dahinter ab.
+- **Unsichtbaren Verdecker finden:** Objekte halbierend ausblenden, nicht nur Raycast.
 
 ### Hänge, Brücken und Tafeln, gemeinsam (25.12.)
 - **Büsche am Hang schweben talseitig:** Die Höhe galt nur für die Mitte. Jetzt nach dem tiefsten Boden unter dem Rand (`userData.busch`, Zähler `__buschHang`), alle Strecken außer Spielberg.

@@ -70,6 +70,9 @@
 - [x] (25.12., F1 und F2, Tag und Nacht am Bild geprüft) CP1 Halbtransparenter Halo fehlt in der Cockpitansicht: wieder einbauen, alle Autos mit Halo
 - [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
 
+- [~] (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
+- [ ] CP4 Ärmel (Mercedes) bei vollem Lenkeinschlag körnig: Strickmuster in der Ferne ausblenden
+
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
 - [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
