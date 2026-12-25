@@ -45,7 +45,7 @@ Haupttribüne 76 Grad, Nordtribüne 74, Boxengebäude 71, Haus im Innenfeld 59, 
 - [ ] Haus im Innenfeld (m 1186 bis 1287): kein Foto gefunden, das ihm sicher zuzuordnen ist; gebaut nach Luftbild und Karte
 - [ ] Violette Leuchtwand von einem Rennfoto nicht gebaut
 - [ ] Ornamentband und Lackfarben wechseln je Jahr; gebaut ist das Muster 2025, Fotos von 2023 zeigen Türkis und Rosa
-- [ ] Lusail Club: im Foto wärmerer, brauner Steinkern, im Spiel grauer
-- [ ] Sockelwand der Haupttribüne: im Foto hell angestrahlt, im Spiel dunkler
+- [x] (25.12.) Lusail Club: brauner Naturstein, angestrahlter Kern bis unters Dach, geschlossenes dunkles Dach mit feinen Lichtlinien; neben dem Foto geprüft
+- [x] (25.12.) Sockelwand der Haupttribüne heller, Fahrbahn dunkler, Sand und Kies sandbeige statt grau, violette Decken mit Verlauf; neben den Fotos geprüft
 - [ ] Kleiner grüner Bodenfleck zwischen Nordtribüne und Zaun, nur aus erhöhter Kamera zu sehen
 - [ ] Boxenfront heller als die Fahrbahn (gemeinsamer Baustein, in echt innen beleuchtet)
