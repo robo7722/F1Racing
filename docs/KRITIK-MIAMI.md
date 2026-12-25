@@ -48,3 +48,8 @@ Tribüne Kurve 12 73 Grad, Klub Kurve 3 68, Zeltreihe 66, Haupttribüne 60, Trib
 - [ ] Tribüne Kurve 17 steht im Blick weiter weg und wirkt kleiner als auf dem Foto
 - [ ] Brücke an Kurve 3 und Kurve 16: kein Foto vom selben Standort gefunden, deshalb nicht in der Mappe
 - [ ] Ein Bildschirm bei m −330 ausgelassen, weil er zu nah an der Fahrbahn stünde
+
+## Eigene Prüfung 25.12.
+- [x] Rundgang alle 40 m in beide Richtungen (270 Blicke): stimmig, keine Keile, keine Löcher
+- [x] `klippf` 36 und `klippd` 12 Meldungen aus Fahrersicht angesehen: nichts zu sehen; dabei gefunden und behoben: Goldrand des Dachzeichens stach durch das Stadiondach
+- [x] `splitter` 0; `innen_bande.js`: innen stehen nur Bremstafeln und Aufprallblöcke

@@ -479,6 +479,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Lackfarbe an mehreren Rennfotos messen, nicht am Luftbild:** Das Türkis war nach dem Luftbild deutlich zu matt. Dazu das Aufnahmejahr beachten, Kurve 1 war 2026 blau statt dunkel.
 - **Lackband entlang einer engen Kurve:** Zwischen den 2-m-Punkten auf einem Bogen verfeinern (`rund` in `miaLack`), Außenkante mit dem Abstand zur wirklichen Bande begrenzen (auch `ZWALL`), sonst liegt Farbe hinter der Bande auf der Wiese.
 - **`klippall` schaltet alle Netze sichtbar:** Leistung erst nach einem Neuladen messen (442 statt 260 Aufrufe).
+- **Waagerechtes Bauteil auf schräger Dachhaut** (Dachzeichen Stadion) ragt an einer Seite unten heraus und wird von der Strecke als bunter Strich sichtbar: Höhe an der höchsten Stelle der Haut ausrichten.
 - **Prüfbilder mit gleicher Nummer, aber neuem Namen** bleiben neben den alten liegen; vor dem Paarblatt löschen.
 
 ### Jeddah, Katar und Miami, Abschluss (25.12.)
