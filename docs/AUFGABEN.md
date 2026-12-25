@@ -34,9 +34,9 @@
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
-| Hauptsitzung | Katar Schritte 1 bis 4 (Branch `grafik-u`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
+| Hauptsitzung | Katar Schritte 1 bis 4 (Branch `grafik-u`) übernommen 25.12. | Selbstprüfung fertig 25.12., Kritiker steht aus |
 | Hauptsitzung | Jeddah Schritte 1 bis 4 (Branch `grafik-t`) übernommen 25.12. | Kritiker steht aus |
-| Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Kritiker 25.12. durchgefallen, Funde NK1 bis NK12 werden behoben |
+| erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Bot | Miami Schritte 1 bis 4 (Branch `grafik-v`) | läuft seit 25.12. |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
@@ -129,7 +129,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Singapur: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SINGAPUR.md`
 - [x] Abu Dhabi: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-ABUDHABI.md`
 - [x] Las Vegas: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-LASVEGAS.md`
-- [ ] Nordschleife (Selbstprüfung, dann Kritiker)
+- [x] Nordschleife: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-NORDSCHLEIFE.md`
 - [x] Bahrain: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-BAHRAIN.md`
 - [ ] Jeddah (umgebaut, Kritiker steht aus)
 - [ ] Katar (umgebaut, Kritiker steht aus)

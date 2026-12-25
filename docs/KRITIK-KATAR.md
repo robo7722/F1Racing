@@ -49,3 +49,9 @@ Haupttribüne 76 Grad, Nordtribüne 74, Boxengebäude 71, Haus im Innenfeld 59, 
 - [x] (25.12.) Sockelwand der Haupttribüne heller, Fahrbahn dunkler, Sand und Kies sandbeige statt grau, violette Decken mit Verlauf; neben den Fotos geprüft
 - [ ] Kleiner grüner Bodenfleck zwischen Nordtribüne und Zaun, nur aus erhöhter Kamera zu sehen
 - [ ] Boxenfront heller als die Fahrbahn (gemeinsamer Baustein, in echt innen beleuchtet)
+
+## Prüfläufe nach dem Fotoabgleich (25.12.)
+- [x] `klippf` 1 Meldung (dieselbe verdeckte Wandkante m 218), `dreiecke` 0 Keile, keine Seitenfehler
+- [x] Weißabgleich: Fahrbahn Rot 3, Blau 1,5 über Grün, helle Stellen 2,6 und 0; Helligkeit 85
+- [x] Nachthelligkeit an 18 Blicken: heller als die Bahn sind nur Lack, Banden im Flutlicht, Sand am Rand und beleuchtete Boxen
+- [ ] Bereit für den Kritiker

@@ -244,6 +244,8 @@ Runde 6 (25.12.): durchgefallen, 6 A, 6 B, 1 C; VK1 bis VK12 behoben und am Bild
 - [ ] B Harrah's Globus, Planet Hollywood gestaffelt, Platinum Balkone, Mirage-Lagune, Büsche unten ausgefranst
 
 ## Nordschleife neu (25.12., Runde 1 nach dem Umbau: 4 A, 6 B, 2 C)
+
+**Stand 25.12.: alle zwölf Funde behoben und am Bild geprüft, vorerst fertig; Reste in `KRITIK-NORDSCHLEIFE.md`.**
 - [ ] NK1 bis NK12, Einzelheiten in `KRITIK-NORDSCHLEIFE.md`
 
 ## Nordschleife (Runde 3: 6 A)

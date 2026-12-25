@@ -60,3 +60,12 @@ Offen (kleine Reste):
 - [x] (behoben und am Bild geprüft 25.12.) NK10 (B) Asphalt zu sauber, Bodenschrift zu spärlich und zu ordentlich
 - [x] (behoben und am Bild geprüft 25.12.) NK11 (C) Randasphalt springt zurück, loser weißer Strich am Randsteinanfang (m 7800, m 760)
 - [x] (behoben und am Bild geprüft 25.12.) NK12 (C) Außenkante des Betons in beiden Karussells mit Knicken
+
+## Abschluss (25.12.): vorerst fertig, Stand Spielberg
+- [x] `klippf` 2 Meldungen an den Flügelwänden der Postbrücke (Bäume daneben, am Bild sauber), `klippd` 0, `splitter` 0
+- [x] `dreiecke` 5 schwache Keile nur an der Böschung hinter der T13-Tribüne, vom Auto aus nicht zu sehen
+- [x] Asphaltflicken mit schmaler Kante angesehen, wirken natürlich
+- [x] Spielberg unverändert (Summe aller Eckpunkte gleich)
+- [ ] Leistung mit Autos, 25.12.: im Mittel 323 Aufrufe, 845.000 Dreiecke (Verfolgerkamera); Bildrate nur am Handy prüfbar
+- [ ] Reste: „BROT FEHLT“ steht bei m 7800 doppelt, Mittelgebirge am Horizont blass, Mauerwerk der Nürburg schlicht, Höfe und Gärten an der Strecke fehlen teilweise, 105 von 126.871 Bäumen schweben rund 0,5 m
+- [ ] Ohne passendes Vergleichsfoto: T13, Flugplatz, Adenauer Forst, Wippermann, Kleines Karussell, Döttinger Höhe, Antoniusbuche
