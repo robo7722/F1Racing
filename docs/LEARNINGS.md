@@ -311,6 +311,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Meldungsliste vergleichen ersetzt nicht das Ansehen:** „dieselben Stellen wie zuvor“ hätte die offenen Türnischen im Tunnel (Sturzunterseite fehlte, Himmel schien durch) verdeckt. Jede Meldung aus Fahrersicht ansehen, Nischen immer mit fünf Flächen bauen.
 - **Schwebender dunkler Kasten in der Ferne** kann eine Werbetafel von der Kante sein: erst aus einem zweiten Blick ansehen, dann ändern. Fehlende Buchstaben auf Tafeln sind in Übersichtsblättern oft nur Bildkanten oder Zaunpfosten.
 
+- **Eingeschnürte Stämme oder Rohre:** Der Hilfsvektor für den Querschnitt sprang bei steiler Richtung um. Querschnitt von Ring zu Ring mitführen (`rohr` in `pinienNetz`).
+- **Portal oder Brücke neben einer Stützmauer:** Füße unter die Straßenhöhe verlängern (`ab` in `fuss`), auch von der unteren Straße ansehen.
+
 ### Ungarn-Rundgang (25.12.)
 - **Böschung wie Kunstrasen:** Relief der gemeinsamen Böschungen (`BOESCH`) stand auf 1,8, jetzt 0,55 (alle außer Spielberg). Bei grellem Gras zuerst `normalScale` ansehen, nicht die Farbe.
 - **Graues Rechteck am Ende eines Kiesbetts:** Der Sperrbereich für den Rasenstreifen war 7 m länger als das Bett. Nach jedem Kiesbett beide Enden von oben ansehen. Dieselbe Bedingung steht für Streifen und Saum getrennt, beide ändern.

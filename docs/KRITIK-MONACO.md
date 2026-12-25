@@ -125,3 +125,8 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] Graue Platte an der Leitplanke m 1632: Rückseite der 50er-Tafel, in Ordnung
 - [~] Leeres Endstück der dunkelblauen Bande vor dem Tunnel (m 1506), einfarbige hohe Mauer m 2120: klein, bleibt
 - [~] `klippf` 25.12. nach den Maueränderungen: 104 Meldungen (vorher 94). Alle Flimmerstellen aus Fahrersicht angesehen: Boxen, Boxenende, Mauer m 1456 und Hafenhaus m 2299 im Standbild sauber; im Tunnel (m 1554, 1602, 1791) fehlte den Türnischen die Decke, behoben und am Bild geprüft. Offen: `klippd` erneut
+
+### Nachtrag 25.12.2026 (`klippd`, 92 Meldungen angesehen)
+- [x] 30 gemeldete Stellen aus Fahrersicht angesehen, unauffällig bis auf die nächste Zeile
+- [x] m 2334 bis 2400 rechts: Portalfuß „MONTE-CARLO“ schwebte mit schwarzer Platte über der Stützmauer (Füße reichen jetzt bis auf den Hang), nackte Pflasterschräge zwischen den Mauern bepflanzt
+- [x] Pinienstämme waren mehrfach eingeschnürt (Querschnitt drehte sich um 90 Grad), jetzt glatt
