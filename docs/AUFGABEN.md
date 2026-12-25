@@ -73,6 +73,11 @@
 - [~] (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
 - [ ] CP4 Ärmel (Mercedes) bei vollem Lenkeinschlag körnig: Strickmuster in der Ferne ausblenden
 
+## Boxengasse (Nutzer 25.12.2026, wörtlich: „Achste darauf das Boxengasse zu sind bei allen strecken“)
+Verstanden als: Einfahrt und Ausfahrt geschlossen, keine Lücke zum Hineinfahren (Rückfrage gestellt, ob „zu sehen sind“ gemeint war).
+- [ ] BG1 Bestand auf allen 25 Strecken messen: Wo ist die Bande an Ein- und Ausfahrt offen, kommt man mit dem Auto hinein?
+- [ ] BG2 offene Stellen schließen, gemeinsamer Baustein, je Strecke aus Fahrersicht ansehen; Spielberg nur melden
+
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
 - [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
