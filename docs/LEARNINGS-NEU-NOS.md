@@ -5,3 +5,14 @@
 - **Lange Strecke, viel Wald:** Baumart und Höhe als Lauflängen im 6-m-Band ablegen (72 KB für 20 km), nicht als Liste.
 - **Grasbüschel auf großen ebenen Wiesen** (Karussell innen) liegen als dunkle Bögen: dort weglassen.
 - **Zuschauer an der Strecke:** Abstand zu Streckenposten halten (`trackGroup.userData.posten`).
+- **Klipp-Prüfung meldet 0, prüft aber fast nichts:** Auf der langen Strecke sind ferne Netze ausgeblendet. Vor dem Lauf alles sichtbar machen und immer auf die Zahl der geprüften Punkte sehen.
+- **`splitter.js` ohne leeres `__build` in der offenen Strecke beendet die Instanz.** Danach erst neu starten, vorhandene Bilder sind weg.
+- **Längsstreifen auf der Fahrbahn, parallel zur Fahrtrichtung:** eingebackener Schatten mit groben Bildpunkten. Gegenprobe `BAKE.u.bakeOn.value = 0`; Lösung `BAKE_WEICH` (kubisch gelesen), nicht die Schattenkarte vergrößern.
+- **Büsche haben eine dritte Quelle:** neben `bu` und den Laserscan-Bäumen das Unterholz `wzWald.U`. Sperrflächen in allen dreien eintragen.
+- **Kahler Hang trotz Wald:** Bäume standen auf dem um 4 m abgesenkten Raster. Höhe gegen den gezeichneten Boden messen; dasselbe gilt für ferne Tafeln.
+- **Straßen und Feldwege in der Ferne** flimmern als dunkle Striche: weglassen.
+- **Harte Kante zwischen Streifen und Raster:** der Streifen hatte keine Eckpunktfarbe, das Raster schon.
+- **Türen und Kellerfenster** vor den Sockel setzen, nicht in die Wandebene dahinter.
+- **Baumfilter für Werbetafeln** auch auf Bäume aus dem Laserscan anwenden.
+- **Wandschrift:** feste Felder je Schriftzug, Zeichenfläche im Seitenverhältnis der Wand.
+- **Linie in der Steilkurve zackt:** Streifen und Fahrbahn werden an verschiedenen Knickstellen geteilt; Linie dort 3,5 cm höher legen (`yL`, `yR`).

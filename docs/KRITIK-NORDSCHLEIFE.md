@@ -24,3 +24,19 @@ Quellen: DOP20 und DGM1 der GeoBasis-DE / LVermGeoRP (dl-de/by-2-0), OpenStreetM
 - [x] Brücken m 3996 und 19704 (Betonbalken auf Pfeilern, Werbeband mit erfundener Marke), Schilderbrücke m 17978; Lage und Höhe aus dem Oberflächenmodell
 - [x] Breidscheid: Graffitiwand lesbar und ohne echte Marken; Häuser an echter Lage mit Hecken und Gartengehölz
 - [x] Zuschauer am Fangzaun: Adenauer Forst, Karussell, Wippermann, Brünnchen, Pflanzgarten
+
+## Etappe 5: Prüfungen (25.12.)
+- [x] Rundgang mit 389 Bildern in beide Richtungen und 96 Blicken alle 215 m; Funde behoben: versenkte und schwebende Bäume, Laub in Tafeln, Türen hinter dem Sockel, Straßen und Feldwege hinter den Banden, harte Farbkante am Grasstreifen (B9)
+- [x] `klippf` und `klippd` mit eingeblendeten fernen Netzen je 0 Funde (6.041 Punkte), `splitter` 0, Lochsuche 108.542 Punkte ohne Loch, `FEHLER_SEITE []`
+- [x] Längsstreifen auf der Fahrbahn m 9000: grobe Schattenkarte, jetzt kubisch gelesen (`BAKE_WEICH`, nur Nordschleife)
+- [x] Weiße Innenlinie im Karussell zackte unter den Beton, läuft jetzt spitz aus (`nosLinie`)
+- [x] Weißabgleich: Fahrbahn Rot/Grün −18 auf −5, Blau/Grün +17 auf +8 (16 Blicke, `weiss.py`)
+- [x] Leistung ohne Autos, 24 Blicke: Aufrufe im Mittel 236 auf 243, Dreiecke 694.000 auf 612.000
+- [x] Spielberg unverändert: Eckpunktsumme vor dem Umbau und danach gleich (245 Netze, 11.324.171 Eckpunkte)
+Offen (kleine Reste):
+- [ ] Randsteine enden teils stumpf (m 3790, 9000, 13700)
+- [ ] Glatte Wiese zwischen den Bäumen am Kesselchen (m 10700 links) und über Breidscheid
+- [ ] A6: Höfe und Gärten in Breidscheid nicht ausgebaut
+- [ ] A1, A3, B7: Burg und Turm sind vom Auto aus nur fern oder verdeckt zu sehen, Mauerwerk deshalb nicht aus der Nähe geprüft
+- [ ] 1 % der Rasterpunkte hinter der Bande in Kurveninnenseiten liegen 1,5 bis 5,4 m tiefer (an vier Stellen angesehen, von der Bande verdeckt)
+- [ ] Kritiker und Probefahrt stehen aus; Vergleichsfotos stammen von 2015, mehrere Standorte sind nur vermutet
