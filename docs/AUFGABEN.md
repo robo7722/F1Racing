@@ -34,7 +34,7 @@
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Bahrain Schritte 1 bis 4 (Branch `grafik-s`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
-| Bot (Branch `grafik-t`) | Jeddah Schritte 1 bis 4 | läuft seit 25.12. |
+| Hauptsitzung | Jeddah Schritte 1 bis 4 (Branch `grafik-t`) übernommen 25.12. | Kritiker steht aus |
 | Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
@@ -128,7 +128,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Abu Dhabi: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-ABUDHABI.md`
 - [x] Las Vegas: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-LASVEGAS.md`
 - [ ] Nordschleife (Selbstprüfung, dann Kritiker)
-- [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid
+- [ ] Bahrain und Jeddah (umgebaut, Kritiker steht aus)
+- [ ] Katar, Miami, Austin, Mexiko, Madrid
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
 Vor der nächsten Testversion in der Cloud prüfbar:
