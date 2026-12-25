@@ -74,3 +74,8 @@ Bildnamen aus der Mappe (`tools/pruefen/mappen/vegas.js`).
 - [x] VK11 (B) Kurve 1: Zaun endet frei, Gerüst in unterbrochenen Linien, Belagkeil spitz, Gebäude wirkt abgehoben (spiel_06)
 - [x] VK12 (B) Bellagio-See: zwei Wasserfarben, kaltweiße Säulen vor goldenen Bögen, zwei gelbe Rauten auf der Bande (spiel_12)
 - [~] VK13 (C) Reifenspuren schwächer als auf den Fotos (kräftiger gemacht; gebogene Driftspuren fehlen)
+
+## Abschluss 25.12.2026: vorerst fertig
+- `klippf` 58 und `klippd` neu gelaufen: Laternenköpfe vor Fassaden (Lichthof), Brückenverkleidung m 3062; aus Fahrersicht angesehen, sauber
+- Rundgang alle 40 m in beide Richtungen (312 Blicke), keine Keile, keine Lücke in der Bande
+- Reste: gebogene Driftspuren, Bellagio Fountain Club, Steg m 2490, Umspannwerk m 1010 bis 1060, Baumreihen Koval und Sands, Globus an Harrah's; kleiner schwarzer Pfosten vor den Schaumblöcken m 3215 rechts; Strecke eben gebaut (echt 16 m Spanne)

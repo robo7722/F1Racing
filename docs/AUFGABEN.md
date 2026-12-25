@@ -32,7 +32,7 @@
 | erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
-| Hauptsitzung | Las Vegas: Funde VK1 bis VK13 beheben (`KRITIK-LASVEGAS.md`) | läuft seit 25.12. |
+| erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Bahrain Schritte 1 bis 4 (Branch `grafik-s`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
 | Bot (Branch `grafik-t`) | Jeddah Schritte 1 bis 4 | läuft seit 25.12. |
 | Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
@@ -86,7 +86,7 @@ Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist do
 - [x] (24.12., auf den 14 umgebauten Strecken; jede weitere beim Umbau) K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur. Erledigt 24.12.: Interlagos, Ungarn, Barcelona, Spa, Zandvoort, Monza, Shanghai (je 24 Fahrerblicke angesehen, glatt); Suzuka, Singapur, Monaco, Montréal, Melbourne, Silverstone ebenso; Spielberg nur gemessen: 25 Meldungen, 24 Fahrerblicke glatt, nichts geändert
 - [~] K5 (Ursache 24.12. gemeinsam behoben: Boden war in 2-m-Treppen gebaut, jetzt stetig; Spalten zwischen zwei Hängen schließt `hangSpalten()`: Suzuka, Interlagos, Spa, Zandvoort, Ungarn, Barcelona, Shanghai je fünf bis zwölf Blicke angesehen, sauber; Monza, Silverstone, Melbourne, Montréal, Singapur sind eben, Monaco ohne Treffer) (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
 - [~] K7 KEINE DREIECKE AUF MAUERN (Nutzer 24.12.2026, markiertes Bild Monaco m 1400 rückwärts: keilförmige Schatten auf der Stützmauer; „Das bei allen strecken“): Ursache beheben, Prüfskript für alle Strecken, danach je Strecke abhaken Ursache gemeinsam behoben (`wandGlatt`), Monaco m 1400 am Bild geprüft, als Learning und Abnahmekriterium eingetragen; alle Strecken außer Nordschleife an gemeldeten Stellen und 12 Rundblicken angesehen, keine Keile mehr (25.12.); Nordschleife beim Umbau ansehen
-- [~] K6 MAUERN (Nutzer 24.12.2026: „Achte auf solche Fehler, nimm das als Learnings auf“): Relief verkehrt herum (gemeinsam behoben), harte Steinwechsel, Bauteile in Wänden. Rundgang alle 40 m in beide Richtungen auf jeder Strecke, fertige zuerst; Abu Dhabi [x] 25.12., Monaco [x] 25.12., Silverstone [x] 25.12., Ungarn [x] 25.12., Barcelona [x] 25.12., Zandvoort [x] 25.12., Spa [x] 25.12., Monza [x] 25.12., Baku [x] 25.12. (behoben in Branch `grafik-q`: Bande vor dem Eckhaus m 3700, schwarze Brückenunterseiten), Shanghai [x], Interlagos [x], Melbourne [x], Suzuka [x], Montréal [x], Singapur [x] 25.12. (Behebungen in `grafik-q`: Brückenunterseiten, schwebende Büsche an Hängen, Laub in der Tafel m 4620), Spielberg [x] 25.12. (216 Blicke nur angesehen, nichts Neues, nichts geändert); offen: Las Vegas nach dem Kritiker und die noch nicht umgebauten Strecken jeweils beim Umbau
+- [~] K6 MAUERN (Nutzer 24.12.2026: „Achte auf solche Fehler, nimm das als Learnings auf“): Relief verkehrt herum (gemeinsam behoben), harte Steinwechsel, Bauteile in Wänden. Rundgang alle 40 m in beide Richtungen auf jeder Strecke, fertige zuerst; Abu Dhabi [x] 25.12., Monaco [x] 25.12., Silverstone [x] 25.12., Ungarn [x] 25.12., Barcelona [x] 25.12., Zandvoort [x] 25.12., Spa [x] 25.12., Monza [x] 25.12., Baku [x] 25.12. (behoben in Branch `grafik-q`: Bande vor dem Eckhaus m 3700, schwarze Brückenunterseiten), Shanghai [x], Interlagos [x], Melbourne [x], Suzuka [x], Montréal [x], Singapur [x] 25.12. (Behebungen in `grafik-q`: Brückenunterseiten, schwebende Büsche an Hängen, Laub in der Tafel m 4620), Spielberg [x] 25.12. (216 Blicke nur angesehen, nichts Neues, nichts geändert); Las Vegas [x] 25.12. (312 Blicke); offen: die noch nicht umgebauten Strecken jeweils beim Umbau
 - [x] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
 ## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)
@@ -126,7 +126,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Monaco: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONACO.md`
 - [x] Singapur: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SINGAPUR.md`
 - [x] Abu Dhabi: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-ABUDHABI.md`
-- [ ] Las Vegas, Nordschleife (offene A-Funde)
+- [x] Las Vegas: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-LASVEGAS.md`
+- [ ] Nordschleife (Selbstprüfung, dann Kritiker)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
