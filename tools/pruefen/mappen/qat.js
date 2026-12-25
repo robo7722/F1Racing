@@ -1,0 +1,7 @@
+// Spielbilder für die Kritiker-Mappe; Aufruf: bash tools/pruefen/dauer.sh js qat tools/pruefen/mappen/qat.js
+await 0; document.querySelectorAll('body *').forEach(e=>{if(!e.children.length&&/QC-Bot|Nur Werkzeuge/.test(e.textContent)){let p=e;while(p.parentElement&&p.parentElement!==document.body&&p.parentElement.textContent.length<90)p=p.parentElement;p.style.visibility='hidden'}});
+// [Name, Meter, quer, Höhe, Ziel-Meter, quer, Höhe]; Namen mit Zahl wie die Fotos gleicher Nummer, alle aus Kameras, die es im Spiel gibt
+const V=[['01_club',700,-2,2,625,18,9],['02_start_rueckblick',95,-3,3,5400,0,3],['03_boxengasse_rueckblick',95,17,2,5340,20,5],['04_nordtribuene_kurve1',205,-24,8,430,8,2],['05_nordtribuene_boxen',290,-24,8,20,10,4],['06_boxenende',235,-3,2,70,12,7],['07_kurve3_tribuene',900,0,1.8,830,-20,4],['08_haus_innenfeld',1160,-4,1.8,1236,30,4],['09_portal_gelb',905,0,2,985,0,4],
+['10_masten',1650,0,1.8,1760,-6,7],['11_kies',2620,4,1.6,2690,14,.5],['12_kurve1_anfahrt',330,0,2,480,0,2],['13_haupttribuene',5300,3,1.8,5350,-22,5],['14_zielgerade',5060,0,1.8,5200,0,4],['15_kurve16',4560,0,1.8,4680,-12,3],['16_hinterer_teil',3300,0,1.8,3420,0,4],['17_kurven_12_14',3520,0,1.8,3640,-6,2],['18_boxen_nah',5250,-2,1.8,5310,20,5]];
+const NUR=window.__NUR;window.__NUR=null; // __NUR=['05','06']: nur diese Blicke
+for(const [n,...v] of V){if(NUR&&NUR.length&&!NUR.some(x=>n.startsWith(x)))continue;__view(...v);await new Promise(r=>setTimeout(r,900));await shot('mp_'+n)} return 'ok'
