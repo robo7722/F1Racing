@@ -308,6 +308,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Monaco-Rundgang (25.12.)
 - **Glasfront wird schwarz oder zeigt ein enges Gitter:** `zimmerGlas` erwartet eigene UV-Werte. In `wzCBau` liegen sie in Metern, deshalb `g.userData.uvF = e => [(e[0] + 400) / 18, (e[1] + 7.4) / 14.4]` setzen.
+- **Meldungsliste vergleichen ersetzt nicht das Ansehen:** „dieselben Stellen wie zuvor“ hätte die offenen Türnischen im Tunnel (Sturzunterseite fehlte, Himmel schien durch) verdeckt. Jede Meldung aus Fahrersicht ansehen, Nischen immer mit fünf Flächen bauen.
 - **Schwebender dunkler Kasten in der Ferne** kann eine Werbetafel von der Kante sein: erst aus einem zweiten Blick ansehen, dann ändern. Fehlende Buchstaben auf Tafeln sind in Übersichtsblättern oft nur Bildkanten oder Zaunpfosten.
 
 ### Abu Dhabi, Kritikerfunde (25.12.)

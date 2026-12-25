@@ -124,4 +124,4 @@ Quellen: Mercedes-Bildergalerien Monaco 2024, 2025, 2026; Fotos liegen in der Ma
 - [x] „Schwebender Kasten“ am Hang: HELIOS-Tafel von der Kante gesehen, steht auf Stützen, in Ordnung
 - [x] Graue Platte an der Leitplanke m 1632: Rückseite der 50er-Tafel, in Ordnung
 - [~] Leeres Endstück der dunkelblauen Bande vor dem Tunnel (m 1506), einfarbige hohe Mauer m 2120: klein, bleibt
-- [~] `klippf` 25.12. nach den Maueränderungen: 104 Meldungen (vorher 94), bisher nur nach der Liste verglichen; die Flimmerstellen m 6 bis 16, 1456, 1554 bis 1791, 2299, 2817, 3051 bis 3255 noch aus der Nähe ansehen, `klippd` erneut laufen lassen
+- [~] `klippf` 25.12. nach den Maueränderungen: 104 Meldungen (vorher 94). Alle Flimmerstellen aus Fahrersicht angesehen: Boxen, Boxenende, Mauer m 1456 und Hafenhaus m 2299 im Standbild sauber; im Tunnel (m 1554, 1602, 1791) fehlte den Türnischen die Decke, behoben und am Bild geprüft. Offen: `klippd` erneut
