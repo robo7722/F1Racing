@@ -67,3 +67,10 @@ Runde 2
 - [~] 8 B Ostende der Haupttribüne nicht gerundet
 - [x] 9 B Yachten verschieden · [x] 10 B Punktraster, Kegel und Klötze am Horizont
 - [~] Parkplatz nördlich der Haupttribüne nur angedeutet, Piste am Ostufer entfällt (keine Straßen hinter den Banden)
+
+## Abschlussprüfung 25.12.: vorerst fertig (Stand Spielberg)
+- [x] Nachtmessung: Bahn 78 bis 90, heller sind nur Abendhimmel, Fenster, Hotelhülle, Lampen und weiße Lack- und Werbeflächen
+- [x] Weißabgleich: Fahrbahn R-G 0,0, B-G +3,1
+- [x] `klippf` 269, `klippd` 271 Meldungen: 266 am Hotel sind der bekannte Fehlalarm, die übrigen Stellen aus der Nähe angesehen, sauber
+- [x] Rundgang alle 40 m in beide Richtungen (m 0 bis 5000) angesehen, keine Keile, keine Risse; Katar geladen, unverändert; Spielberg-Prüfsumme gleich
+- [~] Reste: Yachten einfacher als im Foto, Rand der Hotelhülle aus einem Blick gezackt, Ostende der Haupttribüne; feine Linie bei m 2000 nur, wenn die Kamera genau auf der Mittellinie steht; Probefahrt am Handy

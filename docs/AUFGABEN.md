@@ -31,7 +31,7 @@
 | erledigt | Monaco MK1 bis MK12 behoben (Branch `grafik-n`), übernommen 24.12. | vorerst fertig 24.12. |
 | erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
-| Hauptsitzung | Abu Dhabi (Schritte 1 bis 4 übernommen 25.12.), Kritiker durchgefallen, Funde YK1 bis YK12 beheben | läuft |
+| erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | Bot | Las Vegas Schritte 1 bis 4 (Branch `grafik-q`) | läuft seit 25.12. |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
@@ -73,8 +73,8 @@
 - [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)
 - [x] (24.12., auf den 14 umgebauten Strecken; jede weitere beim Umbau) K3 damit alle Strecken messen, Meldungen vergrößert ansehen und beheben. Fertige zuerst: Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai (Spielberg nur messen und melden), dann Montréal, Suzuka, Melbourne, Monaco, Singapur. Erledigt 24.12.: Interlagos, Ungarn, Barcelona, Spa, Zandvoort, Monza, Shanghai (je 24 Fahrerblicke angesehen, glatt); Suzuka, Singapur, Monaco, Montréal, Melbourne, Silverstone ebenso; Spielberg nur gemessen: 25 Meldungen, 24 Fahrerblicke glatt, nichts geändert
 - [~] K5 (Ursache 24.12. gemeinsam behoben: Boden war in 2-m-Treppen gebaut, jetzt stetig; Spalten zwischen zwei Hängen schließt `hangSpalten()`: Suzuka, Interlagos, Spa, Zandvoort, Ungarn, Barcelona, Shanghai je fünf bis zwölf Blicke angesehen, sauber; Monza, Silverstone, Melbourne, Montréal, Singapur sind eben, Monaco ohne Treffer) (Nutzer 24.12.2026) keine sichtbaren Dreiecke im Gelände: Facetten an Hängen, durchstechende Bodendreiecke, zackige Übergänge; auf allen Strecken messen (K2 erweitern) und beheben, Interlagos zuerst
-- [~] K7 KEINE DREIECKE AUF MAUERN (Nutzer 24.12.2026, markiertes Bild Monaco m 1400 rückwärts: keilförmige Schatten auf der Stützmauer; „Das bei allen strecken“): Ursache beheben, Prüfskript für alle Strecken, danach je Strecke abhaken Ursache gemeinsam behoben (`wandGlatt`), Monaco m 1400 am Bild geprüft, als Learning und Abnahmekriterium eingetragen; alle Strecken außer Abu Dhabi (Bot) und Nordschleife an gemeldeten Stellen und 12 Rundblicken angesehen, keine Keile mehr (25.12.); beide beim Umbau ansehen
-- [ ] K6 MAUERN (Nutzer 24.12.2026: „Achte auf solche Fehler, nimm das als Learnings auf“): Relief verkehrt herum (gemeinsam behoben), harte Steinwechsel, Bauteile in Wänden. Rundgang alle 40 m in beide Richtungen auf jeder Strecke, fertige zuerst; Monaco [ ], danach Spielberg nur ansehen und die übrigen
+- [~] K7 KEINE DREIECKE AUF MAUERN (Nutzer 24.12.2026, markiertes Bild Monaco m 1400 rückwärts: keilförmige Schatten auf der Stützmauer; „Das bei allen strecken“): Ursache beheben, Prüfskript für alle Strecken, danach je Strecke abhaken Ursache gemeinsam behoben (`wandGlatt`), Monaco m 1400 am Bild geprüft, als Learning und Abnahmekriterium eingetragen; alle Strecken außer Nordschleife an gemeldeten Stellen und 12 Rundblicken angesehen, keine Keile mehr (25.12.); Nordschleife beim Umbau ansehen
+- [ ] K6 MAUERN (Nutzer 24.12.2026: „Achte auf solche Fehler, nimm das als Learnings auf“): Relief verkehrt herum (gemeinsam behoben), harte Steinwechsel, Bauteile in Wänden. Rundgang alle 40 m in beide Richtungen auf jeder Strecke, fertige zuerst; Abu Dhabi [x] 25.12., Monaco [ ], danach Spielberg nur ansehen und die übrigen
 - [x] K4 Punkt in die Selbstprüfliste (`STRECKEN-ANLEITUNG.md`) und `REGELN.md`
 
 ## Je Strecke immer derselbe Ablauf: der Prozess vom Red Bull Ring (Nutzer 23.12.2026: „war der richtige, alle Strecken nach dem Prozess abarbeiten“)
@@ -100,7 +100,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Montréal: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONTREAL.md`
 - [x] Baku: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-BAKU.md`
 - [ ] NACHT-Licht (Nutzer 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“): Flutlicht nimmt mit Abstand und Höhe zur Strecke ab, gemeinsamer Baustein; auf jeder Nachtstrecke am Bild prüfen
-  - [ ] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [x], Las Vegas [x], Bahrain [x], Jeddah [x], Katar [x], Abu Dhabi (Dämmerung) [ ] (Fund YK2)
+  - [ ] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [x], Las Vegas [x], Bahrain [x], Jeddah [x], Katar [x], Abu Dhabi (Dämmerung) [x]
 - [ ] BEWEGT (Nutzer 24.12.2026: „z. B. bei der Marina Lichtscheinwerfer animiert, Riesenrad soll sich drehen usw., und das bei jeder Strecke wo es Sinn macht“): bewegte Umgebung, nur was es dort wirklich gibt, ein gemeinsamer Baustein, fast ohne Kosten. Liste je Strecke:
   - [ ] (Nutzer 24.12.2026: „auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“) alle 25 Strecken einzeln durchgehen und hier abhaken, fertige zuerst
   - [x] Singapur: Lichtstrahlen am Marina Bay Sands (Lichtschau), Riesenrad Singapore Flyer dreht (am Bild zu zwei Zeiten geprüft 24.12.)
@@ -113,7 +113,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] SG-Licht (Nutzer 24.12.2026: „Singapur sieht noch zu hell aus, die Beleuchtung passt noch nicht ganz“): Helligkeit von Publikum, Fassaden, Asphalt, Bäumen an Nachtfotos messen und anpassen, erst danach Kritiker Nutzer markiert 24.12.: National Gallery m 2480, Publikum m 3380 und Kurve 17 zu hell; Soll laut Fotos: Publikum 26 bis 77, Bahn 120 bis 180, Fassaden dunkler als die Bahn
 - [x] Monaco: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONACO.md`
 - [x] Singapur: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-SINGAPUR.md`
-- [ ] Abu Dhabi, Las Vegas, Nordschleife (offene A-Funde)
+- [x] Abu Dhabi: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-ABUDHABI.md`
+- [ ] Las Vegas, Nordschleife (offene A-Funde)
 - [ ] Bahrain, Jeddah, Katar, Miami, Austin, Mexiko, Madrid
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)

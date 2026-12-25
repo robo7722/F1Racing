@@ -306,6 +306,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Graben hinter den Banden und vor der Boxengasse, sobald eine ebene Strecke Höhen bekommt:** `groundY` senkt das Bodenraster neben der Strecke um 4 m (`LOWER`), weil dort sonst ein Geländeband darüber liegt. Auf Strecken ohne dieses Band entsteht ein offener Graben. In Abu Dhabi beträgt die Absenkung jetzt 6 cm (an der Kuppe gut 1 m). Prüfen: Boxengasse von innen ansehen und den Boden bis 75 m neben der Strecke flächig mit Strahlen von oben abtasten, nicht nur zwischen den Banden.
 - **Zerfranste Randstein- oder Lackflicken in der Wiese:** kommen von `fillGroundHoles` (`userData.holeFill`), das eine schmale Lücke mit dem Werkstoff des nächsten Nachbarn füllt, hier dem Randstein. Bei gemessenen Flächen je Strecke abschalten (Montréal, Abu Dhabi) und danach mit Strahlen nachmessen, dass wirklich kein Loch bleibt. `ecken.js`, `klippf` und der Rundgang hatten es nicht gemeldet, erst die Draufsicht zeigte es deutlich.
 
+### Abu Dhabi, Kritikerfunde (25.12.)
+- **Auslauf wirkt wie Holzbretter:** Beton-Kachel, flach gesehen. `TEX.runoff` mit über 10 % Buntheit nehmen.
+- **Glatte graue Fläche hinter dem Zaun:** kommt aus dem Asphaltkanal der Bodenkarte (`fac` in `groundVar`), nicht vom Belag. In Abu Dhabi dort sandig gemischt; bei einer Änderung je Strecke den `customProgramCacheKey` mit ändern.
+- **Lücke vor dem Randsteinanfang:** Lackband unter das spitz auslaufende Ende führen, nicht davor enden lassen.
+- **Brücken und Stege** an beiden Enden mit Turm oder Stütze abschließen, Stirnseiten langer Gebäude immer eigens gestalten: Man fährt darauf zu.
+- **Fangzaun in der Ferne milchig:** Farbe dunkler und Deckkraft rund 0,7, bei Monaco 0,6.
+- **Bauten ohne `wzABau`** bekommen das gedämpfte Nachtlicht (`nlBau`) nicht von selbst; weiße Planendächer nachts abdunkeln, dabei nicht überkorrigieren.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

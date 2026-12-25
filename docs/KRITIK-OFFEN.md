@@ -219,6 +219,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] B Himmel ausgewaschen (gemeinsamer Himmel aller Strecken)
 
 ## Abu Dhabi (Runde 2: 5 A, 12 bestanden)
+**25.12.: alle Funde der letzten Runde behoben, vorerst fertig; aktueller Stand in `KRITIK-ABUDHABI.md`.**
 - [ ] 1 A Boden wie Tarnmuster: große Rasenflächen, gerade Wege, Parkplätze; hinter der Haupttribüne sandig
 - [ ] 2 A Turm mit Zeltdach in die Achse der Zielgeraden (Lage nachmessen)
 - [ ] 3 A Türkis nur breit an einzelnen Kurven; rechts an der Zielgeraden geschlossene Fläche
