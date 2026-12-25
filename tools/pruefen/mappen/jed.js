@@ -1,0 +1,7 @@
+// Spielbilder für die Kritiker-Mappe; Aufruf: bash tools/pruefen/dauer.sh js jed tools/pruefen/mappen/jed.js
+await 0; document.querySelectorAll('body *').forEach(e=>{if(!e.children.length&&/QC-Bot|Nur Werkzeuge/.test(e.textContent)){let p=e;while(p.parentElement&&p.parentElement!==document.body&&p.parentElement.textContent.length<90)p=p.parentElement;p.style.visibility='hidden'}});
+// [Name, Meter, quer, Höhe, Ziel-Meter, quer, Höhe]; Namen mit Zahl wie die Fotos gleicher Nummer, alle aus Kameras, die es im Spiel gibt
+const V=[['01_boxeneinfahrt_bruecke',5785,-2,1.8,5900,-2,4],['02_boxen_glasturm',5944,-14,9,60,0,4],['03_boxengasse',-5,-12,5,5960,-15,1],['04_kurve1_nacht',180,0,1.8,275,22,4],['05_kurve1_lack',235,4,1.8,290,6,1],['06_gebaeudebruecke',4110,0,1.8,4215,0,5],['07_moschee_gelbe_bande',4060,2,1.8,4125,22,6],['08_kurven_22_23_oben',4150,-4,8,3960,0,3],['09_nordkehre_moschee',2205,7,7,2320,-6,7],['10_suedkehre',5350,4,6,5400,-60,1],['11_musterbruecke',3350,0,1.8,3480,0,5],['12_kurve_gelb_links',4175,0,1.8,4310,0,2],
+['13_start',6120,0,2,60,0,3],['14_kurven_4_bis_6',760,0,1.8,850,4,2],['15_kurven_7_8',1130,0,1.8,1240,0,2],['16_promenade',1700,0,1.8,1850,0,4],['17_helle_bruecke',5640,0,1.8,5720,0,5],['18_ziel_anfahrt',5880,0,1.8,6000,0,3]];
+const NUR=window.__NUR;window.__NUR=null; // __NUR=['05','06']: nur diese Blicke
+for(const [n,...v] of V){if(NUR&&NUR.length&&!NUR.some(x=>n.startsWith(x)))continue;__view(...v);await new Promise(r=>setTimeout(r,900));await shot('mp_'+n)} return 'ok'
