@@ -1,0 +1,58 @@
+# Austin: Punktliste und Funde (Stand 25.12.2026)
+
+Grundlage: Luftbild Esri World Imagery (Aufnahme 05.11.2025, kurz nach dem Rennen), OpenStreetMap, gefahrene Linie und Höhen aus den Positionsdaten von OpenF1, Geländehöhen USGS 3DEP. Fotos: Rennwochenenden 2022 bis 2025 (austin.culturemap.com, motorsport.com, autosport.com), Zuschauersicht je Kurve (oversteer48.com, motorsporttickets.com), Bauten (architecturalrecord.com, e-architect.com, archdaily.com). Fotos liegen nicht im Repository.
+
+## Gebaut und am vergrößerten Bild geprüft
+- [x] AU1 Streckenlinie, Fahrbahnbreiten und Höhen neu, Start- und Ziellinie, Startplätze, Außenbogen von Kurve 12
+- [x] AU2 Banden je Seite nach Luftbild, freie Züge an den Ausläufen, nur fiktive Marken
+- [x] AU3 Kies, Asphaltausläufe und dunkle Ausbesserungsfelder nach Luftbild, gefräste Felder mit geraden Kanten
+- [x] AU4 Randsteine beidseitig von Hand am abgerollten Luftbild abgelesen (48 Abschnitte, Feldlänge 2,5 m), Farbbänder Rot und Grün, weiße Querstriche, gestrichelte Linie zur Boxeneinfahrt
+- [x] AU5 Bemalung an Kurve 1, 12 und 16 bis 18 (Sterne, Streifen, Texas-Flagge); Rot und Grün an Rennfotos gemessen
+- [x] AU6 Boxengebäude mit zwei Balkonen, Gästen und weit auskragendem Dach, Rückseite, Fahrerlager; Boxengasse an Ein- und Ausfahrt geschlossen
+- [x] AU7 Haupttribüne mit gestaffelten Segeln und Kopfbau, Tribünen Kurve 1, 9, 12, 15, 19 und Gegengerade
+- [x] AU8 Aussichtsturm mit rotem Schleier, Bühne, Positionsturm, Gittermast
+- [x] AU9 Brücken an Kurve 3 und 16, verkleidete Treppenbrücke vor Kurve 10, Werbeportale, Startportal, Kragarm mit Werbetafel vor Kurve 20
+- [x] AU10 Hallen am Fahrerlager und Betonbau an Kurve 20 am heutigen Standort, Festzelte und Zeltreihe
+- [x] AU11 Trockene Wiese, Gehölze aus dem Luftbild, Parkplätze und Wege hinter den Banden als Wiese
+- [x] AU12 US-Fahne und Texas-Fahne wehen (zwei Bilder verglichen)
+
+## Alte Funde
+- [x] vier Klipp-Funde der alten Fassung (Bauten ersetzt) · [x] Boxenschild RACING BULLS vollständig lesbar · [x] Reste in der Boxengasse · [x] Segel der Haupttribüne gestaffelt · [x] Haube und Plattform des Turms · [x] Hangtribünen am Foto abgeglichen · [x] Betonmauern im Schatten blaugrau: Weißabgleich neutral, graue Hallenwände im Schatten noch leicht kühl
+
+## Sichtbarkeit beim Fahren (`sicht.js`, größter Sehwinkel)
+Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15 44, Tribüne Kurve 1 43, Tribüne Kurve 9 33, Festzelt 16, Bühne 14, Brücke Kurve 3 14, Treppenbrücke Kurve 10 14, Aussichtsturm 9, Positionsturm 4, US-Fahne 3, Texas-Fahne 3.
+
+## Prüfläufe
+| Prüfung | Ergebnis |
+|---|---|
+| Rundgang alle 40 m, beide Richtungen, dazu Boxengasse von innen | vollständig angesehen (vor den letzten Änderungen), Funde behoben; Kurve 1, 19 und 20 danach einzeln in Draufsicht und Fahrersicht |
+| `boxendicht` | Ein- und Ausfahrt geschlossen, am Bild geprüft; gemeldet werden noch 30 m², davon 18 m² bei m −500 hinter der Einfahrt |
+| `gras_im_auslauf` (eigene Fassung) | 24.373 Punkte, 0 Treffer |
+| Lochsuche | 31.339 Strahlen, 0 leer |
+| `innen_bande` | auf der befahrbaren Seite nichts Unzulässiges |
+| `weiss` | Fahrbahn Rot gegen Grün −1,2, Blau gegen Grün 0,0 |
+| `klippd` (1500 statt 60 Stichproben je Netz) | 22 Meldungen: 19 „flimmern“ (Startportal, Aussichtsturm, Blenden der Haupttribüne, Zuschauerterrasse m 118) und 3 „Sockel zu hoch“ an Tribünen; aus der Nähe angesehen, kein Flimmern sichtbar. 14 Objekte, 39.522 Punkte geprüft |
+| `klippf` | im Endstand nicht vollständig: nur 12 Objekte erfasst, deshalb nicht aussagekräftig |
+| `splitter` | 0 Meldungen |
+| `ecken` | 296 Meldungen, nicht einzeln angesehen: weiße Linien und Wiesenkanten, Höhensprünge zwischen nahen Streckenteilen, 10 Knicke der Absperrung |
+| `dreiecke` | 21 Keile an fernen Bauten, aus Fahrersicht nicht zu erkennen |
+| `tex` | gezeichnet nur Schilder, einfarbig nur Kleinteile |
+| Ladefehler | `FEHLER_SEITE []`, keine ausgelassenen Bauten, Bemalung vollständig |
+| Andere Strecken | Spielberg: Eckpunktsumme unverändert (245 Netze, 11.324.171 Punkte); übrige Strecken nicht geladen |
+| Leistung mit 22 Autos | 244 auf 268 Zeichenaufrufe, 686.000 auf 790.000 Dreiecke im Mittel, höchstens 1.273.000 auf 1.470.000 (Autos schwanken je Messung) |
+| Weitere Prüfstände | `gras`, Lochsuche: Stand vor den letzten Änderungen an Kurve 20; `ecken`, `dreiecke`, `tex`, `innen_bande`: Stand vor den Randstein- und Lackkorrekturen |
+| Leistung ohne Autos | 174 auf 199 Zeichenaufrufe, 382.000 auf 485.000 Dreiecke, höchstens 611.000 auf 808.000 |
+
+## Offen
+- [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
+- [ ] Bildrate am Handy nicht geprüft; Austin kostet jetzt rund 25 Aufrufe und 105.000 Dreiecke mehr als vorher
+- [ ] Rennfotos von Kurve 20 zeigen eine überdachte Tribüne hinter dem Kiesbett und ein Festzelt; im Luftbild vom November 2025 stehen beide nicht mehr, dort ist Baustelle. Gebaut ist der Stand des Luftbilds
+- [ ] Brücke Kurve 3 (m 850): in echt ein Käfigsteg mit abgewinkelten Treppen, im Spiel eine Betonplatte mit Böschungen
+- [ ] Bemalung wechselt je Jahr: gebaut ist der Stand vom 05.11.2025, Sponsorenflächen auf dem Lack fehlen
+- [ ] Bande links m 4190 bis 4210 steht 1 bis 2 m weiter innen als im Luftbild
+- [ ] Unterstand der Streckenposten steht bei m 124 in der geschlossenen Boxenausfahrt
+- [ ] kleiner Wiesenfleck an der Boxeneinfahrt bei m 5090
+- [ ] Bandenversatz rechts bei m 105 (Tor in echt): die Tafelschrift wird dort angeschnitten
+- [ ] `foldLim`: Kanten werden in engen Kurven breiter als verlangt; kann andere Strecken treffen, dort nicht geändert
+- [ ] Dach der Bühne vereinfacht
+- [ ] Foto 03 der Mappe ist von etwa 2012, Farben und Werbung sind dort anders als heute

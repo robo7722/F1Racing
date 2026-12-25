@@ -35,7 +35,8 @@
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Katar: Funde QK1 bis QK12 behoben, Restprüfung | vorerst fertig 25.12. |
-| Bot (Branch `grafik-w`) | Austin Schritte 1 bis 4 | läuft seit 25.12. |
+| Hauptsitzung | Austin Schritte 1 bis 4 (Branch `grafik-w`) übernommen 25.12. | `KRITIK-AUSTIN.md`; Selbstprüfung (Rundgang, `klippf`, `ecken` neu) und Kritiker stehen aus |
+| Kritiker | Miami Runde 1 | läuft 25.12. |
 | erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Miami Schritte 1 bis 4 (Branch `grafik-v`) übernommen 25.12. | Selbstprüfung läuft, Kritiker steht aus |
