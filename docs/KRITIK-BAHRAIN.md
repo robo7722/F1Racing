@@ -46,9 +46,12 @@ Haupttribüne 67 Grad, Tribüne Kurve 1 67, Boxengebäude 66, Batelco-Tribüne 6
 - [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
 - [ ] Bildrate am Handy nicht geprüft
 - [ ] Sitze der Haupttribüne sind im Foto einzelne blaue Schalen (wenige gelb und rot), im Spiel durchgehende Bänke; dadurch wirken die Ränge von den Plätzen aus stufiger
-- [ ] Sakhir-Turm: auf dem Nachtfoto leuchtet die ganze Fassade blau, im Spiel nur die Balkonkanten und einzelne Fenster
-- [ ] Violettes Licht der Windtürme ist kräftiger als auf dem Foto
-- [ ] Großbildschirme über dem Boxendach fehlen (auf den Fotos zwei)
+- [x] (25.12. blaue Leuchtringe) Sakhir-Turm: auf dem Nachtfoto leuchtet die ganze Fassade blau, im Spiel nur die Balkonkanten und einzelne Fenster
+- [x] (25.12. gedämpft) Violettes Licht der Windtürme ist kräftiger als auf dem Foto
+- [x] (25.12. gebaut) Großbildschirme über dem Boxendach fehlen (auf den Fotos zwei)
 - [ ] Feine Punktlinie in den Logenfenstern bei m 126, nur aus der Nähe zu sehen
 - [ ] Sandfarbener Fleck im Asphalt hinter der Bande bei m 138, aus dem Auto verdeckt
 - [ ] Für die Gegengerade und Kurve 5 bis 13 gibt es keine Nachtfotos vom Streckenrand; Vergleich dort nur mit dem Luftbild
+- [x] (25.12.) Boxenfront m 14 bis 65: Baukörper ragte vor Tore und Schilder, jetzt eine gemeinsame Linie
+- [x] (25.12.) Lampen unter dem Segeldach hingen frei, sitzen jetzt am Gehäuse
+- [ ] Anzeigetafel am Boxenende und drei hochkante Bildschirme (Fotos 01, 08) nicht gebaut

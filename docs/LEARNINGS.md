@@ -409,6 +409,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`splitter.js` meldet echte Querlinien** (Bahrain m 4950 und 5034): Draufsicht neben das Luftbild legen, bevor etwas entfernt wird.
 - **`klippf` prüft nur sichtbare Netze:** In Bahrain 102 von 379 Objekten. Vor dem Lauf alles sichtbar schalten und die Zahl der geprüften Objekte ansehen.
 
+- **Dunkler Block vor der Boxenfront, halbe Teamschilder (Bahrain m 14 bis 65):** Front und Baukörper folgten verschiedenen Linien, sobald die Boxenmauer schräg zur Strecke läuft (wie Baku). Front, Terrasse und Baukörper auf die Sehne zwischen den Feldenden legen. Bei jedem Boxenbau alle Felder einzeln schräg ansehen; ein abgeschnittenes Teamschild ist der Hinweis.
+- **Bild fehlt still (Großbildschirme Bahrain):** Der Name muss in der Ladeliste der Strecke stehen.
+- **Lampenlinsen:** mindestens 5 cm vor dem Gehäuse (`lampenFeld` jetzt 7 cm) und am Gehäuse, nicht frei darunter; `klippf` sank erst danach.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
