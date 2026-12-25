@@ -55,3 +55,17 @@ Tribüne Kurve 12 73 Grad, Klub Kurve 3 68, Zeltreihe 66, Haupttribüne 60, Trib
 - [x] `splitter` 0; `innen_bande.js`: innen stehen nur Bremstafeln und Aufprallblöcke
 - [x] Weißabgleich Fahrbahn +2,2/+1,7, neutral; `ecken` 90 Meldungen, im Rundgang nichts Eckiges; `dreiecke` 16 Keile am fernen Stadion, nicht zu erkennen
 - [x] Nach der Übernahme von Miami auf Ladefehler geprüft: Katar, Bahrain, Singapur, Suzuka (je 12 Rundblicke, ohne Fehler, keine dunklen Sandflecken)
+
+## Kritiker Runde 1 (25.12.): durchgefallen, 5 A, 5 B, 2 C
+- [ ] MI1 (A) Boxengebäude: oberstes Deck ist ein graues Dach ohne Menschen; in echt drittes offenes Deck mit weißer Brüstung, dichtem Publikum und zwei Bildschirmen in schrägen Rahmen
+- [ ] MI2 (A) Stadiondach wirkt wie dünne weiße Folie mit Kachelnähten; in echt mittelgraue Platte mit dunklem Fachwerk, Betonpfeiler, rundes Zeichen
+- [ ] MI3 (A) Lackfarben Kurve 1: Blau blass und lila (83,108,165) statt (54,115,218); Türkis stumpf (92,149,164) statt (18,220,220)
+- [ ] MI4 (A) Scheitel Kurve 1: türkises Band endet quer, grauer Streifen, Randstein beginnt mit Lücke als Spitze
+- [ ] MI5 (A) Umfeld Klub und Tribüne Kurve 18/19: allein auf leerer Wiese, Klub auf grauem Sockel
+- [ ] MI6 (B) Marina-Pavillon zu klein und schmal, Kabinen oben und Stoffverkleidung fehlen, Rautenmuster grob
+- [ ] MI7 (B) Palmen: flache Schirme aus breiten Blättern statt hoher Palmen mit überhängenden Fiederwedeln
+- [ ] MI8 (B) graue Wand hinter der Tribüne an Kurve 17
+- [ ] MI9 (B) Sichtschutzzaun Gegengerade wirkt wie Wellblech statt mattem Stoff mit weichen Falten
+- [ ] MI10 (B) Publikum auf den Boxenbalkonen nur eine lockere Reihe
+- [ ] MI11 (C) Start-Ziel-Linie: Karos grau, Randlinie unterbrochen, Fahrbahn davor vollflächig türkis statt grau
+- [ ] MI12 (C) Schrägstützen des Stadiondachs ohne Anschluss
