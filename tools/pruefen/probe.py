@@ -185,6 +185,8 @@ def main():
            "const _ce = console.error; console.error = (...x) => { window.__perr.push(x.map(String).join(' ').slice(0, 300)); _ce(...x); }; 1")
         if a.gfx != 'high':   # Grafikstufe über die Einstellungen setzen (ein URL-Parameter lud die Seite neu)
             ev(f"(window.__S().gfx = {json.dumps(a.gfx)}, 1)")
+        if a.track == 'nos':   # Bonusstrecke: erst freischalten, sonst lädt das Menü still Monza
+            ev("(window.__S().nos = true, 1)")
         t1 = time.time()
         if a.race:
             name = ev(f"__build({json.dumps(a.track)})")   # Name der Strecke (TRACKS ist nicht global)
