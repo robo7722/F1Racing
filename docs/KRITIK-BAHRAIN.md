@@ -1,0 +1,54 @@
+# Bahrain: Punktliste und Funde (Stand 25.12.2026)
+
+Grundlage: Luftbild Esri (Aufnahme 21.02.2025, 0,5 m je Bildpunkt), OpenStreetMap, Fahrhöhen aus den Positionsdaten von OpenF1, Fotos von den Tribünen und vom Rennwochenende (gpdestinations.com, oversteer48.com und weitere). Fotos liegen nicht im Repository. Ursprung 26,031766 N, 50,510539 O. Die Blicke der Mappe stehen in `tools/pruefen/mappen/bhr.js`.
+
+## Gebaut und am vergrößerten Bild geprüft
+- [x] B1 Streckenlinie nach Karte, Luftbild und gefahrener Linie; Länge 5390 m (echt 5412 m), Fahrbahnbreite 11,4 bis 22 m. Start, Fahrtrichtung und Boxenseite (rechts) stimmen
+- [x] B2 Höhen gemessen, Unterschied 16,6 m, Boden auch zwischen den Streckenteilen stetig
+- [x] B3 Banden je Seite gemessen, an den offenen Ausläufen freie Leitplanken nach Luftbild
+- [x] B4 Boxengasse an Ein- und Ausfahrt geschlossen
+- [x] B5 Randsteine, Ausläufe, Lackflächen (Türkis, Blau, Rot), heller Belag, Boxenmauer und Startaufstellung nach Luftbild; Rasen nur dort, wo es ihn gibt, sonst Wüstenboden mit 601 Sträuchern aus dem Luftbild
+- [x] B6 Haupttribüne und Batelco-Tribüne: Segeldach mit Fachwerk, Gitter-Windtürme violett, Logen, Stirnseiten mit Treppen
+- [x] B7 Tribünen Kurve 1, University und Victory: offenes Stahlgerüst, flaches Blechdach mit Verlauf an der Unterseite, Masten mit Abspannungen, Einzelpersonen
+- [x] B8 Boxengebäude mit gelbem Band, Zeltdächern und Türmen, Kommandostände, Startbrücke
+- [x] B9 Sakhir-Turm: kräftigere Balkonringe mit Lamellen, blaue Lichtkanten, Zeltkrone, wehende Fahne
+- [x] B10 Nachtlicht: Strahler als Körper mit Linsen, Fahrbahn neutral, Himmel ohne Lichtscheibe
+- [x] B11 Kurve 10: Splitter, Höhenstufe und Sandkerben am Randstein behoben
+
+## Alte Funde
+- [x] Banden und Mauern der Schattenseite sehr dunkel · [x] Leuchtkörper flach · [x] Wüstenboden · [x] Stirnseite der Haupttribüne · [x] Balkonringe des Turms zu dünn · [-] geparkte Autos nicht gebaut (Regel: keine Parkplätze hinter den Banden) · [x] Verlauf der Dachunterseite
+- [x] Weiße Tribünendächer zu hell (Kurve 1, University, Victory): Es lag ein zweites, falsches Zeltdach über dem richtigen; entfernt
+- [~] Dach der Haupttribüne goldgelb hell: in echt ebenso angestrahlt (Nachtfotos), deshalb nur gedämpft
+
+## Sichtbarkeit beim Fahren (`sicht.js`, größter Sehwinkel)
+Haupttribüne 67 Grad, Tribüne Kurve 1 67, Boxengebäude 66, Batelco-Tribüne 61, Victory 42 und 45, University 30 und 34, Sakhir-Turm 16 Grad. Alle Bauten sind also zu sehen.
+
+## Prüfläufe
+| Prüfung | Ergebnis |
+|---|---|
+| Rundgang alle 40 m, beide Richtungen | angesehen, Funde behoben; nach dem Entfernen der falschen Dächer nur die betroffenen Stellen erneut |
+| `boxendicht` | vorher 28 offene Stellen, jetzt 0; Ein- und Ausfahrt am Bild geprüft |
+| `weiss` | Fahrbahn Rot gegen Grün −3,2, Blau gegen Grün +3,3, Helligkeit 127 (Endstand) |
+| `nachthell` | Fahrbahn 113 bis 141. Heller sind nur Sand, Beton, weiße Linien, die angestrahlte Dachunterseite und die Sockelwand der Tribünen an der Strecke |
+| `klippf` (Stand 7964bea, danach nur der Himmel geändert) | 24 Meldungen, mit allen Netzen sichtbar 28; je Art aus der Nähe angesehen, kein Flimmern zu sehen |
+| `klippd` | 28 Meldungen, dieselben Stellen |
+| `splitter` | 4 Meldungen (m 4950 und 5034): echte gemalte Querlinien |
+| `ecken` (früherer Zwischenstand) | 379 Meldungen, fast alle an echter Bemalung; die stärksten sieben Stellen vergrößert angesehen, glatt |
+| `dreiecke` | 5 Keile (84 bis 113 m entfernt), 460 Falten ab 67 m; aus der Fahrt keine zu sehen |
+| Lochsuche (früherer Zwischenstand) | 10.743 Strahlen; Treffer nur 47 bis 72 m neben der Strecke, aus der Fahrt nicht zu sehen |
+| `tex` | gezeichnet nur Lack, Glas, Lichter, Boxenschilder, Zielkaro |
+| Ladefehler | `FEHLER_SEITE []`, `page_errors []`, `__wzWeg` und `__standWeg` leer |
+| Andere Strecken | Spielberg: Eckpunktsumme unverändert (245 Netze, 11.324.171 Punkte), gemessen vor den letzten beiden Änderungen (Zeltdach nur Bahrain, Himmelsscheibe mit Vorgabe wie bisher); Abu Dhabi lädt ohne Fehler |
+| Leistung mit 22 Autos | 275 auf 344 Zeichenaufrufe, 680.000 auf 719.000 Dreiecke im Mittel, höchstens 1.389.000 auf 1.131.000 |
+| Leistung ohne Autos | 221 auf 306 Zeichenaufrufe, 455.000 auf 619.000 Dreiecke, höchstens 721.000 auf 932.000 |
+
+## Offen
+- [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
+- [ ] Bildrate am Handy nicht geprüft
+- [ ] Sitze der Haupttribüne sind im Foto einzelne blaue Schalen (wenige gelb und rot), im Spiel durchgehende Bänke; dadurch wirken die Ränge von den Plätzen aus stufiger
+- [ ] Sakhir-Turm: auf dem Nachtfoto leuchtet die ganze Fassade blau, im Spiel nur die Balkonkanten und einzelne Fenster
+- [ ] Violettes Licht der Windtürme ist kräftiger als auf dem Foto
+- [ ] Großbildschirme über dem Boxendach fehlen (auf den Fotos zwei)
+- [ ] Feine Punktlinie in den Logenfenstern bei m 126, nur aus der Nähe zu sehen
+- [ ] Sandfarbener Fleck im Asphalt hinter der Bande bei m 138, aus dem Auto verdeckt
+- [ ] Für die Gegengerade und Kurve 5 bis 13 gibt es keine Nachtfotos vom Streckenrand; Vergleich dort nur mit dem Luftbild
