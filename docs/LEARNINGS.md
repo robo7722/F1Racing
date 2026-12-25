@@ -524,3 +524,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Kameratürme (`__tvTurm`) stehen vor den Bäumen fest:** Bäume und Sträucher danach im Umkreis entfernen; bisher nur Montréal, auf anderen Waldstrecken ansehen.
 - **Bild auf einem Großbildschirm:** Aufnahme aus dem Spiel in einem Blick ohne lesbare echte Marken.
 - **Unbekannter Kasten auf dem Expo-Gelände:** Name in OpenStreetMap suchen, dann Archivfotos; ein erfundener Bogen fiel dem Kritiker sofort auf.
+
+### Baku-Rundgang (25.12.)
+- **Nacht abfragen immer mit `TH.night`:** `NACHT` ist ein Datenobjekt und auch am Tag „wahr“. Eine Fallunterscheidung damit nahm still den Nachtwert.
+- **Nackte Hauswand mitten in der Bande:** Der Kartenumriss ragt bis 70 cm vor die Wandlinie. Mit waagerechten Strahlen von der Streckenmitte den Abstand je 4 m messen und die Wandtabelle 25 cm davor setzen.
+- **Brücken aus `B.kasten` sind von unten schwarz:** eigene Fläche unter dem Träger mit `unterLicht` (am Tag rund .9), gebaut für Baku und Singapur.
