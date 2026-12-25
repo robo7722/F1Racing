@@ -64,6 +64,14 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Nürburgring | 🔶 Laserscan-Gelände | ⬜ | – | ✅ wz_nos | 🔶 | ⬜ | Bot D |
 | Las Vegas | ⬜ | OSM der Bots | – | ✅ wz_vegas, wz_nacht | 🔧 (eingesetzt) | High Roller ✅ | Bot E, Sphere bleibt |
 
+## Aktueller Stand (25.12.2026, ersetzt die älteren Tabellen darüber und darunter)
+| Stand | Strecken |
+|---|---|
+| vorerst fertig (17 von 25) | Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas |
+| umgebaut, Kritiker steht aus | Nordschleife, Bahrain |
+| Umbau läuft | Jeddah |
+| noch nicht begonnen | Katar, Miami, Austin, Mexiko, Madrid |
+
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
 |---|---|---|---|---|---|---|---|
