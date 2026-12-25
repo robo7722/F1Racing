@@ -776,3 +776,6 @@ Erst wenn alles abgehakt ist, geht die Strecke zum Kritiker. Jeder Punkt am Bild
 
 ### Hallen und Nebengebäude am Hang (24.12.2026)
 Tore sitzen auf der Bodenhöhe unmittelbar davor (`placeY` am Tor), nicht auf der höchsten Bodenhöhe des Hauses; der Sockel reicht bis unter das Gelände.
+
+### Selbstprüfung, zusätzlich seit 25.12.2026: Boxengasse zu
+`boxendicht.js` muss `stellen: []` melden, dazu je ein Bild von Einfahrt und Ausfahrt aus Fahrersicht und schräg von oben. Meldungen auf offenem Innenfeld (Interlagos m −750) oder in Steilkurven (Zandvoort, `surfH` kennt keine Querneigung) erst ansehen, dann entscheiden.

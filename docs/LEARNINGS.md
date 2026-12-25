@@ -392,6 +392,23 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Wandschrift:** feste Felder je Schriftzug, Zeichenfläche im Seitenverhältnis der Wand.
 - **Linie in der Steilkurve zackt:** Streifen und Fahrbahn werden an verschiedenen Knickstellen geteilt; Linie dort 3,5 cm höher legen (`yL`, `yR`).
 
+### Boxengasse schließen (25.12.)
+- **Freier Zug legt quer eine dunkle Fläche über die Fahrbahn (Abu Dhabi m 200 bis 370):** Die Schleife über `MTL_AUS` baut hinter jedem Zug eine Asphalt- oder Rasenfläche. Strecken mit gemessenem Boden gehören dort in die Ausnahmeliste (`TRK === TRACKS.vegas || … yas || … spa`). Bei jedem neuen `…_FREI` für eine neue Strecke zuerst daran denken und danach auch weiter entfernt ansehen, nicht nur die Lücke.
+- **Schwarzer Boden, aber helle Banden:** nicht am Licht suchen, sondern Objekte halbierend ausblenden; der Fund kam sofort, vier Lichtproben vorher waren umsonst.
+- **Nummern und Reihenfolge in Tabellen:** falsche Stücknummer (`YAS_ZU`) oder ein neuer Eintrag am Anfang von `BRA_FREI` brechen den Aufbau still ab. Beim Warten auf BEREIT immer auch auf „rror“ prüfen, sonst beurteilt man alte Bilder.
+
+### Bahrain (25.12.)
+- **Zwei Dächer übereinander:** Auf Strecken mit `TH.tents` setzt `buildStand` ab 8 m Höhe von selbst ein weißes Zeltdach und beachtet `ohneDach` dabei nicht. In Bahrain lag es über dem eigenen Blechdach der Tribünen Kurve 1, University und Victory und war heller als die Fahrbahn. Behoben nur für Bahrain; bei eigenen Dächern in Abu Dhabi, Katar und Jeddah darauf achten.
+- **Ändert eine neue Farbe am Bild nichts, ist es das falsche Bauteil:** Zweimal war das Tribünendach dunkler gestellt, gemessen blieb es bei 187. Erst der Blick auf die Form (Zeltspitzen statt flaches Blech) zeigte das zweite Dach. Vor jeder Farbänderung das Netz bestimmen.
+- **Blasse Scheibe am Nachthimmel (Lichthof ohne Lampe):** `TH.abend` malt auch nachts eine Sonnenscheibe in Richtung `sunDir`. Der dritte Wert schaltet sie ab (`abend: [1, .9, 0]`), Vorgabe 1. Zwei Änderungen an `sunCos` und `sunExp` waren umsonst, weil beide beim gebackenen Himmel mit `abend` nichts bewirken. Gefunden durch halbierendes Ausblenden mit `renderPlain()` und Auslesen des Bildpunkts, dann Lesen des ganzen Himmels-Shaders. Die übrigen Nachtstrecken mit `abend` haben dieselbe Scheibe: dort ansehen.
+- **Boxengasse und freie Leitplanken:** Freie Züge aus dem Luftbild enden selten genau auf der gemessenen Bande. `bhrZuege()` verlängert jedes Ende bis an die nächste Bande (Zähler `__bhrZu`). Vorher meldete `boxendicht.js` 28 offene Stellen, danach keine.
+- **Splitter und Stufe zwischen zwei Streckenteilen:** Die Höhe sprang in Kurve 10 um 16 cm, weil jeder Punkt die Höhe des nächsten Streckenpunkts bekam. Ein nach Abstand gewichtetes Mittel (`bhrH`) macht den Boden überall stetig.
+- **Sand schimmert an den Farbwechseln eines gemalten Randsteins durch:** Der Randstein liegt 12 cm hoch, darunter war Sand. Einen grauen Grund unter den ganzen Randstein legen, nicht nur in die Fuge davor.
+- **Große gemalte Bodenflächen in Felder teilen:** Ein einziges Netz über alle Flächen kostete das Doppelte an Dreiecken und wurde nie ausgeblendet.
+- **Linien aus wenigen Punkten** vor dem Zeichnen über einen Spline führen; die Linie der Boxenausfahrt hatte sonst sichtbare Ecken.
+- **`splitter.js` meldet echte Querlinien** (Bahrain m 4950 und 5034): Draufsicht neben das Luftbild legen, bevor etwas entfernt wird.
+- **`klippf` prüft nur sichtbare Netze:** In Bahrain 102 von 379 Objekten. Vor dem Lauf alles sichtbar schalten und die Zahl der geprüften Objekte ansehen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

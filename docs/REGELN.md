@@ -51,3 +51,4 @@ Zeichen: `[x]` in Ungarn erfüllt und am Bild oder durch Messung geprüft, `[~]`
 41. – Bewegte Umgebung, wo es sie in echt gibt; Lampen als Körper mit Linsen statt flacher Tafeln (Nutzer 24.12.2026).
 42. – Mauern und Texturen: Relief und Textur richtig herum, eine Mauer aus einer Steinart, nichts steckt stückweise in Wänden (Nutzer 24.12.2026: „Achte auf solche Fehler“); Rundgang mit `rundgang.js`.
 43. – Keine Dreiecke: weder im Gelände noch auf Mauern, Dächern und Fassaden Keile oder Facetten (Nutzer 24.12.2026: „KEINE DREIECKE“, alle Strecken); mit `dreiecke.js` messen und ansehen. Abnahmekriterium: ein sichtbarer Keil heißt nicht fertig.
+44. – Boxengasse geschlossen: Ein- und Ausfahrt haben eine Absperrung ohne Lücke, man kommt nirgends hinein (Nutzer 25.12.2026, alle Strecken); mit `boxendicht.js` messen und Ein- und Ausfahrt selbst ansehen.

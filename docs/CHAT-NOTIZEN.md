@@ -89,3 +89,5 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 24.12.2026: „Und übernehme bei allen strecken auf den richtigen Weißabgleich bei den Strecken und Lichtern“: Fahrbahn und Lampen auf allen 25 Strecken auf Farbstich messen und am Foto derselben Tageszeit abgleichen (AUFGABEN, Punkt WEISS).
 - 24.12.2026: „KEINE DREIECKE“ (Monaco, Stützmauer m 1400 rückwärts), „Das bei allen strecken“, „Als learning und Kriterium schreiben“: eingetragen in LEARNINGS, REGELN Nr. 43, Selbstprüfliste 2c und beim Kritiker als Punkt 13 (A-Fund).
 - 25.12.2026, Handybild Spielberg (Cockpit, Mercedes): „Das Cockpit sie ein wenig aus wie eine Wanne jetzt. Das halb transparente Halo fehlt. Das sind jetzt allgemeine fehler. Notiere sie dir und arbeite die auch ab“
+- 25.12.2026: „Achste darauf das Boxengasse zu sind bei allen strecken“, danach mit markiertem Bild Las Vegas, Ausfahrt Kurve 1: „Ist doch offen hier“. Gemessen und geschlossen: Las Vegas, Abu Dhabi, Spa, Interlagos; übrige waren zu.
+- 25.12.2026: „Warum ist da Stoff an den Seiten von Cockpit?“ (Kopfschutz jetzt glatte Schale) und „Wie viel % fertig?“ (16 von 25 vorerst fertig).

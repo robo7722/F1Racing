@@ -33,7 +33,8 @@
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Las Vegas: Funde VK1 bis VK13 beheben (`KRITIK-LASVEGAS.md`) | läuft seit 25.12. |
-| Bot (Branch `grafik-s`) | Bahrain Schritte 1 bis 4 | läuft seit 25.12. |
+| Hauptsitzung | Bahrain Schritte 1 bis 4 (Branch `grafik-s`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
+| Bot (Branch `grafik-t`) | Jeddah Schritte 1 bis 4 | läuft seit 25.12. |
 | Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
@@ -75,9 +76,9 @@
 
 ## Boxengasse (Nutzer 25.12.2026, wörtlich: „Achste darauf das Boxengasse zu sind bei allen strecken“)
 Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist doch offen hier“) bestätigt: Einfahrt und Ausfahrt sind geschlossen, keine Lücke zum Hineinfahren. Prüfung: `tools/pruefen/boxendicht.js` (muss 0 Stellen melden) UND Bilder von Ein- und Ausfahrt.
-- [ ] BG1 Bestand auf allen 25 Strecken messen: Wo ist die Bande an Ein- und Ausfahrt offen, kommt man mit dem Auto hinein?
+- [x] (25.12., alle 25 gemessen und angesehen) BG1 Bestand auf allen 25 Strecken messen: Wo ist die Bande an Ein- und Ausfahrt offen, kommt man mit dem Auto hinein?
 - [x] Las Vegas: Ausfahrt und Einfahrt geschlossen, am Bild geprüft 25.12.
-- [ ] BG2 offene Stellen schließen, gemeinsamer Baustein, je Strecke aus Fahrersicht ansehen; Spielberg nur melden
+- [x] (25.12.: Abu Dhabi, Spa, Interlagos, Bahrain geschlossen und am Bild geprüft; Spielberg war zu) BG2 offene Stellen schließen, gemeinsamer Baustein, je Strecke aus Fahrersicht ansehen; Spielberg nur melden
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
