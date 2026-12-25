@@ -32,7 +32,8 @@
 | erledigt | Melbourne: alle Funde behoben, Laub aus der Nähe (Fototafeln, gemeinsam); Spa: schwarzer Hügel m 446 | vorerst fertig 24.12. |
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
-| Kritiker | Las Vegas: umgebaut, Klipp-Prüfung angesehen | Kritiker läuft seit 25.12. |
+| Hauptsitzung | Las Vegas: Funde VK1 bis VK13 beheben (`KRITIK-LASVEGAS.md`) | läuft seit 25.12. |
+| Bot (Branch `grafik-s`) | Bahrain Schritte 1 bis 4 | läuft seit 25.12. |
 | Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
@@ -68,6 +69,15 @@
 ## Cockpit (Nutzer 25.12.2026, mit Handybild Spielberg, Mercedes: „allgemeine Fehler, notiere sie dir und arbeite die auch ab“)
 - [x] (25.12., F1 und F2, Tag und Nacht am Bild geprüft) CP1 Halbtransparenter Halo fehlt in der Cockpitansicht: wieder einbauen, alle Autos mit Halo
 - [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
+
+- [~] (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
+- [ ] CP4 Ärmel (Mercedes) bei vollem Lenkeinschlag körnig: Strickmuster in der Ferne ausblenden
+
+## Boxengasse (Nutzer 25.12.2026, wörtlich: „Achste darauf das Boxengasse zu sind bei allen strecken“)
+Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist doch offen hier“) bestätigt: Einfahrt und Ausfahrt sind geschlossen, keine Lücke zum Hineinfahren. Prüfung: `tools/pruefen/boxendicht.js` (muss 0 Stellen melden) UND Bilder von Ein- und Ausfahrt.
+- [ ] BG1 Bestand auf allen 25 Strecken messen: Wo ist die Bande an Ein- und Ausfahrt offen, kommt man mit dem Auto hinein?
+- [x] Las Vegas: Ausfahrt und Einfahrt geschlossen, am Bild geprüft 25.12.
+- [ ] BG2 offene Stellen schließen, gemeinsamer Baustein, je Strecke aus Fahrersicht ansehen; Spielberg nur melden
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“

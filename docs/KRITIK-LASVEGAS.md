@@ -58,3 +58,19 @@ Geprüft wurden 48 Bauten sowie High Roller und Sphere. Alle sind von der Streck
 - [x] Laternenmasten sichtbar
 - [x] Zweite Klipp-Prüfung: `klippf` 14, `klippd` 10 Stellen aus Fahrersicht angesehen, sauber; Weißabgleich nach Belagwechsel R−G −1,3, B−G +2,0
 - [ ] Das Gesicht der Sphere schaut zur Zielseite, auf den Fotos zur Kurve (Sphere laut Vorgabe unverändert)
+
+## Kritiker Runde 6 (25.12.2026, nach dem Neubau): durchgefallen
+Bildnamen aus der Mappe (`tools/pruefen/mappen/vegas.js`).
+- [x] VK1 (A) Eiffelturm: zwischen Mittelplattform und Spitze nur dünne Striche, in echt dichter leuchtender Gitterturm (spiel_11)
+- [x] VK2 (A) Hotelturm endet unten mit gerader Kante über Schwarz, wirkt schwebend (spiel_08, 09)
+- [x] VK3 (A) obere Boxengeschosse schwarz: Decken, Brüstungen und Glasfront nicht zu erkennen (spiel_01, 02)
+- [x] VK4 (A) schwarze Klötze unter den Großbildschirmen am Strip (spiel_12, 13, 15, 16)
+- [x] VK5 (A) Paris-Ballon: Leuchtrippen, Ornamentbänder und Schriftzug auf der Hülle fehlen (spiel_11)
+- [x] VK6 (A) türkise Lackfläche: Rand gezackt, stumpfes Ende, grauer Streifen neben der weißen Linie (spiel_08, 09, 10)
+- [x] VK7 (B) fernes Hochhaus zerfällt in Lichtfetzen (spiel_16, 07)
+- [x] VK8 (B) Fenster hart schwarz-gelb gesprenkelt (spiel_16, 14)
+- [x] VK9 (B) Lichttraverse zu dünn, Gittermasten fehlen, Strahler hängen statt oben zu sitzen (spiel_03, 08, 13)
+- [x] VK10 (B) Boxengasse: Kommandostände ohne Personal, Mauerrückseite glatt, kein heller Beton vor den Garagen (spiel_04, 05)
+- [x] VK11 (B) Kurve 1: Zaun endet frei, Gerüst in unterbrochenen Linien, Belagkeil spitz, Gebäude wirkt abgehoben (spiel_06)
+- [x] VK12 (B) Bellagio-See: zwei Wasserfarben, kaltweiße Säulen vor goldenen Bögen, zwei gelbe Rauten auf der Bande (spiel_12)
+- [~] VK13 (C) Reifenspuren schwächer als auf den Fotos (kräftiger gemacht; gebogene Driftspuren fehlen)
