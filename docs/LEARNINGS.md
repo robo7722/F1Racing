@@ -268,6 +268,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 - **Dachkasten ragt frei in die Luft (Baku m 1780, 25.12.):** `flach` prüfte nur den Mittelpunkt. Dachaufbau schrumpft jetzt, bis er ganz auf dem Dach liegt, sonst entfällt er (alle Strecken).
 
+### Gemeinsame Bausteine und Spielberg (25.12.)
+- **Dunkel gesprenkelter Hang in Spielberg nach `wandGlatt()`:** Bodenschürzen und Wiesenstreifen tragen absichtlich eine nach oben zeigende Lichtrichtung; das Glätten hatte sie überschrieben. Es fasst jetzt nur noch rohe, flache Normalen an (`window.__wandBewusst` zählt die ausgelassenen).
+- **Nach jeder Änderung an einem gemeinsamen Baustein Spielberg gegen die abgenommene Fassung legen:** eigener Arbeitsordner mit `origin/main`, dieselben Blicke, links alt, rechts neu. Ein Blick nur auf den neuen Stand hatte den Fehler nicht gezeigt.
+- **Weißabgleich in zwei Schritten:** heller Stich über `look.tint`, Reststich der Fahrbahn über `t` in `ASPH_X`; danach neu messen, nie nach Gefühl.
+- **Schleifen mit `while read`:** Unterbefehle immer mit `</dev/null`, sonst endet die Schleife nach dem ersten Eintrag.
+
 ### Cockpit und Halo (Nutzerfund 25.12.)
 - **Nichts still entfernen, was der Nutzer kennt:** Das halbdurchsichtige Halo wurde am 23.12. wegen weißer Bögen auf Deckkraft 0 gestellt; der Nutzer hat es sofort vermisst. Bildfehler an der Ursache beheben (hier: Lack spiegelte den Himmel), jetzt feste dunkle Farbe ohne Spiegelung (`haloGhostMat`).
 - **Deckkraft wirkt vor hellem Himmel viel schwächer als erwartet,** weil vor der Bildabstimmung gemischt wird; vor dunklem Wald dagegen stark. Immer vor Himmel, Wald und bei Nacht ansehen.

@@ -8,7 +8,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 
 ## Gemeinsam (alle Strecken)
 - [~] (umgebaut nach den Zusagen vom 22.12.: weicher Klarlack, weniger satt, Sichtcarbon, Fugen, Dreck nimmt im Rennen zu; Reifen glatt -> rau, Schrift matter; Kritiker steht aus) Nutzer 23.12.: Reifen und Autolack stechen noch zu sehr heraus (alle Strecken, Cockpit und außen)
-- [~] (behoben: halbdurchsichtiger Halo; Spiegel zeigen jetzt Himmel, Horizont, Fahrbahn) Eigener Fund 23.12.: Helmansicht zeigt weiße Bögen und ein dunkles Band im Himmel (Halo?), Spielberg m 260 und m 1600
+- [~] (25.12.: Halo wieder halbdurchsichtig sichtbar, dunkel, ohne Spiegelung, dadurch keine weißen Bögen mehr; F1 und F2, Tag und Nacht angesehen, Regen offen) Eigener Fund 23.12.: Helmansicht zeigt weiße Bögen und ein dunkles Band im Himmel (Halo?), Spielberg m 260 und m 1600
 - [~] Nutzer 23.12.: Fahrertexturen: Helm mit Streifen, Raster und Startnummer, Handschuhe einfarbig mit Zierstreifen, Ärmel mit Ringen, Schriftzug und Falten (angesehen: Mercedes, Ferrari, McLaren; Kritiker steht aus)
 - [~] Nutzer 23.12.: Proportionen der Zuschauer: Platzabstand 0,54 → 0,50 m, Figuren 8 % kleiner; Hemden und Fahnen bunter gemischt
 - [~] 23.12. Bäume: Laub weniger gelb, Fernbilder gleich gefärbt, Kiefernstämme graubraun und leicht gebogen, Büsche unregelmäßig (angesehen: Monza, Barcelona, Spielberg; Kritiker steht aus)
@@ -24,6 +24,16 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [ ] C Kies ohne Steine und Staub auf Randstein und Asphalt
 - [ ] B Auto: Kanten an Frontflügel und Nase gezackt, Radabdeckung nur Ringe
 - [~] B Auto: Karbonmuster am Heck feiner
+
+### Rundblick 25.12. auf noch nicht umgebauten Strecken (beim Umbau beheben)
+- [ ] Las Vegas: Betonmauern stark grünlich (m 1298, 2337, 3136, 3260, 3655, 3895, 5213, 5732, 5972), Fahrbahn fleckig, goldene Fassaden zu hell (Venetian m 2856 bis 2900, m 3920, 5452), schwarze Palmen, Banden teils zu dunkel, teils grellweiß
+- [ ] Katar: Fahrbahn sehr hell, Lampenfelder ohne sichtbare Masten, Banden fast schwarz, Boxendach zu hell
+- [ ] Bahrain: Banden und Mauern der Schattenseite sehr dunkel, Tribünendach m 225 goldgelb hell, Leuchtkörper wirken flach
+- [ ] Jeddah: Fahrbahn ungleich hell (m 257, 5404 hell, m 772, 4374 dunkel), Stirnwand m 1564, Wolken nachts zu hell, Türme goldgelb
+- [ ] Miami: Dachunterseiten schwarz, Betonmauern bläulich, Boxenschild MERCEDES teils verdeckt
+- [ ] Austin: Betonmauern im Schatten blaugrau, Boxenschild RACING BULLS angeschnitten
+- [ ] Mexiko: Lücken im Publikum des Foro Sol m 3700, braune Dachunterseite, grobe Tribünenrückseiten m 3764
+- [ ] Madrid: weiße Pyramide vor der Tribüne m 2660 rechts, Betonmauern bläulich, kahler Hintergrund
 
 ## Spa (Runde 7: 7 A; [~] = 23.12. umgebaut und selbst angesehen, Kritiker Runde 8 entscheidet)
 - [~] (Blatt 08:02, m 680) brauner Erdkeil ragt am rechten Ende der überdachten Tribüne frei heraus; braunes Band unter dem blauen Geschoss glatt und kahl

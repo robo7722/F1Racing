@@ -29,7 +29,7 @@ Bestanden: Reifen (Rundheit, Farbe, Glanz), Radabdeckungen, Kanten und Flügel, 
 - [~] 7 B Carbongewebe im Cockpit viel zu grob -> Gewebe 2,6-mal feiner
 - [~] 8 B Reifenmarkierung zickzackförmig -> ist das echte Rautenmuster von Pirelli
 - [x] 9 B Spiegel ohne eigenes Hinterrad/Heckflügel (angenommen) -> siehe Runde 1, Nr. 12
-- [~] 10 B Halo fehlt in der Helmansicht (bewusst ausgeblendet, freie Sicht)
+- [~] 10 B Halo fehlt in der Helmansicht (war ausgeblendet; seit 25.12. auf Wunsch des Nutzers wieder halbdurchsichtig da)
 - [~] 11 C Rücklicht McLaren dunkel (blinkt, Standbild)
 - [~] 12 C Halo Ferrari schwarz (Design 2026)
 
@@ -40,7 +40,7 @@ Bestanden: Proportionen, Lenkrad, Handschuhe, Helme, Spiegel in der TV-Ansicht, 
 - [x] (Zacken nur in der Testauflösung 1250×625; bei doppelter Auflösung wie auf dem Handy glatt, Fußplatte ist Modellform) 2 A Frontflügel wirkt wie lose Platten, vordere Kante gezackt (Foto)
 - [~] 3 A (Regenlicht als LED-Feld ergänzt; Rest ist Sichtcarbon wie beim Original) Heck in der Verfolgeransicht glatt und schwarz, klobiger Balken, keine Kleinteile (Foto/angenommen)
 - [ ] 4 B Hände liegen auf der Frontplatte statt um die Griffe (angenommen)
-- [~] 5 B Halo fehlt im Cockpit -> bewusst ausgeblendet, freie Sicht
+- [~] 5 B Halo fehlt im Cockpit (war ausgeblendet; seit 25.12. auf Wunsch des Nutzers wieder halbdurchsichtig da)
 - [x] 6 B (behoben: Tempo-Unschärfe nimmt die Spiegel aus) Spiegelbild im Cockpit verwischt, in der TV-Kamera klar (Bildvergleich)
 - [ ] 7 B Reifenmarkierung wirkt wie kariertes Zierband (Foto: durchgezogene Linie mit Schriftzug)
 - [~] 8 B Halo Ferrari schwarz -> Design 2026
