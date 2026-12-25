@@ -41,11 +41,11 @@ Haupttribüne 67 Grad, Stahltribüne 64, Tribüne m 5250 61, Hospitality West 57
 | Leistung ohne Autos | 211 auf 278 Zeichenaufrufe, 438.000 auf 574.000 Dreiecke, höchstens 681.000 auf 859.000 |
 
 ## Offen
-- [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
+- [ ] Probefahrt des Nutzers (neue Linie, Höhen, Banden)
 - [ ] Bildrate am Handy nicht geprüft; ohne Autos rund ein Drittel mehr Dreiecke als vorher
 - [ ] Fassaden der Hospitality-Bauten: im Foto hellbraune Terrassen, im Spiel nachts dunkler, man sieht vor allem die Lichtkanten
 - [ ] Musterbrücke, Fachwerkbrücke und Gebäudebrücke: nur Tagesfotos gefunden, nächtliche Helligkeit geschätzt
-- [ ] Südkehre: Die große Bemalung im Innenfeld (Foto von oben) ist nicht gebaut; aus dem Auto verdeckt sie die Bande, aus erhöhten Kameras fehlt sie
+- [x] Südkehre: Bemalung im Innenfeld gebaut (JK1)
 - [ ] Die grün-weiße Pfeilfläche an der Boxeneinfahrt (Foto 2025) ist im Spiel nach dem Luftbild 2026 rot; aktueller Stand am Rennwochenende unbekannt
 - [ ] Doppelreihige Planen (Tafel über der Bande) in Kurve 1 und Südkehre fehlen
 - [ ] Boxenfront und weißes Garagentor sind heller als die Fahrbahn (gemeinsamer Baustein, in echt innen beleuchtet)
@@ -58,15 +58,22 @@ Haupttribüne 67 Grad, Stahltribüne 64, Tribüne m 5250 61, Hospitality West 57
 
 ## Kritiker, Runde 1 (25.12.2026): durchgefallen, 5 A, 6 B, 1 C
 Mappe `mappe_jed`; Koordinaten x/y im Spielbild.
-- [ ] JK1 A: Innenfläche der Südkehre leer und sandfarben, im Foto vollflächig bunt bemalt (spiel_10, 640–1280/260–420)
-- [ ] JK2 A: Brunnen in der Südkehre: flacher Kegelstumpf statt gestaffelter Zylinder, Bögen und Arkadenring kaum sichtbar statt kräftig magenta, Strahlerkranz fehlt (spiel_10, 775–875/170–290)
-- [ ] JK3 A: Lackflächen Kurve 1 blasse Flecken statt sattem Violett mit klaren Formen (spiel_05); Nordkehre im Foto durchgehend blau (spiel_09, 1020–1280/310–520)
-- [ ] JK4 A: drei schwebende Lichtbögen über schwarzer Fläche, dahinter schwarze Stämme ohne Kronen (spiel_09, 15–395/308–350)
-- [ ] JK5 A: Hospitality-Bauten: gleichförmige petrolgrüne und gelbe Felder, Terrassen, Geländer, Gäste nicht erkennbar (spiel_08, spiel_07)
-- [ ] JK6 B: Gebäudebrücke rechts fast schwarz, Lichtlinie hängt frei, Fassade wie Schachbrett (spiel_12, spiel_06)
-- [ ] JK7 B: Moschee am Wasser: große Kuppel und Reihe kleiner Kuppeln nicht erkennbar (spiel_09, 640–800/175–280)
-- [ ] JK8 B: kleine Moschee gleichmäßig mattgrau, im Foto punktuell angestrahlt (spiel_07, 600–885/195–290)
-- [ ] JK9 B: Boxeneinfahrt eckige rote Fläche, im Foto geschwungener Keil mit weißem Rand, grünen Pfeilen, Magenta (spiel_01); vorher Luftbild 2026 daneben
-- [ ] JK10 B: Boxenlounge leere gelbgrüne Wände, ausgefranste Farbgrenze, Obergeschoss schwarz (spiel_02, 25–345/0–310)
-- [ ] JK11 B: Fahrbahn zu hell, 98 bis 110 statt 50 bis 75 auf den Fotos
-- [ ] JK12 C: Randsteinanfang mit abgeschnittenem grünem Stück, blaue Keile im weißen Feld, dunkler Schlitz (spiel_12, 1140–1280/445–495)
+- [x] JK1 A: Innenfläche der Südkehre leer und sandfarben, im Foto vollflächig bunt bemalt (spiel_10, 640–1280/260–420)
+- [x] JK2 A: Brunnen in der Südkehre: flacher Kegelstumpf statt gestaffelter Zylinder, Bögen und Arkadenring kaum sichtbar statt kräftig magenta, Strahlerkranz fehlt (spiel_10, 775–875/170–290)
+- [x] JK3 A: Lackflächen Kurve 1 blasse Flecken statt sattem Violett mit klaren Formen (spiel_05); Nordkehre im Foto durchgehend blau (spiel_09, 1020–1280/310–520)
+- [x] JK4 A: drei schwebende Lichtbögen über schwarzer Fläche, dahinter schwarze Stämme ohne Kronen (spiel_09, 15–395/308–350)
+- [x] JK5 A: Hospitality-Bauten: gleichförmige petrolgrüne und gelbe Felder, Terrassen, Geländer, Gäste nicht erkennbar (spiel_08, spiel_07)
+- [x] JK6 B: Gebäudebrücke rechts fast schwarz, Lichtlinie hängt frei, Fassade wie Schachbrett (spiel_12, spiel_06)
+- [~] JK7 B: Moschee am Wasser: große Kuppel und Reihe kleiner Kuppeln nicht erkennbar (spiel_09, 640–800/175–280)
+- [x] JK8 B: kleine Moschee gleichmäßig mattgrau, im Foto punktuell angestrahlt (spiel_07, 600–885/195–290)
+- [x] JK9 B: Boxeneinfahrt eckige rote Fläche, im Foto geschwungener Keil mit weißem Rand, grünen Pfeilen, Magenta (spiel_01); vorher Luftbild 2026 daneben
+- [x] JK10 B: Boxenlounge leere gelbgrüne Wände, ausgefranste Farbgrenze, Obergeschoss schwarz (spiel_02, 25–345/0–310)
+- [x] JK11 B: Fahrbahn zu hell, 98 bis 110 statt 50 bis 75 auf den Fotos
+- [x] JK12 C: Randsteinanfang mit abgeschnittenem grünem Stück, blaue Keile im weißen Feld, dunkler Schlitz (spiel_12, 1140–1280/445–495)
+
+## Nach dem Kritiker (25.12.2026): vorerst fertig
+Alle zwölf Funde behoben und am Bild geprüft; JK7 mit Rest (die große Kuppel ist aus der Nordkehre kaum zu erkennen).
+- [x] Beim Nachsehen der Klipp-Meldungen selbst gefunden: Gäste standen frei in der Luft (m 400 bis 520). `K.W` zählt ab dem Bauursprung, die Gästeliste braucht Weltkoordinaten. Jetzt auf den Terrassen, Füße am Boden, offene Terrasse der Gebäudebrücke dunkel und mit Geländer wie auf dem Foto
+- Prüfläufe Endstand: `klippf` 8 und `klippd` 7 Meldungen, alle aus Fahrersicht angesehen, keine zu sehen · `splitter` 0 · `dreiecke` 7 Keile in 51 bis 98 m, aus der Fahrt keiner zu sehen · `ecken` 169 an echter Bemalung · Boxengasse 0 offene Stellen · Weißabgleich Rot -1,3, Blau +2,5 · 330 Zeichenaufrufe, 764.000 Dreiecke mit 22 Autos · Spielberg-Summe unverändert · `FEHLER_SEITE []`
+
+Reste: Palmen links an der Nordkehre sehr dunkel; Kern der Gebäudebrücke türkis statt beige; hellblaue Fläche m 4200 im Foto bunt; Bremstafel m 3900 vor VELOCE; zweireihige Planen fehlen; Handy-Bildrate.

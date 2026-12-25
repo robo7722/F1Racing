@@ -481,6 +481,25 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`klippall` schaltet alle Netze sichtbar:** Leistung erst nach einem Neuladen messen (442 statt 260 Aufrufe).
 - **Prüfbilder mit gleicher Nummer, aber neuem Namen** bleiben neben den alten liegen; vor dem Paarblatt löschen.
 
+### Jeddah, Katar und Miami, Abschluss (25.12.)
+- **Gäste schweben neben dem Bau (Jeddah):** `K.W([u,y,v])` zählt ab dem Bauursprung `at`, `gaesteNetz` braucht Weltkoordinaten. Ursprung `K.W([0,0,0])` abziehen und die Weltlage addieren. Danach Fußhöhe gleich Deckhöhe setzen und die Terrasse dahinter dunkel halten, sonst wirkt sie wie eine Wand mit Figuren davor.
+- **`klippf`-Stellen ansehen lohnt:** Die schwebenden Gäste und das halb versunkene Schild am Medienzentrum fielen nur dabei auf.
+- **Prüfbild ganz leer:** Das Ausblenden der QC-Einblendung traf die ganze Seite; nur die Schleife aus den Mappen-Skripten nehmen.
+- **Randsteinende verschwindet unter Lack,** wenn es zu tief ausläuft. Alte Lackstücke aus dem Luftbild stechen durch neue Flächen: herausfiltern (`malDa`).
+- **Grauer Keil im Lack:** Fläche liegt 1 bis 2 cm unter dem Belag; Höhe aller Lagen mit einem Strahl messen.
+- **Bunte Innenräume:** eine Zufallszahl für alle drei Farbkanäle, stark entsättigen.
+- **Bemalung und Lichtschein nachts** an Rennfotos ablesen: Lack deutlich dunkler, Lichtschein in Katar blau.
+- **Lackblau kippt flach gesehen ins Lila:** mehr Grünanteil. **Bildschirmwand wiederholt das Bild:** eigene UV von 0 bis 1. **Segel zu dunkel:** heller Werkstoff mit `unterLicht` (Miami).
+- **Gebogene Vorderkante eines Baus** aus dem Luftbild als Kurve führen, nicht als geraden Kasten.
+- **Gras oder Asphalt der Bodenkarte über eigenem Sand (Katar):** Das Geländeband lag deckungsgleich auf der eigenen Fläche. In Wüsten Rasen- und Asphaltkanal in `groundVar` je Strecke auf null setzen und den `customProgramCacheKey` mit ändern.
+- **Schwarzer Keil hinter der Bande** ist nicht immer ein Loch: hier die Planenrückseite (`rueckGrau`) und die dunkle Schürze (`skirtM`). Mit einem Strahl prüfen, welches Netz dort liegt.
+- **Ferne Masten als runde Kugeln:** `lampHalos` mit großer Reichweite (480) zeichnet den Lichthof in der Ferne größer als den Lampenrahmen. Rund 130 nehmen, den Dunst über Lichtkegel (`beamUV`, `softBeamMat`) zeigen.
+- **Farbige Deckenbeleuchtung:** eine halbdurchsichtige, addierte Fläche auf Beton bleibt fast unsichtbar oder zeigt harte Kanten. Eine deckende Fläche mit gemaltem Verlauf (violett zu grau) wirkt wie auf dem Foto.
+- **Lampenflächen (`kw`) unter Dachkanten** waren von unten unsichtbar, weil sie nach oben zeigten: beidseitig zeichnen oder die Reihenfolge der Ecken drehen.
+- **Teamnamen an Boxen:** `TEAMS` enthält auch die Klassiker; `F1_TEAMS` nehmen und auf elf Teams begrenzen.
+- **Kritik an der Feldlänge von Randsteinen** erst am Luftbild messen: Telefotos stauchen die Felder.
+- **Kamera bei Strahltests:** `__view` setzt die Kamera erst beim nächsten Bild; vorher selbst aus `__camFix` setzen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

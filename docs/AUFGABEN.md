@@ -34,8 +34,9 @@
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
-| Bot (Branch `grafik-qk`) | Katar: Kritikerfunde QK1 bis QK12 beheben | läuft seit 25.12. |
-| Hauptsitzung | Jeddah: Kritikerfunde JK1 bis JK12 beheben | läuft seit 25.12. |
+| erledigt | Katar: Funde QK1 bis QK12 behoben, Restprüfung | vorerst fertig 25.12. |
+| Bot (Branch `grafik-w`) | Austin Schritte 1 bis 4 | läuft seit 25.12. |
+| erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | Hauptsitzung | Miami Schritte 1 bis 4 (Branch `grafik-v`) übernommen 25.12. | Selbstprüfung läuft, Kritiker steht aus |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
@@ -131,8 +132,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Las Vegas: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-LASVEGAS.md`
 - [x] Nordschleife: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-NORDSCHLEIFE.md`
 - [x] Bahrain: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-BAHRAIN.md`
-- [ ] Jeddah (umgebaut, Kritiker steht aus)
-- [ ] Katar (umgebaut, Kritiker steht aus)
+- [x] Jeddah: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-JEDDAH.md`
+- [x] Katar: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-KATAR.md`
 - [ ] Miami (umgebaut, Kritiker steht aus)
 - [ ] Austin, Mexiko, Madrid (Botaufträge fertig geschrieben)
 

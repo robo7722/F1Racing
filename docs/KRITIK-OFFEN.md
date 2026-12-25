@@ -27,9 +27,9 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 
 ### Rundblick 25.12. auf noch nicht umgebauten Strecken (beim Umbau beheben)
 - [ ] Las Vegas: Betonmauern stark grünlich (m 1298, 2337, 3136, 3260, 3655, 3895, 5213, 5732, 5972), Fahrbahn fleckig, goldene Fassaden zu hell (Venetian m 2856 bis 2900, m 3920, 5452), schwarze Palmen, Banden teils zu dunkel, teils grellweiß
-- [ ] Katar: Fahrbahn sehr hell, Lampenfelder ohne sichtbare Masten, Banden fast schwarz, Boxendach zu hell
+- [x] (25.12.) Katar: Fahrbahn sehr hell, Lampenfelder ohne sichtbare Masten, Banden fast schwarz, Boxendach zu hell
 - [x] (25.12.) Bahrain: Banden und Mauern der Schattenseite sehr dunkel, Tribünendach m 225 goldgelb hell, Leuchtkörper wirken flach
-- [ ] Jeddah: Fahrbahn ungleich hell (m 257, 5404 hell, m 772, 4374 dunkel), Stirnwand m 1564, Wolken nachts zu hell, Türme goldgelb
+- [x] (25.12.) Jeddah: Fahrbahn ungleich hell (m 257, 5404 hell, m 772, 4374 dunkel), Stirnwand m 1564, Wolken nachts zu hell, Türme goldgelb
 - [ ] Miami: Dachunterseiten schwarz, Betonmauern bläulich, Boxenschild MERCEDES teils verdeckt
 - [ ] Austin: Betonmauern im Schatten blaugrau, Boxenschild RACING BULLS angeschnitten
 - [ ] Mexiko: Lücken im Publikum des Foro Sol m 3700, braune Dachunterseite, grobe Tribünenrückseiten m 3764
@@ -356,5 +356,5 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 - Bahrain (25.12.2026): Runde 1 durchgefallen, HK1 bis HK12 behoben (HK3, HK12 mit Rest), vorerst fertig, Einzelheiten in `KRITIK-BAHRAIN.md`.
 
 ## Jeddah und Katar, Kritiker Runde 1 (25.12.2026)
-- [ ] Jeddah JK1 bis JK12 (5 A, 6 B, 1 C), Einzelheiten in `KRITIK-JEDDAH.md`
-- [ ] Katar QK1 bis QK12 (5 A, 6 B, 1 C), Einzelheiten in `KRITIK-KATAR.md`
+- [x] (25.12.) Jeddah JK1 bis JK12 (5 A, 6 B, 1 C) behoben, JK7 mit Rest, vorerst fertig, Einzelheiten in `KRITIK-JEDDAH.md`
+- [x] (25.12.) Katar QK1 bis QK12 (5 A, 6 B, 1 C) erledigt (QK3 am Luftbild widerlegt), vorerst fertig, Einzelheiten in `KRITIK-KATAR.md`

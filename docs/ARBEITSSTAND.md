@@ -14,8 +14,8 @@ Steht seit 23.12.2026 nur noch in `AUFGABEN.md` (Tafel, Punktliste der laufenden
 - Fotos vom Umbau: planetf1.com und f1i.com (nur zum Vergleich, nicht ins Repo).
 
 ## Stand 25.12.2026, 16:30 UTC
-- **19 von 25 vorerst fertig,** zuletzt Nordschleife (25.12.). **Jeddah** und **Katar:** Selbstprüfung abgeschlossen, Mappen für den Kritiker liegen bereit.
-- **Miami:** Bot auf `grafik-v`, danach übernehmen, dann Kritiker nacheinander: Jeddah, Katar. Anschließend Austin, Mexiko, Madrid.
+- **21 von 25 vorerst fertig,** zuletzt Jeddah und Katar (25.12.).
+- **Miami:** umgebaut, Kritiker startet, sobald der Austin-Bot (`grafik-w`) fertig ist. Danach Mexiko, Madrid.
 - **Wartet auf den Nutzer:** Go für das neue Cockpit (CP2, CP3) und für eine Testversion auf `main`.
 
 ## Stand 24.12.2026, 05:15 UTC

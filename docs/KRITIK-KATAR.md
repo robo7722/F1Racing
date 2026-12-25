@@ -40,7 +40,7 @@ Haupttribüne 76 Grad, Nordtribüne 74, Boxengebäude 71, Haus im Innenfeld 59, 
 | Leistung ohne Autos | 221 auf 237 Zeichenaufrufe, 466.000 auf 477.000 Dreiecke, höchstens 669.000 auf 722.000 |
 
 ## Offen
-- [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
+- [ ] Probefahrt des Nutzers (neue Linie, Höhen, Banden)
 - [ ] Bildrate am Handy nicht geprüft
 - [ ] Haus im Innenfeld (m 1186 bis 1287): kein Foto gefunden, das ihm sicher zuzuordnen ist; gebaut nach Luftbild und Karte
 - [ ] Violette Leuchtwand von einem Rennfoto nicht gebaut
@@ -80,3 +80,11 @@ Mappe `mappe_qat`; Koordinaten x/y im Spielbild.
 - [x] Nachthelligkeit an 18 Blicken: heller als die Bahn sind Sand, Kies, Lack, Banden, Lampen, Fenster und die angestrahlte Boxenfront; Tribünen, Dächer und Publikum nicht
 - [x] Leistung mit Autos: 316 Aufrufe, 783.000 Dreiecke (vorher 296 und 731.000); ohne Autos nicht neu gemessen
 - [ ] Weg und Lampenpfosten am Zaun vor der Nordtribüne fehlen; Sand etwas dunkler als auf den Fotos; Höhe der Stützen in Kurve 16 geschätzt
+
+## Abschluss der Hauptsitzung (25.12.2026): vorerst fertig
+- [x] alle 18 Mappenblicke nach den Korrekturen erneut angesehen, stimmig; Weißabgleich Rot +3, Blau +1,5
+- [x] Lichtschein der Masten blau wie auf den Rennfotos
+- [x] `klippf`-Stellen am Medienzentrum (m 5082, 5102) aus der Nähe angesehen: ein Schild steckte halb in der Stirnwand, entfernt; der dunkle Spalt daneben ist die Lücke zwischen zwei Gebäuden
+- Nach den letzten Änderungen (Lichtschein, Schild) wurden `klippf` und `klippd` nicht noch einmal gestartet
+
+Reste: Haus im Innenfeld schlicht (kein Foto), Weg und Lampenpfosten vor der Nordtribüne fehlen, violette Leuchtwand fehlt, Handy-Bildrate.
