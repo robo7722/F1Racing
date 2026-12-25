@@ -63,6 +63,10 @@
 - [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
 
+## Cockpit (Nutzer 25.12.2026, mit Handybild Spielberg, Mercedes: „allgemeine Fehler, notiere sie dir und arbeite die auch ab“)
+- [x] (25.12., F1 und F2, Tag und Nacht am Bild geprüft) CP1 Halbtransparenter Halo fehlt in der Cockpitansicht: wieder einbauen, alle Autos mit Halo
+- [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft; Regen offen) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
+
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
 - [x] K2 (24.12., misst auch Höhensprünge und Lichtkanten) Prüfskript `tools/pruefen/ecken.js` bauen (Knicke in Rändern, Randsteinen, Lack- und Asphaltkanten, unruhige Höhen)

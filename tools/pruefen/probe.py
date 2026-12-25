@@ -191,7 +191,7 @@ def main():
             ok = ev(f"__race({json.dumps(name)}, {json.dumps(a.ser)})")
             print(json.dumps({'race': ok}))
         elif a.bleib:   # Dauerbetrieb: gleich ins Rennen (nur ein Aufbau statt drei), danach steht die Bildschleife still, damit nur bestellte Bilder rechnen
-            ev(f"window.__K = {json.dumps(a.track)}; 1"); ev("(async () => { " + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'start.js'), encoding='utf-8').read() + " })()")
+            ev(f"window.__K = {json.dumps(a.track)}; window.__SER0 = {json.dumps(os.environ.get('F1SER', 'f1'))}; window.__DRV0 = {json.dumps(os.environ.get('F1DRV', ''))}; 1"); ev("(async () => { " + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'start.js'), encoding='utf-8').read() + " })()")
         else:
             ev(f"__build({json.dumps(a.track)})")
             ev("document.getElementById('menu').classList.add('hidden'); document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); 1")

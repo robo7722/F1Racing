@@ -266,6 +266,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Skyline eintönig:** `krone(...)` setzt Lichtkanten, Kronenbänder oder Leuchtschilder; Türme kommen aus `W.T` und `B.ferne`, beide bedenken. Angestrahlte Vollflächen als Krone wirkten wie goldene Klötze.
 - **Textersetzung per Skript kann still fehlschlagen:** Fundstellen zählen und danach `git diff` ansehen.
 
+### Cockpit und Halo (Nutzerfund 25.12.)
+- **Nichts still entfernen, was der Nutzer kennt:** Das halbdurchsichtige Halo wurde am 23.12. wegen weißer Bögen auf Deckkraft 0 gestellt; der Nutzer hat es sofort vermisst. Bildfehler an der Ursache beheben (hier: Lack spiegelte den Himmel), jetzt feste dunkle Farbe ohne Spiegelung (`haloGhostMat`).
+- **Deckkraft wirkt vor hellem Himmel viel schwächer als erwartet,** weil vor der Bildabstimmung gemischt wird; vor dunklem Wald dagegen stark. Immer vor Himmel, Wald und bei Nacht ansehen.
+- **Prüfen je Team:** Halofarben der Lackierung (Alpine pink) leuchten nachts, deshalb zu Schwarz gemischt.
+- **Cockpit prüfen:** `F1DRV=LEC F1SER=f1` vor dem Öffnen der Strecke setzen, dann `tools/pruefen/cockpit.js`; im laufenden Rennen den Fahrer nicht wechseln.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
