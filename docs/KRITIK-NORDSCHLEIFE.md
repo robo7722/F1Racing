@@ -44,3 +44,4 @@ Offen (kleine Reste):
 - [ ] A1, A3, B7: Burg und Turm sind vom Auto aus nur fern oder verdeckt zu sehen, Mauerwerk deshalb nicht aus der Nähe geprüft
 - [ ] 1 % der Rasterpunkte hinter der Bande in Kurveninnenseiten liegen 1,5 bis 5,4 m tiefer (an vier Stellen angesehen, von der Bande verdeckt)
 - [ ] Kritiker und Probefahrt stehen aus; Vergleichsfotos stammen von 2015, mehrere Standorte sind nur vermutet
+- [x] (25.12.) `klippf` nach Randsteinen, Brücke und Zäunen: 2 Meldungen, beide aus Fahrersicht angesehen, nichts zu sehen; Mappe mit 21 Spielbildern neu aufgenommen, bereit für den Kritiker

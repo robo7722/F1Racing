@@ -418,6 +418,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Bild fehlt still (Großbildschirme Bahrain):** Der Name muss in der Ladeliste der Strecke stehen.
 - **Lampenlinsen:** mindestens 5 cm vor dem Gehäuse (`lampenFeld` jetzt 7 cm) und am Gehäuse, nicht frei darunter; `klippf` sank erst danach.
 
+### Kleine Sammlung (25.12.)
+- **Anbauten sauber abschließen:** Boxentürme stehen vor Balkon und Band der Nachbarfelder, freie Mauerenden und Stirnseiten sind geschlossen, Pylone haben einen gestalteten Fuß, Schriftzüge gibt es für beide Fahrtrichtungen.
+- **Bilder erst nach „FERTIG“ auswerten:** Messordner enthalten vorher halbe oder alte Ergebnisse.
+- **`klippf` meldet Laternen gegen Bodenkacheln als „steckt in“:** Fehlalarm, trotzdem ansehen.
+- **Bewuchs-Textur auf Stützen flimmert nachts;** hochformatige Atlasfelder nicht in die Breite ziehen.
+- **Kühle Bildabstimmung nicht mit warmem Belag überdecken,** sondern im `look` neutral stellen.
+- **Farbe von Reifenstapeln** kommt aus `TH.belt`, nicht vom Baustein.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

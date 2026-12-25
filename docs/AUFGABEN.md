@@ -72,7 +72,7 @@
 - [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
 
 - [~] (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
-- [ ] CP4 Ärmel (Mercedes) bei vollem Lenkeinschlag körnig: Strickmuster in der Ferne ausblenden
+- [x] (25.12., Mercedes vorher und nachher verglichen) CP4 Ärmel bei vollem Lenkeinschlag nicht mehr körnig
 
 ## Boxengasse (Nutzer 25.12.2026, wörtlich: „Achste darauf das Boxengasse zu sind bei allen strecken“)
 Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist doch offen hier“) bestätigt: Einfahrt und Ausfahrt sind geschlossen, keine Lücke zum Hineinfahren. Prüfung: `tools/pruefen/boxendicht.js` (muss 0 Stellen melden) UND Bilder von Ein- und Ausfahrt.
