@@ -57,3 +57,18 @@ Haupttribüne 67 Grad, Tribüne Kurve 1 67, Boxengebäude 66, Batelco-Tribüne 6
 - [ ] Anzeigetafel am Boxenende und drei hochkante Bildschirme (Fotos 01, 08) nicht gebaut
 - [ ] Klein: sandfarbene Streifen auf dem Belag der Boxengasse m 110 bis 150 (hinter der Mauer, aus dem Auto nicht zu sehen), Kommandostand innen schwarz
 - [x] (25.12.) Prüfläufe nach dem Boxenumbau: `klippf` 24 (592 Objekte), `klippd` 26, 20 Nahblicke sauber; Bahn nachts 116 bis 135, Weißabgleich neutral
+
+## Kritiker Runde 1 (25.12.2026): durchgefallen, 5 A, 6 B, 1 C
+Bilder: Mappe `mappen/bhr.js`; Koordinaten im Spielbild 1280 × 520.
+- [ ] HK1 (A) Fachwerk unter dem Haupttribünendach verschwindet stückweise in der Dachhaut (Bild 03 links, 01 oben Mitte)
+- [ ] HK2 (A) Haupttribüne und Tribüne Kurve 1: kniehohe Quader und durchgehende Sitzbretter statt einzelner Schalensitze (01, 02, 05)
+- [ ] HK3 (A) Tribünen Victory und Kurve 2/3 wirken schwebend, Frontwand endet frei über Schwarz (07 links, 06 rechts)
+- [ ] HK4 (A) Auslauf Kurve 1: Sand mit grauen Inseln statt Asphalt mit grünen Rändern und blauen Lackfeldern (04, 05); zuerst am Luftbild prüfen
+- [ ] HK5 (A) harte, amöbenförmige Kanten zwischen Asphalt und Sand (06, 11, 07)
+- [ ] HK6 (B) Bande und Zaun vor der Tribüne Kurve 1 springen, rechtwinkliger Kasten (05, 04)
+- [ ] HK7 (B) Dach des Sakhir-Turms: Spitzen fast schwarz, Kragen zackig (04, 11)
+- [ ] HK8 (B) Turmfassade zwischen den Lichtbändern schwarz (04)
+- [ ] HK9 (B) Zeltdächer von Boxen und Fahrerlager zu dunkel, sollen cremeweiß sein (03, 05)
+- [ ] HK10 (B) Asphaltkorn zu grob, wie Waschbeton (09, 12, 14)
+- [ ] HK11 (B) Publikum zu bunt, zu hell, niemand steht (05, 02)
+- [ ] HK12 (C) dunkelbrauner glatter Streifen hinter dem Randstein der letzten Kurve (18)

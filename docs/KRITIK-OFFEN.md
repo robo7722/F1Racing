@@ -347,3 +347,5 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 - [x] Montréal: MT1 bis MT12 in `KRITIK-MONTREAL.md`, behoben 24.12.
 - [x] Singapur: Kritiker 24.12. durchgefallen, behoben bis auf Reste SK1, SK4, SK7 in `KRITIK-SINGAPUR.md`
 - [x] Spa: schwarzgrüner Hügel vor der Tribüne m 446 (eingebackener Schatten der Böschungen), behoben und am Bild geprüft
+
+- Bahrain (25.12.2026): Runde 1 durchgefallen, HK1 bis HK12 offen, Einzelheiten in `KRITIK-BAHRAIN.md`.

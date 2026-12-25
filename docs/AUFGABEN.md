@@ -33,7 +33,8 @@
 | erledigt | Boxenfront gegen Baukörper in Singapur, Montréal und Monaco angesehen, sauber; Belag der Boxengasse bis an die Mauer | 24.12.; die noch nicht umgebauten Strecken beim Umbau ansehen |
 | erledigt | Abu Dhabi: Funde YK1 bis YK12 behoben, Rundgang alle 40 m, Nachtmessung, Weißabgleich, `klippf`/`klippd` angesehen, Spielberg unverändert | vorerst fertig 25.12. |
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
-| Hauptsitzung | Bahrain Schritte 1 bis 4 (Branch `grafik-s`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
+| Hauptsitzung | Bahrain: Kritiker 25.12. durchgefallen, HK1 bis HK12 in `KRITIK-BAHRAIN.md` | in Arbeit |
+| Bot (Branch `grafik-u`) | Katar Schritte 1 bis 4 | läuft seit 25.12. |
 | Hauptsitzung | Jeddah Schritte 1 bis 4 (Branch `grafik-t`) übernommen 25.12. | Kritiker steht aus |
 | Hauptsitzung | Nordschleife Schritte 1 bis 4 (Branch `grafik-r`) übernommen 25.12. | Selbstprüfung, dann Kritiker |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
