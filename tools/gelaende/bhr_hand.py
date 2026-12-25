@@ -63,6 +63,7 @@ OPS = [
 ]
 for o in OPS:
     k, p = o[0], o[1]; g = Polygon(p).buffer(0) if len(o) > 2 else weich(p); g = g.difference(bahn)
+    if k == 'x': G['r'] = G['r'].union(unary_union([G['h'], G['g']]).buffer(.3).intersection(g))  # was unter Sand und Wiese lag, wird Asphalt
     if k != 'x': G['r'] = G['r'].union(g)
     for m in 'hg': G[m] = G[m].union(g) if m == k else G[m].difference(g)
 def aus(g, tol):
