@@ -49,3 +49,9 @@ Haupttribüne 67 Grad, Stahltribüne 64, Tribüne m 5250 61, Hospitality West 57
 - [ ] Die grün-weiße Pfeilfläche an der Boxeneinfahrt (Foto 2025) ist im Spiel nach dem Luftbild 2026 rot; aktueller Stand am Rennwochenende unbekannt
 - [ ] Doppelreihige Planen (Tafel über der Bande) in Kurve 1 und Südkehre fehlen
 - [ ] Boxenfront und weißes Garagentor sind heller als die Fahrbahn (gemeinsamer Baustein, in echt innen beleuchtet)
+
+## Selbstprüfung der Hauptsitzung (25.12.)
+- [x] 24 Fahrerblicke ohne Fund, `klippf` und `klippd` je 6 Meldungen an hohen Dachkanten
+- [x] Publikum überwiegend dunkel gekleidet (Fotos vom Rennabend), Stufen und Gerüst sichtbar
+- [x] weiße Dächer der Kommandostände, Pfeiler, Kanten und Rolltor nicht mehr heller als die Fahrbahn
+- [ ] Bremstafel 150 bei m 3900 steht vor der VELOCE-Schrift (klein)

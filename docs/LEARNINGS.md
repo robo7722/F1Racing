@@ -446,6 +446,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Zählung ohne Autos:** `leistung` mit Autos schwankt je nach Ferndarstellung; für „ohne Autos“ alle Gruppen außer `trackGroup` ausblenden, nicht nur Autos mit Kohlefasertextur.
 - **`probe.py` beendet, Chromium läuft weiter:** nach jedem `kill` mit `ps` nach dem eigenen Port suchen und nur diesen Prozess beenden.
 
+- **Weiße Flächen an den Boxen nachts (25.12.):** Das geschlossene Rolltor steckt im selben Bild wie die beleuchteten Garagen und leuchtete deshalb wie eine Lampe; `garagenTiefe` dämpft jetzt nur dieses Feld (alle Nachtstrecken). Weiße Planendächer der Kommandostände begrenzt `hellD` in `boxStand`. Pfeiler und Kanten aus `boxMats()` je Strecke am Bild gegen die Fahrbahn halten.
+- **Publikum scheint nachts zu schweben:** Stufen und Gerüst waren schwarz. Eigenlicht von `standSolidM` anheben (Jeddah .4), nicht das Publikum.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
