@@ -458,6 +458,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`klippf` mit eingeschalteter Sichtbarkeit aller Netze** meldet auch absichtlich ausgeblendete Teile (`beam` am Startportal). Danach die Leistung nur nach Neuladen messen: Beide Fernstufen bleiben sonst sichtbar (322 statt 296 Aufrufe).
 - **Violettes oder blaues Eigenlicht:** Bei kleiner Helligkeit kippt es zu reinem Blau, weil linear gerechnet wird; helleren, weniger satten Grundton nehmen und dann abdunkeln.
 
+### Nordschleife und Katar, Abschluss (25.12.)
+- **Hang, auf den man von vorn schaut, wirkt trotz Wald kahl:** Die Ausdünnung im Waldband nach hinten greift dort falsch. Solche Hänge brauchen volle Dichte. Rasen unter Bäumen über die Eckpunktfarbe des Bodens abdunkeln, das kostet nichts.
+- **Asphaltflicken wirken wie lose Platten:** Rahmen quer zur Fahrt werden aus Fahrersicht gestreckt; Kante schmal und schwach halten.
+- **Prüfläufe aus einer eigenen Arbeitskopie starten** (`git worktree add --detach`), dann darf `index.html` nebenher geändert werden.
+- **Dach mit Lichtlinien (Lusail Club):** nicht die Stäbe leuchten lassen, sondern dunkle geschlossene Fläche und davor dünne Linien (Radius 7 cm). `unterLicht` für dunkle Dachunterseiten nachts um .3; bei 1,1 leuchtet das ganze Dach.
+- **Grauer Sand in der Wüste:** Farbe des Sandes und des Kieses an Rennfotos bei Flutlicht ablesen; danach Weißabgleich neu messen.
+- **Gleich lautende Hilfsfunktionen in mehreren Streckenblöcken** (`rechts`, `links`): Ersetzung auf den Block der Strecke begrenzen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
