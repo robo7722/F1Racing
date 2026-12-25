@@ -1,0 +1,7 @@
+// Spielbilder für die Kritiker-Mappe; Aufruf: bash tools/pruefen/dauer.sh js bhr tools/pruefen/mappen/bhr.js
+await 0; document.querySelectorAll('body *').forEach(e=>{if(!e.children.length&&/QC-Bot|Nur Werkzeuge/.test(e.textContent)){let p=e;while(p.parentElement&&p.parentElement!==document.body&&p.parentElement.textContent.length<90)p=p.parentElement;p.style.visibility='hidden'}});
+// [Name, Meter, quer, Höhe, Ziel-Meter, quer, Höhe]; 01 bis 07 wie die Fotos von den Tribünenplätzen, ab 08 aus dem Auto
+const V=[['01_haupttribuene_nord',5215,-36,13,40,4,3],['02_haupttribuene_sued',140,-36,13,5230,4,3],['03_boxen_von_tribuene',5345,-32,12,10,30,7],['04_kurve1_von_tribuene',300,-36,12,600,10,4],['05_zielgerade_von_kurve1',400,-34,11,120,4,3],['06_kurve2_3_von_tribuene',760,-36,11,560,0,2],['07_victory_tribuene',4400,-36,11,4640,30,1],
+['08_start',5330,0,2,40,-2,5],['09_zielgerade_mitte',60,0,2,240,0,4],['10_kurve1_auto',330,0,1.8,430,4,4],['11_kurve3_turm',560,0,1.8,500,14,9],['12_gegengerade',960,0,1.8,1160,0,2.5],['13_kurve4',1180,0,1.8,1330,4,1.5],['14_kurven5_7',1700,0,1.8,1820,-6,1.5],['15_kurve10',2440,0,1.8,2500,-10,2],['16_innenfeld_batelco',2620,0,1.8,2780,6,5],['17_kurve11_13',3640,0,1.8,3780,-3,1.5],['18_letzte_kurve',4840,0,1.8,5010,0,4]];
+const NUR=window.__NUR;window.__NUR=null; // __NUR=['05','06']: nur diese Blicke
+for(const [n,...v] of V){if(NUR&&NUR.length&&!NUR.some(x=>n.startsWith(x)))continue;__view(...v);await new Promise(r=>setTimeout(r,900));await shot('mp_'+n)} return 'ok'
