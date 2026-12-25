@@ -266,6 +266,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Skyline eintönig:** `krone(...)` setzt Lichtkanten, Kronenbänder oder Leuchtschilder; Türme kommen aus `W.T` und `B.ferne`, beide bedenken. Angestrahlte Vollflächen als Krone wirkten wie goldene Klötze.
 - **Textersetzung per Skript kann still fehlschlagen:** Fundstellen zählen und danach `git diff` ansehen.
 
+- **Dachkasten ragt frei in die Luft (Baku m 1780, 25.12.):** `flach` prüfte nur den Mittelpunkt. Dachaufbau schrumpft jetzt, bis er ganz auf dem Dach liegt, sonst entfällt er (alle Strecken).
+
 ### Cockpit und Halo (Nutzerfund 25.12.)
 - **Nichts still entfernen, was der Nutzer kennt:** Das halbdurchsichtige Halo wurde am 23.12. wegen weißer Bögen auf Deckkraft 0 gestellt; der Nutzer hat es sofort vermisst. Bildfehler an der Ursache beheben (hier: Lack spiegelte den Himmel), jetzt feste dunkle Farbe ohne Spiegelung (`haloGhostMat`).
 - **Deckkraft wirkt vor hellem Himmel viel schwächer als erwartet,** weil vor der Bildabstimmung gemischt wird; vor dunklem Wald dagegen stark. Immer vor Himmel, Wald und bei Nacht ansehen.
