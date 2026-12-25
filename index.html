@@ -8262,7 +8262,7 @@ function applyElevation() {
     if (ch.isInstancedMesh) {
       if (!ch.geometry.boundingBox) ch.geometry.computeBoundingBox(); const gb = ch.geometry.boundingBox;
       for (let k = 0; k < ch.count; k++) { ch.getMatrixAt(k, m4); const e = m4.elements, sx = Math.hypot(e[0], e[2]) * (gb.max.x - gb.min.x), sz = Math.hypot(e[8], e[10]) * (gb.max.z - gb.min.z);
-        let y = placeY(e[12], e[14]); if (sx > 6 && sz > 6 && !(TRK.mc && ch.geometry.userData.tree) /* Palmenkrone ist breit, der Stamm schmal: am Hang rutschte die Krone bis 9 m unter den Stamm */) for (const [u, w] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]) { const px = e[12] + e[0] / Math.hypot(e[0], e[2]) * u * sx + e[8] / Math.hypot(e[8], e[10]) * w * sz, pz = e[14] + e[2] / Math.hypot(e[0], e[2]) * u * sx + e[10] / Math.hypot(e[8], e[10]) * w * sz; y = Math.min(y, placeY(px, pz) - 0.3); }   /* Bauten am Hang: auf den tiefsten Punkt, kein Schweben */
+        let y = placeY(e[12], e[14]); if (sx > 6 && sz > 6 && !(ch.geometry.userData.tree && (TRK.mc || ch.geometry.userData.raeum)) /* Palmenkrone ist breit, der Stamm schmal: am Hang rutschte die Krone bis 9 m unter den Stamm */) for (const [u, w] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]) { const px = e[12] + e[0] / Math.hypot(e[0], e[2]) * u * sx + e[8] / Math.hypot(e[8], e[10]) * w * sz, pz = e[14] + e[2] / Math.hypot(e[0], e[2]) * u * sx + e[10] / Math.hypot(e[8], e[10]) * w * sz; y = Math.min(y, placeY(px, pz) - 0.3); }   /* Bauten am Hang: auf den tiefsten Punkt, kein Schweben */
         e[13] += y; ch.setMatrixAt(k, m4); }
       ch.instanceMatrix.needsUpdate = true; ch.computeBoundingSphere && ch.computeBoundingSphere(); continue;
     }
