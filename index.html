@@ -7820,6 +7820,32 @@ function feinRing(ch, g, seg, T, m, auf = 11) {
     if (!J.length) continue; const f = new THREE.BufferGeometry(); for (const a of att) f.setAttribute(a, new THREE.Float32BufferAttribute(A[a], g.attributes[a].itemSize)); f.setIndex(J); f.computeBoundingBox(); f.computeBoundingSphere();
     const h = new THREE.Mesh(f, ch.material); h.position.copy(ch.position); h.renderOrder = ch.renderOrder; h.receiveShadow = ch.receiveShadow; h.userData = { tile: true }; out.push(h); }
   window.__feinRing = [out.length, out.reduce((a, h) => a + h.geometry.index.count / 3, 0), +ze.toFixed(1)]; return out; }
+/* Bodenraster vereinfachen (Leistung 26.12.2026): In jeder Kachel werden Zellen zu Blöcken bis 8 x 8 zusammengefasst, wo Höhe, Lichtrichtung und Eckpunktfarbe fast eben verlaufen. Erlaubte Abweichung wächst mit dem Abstand zur Strecke (unter einem halben Bildpunkt).
+   Keine Risse: Jeder Block nimmt alle benutzten Punkte auf seinem Rand mit (Fächer um die Mitte), die Kachelränder bleiben vollständig. Zuletzt aufrufen, wenn niemand mehr am Raster rechnet; Zähler __kachelGrob = [vorher, nachher]. */
+function kachelGrob(root) {
+  const Z = window.__kachelGrob = [0, 0], B = 8;
+  for (const m of root.children) {
+    if (!m.userData.tile || !m.geometry.index) continue; const g = m.geometry, I = g.index.array, n = Math.round(Math.sqrt(I.length / 6)); if (n * n * 6 !== I.length || n < 4) continue;
+    Z[0] += I.length / 3; const w = n + 1, V = new Int32Array(w * w).fill(-1), voll = new Uint8Array(n * n); let ok = true;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const q = (y * n + x) * 6, a = I[q], b = I[q + 1], d = I[q + 2], c = I[q + 4]; if (a === b || b === d || a === d || I[q + 3] !== b || I[q + 5] !== d || c === b || c === d) continue; voll[y * n + x] = 1;
+      for (const [k, v] of [[y * w + x, a], [(y + 1) * w + x, b], [(y + 1) * w + x + 1, c], [y * w + x + 1, d]]) { if (V[k] >= 0 && V[k] !== v) ok = false; V[k] = v; } }
+    if (!ok) { Z[1] += I.length / 3; continue; }
+    const P = g.attributes.position, N3 = g.attributes.normal, C = g.attributes.color, ox = m.position.x, oz = m.position.z;
+    const nah = (x, y, s) => { const v = V[(y + s / 2) * w + x + s / 2]; if (v < 0) return 0; const px = P.getX(v) + ox, pz = P.getZ(v) + oz; let d = 1e18; for (let i = 0; i < N; i += 6) { const a = PX[i] - px, b = PZ[i] - pz, q = a * a + b * b; if (q < d) d = q; } const e = V[y * w + x]; return Math.max(0, Math.sqrt(d) - Math.hypot(P.getX(e) - P.getX(v), P.getZ(e) - P.getZ(v))); };
+    const eben = (x0, y0, s) => { for (let y = y0; y < y0 + s; y++) for (let x = x0; x < x0 + s; x++) if (!voll[y * n + x]) return false; const D = nah(x0, y0, s); if (D < 40) return false; const tol = Math.min(.6, Math.max(.015, D * .0004)), tn = D > 250 ? .9976 : .9994, K = [V[y0 * w + x0], V[(y0 + s) * w + x0], V[(y0 + s) * w + x0 + s], V[y0 * w + x0 + s]];
+      for (let y = 0; y <= s; y++) for (let x = 0; x <= s; x++) { const u = x / s, t = y / s, f = [(1 - u) * (1 - t), (1 - u) * t, u * t, u * (1 - t)], v = V[(y0 + y) * w + x0 + x]; const mix = A => k => f[0] * A.getComponent(K[0], k) + f[1] * A.getComponent(K[1], k) + f[2] * A.getComponent(K[2], k) + f[3] * A.getComponent(K[3], k);
+        if (Math.abs(mix(P)(1) - P.getY(v)) > tol) return false; if (N3) { const q = mix(N3), a = q(0), b = q(1), c = q(2); if ((a * N3.getX(v) + b * N3.getY(v) + c * N3.getZ(v)) / (Math.hypot(a, b, c) || 1) < tn) return false; } if (C) { const q = mix(C); for (let k = 0; k < 3; k++) if (Math.abs(q(k) - C.getComponent(v, k)) > .015) return false; } } return true; };
+    const BL = [], M = new Uint8Array(w * w); for (let k = 0; k <= n; k++) M[k] = M[n * w + k] = M[k * w] = M[k * w + n] = 1;
+    const teil = (x, y, s) => { if (x >= n || y >= n) return; if (s === 1) { if (I[(y * n + x) * 6] !== I[(y * n + x) * 6 + 1]) { BL.push([x, y, 1]); for (const k of [y * w + x, y * w + x + 1, (y + 1) * w + x, (y + 1) * w + x + 1]) M[k] = 1; } return; }
+      if (x + s <= n && y + s <= n && eben(x, y, s)) { BL.push([x, y, s]); for (const k of [y * w + x, y * w + x + s, (y + s) * w + x, (y + s) * w + x + s]) M[k] = 1; return; } const h = s / 2; teil(x, y, h); teil(x + h, y, h); teil(x, y + h, h); teil(x + h, y + h, h); };
+    for (let y = 0; y < n; y += B) for (let x = 0; x < n; x += B) teil(x, y, B);
+    const O = []; for (const [x, y, s] of BL) { if (s === 1) { const q = (y * n + x) * 6; for (let k = 0; k < 6; k++) O.push(I[q + k]); continue; } const R = [];
+      for (let k = 0; k < s; k++) R.push((y + k) * w + x); for (let k = 0; k < s; k++) R.push((y + s) * w + x + k); for (let k = 0; k < s; k++) R.push((y + s - k) * w + x + s); for (let k = 0; k < s; k++) R.push(y * w + x + s - k);
+      const F = R.filter(k => M[k]).map(k => V[k]); if (F.length === 4) O.push(F[0], F[1], F[3], F[1], F[2], F[3]); else { const c = V[(y + s / 2) * w + x + s / 2]; for (let k = 0; k < F.length; k++) O.push(c, F[k], F[(k + 1) % F.length]); } }
+    const re = new Map(), U = [], J = O.map(v => { let r = re.get(v); if (r === undefined) { r = U.length; re.set(v, r); U.push(v); } return r; }), G = new THREE.BufferGeometry(); for (const k in g.attributes) { const A = g.attributes[k], z = A.itemSize, a = new A.array.constructor(U.length * z); U.forEach((u, q) => { for (let c = 0; c < z; c++) a[q * z + c] = A.array[u * z + c]; }); G.setAttribute(k, new THREE.BufferAttribute(a, z, A.normalized)); }
+    G.setIndex(new THREE.BufferAttribute(U.length > 65535 ? new Uint32Array(J) : new Uint16Array(J), 1)); G.boundingBox = g.boundingBox; G.boundingSphere = g.boundingSphere; m.geometry = G; g.dispose(); Z[1] += J.length / 3;
+  }
+}
 function tileGround(root, T = 6) {
   for (const ch of [...root.children]) {
     if (!ch.userData.ground || !ch.geometry.index || !ch.geometry.parameters) continue;
@@ -17148,7 +17174,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
   buildEnv(TH.night ? 0x141218 : TH.ground === 'grass' ? 0x44582c : 0x8a7658);
   applyLook();
   buildMapBase();
-  { const _bt1 = performance.now(); bakeShadows(); for (const o of trackGroup.children.filter(c => c.userData.bakeOnly)) { trackGroup.remove(o); o.geometry.dispose(); o.dispose(); } window.__btms = [Math.round(_bt1 - _bt0), Math.round(performance.now() - _bt1)]; }
+  { const _bt1 = performance.now(); bakeShadows(); for (const o of trackGroup.children.filter(c => c.userData.bakeOnly)) { trackGroup.remove(o); o.geometry.dispose(); o.dispose(); } window.__btms = [Math.round(_bt1 - _bt0), Math.round(performance.now() - _bt1)]; } if (!window.__ohneGrob) try { kachelGrob(trackGroup); } catch (e) { console.warn('kachelGrob', e); window.__kachelGrobF = String(e); }
   WX.bid = -1; if (WX.on) applyWeather(WX.cur, true);   /* Regen: Stimmung, nasse Materialien, Lichtkarte für diese Strecke – VOR den Fernbaum-Bildern, die mit dem Licht der Szene gebacken werden */
   else { WX.bid = BID; if (WX.ssr) { WX.ssr = false; buildComposer(); resize(); } }   /* trocken: nur den Tiefenpuffer der Spiegelung wieder abgeben, falls das letzte Rennen nass war */
   try { treeSprites(); } catch (e) { console.warn('treeSprites', e); } TREESPR = null; try { nachtLicht(); } catch (e) { console.warn('nachtLicht', e); }
