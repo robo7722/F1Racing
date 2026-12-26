@@ -677,6 +677,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Grafikkarte verloren (Handy lange im Hintergrund):** `webglcontextrestored` baut die Strecke neu, geprüft mit `WEBGL_lose_context`.
 - **`ffffff:glas` in `tex.js`** heißt nur „durchsichtig ohne Textur“: In Las Vegas waren es Randlinien und Lampenschein, kein Fund.
 
+### Brücke Abu Dhabi m 2757 (26.12.)
+- **Glatte graue Brückenunterseite** (gefunden mit `glatt.js`): `unterLicht(bauStruktur(…, 0), .3)` gibt Betonplatten. **Palme wuchs durch die Brücke:** `excl` galt nur für die Widerlager; die ganze Brückenlinie sperren. Palmen stehen je Bau anders, deshalb rechnerisch prüfen (Instanzen im Abstand zur Brückenlinie), nicht nur am Bild.
+
 ### Kontaktschatten an Banden (26.12.)
 - **„Sieht zu pixelig aus“ (Nutzer):** Ein schmaler Verlauf in der Schattenkarte (19 cm je Bildpunkt) zeigt linear gelesen Streifen und Stufen. Mehr Messstrahlen halfen nicht. Lösung: Verlaufsband genau auf der Bandenlinie in die Kachel multiplizieren (`kScene`) und bis 45 m kubisch lesen (`BAKE_NAH`). Jedes Schattenbild vor dem Weitermachen vergrößert und schräg ansehen.
 - **„Due Mauer sticht jetzt zu sehr raus“ (Nutzer):** Ist der Boden am Fuß fast schwarz, die Mauer aber hell, wirkt sie davorgesetzt. Rund ein Drittel der Stärke (.35) reicht; Stärken in einem Lauf über `window.__kontakt` und `bakeShadows()` vergleichen, bevor ein Bild hinausgeht.
