@@ -583,6 +583,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 ### Freie Flächen (26.12.)
 - **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.
 
+- **Dunkle Mulden in der Wiese der Nordschleife (26.12.):** `hangSpalten()` brach dort wegen einer Größengrenze still ab, alle Löcher zwischen den Wiesenstreifen blieben offen. Läuft jetzt fensterweise (300 Streckenpunkte). Gemeinsame Bausteine mit Größengrenze je Strecke über ihren Zähler prüfen (`__hangSpalt`). Bei Fenstern jede Zelle nur einmal füllen und die Kachelgröße des Nachbarstreifens nehmen, sonst bleibt ein andersfarbiger Fleck.
+- **Böschung des Nachbarteils schiebt sich vor die Mauer (Suzuka m 1755 bis 1862):** `hangVorBande([[von, bis, Seite]])` teilt die Wiese dort fein und legt sie vor der Mauer unter die Straße, Zähler `__hangVorBande`. Eigene Asphaltflächen bleiben bis zur Mauer auf Straßenhöhe, nicht auf `placeY`.
 - **`bandenboden.js` maß feste Banden ohne Straßenhöhe (26.12.):** `bankY` enthält `ELEV` nicht; alle Werte hängen dann am Höhenprofil (Barcelona, Monaco, Baku) und verdecken echte Funde. Behoben. Hängen Meldungen am Höhenprofil statt an Orten, zuerst das Messskript prüfen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)

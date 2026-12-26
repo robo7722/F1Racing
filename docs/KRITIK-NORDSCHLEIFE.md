@@ -69,3 +69,4 @@ Offen (kleine Reste):
 - [ ] Leistung mit Autos, 25.12.: im Mittel 323 Aufrufe, 845.000 Dreiecke (Verfolgerkamera); Bildrate nur am Handy prüfbar
 - [ ] Reste: „BROT FEHLT“ steht bei m 7800 doppelt, Mittelgebirge am Horizont blass, Mauerwerk der Nürburg schlicht, Höfe und Gärten an der Strecke fehlen teilweise, 105 von 126.871 Bäumen schweben rund 0,5 m
 - [ ] Ohne passendes Vergleichsfoto: T13, Flugplatz, Adenauer Forst, Wippermann, Kleines Karussell, Döttinger Höhe, Antoniusbuche
+- [x] (26.12.) Dunkle Mulden in der Wiese am Karussell (m 12.000) und bei m 190 bis 202: Löcher zwischen Wiesenstreifen geschlossen, von oben und aus Fahrersicht angesehen

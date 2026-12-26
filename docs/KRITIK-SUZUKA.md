@@ -72,3 +72,4 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [ ] Reste: kleiner Wiesenkeil zwischen den rechten Blöcken der Schikane, Punktraster am stehenden nahen Auto, Hallen m 1880/2300 ohne Foto, Kieskante m 2300 rechts, Zeichenaufrufe 15 bis 23 % höher als vor dem Umbau, Probefahrt.
 
 - [x] (26.12., Selbstfund, Draufsicht und Fahrerblick geprüft) Schikane m 5267 bis 5345 links: fehlender Keil im Asphaltauslauf, Ursache `muldeNetze()`, behoben.
+- [x] (26.12.) m 1755 bis 1862 rechts: Asphaltweg stieg vor der Mauer an, Böschung des Nachbarteils verdeckte die Mauer; behoben und am Bild geprüft
