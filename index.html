@@ -8772,7 +8772,7 @@ function nearestDist(x, z) { const [m, mi] = spiNear(x, z); return [Math.sqrt(m)
 
 // Bodenstreifen dürfen auf der Kurveninnenseite nie über den Krümmungsmittelpunkt hinausreichen (dort faltet sich die Fläche zu Zacken):
 // seitlichen Abstand auf 75 % des engsten Radius in der Nähe begrenzen. Dahinter liegt der normale Geländeboden.
-function foldLim(i, v) { let k = 0; for (let d = -3; d <= 3; d++) { const q = KS[(i + d + N) % N]; if (q * v > 0 && Math.abs(q) > Math.abs(k)) k = q; } if (!k) return v; const lim = 0.75 / Math.abs(k); return Math.abs(v) > lim ? Math.sign(v) * (TRK === TRACKS.mad || TRK === TRACKS.cota ? Math.min(Math.abs(v), Math.max(lim, HW[i] + 1.6)) : Math.max(lim, HW[i] + 1.6)) : v; }
+function foldLim(i, v) { let k = 0; for (let d = -3; d <= 3; d++) { const q = KS[(i + d + N) % N]; if (q * v > 0 && Math.abs(q) > Math.abs(k)) k = q; } if (!k) return v; const lim = 0.75 / Math.abs(k); return Math.abs(v) > lim ? Math.sign(v) * (TRK === TRACKS.mad || TRK === TRACKS.cota || TRK === TRACKS.bhr ? Math.min(Math.abs(v), Math.max(lim, HW[i] + 1.6)) : Math.max(lim, HW[i] + 1.6)) : v; }
 // Fläche eines asphaltierten Notausgangs: Dreiecksband zwischen Fahrbahnrand (Außenkante der Kerbs) und der geraden Absperrung.
 // Die Punkte auf der Sehne laufen gleichmäßig von Anfang bis Ende (nicht entlang der Streckennormalen) -> nichts faltet sich; Textur liegt nach Weltkoordinaten.
 function pocketFill(P, mat) {

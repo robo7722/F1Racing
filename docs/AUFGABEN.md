@@ -5,7 +5,7 @@
 **Vorrang (Nutzer 26.12.2026):** „Wir sind bei 90% Verbrauch, aber das mit meiner Absicht. Alles gut. In den letzten 10% will ich noch die letzte Strecke fertig kriegen und an der Performance arbeiten“. Der Halt bei 50 % gilt dafür nicht. Ergänzt am selben Tag: Stadion, Bahrain, bewegte Umgebung und kleine Reste „gehört auch noch dazu“. Reihenfolge P1 bis P6. Nach jedem Teilschritt sichern, damit am Limit nichts verloren geht.
 - [ ] P1 Madrid übernehmen, Kritiker, A-Funde beheben
 - [ ] P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
-- [ ] P3 Bahrain m 478 bis 500: Fahrbahn bis 1,6 m zu breit (`foldLim`); danach mex, jed, qat, bra, yas, mia, mel messen
+- [~] P3 Bahrain m 478 bis 500 behoben und am Bild geprüft 26.12. (`foldLim`); noch mex, jed, qat, bra, yas, mia, mel messen
 - [ ] P4 Baseball-Stadion Mexiko: Kritiker, A-Funde beheben, Bild an den Nutzer
 - [ ] P5 Bewegte Umgebung: Flame Towers Baku, Fontänen und Scheinwerfer der Nachtstrecken
 - [ ] P6 kleine Reste je Strecke, die auffälligsten zuerst
