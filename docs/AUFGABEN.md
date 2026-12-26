@@ -9,6 +9,7 @@
 - [x] (26.12.) P4 Baseball-Stadion Mexiko: Kritiker, A-Funde behoben, Bild an den Nutzer
 - [x] P5 Bewegte Umgebung: nach Notizen entschieden 26.12.: Flame Towers entfallen (Rennen am Tag, die LED-Flammen leuchten nur im Dunkeln), Jeddah Fontäne und Rad beim Fahren verdeckt, Abu Dhabi laut Fotos nichts dergleichen, Bahrain Fahne weht; Katar: acht Fahnen an der Nordtribüne wehen (Code geprüft, `fahnenNetz`)
 - [ ] P6 kleine Reste je Strecke, die auffälligsten zuerst
+- [ ] P7 (Nutzer 26.12.2026: „Wird auch nichts mehr selber gezeichnet und wird nur noch über Texturen gelöst?“) `tex.js` auf allen Strecken ohne Messung nachholen (mia, cota, mex, mad, bhr, jed, qat, vegas, yas, sgp, baku, nos, bcn, spa, zan, monza) und Shanghai Z3946 klären; was nicht in `AUSNAHMEN-TEXTUREN.md` steht, durch eigene Textur ersetzen
 
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 
