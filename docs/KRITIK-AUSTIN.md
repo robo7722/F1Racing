@@ -33,6 +33,8 @@ Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15
 | `weiss` | Fahrbahn Rot gegen Grün −1,2, Blau gegen Grün 0,0 |
 | `klippall` (alle Netze sichtbar, 26.12.) | 19 Meldungen, 131 Objekte und 4957 Punkte: 13 bündige Lkw-Unterseiten im Fahrerlager (behoben), 2 am Startportal, 1 bei m 370, 3 „Sockel zu hoch“ an Tribünen; alle aus Fahrersicht angesehen, unauffällig |
 | `innen_bande`, Gras im Auslauf | 26.12.: Fläche rundum geschlossen (297.957 m²), innen nur Boden, Reifen und eine Bremstafel; 24.007 Strahlen, kein Gras auf Asphalt |
+| Rundgang am Endstand (26.12.) | 276 Blicke alle 40 m in beide Richtungen, alle angesehen: keine Keile, kein Graben. Zwei auffällige Stellen nah geprüft und in Ordnung: m 130 links ist die Querwand der geschlossenen Boxenausfahrt, m 2120 der Schatten des Werbebanners |
+| Banden und Boden (26.12.) | `bandenstufe` überall 0,00; `bandenboden` innen höchstens 0,26 m; `bueschel` 3 von 4965 über 12 cm |
 | `splitter` | 0 Meldungen |
 | `ecken` | 296 Meldungen, nicht einzeln angesehen: weiße Linien und Wiesenkanten, Höhensprünge zwischen nahen Streckenteilen, 10 Knicke der Absperrung |
 | `dreiecke` | 26.12.: 19 Keile, alle an fernen Bauten, aus Fahrersicht nicht zu erkennen |

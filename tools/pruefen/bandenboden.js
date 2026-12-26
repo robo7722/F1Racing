@@ -1,4 +1,5 @@
 /* Bande gegen gezeichneten Boden: je freiem Zug und je fester Bande größte Eintauchtiefe (+; außen erst ab 0,8 m) und größter Spalt (-) in Metern, 0,6 m vor und hinter der Bande.
+   Meldungen mit „strip+part“ oder „tile“ an weit außen liegenden Zügen waren in Bahrain, Katar, Jeddah, Miami und Abu Dhabi alle Fehlalarme (26.12., 48 Blicke): erst ansehen, dann ändern.
    Aufruf: bash tools/pruefen/dauer.sh js <strecke> tools/pruefen/bandenboden.js   Ausgabe: [Zug, eingetaucht, Ort m/quer, Seite, Netz; Spalt auf der Fahrbahnseite, Ort] */
 await 0;return window.__stkEval(`(()=>{const R=new THREE.Raycaster();R.camera=camera;const G=[];trackGroup.updateMatrixWorld(true);trackGroup.traverse(m=>{const u=m.userData;if(m.isMesh&&!m.isInstancedMesh&&!u.tuft&&!u.treeSpr&&!u.tree)G.push(m)});
 const boden=(x,y,z)=>{R.set(new THREE.Vector3(x,y+1.3,z),new THREE.Vector3(0,-1,0));R.far=7;const h=R.intersectObjects(G,false).filter(q=>q.face&&Math.abs(q.face.normal.y)>.6)[0];return h?[h.point.y-y,Object.keys(h.object.userData).join('+')]:null};
