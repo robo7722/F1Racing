@@ -35,10 +35,10 @@
 | erledigt | Las Vegas: Funde VK1 bis VK12 behoben, VK13 teilweise, Rundgang alle 40 m, `klippf`/`klippd` angesehen, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Katar: Funde QK1 bis QK12 behoben, Restprüfung | vorerst fertig 25.12. |
-| Hauptsitzung | Austin Schritte 1 bis 4 (Branch `grafik-w`) übernommen 25.12. | `KRITIK-AUSTIN.md`; Selbstprüfung (Rundgang, `klippf`, `ecken` neu) und Kritiker stehen aus |
+| Hauptsitzung | Austin: Selbstprüfung fertig, Kritiker 26.12. durchgefallen (7 A, 4 B, 1 C) | AK1 bis AK12 in `KRITIK-AUSTIN.md` werden behoben |
 | erledigt | Miami: Funde MI1 bis MI12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 26.12. |
-| Bot (Branch `grafik-x`) | Mexiko: Schritte 1 bis 4 fertig, Kritiker 26.12. durchgefallen (6 A, 5 B, 1 C) | behebt MK1 bis MK12 seit 26.12., danach übernehmen |
-| danach | Madrid Schritte 1 bis 4 (Branch `grafik-y`) | Auftrag liegt bereit |
+| erledigt | Mexiko: Funde MK1 bis MK12 behoben, übernommen 26.12. | vorerst fertig 26.12. |
+| Bot (Branch `grafik-y`) | Madrid Schritte 1 bis 4 | läuft seit 26.12. |
 | erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Miami Schritte 1 bis 4 (Branch `grafik-v`) | übernommen 25.12. |
@@ -138,7 +138,8 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Jeddah: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-JEDDAH.md`
 - [x] Katar: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-KATAR.md`
 - [x] Miami: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MIAMI.md`
-- [ ] Austin, Mexiko, Madrid (Botaufträge fertig geschrieben)
+- [x] Mexiko: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MEXIKO.md`; offen: Frage an den Nutzer zum Baseball-Stadion
+- [ ] Austin (Kritikerfunde), Madrid (Bot)
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
 Vor der nächsten Testversion in der Cloud prüfbar:

@@ -33,7 +33,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] (26.12.) Miami, Kritiker Runde 1 (25.12.): MI1 bis MI12, Einzelheiten in `KRITIK-MIAMI.md`
 - [x] (26.12.) Miami: Dachunterseiten schwarz, Betonmauern bläulich, Boxenschild MERCEDES teils verdeckt
 - [ ] Austin: Betonmauern im Schatten blaugrau, Boxenschild RACING BULLS angeschnitten
-- [ ] Mexiko: Lücken im Publikum des Foro Sol m 3700, braune Dachunterseite, grobe Tribünenrückseiten m 3764
+- [x] (26.12., Neubau) Mexiko: Lücken im Publikum des Foro Sol m 3700, braune Dachunterseite, grobe Tribünenrückseiten m 3764
 - [ ] Madrid: weiße Pyramide vor der Tribüne m 2660 rechts, Betonmauern bläulich, kahler Hintergrund
 
 ## Spa (Runde 7: 7 A; [~] = 23.12. umgebaut und selbst angesehen, Kritiker Runde 8 entscheidet)
@@ -359,3 +359,7 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 ## Jeddah und Katar, Kritiker Runde 1 (25.12.2026)
 - [x] (25.12.) Jeddah JK1 bis JK12 (5 A, 6 B, 1 C) behoben, JK7 mit Rest, vorerst fertig, Einzelheiten in `KRITIK-JEDDAH.md`
 - [x] (25.12.) Katar QK1 bis QK12 (5 A, 6 B, 1 C) erledigt (QK3 am Luftbild widerlegt), vorerst fertig, Einzelheiten in `KRITIK-KATAR.md`
+
+## Austin und Mexiko, Kritiker Runde 1 (26.12.2026)
+- [ ] Austin AK1 bis AK12 (7 A, 4 B, 1 C), Einzelheiten in `KRITIK-AUSTIN.md`
+- [x] Mexiko MK1 bis MK12 behoben und am Bild geprüft, vorerst fertig, Einzelheiten in `KRITIK-MEXIKO.md` (dort auch der alte Eintrag zum Foro Sol)

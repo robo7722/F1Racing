@@ -53,7 +53,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Katar | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
 | Miami | ✅ | ✅ | – | ✅ wz_mia | ✅ | ✅ | vorerst fertig 26.12. |
 | Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
-| Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔶 | ⬜ | Bot B |
+| Mexiko | ✅ | ✅ | – | ✅ wz_mex | ✅ | ✅ | vorerst fertig 26.12. |
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
 | Silverstone | ✅ | ✅ | ✅ | ✅ | ✅ | R1 behoben, vorerst fertig 24.12. | Nutzer im Spiel |
 | Shanghai | ✅ 24.12. | ✅ | – | ✅ wz_chn | ✅ Runde 1, alle Funde behoben | vorerst fertig 24.12. | Bot, Branch `grafik-d` |
@@ -69,7 +69,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 |---|---|
 | vorerst fertig (21 von 25) | Katar, Jeddah, Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain, Nordschleife |
 | umgebaut, noch nicht fertig | Austin (Umbau abgeschlossen, Prüfläufe laufen 26.12., Kritiker steht aus) |
-| noch nicht fertig umgebaut | Mexiko (Bot baut), Madrid |
+| noch nicht fertig umgebaut | Madrid (Bot baut); Austin (Kritikerfunde) |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)
 | Strecke | Wahrzeichen | Gebäude, Boxen | Tribünen, Zuschauer | Boden, Übergänge | Landschaft, Bäume | Banden, Zäune | Licht, Himmel |
