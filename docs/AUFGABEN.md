@@ -7,7 +7,7 @@
 - [ ] P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
 - [~] P3 Bahrain m 478 bis 500 behoben und am Bild geprüft 26.12. (`foldLim`); noch mex, jed, qat, bra, yas, mia, mel messen
 - [ ] P4 Baseball-Stadion Mexiko: Kritiker, A-Funde beheben, Bild an den Nutzer
-- [ ] P5 Bewegte Umgebung: Flame Towers Baku, Fontänen und Scheinwerfer der Nachtstrecken
+- [~] P5 Bewegte Umgebung: nach Notizen entschieden 26.12.: Flame Towers entfallen (Rennen am Tag, die LED-Flammen leuchten nur im Dunkeln), Jeddah Fontäne und Rad beim Fahren verdeckt, Abu Dhabi laut Fotos nichts dergleichen, Bahrain Fahne weht; offen: Katar
 - [ ] P6 kleine Reste je Strecke, die auffälligsten zuerst
 
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
