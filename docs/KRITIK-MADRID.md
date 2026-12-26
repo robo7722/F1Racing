@@ -1,16 +1,57 @@
-# Madrid (`mad`, Madring): Punktliste und Funde
+# Madrid (`mad`, Madring): Punktliste und Funde (Stand 26.12.2026)
 
-Grundlage: Rundgang vom 09.09.2026 und Rennfotos September 2026, Luftbild (Baustand Herbst 2025), Positionsdaten OpenF1, Höhenmodell IGN, OpenStreetMap.
+Grundlage: Rundgang vom 09.09.2026 und Rennfotos September 2026, Luftbild (Baustand Herbst 2025), Positionsdaten OpenF1, Höhenmodell IGN, OpenStreetMap. Kamerastandorte der Mappe: `tools/pruefen/mappen/mad.js`. Der Kritiker hat die Strecke noch nicht geprüft.
 
-## Punktliste
-- [x] MA1 Streckenlinie, Breiten und Höhen neu (vorher bis 0,4-fach gestauchte Höhen); Start/Ziel, Fahrtrichtung und Boxenseite (rechts) stimmen
-- [x] MA2 Banden rundum gemessen, drei Ausläufe als freie Züge (Kurve 1/2, Schikane, Kurve 13), Farben je Abschnitt, Marken erfunden
-- [~] MA3 Randsteine rot-gelb, Lack nach Rundgangsfotos
-- [ ] MA4 Boxengebäude, Glasturm, Haupttribüne
-- [ ] MA5 IFEMA-Hallen, Puerta Sur, Hallen 12/14, Kongresszentrum
-- [ ] MA6 Tribünen nach Tribünenplan, La Monumental mit Querneigung
-- [ ] MA7 zwei Unterführungen, Fußgängerbrücken in Abschnittsfarben
-- [ ] MA8 Flagge, rundes Gebäude, Bildwände, Zelte, Tankstelle
-- [ ] MA9 Hügel, Bäume, Wohnblöcke mit Kränen, Horizont mit Cuatro Torres
-- [ ] MA10 Licht, Himmel, Weißabgleich
-- [ ] MA11 Selbstprüfliste, Prüfläufe, Leistung
+## Gebaut und am vergrößerten Bild geprüft
+- [x] MA1 Streckenlinie, Breiten und Höhen neu (vorher auf 0,4 gestauchte Höhen); Start/Ziel, Fahrtrichtung und Boxenseite (rechts) stimmen
+- [x] MA2 Banden rundum gemessen, drei Ausläufe als freie Züge (Kurve 1/2, Schikane, Kurve 13), Farben je Abschnitt, Marken erfunden; Boxengasse geschlossen
+- [x] MA3 Randsteine rot-gelb, Lackflächen mit Schrift nach Rundgangsfotos
+- [x] MA4 Boxengebäude mit Gästedecks, Glasbauten, Startbogen, Haupttribüne mit Planendach
+- [x] MA5 IFEMA-Hallen und Halle 14 mit türkiser Glasfront und auskragendem Dach
+- [x] MA6 Tribünen dem Bogen der Bande folgend, La Monumental mit Querneigung; Dächer nur an den Blöcken, an denen das Foto sie zeigt
+- [x] MA7 zwei Unterführungen, Fußgängerbrücken in den Farben des Abschnitts
+- [x] MA8 Flagge, Rundbau, Bildwände, Zelte, Tankstellenschild, Palmen
+- [x] MA9 Hügel, Bäume, Wohnblöcke mit Kränen, Horizont (Cuatro Torres, Sierra)
+- [x] MA10 Licht, Himmel, Weißabgleich
+- [x] MA11 Selbstprüfung und Prüfläufe
+
+## Alte Funde
+- [x] Außentribünen zu niedrig · [x] Lücken zwischen den Außenblöcken · [x] Hallensockel · [x] weiße Pyramide vor der Tribüne m 2660 · [x] bläuliche Betonmauern · [x] kahler Hintergrund · [x] vier alte Klipp-Funde (alle durch Neubau ersetzt)
+
+## Sichtbarkeit beim Fahren (`sicht.js`, größter Sehwinkel)
+Haupttribüne 78 Grad, Außenring Monumental 78, Boxen 73, Halle 14 68, Innenring 66, Halle 1 48, Rundbau 38, Bauten hinter der Monumental 29.
+
+## Prüfläufe
+| Prüfung | Ergebnis |
+|---|---|
+| Rundgang alle 40 m, beide Richtungen (270 Blicke) | Stand 9c891fce, ohne offenen Fund; danach nur die geänderten Abschnitte (Kurve 11, Monumental bis m 2990) neu angesehen, kein zweiter voller Rundgang |
+| Banden dicht (waagerechte Strahlen vom Asphalt) | 15.501 Strahlen, 0 Lücken; Flutung endet überall an der Bande |
+| `boxendicht` | meldet m 196 bis 312: Fehlalarm am offenen Auslauf Kurve 1/2, mit Strahlen und Bild gegengeprüft |
+| Lochsuche von oben | 9.146 Strahlen, 0 leer; drei Punkte 1,3 bis 1,6 m tief hinter der Bande, nicht zu sehen |
+| `bandenstufe`, `bandenboden` | alle Übergänge 0,00 m; drei Einzelstellen (m 1344, 3098, 3112), am Bild unauffällig |
+| `gras_im_auslauf`, `bueschel`, `splitter` | 0 von 1.505, 0, 0 |
+| `dreiecke` | 0 Keile |
+| `ecken` | 86 Meldungen, am Stand davor (85) angesehen, glatt |
+| `tex` | nur Himmel, Glas und Kleinteile ohne Textur |
+| `weiss` | Fahrbahn Rot gegen Grün +2,4, Blau gegen Grün 0,0 |
+| `klippf`-Art, alle Netze sichtbar | 76 Meldungen, 892 Objekte, 5.953 Punkte |
+| `klippd`-Art, alle Netze sichtbar | 134 Meldungen, 892 Objekte, 17.629 Punkte |
+| Meldungen der Klipp-Prüfung | nicht jede einzeln angesehen, aber alle gehäuften Stellen (rund 30 Blicke aus Fahrersicht): kein Flimmern im Bild. Meist bündige Rückseiten an Hallentoren und in den Unterführungen |
+| Büsche | 4 von 763 berühren ein Bauwerk (m 680, 2600, 3680), aus Fahrersicht nicht zu sehen; die Lage wechselt je Bau |
+| Ladefehler | `FEHLER_SEITE []`, keine ausgelassenen Bauten |
+| Andere Strecken | Spielberg unverändert (245 Netze, 11.324.171 Punkte, gleiche Prüfsumme), gemessen vor dem Zusammenfassen der Tribünennetze, das nur im Madrid-Block steht; übrige Strecken nicht geladen |
+| Leistung mit 23 Autos, nach Neustart | 332 Zeichenaufrufe (vorher 266), 933.000 Dreiecke im Mittel (vorher 778.000), höchstens 1.441.000 (vorher 1.284.000) |
+| Leistung ohne Autos | 259 Zeichenaufrufe (vorher 184), 617.000 Dreiecke (vorher 446.000), höchstens 776.000 (vorher 630.000) |
+
+## Offen
+- [ ] Kritiker; Probefahrt des Nutzers (neue Linie, Höhen, Querneigung, Banden)
+- [ ] Leistung liegt über dem alten Stand (25 % mehr Zeichenaufrufe, 20 % mehr Dreiecke); Bildrate am Handy nicht geprüft
+- [ ] rechts m 2700 bis 2790 nur Wiese mit Büschen
+- [ ] Bildwände an der Schikane kleiner als auf dem Foto und ohne Gerüstrahmen
+- [ ] Bremstafeln weiß statt blau
+- [ ] Bande um m 1650: Wechsel von Hellblau auf Schwarz liegt anders als auf dem Foto
+- [ ] Wellendach der Plaza als Drahtgeflecht statt Schachbrettmuster
+- [ ] zweite Unterführung innen heller als auf dem Foto, Ziegelfeld neben der Einfahrt fehlt
+- [ ] Palmen dichter und gedrungener als auf dem Foto
+- [ ] Tribünen im Spiel voll besetzt, auf den Rundgangsfotos leer
+- [ ] Mappe ohne die Blicke 12, 17, 19 und 22: Standort des Fotos nicht genau getroffen (07 nur weggelassen, um bei 18 Paaren zu bleiben)
