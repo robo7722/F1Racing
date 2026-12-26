@@ -547,6 +547,13 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Angeschnittene Bandenschrift am Übergang:** Endet `…_OFFEN` mehr als 4 m vor dem Ende des freien Zugs, liegen zwei Tafeln übereinander. Beide Enden auf denselben Meter legen.
 - **„Behoben“ in der Liste, aber noch gemeldet (Lkw in Austin):** Behoben war die Unterseite, gemeldet wurde danach die Frontscheibe, deren Rückseite bündig auf dem Fahrerhaus lag. Nach jeder Behebung dieselbe Prüfung wiederholen und die Zahl vergleichen.
 - **Vor jedem neuen Bauteil nachsehen, was dort schon steht:** In Austin gab es die Terrasse an Kurve 1 danach doppelt.
+- **Zusatzbelag neben der Fahrbahn (Austin Kurve 12) zeigt eine Bogenkante:** Er muss denselben Werkstoff `roadM` tragen, weil das Belagfoto später nachgeladen wird; ein Klon bleibt alt. Reihenfolge beachten: Die Umstellung lief vor dem Bau der Fläche und tat still nichts. Danach mit einem Strahl den Werkstoff am Netz abfragen.
+- **Zelte am Hang versinken:** `wBau` nimmt die Straßenhöhe, nicht die Geländehöhe; Höhe mit `placeY` übergeben.
+- **Tribünenoberkante wellig:** Sie folgt der Straßenwelle. `userData.gerade = [s0, y0, s1, y1]` führt sie gerade.
+- **Farberkennung hält braune Wiese für Wald:** Baumraster vor dem Pflanzen über das Luftbild zeichnen.
+- **Weißer Stahlbau wirkt im Schatten grau:** `boxLicht(m, .2)`, dazu den Kern dahinter dunkler; .32 machte ihn flach.
+- **Volle Tribüne ohne Gliederung:** Treppengänge sind auf Fotos breit und hell (Austin 2,1 m), nicht 1,1 m und dunkel.
+- **Mappenkamera an den Fotostandort:** Vom falschen Standort war die Menge am Hang verdeckt; erst Standort am Foto bestimmen, dann bauen.
 
 ### Mexiko (26.12.)
 - **Streckenmeter verschieben sich durch die Glättung:** Die Linie im Spiel ist 4296,6 m lang statt 4305,1 m. Bauten nie nach Kartenmetern setzen, sondern in Weltkoordinaten oder mit einer Umrechnung (`sp(s)`).

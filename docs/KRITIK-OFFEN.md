@@ -361,5 +361,5 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 - [x] (25.12.) Katar QK1 bis QK12 (5 A, 6 B, 1 C) erledigt (QK3 am Luftbild widerlegt), vorerst fertig, Einzelheiten in `KRITIK-KATAR.md`
 
 ## Austin und Mexiko, Kritiker Runde 1 (26.12.2026)
-- [ ] Austin AK1 bis AK12 (7 A, 4 B, 1 C), Einzelheiten in `KRITIK-AUSTIN.md`
+- [x] (26.12. behoben, am Bild geprüft; Reste in der Datei) Austin AK1 bis AK12 (7 A, 4 B, 1 C), Einzelheiten in `KRITIK-AUSTIN.md`
 - [x] Mexiko MK1 bis MK12 behoben und am Bild geprüft, vorerst fertig, Einzelheiten in `KRITIK-MEXIKO.md` (dort auch der alte Eintrag zum Foro Sol)

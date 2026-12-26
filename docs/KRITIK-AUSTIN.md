@@ -61,15 +61,19 @@ Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15
 
 ## Kritiker Runde 1 (26.12.2026): durchgefallen, 7 A, 4 B, 1 C
 Bilder: Mappe `tools/pruefen/mappen/cota.js`, Pixel im Spielbild 1280 × 520.
-- [ ] AK1 (A) spiel_15 (40–380, 285–345): Rand des grauen Fahrerlagerplatzes läuft wellig und zackig
-- [ ] AK2 (A) spiel_15 (0–290, 260–290), spiel_14 (570–745, 228–238): Halle mit schwarzen schrägen Teilen und bunten Rechtecken; in echt schlicht graubeige, davor Lkw, Container, Zelte
-- [ ] AK3 (A) spiel_03 (400–585, 130–350): Haupttribüne, Stirnseite des Oberrangs offen, vorderes Dach als flache Platte neben den Rängen, dahinter nur Wiese
-- [ ] AK4 (A) spiel_03 (10–365, 365–520), (0–62, 384–425): Zeltdächer liegen auf der Wiese, Textur verzerrt
-- [ ] AK5 (A) spiel_01 (775–1280, 140–350): Tribünen am Starthügel, wellige Oberkante, Block schwebt über Betonband, rechter Block auf hoher weißer Wand
-- [ ] AK6 (A) spiel_12 (800–1280, 175–345): Dach der Bühne läuft flach über den Boden; in echt breit, freitragend auf hohen weißen Schrägstützen; Betonkeil rechts prüfen
-- [ ] AK7 (A) spiel_15 (735–785, 248–340), spiel_14 (1015–1070, 220–330): weiße Linie und rot-grünes Band mit kleinen Knicken
-- [ ] AK8 (B) spiel_02, 03, 13: Wiesen einheitlich dunkelbraun; in echt strohgelb mit hellen, dunklen und grünen Stellen
-- [ ] AK9 (B) spiel_08 (930–1280, 180–300): Hang mit gleichen Kugelbäumen; in echt offener trockener Hang mit Zuschauern
-- [ ] AK10 (B) spiel_14 (345–570, 235–297): Klubgebäude, Gäste im Boden versunken, viele Zeltspitzen statt eines großen Satteldachs mit Giebel
-- [ ] AK11 (B) spiel_13 (720–1280, 290–490): Weiß im Auslauf Kurve 12 zu grau, äußeres grünes Band fehlt, harte bogenförmige Asphaltkante
-- [ ] AK12 (C) spiel_04 (0–1280, 30–205): Gäste auf den Boxenbalkonen in einer gleichmäßigen Reihe
+- [x] AK1 (A) spiel_15 (40–380, 285–345): Rand des grauen Fahrerlagerplatzes läuft wellig und zackig
+- [x] AK2 (A) spiel_15 (0–290, 260–290), spiel_14 (570–745, 228–238): Halle mit schwarzen schrägen Teilen und bunten Rechtecken; in echt schlicht graubeige, davor Lkw, Container, Zelte
+- [x] AK3 (A) spiel_03 (400–585, 130–350): Haupttribüne, Stirnseite des Oberrangs offen, vorderes Dach als flache Platte neben den Rängen, dahinter nur Wiese
+- [x] AK4 (A) spiel_03 (10–365, 365–520), (0–62, 384–425): Zeltdächer liegen auf der Wiese, Textur verzerrt
+- [x] AK5 (A) spiel_01 (775–1280, 140–350): Tribünen am Starthügel, wellige Oberkante, Block schwebt über Betonband, rechter Block auf hoher weißer Wand
+- [x] AK6 (A) spiel_12 (800–1280, 175–345): Dach der Bühne läuft flach über den Boden; in echt breit, freitragend auf hohen weißen Schrägstützen; Betonkeil rechts prüfen
+- [x] AK7 (A) spiel_15 (735–785, 248–340), spiel_14 (1015–1070, 220–330): weiße Linie und rot-grünes Band mit kleinen Knicken
+- [x] AK8 (B) spiel_02, 03, 13: Wiesen einheitlich dunkelbraun; in echt strohgelb mit hellen, dunklen und grünen Stellen
+- [x] AK9 (B) spiel_08 (930–1280, 180–300): Hang mit gleichen Kugelbäumen; in echt offener trockener Hang mit Zuschauern
+- [x] AK10 (B) spiel_14 (345–570, 235–297): Klubgebäude, Gäste im Boden versunken, viele Zeltspitzen statt eines großen Satteldachs mit Giebel
+- [x] AK11 (B) spiel_13 (720–1280, 290–490): Weiß im Auslauf Kurve 12 zu grau, äußeres grünes Band fehlt, harte bogenförmige Asphaltkante
+- [x] AK12 (C) spiel_04 (0–1280, 30–205): Gäste auf den Boxenbalkonen in einer gleichmäßigen Reihe
+
+**Behebung (26.12., jeder Punkt am vergrößerten Bild neben dem Foto geprüft):** Fahrerlagerkante auf die gemessene Böschungsoberkante gelegt; Halle neu, davor Lkw und Container; Haupttribüne mit Kopfbau und Vordach; Zeltdorf auf Geländehöhe; Tribüne Kurve 1 mit gerader Oberkante; Turm mit weißen Treppen, Schleierdach auf hohen Schrägstützen; Wiese strohgelb mit Flecken; Hang an Kurve 11 offen mit Zuschauern; Klubhaus mit großem Satteldach; Weiß in Kurve 12 heller, Belagkante weg; Balkone mit Stabgeländern und Gästen in Gruppen; helle Treppengänge in den Tribünen.
+
+**Kleine Reste:** Menge am Hang Kurve 11 von der Tribüne Kurve 9 aus kleiner als auf dem Foto, dort fehlen die Zelte links; Marineblau in Kurve 12 etwas dunkler als im Luftbild; Randstein am grünen Band Kurve 19 in echt blasser; Brücke Kurve 3 in echt ein Käfigsteg; Bande links m 4190 bis 4210 rund 1 bis 2 m zu weit innen; Bildrate am Handy offen.
