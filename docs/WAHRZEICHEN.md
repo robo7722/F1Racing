@@ -175,3 +175,6 @@ Stand 23.12.2026: Boden aus der Karte (Stadt befestigt, Parks grün), Hügel aus
 - [~] Nürburg mit Burgberg, Wald und Ort – nach Laserscan, Karte und Fotos neu; zwei Kritikerrunden nicht bestanden, danach nachgebessert, dritte Runde offen
 - [~] Kaiser-Wilhelm-Turm (Hohe Acht) – nach Fotos neu, richtiger Standort; dritte Kritikerrunde offen
 - [~] Hotel Breidscheid – am echten Platz neu, kein Vergleichsfoto
+
+## mex
+- [~] Baseball-Stadion Alfredo Harp Helú – 26.12.2026 nach Fotos und Luftbild gebaut, am Bild geprüft; Kritiker steht aus

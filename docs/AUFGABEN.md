@@ -91,6 +91,7 @@ Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist do
 - [x] BB1 `bandenboden.js` misst jetzt mit Straßenhöhe; 14 Strecken neu gemessen, Verdachtsstellen angesehen
 - [x] BB2 behoben: Suzuka m 1755 bis 1862 (Mauer verdeckt), Nordschleife (Löcher in der Wiese, ganze Strecke); Neubau und Bilder geprüft, Spielberg-Summe unverändert
 - [x] BB3 angesehen, sauber oder beim Fahren nicht sichtbar: Interlagos m 454 und 3528, Austin m 5088, Monza m 4790, Silverstone m 874, 2932, 5721, Shanghai m 1520
+- [x] (26.12.) BB5 Bodenraster unter Asphalt (Fund Mexiko) in Jeddah, Katar, Miami gemessen (`rastertief.js`): innerhalb der Banden nirgends offen, nichts zu ändern; Austin Weißabgleich nach Umbau 0,0 / −0,7
 - [x] (26.12.) BB4 alle neun gemessen und angesehen: Jeddah behoben (Bande m 1254 bis 1410 links steckte bis 60 cm im Auslauf, Stufen an den Zugenden), Miami behoben (drei Stufen von 13 bis 22 cm m 3318, 3388, 3476); Shanghai, Bahrain, Katar, Singapur, Melbourne, Montréal, Las Vegas aus Fahrersicht sauber. Neues Werkzeug `tools/pruefen/zugende.js`
 
 ## Mexiko: Baseball-Stadion (Nutzer 26.12.2026: „ja“)
