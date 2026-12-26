@@ -36,7 +36,7 @@ Zelt 76° (Dach, ab 49 m), Boxen 59° (ab 24 m), Tribünen nah, Pavillon Kanada 
 Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüft, 8 mit den Meldungen oben. Aus `REGELN.md` offen: Nr. 3 (Flimmern in Bewegung), Nr. 5 (Pavillons ohne Foto), Nr. 12 (Licht ohne Vergleichsfoto), Nr. 17 (Leistung am Handy).
 
 ## Offen
-- [ ] Zeichenaufrufe auf den Geraden um rund die Hälfte gestiegen (m 3100: 652 statt 424); am Handy messen
+- [x] Zeichenaufrufe auf den Geraden (früher m 3100: 652): am 26.12. neu gemessen, höchstens 392 (m 3909), am Handy noch zu messen
 - [ ] Neue Streckenlinie einmal fahren (Ideallinie, Gegner, Boxenein- und -ausfahrt)
 - [ ] Alte Funde: Habitat 67 zu geschlossen, Hafenfront dünn bebaut, Vorbau des Casinos zu flach, Kugelgitter der Biosphère zu grob; nicht bearbeitet
 - [ ] Pavillons Kanada und Tunesien: Umrisse nach Karte, kein Abgleich mit einem Foto

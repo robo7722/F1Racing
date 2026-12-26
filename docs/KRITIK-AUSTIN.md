@@ -52,8 +52,8 @@ Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15
 - [ ] Brücke Kurve 3 (m 850): in echt ein Käfigsteg mit abgewinkelten Treppen, im Spiel eine Betonplatte mit Böschungen
 - [ ] Bemalung wechselt je Jahr: gebaut ist der Stand vom 05.11.2025, Sponsorenflächen auf dem Lack fehlen
 - [ ] Bande links m 4190 bis 4210 steht 1 bis 2 m weiter innen als im Luftbild
-- [ ] Unterstand der Streckenposten steht bei m 124 in der geschlossenen Boxenausfahrt
-- [ ] kleiner Wiesenfleck an der Boxeneinfahrt bei m 5090
+- [x] (26.12., am Bild geprüft) Unterstand der Streckenposten stand bei m 124 in der geschlossenen Boxenausfahrt
+- [x] (26.12. angesehen: liegt hinter der Bande, aus dem Auto nicht zu sehen) kleiner Wiesenfleck an der Boxeneinfahrt bei m 5090
 - [ ] Bandenversatz rechts bei m 105 (Tor in echt): die Tafelschrift wird dort angeschnitten
 - [ ] `foldLim`: Kanten werden in engen Kurven breiter als verlangt; kann andere Strecken treffen, dort nicht geändert
 - [ ] Dach der Bühne vereinfacht

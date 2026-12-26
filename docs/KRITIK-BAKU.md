@@ -36,7 +36,7 @@ Philharmonie 53 Grad (m 3562), Four Seasons 45 Grad (m 4082), Ismailiyya 34 Grad
 - [ ] Kritiker und Probefahrt des Nutzers (neue Linie, neues Höhenprofil, neue Wände)
 - [ ] Rund 22 Prozent mehr Dreiecke als vorher; Bildrate nur am Handy messbar
 - [ ] Philharmonie: Fensterrahmen im Spiel weiß, auf dem Foto dunkel
-- [ ] Lackfeld Kurve 3 (m 1400 rechts) wirkt blass violett
+- [x] (26.12. Blau satter mit mehr Grünanteil, Fahrerblick ohne Violett) Lackfeld Kurve 3 (m 1400 rechts) wirkt blass violett
 - [ ] Tribüne m 4640 steht dicht vor dem Puppentheater (in echt ebenso)
 - [ ] Zwei Häuser aus der Karte fehlen, weil sie in die Wandlinie ragen
 
