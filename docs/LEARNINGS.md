@@ -540,6 +540,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Leistung nach Prüfläufen immer erst nach einem Neustart messen:** nach `klippd` mit eingeschalteter Sichtbarkeit 463 statt 269 Aufrufe.
 - **`innen_bande.js` bricht mit „Invalid array length“ ab:** Die Flutung erreicht den Rand des Messfelds. Zuerst Draufsicht und Bandenpunkte ansehen: In Austin war es kein Loch, die Bande steht dort 68 m neben der Strecke. Das Werkzeug misst jetzt bis 140 m und meldet „OFFEN“ mit Ort.
 - **Spielberg-Summe nur in einer eigenen `rbr`-Instanz messen:** In der offenen Austin-Instanz mit `window.__K='rbr'` neu gebaut, ergaben sich 323 statt 245 Netze (Bodendaten der Strecke vermutlich nicht geladen). Richtig: `probe.py rbr --script` mit `window.__K="rbr"` vor `spa_esum.js`.
+- **Höhenstufe, wo eine feste Bande in einen freien Zug übergeht (bis 2,5 m):** Die feste Bande folgte der Straßenhöhe (`ELEV`), der freie Zug dem Boden (`placeY`). Jetzt trägt `BANDY`/`bandY` die feste Bande auf dem Boden an der Wandlinie und `freierZug` übernimmt am Ende deren Höhe (bisher nur Austin). Messen mit `tools/pruefen/bandenstufe.js`, auf jeder Strecke mit freien Zügen. Seitlicher Versatz zuerst am Luftbild prüfen: Austin m 4936 ist eine echte Marshal-Öffnung.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
