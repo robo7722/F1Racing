@@ -66,3 +66,13 @@ Boxengebäude 62 Grad, Haupttribüne 58, Tribüne m 2000 38, Tribüne Kurve 5 37
 | MK10 | B | Randsteine ohne Farbflächen dahinter (spiel_08 x 40-465 y 305-520; spiel_09; spiel_11): foto_08 breiter grüner Streifen mit orangem Feld, foto_03/11 grünes Band. | behoben: grüne Bänder und orange Felder hinter den Randsteinen |
 | MK11 | B | Gelbes Band quert als freies Brett den Durchbruch (spiel_06 x 340-822 y 120-162; spiel_05; spiel_14); foto_14: dunkles LED-Band je Seite, am Durchbruch unterbrochen. Publikum gleichmäßiges Rauschen, keine Trennung Ober-/Unterrang. | behoben: dunkles LED-Band je Seite, am Durchbruch unterbrochen; Umgang zwischen den Rängen, Blöcke verschieden voll |
 | MK12 | C | Schirme (spiel_04 x 470-765 y 257-340) zu dicht; foto_04: weit verteilt, Picknicktische, sitzende Gruppen, freier Kunstrasen. | behoben: Picknicktische weit verteilt auf freiem Kunstrasen, jeder zweite mit Schirm |
+
+## Baseball-Stadion, Kritiker Runde 1 (26.12.2026): durchgefallen, 2 A, 4 B, 2 C
+- [ ] BS1 A Dachfachwerk: lose Zickzacklinien, weiß aufblitzende Stücke, kein Obergurt erkennbar
+- [ ] BS2 A Sockel: glatte graubraune Wand statt Lamellen mit offenen Fugen, Pfosten und Schatten
+- [ ] BS3 B Freie Trägerenden an der Dachspitze, Randträger fehlt
+- [ ] BS4 B Dachunterseite weich gewellt statt straff mit geraden Nähten
+- [ ] BS5 B Rasen bis an den Bau statt rötlicher Pflasterfläche
+- [ ] BS6 B Baumkronen scheinen auf dem Dach zu stehen
+- [ ] BS7 C Strahlergruppen an der Dachkante
+- [ ] BS8 C schwarzer Riegel hinter den Zelten ohne Struktur
