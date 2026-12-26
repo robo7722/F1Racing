@@ -76,6 +76,6 @@ Haupttribüne 78 Grad, Außenring Monumental 78, Boxen 73, Halle 14 68, Innenrin
 - [x] DK8 B Bild 10: Tribünenwange sägezahnartig, graue Lücke, gelbes Motiv zu dünn → gerade Oberkante, breiter Blitz (26.12.)
 - [x] DK9 B Bild 15: Busch an der Innentribüne des Monumental → Bewuchs im Innenfeld gesperrt, Busch weg (26.12.)
 - [x] DK10 B Bild 06: Tribünenstirn geschlossen statt Gerüst, Kugelkronen am Hang → offenes Gerüst, Sträucher statt Kronen (26.12.)
-- [ ] DK11 C Bild 09: Palmenkronen wie Schirme, Mauer rechts
+- [x] DK11 C Bild 09: Palmenkronen wie Schirme → Krone rund, oben aufrechte Fächer, unten trockener Behang, am Bild geprüft (26.12.); Mauer rechts bleibt
 - [~] DK12 C Bild 14: Fahnen zu kurz, Bildschirm über der linken Tribüne fehlt → Fahnen länger (26.12.), Bildschirm offen
 - [x] Weißabgleich Fahrbahn R-G +0,0, B-G -1,4 (vorher +3,4 / -4,0); Rundgang alle 80 m in beide Richtungen (134 Blicke) angesehen (26.12.)
