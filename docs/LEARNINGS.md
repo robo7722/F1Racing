@@ -686,6 +686,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Banden fehlen in der Höhenkarte von oben,** sie sind hauchdünn; Verdeckung dort immer über `WL`/`WR`/`ZWALL` rechnen.
 - **Mindesthelligkeit unter Brücken (`bakeMin`)** gehört in den Backschritt (`aoMin`), beim Lesen hob sie jeden feinen Schatten wieder auf.
 
+### Kleine Funde (26.12.)
+- **Lack löst sich am Randsteinanfang von der weißen Linie (Baku m 200):** Die Innenkante sprang mit dem ersten Randsteinpunkt 1,5 m nach außen, der Randstein ist dort aber noch spitz. An beiden Enden läuft der Lack jetzt 14 m weit unter dem Randstein durch.
+- **Stadiondach Miami bleibt glatt:** in echt eine glatte Platte. Blechstruktur (Art 4) probiert, am Bild kein Unterschied, zurückgenommen. Fund „einfarbig“ zuerst mit dem Foto vergleichen.
+- **Abu Dhabi bei Regen:** Der Sonnenuntergang läuft nur trocken (`ABEND.start`), bei Regen bleibt das trübe Licht über das ganze Rennen gleich. Absicht, kein Fehler.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
