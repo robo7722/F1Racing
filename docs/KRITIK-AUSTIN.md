@@ -49,7 +49,7 @@ Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15
 - [ ] Kritiker und Probefahrt des Nutzers (neue Linie, Höhen, Banden)
 - [ ] Bildrate am Handy nicht geprüft; Austin kostet jetzt rund 25 Aufrufe und 105.000 Dreiecke mehr als vorher
 - [ ] Rennfotos von Kurve 20 zeigen eine überdachte Tribüne hinter dem Kiesbett und ein Festzelt; im Luftbild vom November 2025 stehen beide nicht mehr, dort ist Baustelle. Gebaut ist der Stand des Luftbilds
-- [ ] Brücke Kurve 3 (m 850): in echt ein Käfigsteg mit abgewinkelten Treppen, im Spiel eine Betonplatte mit Böschungen
+- [x] (26.12., nach dem Luftbild gebaut, an fünf Blicken geprüft) Brücke Kurve 3 (m 850): schräger Käfigsteg mit abgewinkelter Treppe links, rechts eben auf den Hang; vorher Betonplatte mit Böschungen
 - [ ] Bemalung wechselt je Jahr: gebaut ist der Stand vom 05.11.2025, Sponsorenflächen auf dem Lack fehlen
 - [ ] Bande links m 4190 bis 4210 steht 1 bis 2 m weiter innen als im Luftbild
 - [x] (26.12., am Bild geprüft) Unterstand der Streckenposten stand bei m 124 in der geschlossenen Boxenausfahrt
