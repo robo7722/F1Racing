@@ -37,3 +37,17 @@ Gemessen an neun Punkten je Strecke mit Autos, ohne Millisekunden (Cloud ohne Gr
 | Austin | m 2503 | 430 | 794 |
 
 Bausteine: `kachelGrob()` (Bodenraster), Häuserkästen in größeren Kacheln, Fernstufe ferner Häuser in `chunkInstances`. Bildrate am Handy steht noch aus.
+
+## 26.12.2026: neuer Stand gegen `main` (Frage des Nutzers: „sollte das Spiel jetzt nicht langsamer laufen als vor den Umbauten?“)
+Gleiche Messung für beide Stände (`vgl.js`): 22 Autos im Bild, zwölf Punkte je Strecke, volle Bildkette samt Schatten. Deshalb höhere Zahlen als in der Tabelle darüber; nur alt gegen neu vergleichen.
+
+| Strecke | alt, Aufrufe / Tsd. Dreiecke | neu | Unterschied |
+|---|---|---|---|
+| Spielberg | 291 / 1469 | 295 / 1412 | +1 % / −4 % |
+| Monaco | 297 / 1522 | 282 / 1416 | −5 % / −7 % |
+| Singapur | 300 / 1322 | 299 / 1378 | 0 % / +4 % |
+| Spa | 326 / 1397 | SPA |
+| Ungarn | 287 / 1303 | HUN |
+| Baku | 325 / 1668 | BAKU |
+
+Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texturen kosten zusätzlich Zeit, das misst nur ein echtes Gerät. Letzte Messung am Surface (23.12., Spielberg, vor den Leistungsarbeiten): neu 10,0 bis 10,4 ms gegen 7,7 bis 8,0 ms, im Cockpit 12,8 bis 13,7 gegen 8,4 bis 8,5 ms. Am S26 wurde nie gemessen.
