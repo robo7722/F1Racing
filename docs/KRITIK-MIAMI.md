@@ -67,5 +67,5 @@ Tribüne Kurve 12 73 Grad, Klub Kurve 3 68, Zeltreihe 66, Haupttribüne 60, Trib
 - [x] (26.12., gebaut und am Bild geprüft) MI8 (B) graue Wand hinter der Tribüne an Kurve 17
 - [x] (26.12., gebaut und am Bild geprüft) MI9 (B) Sichtschutzzaun Gegengerade wirkt wie Wellblech statt mattem Stoff mit weichen Falten
 - [x] (26.12., gebaut und am Bild geprüft) MI10 (B) Publikum auf den Boxenbalkonen nur eine lockere Reihe
-- [ ] MI11 (C) Start-Ziel-Linie: Karos grau, Randlinie unterbrochen, Fahrbahn davor vollflächig türkis statt grau
+- [x] (26.12.) MI11 (C) Start-Ziel-Linie: Karos grau, Randlinie unterbrochen, Fahrbahn davor vollflächig türkis statt grau
 - [x] (26.12., gebaut und am Bild geprüft) MI12 (C) Schrägstützen des Stadiondachs ohne Anschluss

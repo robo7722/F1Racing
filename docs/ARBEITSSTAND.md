@@ -15,7 +15,7 @@ Steht seit 23.12.2026 nur noch in `AUFGABEN.md` (Tafel, Punktliste der laufenden
 
 ## Stand 25.12.2026, 16:30 UTC
 - **21 von 25 vorerst fertig,** zuletzt Jeddah und Katar (25.12.).
-- **Miami:** umgebaut, Kritiker startet, sobald der Austin-Bot (`grafik-w`) fertig ist. Danach Mexiko, Madrid.
+- **Miami:** vorerst fertig 26.12. (22 von 25). **Austin:** Umbau abgeschlossen (`93da2cc`), Prüfläufe laufen am 26.12., danach Kritiker. **Mexiko:** Bot auf `grafik-x`. **Madrid:** offen, Auftrag geschrieben.
 - **Wartet auf den Nutzer:** Go für das neue Cockpit (CP2, CP3) und für eine Testversion auf `main`.
 
 ## Stand 24.12.2026, 05:15 UTC

@@ -36,11 +36,11 @@
 | erledigt | Bahrain: Funde HK1 bis HK12 behoben (HK3, HK12 mit kleinem Rest), Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Katar: Funde QK1 bis QK12 behoben, Restprüfung | vorerst fertig 25.12. |
 | Hauptsitzung | Austin Schritte 1 bis 4 (Branch `grafik-w`) übernommen 25.12. | `KRITIK-AUSTIN.md`; Selbstprüfung (Rundgang, `klippf`, `ecken` neu) und Kritiker stehen aus |
-| Hauptsitzung | Miami: Funde MI1 bis MI12 aus Runde 1 beheben | läuft 25.12. |
+| erledigt | Miami: Funde MI1 bis MI12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 26.12. |
 | Bot (Branch `grafik-x`) | Mexiko Schritte 1 bis 4 | läuft seit 25.12. |
 | erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
-| Hauptsitzung | Miami Schritte 1 bis 4 (Branch `grafik-v`) übernommen 25.12. | Selbstprüfung läuft, Kritiker steht aus |
+| erledigt | Miami Schritte 1 bis 4 (Branch `grafik-v`) | übernommen 25.12. |
 | erledigt | Singapur: Funde SK1 bis SK12 behoben, Reste SK1, SK4, SK7 | vorerst fertig 24.12. |
 | Hauptsitzung | K7 Dreiecke, WEISS und BEWEGT auf den fertigen Strecken | läuft |
 | erledigt | Shanghai: Funde aus Runde 1 behoben, `klippf` und `klippd` je 7 Meldungen angesehen | vorerst fertig 24.12. |
@@ -136,7 +136,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Bahrain: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-BAHRAIN.md`
 - [x] Jeddah: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-JEDDAH.md`
 - [x] Katar: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-KATAR.md`
-- [ ] Miami (umgebaut, Kritiker steht aus)
+- [x] Miami: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MIAMI.md`
 - [ ] Austin, Mexiko, Madrid (Botaufträge fertig geschrieben)
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)

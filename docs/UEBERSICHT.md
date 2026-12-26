@@ -51,7 +51,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Bahrain | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
 | Jeddah | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
 | Katar | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
-| Miami | ⬜ | ✅ | – | ✅ wz_mia | 🔶 | ⬜ | Bot B |
+| Miami | ✅ | ✅ | – | ✅ wz_mia | ✅ | ✅ | vorerst fertig 26.12. |
 | Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
 | Mexiko | 🔶 | ✅ | 🔶 | ✅ wz_mex | 🔶 | ⬜ | Bot B |
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
@@ -68,7 +68,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Stand | Strecken |
 |---|---|
 | vorerst fertig (21 von 25) | Katar, Jeddah, Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain, Nordschleife |
-| umgebaut, noch nicht fertig | Miami (Kritikerfunde bis auf MI11 behoben, Prüfläufe laufen 26.12.), Austin (Selbstprüfung läuft 26.12., Kritiker steht aus) |
+| umgebaut, noch nicht fertig | Austin (Umbau abgeschlossen, Prüfläufe laufen 26.12., Kritiker steht aus) |
 | noch nicht fertig umgebaut | Mexiko (Bot baut), Madrid |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)

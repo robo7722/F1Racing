@@ -30,8 +30,8 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] (25.12.) Katar: Fahrbahn sehr hell, Lampenfelder ohne sichtbare Masten, Banden fast schwarz, Boxendach zu hell
 - [x] (25.12.) Bahrain: Banden und Mauern der Schattenseite sehr dunkel, Tribünendach m 225 goldgelb hell, Leuchtkörper wirken flach
 - [x] (25.12.) Jeddah: Fahrbahn ungleich hell (m 257, 5404 hell, m 772, 4374 dunkel), Stirnwand m 1564, Wolken nachts zu hell, Türme goldgelb
-- [ ] Miami, Kritiker Runde 1 (25.12.): MI1 bis MI12, Einzelheiten in `KRITIK-MIAMI.md`
-- [ ] Miami: Dachunterseiten schwarz, Betonmauern bläulich, Boxenschild MERCEDES teils verdeckt
+- [x] (26.12.) Miami, Kritiker Runde 1 (25.12.): MI1 bis MI12, Einzelheiten in `KRITIK-MIAMI.md`
+- [x] (26.12.) Miami: Dachunterseiten schwarz, Betonmauern bläulich, Boxenschild MERCEDES teils verdeckt
 - [ ] Austin: Betonmauern im Schatten blaugrau, Boxenschild RACING BULLS angeschnitten
 - [ ] Mexiko: Lücken im Publikum des Foro Sol m 3700, braune Dachunterseite, grobe Tribünenrückseiten m 3764
 - [ ] Madrid: weiße Pyramide vor der Tribüne m 2660 rechts, Betonmauern bläulich, kahler Hintergrund

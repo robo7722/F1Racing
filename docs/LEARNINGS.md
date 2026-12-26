@@ -534,6 +534,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gefräste Asphaltfelder aus der Farberkennung werden Nieren:** als Rechtecke aus abgelesenen Ecken setzen und den alten Bereich mit dem Belag darunter füllen; Brückenschatten sind keine Felder.
 - **Hallen nach Streckenmetern gesetzt standen schräg und bis an den Auslauf** (Kurve 20): Eckpunkte in Weltkoordinaten vom Luftbild nehmen. Aufgefallen erst beim Vergleich der Draufsicht im Umkreis von 100 m, nicht im Rundgang.
 - **Teleblick zeigt Knicke der Fahrbahnkante,** die aus Fahrersicht unsichtbar sind; vor dem Ändern am abgerollten Luftbild prüfen, manche sind echt (Boxeneinfahrt m 4985).
+- **Fahrbahn unter Brücken blauschwarz:** Im eingebackenen Schatten bleibt nur blaues Himmelslicht. `bakeMin` größer 0 (Miami und Austin .85) hebt ihn an und nimmt dort das Blau heraus.
+- **Leere Stellen im Umfeld (zweite Tribüne Kurve 15, Fahrerlager, Zuschauer am Hang Kurve 11):** je Kurve Luftbild und Rennfoto im Umkreis von 100 m abgehen und jedes Bauwerk abhaken, vor der Selbstprüfung, nicht danach.
+- **Kies zieht sich zwischen zwei Absperrungen durch, Lackfelder enden ausgefranst:** kommt aus der Farberkennung. Umrisse aller Kiesbetten samt Banden über das Luftbild zeichnen (`tools/gelaende/kies_blatt.py`), falsche Stellen von Hand als Vieleck mit geraden Kanten setzen.
 - **Leistung nach Prüfläufen immer erst nach einem Neustart messen:** nach `klippd` mit eingeschalteter Sichtbarkeit 463 statt 269 Aufrufe.
 - **Spielberg-Summe nur in einer eigenen `rbr`-Instanz messen:** In der offenen Austin-Instanz mit `window.__K='rbr'` neu gebaut, ergaben sich 323 statt 245 Netze (Bodendaten der Strecke vermutlich nicht geladen). Richtig: `probe.py rbr --script` mit `window.__K="rbr"` vor `spa_esum.js`.
 
