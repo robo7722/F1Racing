@@ -81,3 +81,17 @@ Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texture
 - **Wodurch:** Zwischenspeicher für die Bodenhöhe (`TERRZ`), Vorprüfung bei Vielecken (`VIELECK`), Zellenlisten bei Suzuka, schnellere Lochsuche.
 - **Autobilder** (`liveries/`, 21 MB) wurden bei jedem Start einzeln am Server nachgefragt, jetzt liegen sie mit Prüfsumme im Dauerspeicher.
 - **App:** Einstellungen, Extras: alles einmal herunterladen (314 Dateien, 94 MB). Nicht dabei: Musik und Modelle der Klassiker. Am Handy nicht gemessen.
+
+## Wärme und kleine Ruckler am Handy (3.13, 26.12.2026)
+Anlass: Nutzer nach dem Test von 3.12 „Handy wird noch zu heiß und es gibt kleine Rückler“. Ohne Bildverlust geändert, gemessen in voller Fahrt (Spielberg, Spa) alt gegen neu:
+
+| Was | vorher | jetzt |
+|---|---|---|
+| Kantenglättung zusammenrechnen, Helm- und TV-Kamera, je Bild | 3 | 1 |
+| Tiefenbild mitkopieren (trocken, Grafik „Schön“), je Bild | 1 bis 3 | 0 (nur Regen und Ultra) |
+| Funken, Rauch, Staub hochladen, je Bild sobald ein Teilchen lebt | 112 KB | 4 bis 20 KB |
+| Bewuchs nah/fern umschalten (Spa) | alle Gruppen im selben Bild, Spitze 249 KB | über mehrere Bilder verteilt, Spitze 158 KB (noch samt altem Teilchenpuffer) |
+| Bildtakt am Handy | so schnell wie der Bildschirm (120 Hz) | 60 als Vorgabe, auch in Menü und Showroom; Schalter bleibt |
+
+Dazu: Nachschärfen und Farbsaum werden in unscharfen Bildteilen nicht mehr gerechnet, das Raster des Lenkrad-Displays wird nur einmal gezeichnet, alte Bildspeicher werden beim Umschalten der Grafik freigegeben.
+Offen: Temperatur und Ruckler sind nur am Handy messbar. Nächste mögliche Stufe, leicht sichtbar und nur mit Go: Auflösung am Handy von 1,1 auf 0,9 Megapixel (`basePR`).

@@ -696,6 +696,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`sw.js` fehlte bei der Veröffentlichung von 3.12:** Das eigene Commit-Skript nahm nur `docs`, `index.html` und `tools` auf. Vor jedem Push auf `main` muss `git status` leer sein, danach `sw.js` online auf die neue Version prüfen.
 - **Download-Test:** `node tools/menue/app_download.js <ordner>` immer mit leerem Profil; ein Rest vom vorigen Lauf zeigte „fehlen 2“ und bewies nichts. `liveries/` steht jetzt in der Prüfsummenliste, nach jeder Änderung dort `python3 tools/dateiliste.py`.
 
+### Wärme und Ruckler am Handy (3.13, 26.12.)
+- **Mehrere `render()` je Bild ins selbe geglättete Ziel** lösen es jedes Mal auf (Helm- und TV-Kamera dreimal). `resHold`/`resFree` halten bis zum letzten zurück; neue Zusatzansichten dort einreihen. Tiefe nur kopieren, wenn ein Effekt sie liest (`finSync`).
+- **`needsUpdate` lädt den ganzen Puffer hoch.** Immer nur den benutzten Teil (`nahHoch`), lebende Teilchen dicht packen. Messen: `bufferSubData` abfangen und Bytes je Bild samt Spitze zählen, bei voller Fahrt.
+- **Prüfbild steht, Messung überall 0:** `probe.py` setzt nach jeder Aufnahme `REBUILD = true`, das Spiel läuft dann nicht. Vor jeder Messung `REBUILD = false`, Start über `SG.on = false; SG.armed = true; lightsT = 99`, Autopilot braucht `profBot`. Immer `raceState` und `pl.v` mit ausgeben. Regen: `window.__wx('heavy', 1)`, nicht eine Zahl.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
