@@ -107,3 +107,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - „Farbabsimmung dir Spielberg auch anpassen“ → P18, damit ist die Farbabstimmung auch für Spielberg freigegeben
 - „Passt“ zum Vergleichsbild Spielberg → P18 abgenommen
 - „Sollte es an den Kanten zur Banden nicht einen Schatten geben? Wie nennt man dieses Schatten“, „Oder hast du das bereits?“, zur ersten Fassung „Sieht zu pixelig aus“ → P19 Kontaktschatten, neu und weich gebaut, Vergleichsbild geschickt, bis zum Go abgeschaltet
+- „Due Mauer sticht jetzt zu sehr raus“ (zweite Fassung Kontaktschatten, Barcelona) → P19, Schatten zu dunkel, schwächer einstellen

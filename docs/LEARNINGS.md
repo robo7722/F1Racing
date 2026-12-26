@@ -679,6 +679,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Kontaktschatten an Banden (26.12.)
 - **„Sieht zu pixelig aus“ (Nutzer):** Ein schmaler Verlauf in der Schattenkarte (19 cm je Bildpunkt) zeigt linear gelesen Streifen und Stufen. Mehr Messstrahlen halfen nicht. Lösung: Verlaufsband genau auf der Bandenlinie in die Kachel multiplizieren (`kScene`) und bis 45 m kubisch lesen (`BAKE_NAH`). Jedes Schattenbild vor dem Weitermachen vergrößert und schräg ansehen.
+- **„Due Mauer sticht jetzt zu sehr raus“ (Nutzer):** Ist der Boden am Fuß fast schwarz, die Mauer aber hell, wirkt sie davorgesetzt. Rund ein Drittel der Stärke (.35) reicht; Stärken in einem Lauf über `window.__kontakt` und `bakeShadows()` vergleichen, bevor ein Bild hinausgeht.
 - **Banden fehlen in der Höhenkarte von oben,** sie sind hauchdünn; Verdeckung dort immer über `WL`/`WR`/`ZWALL` rechnen.
 - **Mindesthelligkeit unter Brücken (`bakeMin`)** gehört in den Backschritt (`aoMin`), beim Lesen hob sie jeden feinen Schatten wieder auf.
 
