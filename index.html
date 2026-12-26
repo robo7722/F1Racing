@@ -3765,6 +3765,7 @@ function applyAtmo() {
   hemi.color.setHex(TH.hemi[0]); hemi.groundColor.setHex(TH.hemi[1]); hemi.intensity = TH.hemi[2];
   sun.color.setHex(TH.lightCol ?? TH.sunCol); sun.intensity = TH.sunI;
   _fd.set(...(TH.fluDir || [.25, 1, .3])).normalize(); flood.intensity = TH.flood; flood.color.setHex(TH.floodCol ?? 0xfff4e6);
+  sun.visible = !(TH.night && (WX.on && WX.th0 ? WX.th0 : TH).sunI <= .3 && TRK !== TRACKS.yas && !window.__mond);   /* reine Nachtstrecken: der Mond (höchstens 0,3 neben Flutlicht 7 bis 9) ist nicht zu sehen, kostet aber je Bildpunkt ein zweites Richtungslicht; Abu Dhabi braucht die Sonne im Rennverlauf */
   { const nass = WX.on && !TH.night; sun.shadow.autoUpdate = !nass; sun.shadow.bias = nass ? 9 : -0.0004; }   /* Regen am Tag: der Sonnenschatten ist nicht zu sehen (Sonne auf 7 bis 12 %), Karte weder zeichnen noch abfragen */
   sun.castShadow = TH.flood === 0; flood.castShadow = TH.flood > 0; flood.visible = TH.flood > 0;   /* Licht mit Stärke 0 nicht mitrechnen (sonst wertet jeder Pixel ein zweites Sonnenlicht aus) */
   renderer.toneMappingExposure = TH.exposure;
