@@ -4155,7 +4155,7 @@ const ABEND = {
     const { z } = ABEND.bei(q), B = WX.th0, r = Math.hypot(B.sunDir[0], B.sunDir[2]), c = Math.sqrt(1 - z.el * z.el) / r;
     return Object.assign(d || Object.assign({}, B), { sky: z.sky, sunDir: [B.sunDir[0] * c, z.el, B.sunDir[2] * c], sunCol: z.sunCol, lightCol: z.light, sunI: z.sunI, haze: z.haze, hazeCol: z.hazeCol, fog: z.fog, hemi: [B.hemi[0], B.hemi[1], z.hemi], flood: z.flood, floodCol: z.fl, abend: [B.abend[0] + (1 - B.abend[0]) * z.n, B.abend[1], z.son], flare: B.flare * z.son, rays: B.rays * z.son, nachtT: z.n }); },
   start() {
-    const soll = TRK === TRACKS.yas && S.mode === 'race' && !QL && (!WX.on || (window.__abendRegen ?? false));   /* Verlauf bei Regen: nach dem Go des Nutzers auf true */
+    const soll = TRK === TRACKS.yas && S.mode === 'race' && !QL && (!WX.on || (window.__abendRegen ?? true));   /* auch bei Regen, Go des Nutzers 26.12.2026 */
     if (!soll) { ABEND.aus(); return; }
     if (ABEND.bank && ABEND.art !== WX.cur) ABEND.frei();
     ABEND.nass = WX.on ? wxTheme(WX.th0, WX.cur) : null; ABEND.art = WX.cur;
@@ -20868,7 +20868,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 
 // App: alle Streckendaten auf einmal herunterladen (Wunsch 26.12.2026). Nur in der installierten App sichtbar, im Browser bleibt alles wie bisher.
 // Die Seite holt die Dateien, der Service Worker legt sie geprüft in den Dauerspeicher; bricht der Download ab, geht es beim nächsten Mal mit den fehlenden Dateien weiter.
-const APPL = { an: window.__appLaden ?? false,   /* nach dem Go des Nutzers: standalone */
+const APPL = { an: window.__appLaden ?? (standalone || /; wv\)/.test(navigator.userAgent)),   /* nur in der App (installiert oder APK mit WebView), Go des Nutzers 26.12.2026 */
   laeuft: false, alle: 0, fehlt: [],
   liste: () => new Promise(r => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller; if (!sw) return r(false); const c = new MessageChannel(), t = setTimeout(() => r(false), 8000); c.port1.onmessage = e => { clearTimeout(t); APPL.alle = e.data.alle; APPL.fehlt = e.data.fehlt; r(true); }; sw.postMessage({ t: 'liste' }, [c.port2]); }),
   zeig(text) { const da = APPL.alle - APPL.fehlt.length, q = APPL.alle ? Math.floor(100 * da / APPL.alle) : 0, fertig = APPL.alle > 0 && !APPL.fehlt.length; $('#alBalken i').style.width = q + '%'; $('#alStand').textContent = text || (fertig ? 'vollständig gespeichert' : q + ' % gespeichert'); $('#alKnopf').disabled = APPL.laeuft || fertig; $('#alKnopf').textContent = fertig ? 'Alles gespeichert' : APPL.laeuft ? 'Wird geladen …' : 'Jetzt herunterladen'; },

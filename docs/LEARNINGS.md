@@ -689,9 +689,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 ### Kleine Funde (26.12.)
 - **Lack löst sich am Randsteinanfang von der weißen Linie (Baku m 200):** Die Innenkante sprang mit dem ersten Randsteinpunkt 1,5 m nach außen, der Randstein ist dort aber noch spitz. An beiden Enden läuft der Lack jetzt 14 m weit unter dem Randstein durch.
 - **Stadiondach Miami bleibt glatt:** in echt eine glatte Platte. Blechstruktur (Art 4) probiert, am Bild kein Unterschied, zurückgenommen. Fund „einfarbig“ zuerst mit dem Foto vergleichen.
-- **Abu Dhabi bei Regen:** Den Sonnenuntergang hatte ich eigenmächtig auf trockenes Wetter beschränkt, der Nutzer hat nachgefragt. Einschränkungen gleich beim Übergeben nennen. Der Verlauf bei Regen ist gebaut (`ABEND.nass`), bis zum Go über `__abendRegen` aus.
+- **Abu Dhabi bei Regen:** Den Sonnenuntergang hatte ich eigenmächtig auf trockenes Wetter beschränkt, der Nutzer hat nachgefragt. Einschränkungen gleich beim Übergeben nennen. Der Verlauf bei Regen (`ABEND.nass`) ist seit dem Go vom 26.12. an.
 - **Regen im Flutlicht blieb schwach (Abu Dhabi):** Auf Strecken ohne `TH.night` war `WX.lamps` leer, dadurch fehlten Lichtkegel und Lichtkarte. Erst `WX.lamps.length` und `RAINC.n` abfragen, dann an Helligkeiten drehen.
 - **Strecke baut langsam:** mit `probe.py … --profil` nachsehen, welche Funktion rechnet. Fast immer war es eine Suche über alle Streckenpunkte oder Vielecke je Bodenpunkt: Ergebnis je Zelle merken oder Zellenliste vorschalten (`TERRZ`, `VIELECK`). Danach Summe aller Eckpunkte alt gegen neu mit festem Zufall vergleichen, sie muss genau gleich sein.
+- **Knopf „nicht da“ im Test:** `APPL.start()` läuft erst 3 s nach dem Laden; wer vorher misst, bekommt überall „nein“. Ein Nein zählt nur, wenn derselbe Test an anderer Stelle ein Ja liefert. `standalone` erkennt eine APK mit WebView nicht, dafür wird zusätzlich `; wv)` in der Browserkennung geprüft.
 - **Download-Test:** `node tools/menue/app_download.js <ordner>` immer mit leerem Profil; ein Rest vom vorigen Lauf zeigte „fehlen 2“ und bewies nichts. `liveries/` steht jetzt in der Prüfsummenliste, nach jeder Änderung dort `python3 tools/dateiliste.py`.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
