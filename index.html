@@ -5509,6 +5509,9 @@ const COCK_POL = (() => { const m = new THREE.MeshStandardMaterial({ color: 0x1e
   m.onBeforeCompile = sh => { sh.vertexShader = 'varying vec2 vPol;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vPol = uv;');
     sh.fragmentShader = 'varying vec2 vPol;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { float d = abs(vPol.x - 0.63), w = fwidth(vPol.x); diffuseColor.rgb *= 1.0 - 0.7 * (1.0 - smoothstep(0.0025, 0.0045 + w, d)); }'); };
   m.customProgramCacheKey = () => 'ckSchale'; return m; })();
+// F2: Kopfschutz und Innenraum etwas heller, damit Form und Carbon im Schatten erkennbar bleiben (26.12.2026)
+const COCK_POL2 = COCK_POL.clone(); COCK_POL2.onBeforeCompile = COCK_POL.onBeforeCompile; COCK_POL2.customProgramCacheKey = COCK_POL.customProgramCacheKey; COCK_POL2.color.setHex(0x424242); COCK_POL2.envMapIntensity = 1.3;
+const COCK_INN2 = COCK_INN.clone(); COCK_INN2.color.setHex(0x7e7d7b); COCK_INN2.envMapIntensity = 1.1; COCK_INN2.roughness = .55;
 function cockRand(grp, G, hC1) { const S = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   const E = z => { const u = clamp((z - (G.z1 - G.rc)) / G.rc, 0, 1), wo = Math.max(0.001, ckWo(G, z) * Math.pow(Math.max(0, 1 - u * u * u), 1 / 3)), yRim = G.yR + (hC1 - G.yR) * S(u), rise = lerp(0.065, hC1 - G.yR, S((z - 0.25) / (G.z1 - 0.25))) * (1 - S(u)), hw = ckTab(G.hw, z) + 0.006; return [wo + (wo > 0.03 ? 0.022 + 0.13 * Math.max(0.02, hw - wo - 0.022) : wo * 1.4), yRim + 0.004 + rise, wo]; };
   { const Q = [], n = 34; for (let i = 0; i <= n; i++) { const t = i / n, z = i < 18 ? lerp(-0.2, G.z1 - G.rc, i / 18) : G.z1 - G.rc * Math.cos((i - 18) / (n - 18) * Math.PI / 2), e = E(z); Q.push(new THREE.Vector3(e[0], e[1] - 0.005, z)); }
@@ -5518,7 +5521,7 @@ function cockRand(grp, G, hC1) { const S = t => { t = clamp(t, 0, 1); return t *
     for (let r = 0; r <= nz; r++) { const z = lerp(zA, zE, r / nz), e = E(z), f = S((zE - z) / 0.24), q = Math.sqrt(Math.max(0, 1 - Math.pow(clamp((z - (zE - 0.3)) / 0.3, 0, 1), 2.4))), xi = e[2] - 0.028, xo = e[0] + 0.03, yt = e[1] + 0.01 + 0.026 * f, yb = G.yR - 0.07, xc = (xi + xo) / 2, yc = yt - (yt - yb) / 2 * lerp(1, q, 0.75), a = (xo - xi) / 2 * (0.35 + 0.65 * q) * (q > 0 ? 1 : 0), h = (yt - yb) / 2 * q;
       for (let j = 0; j <= na; j++) { const w = (j / na - 0.25) * Math.PI * 2, c = Math.cos(w), s = Math.sin(w), sq = v => Math.sign(v) * Math.pow(Math.abs(v), 0.6); P.push(sd * (xc + a * sq(c)), yc + h * sq(s), z); U.push(j / na, z); } }
     for (let r = 0; r < nz; r++) for (let j = 0; j < na; j++) { const p = b + r * (na + 1) + j, p2 = p + 1, q1 = p + na + 1, q2 = q1 + 1; if (sd > 0) I.push(p, p2, q1, p2, q2, q1); else I.push(p, q1, p2, p2, q1, q2); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); grp.add(new THREE.Mesh(g, COCK_POL)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); grp.add(new THREE.Mesh(g, G === CK.f2 ? COCK_POL2 : COCK_POL)); }
 function cockNew(tp, k, bodyCol, base = tp.glossMat, bodyGeo = null, bodyMatte = null) {
   const G = CK[k], S = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, hC1 = ckTab(G.hC, G.z1), yBk = G.fl - 0.06;
   const zs = []; for (let i = 0; i < 26; i++) zs.push(lerp(G.zB, G.z1 - G.rc, i / 26)); for (let i = 0; i <= 14; i++) zs.push(G.z1 - G.rc * Math.cos(i / 14 * Math.PI / 2)); const nTub = zs.length;
@@ -5552,7 +5555,7 @@ function cockNew(tp, k, bodyCol, base = tp.glossMat, bodyGeo = null, bodyMatte =
       if (topOn && sh.fragmentShader.includes(bt)) { sh.fragmentShader = 'uniform sampler2D uTop; uniform float uTopOn; varying vec2 vTUV;\n' + sh.fragmentShader.replace('#include <color_fragment>', 'vec4 ckT = texture2D(uTop, vTUV);\n#include <color_fragment>').replace(bt, 'vCls < 2.5 && uTopOn > 0.5 && ckT.a > 0.5 ? pow(ckT.rgb, vec3(2.2)) : ');
         Object.assign(sh.uniforms, { uTop: { value: T.rt.texture }, uTopOn: T.on, uTopA: T.uA }); }   // Bild von oben (leer → Lack berechnen)
       else if (tk && sh.fragmentShader.includes(bt)) { sh.fragmentShader = sh.fragmentShader.replace(bt, '').replace('livery(vLP, vCls);', 'livery(vLP, vCls);' + (hasDecal(tk) ? ' if (vCls < 2.5) {' + decalGLSL(tk, true) + ' }' : '')); Object.assign(sh.uniforms, decalProj(tk)); } }; const ck = gm.customProgramCacheKey(); sm.customProgramCacheKey = () => ck + (topOn ? '|ckLPtop' : '|ckLP'); ent.shell = sm; }   // Lack wie die Karosserie, Farbe an der Lackierposition aLP berechnet
-  const grp = new THREE.Group(); grp.add(new THREE.Mesh(g, ent.shell)); { const pp = gc.attributes.position, cc = gc.attributes.color; for (let i = 0; i < pp.count; i++) { const t = S((pp.getY(i) - (G.yR - 0.16)) / 0.2), v = lerp(0.12, 1, t); cc.setXYZ(i, v, v, v); } }   /* Innenraum nach unten fast schwarz wie auf Helmkamerabildern */ grp.add(new THREE.Mesh(gc, COCK_INN)); cockRand(grp, G, hC1);
+  const grp = new THREE.Group(); grp.add(new THREE.Mesh(g, ent.shell)); { const pp = gc.attributes.position, cc = gc.attributes.color; for (let i = 0; i < pp.count; i++) { const t = S((pp.getY(i) - (G.yR - 0.16)) / 0.2), v = lerp(k === 'f2' ? 0.3 : 0.12, 1, t); cc.setXYZ(i, v, v, v); } }   /* Innenraum nach unten fast schwarz wie auf Helmkamerabildern */ grp.add(new THREE.Mesh(gc, k === 'f2' ? COCK_INN2 : COCK_INN)); cockRand(grp, G, hC1);
   { const w = 0.062, y0 = G.fl, y1 = hC1 - 0.003, zp = G.z1 - 0.002, pg = new THREE.BufferGeometry();   // Armaturenwand: ebene Carbonplatte in der Mitte der Vorderwand (dort laufen die Punktreihen beider Hälften zusammen – ohne Platte eine dunkle Naht)
     pg.setAttribute('position', new THREE.Float32BufferAttribute([-w, y0, zp, w, y0, zp, w, y1, zp, -w, y0, zp, w, y1, zp, -w, y1, zp], 3)); pg.setAttribute('uv', new THREE.Float32BufferAttribute([-w * 30, y0 * 30, w * 30, y0 * 30, w * 30, y1 * 30, -w * 30, y0 * 30, w * 30, y1 * 30, -w * 30, y1 * 30], 2)); pg.computeVertexNormals(); grp.add(new THREE.Mesh(pg, COCK_MAT)); }
   // Kopfstütze/Rückwand hinter dem Fahrer: geschlossene, oben runde Polsterwand über die ganze Breite – beim Umschauen nach hinten sieht man darauf statt hinter das Ende des Cockpit-Modells
@@ -6661,7 +6664,8 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             gH = at.r * 1.4 + at.g * 0.35 + at.b * 0.3 - clamp(seam, 0.0, 1.0) * 0.9;
             c *= 1.0 - 0.45 * clamp(seam, 0.0, 1.0); c *= 1.0 + 0.5 * at.g + 0.22 * at.r + 0.3 * at.b; gH += armF * 1.5; c *= 1.0 + 0.26 * armF; }
           else { gH = mix(wv, rib, clamp(knit, 0.0, 1.0)) * (uStyle > 0.5 ? 0.35 : 0.6) * mix(0.15, 1.0, wvFade) - clamp(seam, 0.0, 1.0) * 0.9;
-          c *= 1.0 - (uStyle > 0.5 ? 0.45 : 0.28) * clamp(seam, 0.0, 1.0); c *= 1.0 + (uStyle > 0.5 ? 0.08 : 0.2) * (wv - 0.5) + 0.32 * (mo - 0.5) + 0.12 * (tw - 0.5); gH += (mo - 0.5) * 0.5 + (tw - 0.5) * 0.45; }
+          c *= 1.0 - (uStyle > 0.5 ? 0.45 : 0.28) * clamp(seam, 0.0, 1.0); c *= 1.0 + (uStyle > 0.5 ? 0.08 : 0.2) * (wv - 0.5) + 0.32 * (mo - 0.5) + 0.12 * (tw - 0.5); gH += (mo - 0.5) * 0.5 + (tw - 0.5) * 0.45;
+            if (uStyle < 0.5 && (arm || leg)) { /* Kart: Stofffalten an Ärmeln und Beinen, wie beim F1-Anzug */ float kf = vn(vec3(p.x * 24.0, p.y * 95.0 + p.z * 38.0, p.z * 24.0)), kg = vn(vec3(p.x * 38.0 + 5.0, p.y * 52.0 - p.z * 62.0, p.z * 38.0)), kF = (smoothstep(0.35, 0.8, kf) - 0.4) * 0.65 + (kg - 0.5) * 0.5; gH += kF * 2.6 * (1.0 - knit); c *= 1.0 + 0.75 * kF * (1.0 - knit); } }
           if (uStyle > 0.5) diffuseColor.rgb = clamp(1.0 - (1.0 - diffuseColor.rgb) * (hiA ? 1.3 : 2.2), 0.0, 1.0);   // Falten/Schattierung der Vorlage kräftiger; Ärmel nur leicht: dort sind es bei 2 mm je Bildpunkt nur weiche Flecken (wirkten unscharf)
           gRough = mix(0.86, 0.8, clamp(knit, 0.0, 1.0));
         }
@@ -7117,7 +7121,7 @@ function suitDesign(d, T) {   // F2: aus der Lackierung (Hauptfarbe, Unterteil b
   const D = SUIT_F1[d.team]; if (D) return D;
   const L = (d.liv && LIVS[d.liv]) || T, sec = L.low ?? (L.acc !== L.body ? L.acc : 0x16181b);
   const lum = h => { const c = col(h); return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; }, glove = [L.body, L.acc, L.tip, sec].sort((a, b) => lum(b) - lum(a))[0];   // Handschuh: hellste Teamfarbe
-  return { base: L.body, sec, acc: L.tip !== L.body ? L.tip : L.acc, style: L.low != null ? 1 : 2, glove: lum(glove) > 0.12 ? glove : 0xe6e8ec };
+  return { base: L.body, sec, acc: L.tip !== L.body ? L.tip : L.acc, style: L.low != null ? 1 : 2, glove: 0xe6e8ec };   // F2: helle Handschuhe mit Rückenfeld in Teamfarbe (Gelb wurde im Cockpitschatten oliv)
 }
 // Wagen-Lenkrad (SW-Gruppe, siehe drawWheel): Mitte, Drehachse und Griffradius im Fahrzeug-Rahmen
 const _swQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.45, Math.PI, 0));
