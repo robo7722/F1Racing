@@ -8,7 +8,7 @@ Der Service Worker lädt eine Datei nur dann neu, wenn sich ihre Prüfsumme geä
 neue Liste käme bei Spielern mit gespeichertem Stand nie an.
 """
 import hashlib, os, re, subprocess, sys
-ORDNER = ('textures/', 'sounds/', 'fahrer/')
+ORDNER = ('textures/', 'sounds/', 'fahrer/', 'liveries/')
 ENDUNG = ('.jpg', '.png', '.webp', '.bin', '.glb', '.json', '.wav', '.mp3', '.webmanifest')
 EIGEN = ('max.mp3',)   # liegt im Musik-Speicher
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

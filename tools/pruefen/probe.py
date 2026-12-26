@@ -123,6 +123,7 @@ def main():
     ap.add_argument('--bleib', default='', help='Ordner: Strecke bleibt offen; jede dort abgelegte *.js läuft wie --script, Ergebnis in <name>.txt; Datei "ende" beendet')
     ap.add_argument('--frei', action='store_true', help='wie beim Spieler: Netzkopien nach dem Hochladen freigeben (Strahltests gehen dann nicht)')
     ap.add_argument('--halde', action='store_true', help='Speicher: welche Funktionen nach dem Bau noch Skriptspeicher festhalten (MB)')
+    ap.add_argument('--profil', action='store_true', help='Ladezeit: welche Funktionen beim Streckenbau und Vorwärmen wie viel Rechenzeit brauchen (Anteile)')
     ap.add_argument('--timeout', type=int, default=240)
     a = ap.parse_args()
     out = a.out or os.path.join(ROOT, 'qc-reports', 'probe', a.track)
@@ -191,6 +192,7 @@ def main():
         if a.track == 'nos':   # Bonusstrecke: erst freischalten, sonst lädt das Menü still Monza
             ev("(window.__S().nos = true, 1)")
         if a.halde: ws.call('HeapProfiler.enable'); ws.call('HeapProfiler.startSampling', {'samplingInterval': 65536})
+        if a.profil: ws.call('Profiler.enable'); ws.call('Profiler.setSamplingInterval', {'interval': 2000}); ws.call('Profiler.start')
         t1 = time.time()
         if a.race:
             name = ev(f"__build({json.dumps(a.track)})")   # Name der Strecke (TRACKS ist nicht global)
@@ -203,6 +205,23 @@ def main():
             ev("document.getElementById('menu').classList.add('hidden'); document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); 1")
         ev("new Promise(r => setTimeout(r, 2500))")   # Texturen / Fotoasphalt nachladen
         print(json.dumps({'build_s': round(time.time() - t1, 1), 'btms': ev("window.__btms || null"), 'L': ev("__dbg().L")}), flush=True)
+
+        if a.profil:
+            P = ws.call('Profiler.stop')['profile']; json.dump(P, open(os.path.join(out, 'profil.json'), 'w'))
+            N = {n['id']: n for n in P['nodes']}; eig = {}; lang = {}
+            for i, d in zip(P['samples'], P['timeDeltas']): eig[i] = eig.get(i, 0) + d
+            sys.setrecursionlimit(20000)
+            def nm(n): c = n['callFrame']; return f"{c['functionName'] or '?'}:{c['lineNumber'] + 1}"
+            selbst, zeilen = {}, {}
+            def ab(i, auf):   # Zeit samt aller aufgerufenen Funktionen, Rekursion nur einmal
+                n = N[i]; k = nm(n); z = eig.get(i, 0) / 1000; selbst[k] = selbst.get(k, 0) + z
+                g = z + sum(ab(j, auf | {k}) for j in n.get('children', []))
+                if k not in auf: lang[k] = lang.get(k, 0) + g
+                return g
+            ges = ab(P['nodes'][0]['id'], frozenset()); print('PROFIL gesamt ms', round(ges))
+            for T, D in (('SAMT AUFRUFEN', lang), ('SELBST', selbst)):
+                print(T); [print(f'{v:8.0f} {100 * v / ges:5.1f} %  {k}') for k, v in sorted(D.items(), key=lambda x: -x[1])[:60]]
+            sys.stdout.flush()
 
         if a.halde:
             ws.call('HeapProfiler.collectGarbage'); u = ws.call('Runtime.getHeapUsage')

@@ -75,3 +75,9 @@ Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texture
 
 - **Grafikspeicher der Texturen (26.12.2026, gerechnet aus Breite × Höhe × 5,33):** Madrid 520 auf 461 MB, weil eine einzige Lackzeichnung (Schrift LUMEA, m 2104) mit 2048 × 7281 Bildpunkten 79 MB belegte; jetzt 1024 × 3640, am Bild gleich. Montréal 343, Mexiko 464, Monaco 291 MB, dort keine einzelne Zeichnung über 27 MB. Richtwert für Bodenschriften: 20 bis 40 Bildpunkte je Meter.
 - Ebenso gemessen: Las Vegas 273, Bahrain 287, Jeddah 344, Katar 378 MB (größte Einzeldatei `wz_qat_teppich.jpg`, 45 MB, nicht geändert).
+
+## Ladezeit (26.12.2026)
+- **Bauzeit der Strecke, alt auf neu** (Millisekunden in der Cloud, nur als Verhältnis brauchbar): Spielberg 12.740 auf 8.924, Monaco 14.499 auf 6.148, Abu Dhabi 21.611 auf 8.645, Suzuka 31.627 auf 17.023, Shanghai 13.276 auf 8.746, Bahrain 17.912 auf 14.072, Barcelona 12.139 auf 7.610. Singapur, Melbourne, Monza, Las Vegas und Montréal etwa gleich. Eckpunkte aller Netze jeweils genau gleich.
+- **Wodurch:** Zwischenspeicher für die Bodenhöhe (`TERRZ`), Vorprüfung bei Vielecken (`VIELECK`), Zellenlisten bei Suzuka, schnellere Lochsuche.
+- **Autobilder** (`liveries/`, 21 MB) wurden bei jedem Start einzeln am Server nachgefragt, jetzt liegen sie mit Prüfsumme im Dauerspeicher.
+- **App:** Einstellungen, Extras: alles einmal herunterladen (314 Dateien, 94 MB). Nicht dabei: Musik und Modelle der Klassiker. Am Handy nicht gemessen.
