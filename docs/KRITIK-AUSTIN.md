@@ -31,17 +31,17 @@ Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15
 | Lochsuche | 31.339 Strahlen, 0 leer |
 | `innen_bande` | auf der befahrbaren Seite nichts Unzulässiges |
 | `weiss` | Fahrbahn Rot gegen Grün −1,2, Blau gegen Grün 0,0 |
-| `klippall` (alle Netze sichtbar, 26.12.) | 19 Meldungen, 131 Objekte und 4957 Punkte: 13 bündige Lkw-Unterseiten im Fahrerlager (behoben), 2 am Startportal, 1 bei m 370, 3 „Sockel zu hoch“ an Tribünen; alle aus Fahrersicht angesehen, unauffällig |
+| `klippd` und `klippall` (26.12., Endstand) | `klippd`: 3 Meldungen, alle „Sockel zu hoch“ an Tribünen, aus Fahrersicht unauffällig (vorher 20, davon 17 an den Frontscheiben der Lkw im Fahrerlager, behoben). `klippall` vor dieser Änderung 17, darin 2 am Startportal, angesehen und sauber; danach nicht wiederholt |
 | `innen_bande`, Gras im Auslauf | 26.12.: Fläche rundum geschlossen (297.957 m²), innen nur Boden, Reifen und eine Bremstafel; 24.007 Strahlen, kein Gras auf Asphalt |
 | Rundgang am Endstand (26.12.) | 276 Blicke alle 40 m in beide Richtungen, alle angesehen: keine Keile, kein Graben. Zwei auffällige Stellen nah geprüft und in Ordnung: m 130 links ist die Querwand der geschlossenen Boxenausfahrt, m 2120 der Schatten des Werbebanners |
 | Banden und Boden (26.12.) | `bandenstufe` überall 0,00; `bandenboden` innen höchstens 0,26 m; `bueschel` 3 von 4965 über 12 cm |
 | `splitter` | 0 Meldungen |
-| `ecken` | 296 Meldungen, nicht einzeln angesehen: weiße Linien und Wiesenkanten, Höhensprünge zwischen nahen Streckenteilen, 10 Knicke der Absperrung |
-| `dreiecke` | 26.12.: 19 Keile, alle an fernen Bauten, aus Fahrersicht nicht zu erkennen |
+| `ecken` | 314 Meldungen am Endstand, nicht einzeln angesehen: weiße Linien, Wiesenkanten, Höhensprünge zwischen nahen Streckenteilen, 10 Knicke der Absperrung; im Rundgang nichts Kantiges gesehen |
+| `dreiecke` | 17 Keile am Endstand, alle an einem fernen Bau bei m 4360 (45 m), aus Fahrersicht nicht zu erkennen |
 | `tex` | gezeichnet nur Schilder, einfarbig nur Kleinteile |
 | Ladefehler | `FEHLER_SEITE []`, keine ausgelassenen Bauten, Bemalung vollständig |
 | Andere Strecken | Spielberg: Eckpunktsumme unverändert (245 Netze, 11.324.171 Punkte); übrige Strecken nicht geladen |
-| Leistung mit 22 Autos | 244 auf 268 Zeichenaufrufe, 686.000 auf 790.000 Dreiecke im Mittel, höchstens 1.273.000 auf 1.470.000 (Autos schwanken je Messung) |
+| Leistung mit 22 Autos (Endstand) | 300 Zeichenaufrufe und 816.000 Dreiecke im Mittel, höchstens 1.049.000 (Verfolgerkamera); Cockpit 309 und 953.000, höchstens 1.155.000. Vor dem Umbau 244 und 686.000 |
 | Boxengasse, Weißabgleich | 26.12.: Ein- und Ausfahrt zu (30 m² Messrest); Fahrbahn neutral (0,0 / −0,7) |
 | Leistung ohne Autos | 174 auf 199 Zeichenaufrufe, 382.000 auf 485.000 Dreiecke, höchstens 611.000 auf 808.000 |
 

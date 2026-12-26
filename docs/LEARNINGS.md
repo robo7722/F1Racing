@@ -545,6 +545,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Gras vor der Bandentafel, schwarze Kante darunter:** Hangstreifen eines Streckenteils ragten auf dem Nachbarteil heraus. Sie werden jetzt innerhalb der Absperrung unter den feinen Boden gelegt (`__streifTief`). `userData.part` ist beim Bauen noch nicht gesetzt und taugte wieder nicht als Kennzeichen, der Zähler stand auf 0: nach jeder neuen Schleife den Zähler abfragen.
 - **Bande versinkt an der Boxenausfahrt:** Der freie Zug folgte dem Gelände, der Belag der Boxengasse der Straßenhöhe. Messen mit `tools/pruefen/bandenboden.js`; nur „innen eingetaucht“ zählt, „Spalt“ hinter der Bande ist meist Fehlalarm.
 - **Angeschnittene Bandenschrift am Übergang:** Endet `…_OFFEN` mehr als 4 m vor dem Ende des freien Zugs, liegen zwei Tafeln übereinander. Beide Enden auf denselben Meter legen.
+- **„Behoben“ in der Liste, aber noch gemeldet (Lkw in Austin):** Behoben war die Unterseite, gemeldet wurde danach die Frontscheibe, deren Rückseite bündig auf dem Fahrerhaus lag. Nach jeder Behebung dieselbe Prüfung wiederholen und die Zahl vergleichen.
 - **Vor jedem neuen Bauteil nachsehen, was dort schon steht:** In Austin gab es die Terrasse an Kurve 1 danach doppelt.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
