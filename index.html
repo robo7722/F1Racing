@@ -3268,13 +3268,13 @@ for (const l of [sun, flood]) {
 }
 // Nachbearbeitung: Bloom (Leuchten) + Bild-Shader (Farbgebung, Vignette, Tempo-Unschärfe)
 const FinishShader = {
-  uniforms: { tDiffuse: { value: null }, uSpeed: { value: 0 }, uVig: { value: 0.38 }, uSat: { value: 1.12 }, uCon: { value: 1.08 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uLift: { value: new THREE.Vector3(0, 0, 0) },
+  uniforms: { tDiffuse: { value: null }, uSpeed: { value: 0 }, uVig: { value: 0.38 }, uSat: { value: 1.12 }, uCon: { value: 1.08 }, uFoto: { value: new THREE.Vector4(0, 0, 0, 0) }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uLift: { value: new THREE.Vector3(0, 0, 0) },
     uSun: { value: new THREE.Vector2(0.5, 0.5) }, uSunOn: { value: 0 }, uAspect: { value: 1 }, uSunCol: { value: new THREE.Vector3(1, .9, .7) },
     tRays: { value: null }, uRays: { value: 0 }, uSh: { value: new THREE.Vector3(0.97, 0.99, 1.04) }, uHi: { value: new THREE.Vector3(1.03, 1.0, 0.96) }, tSunVis: { value: null }, uSharp: { value: 0 }, uTexel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) },
     tBloom: { value: null }, uBloom: { value: 0 }, uTime: { value: 0 }, uWarm: { value: 0 }, uFade: { value: new THREE.Vector3(0, 0, 0) }, uGrain: { value: 0.012 }, uBoost: { value: 0 }, uEra: { value: 0 }, uCock: { value: 0 }, uDrop: { value: new THREE.Vector4(0, 0, 0, 0) }, uDropA: { value: 1 } },   // uEra: Bildfilter der Klassiker (HIST_CAR.fx) · uDrop: Regentropfen auf dem Visier (x Menge, y Fahrtwind, z Laufzeit, w zurückgelegter Weg zur Seite)
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   // Ein einziger Vollbild-Durchgang: Bloom und Lichtstrahlen dazu, Tempo-Effekte, Farbgebung je Strecke, Vignette, Filmkorn
-  fragmentShader: `uniform sampler2D tDiffuse, tRays, tSunVis, tBloom; uniform float uCock, uSpeed, uVig, uSat, uCon, uSunOn, uAspect, uRays, uSharp, uBloom, uTime, uWarm, uGrain, uBoost, uEra; uniform vec3 uTint, uLift, uSunCol, uSh, uHi, uFade; uniform vec4 uDrop; uniform float uDropA; uniform vec2 uSun, uTexel; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse, tRays, tSunVis, tBloom; uniform float uCock, uSpeed, uVig, uSat, uCon, uSunOn, uAspect, uRays, uSharp, uBloom, uTime, uWarm, uGrain, uBoost, uEra; uniform vec4 uFoto; uniform vec3 uTint, uLift, uSunCol, uSh, uHi, uFade; uniform vec4 uDrop; uniform float uDropA; uniform vec2 uSun, uTexel; varying vec2 vUv;
     float ghost(vec2 p, float size){ vec2 d = vUv - p; d.x *= uAspect; return smoothstep(size, size * 0.55, length(d)); }
     float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     // Regentropfen auf dem Visier (Helmansicht, v2.95/2.97): je Rasterzelle höchstens ein Tropfen mit eigenem Lebenslauf (entsteht, vergeht). Der Fahrtwind treibt die
@@ -3376,6 +3376,15 @@ const FinishShader = {
       gl_FragColor = vec4(col, 1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
+      // Fotoabstimmung (P15): gemessen an 250 Rennfotos gegen Spielbilder (tools/pruefen/farbmessung.py). uFoto: x Himmel, y Grün, z Lichter, w Schwarzpunkt.
+      // Grau bleibt Grau (alle Masken sind dort 0), der Weißabgleich ändert sich nicht; kräftige Farben (Lack, Autos, Banden) sind ausgenommen.
+      if (uEra < 0.5 && uFoto.x + uFoto.y + uFoto.z + uFoto.w > 0.0) { vec3 q = clamp(gl_FragColor.rgb, 0.0, 1.0); float mx = max(q.r, max(q.g, q.b)), s = mx - min(q.r, min(q.g, q.b));
+        float mh = smoothstep(0.0, 0.05, q.b - q.g) * smoothstep(-0.02, 0.03, q.g - q.r) * smoothstep(0.5, 0.72, mx) * (1.0 - smoothstep(0.24, 0.4, s)) * uFoto.x;   // Himmel und Dunst: Türkis zu Blau
+        float mg = smoothstep(0.0, 0.06, q.g - q.b) * smoothstep(-0.02, 0.05, q.g - q.r) * (1.0 - smoothstep(0.34, 0.55, s)) * uFoto.y;   // Wiese und Laub: Blaugrün zu Naturgrün
+        mg *= smoothstep(-0.07, 0.0, q.r - q.b); float dg = max(q.g - q.r, 0.0), db = max(q.b - q.r, 0.0);
+        q += vec3(-1.0, -0.8, -0.12) * db * mh + vec3(0.36 * dg, 0.05 * max(q.g - q.b, 0.0), 0.0) * mg;
+        float y = max(dot(q, vec3(0.2126, 0.7152, 0.0722)), 0.001), k = clamp((y - uFoto.w) / (1.0 - uFoto.w), 0.0, 1.0); k -= uFoto.z * k * k * k * k * (1.0 - k) * 4.0;
+        gl_FragColor.rgb = clamp(q * (k / y), 0.0, 1.0); }
       if (uEra > 0.5) { vec3 c2 = gl_FragColor.rgb; float L = dot(c2, vec3(0.299, 0.587, 0.114));
         if (uEra < 1.5) {   // Film 1970: Sepia, flackernde Belichtung, grobes Korn, Kratzer, Staub, dunkle Ecken
           c2 = mix(c2, vec3(L) * vec3(1.08, 0.94, 0.74) + vec3(0.03, 0.02, 0.0), 0.82); c2 = (c2 - 0.5) * 1.08 + 0.5;
@@ -3566,9 +3575,12 @@ function buildComposer() {
   finishPass = new ShaderPass(FinishShader); composer.addPass(finishPass);
   applyLook();
 }
+/* Fotoabstimmung aller Strecken (P15). Klassiker behalten ihr Fernsehbild, Spielberg ist abgenommen und bleibt unverändert, bis der Nutzer es freigibt. */
+const FOTO = { an: 1, tag: [1, 1, .1, .03], nacht: [0, 1, 0, 0], set(v) { const ab = !FOTO.an || FOTO.ohne(); v.set(...(ab ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : FOTO.tag)); }, ohne: () => TRK === TRACKS.rbr };
 function applyLook() {
   if (!composer || !TH) return;
   const L = TH.look || {}; bloomPass.strength = L.bloom ?? .5; bloomPass.threshold = L.thr ?? .9; bloomPass.radius = L.rad ?? .45;
+  FOTO.set(finishPass.uniforms.uFoto.value);
   const u = finishPass.uniforms; u.uSat.value = (L.sat ?? 1.1) * TONE.sat; u.uCon.value = (L.con ?? 1.08) * TONE.con; u.uVig.value = L.vig ?? .38;
   u.uTint.value.set(...(L.tint || [1, 1, 1])); u.uLift.value.set(...(L.lift || [0, 0, 0])); u.uWarm.value = L.warm ?? 0; u.uFade.value.set(...(L.fade || [0, 0, 0])); u.uGrain.value = L.grain ?? 0.012; u.uBloom.value = 0; u.uSh.value.set(...(L.sh || [0.97, 0.99, 1.04])); u.uHi.value.set(...(L.hi || [1.03, 1.0, 0.96]));
 }
