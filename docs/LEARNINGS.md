@@ -580,6 +580,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Bodenraster lag bis 0,72 m unter Asphalt und Randstein,** obwohl `groundY` nur 0,55 m absenkt: `applyElevation` zieht das Raster zusätzlich unter die Straßenhöhe, und zwar bis zur Ersatzbreite von `WL`/`WR` (60 m), wo keine feste Bande steht. Gilt vermutlich für jede Strecke mit freien Zügen und eigenem Gelände (Jeddah, Katar, Miami). In Mexiko auf `HW + 3` begrenzt und die Absenkung auf 10 cm (unter gemessenem Asphalt 22 cm) gesetzt. Messen: Strahl von oben gegen `placeY`, danach prüfen, dass das Raster nirgends durch die Asphaltflächen sticht.
 - **Zahl der geprüften Objekte in `klippf`/`klippd` schwankt mit der Ausblendung:** einmal 120, einmal 1184 Objekte. Nur Läufe mit gleicher Zahl vergleichen.
 
+- **Großes Dach auf Stützen (Baseball-Stadion, 26.12.):** Stützenköpfe aus der Dachform selbst rechnen, nicht mit festem Abstand, sonst enden sie frei in der Luft oder stechen durch. Dunkle Sockel unter dem Dach heller ansetzen als auf dem Foto, sonst sind sie im Dachschatten ein schwarzer Block. Baumreihe an der Bande erst nach dem Bau setzen, sie bestimmt den halben Eindruck.
+
 ### Madrid (26.12.)
 - **Höhenmodell Spanien:** Der Kartendienst des IGN liefert als TIFF gerundete oder leere Werte; als ASCII-Raster abfragen.
 - **Erdarbeiten nach der Höhenmessung:** Das amtliche Modell zeigt das Gelände vor dem Bau. Unterschied zwischen gefahrener Höhe (OpenF1) und Modell je Streckenmeter zeichnen: zeigt Einschnitte, Dämme und Unterführungen sofort.

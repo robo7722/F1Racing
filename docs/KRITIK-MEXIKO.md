@@ -42,7 +42,7 @@ Boxengebäude 62 Grad, Haupttribüne 58, Tribüne m 2000 38, Tribüne Kurve 5 37
 ## Offen
 - [ ] Probefahrt des Nutzers (neue Linie, Höhen, Banden); die behobenen Funde hat der Kritiker nicht erneut geprüft
 - [ ] Bildrate am Handy nicht geprüft
-- [ ] Frage an den Nutzer: Das Baseball-Stadion Alfredo Harp Helú steht in echt rechts der Startgeraden. In v2.33 wurde es auf Wunsch entfernt, deshalb nicht gebaut
+- [~] Baseball-Stadion Alfredo Harp Helú wieder eingebaut (Nutzer 26.12.: „ja“): helles Membrandach aus neun Feldern je Flügel mit Fachwerk und V-Stützen, Sockelblöcke, Nebenbau mit Zeltdach, Außenfeldränge, Anzeigetafel; Lage am Luftbild, lichte Baumreihe davor. Kritiker steht aus
 - [ ] Die echte Ziellinie liegt rund 230 m von der Startlinie entfernt, im Spiel sind beide gleich
 - [ ] Bemalung im Stadion wechselt je Jahr; Sponsorenflächen durch erfundene Marken ersetzt
 - [ ] helle Tribüne westlich der Boxen nicht gebaut

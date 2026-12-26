@@ -91,11 +91,11 @@ Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist do
 - [x] BB1 `bandenboden.js` misst jetzt mit Straßenhöhe; 14 Strecken neu gemessen, Verdachtsstellen angesehen
 - [x] BB2 behoben: Suzuka m 1755 bis 1862 (Mauer verdeckt), Nordschleife (Löcher in der Wiese, ganze Strecke); Neubau und Bilder geprüft, Spielberg-Summe unverändert
 - [x] BB3 angesehen, sauber oder beim Fahren nicht sichtbar: Interlagos m 454 und 3528, Austin m 5088, Monza m 4790, Silverstone m 874, 2932, 5721, Shanghai m 1520
-- [ ] BB4 übrige neun Strecken messen (Shanghai, Singapur, Melbourne, Montréal, Las Vegas, Bahrain, Jeddah, Katar, Miami)
+- [~] BB4 alle neun gemessen (26.12.): Singapur, Melbourne, Montréal, Las Vegas ohne echten Fund; Verdachtsstellen in Shanghai, Bahrain, Jeddah, Katar, Miami noch ansehen
 
 ## Mexiko: Baseball-Stadion (Nutzer 26.12.2026: „ja“)
-- [ ] MB1 Lage und Umriss aus Luftbild und Karte, Fotos, `sicht.js`: was sieht man beim Fahren
-- [ ] MB2 bauen, neben Foto prüfen, `klippf`/`klippd`, Leistung vorher und nachher
+- [x] (26.12.) MB1 Lage und Umriss aus Luftbild und Karte, Fotos, `sicht.js`: was sieht man beim Fahren
+- [x] (26.12.) MB2 bauen, neben Foto prüfen, `klippf`/`klippd`, Leistung vorher und nachher
 - [ ] MB3 Kritiker (erst wenn Madrid nicht mehr beim Bot liegt)
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
