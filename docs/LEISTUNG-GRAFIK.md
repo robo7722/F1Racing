@@ -24,3 +24,16 @@ Offen für den gründlichen Lauf am Schluss: Cockpit rund 4–5 ms teurer als fr
 | Verfolger, Runde 75 % | 12,3 ms | 14,2 ms (+16 %) |
 
 Auf dem S26 nicht gemessen. Falls Regen dort ruckelt: zuerst die Kameratropfen und die Gischtdichte senken.
+
+## 26.12.2026: Zeichenaufrufe und Dreiecke gesenkt
+Gemessen an neun Punkten je Strecke mit Autos, ohne Millisekunden (Cloud ohne Grafikkarte). Ziel: unter 450 Aufrufe, unter 1,2 Mio. Dreiecke.
+
+| Strecke | schwerste Stelle | Aufrufe | Tsd. Dreiecke |
+|---|---|---|---|
+| Monaco vorher | m 2987 | 461 | 1406 |
+| Monaco nachher | m 2987 | 352 | 1097 |
+| Singapur | m 609 | 382 | 983 |
+| Montréal | m 3909 | 392 | 787 |
+| Austin | m 2503 | 430 | 794 |
+
+Bausteine: `kachelGrob()` (Bodenraster), Häuserkästen in größeren Kacheln, Fernstufe ferner Häuser in `chunkInstances`. Bildrate am Handy steht noch aus.
