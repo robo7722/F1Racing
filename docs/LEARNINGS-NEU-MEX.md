@@ -14,3 +14,14 @@
 - **„Gäste“ in der Tribünenfront waren Büsche:** `klippf` meldete sie, ich hatte sie nach dem Farbeindruck als Zuschauer abgetan. Bei jeder Meldung das Netz bestimmen (Zahl der Eckpunkte, Instanzfarbe) und dann aus der Nähe ansehen.
 - **Buschlage ist je Bau zufällig:** Ein sauberer Lauf beweist nichts. Alle Büsche rechnerisch gegen feste Bauten prüfen und Sperrbereiche in der `bu`-Schleife setzen.
 - **`klippf` „steckt in“ bei Büschen neben hohen Wänden:** Gemessen wird 1,6 m über der Buschmitte, daher Fehlalarme (Stadion m 3967 bis 3999). Am Bild entscheiden.
+
+## Kritikerfunde (26.12.2026)
+- **Graue „Hallendächer“ im Luftbild können leere Tribünen sein:** Die „Hallen“ innen an Kurve 1 bis 3 waren die offene Grada 5A mit hellen Bänken. Vor dem Bauen den Sitzplan des Veranstalters daneben legen.
+- **Mappenkamera zuerst am Foto bestimmen:** Drei Funde entstanden mit, weil der Blick unter dem Dachrand stand. Den Bildwinkel in `__view` wertet das Spiel nicht aus; näher heran statt zoomen.
+- **Randbänder hinter Randsteinen aus Streckenpunkten rechnen** (`band` in `mexLack`), nicht aus der Farberkennung: überall gleich breit, keine Ecken. Der Einlauf muss dieselbe Länge haben wie der des Randsteins (`KBR`, 10 m), sonst bleibt hinter seinem Ende eine graue Lücke.
+- **Große Lackfelder mit Schrift als eine Zeichnung je Feld in Weltmetern** (`feld` in `mexLack`): keine Lagen, die durcheinanderstechen, Kanten genau an Fahrbahn und Bande.
+- **Abriebflecken klein halten** (unter 25 cm): große helle Ellipsen auf Lack wirken wie Wasserflecken.
+- **Der „Rasen“ zwischen Absperrung und Stadionrängen ist Kunstrasen,** der nur zum Rennen liegt; im Luftbild ohne Rennen ist dort Asphalt.
+- **Durchblick auf ein Wahrzeichen:** Bäume und Büsche im Sichtkeil aus allen Quellen entfernen, erst danach beurteilen, ob das Bauwerk zu klein ist.
+- **Bodenraster lag bis 0,72 m unter Asphalt und Randstein,** obwohl `groundY` nur 0,55 m absenkt: `applyElevation` zieht das Raster zusätzlich unter die Straßenhöhe, und zwar bis zur Ersatzbreite von `WL`/`WR` (60 m), wo keine feste Bande steht. Gilt vermutlich für jede Strecke mit freien Zügen und eigenem Gelände (Jeddah, Katar, Miami). In Mexiko auf `HW + 3` begrenzt und die Absenkung auf 10 cm (unter gemessenem Asphalt 22 cm) gesetzt. Messen: Strahl von oben gegen `placeY`, danach prüfen, dass das Raster nirgends durch die Asphaltflächen sticht.
+- **Zahl der geprüften Objekte in `klippf`/`klippd` schwankt mit der Ausblendung:** einmal 120, einmal 1184 Objekte. Nur Läufe mit gleicher Zahl vergleichen.
