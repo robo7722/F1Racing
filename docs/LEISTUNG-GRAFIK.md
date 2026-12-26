@@ -46,8 +46,10 @@ Gleiche Messung für beide Stände (`vgl.js`): 22 Autos im Bild, zwölf Punkte j
 | Spielberg | 291 / 1469 | 295 / 1412 | +1 % / −4 % |
 | Monaco | 297 / 1522 | 282 / 1416 | −5 % / −7 % |
 | Singapur | 300 / 1322 | 299 / 1378 | 0 % / +4 % |
-| Spa | 326 / 1397 | SPA |
+| Spa | 326 / 1397 | 340 / 1572 | +4 % / +13 % |
 | Ungarn | 287 / 1303 | 348 / 1327 | +21 % / +2 % |
 | Baku | 325 / 1668 | 321 / 1858 | −1 % / +11 % |
+
+Nach dieser Messung kam die Bündelung der Bodensäume dazu (`saumBuendel`): Ungarn an der schwersten Stelle 438 auf 368 Aufrufe (−16 %), in der Tabelle noch nicht enthalten.
 
 Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texturen kosten zusätzlich Zeit, das misst nur ein echtes Gerät. Letzte Messung am Surface (23.12., Spielberg, vor den Leistungsarbeiten): neu 10,0 bis 10,4 ms gegen 7,7 bis 8,0 ms, im Cockpit 12,8 bis 13,7 gegen 8,4 bis 8,5 ms. Am S26 wurde nie gemessen.

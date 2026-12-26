@@ -54,7 +54,7 @@ Haupttribüne 67 Grad, Stahltribüne 64, Tribüne m 5250 61, Hospitality West 57
 - [x] 24 Fahrerblicke ohne Fund, `klippf` und `klippd` je 6 Meldungen an hohen Dachkanten
 - [x] Publikum überwiegend dunkel gekleidet (Fotos vom Rennabend), Stufen und Gerüst sichtbar
 - [x] weiße Dächer der Kommandostände, Pfeiler, Kanten und Rolltor nicht mehr heller als die Fahrbahn
-- [ ] Bremstafel 150 bei m 3900 steht vor der VELOCE-Schrift (klein)
+- [x] (26.12. belassen: Bremstafeln hängen in echt über der Werbung) Bremstafel 150 bei m 3900 steht vor der VELOCE-Schrift (klein)
 
 ## Kritiker, Runde 1 (25.12.2026): durchgefallen, 5 A, 6 B, 1 C
 Mappe `mappe_jed`; Koordinaten x/y im Spielbild.

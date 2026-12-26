@@ -76,4 +76,4 @@ Bilder: Mappe `mappen/bhr.js`; Koordinaten im Spielbild 1280 × 520.
 ### Prüfung nach den Korrekturen (25.12.)
 Vorerst fertig (Stand Spielberg). `klippf` 18, `klippd` 21 (vorher 24 und 26), die sechs davon an der Strecke aus Fahrersicht angesehen: kein Flimmern; `boxendicht` 0 Stellen; `splitter` 4 echte Querlinien; Weißabgleich −3,7 / +3,7, Helligkeit 127; 25 Fahrerblicke und die Mappe angesehen; Spielberg-Summe unverändert (245 / 11.324.171). Dreiecke im Mittel 719.000 auf 792.000 (Schalensitze), höchstens 1.193.000; Zeichenaufrufe 344 auf 308.
 - [ ] Rest: Wieseninsel hinter der Victory-Tribüne, aus dem Auto nicht zu sehen
-- [ ] Rest: Bremstafel 150 vor Kurve 1 steht vor der Aufschrift BAHRAIN
+- [x] (26.12. belassen: Bremstafeln hängen in echt über der Werbung) Rest: Bremstafel 150 vor Kurve 1 steht vor der Aufschrift BAHRAIN

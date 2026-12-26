@@ -627,6 +627,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Leistung, Bodenraster (26.12.):** Das gleichmäßige 17-m-Raster kostete auf jeder Strecke 130.000 bis 200.000 Dreiecke je Bild. `kachelGrob()` fasst ebene Zellen ab 40 m neben der Strecke zusammen (Spa 180.000 auf 92.630 im ganzen Netz, Zähler `__kachelGrob`). Vergleich im selben Aufbau: `window.__ohneGrob = 1`, neu bauen, Bilder, dann `kachelGrob(trackGroup)` und dieselben Bilder; nur so sind Bäume und Büsche gleich. Vor weiteren Leistungsarbeiten zuerst `lei.js` nach dem größten gemeinsamen Posten fragen.
 
 - **Leistung, ferne Häuser (26.12.):** Instanznetze mit Fernstufe lagen in vielen kleinen Kacheln. Was weiter als die letzte Umschaltgrenze + 60 m von der Strecke steht, kommt in `chunkInstances` jetzt sofort als Fernstufe in viermal so große Kacheln (Zähler `__fernKachel`, außer Spielberg). Monaco m 2987: 461 auf 352 Aufrufe, 1,41 auf 1,10 Mio. Dreiecke, kein sichtbarer Unterschied.
+- **Leistung, Bodensäume (26.12.):** Lack-, Kies- und Randsäume lagen als viele kleine durchsichtige Netze mit demselben Werkstoff da (Ungarn 12 Netze mit zusammen 900 Dreiecken). `saumBuendel()` legt sie am Ende von `chunkStrips` zusammen (Zähler `__saumBuendel`, außer Spielberg und Nordschleife): Ungarn 438 auf 368 Aufrufe, Bild gleich. Neue Bodenlagen immer mit gemeinsamem Werkstoff bauen, nicht je Stück einen Klon.
+- **Werkstoff aus `M` vor seiner ersten Zuweisung benutzt (Austin, Käfigsteg):** `M.bt2 ||= …` stand weiter unten, oben war er leer und alle Brücken fehlten still. Beim ersten Gebrauch selbst mit `||=` anlegen, danach `__cotaBauF` abfragen.
+- **Kein Foto von einem Bauwerk:** Ein vergrößerter Ausschnitt aus dem Luftbild samt Schattenwurf reicht für Grundriss, Neigung und Stützen (Käfigsteg Austin).
+- **Prüfskripte dürfen nie das ganze Sitzungsprotokoll laden** (Speicher voll), nur die nötige Zeile suchen.
 - **Messschleife zeigt überall dieselben Zahlen:** `__view` bewegt die Kamera erst mit dem nächsten gezeichneten Bild. Vor jeder Messung `await shot(...)`.
 
 ### Madrid, Kritikerfunde (26.12.)
