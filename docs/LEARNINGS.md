@@ -548,6 +548,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **„Behoben“ in der Liste, aber noch gemeldet (Lkw in Austin):** Behoben war die Unterseite, gemeldet wurde danach die Frontscheibe, deren Rückseite bündig auf dem Fahrerhaus lag. Nach jeder Behebung dieselbe Prüfung wiederholen und die Zahl vergleichen.
 - **Vor jedem neuen Bauteil nachsehen, was dort schon steht:** In Austin gab es die Terrasse an Kurve 1 danach doppelt.
 
+- **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

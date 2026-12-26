@@ -70,3 +70,5 @@ Die acht Punkte der Selbstprüfliste sind durchgegangen: 1 bis 7 am Bild geprüf
 - [x] Kreuzungsbrücke: Unterseite war rein schwarz, Grassaum hing darunter, dunkler Spalt am Widerlager, Fangzaun stieß in die Platte; alles behoben und am Bild geprüft.
 - [x] Kiesbett m 975 läuft spitz an wie im Luftbild; die gerade Kante bei m 2650 ist echt.
 - [ ] Reste: kleiner Wiesenkeil zwischen den rechten Blöcken der Schikane, Punktraster am stehenden nahen Auto, Hallen m 1880/2300 ohne Foto, Kieskante m 2300 rechts, Zeichenaufrufe 15 bis 23 % höher als vor dem Umbau, Probefahrt.
+
+- [x] (26.12., Selbstfund, Draufsicht und Fahrerblick geprüft) Schikane m 5267 bis 5345 links: fehlender Keil im Asphaltauslauf, Ursache `muldeNetze()`, behoben.
