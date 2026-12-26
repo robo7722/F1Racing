@@ -2,6 +2,10 @@
 
 **Grenzen:** Branch `grafik-modelle`; nichts auf `main` ohne ausdrückliches Go des Nutzers. Höchstens ein Bot. Halt bei 50 % Wochenverbrauch (zuletzt 24 %, 23.12.2026, vom Nutzer genannt; in der Cloud nicht ablesbar), ab 40 % keine neue Strecke. Neue Gestaltung erst als Bild. OneDrive/Vault darf immer benutzt werden (Nutzer 23.12.2026).
 
+**Vorrang (Nutzer 26.12.2026):** „Wir sind bei 90% Verbrauch, aber das mit meiner Absicht. Alles gut. In den letzten 10% will ich noch die letzte Strecke fertig kriegen und an der Performance arbeiten“. Der Halt bei 50 % gilt dafür nicht. Nur noch: 1. Madrid fertig, 2. Leistung. Alles andere (Kritiker Baseball-Stadion, Kleinigkeiten) ist zurückgestellt. Nach jedem Teilschritt sichern, damit am Limit nichts verloren geht.
+- [ ] P1 Madrid übernehmen, Kritiker, A-Funde beheben
+- [ ] P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
+
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 
 **Welche Datei wofür:** hier = was zu tun ist · `LEARNINGS.md` = Fehler und Lösungen · `KRITIK-OFFEN.md` = alle Funde je Strecke · `UEBERSICHT.md` = Status je Strecke · `OFFENE-PUNKTE.md` = Wünsche und Ideen · `CHAT-NOTIZEN.md` = Aussagen des Nutzers · `ARBEITSSTAND.md` = Technik und Verlauf.
