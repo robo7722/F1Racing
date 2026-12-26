@@ -8,6 +8,8 @@
 - [x] P3 Bahrain m 478 bis 500 behoben und am Bild geprüft 26.12. (`foldLim`); mex, yas, mia, jed, qat gemessen, kein Fund; bra und mel ebenso 0
 - [x] (26.12.) P4 Baseball-Stadion Mexiko: Kritiker, A-Funde behoben, Bild an den Nutzer
 - [x] P5 Bewegte Umgebung: nach Notizen entschieden 26.12.: Flame Towers entfallen (Rennen am Tag, die LED-Flammen leuchten nur im Dunkeln), Jeddah Fontäne und Rad beim Fahren verdeckt, Abu Dhabi laut Fotos nichts dergleichen, Bahrain Fahne weht; Katar: acht Fahnen an der Nordtribüne wehen (Code geprüft, `fahnenNetz`)
+- [x] (26.12., 22 Strecken, 47 Zonen, gerechnet geprüft mit `tools/pruefen/schikanen.js`: abgekürzt 5 s, Fahrbahn und außen herum 0 s; Spielberg, Katar, Shanghai und Nordschleife ohne Zone; Probefahrt am Handy offen) P10 (Nutzer 26.12.2026: „es gibt eine Regel bei Monza und Monaco welche 5sek Strafe gibt wenn man eine Schikane schneidet. Diese Regel sollte bei allen Schikanen gelten wenn man abkürzt“) Abkürzungsstrafe auf alle Schikanen aller Strecken
+- [ ] P11 (Nutzer 26.12.2026: „Also sollte das Spiel jetzt nicht langsamer laufen als vor den Umbauten?“) `main` gegen neuen Stand auf sechs Strecken messen (`vgl.js`), Ergebnis in `LEISTUNG-GRAFIK.md`
 - [ ] P6 kleine Reste je Strecke, die auffälligsten zuerst
 - [ ] P9 VORRANG (Nutzer 26.12.2026, markiertes Bild Philharmonie Baku: „Das sieht gezeichnet aus“): Philharmonie mit eigenen Fototexturen (Putz, Stein, Fenster, Dach), danach alle Wahrzeichen aller Strecken auf glatte einfarbige Flächen durchsehen
   - [x] (26.12. gebaut, Bild an den Nutzer) P9a (Nutzer 26.12.2026, markiertes Bild Baku m 3560 bis 3620) Philharmonie samt Gartenpavillon mit Fototexturen

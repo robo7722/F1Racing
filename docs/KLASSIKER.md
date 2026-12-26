@@ -565,3 +565,5 @@ zwischen Felgenhorn und Reifenflanke um das Rad.
    hatte den Reifen fälschlich als gerade ausgewiesen. Das Rad ist ein starrer, geneigter Körper: Die Drehachse muss geneigt werden, nicht das Modell.
 3. *Messung nur über Kreismitten* – ein geneigter Ring hat seine Kreismitte fast auf der Achse; erst Scheiben längs der Achse, die Randebene oder der Vergleich
    oben/unten/vorn/hinten zeigen die Neigung. Zahlen immer mit einem Bild bei halber Radumdrehung gegenprüfen.
+
+**26.12.2026: Strafe gilt für alle Schikanen.** `schikanenZonen` bestimmt die Zonen aus der Krümmung (47 Zonen auf 22 Strecken). 5 s gibt es bei mehr als 10 m innen neben der Bahn oder mehr als 5 m gespartem Weg; wer außen herum fährt, bekommt nichts.
