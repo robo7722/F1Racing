@@ -636,6 +636,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Bewuchs hat mehrere Quellen:** Busch entfernt, dahinter stand noch ein Baum aus dem Waldraster (auch dessen Wiesenzweig). Sperre vor die Abfrage setzen.
 - **Tribünenwange:** eine gerade Linie knapp über allen Stufen statt eines Kastens je Reihe; `offen: 1` in `rang` baut stattdessen ein Gerüst.
 
+### Baku, „Das sieht gezeichnet aus“ (Nutzer 26.12.)
+- **Große Wände nie einfarbig mit `putz`:** Philharmonie wirkte gezeichnet, obwohl Form und Maße stimmten. Eigener Vierer-Atlas je Wahrzeichen (`tools/textur/baku_phil.py`: Fugenputz, Stuck, Blendbogen, Holzerker), Werkstofffarbe = Zielwert geteilt durch Texturmittel. Bögen und Erker als Foto auf die Rundung legen statt aus Leisten bauen. Trapezblech (`blech`) auf runden Dächern gibt wellige Streifen, dort Stuck nehmen.
+- **Hügelnetz nie nur mit Eckpunktfarben:** `landHook` (braucht `uv` und `aF`) plus Baumreihen quer zum Hang in einem Zeichenaufruf (`bakhang`). `horizTex` ist dunkel, Farbe rund (2,3 / 2,35 / 1,7), sonst wird der Wald schwarz.
+
 ### Freie Flächen (26.12.)
 - **Bande steckt halb im Asphaltauslauf (Jeddah m 1290, 26.12.):** Der Auslaufstreifen liegt auf Straßenhöhe samt Querneigung, `freierZug` folgte dem tieferen Gelände. Höhe dort auf `ELEV + bankY` heben, Enden über 16 m auf die feste Bande führen (Jeddah, Miami). Nur `ELEV` ohne `bankY` erzeugte an anderer Stelle eine neue Stufe von 38 cm. `bandenstufe.js` meldete 0; `tools/pruefen/zugende.js` zeigt Stufen an den Enden und eingesunkene Stücke. In Bahrain meldet es viele Enden, dort sind die Leitplanken in echt versetzt; am Bild entscheiden.
 - **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.

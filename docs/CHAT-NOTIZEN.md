@@ -94,3 +94,9 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 
 ## 26.12.2026
 - Baseball-Stadion in Mexiko wieder einbauen: „1 ja“. Neues Cockpit abgenommen (CP2, CP3): „3ja“. Wochenverbrauch nicht beantwortet (zuletzt 24 %).
+
+## 26.12.2026, Texturen
+- „Wird auch nichts mehr selber gezeichnet und wird nur noch über Texturen gelöst?“ → P7
+- „Horizon sollte auch mit Texturen laufen“ → P8
+- „Das sieht gezeichnet aus“ (Philharmonie Baku) → P9a, behoben
+- „Und hier ist noch ein grüner gezeichneter Hügel“ (Baku) → P9b, behoben

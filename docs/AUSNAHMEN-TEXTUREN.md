@@ -6,4 +6,4 @@
 - Einfarbig ohne Bild: Glas (35424b, a8c0c4), kleine Metall- und Kunststoffteile.
 - Kart-Aufkleber: Schrift und Farbfelder, seit 23.12. mit fotografiertem Abrieb. Windschlieren zählen zu Licht und Masken, Nummern auf Helmen und F2-Boxenschilder zu den Anzeigen.
 - Verstreute Steinchen und Halme an Belagskanten (`streu`): kleine Punkte mit weicher Maske, wie im abgenommenen Spielberg.
-- Fernhorizont (`horizTex`): Bild aus echten Höhendaten, wie in Spielberg.
+- Fernhorizont (`horizTex`): **keine Ausnahme mehr** (Nutzer 26.12.2026), wird auf eigene Texturen umgestellt; Umriss weiter aus echten Höhendaten.
