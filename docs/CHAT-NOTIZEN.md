@@ -91,3 +91,6 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - 25.12.2026, Handybild Spielberg (Cockpit, Mercedes): „Das Cockpit sie ein wenig aus wie eine Wanne jetzt. Das halb transparente Halo fehlt. Das sind jetzt allgemeine fehler. Notiere sie dir und arbeite die auch ab“
 - 25.12.2026: „Achste darauf das Boxengasse zu sind bei allen strecken“, danach mit markiertem Bild Las Vegas, Ausfahrt Kurve 1: „Ist doch offen hier“. Gemessen und geschlossen: Las Vegas, Abu Dhabi, Spa, Interlagos; übrige waren zu.
 - 25.12.2026: „Warum ist da Stoff an den Seiten von Cockpit?“ (Kopfschutz jetzt glatte Schale) und „Wie viel % fertig?“ (16 von 25 vorerst fertig).
+
+## 26.12.2026
+- Baseball-Stadion in Mexiko wieder einbauen: „1 ja“. Neues Cockpit abgenommen (CP2, CP3): „3ja“. Wochenverbrauch nicht beantwortet (zuletzt 24 %).

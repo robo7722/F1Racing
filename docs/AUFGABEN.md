@@ -75,9 +75,9 @@
 
 ## Cockpit (Nutzer 25.12.2026, mit Handybild Spielberg, Mercedes: „allgemeine Fehler, notiere sie dir und arbeite die auch ab“)
 - [x] (25.12., F1 und F2, Tag und Nacht am Bild geprüft) CP1 Halbtransparenter Halo fehlt in der Cockpitansicht: wieder einbauen, alle Autos mit Halo
-- [~] (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera; Ferrari und Alpine nachts zusätzlich angesehen, sauber) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
+- [x] (Go des Nutzers 26.12.2026) (25.12. gebaut: runder Rand, Polster mit Naht, dunkler Innenraum; Bild an den Nutzer geschickt, Go steht aus; Mercedes, Red Bull, Ferrari, Alpine, F2 geprüft, auch im Regen bei Tag und Nacht und in der TV-Kamera; Ferrari und Alpine nachts zusätzlich angesehen, sauber) CP2 „Das Cockpit sieht aus wie eine Wanne“: breiter leerer Innenraum mit weit außen liegenden Rändern; Cockpitrand und Innenraum nach Foto, alle Autos
 
-- [~] (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
+- [x] (Go des Nutzers 26.12.2026) (25.12. gebaut, am Bild geprüft bei Mercedes, Bild an den Nutzer geschickt) CP3 „Warum ist da Stoff an den Seiten?“ (Nutzer 25.12.): Kopfschutz jetzt glatte matte Schale ohne Gewebe und Naht, niedriger; Go steht aus
 - [x] (25.12., Mercedes vorher und nachher verglichen) CP4 Ärmel bei vollem Lenkeinschlag nicht mehr körnig
 
 ## Boxengasse (Nutzer 25.12.2026, wörtlich: „Achste darauf das Boxengasse zu sind bei allen strecken“)
@@ -91,6 +91,11 @@ Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist do
 - [x] BB2 behoben: Suzuka m 1755 bis 1862 (Mauer verdeckt), Nordschleife (Löcher in der Wiese, ganze Strecke); Neubau und Bilder geprüft, Spielberg-Summe unverändert
 - [x] BB3 angesehen, sauber oder beim Fahren nicht sichtbar: Interlagos m 454 und 3528, Austin m 5088, Monza m 4790, Silverstone m 874, 2932, 5721, Shanghai m 1520
 - [ ] BB4 übrige neun Strecken messen (Shanghai, Singapur, Melbourne, Montréal, Las Vegas, Bahrain, Jeddah, Katar, Miami)
+
+## Mexiko: Baseball-Stadion (Nutzer 26.12.2026: „ja“)
+- [ ] MB1 Lage und Umriss aus Luftbild und Karte, Fotos, `sicht.js`: was sieht man beim Fahren
+- [ ] MB2 bauen, neben Foto prüfen, `klippf`/`klippd`, Leistung vorher und nachher
+- [ ] MB3 Kritiker (erst wenn Madrid nicht mehr beim Bot liegt)
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“
@@ -144,7 +149,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Jeddah: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-JEDDAH.md`
 - [x] Katar: vorerst fertig (Stand Spielberg, 25.12.); Reste in `KRITIK-KATAR.md`
 - [x] Miami: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MIAMI.md`
-- [x] Mexiko: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MEXIKO.md`; offen: Frage an den Nutzer zum Baseball-Stadion
+- [x] Mexiko: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MEXIKO.md`; Baseball-Stadion: Nutzer 26.12. „ja“, kommt wieder hinein
 - [x] Austin: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-AUSTIN.md`
 - [ ] Madrid (Bot)
 
