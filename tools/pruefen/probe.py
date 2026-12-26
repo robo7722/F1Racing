@@ -120,6 +120,7 @@ def main():
     ap.add_argument('--out', default='')
     ap.add_argument('--browser', default='')
     ap.add_argument('--bleib', default='', help='Ordner: Strecke bleibt offen; jede dort abgelegte *.js läuft wie --script, Ergebnis in <name>.txt; Datei "ende" beendet')
+    ap.add_argument('--halde', action='store_true', help='Speicher: welche Funktionen nach dem Bau noch Skriptspeicher festhalten (MB)')
     ap.add_argument('--timeout', type=int, default=240)
     a = ap.parse_args()
     out = a.out or os.path.join(ROOT, 'qc-reports', 'probe', a.track)
@@ -187,6 +188,7 @@ def main():
             ev(f"(window.__S().gfx = {json.dumps(a.gfx)}, 1)")
         if a.track == 'nos':   # Bonusstrecke: erst freischalten, sonst lädt das Menü still Monza
             ev("(window.__S().nos = true, 1)")
+        if a.halde: ws.call('HeapProfiler.enable'); ws.call('HeapProfiler.startSampling', {'samplingInterval': 65536})
         t1 = time.time()
         if a.race:
             name = ev(f"__build({json.dumps(a.track)})")   # Name der Strecke (TRACKS ist nicht global)
@@ -199,6 +201,18 @@ def main():
             ev("document.getElementById('menu').classList.add('hidden'); document.querySelectorAll('.overlay').forEach(o => o.classList.add('hidden')); 1")
         ev("new Promise(r => setTimeout(r, 2500))")   # Texturen / Fotoasphalt nachladen
         print(json.dumps({'build_s': round(time.time() - t1, 1), 'btms': ev("window.__btms || null"), 'L': ev("__dbg().L")}), flush=True)
+
+        if a.halde:
+            ws.call('HeapProfiler.collectGarbage'); u = ws.call('Runtime.getHeapUsage')
+            kopf = ws.call('HeapProfiler.getSamplingProfile')['profile']['head']; summe = {}
+            def lauf(n, weg):
+                c = n['callFrame']; w = weg + [f"{c['functionName'] or '?'}:{c['lineNumber'] + 1}:{c['columnNumber']}"]
+                if n['selfSize']: k = ' < '.join(w[:-4:-1]); summe[k] = summe.get(k, 0) + n['selfSize']
+                for x in n['children']: lauf(x, w)
+            sys.setrecursionlimit(20000); lauf(kopf, [])
+            print('HALDE', {k: round(v / 1e6) for k, v in u.items()})
+            for k, v in sorted(summe.items(), key=lambda x: -x[1])[:25]: print(f'{v / 1e6:7.1f}  {k}')
+            sys.stdout.flush()
 
         def shot(name):
             if a.bleib: return blitz(name)

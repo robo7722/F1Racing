@@ -62,3 +62,10 @@ Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texture
 - **Regen am Tag:** Die Schattenkarte wird nicht mehr gezeichnet (Sonne nur 7 bis 12 %). Barcelona, Startgitter: 365 auf 343 Aufrufe, 1.464.000 auf 1.411.000 Dreiecke, kein sichtbarer Unterschied. Nachtregen unverändert.
 - **Startgitter ohne laufende Überblendung gemessen:** Spa 250 Aufrufe und 955.000 Dreiecke (letzter Startplatz 280 und 1.215.000), Singapur 295 und 825.000.
 - **Geprüft nach dem Bündeln der Säume, je sechs Fahrerblicke:** Montréal, Melbourne, Suzuka, Ungarn sauber, Las Vegas (vier Blicke) ebenso.
+
+## Speicher und Mondlicht (26.12.2026)
+- **Speicher Stadtstrecken:** Der Gebäude-Baustein `wzABau` hielt nach dem Bau seine Rohlisten fest. Skriptspeicher in Monaco 282 auf 70 MB; danach Singapur 60 MB und Baku 73 MB (beide vorher nicht gemessen), Vergleich Barcelona 83 MB. Bilder unverändert. Wahrscheinliche Ursache des alten Absturzes in Monaco, Beweis nur am Handy möglich.
+- **Messen:** `python3 tools/pruefen/probe.py <strecke> --port P --halde` zeigt, welche Funktionen nach dem Bau Skriptspeicher festhalten.
+- **Mondlicht aus:** Auf reinen Nachtstrecken lief neben dem Flutlicht ein zweites, unsichtbar schwaches Richtungslicht mit. Es ist jetzt aus (Jeddah im Mittel 2 % dunkler, mit bloßem Auge gleich). Abu Dhabi behält die Sonne für den Rennverlauf. `window.__mond = 1` schaltet es zum Vergleich wieder ein.
+- **Spielberg** nach Autostufen und Schattenfilter: Netzsumme unverändert.
+- **Noch möglich, nicht gebaut:** Schattenfigur für das eigene Auto (rund 35.000 bis 50.000 Dreiecke), Normalen der Bauten mit halber Genauigkeit (Speicher), einseitige Fassaden.

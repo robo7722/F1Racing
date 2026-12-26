@@ -13,4 +13,4 @@
 - **Beim Fahren nicht oder kaum zu sehen, bleibt:** Sierra (Madrid), Vulkane (Mexiko), Meer (Zandvoort), Skyline (Miami, Jeddah), ferne Berge (Barcelona, 20 von mehreren tausend Messstrahlen).
 - **Licht, bleibt:** Lichtkegel der Flutlichtmasten (`softBeamMat`, 144 Eckpunkte: Katar, Bahrain), 470 ferne Lampen in Bahrain (`ffb875`).
 - **Umriss in der Dämmerung, einfarbig:** ferner Horizont in Abu Dhabi (`43343a`).
-- **Noch nicht gemessen (Ferne):** Spa, Ungarn, Silverstone, Monaco, Montréal, Suzuka, Interlagos, Singapur, Abu Dhabi, Nordschleife, Spielberg. Shanghai: nur Kleines. **Noch offen (Einzelfund):** Las Vegas `ffffff:glas`.
+- **Noch nicht gemessen (Ferne):** Spa, Ungarn, Silverstone, Monaco, Montréal, Suzuka, Interlagos, Singapur, Abu Dhabi, Nordschleife, Spielberg. Shanghai: nur Kleines. Las Vegas `ffffff:glas` geklärt 26.12.: weiße Randlinien und Lichtschein der Lampen, kein Gebäude.

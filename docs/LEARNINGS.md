@@ -671,6 +671,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Während der Überblendung zeichnet jeder nahe Gegner beide Stufen.** Vor jeder Messung `for(let i=0;i<14;i++)updateMeshes(0.033)`, sonst sind die Dreiecke bis zur Hälfte zu hoch. Schatten kosten im Startgitter wenig, die nahen Gegner viel.
 - **`gv.sh`:** als Ziel nur den Dateinamen angeben, sonst sieht man ein altes Blatt an.
 
+### Speicher (26.12.)
+- **Rohlisten eines Bausteins bleiben im Speicher,** solange irgendeine seiner Funktionen erreichbar ist (`wzABau`, Monaco 200 MB). Nach dem letzten Netz leeren (`CH.clear()`). Prüfen mit `probe.py … --halde`, nicht nur Aufrufe und Dreiecke messen.
+- **`ffffff:glas` in `tex.js`** heißt nur „durchsichtig ohne Textur“: In Las Vegas waren es Randlinien und Lampenschein, kein Fund.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

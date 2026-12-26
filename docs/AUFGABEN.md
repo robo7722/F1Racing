@@ -20,7 +20,7 @@
   - [x] (26.12. gebaut, Bild an den Nutzer) P9a (Nutzer 26.12.2026, markiertes Bild Baku m 3560 bis 3620) Philharmonie samt Gartenpavillon mit Fototexturen
   - [x] (26.12. gebaut, Bild an den Nutzer) P9b (Nutzer 26.12.2026: „Und hier ist noch ein grüner gezeichneter Hügel“, Baku, Blick aus Kurve 15 die Gerade hinunter) Hügel mit Fototextur und Bewuchs wie auf dem Foto
 - [~] (26.12.: `horizTex` ist bereits Fototextur; ferne Flächen ohne Foto beim Fahren kaum zu sehen; Ferne auf einigen Strecken noch zu messen) P8 (Nutzer 26.12.2026: „Horizon sollte auch mit Texturen laufen“) Fernhorizont (`horizTex`) aller Strecken auf eigene Texturen umstellen: Umriss bleibt aus echten Höhendaten, Flächen (Wald, Fels, Wiese, Stadt, Wüste) aus eigenen Fototexturen; Entwurf erst als Bild zeigen, Spielberg zuletzt und nur mit Go
-- [~] (26.12. gemessen, Ergebnis in `AUSNAHMEN-TEXTUREN.md`; Einzelfund Las Vegas offen) P7 (Nutzer 26.12.2026: „Wird auch nichts mehr selber gezeichnet und wird nur noch über Texturen gelöst?“) `tex.js` auf allen Strecken ohne Messung nachholen (mia, cota, mex, mad, bhr, jed, qat, vegas, yas, sgp, baku, nos, bcn, spa, zan, monza) und Shanghai Z3946 klären; was nicht in `AUSNAHMEN-TEXTUREN.md` steht, durch eigene Textur ersetzen
+- [~] (26.12. gemessen, Ergebnis in `AUSNAHMEN-TEXTUREN.md`; Einzelfund Las Vegas geklärt) P7 (Nutzer 26.12.2026: „Wird auch nichts mehr selber gezeichnet und wird nur noch über Texturen gelöst?“) `tex.js` auf allen Strecken ohne Messung nachholen (mia, cota, mex, mad, bhr, jed, qat, vegas, yas, sgp, baku, nos, bcn, spa, zan, monza) und Shanghai Z3946 klären; was nicht in `AUSNAHMEN-TEXTUREN.md` steht, durch eigene Textur ersetzen
 
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 
@@ -180,6 +180,6 @@ Vor der nächsten Testversion in der Cloud prüfbar:
 - [~] (26.12.: Gegner beim Aufstellen nicht mehr doppelt gezeichnet, Barcelona 1,47 auf 1,02 Mio. Dreiecke; Bildrate am Handy offen) V1 Spa: Ruckler am Startgitter mit 22 Autos (26.12. gemessen: 703 Aufrufe, 3,7 Mio. Dreiecke, `main` 668 und 3,4; fast alles sind die Autos samt Schatten, also dort sparen; Zeichenaufrufe messen, Millisekunden nur am Handy)
 - [x] V2 Gischt in Cockpit- und TV-Kamera, Nachtstrecken mit Regen ansehen (25.12.: Spielberg am Tag, Singapur bei Nacht)
 - [x] V3 Monza: erste Schikane wie im Original (24.12., Luftbild und Foto)
-- [ ] V4 Abu Dhabi 1335 bis 1400 m und Monaco-Absturz: prüfen, ob behoben
+- [~] V4 (26.12.: Abu Dhabi m 1335 bis 1400 am Bild sauber; Monaco: Skriptspeicher 282 auf 70 MB gesenkt, wahrscheinliche Ursache des Absturzes; Test am Handy offen)
 
 Nur der Nutzer kann es am Handy prüfen: Bildrate, Regen, Klassiker, Teamleiste, neue Strecken (Einzelheiten in der Vault-Liste).
