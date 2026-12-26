@@ -48,9 +48,9 @@ Die Werte mit Autos schwanken von Lauf zu Lauf.
 
 ## Offen
 - [ ] **Lage der Boxengasse:** In echt liegen die Garagen zur Hafenseite, die Boxengasse zwischen Gebäude und altem Kai. Im Spiel liegt die Boxengasse an der Geraden, weil die gemeinsame Boxenfahrt das so braucht
-- [ ] Altpunkt V4 „Monaco-Absturz“: in der Cloud nicht nachgestellt (alle Ladeläufe dieser Sitzung ohne Absturz). Ob das Handy genug Speicher hat, zeigt nur ein Test dort
+- [~] Altpunkt V4 „Monaco-Absturz“ (26.12.: Skriptspeicher von 282 auf 70 MB gesenkt, wahrscheinliche Ursache; Test am Handy offen): in der Cloud nicht nachgestellt (alle Ladeläufe dieser Sitzung ohne Absturz). Ob das Handy genug Speicher hat, zeigt nur ein Test dort
 - [ ] 24 bis 27 Zeichenaufrufe mehr als vorher; insgesamt bleibt Monaco mit über 1 Mio. Dreiecken eine der schwersten Strecken
-- [ ] m 2130 rechts: kleiner sandfarbener Fleck an der Bande des Notausgangs
+- [x] (26.12. aus zwei Blicken nicht mehr zu sehen) m 2130 rechts: kleiner sandfarbener Fleck an der Bande des Notausgangs
 - [ ] Boxengebäude: Bauform nach dem gemeinsamen Generator; auf Fotos ist die Glasfront schräg und durchgehend
 - [~] Kurve 1: die große Schirmpinie am Straßenrand (Foto) steht seit 24.12.; offen: Hügelhäuser ferner Bauart oft braun und gleichförmig
 - [ ] Portier und Hafenkai: gepflasterte Flächen hinter der Bande wirken leer, keine Laternen, Zelte und Fahrzeuge

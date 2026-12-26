@@ -90,10 +90,10 @@
 
 ### Nachholliste (Nutzer 23.12.2026, 23:10: „was hast du noch ignoriert“)
 - [x] N1 `sicht.js` für Ungarn gelaufen (23.12.): Boxen, Haupttribüne samt Stirnseiten, Turmstandort und alle fünf Brücken sind beim Fahren zu sehen, Rückseiten nur flach (6 bis 10 Grad): dort schlicht bauen. Ab jetzt vor jeder Strecke
-- [~] N2 Einzelpersonen jetzt gemeinsam in `buildStand` für alle Strecken; offen: Barcelona, Spa, Zandvoort, Monza ansehen, Personenzahl je Strecke messen (`window.__leute`, Ungarn 11.437)
+- [x] (26.12.) N2 Einzelpersonen gemeinsam in `buildStand` für alle Strecken; Personen gemessen (`window.__leute`): Ungarn 11.437, Spa 12.201, Zandvoort 15.633, Monza 20.824, Barcelona 23.222; je sechs Fahrerblicke angesehen
 - [x] N3 Zandvoort `klippf` und `klippd` gelaufen, alle Stellen angesehen (24.12.)
 - [ ] N4 Dreiecke und Zeichenaufrufe des Hintergrundbewuchses je Strecke vorher/nachher messen (Millisekunden in der Cloud wertlos)
-- [~] N5 Glättung der Bodenstreifen: Spielberg und Ungarn angesehen, gut; offen: übrige Strecken laden, Spa, Barcelona, Monza ansehen
+- [x] (26.12.) N5 Glättung der Bodenstreifen: Spielberg, Ungarn, Spa, Barcelona, Monza, Zandvoort angesehen, gut; alle Strecken geladen
 - [x] N6 Learnings vor jeder Etappe: jetzt über `@docs/LEARNINGS.md` in `CLAUDE.md` fest eingebunden, Vault gleicher Stand
 - [x] N7 Chat-Notizen vom 23.12. nachgetragen
 
@@ -153,13 +153,13 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Melbourne, Interlagos: vorerst fertig (Stand Spielberg, 24.12.); Reste in den `KRITIK-…`-Dateien
 - [x] Montréal: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-MONTREAL.md`
 - [x] Baku: vorerst fertig (Stand Spielberg, 24.12.); Reste in `KRITIK-BAKU.md`
-- [ ] NACHT-Licht (Nutzer 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“): Flutlicht nimmt mit Abstand und Höhe zur Strecke ab, gemeinsamer Baustein; auf jeder Nachtstrecke am Bild prüfen
-  - [ ] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [x], Las Vegas [x], Bahrain [x], Jeddah [x], Katar [x], Abu Dhabi (Dämmerung) [x]
-- [ ] BEWEGT (Nutzer 24.12.2026: „z. B. bei der Marina Lichtscheinwerfer animiert, Riesenrad soll sich drehen usw., und das bei jeder Strecke wo es Sinn macht“): bewegte Umgebung, nur was es dort wirklich gibt, ein gemeinsamer Baustein, fast ohne Kosten. Liste je Strecke:
-  - [ ] (Nutzer 24.12.2026: „auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“) alle 25 Strecken einzeln durchgehen und hier abhaken, fertige zuerst
+- [x] (alle sechs Nachtstrecken gemessen, 26.12. abgehakt) NACHT-Licht (Nutzer 24.12.2026: „Die Beleuchtung sollte für alle Nachtstrecken greifen, Gebäude sollten nicht zu hell wirken“): Flutlicht nimmt mit Abstand und Höhe zur Strecke ab, gemeinsamer Baustein; auf jeder Nachtstrecke am Bild prüfen
+  - [x] (Nutzer 24.12.2026: „Die Helligkeit für alles prüfen bei den Nachtrennen“) auf jeder Nachtstrecke alles messen, nicht nur Gebäude: Publikum, Fassaden, Dächer, Bäume, Wiese, Banden, Boxen, Brücken. Werkzeug `tools/pruefen/nachthell.py`; Negativbeispiel: National Gallery und Publikum in Singapur. Singapur [x], Las Vegas [x], Bahrain [x], Jeddah [x], Katar [x], Abu Dhabi (Dämmerung) [x]
+- [x] (26.12. abgehakt, Entscheidung je Strecke in P5) BEWEGT (Nutzer 24.12.2026: „z. B. bei der Marina Lichtscheinwerfer animiert, Riesenrad soll sich drehen usw., und das bei jeder Strecke wo es Sinn macht“): bewegte Umgebung, nur was es dort wirklich gibt, ein gemeinsamer Baustein, fast ohne Kosten. Liste je Strecke:
+  - [x] (Nutzer 24.12.2026: „auch die Animationen auf alle Strecken übertragen, auch die bereits fertigen checken“) alle 25 Strecken einzeln durchgehen und hier abhaken, fertige zuerst
   - [x] Singapur: Lichtstrahlen am Marina Bay Sands (Lichtschau), Riesenrad Singapore Flyer dreht (am Bild zu zwei Zeiten geprüft 24.12.)
   - [x] (25.12. am Bild geprüft) Suzuka: Riesenrad dreht · Las Vegas: High Roller dreht, Bellagio-Brunnen tanzen (Sphere unverändert) · Interlagos und Silverstone: Fahnen wehen · Melbourne: neun Jollen segeln · Bahrain: Fahne auf dem Turm weht
-  - [ ] Baku: Flame Towers (Flammenbild wechselt), Riesenrad · Bahrain, Jeddah, Katar, Abu Dhabi: Scheinwerfer und Fontäne prüfen
+  - [x] (siehe P5) Baku: Flame Towers (Flammenbild wechselt), Riesenrad · Bahrain, Jeddah, Katar, Abu Dhabi: Scheinwerfer und Fontäne prüfen
   - [~] Montréal: Riesenräder liegen außer Sicht, entfällt · Monaco, Jeddah: Boote schaukeln im Hafen (Bewegung klein, am Bild nicht eindeutig) · Miami: Boote stehen in echt still · Baku: Rad und Fahne aus dem Auto nicht zu sehen · übrige: Fahnen, Hubschrauber; vorher prüfen, was es schon gibt
 - [x] WEISS (Nutzer 24.12.2026: „übernehme bei allen Strecken den richtigen Weißabgleich bei den Strecken und Lichtern“): Fahrbahn, weiße Linien und Lampen ohne Farbstich, gemessen mit `tools/pruefen/weiss.py`, Vergleich mit Foto derselben Tageszeit; 24 Strecken gemessen und neutral (25.12.; Singapur war nach dem Umbau der Lichtflecken wieder blau, am 25.12. behoben; danach alle Nachtstrecken neu gemessen, Katar ebenfalls korrigiert), Spielberg nur gemeldet (Rot 7 unter Grün, abgenommen)
 - [x] LAMPEN (Nutzer 24.12.2026: „Sind die nur viereckige Sprites?“): `strahlerMat` mit Linsen und Reflektorrand, `lampenFeld` statt gemalter Tafel. Singapur, Las Vegas, Bahrain, Jeddah, Katar am Bild geprüft; Abu Dhabi Rest YK12
