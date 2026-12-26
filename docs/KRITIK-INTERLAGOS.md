@@ -50,7 +50,7 @@ Rund ein Viertel mehr Dreiecke als vorher (ohne Autos); gemessen vor dem Entfern
 - [ ] Palme und weißes mehrstöckiges Haus neben dem Betonschaft fehlen
 - [ ] Bäume hinter der Wandbildmauer im Foto größer
 - [ ] Boden: ziegelrote Fläche rechts um m 1300, Asphalt rechts m 1760 bis 1800, weiße Linien der Servicespur rechts m 855 bis 985, Bodenschrift „São Paulo“ fehlen
-- [ ] Grüne Sichtschutzplane rechts m 757 bis 955 fehlt
+- [x] Grüne Sichtschutzplane rechts m 757 bis 955 (26.12. gebaut, vier Fahrerblicke angesehen)
 - [ ] Helle Mauer links m 2105 bis 2145 und 2307 bis 2347 bewusst weggelassen
 - [ ] Hang im Infield um m 2000 etwas braun
 - [ ] Licht nicht mit einem Foto derselben Tageszeit verglichen; Flimmern in Bewegung nicht geprüft

@@ -2,7 +2,7 @@
    Sichtbare Pixelfläche je Netz: Anteil der Strahlen in Promille, größter Einzelblick mit Streckenmeter und Treffpunkt. Baut nichts neu, läuft in einer offenen Strecke; höchstens 50 s. */
 await 0; const ev = window.__stkEval, N = ev('N'), DS = ev('DS'), cam = ev('camera'), sc = ev('trackGroup'), T = ev('THREE'), R = {}, t0 = performance.now();
 const rc = new T.Raycaster(), M = [], mt = o => Array.isArray(o.material) ? o.material[0] : o.material; sc.updateMatrixWorld(true); sc.traverse(o => { if (o.isMesh && o.visible && mt(o)) M.push(o); });
-const foto = m => !!m.map || (m.onBeforeCompile && /ernFoto|tHor|tStr|bauStr|uHaus|fTint|landH/.test(m.onBeforeCompile.toString() + (m.customProgramCacheKey ? m.customProgramCacheKey() : '')));
+const foto = m => !!m.map || (m.onBeforeCompile && /ernFoto|tHor|tStr|bauStr|uHaus|fTint|landH|wzA|sampler2D/.test(m.onBeforeCompile.toString() + (m.customProgramCacheKey ? m.customProgramCacheKey() : '')));
 let all = 0, b = 0; const B = 40; for (; b < B && performance.now() - t0 < 50000; b++) { const s = ((b * 17) % B) * N * DS / B, a = window.__tAt(s, 0), c = window.__tAt(s + 30, 0); cam.position.set(a[0], a[1] + 1.2, a[2]); cam.lookAt(c[0], c[1] + 1.2, c[2]); cam.updateMatrixWorld(true); const E = {};
   for (let x = -.95; x < 1; x += .1) for (const y of [.005, .02, .04, .07, .12, .2, .32, .48]) { all++; rc.setFromCamera(new T.Vector2(x, y), cam); rc.camera = cam; let h; try { h = rc.intersectObjects(M, false); } catch (e) { continue; }
     const q = h.find(i => { const m = mt(i.object); return m.visible !== false && !(m.transparent && m.opacity < .5) && !(m.alphaTest > 0 && i.distance < 120 && 0); }); if (!q || q.distance < 22) continue;
