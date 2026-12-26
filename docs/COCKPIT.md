@@ -108,3 +108,7 @@ Gezackte rot-weiße Flecken auf beiden Schultern, PERONI verzerrt.
 - Flanken der Schale (steil) bekommen die Farbe der Kante von oben – dort gestreckt, aus Helm/TV kaum zu sehen.
 - Geprüft: Ferrari Singapur Regen (Helm, TV), Red Bull Spa (TV). Bild: `docs/bilder/cockpit_textur_v306.png` (oben v3.05 mit Zacken, unten v3.06).
 - **Lehre:** Eine Zuordnung „nächster Punkt“ zwischen zwei verschieden geformten Flächen springt. Wenn man aus einer Richtung schaut, aus dieser Richtung projizieren.
+
+## Kart und F2 (26.12.2026, vom Nutzer abgenommen)
+- **Kart:** neues Lenkrad und Falten im Overall.
+- **F2:** fährt mit demselben Lenkrad wie die F1 (`SW`), Innenraum jetzt sichtbar, helle Handschuhe.

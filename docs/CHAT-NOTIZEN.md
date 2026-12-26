@@ -100,3 +100,8 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - „Horizon sollte auch mit Texturen laufen“ → P8
 - „Das sieht gezeichnet aus“ (Philharmonie Baku) → P9a, behoben
 - „Und hier ist noch ein grüner gezeichneter Hügel“ (Baku) → P9b, behoben
+
+## 26.12.2026, Speicher und Abnahme
+- „Checkst du auch die anderen Strecken ob wir uns da Speicher einsparen können?“ → P17
+- „Was muss ich abnehmen?“, danach „Abgenommen“ → Farbabstimmung (ohne Spielberg), Kart-Cockpit, F2-Cockpit abgehakt; keine Freigabe für `main` und Spielberg daraus abgeleitet
+- „Farbabsimmung dir Spielberg auch anpassen“ → P18, damit ist die Farbabstimmung auch für Spielberg freigegeben

@@ -3588,7 +3588,7 @@ function buildComposer() {
   applyLook();
 }
 /* Fotoabstimmung aller Strecken (P15). Klassiker behalten ihr Fernsehbild, Spielberg ist abgenommen und bleibt unverändert, bis der Nutzer es freigibt. */
-const FOTO = { an: 1, tag: [.65, 1, .1, .012], nacht: [0, 1, 0, 0], set(v) { const ab = !FOTO.an || FOTO.ohne(); v.set(...(ab ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : TH.nachtT ? FOTO.tag.map((a, i) => a + (FOTO.nacht[i] - a) * TH.nachtT) : FOTO.tag)); }, ohne: () => TRK === TRACKS.rbr };
+const FOTO = { an: 1, tag: [.65, 1, .1, .012], nacht: [0, 1, 0, 0], set(v) { v.set(...(!FOTO.an ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : TH.nachtT ? FOTO.tag.map((a, i) => a + (FOTO.nacht[i] - a) * TH.nachtT) : FOTO.tag)); } };
 function applyLook() {
   if (!composer || !TH) return;
   const L = TH.look || {}; bloomPass.strength = L.bloom ?? .5; bloomPass.threshold = L.thr ?? .9; bloomPass.radius = L.rad ?? .45;
