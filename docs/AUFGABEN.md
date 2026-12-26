@@ -37,7 +37,8 @@
 | erledigt | Katar: Funde QK1 bis QK12 behoben, Restprüfung | vorerst fertig 25.12. |
 | Hauptsitzung | Austin Schritte 1 bis 4 (Branch `grafik-w`) übernommen 25.12. | `KRITIK-AUSTIN.md`; Selbstprüfung (Rundgang, `klippf`, `ecken` neu) und Kritiker stehen aus |
 | erledigt | Miami: Funde MI1 bis MI12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 26.12. |
-| Bot (Branch `grafik-x`) | Mexiko Schritte 1 bis 4 | läuft seit 25.12. |
+| Bot (Branch `grafik-x`) | Mexiko: Schritte 1 bis 4 fertig, Kritiker 26.12. durchgefallen (6 A, 5 B, 1 C) | behebt MK1 bis MK12 seit 26.12., danach übernehmen |
+| danach | Madrid Schritte 1 bis 4 (Branch `grafik-y`) | Auftrag liegt bereit |
 | erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Miami Schritte 1 bis 4 (Branch `grafik-v`) | übernommen 25.12. |
