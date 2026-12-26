@@ -2,7 +2,7 @@
 
 **Regel des Nutzers 23.12.2026:** nur noch Stellen bearbeiten, die man im Spiel sehen kann; Rückseiten, die man nie sieht, entfallen. Funde zuerst mit `qc/sicht.js` prüfen; nicht sichtbare streichen (Vermerk „nicht sichtbar“).
 Stand 23.12.2026, 07:35. Einzelheiten und frühere Runden: `docs/KRITIK-<Strecke>.md`. Der Kritiker sieht eine Strecke erst wieder, wenn hier alle ihre Punkte abgehakt sind.
-**Version 3.11 ist seit 23.12. abends online (nur diese Version freigegeben).**
+**Version 3.12 (alle 25 Strecken umgebaut) am 26.12.2026 vom Nutzer für `main` freigegeben, gilt nur für diese Version.**
 A = muss weg, B = sollte weg, C = Kleinigkeit. [ ] offen · [~] geändert, neues Bild noch nicht geprüft · [x] im Bild geprüft.
 Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hier abhaken, nicht löschen.
 
