@@ -29,7 +29,7 @@
 - **Einseitige Wandzüge** zeigen nur ihre Innenseite: von der anderen Seite ansehen.
 
 ### Aus der Selbstprüfung (26.12.)
-- **Gepunktete sandfarbene Linie unter festen Banden:** Die Erdschürze (`skirtM`) scheint zwischen Tafel und Belag durch. Die Tafel beginnt in Monaco, Monza und Madrid 7 cm tiefer. Betrifft vermutlich weitere Strecken, dort nicht geprüft.
+- **Gepunktete sandfarbene Linie unter festen Banden:** Die Erdschürze (`skirtM`) scheint zwischen Tafel und Belag durch. Die Tafel beginnt in Monaco und Madrid 7 cm tiefer. Betrifft vermutlich weitere Strecken, dort nicht geprüft.
 - **Zeltdach wirkt aus Fahrersicht wie ein Gitter:** Das Fachwerk war im Foto unter der Plane gar nicht zu erkennen. Geschlossene graue Untersicht mit `unterLicht` und kräftige vordere Pfosten (`D.schlicht`, `D.pf`).
 - **Dächer standen an den falschen Blöcken:** Die Rundgangsfotos waren gegen die Fahrtrichtung aufgenommen. Vor dem Bauen die Blickrichtung über Blocknummer, Farbband und Krümmung bestimmen.
 - **Lackfeld mit Schrift als eine Zeichnung** (`feld(...)` samt `wort`), nicht als zwei Lagen; das Ende läuft an der weißen Linie spitz aus.
