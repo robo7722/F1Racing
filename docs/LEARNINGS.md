@@ -673,6 +673,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Speicher (26.12.)
 - **Rohlisten eines Bausteins bleiben im Speicher,** solange irgendeine seiner Funktionen erreichbar ist (`wzABau`, Monaco 200 MB). Nach dem letzten Netz leeren (`CH.clear()`). Prüfen mit `probe.py … --halde`, nicht nur Aufrufe und Dreiecke messen.
+- **Netzkopien nach dem Laden freigeben (`speicherFrei`):** Netze und Zeichnungen liegen nach `warmUpTrack()` auf der Grafikkarte, die Kopie im Arbeitsspeicher wird geleert (Madrid 213, Monaco 143, Abu Dhabi 134, Spielberg 94 MB). Code, der im Rennen Eckpunkte liest oder schreibt, muss über `bewegt(o, f)` angemeldet sein, sonst bricht das Zeichnen ab (Fund: wehende Netze in Abu Dhabi). Prüfläufe behalten die Netze (`__cpuBehalten`); wie beim Spieler prüft nur `probe.py … --race --frei`, nach jedem neuen bewegten Teil laufen lassen.
+- **Grafikkarte verloren (Handy lange im Hintergrund):** `webglcontextrestored` baut die Strecke neu, geprüft mit `WEBGL_lose_context`.
 - **`ffffff:glas` in `tex.js`** heißt nur „durchsichtig ohne Textur“: In Las Vegas waren es Randlinien und Lampenschein, kein Fund.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)

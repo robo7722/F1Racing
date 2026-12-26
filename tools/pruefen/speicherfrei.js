@@ -1,0 +1,11 @@
+await 0; const W=ms=>new Promise(r=>setTimeout(r,ms)),ev=__stkEval,R={};
+const leer=()=>{let l=0;__dev.scene.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material||[]))for(const k in m){const x=m[k];if(x&&x.isTexture&&x.image&&x.image.getContext&&x.image.width===1)l++}});return l};
+R.frei=(__frei||[]).map(x=>Math.round(x/1048576));
+const e0=__perr.length;
+for(let i=0;i<60;i++)__dev.step(0.05); await shot('f'); R.fahrt=__perr.slice(e0);
+R.wx=[__wx('heavy',1)];await shot('r');R.wx.push(__wx('dry',1));await shot('t');
+const gl=ev('renderer.getContext()'),x=gl.getExtension('WEBGL_lose_context');
+x.loseContext(); await W(800); R.weg=gl.isContextLost(); x.restoreContext(); await W(1500);
+for(let i=0;i<90&&ev('REBUILD');i++)await W(1000);
+R.da=!gl.isContextLost(); R.leer=leer(); R.frei2=(__frei||[]).map(x=>Math.round(x/1048576)); await shot('g'); await shot('g2');
+R.err=__perr.slice(e0).slice(0,6); return JSON.stringify(R);

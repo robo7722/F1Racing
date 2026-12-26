@@ -18495,10 +18495,10 @@ let BID = 0, WARM_ID = -1; const LOGE_M = { id: -1, m: null }; TEX.turmBand0 = (
 // Speicher: Sobald Netze und Zeichnungen der Strecke auf der Grafikkarte liegen, braucht das Spiel die Kopien im Arbeitsspeicher nicht mehr. Läuft am Ende von
 // warmUpTrack(), das alle Netze samt Fernstufen einmal zeichnet. Prüfläufe lesen die Netze und setzen dafür window.__cpuBehalten.
 function speicherFrei() { const Z = window.__frei = [0, 0, 0, 0]; if (window.__cpuBehalten) return;
-  const Q = new Map(), G = new Set();
+  const Q = new Map(), G = new Set(), bew = new Set(BW.map(b => b[0]));   /* Bewegtes schreibt seine Eckpunkte laufend neu und behält sie */
   trackGroup.traverseVisible(o => { if (!o.isMesh || !o.layers.test(camera.layers)) return; const M = [].concat(o.material || []); if (!M.length || M.some(m => !m.visible)) return;
     for (const m of M) for (const k in m) { const x = m[k]; if (x && x.isTexture && x.source) (Q.get(x.source) || Q.set(x.source, new Set()).get(x.source)).add(x); }
-    if (!o.isInstancedMesh) for (const g of [o.geometry, o.userData.lodHi, ...(o.userData.lodSteps || []).map(e => e[0])]) if (g && g.attributes && g.attributes.position && g.attributes.position.count >= 1000) G.add(g); });
+    if (!o.isInstancedMesh && !bew.has(o)) for (const g of [o.geometry, o.userData.lodHi, ...(o.userData.lodSteps || []).map(e => e[0])]) if (g && g.attributes && g.attributes.position && g.attributes.position.count >= 1000) G.add(g); });
   for (const g of G) { if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox(); }
   for (const g of G) for (const a of [g.index, ...Object.values(g.attributes)]) if (a && a.isBufferAttribute && a.usage === THREE.StaticDrawUsage && a.array.length) { Z[0] += a.array.byteLength; a.array = new a.array.constructor(0); }
   for (const [s, T] of Q) { const c = s.data, t = [...T][0], p = renderer.properties.get(t); if (!c || !c.getContext || c.width * c.height < 262144) continue;
