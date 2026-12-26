@@ -34,7 +34,7 @@ Neue Funde immer zuerst in die Streckendatei, dann hier eintragen; erledigte hie
 - [x] (26.12.) Miami: Dachunterseiten schwarz, Betonmauern bläulich, Boxenschild MERCEDES teils verdeckt
 - [ ] Austin: Betonmauern im Schatten blaugrau, Boxenschild RACING BULLS angeschnitten
 - [x] (26.12., Neubau) Mexiko: Lücken im Publikum des Foro Sol m 3700, braune Dachunterseite, grobe Tribünenrückseiten m 3764
-- [ ] Madrid: weiße Pyramide vor der Tribüne m 2660 rechts, Betonmauern bläulich, kahler Hintergrund
+- [x] (26.12., aus Fahrersicht angesehen) Madrid: weiße Pyramide vor der Tribüne m 2660 rechts, Betonmauern bläulich, kahler Hintergrund
 
 ## Spa (Runde 7: 7 A; [~] = 23.12. umgebaut und selbst angesehen, Kritiker Runde 8 entscheidet)
 - [~] (Blatt 08:02, m 680) brauner Erdkeil ragt am rechten Ende der überdachten Tribüne frei heraus; braunes Band unter dem blauen Geschoss glatt und kahl
@@ -259,7 +259,7 @@ Runde 6 (25.12.): durchgefallen, 6 A, 6 B, 1 C; VK1 bis VK12 behoben und am Bild
 - [x] Monza: grauer Asphalt statt Gras an der Zielgeraden; erste Schikane ohne Kies und ohne große Tribüne links; Steilkurve
 - [x] Monza R1 und R2: alle A-Funde und auffälligen B-Funde behoben (24.12.), Reste (Kronenform, runde Ecke des Zeitnahmeturms, Kleinteile in Notausgängen) in `KRITIK-MONZA.md`
 - [~] (24.12. Kiesbetten nach Luftbild fertig) Ungarn: nur zwei Kiesbetten, sonst außen heller Asphalt, innen Wiese; grüner Streifen hinter den Randsteinen; blau-weiße Reifenstapel; Haupttribüne und Boxen mit Fotos nach dem Umbau vergleichen
-- [ ] Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Suzuka, Melbourne, Montreal
+- [x] (veraltet, alle haben eine Runde) Ohne jede Kritikerrunde: Monaco, Singapur, Baku, Bahrain, Dschidda, Katar, Madrid, Austin, Mexiko, Miami, Interlagos, Suzuka, Melbourne, Montreal
 - [ ] Alle Strecken: Die Bodenkarte (boden.bin, grob gerastert) malt Asphalt oder Kies hinter der Mauer auf die Grasstreifen vor der Mauer (graue Flecken mit Zacken). In Barcelona behoben mit SAFTIG = 2; auf den anderen Strecken im Bild prüfen.
 - [ ] Ebenfalls noch offen: Fahrer, Reifen, Lenkrad, Cockpit und Hände, Autos (nur in Spielberg Runde 1 geprüft)
 

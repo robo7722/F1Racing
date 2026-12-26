@@ -3,7 +3,7 @@
 **Grenzen:** Branch `grafik-modelle`; nichts auf `main` ohne ausdrückliches Go des Nutzers. Höchstens ein Bot. Halt bei 50 % Wochenverbrauch (zuletzt 24 %, 23.12.2026, vom Nutzer genannt; in der Cloud nicht ablesbar), ab 40 % keine neue Strecke. Neue Gestaltung erst als Bild. OneDrive/Vault darf immer benutzt werden (Nutzer 23.12.2026).
 
 **Vorrang (Nutzer 26.12.2026):** „Wir sind bei 90% Verbrauch, aber das mit meiner Absicht. Alles gut. In den letzten 10% will ich noch die letzte Strecke fertig kriegen und an der Performance arbeiten“. Der Halt bei 50 % gilt dafür nicht. Ergänzt am selben Tag: Stadion, Bahrain, bewegte Umgebung und kleine Reste „gehört auch noch dazu“. Reihenfolge P1 bis P6. Nach jedem Teilschritt sichern, damit am Limit nichts verloren geht.
-- [ ] P1 Madrid übernehmen, Kritiker, A-Funde beheben
+- [x] (26.12.) P1 Madrid übernommen, Kritiker, A-Funde behoben, Klipp-Stellen (53 Meldungen, die 18 Orte) angesehen, höchstens 442 Aufrufe
 - [~] (26.12.: Bodenraster, Häuserkästen und ferne Häuser zusammengefasst; Monaco 461 auf 352 Aufrufe, Singapur höchstens 382, Montréal 392, Austin 430; offen: Startgitter Spa, Nachmessung) P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
 - [x] P3 Bahrain m 478 bis 500 behoben und am Bild geprüft 26.12. (`foldLim`); mex, yas, mia, jed, qat gemessen, kein Fund; bra und mel ebenso 0
 - [x] (26.12.) P4 Baseball-Stadion Mexiko: Kritiker, A-Funde behoben, Bild an den Nutzer
@@ -52,7 +52,7 @@
 | erledigt | Miami: Funde MI1 bis MI12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 26.12. |
 | erledigt | Mexiko: Funde MK1 bis MK12 behoben, übernommen 26.12. | vorerst fertig 26.12. |
 | erledigt | Madrid Schritte 1 bis 4 (Branch `grafik-y`), übernommen 26.12. | `KRITIK-MADRID.md` |
-| erledigt | Madrid: Kritiker gelaufen, Funde DK1 bis DK10 behoben, übernommen 26.12. | Klipp-Prüfung nach dem Umbau läuft; Reste DK11, DK12 |
+| erledigt | Madrid: Kritiker gelaufen, Funde DK1 bis DK10 behoben, übernommen 26.12. | vorerst fertig 26.12.; Reste DK11, DK12 |
 | erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Miami Schritte 1 bis 4 (Branch `grafik-v`) | übernommen 25.12. |
@@ -166,7 +166,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 - [x] Miami: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MIAMI.md`
 - [x] Mexiko: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MEXIKO.md`; Baseball-Stadion: Nutzer 26.12. „ja“, kommt wieder hinein
 - [x] Austin: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-AUSTIN.md`
-- [ ] Madrid (Bot)
+- [x] Madrid: vorerst fertig (Stand Spielberg, 26.12.); Reste in `KRITIK-MADRID.md`
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
 Vor der nächsten Testversion in der Cloud prüfbar:
