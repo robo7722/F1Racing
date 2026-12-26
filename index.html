@@ -1797,10 +1797,11 @@ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfor
 const standalone = matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 /* ======================= Einstellungen ======================= */
-const S = { pace60: false, rmode: 'f1', level: true, songHist: [], rone: false, histFx: true, nos: false, perfHud: false, mode: 'race', ttBest: {}, song: 0, track: 'monza', driver: 'RUS', laps: 5, grid: 10, ctrl: 'touch', diff: 'mid', autogas: false, assist: false, sound: true, music: true, invert: false, cam: 0, gfx: 'high', wx: 'dry', line: 'off', champLaps: 3, volMusic: 0.7, volCar: 0.85 };
+const S = { pace60: isTouch, rmode: 'f1', level: true, songHist: [], rone: false, histFx: true, nos: false, perfHud: false, mode: 'race', ttBest: {}, song: 0, track: 'monza', driver: 'RUS', laps: 5, grid: 10, ctrl: 'touch', diff: 'mid', autogas: false, assist: false, sound: true, music: true, invert: false, cam: 0, gfx: 'high', wx: 'dry', line: 'off', champLaps: 3, volMusic: 0.7, volCar: 0.85 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('f1rennen') || '{}')); } catch (e) {}
 if (!S.v40) { S.rmode = 'f1'; S.v40 = true; }   // Roadster: Standard ist die F1-Variante
 if (!S.v17) { S.ctrl = 'touch'; S.autogas = false; S.assist = false; S.v17 = true; try { localStorage.setItem('f1rennen', JSON.stringify(S)); } catch (e) {} }
+if (!S.v313) { if (isTouch) S.pace60 = true; S.v313 = true; try { localStorage.setItem('f1rennen', JSON.stringify(S)); } catch (e) {} }   // 3.13: Handys und Tablets einmalig auf 60 Bilder je Sekunde (Wärme, gleichmäßiger Takt); danach gilt der Schalter in den Einstellungen
 const save = () => { try { localStorage.setItem('f1rennen', JSON.stringify(S)); } catch (e) {} };
 
 /* ======================= Teams & Fahrer 2026 ======================= */
@@ -3331,16 +3332,17 @@ const FinishShader = {
       vec2 c = uv - 0.5; float r = length(c);
       float top = smoothstep(0.9, 1.5, sp); float amt = (sp * 0.085 + top * top * 0.07) * smoothstep(0.12, 0.7, r) * mix(0.2 + top * 0.15, 1.0, smoothstep(0.42, 0.75, uv.y)) + uBoost * 0.075 * smoothstep(0.08, 0.6, r); amt *= 1.0 - uCock * (1.0 - smoothstep(0.57, 0.68, uv.y));   /* Helmansicht: das eigene Cockpit fährt mit, bleibt also scharf */   // nahe Höchstgeschwindigkeit und bei Boost deutlich mehr Radialunschärfe   // Fahrbahn, Linien und Curbs (untere Bildhälfte) bleiben scharf
       vec3 col = min(max(texture2D(tDiffuse, uv).rgb, vec3(0.0)), vec3(500.0));
-      if (uSharp > 0.01) {   // Nachschärfen (gleicht die niedrigere Renderauflösung aus), begrenzt gegen helle Säume
+      float bw = smoothstep(0.0004, 0.006, amt * r);   // weicher Übergang scharf -> verwischt (vorher harte Schwelle: runde Kante, v. a. bei Boost)
+      bool nv = bw < 1.0;   // voll verwischt: Nachschärfen und Farbsaum fielen ohnehin heraus, also gar nicht erst abtasten (6 von 16 Zugriffen)
+      if (nv && uSharp > 0.01) {   // Nachschärfen (gleicht die niedrigere Renderauflösung aus), begrenzt gegen helle Säume
         vec3 nb = texture2D(tDiffuse, uv + vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, uv - vec2(uTexel.x, 0.0)).rgb + texture2D(tDiffuse, uv + vec2(0.0, uTexel.y)).rgb + texture2D(tDiffuse, uv - vec2(0.0, uTexel.y)).rgb;
         col += clamp((col - nb * 0.25) * uSharp, -col * 0.3, col * 0.3);
       }
-      float bw = smoothstep(0.0004, 0.006, amt * r);   // weicher Übergang scharf -> verwischt (vorher harte Schwelle: runde Kante, v. a. bei Boost)
       if (bw > 0.0) { float j = hash12(gl_FragCoord.xy + fract(uTime) * 61.0); vec3 acc = vec3(0.0); float tot = 0.0;   // Radialunschärfe mit zufälligem Versatz je Pixel: weich statt Doppelbilder
         for (int i = 0; i < 8; i++) { float t = (float(i) + j) / 8.0, w = 1.0 - t * 0.5; acc += min(max(texture2D(tDiffuse, uv - c * amt * t).rgb, vec3(0.0)), vec3(500.0)) * w; tot += w; } col = mix(col, acc / tot, bw); }
       // chromatische Aberration am Bildrand (stärker bei Tempo)
       float ca = (0.0004 + sp * 0.0018 + uBoost * 0.002) * smoothstep(0.35, 0.75, r);   // nur ganz am Rand, damit Curbs und Linien nicht farbig verschmieren
-      if (ca > 0.00005) { float cm = 0.85 * (1.0 - bw); col.r = mix(col.r, texture2D(tDiffuse, uv + c * ca).r, cm); col.b = mix(col.b, texture2D(tDiffuse, uv - c * ca).b, cm); }   // nicht im verwischten Bereich: dort kämen Rot und Blau scharf, Grün verwischt (rosa/grüne Flecken an Bäumen und Banden bei Höchsttempo, v2.97 behoben)
+      if (nv && ca > 0.00005) { float cm = 0.85 * (1.0 - bw); col.r = mix(col.r, texture2D(tDiffuse, uv + c * ca).r, cm); col.b = mix(col.b, texture2D(tDiffuse, uv - c * ca).b, cm); }   // nicht im verwischten Bereich: dort kämen Rot und Blau scharf, Grün verwischt (rosa/grüne Flecken an Bäumen und Banden bei Höchsttempo, v2.97 behoben)
       if (uEra > 0.5) {
         if (uEra < 1.5 || uEra > 4.5) { vec2 o = vec2(0.0005, 0.0008);   // Film (Farbe 1970 und Schwarz-Weiß 1967): nur ein Hauch weicher (v2.69: vorher viel zu unscharf)
           vec3 b = texture2D(tDiffuse, uv + o).rgb + texture2D(tDiffuse, uv - o).rgb + texture2D(tDiffuse, uv + vec2(o.x, -o.y)).rgb + texture2D(tDiffuse, uv - vec2(o.x, -o.y)).rgb; col = mix(col, b * 0.25, 0.3); }
@@ -3552,7 +3554,17 @@ function carPass(cam, part) {
     cam.layers.mask = mask; scene.background = bg; renderer.shadowMap.autoUpdate = sa; renderer.autoClear = ac; }
 }
 // world(): zeichnet die Welt ins schon gelöschte Ziel (ohne selbst zu löschen)
-function carFirst(cam, world) { const gl = renderer.getContext(); carPass(cam, 1); gl.depthRange(CAR_DR, 1); try { withWorldNear(world, cam); } finally { gl.depthRange(0, 1); } carPass(cam, 2); }
+/* Leistung (3.13): three.js löst ein MSAA-Ziel nach JEDEM render() auf (ganzes Bild, Farbe und Tiefe). In Helm- und TV-Kamera sind das drei Aufrufe ins selbe Ziel
+   (Auto, Welt, durchsichtige Autoteile), gebraucht wird nur die letzte Auflösung. resHold() hält die übrigen zurück: three.js prüft nur renderTarget.samples > 0, der Wert steht
+   so lange auf 0. Bindet three.js das Ziel zwischendurch neu (nach der Schattenkarte), bekommt es kurz den echten Wert (resSet). Hängt an three r160. Testschalter window.__oldRes. */
+const _rh = { rt: null, ns: 0, set: null };
+function resSet(t, a, b) { const q = _rh; q.rt.samples = q.ns; q.set.call(renderer, t, a, b); if (t === q.rt) t.samples = 0; }
+function resHold() { const rt = renderer.getRenderTarget(); if (!rt || !(rt.samples > 0) || _rh.rt || window.__oldRes) return false;
+  _rh.rt = rt; _rh.ns = rt.samples; _rh.set = renderer.setRenderTarget; renderer.setRenderTarget = resSet; rt.samples = 0; return true; }
+function resFree() { const q = _rh; q.rt.samples = q.ns; renderer.setRenderTarget = q.set; q.rt = q.set = null; }
+function carFirst(cam, world) { const gl = renderer.getContext(); let h = resHold(); try { carPass(cam, 1); } finally { if (h) resFree(); }
+  gl.depthRange(CAR_DR, 1); h = _seeN > 0 && resHold();   /* die Welt nur dann nicht auflösen, wenn carPass(2) gleich wirklich zeichnet (und damit auflöst) */
+  try { withWorldNear(world, cam); } finally { gl.depthRange(0, 1); if (h) resFree(); } carPass(cam, 2); }
 // QC-Bot: eine beliebige Kamera so zeichnen wie das Spiel (Cockpit-Nahgrenze -> zwei Durchgänge) in das gerade gesetzte Ziel
 function renderLikeGame(cam) { if (!(cam.near < 0.2 && pl && pl.mesh && pl.mesh.g)) return renderer.render(scene, cam);
   if (window.__oldCar) { withWorldNear(() => renderer.render(scene, cam), cam); drawOwnCar(cam); return; }
@@ -3560,7 +3572,7 @@ function renderLikeGame(cam) { if (!(cam.near < 0.2 && pl && pl.mesh && pl.mesh.
   try { carFirst(cam, () => renderer.render(scene, cam)); } finally { renderer.autoClear = ac; } }
 class SplitRenderPass extends RenderPass {
   render(r, wb, rb, dt, mask) {
-    if (WX.ssr) wxFrame(wb);
+    finSync(); if (WX.ssr) wxFrame(wb);
     if (!splitOn()) return super.render(r, wb, rb, dt, mask);
     if (window.__oldCar) { withWorldNear(() => super.render(r, wb, rb, dt, mask)); r.setRenderTarget(this.renderToScreen ? null : rb); drawOwnCar(); return; }
     const oR = r.render; r.render = function (sc, cm) { r.render = oR; carFirst(cm, () => oR.call(r, sc, cm)); };   /* RenderPass löscht das Ziel und ruft dann render(): genau dort Auto, Welt, Durchsicht */
@@ -3569,8 +3581,12 @@ class SplitRenderPass extends RenderPass {
 }
 function renderPlain() { if (!splitOn()) return renderer.render(scene, camera); renderer.setRenderTarget(null); renderLikeGame(camera); }
 let composer = null, bloomPass = null, finishPass = null, raysPass = null;
+/* 3.13: Nur die Pfützen-Spiegelung (Regen) und Ultra brauchen Tiefe und Farbe des letzten Bildes. Im Trockenen auf „Schön“ bleibt die Szene deshalb in renderTarget1 (das zweite Ziel
+   belegt keinen Grafikspeicher) und die MSAA-Tiefe wird verworfen statt aufgelöst. Läuft je Bild vor der Szene, weil three.js das Merkmal beim Neuanlegen des Ziels vergisst. */
+function finSync() { const f = finishPass; if (!f || !composer) return; const alt = !!window.__oldRes; f.needsSwap = f.swap0 || alt;
+  for (const t of [composer.renderTarget1, composer.renderTarget2]) if (t === composer.readBuffer) renderer.properties.get(t).__ignoreDepthValues = !(f.swap0 || alt); }
 function buildComposer() {
-  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); composer = null; }
+  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); if (bloomPass) for (const t of bloomPass.down.concat(bloomPass.up)) t.dispose(); if (raysPass) { raysPass.rt.dispose(); raysPass.vis.dispose(); } composer = null; }
   if (S.gfx === 'low') return;
   const ultra = S.gfx === 'ultra';
   const rt = new THREE.WebGLRenderTarget(Math.max(1, innerWidth), Math.max(1, innerHeight), { type: THREE.HalfFloatType, samples: ultra || !isTouch ? 4 : 2 });
@@ -3588,7 +3604,7 @@ function buildComposer() {
   bloomPass = new SoftBloomPass(ultra ? 5 : 4); bloomPass.scale = 0.25;   // Viertelauflösung reicht (das Leuchten ist ohnehin weich)   // weicher Bloom statt UnrealBloom (pixelig, flackernd)
   composer.addPass(bloomPass);
   raysPass = new SunRaysPass(0.25); composer.addPass(raysPass);
-  finishPass = new ShaderPass(FinishShader); composer.addPass(finishPass);
+  finishPass = new ShaderPass(FinishShader); composer.addPass(finishPass); finishPass.swap0 = WX.ssr || ultra; composer.swapBuffers();   /* siehe finSync: ohne Tausch bleibt die Szene im Lese-Puffer, das soll renderTarget1 sein (bindet auch precompile) */
   applyLook();
 }
 /* Fotoabstimmung aller Strecken (P15). Klassiker behalten ihr Fernsehbild, Spielberg ist abgenommen und bleibt unverändert, bis der Nutzer es freigibt. */
@@ -4259,8 +4275,8 @@ const PT_F = 'varying vec4 vC; uniform float uSoft; void main(){ float d = lengt
 class Particles {
   constructor(n, additive, soft) {
     this.n = n; this.i = 0; this.p = new Float32Array(n * 3); this.v = new Float32Array(n * 3); this.life = new Float32Array(n); this.max = new Float32Array(n);
-    this.s = new Float32Array(n * 2); this.c = new Float32Array(n * 4); this.g = new Float32Array(n); this.fl = new Float32Array(n); this.size = new Float32Array(n); this.col = new Float32Array(n * 4);
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1)); geo.setAttribute('aCol', new THREE.BufferAttribute(this.col, 4));
+    this.s = new Float32Array(n * 2); this.c = new Float32Array(n * 4); this.g = new Float32Array(n); this.fl = new Float32Array(n); this.size = new Float32Array(n); this.col = new Float32Array(n * 4); this.q = new Float32Array(n * 3);   // q, size, col: nur die lebenden Teilchen, dicht hintereinander (für die Grafikkarte)
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(this.q, 3)); geo.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1)); geo.setAttribute('aCol', new THREE.BufferAttribute(this.col, 4));
     this.mat = new THREE.ShaderMaterial({ uniforms: { uScale: { value: 500 }, uSoft: { value: soft ? 1 : 0 } }, vertexShader: PT_V, fragmentShader: PT_F, transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending });
     this.pts = new THREE.Points(geo, this.mat); this.pts.frustumCulled = false; this.pts.visible = false; this.live = false; scene.add(this.pts);
   }
@@ -4274,17 +4290,18 @@ class Particles {
     if (!this.live) { if (this.pts.visible) this.pts.visible = false; return; }
     let alive = 0;
     for (let i = 0; i < this.n; i++) {
-      if (this.life[i] <= 0) { this.size[i] = 0; this.col[i * 4 + 3] = 0; continue; }
-      alive++; this.life[i] -= dt; const t = 1 - Math.max(this.life[i], 0) / this.max[i];
+      if (this.life[i] <= 0) continue;
+      const m = alive++, m3 = m * 3, m4 = m * 4; this.life[i] -= dt; const t = 1 - Math.max(this.life[i], 0) / this.max[i];
       const k = i * 3; this.v[k + 1] += this.g[i] * dt;
       this.p[k] += this.v[k] * dt; this.p[k + 1] += this.v[k + 1] * dt; this.p[k + 2] += this.v[k + 2] * dt;
       if (this.p[k + 1] < this.fl[i] + 0.03) { this.p[k + 1] = this.fl[i] + 0.03; this.v[k + 1] *= -0.35; this.v[k] *= 0.7; this.v[k + 2] *= 0.7; }
       if (this.g[i] === 0) { this.v[k] *= 1 - 1.5 * dt; this.v[k + 2] *= 1 - 1.5 * dt; }
-      this.size[i] = lerp(this.s[i * 2], this.s[i * 2 + 1], t);
-      this.col[i * 4] = this.c[i * 4]; this.col[i * 4 + 1] = this.c[i * 4 + 1]; this.col[i * 4 + 2] = this.c[i * 4 + 2]; this.col[i * 4 + 3] = this.c[i * 4 + 3] * (1 - t) * Math.min(1, t * 8 + 0.3);
+      this.q[m3] = this.p[k]; this.q[m3 + 1] = this.p[k + 1]; this.q[m3 + 2] = this.p[k + 2]; this.size[m] = lerp(this.s[i * 2], this.s[i * 2 + 1], t);
+      this.col[m4] = this.c[i * 4]; this.col[m4 + 1] = this.c[i * 4 + 1]; this.col[m4 + 2] = this.c[i * 4 + 2]; this.col[m4 + 3] = this.c[i * 4 + 3] * (1 - t) * Math.min(1, t * 8 + 0.3);
     }
-    const a = this.pts.geometry.attributes; a.position.needsUpdate = a.aSize.needsUpdate = a.aCol.needsUpdate = true;
-    this.pts.visible = true; EVT.fx++; if (!alive) this.live = false;   /* dieses Bild lädt noch die geleerten Felder hoch, ab dem nächsten ruht das System */
+    this.pts.visible = alive > 0; if (!alive) { this.live = false; return; }
+    const G = this.pts.geometry, a = G.attributes; G.setDrawRange(0, alive); for (const x of [a.position, a.aSize, a.aCol]) nahHoch(x, alive);   /* v3.13: nur die lebenden hochladen und zeichnen, vorher bei einem einzigen Funken der ganze Puffer (112 KB je Bild) */
+    EVT.fx++;
   }
 }
 const fwP = new Particles(14000, true, true), FW = { t: 0 };
@@ -8289,18 +8306,23 @@ function nahTeile(root) { NAHT = []; const G = new Map();
     m.geometry = lo; m.userData.lodSteps = (m.userData.lodSteps || hi.userData.lod).filter(q => q[0] !== lo && !(mi && q[0] === mi[0])); m.userData.lodHi = lo; if (!LODS.includes(m)) LODS.push(m); }
   for (const g of [...NAHT]) for (const mit of g.hi.userData.mitte ? [0, 1] : [0]) { const cap = Math.min(g.n, mit ? 420 : 220), im = new THREE.InstancedMesh(mit ? g.hi.userData.mitte[0] : g.hi, g.mat, cap); if (g.T[0].C) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3), 3); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.count = 0; im.visible = false; im.frustumCulled = false; im.renderOrder = g.ord; im.receiveShadow = g.rs; im.castShadow = false; im.userData = { ...g.ud, noChunk: true, nahSet: true, lodHi: undefined, lodSteps: undefined }; root.add(im); if (mit) { g.im2 = im; g.cap2 = cap; g.Rm = g.hi.userData.mitte[1] * (S.gfx === 'low' ? .6 : 1); } else { g.im = im; g.cap = cap; } } }
 // userData.weit: ab dort verwirft der Shader das Stück ohnehin ganz (Bäume 118 m, danach steht die Bildtafel; Büsche 225 m) – es wird gar nicht erst gerechnet. 26 m Reserve decken den Weg bis zur nächsten Auswahl ab.
-function nahTick() { const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
-  for (const g of NAHT) { if (g.k !== undefined && (g.x - cx) ** 2 + (g.y - cy) ** 2 + (g.z - cz) ** 2 < 16) continue; g.x = cx; g.y = cy; g.z = cz;
+// 3.13: Die Gruppen kommen reihum über mehrere Bilder verteilt dran (vorher alle im selben Bild: alle 0,2 s ein Rechen- und Hochladestoß = kleine Ruckler). Hochgeladen wird nur, was sich geändert hat, und davon nur der benutzte Teil.
+let nahI = 0, nahA = 0;
+const nahHoch = (at, n) => { at.clearUpdateRanges(); if (n >= 0) at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; };
+function nahTick(zahl) { const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
+  for (let z = Math.min(zahl, NAHT.length); z > 0; z--) { nahI = nahI % NAHT.length; const g = NAHT[nahI++]; let H1 = 0, H2 = 0, ti = 0; if (g.k !== undefined && (g.x - cx) ** 2 + (g.y - cy) ** 2 + (g.z - cz) ** 2 < 16) continue; g.x = cx; g.y = cy; g.z = cz;
     let k = 0, k2 = 0; const M2 = g.im2, mm = M2 && M2.instanceMatrix.array, mc = M2 && M2.instanceColor && M2.instanceColor.array, Rm2 = M2 ? g.Rm * g.Rm : 0, RX2 = Math.max(g.R, g.Rm || 0), hm = g.im.instanceMatrix.array, hc = g.im.instanceColor && g.im.instanceColor.array, R2 = g.R * g.R, W2 = (g.W + 26) ** 2;
-    for (const t of g.T) { const bs = t.m.boundingSphere, d = Math.hypot(bs.center.x - cx, bs.center.y - cy, bs.center.z - cz); if (d - bs.radius > g.W + 26) continue;   /* ganze Kachel außer Reichweite: blendet lodTick aus */
-      const a = t.m.instanceMatrix.array, c = t.C && t.m.instanceColor.array; if (d - bs.radius > RX2 && d + bs.radius < g.W) { if (!t.voll) { a.set(t.M); if (c) c.set(t.C); t.m.count = t.n; t.voll = true; t.m.instanceMatrix.needsUpdate = true; if (c) t.m.instanceColor.needsUpdate = true; } continue; }
-      let j = 0; for (let i = 0; i < t.n; i++) { const o = i * 16, q = (t.M[o + 12] - cx) ** 2 + (t.M[o + 13] - cy) ** 2 + (t.M[o + 14] - cz) ** 2; if (q > W2) continue; const nah = q < R2 && k < g.cap, mit = !nah && q < Rm2 && k2 < g.cap2, D = nah ? hm : mit ? mm : a, p = nah ? k++ : mit ? k2++ : j++, e = p * 16; for (let v = 0; v < 16; v++) D[e + v] = t.M[o + v]; if (t.C) { const F = nah ? hc : mit ? mc : c; for (let v = 0; v < 3; v++) F[p * 3 + v] = t.C[i * 3 + v]; } }
-      t.voll = false; t.m.count = j; t.m.instanceMatrix.needsUpdate = true; if (c) t.m.instanceColor.needsUpdate = true; }
-    g.k = k; g.im.count = k; g.im.visible = k > 0; if (k) { g.im.instanceMatrix.needsUpdate = true; if (hc) g.im.instanceColor.needsUpdate = true; } if (M2) { M2.count = k2; M2.visible = k2 > 0; if (k2) { M2.instanceMatrix.needsUpdate = true; if (mc) M2.instanceColor.needsUpdate = true; } } } }
+    for (const t of g.T) { ti += 7919; const bs = t.m.boundingSphere, d = Math.hypot(bs.center.x - cx, bs.center.y - cy, bs.center.z - cz); if (d - bs.radius > g.W + 26) continue;   /* ganze Kachel außer Reichweite: blendet lodTick aus */
+      const a = t.m.instanceMatrix.array, c = t.C && t.m.instanceColor.array; if (d - bs.radius > RX2 && d + bs.radius < g.W) { if (!t.voll) { a.set(t.M); if (c) c.set(t.C); t.m.count = t.n; t.voll = true; nahHoch(t.m.instanceMatrix, -1); if (c) nahHoch(t.m.instanceColor, -1); } continue; }
+      let j = 0, h = 17; for (let i = 0; i < t.n; i++) { const o = i * 16, q = (t.M[o + 12] - cx) ** 2 + (t.M[o + 13] - cy) ** 2 + (t.M[o + 14] - cz) ** 2; if (q > W2) continue; const nah = q < R2 && k < g.cap, mit = !nah && q < Rm2 && k2 < g.cap2, D = nah ? hm : mit ? mm : a, p = nah ? k++ : mit ? k2++ : j++, e = p * 16; if (nah) H1 = Math.imul(H1, 31) + ti + i | 0; else if (mit) H2 = Math.imul(H2, 31) + ti + i | 0; else h = Math.imul(h, 31) + i | 0; for (let v = 0; v < 16; v++) D[e + v] = t.M[o + v]; if (t.C) { const F = nah ? hc : mit ? mc : c; for (let v = 0; v < 3; v++) F[p * 3 + v] = t.C[i * 3 + v]; } }
+      if (t.voll || t.key !== h || t.m.count !== j) { t.key = h; if (j) { nahHoch(t.m.instanceMatrix, j); if (c) nahHoch(t.m.instanceColor, j); } } t.voll = false; t.m.count = j; }
+    const n1 = g.k === undefined || g.im.count !== k || g.h1 !== H1, n2 = M2 && (g.k === undefined || M2.count !== k2 || g.h2 !== H2);
+    g.k = k; g.h1 = H1; g.h2 = H2; g.im.count = k; g.im.visible = k > 0; if (k && n1) { nahHoch(g.im.instanceMatrix, k); if (hc) nahHoch(g.im.instanceColor, k); } if (M2) { M2.count = k2; M2.visible = k2 > 0; if (k2 && n2) { nahHoch(M2.instanceMatrix, k2); if (mc) nahHoch(M2.instanceColor, k2); } } } }
 const lodP = new THREE.Vector3(1e9, 0, 0);
 function lodTick(dt) {
-  { const c = camera.position; if ((c.x - lodP.x) ** 2 + (c.y - lodP.y) ** 2 + (c.z - lodP.z) ** 2 > 400) lodT = 0; lodP.copy(c); }   /* Kamerasprung (> 20 m in einem Bild): sofort neu auswählen, sonst fehlten bis zu 0,2 s lang nahe Bäume und ihre Tafeln standen als Punktraster im Himmel */
-  lodT -= dt; if (lodT > 0) return; lodT = 0.2; EVT.tick++; evictTick(); if (NAHT.length) nahTick(); if (!LODS.length) return;
+  { const c = camera.position; if ((c.x - lodP.x) ** 2 + (c.y - lodP.y) ** 2 + (c.z - lodP.z) ** 2 > 400) { lodT = 0; nahA = NAHT.length; } lodP.copy(c); }   /* Kamerasprung (> 20 m in einem Bild): sofort neu auswählen, sonst fehlten bis zu 0,2 s lang nahe Bäume und ihre Tafeln standen als Punktraster im Himmel */
+  if (NAHT.length) { nahA = Math.min(nahA + NAHT.length * dt / .2, NAHT.length); const n = Math.floor(nahA); if (n) { nahA -= n; nahTick(n); } }
+  lodT -= dt; if (lodT > 0) return; lodT = 0.2; EVT.tick++; evictTick(); if (!LODS.length) return;
   for (const m of LODS) { const bs = m.boundingSphere; if (!bs) continue; const d = camera.position.distanceTo(bs.center) - bs.radius; let g = m.userData.lodHi;
     for (const [lo, D] of m.userData.lodSteps) if (d > D) g = lo; if (g === null) { if (m.visible) EVT.vis++; m.visible = false; continue; } if (m.userData.evRef && m.userData.evRef.ev) continue; if (!m.visible) EVT.vis++; m.visible = true; if (m.geometry !== g) { m.geometry = g; EVT.lod++; } }
 }
@@ -19815,8 +19837,10 @@ function drawWheel(dt) {
   SW.t -= dt; if (SW.t > 0) return; SW.t = 0.1;
   const g = SW.sc.getContext('2d'), w = 640, h = 320, kmh = Math.round(pl.v * 3.6), gi = gearInfo(kmh), F = 'system-ui,sans-serif';
   // Rahmen + Display-Hintergrund mit leichtem Raster
+  if (!SW.grund) { const G = SW.grund = document.createElement('canvas'); G.width = w; G.height = h; const g = G.getContext('2d');   // Raster nur einmal zeichnen (103 Linien, zehnmal je Sekunde)
   g.fillStyle = '#020305'; g.fillRect(0, 0, w, h); g.fillStyle = '#07090d'; g.fillRect(14, 44, w - 28, h - 58);
-  g.strokeStyle = 'rgba(120,140,160,.12)'; g.lineWidth = 1; for (let x = 14; x < w - 14; x += 6) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x, h - 14); g.stroke(); }
+  g.strokeStyle = 'rgba(120,140,160,.12)'; g.lineWidth = 1; for (let x = 14; x < w - 14; x += 6) { g.beginPath(); g.moveTo(x, 44); g.lineTo(x, h - 14); g.stroke(); } }
+  g.drawImage(SW.grund, 0, 0);
   // Schaltlichter: 15 kleine LEDs mit Glanz
   const gf = preGo() ? 0.35 + 0.63 * (pl.rev || 0) : gi.f, lit = Math.round(clamp((gf - 0.35) / 0.58, 0, 1) * 15), blink = gf > 0.95 && (performance.now() / 90 | 0) % 2;   // F1-Lenkrad-LEDs auch beim Hochdrehen
   for (let k = 0; k < 15; k++) { const on = k < lit && !blink, cx = 48 + k * 39, col = k < 5 ? '#22e06a' : k < 10 ? '#ff2a10' : '#4d7cff';
@@ -20850,7 +20874,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.12'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.13'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -21054,9 +21078,10 @@ window.__ltest = () => LTEST;
    d. h. Bilder stehen abwechselnd 8,3 und 16,7 ms = sichtbares Ruckeln), wird nur gezeichnet, wenn seit dem letzten gezeichneten Bild mindestens
    ~1/60 s vergangen ist. Bewusst OHNE Messung der Display-Rate (die frühere Begrenzung v1.66–1.72 erkannte sie falsch): 120 Hz → jedes 2. Bild (60 FPS),
    60 Hz → jedes Bild, 144 Hz → jedes 2. (72), 90 Hz → jedes 2. (45). */
-const FPACE = { last: 0 };
+const FPACE = { last: 0, raw: 0, mn: 1e3, n: 0, takt: 8 };   /* takt = kürzester Abstand der letzten 60 Aufrufe = Bildschirmtakt. Bei rund 90 Hz (9,3 bis 13,5 ms) wird nicht begrenzt, sonst blieben nur 45 Bilder */
 function frame(now) { requestAnimationFrame(frame);
-  if (S.pace60 === true && running && !paused) { const d = now - FPACE.last; if (d > 0 && d < 13.5) return; } FPACE.last = now;
+  { const P = FPACE, d = now - P.raw; P.raw = now; if (d > 2 && d < P.mn) P.mn = d; if (++P.n >= 60) { P.takt = P.mn; P.mn = 1e3; P.n = 0; } }
+  if (S.pace60 === true && (isTouch || running && !paused) && !(FPACE.takt > 9.3 && FPACE.takt < 13.5)) { const d = now - FPACE.last; if (d > 0 && d < 13.5) return; } FPACE.last = now;   /* Handy: auch Menü und Showroom, die sonst mit 120 Bildern liefen */
   const t0 = performance.now(), lg = RLOG.on; let i0 = null; PERF.drew = false;
   if (lg) { const inf = renderer.info; i0 = [inf.programs.length, inf.memory.geometries, inf.memory.textures]; }
   for (const k in EVT) EVT[k] = 0;
