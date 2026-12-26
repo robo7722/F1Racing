@@ -501,6 +501,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Kritik an der Feldlänge von Randsteinen** erst am Luftbild messen: Telefotos stauchen die Felder.
 - **Kamera bei Strahltests:** `__view` setzt die Kamera erst beim nächsten Bild; vorher selbst aus `__camFix` setzen.
 
+### Miami, Kritikerfunde (26.12.)
+- **`TEX.runoff.clone()` für Lack** nimmt den Himmelsglanz weg, macht die Farbe aber dunkler: Farbfaktoren anheben (Türkis 5, Blau 4,2, Weiß 3,4) und am Bild gegen das Rennfoto messen. Weiß ohne Faktor sieht aus wie Asphalt.
+- **Grauer Streifen am Randsteinanfang:** Den Farbstreifen unter dem Randsteinende durchlaufen lassen und die Lackfläche bis an die weiße Linie führen.
+- **Karierte Ziellinie:** nur weiße Felder auf den Asphalt malen, dazu vorn und hinten eine weiße Linie; keine schwarzen Felder.
+- **Palmen wie Schirme:** Wedel schmaler (Breite .27 der Länge), stärker gebogen und Fiedern hängend (`koe` in `palmFoto`, bisher nur Miami).
+- **Bau wirkt verloren auf der Wiese:** in echt stehen Terrasse, Schirme, Planendach und Zelte dicht daneben; nicht nur den Hauptbau nach Foto bauen.
+- **Stoffplane am Zaun:** Falten als Geometrie alle 25 cm auf dunklem Gewebe, kein Trapezblech.
+
 ### Austin (25.12.)
 - **Bemalung fehlt still:** `node --check` meldet eine Variable nicht, die nur in einer anderen Funktion deklariert ist; der Fehler verschwand im `try` und die ganze Bemalung war weg. Nach jedem Neubau die Fehlerzähler abfragen (`__cotaLackF`, `__cotaBauF` müssen leer sein, `__cotaLack` ungefähr gleich groß).
 - **Rot wirkt flach gesehen rosa:** `lam()` legt über jedes Material mit `map === TEX.runoff` einen Himmelsglanz (`sheenMat`). Für Lack `TEX.runoff.clone()` nehmen.

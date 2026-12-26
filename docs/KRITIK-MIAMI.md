@@ -57,15 +57,15 @@ Tribüne Kurve 12 73 Grad, Klub Kurve 3 68, Zeltreihe 66, Haupttribüne 60, Trib
 - [x] Nach der Übernahme von Miami auf Ladefehler geprüft: Katar, Bahrain, Singapur, Suzuka (je 12 Rundblicke, ohne Fehler, keine dunklen Sandflecken)
 
 ## Kritiker Runde 1 (25.12.): durchgefallen, 5 A, 5 B, 2 C
-- [ ] MI1 (A) Boxengebäude: oberstes Deck ist ein graues Dach ohne Menschen; in echt drittes offenes Deck mit weißer Brüstung, dichtem Publikum und zwei Bildschirmen in schrägen Rahmen
-- [ ] MI2 (A) Stadiondach wirkt wie dünne weiße Folie mit Kachelnähten; in echt mittelgraue Platte mit dunklem Fachwerk, Betonpfeiler, rundes Zeichen
-- [ ] MI3 (A) Lackfarben Kurve 1: Blau blass und lila (83,108,165) statt (54,115,218); Türkis stumpf (92,149,164) statt (18,220,220)
-- [ ] MI4 (A) Scheitel Kurve 1: türkises Band endet quer, grauer Streifen, Randstein beginnt mit Lücke als Spitze
-- [ ] MI5 (A) Umfeld Klub und Tribüne Kurve 18/19: allein auf leerer Wiese, Klub auf grauem Sockel
-- [ ] MI6 (B) Marina-Pavillon zu klein und schmal, Kabinen oben und Stoffverkleidung fehlen, Rautenmuster grob
-- [ ] MI7 (B) Palmen: flache Schirme aus breiten Blättern statt hoher Palmen mit überhängenden Fiederwedeln
-- [ ] MI8 (B) graue Wand hinter der Tribüne an Kurve 17
-- [ ] MI9 (B) Sichtschutzzaun Gegengerade wirkt wie Wellblech statt mattem Stoff mit weichen Falten
-- [ ] MI10 (B) Publikum auf den Boxenbalkonen nur eine lockere Reihe
+- [x] (26.12., gebaut und am Bild geprüft) MI1 (A) Boxengebäude: oberstes Deck ist ein graues Dach ohne Menschen; in echt drittes offenes Deck mit weißer Brüstung, dichtem Publikum und zwei Bildschirmen in schrägen Rahmen
+- [x] (26.12., gebaut und am Bild geprüft) MI2 (A) Stadiondach wirkt wie dünne weiße Folie mit Kachelnähten; in echt mittelgraue Platte mit dunklem Fachwerk, Betonpfeiler, rundes Zeichen
+- [x] (26.12., gebaut und am Bild geprüft) MI3 (A) Lackfarben Kurve 1: Blau blass und lila (83,108,165) statt (54,115,218); Türkis stumpf (92,149,164) statt (18,220,220)
+- [x] (26.12., gebaut und am Bild geprüft) MI4 (A) Scheitel Kurve 1: türkises Band endet quer, grauer Streifen, Randstein beginnt mit Lücke als Spitze
+- [x] (26.12., gebaut und am Bild geprüft) MI5 (A) Umfeld Klub und Tribüne Kurve 18/19: allein auf leerer Wiese, Klub auf grauem Sockel
+- [x] (26.12., gebaut und am Bild geprüft) MI6 (B) Marina-Pavillon zu klein und schmal, Kabinen oben und Stoffverkleidung fehlen, Rautenmuster grob
+- [x] (26.12., gebaut und am Bild geprüft) MI7 (B) Palmen: flache Schirme aus breiten Blättern statt hoher Palmen mit überhängenden Fiederwedeln
+- [x] (26.12., gebaut und am Bild geprüft) MI8 (B) graue Wand hinter der Tribüne an Kurve 17
+- [x] (26.12., gebaut und am Bild geprüft) MI9 (B) Sichtschutzzaun Gegengerade wirkt wie Wellblech statt mattem Stoff mit weichen Falten
+- [x] (26.12., gebaut und am Bild geprüft) MI10 (B) Publikum auf den Boxenbalkonen nur eine lockere Reihe
 - [ ] MI11 (C) Start-Ziel-Linie: Karos grau, Randlinie unterbrochen, Fahrbahn davor vollflächig türkis statt grau
-- [ ] MI12 (C) Schrägstützen des Stadiondachs ohne Anschluss
+- [x] (26.12., gebaut und am Bild geprüft) MI12 (C) Schrägstützen des Stadiondachs ohne Anschluss
