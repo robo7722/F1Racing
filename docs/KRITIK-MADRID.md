@@ -42,16 +42,25 @@ Haupttribüne 78 Grad, Außenring Monumental 78, Boxen 73, Halle 14 68, Innenrin
 | Andere Strecken | Spielberg unverändert (245 Netze, 11.324.171 Punkte, gleiche Prüfsumme), gemessen vor dem Zusammenfassen der Tribünennetze, das nur im Madrid-Block steht; übrige Strecken nicht geladen |
 | Leistung mit 23 Autos, nach Neustart | 332 Zeichenaufrufe (vorher 266), 933.000 Dreiecke im Mittel (vorher 778.000), höchstens 1.441.000 (vorher 1.284.000) |
 | Leistung ohne Autos | 259 Zeichenaufrufe (vorher 184), 617.000 Dreiecke (vorher 446.000), höchstens 776.000 (vorher 630.000) |
+| Nachprüfung 26.12. nach den Restarbeiten | 342 Aufrufe, 938.000 Dreiecke mit Autos (höchstens 1.452.000); 269 / 623.000 ohne Autos |
+| Klipp-Prüfung 26.12., alle Netze sichtbar | 68 und 45 Meldungen (1.589 Objekte, 6.378 und 17.893 Punkte); per Strahl aus Fahrersicht 6 von 81 Stellen möglich, diese 6 nicht einzeln angesehen |
+| Splitter, Büsche, Ladefehler 26.12. | 0; 1 von 1.231 Büschen berührt ein Bauwerk (m 1760 rechts, nicht angesehen); `FEHLER_SEITE []` |
+| Spielberg 26.12. | unverändert (245 / 11324171 / 2394134697.7) |
 
 ## Offen
 - [ ] Kritiker; Probefahrt des Nutzers (neue Linie, Höhen, Querneigung, Banden)
-- [ ] Leistung liegt über dem alten Stand (25 % mehr Zeichenaufrufe, 20 % mehr Dreiecke); Bildrate am Handy nicht geprüft
-- [ ] rechts m 2700 bis 2790 nur Wiese mit Büschen
-- [ ] Bildwände an der Schikane kleiner als auf dem Foto und ohne Gerüstrahmen
-- [ ] Bremstafeln weiß statt blau
-- [ ] Bande um m 1650: Wechsel von Hellblau auf Schwarz liegt anders als auf dem Foto
-- [ ] Wellendach der Plaza als Drahtgeflecht statt Schachbrettmuster
-- [ ] zweite Unterführung innen heller als auf dem Foto, Ziegelfeld neben der Einfahrt fehlt
-- [ ] Palmen dichter und gedrungener als auf dem Foto
+- [ ] Leistung liegt 10 Zeichenaufrufe über der Vorgabe (342 statt höchstens 332); Bildrate am Handy nicht geprüft
+- [x] rechts m 2700 bis 2790 nur Wiese mit Büschen → Sandplatz an Kurve 12 gebaut 26.12.
+- [x] Bildwände an der Schikane kleiner als auf dem Foto und ohne Gerüstrahmen → behoben 26.12.; Büsche davor gelichtet, Tafel 100 steht jetzt 42 m näher an der Schikane, Erde dunkler
+- [x] Bremstafeln weiß statt blau → Tafeln 150 und 100 hellblau, die 50 weiß wie auf Foto 04
+- [x] Bande um m 1650: Wechsel von Hellblau auf Schwarz liegt anders als auf dem Foto → behoben 26.12.
+- [x] Wellendach der Plaza als Drahtgeflecht statt Schachbrettmuster → Schachbrett als Textur 26.12.
+- [x] zweite Unterführung innen heller als auf dem Foto, Ziegelfeld neben der Einfahrt fehlt → behoben 26.12.; von innen bleibt die Fahrbahn lesbar
+- [x] Palmen dichter und gedrungener als auf dem Foto → schlanker 26.12.
 - [ ] Tribünen im Spiel voll besetzt, auf den Rundgangsfotos leer
 - [ ] Mappe ohne die Blicke 12, 17, 19 und 22: Standort des Fotos nicht genau getroffen (07 nur weggelassen, um bei 18 Paaren zu bleiben)
+- [ ] Klipp-Stellen aus Fahrersicht ansehen: m 1294, 2764, 2886, 2894, 4033, 4897; dazu Busch m 1760 rechts
+- [ ] kein voller Rundgang nach den Restarbeiten, nur Mappe (18 Blicke) und Einzelstellen
+- [ ] Foto 06: Stirn der Tribüne GC05 ist eine geschlossene graue Wand, auf dem Foto offenes Gerüst; Hügel dort stärker bewachsen als auf dem Foto
+- [ ] Foto 13: Türme der blauen Brücke noch etwas höher und näher als auf dem Foto
+- [ ] Foto 02: Dachaufbauten des Rundbaus aus diesem Blick nicht zu sehen; Foto 09: rechts Mauer statt Baum; Foto 15 und 18: Kamerastandort nicht deckungsgleich
