@@ -658,6 +658,15 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Böschung des Nachbarteils schiebt sich vor die Mauer (Suzuka m 1755 bis 1862):** `hangVorBande([[von, bis, Seite]])` teilt die Wiese dort fein und legt sie vor der Mauer unter die Straße, Zähler `__hangVorBande`. Eigene Asphaltflächen bleiben bis zur Mauer auf Straßenhöhe, nicht auf `placeY`.
 - **`bandenboden.js` maß feste Banden ohne Straßenhöhe (26.12.):** `bankY` enthält `ELEV` nicht; alle Werte hängen dann am Höhenprofil (Barcelona, Monaco, Baku) und verdecken echte Funde. Behoben. Hängen Meldungen am Höhenprofil statt an Orten, zuerst das Messskript prüfen.
 
+### Tageszeit im Rennen (Abu Dhabi, 26.12.)
+- **Licht während des Rennens ändern ohne Ruckler (`ABEND`):** Lichtanzahl und Shader nie ändern, nur Werte. Spiegelung und Umgebungslicht vor dem Start für fünf Zustände berechnen und mischen; Himmel in zwei Würfeln überblenden, die nächste Stufe eine Seite je Bild. `scene.fog` nie neu anlegen, nur Farbe setzen. Geprüft: 0,5 ms Rechenzeit je Schritt, keine neuen Shader oder Texturen.
+- **Prüfen:** `window.__abend = 0 … 1` stellt den Zeitpunkt fest. Danach Fahrbahnfarbe messen: Fällt das Sonnenlicht weg, bleibt der Blaustich von Flutlicht und Umgebung übrig (Farbe `fl` je Zustand).
+- **Dämmerung zu bunt:** Himmelsfarben wirken durch die Bildabstimmung viel satter als der Farbwert; Mitte und Horizont fast grau ansetzen.
+
+### Fotoabstimmung (26.12.)
+- **Fotolook an Rennfotos messen** (Helligkeitsstufen, Buntheit, Farbton Grün und Himmel), dann nur helle, wenig bunte Flächen und Grün verändern. Fast neutrale Flächen ausnehmen, sonst wird die weiße Linie bläulich; Schwarzpunkt an dunklen Banden prüfen.
+- **Shader ausprobieren ohne Neubau:** `finishPass.material.fragmentShader` ersetzen und `needsUpdate = true`.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

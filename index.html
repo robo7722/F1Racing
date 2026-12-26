@@ -3577,7 +3577,7 @@ function buildComposer() {
   applyLook();
 }
 /* Fotoabstimmung aller Strecken (P15). Klassiker behalten ihr Fernsehbild, Spielberg ist abgenommen und bleibt unverändert, bis der Nutzer es freigibt. */
-const FOTO = { an: 1, tag: [.65, 1, .1, .012], nacht: [0, 1, 0, 0], set(v) { const ab = !FOTO.an || FOTO.ohne(); v.set(...(ab ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : FOTO.tag)); }, ohne: () => TRK === TRACKS.rbr };
+const FOTO = { an: 1, tag: [.65, 1, .1, .012], nacht: [0, 1, 0, 0], set(v) { const ab = !FOTO.an || FOTO.ohne(); v.set(...(ab ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : TH.nachtT ? FOTO.tag.map((a, i) => a + (FOTO.nacht[i] - a) * TH.nachtT) : FOTO.tag)); }, ohne: () => TRK === TRACKS.rbr };
 function applyLook() {
   if (!composer || !TH) return;
   const L = TH.look || {}; bloomPass.strength = L.bloom ?? .5; bloomPass.threshold = L.thr ?? .9; bloomPass.radius = L.rad ?? .45;
@@ -3751,7 +3751,7 @@ function wxTheme(T, k) { const hv = k === 'heavy', W = Object.create(T), L0 = T.
 function applyAtmo() {
   const u = skyMat.uniforms; u.top.value.setHex(TH.sky[0]); u.mid.value.setHex(TH.sky[1]); u.hor.value.setHex(TH.sky[2]);
   u.sunDir.value.set(...TH.sunDir).normalize(); u.sunCol.value.setHex(TH.sunCol); u.cloudCol.value.setHex(TH.cloudCol || 0xffffff); if (TH.cloudRGB) u.cloudCol.value.setRGB(...TH.cloudRGB); u.cloud.value.set(...(TH.clouds || [0, .6, 1, 0]));
-  scene.fog = new THREE.Fog(TH.fog, TH.fogNear, TH.fogFar);
+  if (scene.fog && scene.fog.isFog) { scene.fog.color.setHex(TH.fog); scene.fog.near = TH.fogNear; scene.fog.far = TH.fogFar; } else scene.fog = new THREE.Fog(TH.fog, TH.fogNear, TH.fogFar);   /* dasselbe Objekt behalten: ein neues lässt three.js jeden Werkstoff neu prüfen */
   hemi.color.setHex(TH.hemi[0]); hemi.groundColor.setHex(TH.hemi[1]); hemi.intensity = TH.hemi[2];
   sun.color.setHex(TH.lightCol ?? TH.sunCol); sun.intensity = TH.sunI;
   _fd.set(...(TH.fluDir || [.25, 1, .3])).normalize(); flood.intensity = TH.flood; flood.color.setHex(TH.floodCol ?? 0xfff4e6);
@@ -3764,6 +3764,7 @@ function applyWeather(k, force) {
   if (!WXLV[k]) k = 'dry';
   if (!TRK || !WX.th0) { Object.assign(WX, WXLV[k], { cur: k, on: k !== 'dry' }); return; }   // noch keine Strecke gebaut: buildTrack wendet es am Ende an
   if (WX.cur === k && WX.bid === BID && !force) return;
+  ABEND.aus(true);
   const was = WX.ssr; Object.assign(WX, WXLV[k], { cur: k, on: k !== 'dry', bid: BID });
   TH = WX.on ? wxTheme(WX.th0, k) : WX.th0; const day = WX.on && !TH.night;
   applyAtmo();
@@ -4019,10 +4020,11 @@ const SKYRES = isTouch ? 768 : 1024, cubeOpt = t => ({ type: t, generateMipmaps:
 const SKYC = { rt: new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)), cl: new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)), rot: 0 };
 SKYC.cam = new THREE.CubeCamera(1, 6000, SKYC.rt); SKYC.clCam = new THREE.CubeCamera(1, 6000, SKYC.cl); skyScene.add(SKYC.cam, SKYC.clCam);
 const skyBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({
-  uniforms: { tSky: { value: SKYC.rt.texture }, tCl: { value: SKYC.cl.texture }, uRot: { value: 0 } },
+  uniforms: { tSky: { value: SKYC.rt.texture }, tCl: { value: SKYC.cl.texture }, uRot: { value: 0 }, tSky2: { value: SKYC.rt.texture }, uMix: { value: 0 }, uSon: { value: new THREE.Vector4(0, 1, 0, 0) }, uSonC: { value: new THREE.Color() } },
   vertexShader: 'varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = vec4(p.xy, p.w, p.w); }',   /* genau auf der Fernebene: mit 0.99999 lag der Himmel bei kleiner Nahgrenze (Cockpit 7 cm) vor allem ab ~5 km und übermalte ferne Berge (wandernde Schnittkante) */
-  fragmentShader: `uniform samplerCube tSky, tCl; uniform float uRot; varying vec3 vDir;
-    void main(){ vec3 d = normalize(vDir); vec3 c = textureCube(tSky, d).rgb; float cr = cos(uRot), sr = sin(uRot);
+  fragmentShader: `uniform samplerCube tSky, tCl, tSky2; uniform float uRot, uMix; uniform vec4 uSon; uniform vec3 uSonC; varying vec3 vDir;
+    void main(){ vec3 d = normalize(vDir); vec3 c = textureCube(tSky, d).rgb; if (uMix > 0.0) c = mix(c, textureCube(tSky2, d).rgb, uMix);   /* Sonnenuntergang (ABEND): zwei Himmelsstufen, die Sonnenscheibe wandert stetig */
+      if (uSon.w > 0.0) c += uSonC * (uSon.w * pow(max(dot(d, uSon.xyz), 0.0), 1800.0) * smoothstep(-0.02, 0.004, d.y)); float cr = cos(uRot), sr = sin(uRot);
       vec4 k = textureCube(tCl, vec3(cr * d.x - sr * d.z, d.y, sr * d.x + cr * d.z)); c = c * (1.0 - k.a) + k.rgb;
       gl_FragColor = vec4(c, 1.0);
       #include <tonemapping_fragment>
@@ -4031,6 +4033,7 @@ const skyBox = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMa
   side: THREE.BackSide, depthWrite: false, fog: false }));
 skyBox.frustumCulled = false; skyBox.renderOrder = 1e6; scene.add(skyBox);
 function bakeSky() {
+  { const q = skyBox.material.uniforms; q.tSky.value = q.tSky2.value = SKYC.rt.texture; q.uMix.value = 0; q.uSon.value.w = 0; }
   const prev = renderer.getRenderTarget(), pa = renderer.autoClear, cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), U = skyMat.uniforms, cl0 = U.cloud.value.x, hz0 = U.haze.value;
   renderer.autoClear = true;
   U.cloud.value.x = 0; SKYC.cam.update(renderer, skyScene); U.cloud.value.x = cl0;   // Grundhimmel mit Dunst, ohne Wolken
@@ -4038,8 +4041,8 @@ function bakeSky() {
   renderer.setClearColor(cc, ca); renderer.setRenderTarget(prev); renderer.autoClear = pa; scene.background = null;
 }
 function skyTick(dt) { SKYC.rot += dt * 0.0022; skyBox.material.uniforms.uRot.value = SKYC.rot; }
-function applySky() {
-  { const sk = TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8]; MIRMAT.emissive.setHex(sk[1]).lerp(new THREE.Color(sk[0]), 0.25).multiplyScalar(TH.night ? 0.5 : 0.8); MIRNACHT.value = TH.night ? 1 : 0; MIRRAND.value.set(...(TH.sandBands ? [0.42, 0.36, 0.26] : [0.20, 0.24, 0.12])); }   /* Rückspiegel zeigen den Himmel dieser Strecke, nicht den Boden */
+function applySky(nurWerte) {
+  { const sk = TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8]; MIRMAT.emissive.setHex(sk[1]).lerp(new THREE.Color(sk[0]), 0.25).multiplyScalar(TH.night ? 0.5 : 0.8); MIRNACHT.value = TH.night ? 1 : TH.nachtT || 0; MIRRAND.value.set(...(TH.sandBands ? [0.42, 0.36, 0.26] : [0.20, 0.24, 0.12])); }   /* Rückspiegel zeigen den Himmel dieser Strecke, nicht den Boden */
   const u = skyPB.material.uniforms, P = TH.phys || {};
   u.turbidity.value = P.turb ?? 4; u.rayleigh.value = P.ray ?? 1.5; u.mieCoefficient.value = P.mie ?? .005; u.mieDirectionalG.value = P.g ?? .8; u.skyGain.value = P.gain ?? 1;
   u.sunPosition.value.copy(skyMat.uniforms.sunDir.value); u.sunCosU.value = TH.sunCos ?? 0.99995667; skyMat.uniforms.sunExp.value = TH.sunExp ?? 900; skyMat.uniforms.haze.value = TH.haze ?? 0; skyMat.uniforms.hazeCol.value.setHex(TH.hazeCol ?? 0xffffff);
@@ -4047,7 +4050,7 @@ function applySky() {
   if (!skyMat.uniforms.tWa.value) for (const [u, k] of [['tWa', 'wolken_a'], ['tWb', 'wolken_b']]) { const im = ACG[k], t = im ? new THREE.Texture(im) : NOISE_TEX; if (im) { t.wrapS = THREE.RepeatWrapping; t.wrapT = k === 'wolken_a' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; } skyMat.uniforms[u].value = t; }
   { const A = TH.abend; u.uGw.value = A ? A[0] : 0; u.uGs.value = A && A[2] !== undefined ? A[2] : 1; u.uGt.value = A && A[3] || 0;   /* vierter Wert 1: Tag, Horizont gegenüber der Sonne ohne violette Dämmerung */   /* dritter Wert: Sonnenscheibe, 0 bei schwarzer Nacht */
     if (A) ['uGa', 'uGb', 'uGc'].forEach((k, i) => u[k].value.setHex(TH.sky[i]).multiplyScalar(A[1])); }
-  bakeSky();
+  if (!nurWerte) bakeSky();
 }
 const pmrem = new THREE.PMREMGenerator(renderer);
 let envRT = null;
@@ -4077,7 +4080,7 @@ function envProbe(es) {   // Umgebung -> Kugelflächenfunktionen (9 Koeffiziente
   } catch (e) { console.warn('probe', e); ENVP.probe.sh.zero(); return false; }
 }
 function buildEnv(groundCol) {
-  const es = new THREE.Scene(), tmp = [], night = !!(TH && TH.night);
+  const es = new THREE.Scene(), tmp = [], night = !!(TH && TH.night), nT = TH && !TH.night && TH.nachtT || 0;
   const s = new Sky(); s.material = skyPB.material; s.scale.setScalar(50); if (!(TH && TH.envSky)) es.add(s);
   const mk = (geo, color, y) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); m.position.y = y; es.add(m); tmp.push(m); return m; };
   const gc = new THREE.Color(groundCol);
@@ -4093,12 +4096,75 @@ function buildEnv(groundCol) {
   // Spiegelungen wie auf echtem Klarlack: fotografierte Wolken am Himmel, unregelmäßige Kante aus Bäumen, Tribünen und Boxen statt eines glatten Bandes
   const envT = []; if (!night && !(TH && TH.envSky) && ACG.wolken_a) { const t = new THREE.Texture(ACG.wolken_a); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.x = 2; t.needsUpdate = true; envT.push(t); const m = new THREE.Mesh(new THREE.SphereGeometry(70, 48, 16, 0, Math.PI * 2, .38, 1.08), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(1.5, 1.48, 1.44) })); es.add(m); tmp.push(m); }
   { let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647, wald = TH && TH.trees === 'forest'; for (let k = 0; k < 26; k++) { const a = (k + rn() * .8) / 26 * Math.PI * 2, hell = k % 7 === 2, h = hell ? 5 + rn() * 3 : 5 + rn() * 7, m = mk(new THREE.PlaneGeometry(hell ? 15 : 6 + rn() * 9, h), night ? 0x0a0a0e : hell ? 0x8f9294 : wald ? new THREE.Color(0x1c2a15).multiplyScalar(.7 + rn() * .9) : new THREE.Color(0x55524b).multiplyScalar(.6 + rn() * .8), 0); m.position.set(Math.cos(a) * 52, -3 + h / 2, Math.sin(a) * 52); m.lookAt(0, m.position.y, 0); } }
+  if (nT) { for (const m of tmp) m.material.color.multiplyScalar(1 - .88 * nT);   /* Abu Dhabi, Rennen in die Nacht: Umgebung dunkler, dafür spiegeln sich zunehmend die Flutlichter */
+    for (let k = 0; k < 8; k++) { const a = (k + 0.5) / 8 * Math.PI * 2, m = mk(new THREE.PlaneGeometry(7, 2.2), new THREE.Color(5.5, 5.4, 5.2).multiplyScalar(nT), 0); m.position.set(Math.cos(a) * 34, 15 + (k % 2) * 5, Math.sin(a) * 34); m.lookAt(0, 0, 0); } }
   const rt = pmrem.fromScene(es, 0.012);   /* schärfere Spiegelung: Klarlack zeigt Wolkenkanten */
   for (const t of envT) t.dispose();
   if (envRT) envRT.dispose(); envRT = rt;
   ENVP.tex = rt.texture; ENVP.on = envProbe(es); scene.environment = ENVP.on ? null : rt.texture;
   for (const m of tmp) { m.geometry.dispose(); m.material.dispose(); }
 }
+/* Abu Dhabi: Das Rennen führt durch den Sonnenuntergang in die Nacht (P16). q = 0 am Start, 1 mit Beginn der letzten Runde, unabhängig von der Rundenzahl (Fortschritt des Führenden).
+   Farben, Nebel und Lichtstärken laufen stetig. Der Himmel liegt in zwei Würfeln, die ineinander übergehen; die nächste Stufe entsteht im Hintergrund, eine Seite je Bild.
+   Umgebungslicht und Spiegelung sind vor dem Start für fünf Zustände berechnet und werden gemischt (kein Auslesen, kein neuer Shader im Rennen). Schatten wirft immer das Flutlicht, sie bleiben also gültig. */
+const ABEND = {
+  an: false, q: 0, k: -1, seite: -1, bank: null, ST: 24, zuletzt: -1,
+  Z: [   /* q; Himmel oben/Mitte/Horizont; Höhe der Sonne; Sonnenfarbe; Sonne; Scheibe; Dunst, Farbe; Nebel; Umgebungslicht; Flutlicht; Fernlicht nlM; Kulisse; Nacht */
+    { q: 0, sky: [0x456496, 0x8f9db0, 0xe9c796], el: .118, sunCol: 0xffa860, light: 0xffeede, sunI: 1.7, son: 1, haze: .36, hazeCol: 0xdcb48c, fog: 0xa8947f, hemi: .68, flood: 2.5, fl: 0xeaf1ff, m: [.2, .8], kul: 1.45, n: 0 },
+    { q: .3, sky: [0x3a4c74, 0x837d8e, 0xe2a474], el: .057, sunCol: 0xff8c48, light: 0xf6f2ee, sunI: 1, son: 1, haze: .42, hazeCol: 0xc09478, fog: 0x8c7a70, hemi: .5, flood: 2.7, fl: 0xeaf1ff, m: [.12, .62], kul: 1, n: 0 },
+    { q: .5, sky: [0x2c3c60, 0x585a72, 0xbc8870], el: -.012, sunCol: 0xc87850, light: 0xf0ecec, sunI: .3, son: .5, haze: .36, hazeCol: 0x847068, fog: 0x5c5458, hemi: .36, flood: 3.3, fl: 0xf2f1f8, m: [.08, .48], kul: .62, n: .3 },
+    { q: .72, sky: [0x182338, 0x2c3546, 0x5a5254], el: -.08, sunCol: 0x382c30, light: 0xf0ecea, sunI: 0, son: 0, haze: .24, hazeCol: 0x3c3a40, fog: 0x302f36, hemi: .24, flood: 4.2, fl: 0xf4f1f5, m: [.04, .3], kul: .3, n: .72 },
+    { q: 1, sky: [0x05070c, 0x0c0e15, 0x1f1e22], el: -.16, sunCol: 0x000000, light: 0xf0ecea, sunI: 0, son: 0, haze: .1, hazeCol: 0x1c1a20, fog: 0x18181f, hemi: .16, flood: 4.8, fl: 0xf4f1f5, m: [.02, .2], kul: .13, n: 1 }],
+  bei(q) { const Z = ABEND.Z; let i = 0; while (i < Z.length - 2 && q > Z[i + 1].q) i++; const a = Z[i], b = Z[i + 1], f = clamp((q - a.q) / (b.q - a.q), 0, 1), z = (x, y) => x + (y - x) * f, h = (x, y) => Math.round(z(x >> 16, y >> 16)) << 16 | Math.round(z(x >> 8 & 255, y >> 8 & 255)) << 8 | Math.round(z(x & 255, y & 255));
+    return { i, f, z: { sky: a.sky.map((c, j) => h(c, b.sky[j])), el: z(a.el, b.el), sunCol: h(a.sunCol, b.sunCol), light: h(a.light, b.light), sunI: z(a.sunI, b.sunI), son: z(a.son, b.son), haze: z(a.haze, b.haze), hazeCol: h(a.hazeCol, b.hazeCol), fog: h(a.fog, b.fog), hemi: z(a.hemi, b.hemi), flood: z(a.flood, b.flood), fl: h(a.fl, b.fl), m: [z(a.m[0], b.m[0]), z(a.m[1], b.m[1])], kul: z(a.kul, b.kul), n: z(a.n, b.n) } }; },
+  thema(q, d) {   /* Thema der Strecke für diesen Zeitpunkt */
+    const { z } = ABEND.bei(q), B = WX.th0, r = Math.hypot(B.sunDir[0], B.sunDir[2]), c = Math.sqrt(1 - z.el * z.el) / r;
+    return Object.assign(d || Object.assign({}, B), { sky: z.sky, sunDir: [B.sunDir[0] * c, z.el, B.sunDir[2] * c], sunCol: z.sunCol, lightCol: z.light, sunI: z.sunI, haze: z.haze, hazeCol: z.hazeCol, fog: z.fog, hemi: [B.hemi[0], B.hemi[1], z.hemi], flood: z.flood, floodCol: z.fl, abend: [B.abend[0] + (1 - B.abend[0]) * z.n, B.abend[1], z.son], flare: B.flare * z.son, rays: B.rays * z.son, nachtT: z.n }); },
+  start() {
+    const soll = TRK === TRACKS.yas && !WX.on && S.mode === 'race' && !QL;
+    if (!soll) { ABEND.aus(); return; }
+    if (!ABEND.bank || ABEND.bid !== BID) ABEND.vorbereiten();
+    ABEND.an = true; ABEND.bid = BID; TH = ABEND.th = ABEND.thema(0); ABEND.q = ABEND.ziel0 = 0; ABEND.setzen(0, true); },
+  vorbereiten() {
+    ABEND.frei(); const B = ABEND.bank = [], kul = ABEND.kul = WX.nofog.map(m => [m, m.color.clone()]), alt = TH;
+    if (envRT) { envRT.dispose(); envRT = null; }
+    for (const s of ABEND.Z) { TH = ABEND.thema(s.q); applyAtmo(); applySky(true); buildEnv(0x8a7658); B.push({ rt: envRT, sh: ENVP.probe.sh.coefficients.map(c => c.clone()) }); envRT = null; }
+    TH = alt;
+    const V = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    ABEND.env ||= B[0].rt.clone();
+    ABEND.misch ||= new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, f: { value: 0 } }, vertexShader: V, fragmentShader: 'uniform sampler2D a, b; uniform float f; varying vec2 vUv; void main(){ gl_FragColor = mix(texture2D(a, vUv), texture2D(b, vUv), f); }', depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped: false }));
+    ABEND.misch.frustumCulled = false; ABEND.msz ||= new THREE.Scene().add(ABEND.misch); ABEND.mcam ||= new THREE.Camera();
+    ABEND.rt2 ||= new THREE.WebGLCubeRenderTarget(SKYRES, cubeOpt(THREE.HalfFloatType)); },
+  frei() { if (ABEND.bank) for (const b of ABEND.bank) b.rt.dispose(); ABEND.bank = null; },
+  aus(ohneHimmel) { if (!ABEND.an) return; ABEND.an = false; for (const [m, c] of ABEND.kul) m.color.copy(c); NACHT.u.nlM.value.set(.12, .62); ABEND.seite = -1; ABEND.k = -1;
+    if (TH === ABEND.th) { TH = WX.th0; if (!ohneHimmel && TRK === TRACKS.yas) { applyAtmo(); applySky(); buildEnv(0x8a7658); applyLook(); } } },
+  backe(ziel, stufe, seite) {   /* eine Seite des Himmelswürfels für eine Stufe zeichnen; die Sonnenscheibe zeichnet skyBox selbst */
+    const live = TH, u = skyPB.material.uniforms, prev = renderer.getRenderTarget(), pa = renderer.autoClear, e = Math.min(1, stufe / ABEND.ST), cl = skyMat.uniforms.cloud.value;
+    TH = ABEND.thema(e); applyAtmo(); applySky(true); u.uGs.value = 0; u.sunCosU.value = 1; const c0 = cl.x; cl.x = 0;
+    renderer.autoClear = true; for (let f = seite < 0 ? 0 : seite; f <= (seite < 0 ? 5 : seite); f++) { renderer.setRenderTarget(ziel, f); renderer.render(skyScene, SKYC.cam.children[f]); }
+    cl.x = c0; renderer.setRenderTarget(prev); renderer.autoClear = pa; TH = live; },
+  setzen(q, sofort) {
+    const { i, f, z } = ABEND.bei(q), U = skyBox.material.uniforms; ABEND.thema(q, TH);
+    if (sofort) { const k = Math.min(ABEND.ST - 1, Math.floor(q * ABEND.ST)); ABEND.k = k; ABEND.A = SKYC.rt; ABEND.B = ABEND.rt2; ABEND.seite = -1; ABEND.backe(ABEND.A, k, -1); ABEND.backe(ABEND.B, k + 1, -1); }
+    else if (ABEND.seite >= 0) { ABEND.backe(ABEND.A, ABEND.k + 1, ABEND.seite); if (++ABEND.seite > 5) { ABEND.seite = -1; const a = ABEND.A; ABEND.A = ABEND.B; ABEND.B = a; } }
+    else if (q * ABEND.ST >= ABEND.k + 1 && ABEND.k < ABEND.ST - 1) { ABEND.k++; ABEND.seite = 0; }
+    const warten = ABEND.seite >= 0;
+    U.tSky.value = ABEND.A.texture; U.tSky2.value = ABEND.B.texture; U.uMix.value = warten ? 1 : clamp(q * ABEND.ST - ABEND.k, 0, 1);
+    applyAtmo(); applySky(true); U.uSon.value.set(...skyMat.uniforms.sunDir.value.toArray(), z.son * 5); U.uSonC.value.copy(skyPB.material.uniforms.uGc.value);
+    const P = ENVP.probe.sh.coefficients, a = ABEND.bank[i], b = ABEND.bank[i + 1]; for (let j = 0; j < 9; j++) P[j].lerpVectors(a.sh[j], b.sh[j], f);
+    if (sofort || Math.abs(q - ABEND.zuletzt) > .004) { ABEND.zuletzt = q; const m = ABEND.misch.material.uniforms, prev = renderer.getRenderTarget(); m.a.value = a.rt.texture; m.b.value = b.rt.texture; m.f.value = f; renderer.setRenderTarget(ABEND.env); renderer.render(ABEND.msz, ABEND.mcam); renderer.setRenderTarget(prev); }
+    ENVP.tex = ABEND.env.texture; scene.environment = ENVP.on ? null : ENVP.tex;
+    NACHT.u.nlM.value.set(...z.m); for (const [m, c] of ABEND.kul) m.color.copy(c).multiplyScalar(z.kul);
+    if (composer && finishPass) FOTO.set(finishPass.uniforms.uFoto.value); },
+  tick(dt) {
+    if (!ABEND.an) return; if (TH !== ABEND.th || TRK !== TRACKS.yas || ABEND.bid !== BID) { ABEND.an = false; return; }
+    if (window.__abend !== undefined) { if (window.__abend !== ABEND.q) { ABEND.q = window.__abend; ABEND.setzen(ABEND.q, true); } return; }
+    if (paused || !running) return;
+    const c = order[0], g = Math.max(1, S.laps), soll = raceState === 'race' && c && c.lapsDone >= 0 ? clamp((c.lapsDone + modL(c.d) / L) / (g > 1 ? g - 1 : .85), 0, 1) : leaderFinished ? 1 : 0;
+    const q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.q = ABEND.ziel0 = q; ABEND.setzen(q); },
+  ziel0: 0,
+};
+window.__ABEND = ABEND;
 
 /* ======================= Effekte ======================= */
 // Luftstreifen bei hohem Tempo (im Kameraraum)
@@ -18476,7 +18542,7 @@ function startRace() {
   { const hd = byCode(S.driver); document.body.classList.toggle('noBoost', !!SERIES[SER].noBoost || !!(hd && HIST_CAR[hd.team])); }   // Klassiker: kein ERS – Boost-Taste und Batterie weg
   diff = DIFF[S.diff] || DIFF.mid;
   seriesProfiles();
-  placeOnGrid(); if (pl && pl.mesh && pl.mesh.H && typeof ac !== 'undefined' && ac) histSnd(pl.mesh.H.snd); warmRace(); visorNew(); document.body.classList.add('warmhelm'); setTimeout(() => document.body.classList.remove('warmhelm'), 1800);   /* Helmrand einmal unsichtbar zeichnen lassen */
+  ABEND.start(); placeOnGrid(); if (pl && pl.mesh && pl.mesh.H && typeof ac !== 'undefined' && ac) histSnd(pl.mesh.H.snd); warmRace(); visorNew(); document.body.classList.add('warmhelm'); setTimeout(() => document.body.classList.remove('warmhelm'), 1800);   /* Helmrand einmal unsichtbar zeichnen lassen */
   DYN.acc = DYN.n = DYN.bad = DYN.calm = 0; DYN.tChg = performance.now() + 5000;   /* Auflösung in den ersten 15 s nicht umschalten: jede Umschaltung legt alle Render-Ziele neu an (Hänger genau am Start) */
   raceSongPick(false);
   $('#hud').style.visibility = ''; running = true; hadRace = true; paused = false; resultsShown = false; raceState = 'lights'; lightsT = 0; lightsOut = 5 + Math.random() * 1.4;
@@ -19650,7 +19716,7 @@ function drawWheel(dt) {
   GUMMI.w.value = pl && raceState !== 'grid' && pl.lapsDone >= 0 ? clamp((pl.lapsDone + modL(pl.d) / L) / Math.max(1, S.laps), 0, 1) : 0;
   GUMMI.v.value = pl ? Math.min(1, Math.abs(pl.v || 0) / 45) : 0;
   if (cockOn && cockOn.tp.ckTop && !cockOn.tp.ckTop.done) ckTopDraw(cockOn.tp.ckTop);   // v3.06: Bild von oben, sobald die Lack-Textur da ist
-  CKFILL.value = TH && TH.night ? CKFILL_NIGHT : 0;   /* Cockpit bei Nacht leicht aufgehellt (ckFill) */
+  CKFILL.value = TH && TH.night ? CKFILL_NIGHT : TH && TH.nachtT ? CKFILL_NIGHT * TH.nachtT : 0;   /* Cockpit bei Nacht leicht aufgehellt (ckFill) */
   SW.g.visible = running && (S.cam === 2 || S.cam === 3) && !pl.mesh.road && !pl.mesh.kart && !pl.mesh.hist;   /* auch in der TV-Kamera: Blick von oben ins modellierte Cockpit mit Lenkrad und Händen */   // Roadster und Kart haben ihr eigenes rundes Lenkrad am Auto
   if (pl.mesh.tp) { SW.g.position.set(...(pl.mesh.tp.M.swPos || [0, 0.605, 0.98])); SW.g.scale.setScalar(pl.mesh.tp.M.swS || 1); }   // Lenkradposition je Modell (F2 sitzt weiter hinten und tiefer)
   document.body.classList.toggle('cockpit', running && S.cam === 2);
@@ -19760,7 +19826,7 @@ function updateCamera(dt) {
     { const flat = S.cam === 3; if (flat !== haloFlatOn) { haloFlatOn = flat; for (const c of ALL) { const m = c.mesh; if (m && m.tp && m.tp.haloFlat && m.halo) { m.halo.geometry = flat ? m.tp.haloFlat : m.tp.halo; m.halo.material = flat ? m.tp.haloMat : m.tp.glossMat; } } } }   // TV-Kamera: Halo einfarbig in Fahrzeugfarbe, ohne Verlauf
     if (pl.mesh.tp && pl.mesh.halo) { const m = pl.mesh, tp = m.tp, gh = S.cam === 2;   // Cockpit (Test): Halo bleibt sichtbar, aber als „Geister-Halo“ – halbtransparent, auf Blickhöhe fast durchsichtig, nach oben und unten zunehmend deckend
       if (gh !== !!m.haloGh) { m.haloGh = gh;
-        if (gh) { tp.haloGhost ||= haloGhostMat(tp.tk); HALO_L.value = TH.night ? 0.3 : 1; if (!m.haloPre) { m.haloPre = new THREE.Mesh(tp.haloCk || tp.halo, HALO_PRE); m.haloPre.renderOrder = 998; m.haloPre.frustumCulled = false; m.g.add(m.haloPre); } m.halo.geometry = tp.haloCk || tp.halo; m.halo.material = tp.haloGhost; m.halo.renderOrder = 999; m.halo.castShadow = false; }
+        if (gh) { tp.haloGhost ||= haloGhostMat(tp.tk); HALO_L.value = TH.night ? 0.3 : 1 - .7 * (TH.nachtT || 0); if (!m.haloPre) { m.haloPre = new THREE.Mesh(tp.haloCk || tp.halo, HALO_PRE); m.haloPre.renderOrder = 998; m.haloPre.frustumCulled = false; m.g.add(m.haloPre); } m.halo.geometry = tp.haloCk || tp.halo; m.halo.material = tp.haloGhost; m.halo.renderOrder = 999; m.halo.castShadow = false; }
         else { m.halo.geometry = haloFlatOn ? tp.haloFlat : tp.halo; m.halo.material = haloFlatOn ? tp.haloMat : tp.glossMat; m.halo.renderOrder = 0; m.halo.castShadow = true; }
         if (m.haloPre) m.haloPre.visible = gh; } }
     if (pl.mesh.tp || pl.mesh.hist) pl.mesh.helm.position.set(0, S.cam === 3 ? -0.03 : 0, S.cam === 3 ? 0.06 : 0);   // TV-Kamera: Helm leicht nach vorn/unten versetzt – bleibt sichtbar, ohne an der Kamera anzuschneiden
@@ -20936,7 +21002,7 @@ function tick(now, forced) {
   if (!paused) { sparks.update(dt); dust.update(dt); fireworksTick(dt); fwP.update(dt); }
   updateStreaks(dt);
   wxTick(dt, now);
-  skyTick(dt);
+  skyTick(dt); ABEND.tick(dt);
   if (HORIZ) { HORIZ.position.x = camera.position.x; HORIZ.position.z = camera.position.z; }
   // Pause: das Bild steht still, also nur zwei Bilder zeichnen und dann die Grafikkarte schonen
   if (running && paused) { if (pauseDrawn >= 2) return; pauseDrawn++; } else pauseDrawn = 0;

@@ -74,3 +74,6 @@ Runde 2
 - [x] `klippf` 269, `klippd` 271 Meldungen: 266 am Hotel sind der bekannte Fehlalarm, die übrigen Stellen aus der Nähe angesehen, sauber
 - [x] Rundgang alle 40 m in beide Richtungen (m 0 bis 5000) angesehen, keine Keile, keine Risse; Katar geladen, unverändert; Spielberg-Prüfsumme gleich
 - [~] Reste: Yachten einfacher als im Foto, Rand der Hotelhülle aus einem Blick gezackt, Ostende der Haupttribüne; feine Linie bei m 2000 nur, wenn die Kamera genau auf der Mittellinie steht; Probefahrt am Handy
+
+## Sonnenuntergang über das Rennen (26.12.2026, Wunsch des Nutzers)
+Start bei tiefer Sonne, Abendrot um die Rennmitte, danach blaue Stunde, mit Beginn der letzten Runde Nacht unter Flutlicht; unabhängig von der Rundenzahl (Fortschritt des Führenden). Regen, Zeitfahren und Qualifying behalten das bisherige Licht. Baustein `ABEND` in `index.html`. Bildrate am Handy offen.
