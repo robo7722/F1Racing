@@ -52,7 +52,7 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 | Jeddah | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
 | Katar | ✅ | ✅ | – | ✅ | ✅ | ✅ | vorerst fertig 25.12. |
 | Miami | ✅ | ✅ | – | ✅ wz_mia | ✅ | ✅ | vorerst fertig 26.12. |
-| Austin | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_cota | 🔶 | Haupttribüne ✅ | Bot B |
+| Austin | ✅ | ✅ | – | ✅ wz_cota | ✅ | ✅ | vorerst fertig 26.12. |
 | Mexiko | ✅ | ✅ | – | ✅ wz_mex | ✅ | ✅ | vorerst fertig 26.12. |
 | Madrid | 🔶 4 Klipp-Funde | ✅ | 🔶 | ✅ wz_mad | 🔶 | ⬜ | Bot B |
 | Silverstone | ✅ | ✅ | ✅ | ✅ | ✅ | R1 behoben, vorerst fertig 24.12. | Nutzer im Spiel |
@@ -67,8 +67,8 @@ Dem Nutzer um diese Zeit Zusammenfassung mit zwei Bildblättern geschickt.
 ## Aktueller Stand (26.12.2026, ersetzt die älteren Tabellen darüber und darunter)
 | Stand | Strecken |
 |---|---|
-| vorerst fertig (23 von 25) | Mexiko, Miami, Katar, Jeddah, Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain, Nordschleife |
-| umgebaut, noch nicht fertig | Austin (Kritikerfunde AK1 bis AK12 vom 26.12. werden behoben) |
+| vorerst fertig (24 von 25) | Austin, Mexiko, Miami, Katar, Jeddah, Spielberg, Ungarn, Barcelona, Spa, Zandvoort, Monza, Silverstone, Shanghai, Suzuka, Baku, Interlagos, Melbourne, Monaco, Montréal, Singapur, Abu Dhabi, Las Vegas, Bahrain, Nordschleife |
+| umgebaut, noch nicht fertig | – |
 | noch nicht fertig umgebaut | Madrid (Bot baut) |
 
 ## Kritiker-Prüfliste (gleiche Kriterien für alles; ⬜ ungeprüft, ❌ durchgefallen, ✅ bestanden)

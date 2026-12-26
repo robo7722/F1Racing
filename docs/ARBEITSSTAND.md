@@ -14,8 +14,8 @@ Steht seit 23.12.2026 nur noch in `AUFGABEN.md` (Tafel, Punktliste der laufenden
 - Fotos vom Umbau: planetf1.com und f1i.com (nur zum Vergleich, nicht ins Repo).
 
 ## Stand 25.12.2026, 16:30 UTC
-- **21 von 25 vorerst fertig,** zuletzt Jeddah und Katar (25.12.).
-- **Miami:** vorerst fertig 26.12. (22 von 25). **Austin:** Umbau abgeschlossen (`93da2cc`), Prüfläufe laufen am 26.12., danach Kritiker. **Mexiko:** Bot auf `grafik-x`. **Madrid:** offen, Auftrag geschrieben.
+- **24 von 25 vorerst fertig,** zuletzt Miami, Mexiko und Austin (26.12.).
+- **Madrid:** Bot baut auf Branch `grafik-y`, danach übernehmen und Kritiker.
 - **Wartet auf den Nutzer:** Go für das neue Cockpit (CP2, CP3) und für eine Testversion auf `main`.
 
 ## Stand 24.12.2026, 05:15 UTC
