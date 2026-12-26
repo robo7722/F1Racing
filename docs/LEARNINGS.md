@@ -677,6 +677,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Grafikkarte verloren (Handy lange im Hintergrund):** `webglcontextrestored` baut die Strecke neu, geprüft mit `WEBGL_lose_context`.
 - **`ffffff:glas` in `tex.js`** heißt nur „durchsichtig ohne Textur“: In Las Vegas waren es Randlinien und Lampenschein, kein Fund.
 
+### Kontaktschatten an Banden (26.12.)
+- **„Sieht zu pixelig aus“ (Nutzer):** Ein schmaler Verlauf in der Schattenkarte (19 cm je Bildpunkt) zeigt linear gelesen Streifen und Stufen. Mehr Messstrahlen halfen nicht. Lösung: Verlaufsband genau auf der Bandenlinie in die Kachel multiplizieren (`kScene`) und bis 45 m kubisch lesen (`BAKE_NAH`). Jedes Schattenbild vor dem Weitermachen vergrößert und schräg ansehen.
+- **Banden fehlen in der Höhenkarte von oben,** sie sind hauchdünn; Verdeckung dort immer über `WL`/`WR`/`ZWALL` rechnen.
+- **Mindesthelligkeit unter Brücken (`bakeMin`)** gehört in den Backschritt (`aoMin`), beim Lesen hob sie jeden feinen Schatten wieder auf.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
