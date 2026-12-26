@@ -64,3 +64,17 @@ Haupttribüne 78 Grad, Außenring Monumental 78, Boxen 73, Halle 14 68, Innenrin
 - [ ] Foto 06: Stirn der Tribüne GC05 ist eine geschlossene graue Wand, auf dem Foto offenes Gerüst; Hügel dort stärker bewachsen als auf dem Foto
 - [ ] Foto 13: Türme der blauen Brücke noch etwas höher und näher als auf dem Foto
 - [ ] Foto 02: Dachaufbauten des Rundbaus aus diesem Blick nicht zu sehen; Foto 09: rechts Mauer statt Baum; Foto 15 und 18: Kamerastandort nicht deckungsgleich
+
+## Kritiker Runde 1 (26.12.2026): durchgefallen, 4 A, 6 B, 2 C (Bildnamen aus der Mappe)
+- [ ] DK1 A Bild 05: Hang vor der Brückenwand als spitzes, schnurgerades Dreieck; Foto: bewachsene Böschung mit trockenem Gras bis zur Flügelmauer
+- [ ] DK2 A Bild 18: sechs glatte rote Quader hinter der Bande
+- [ ] DK3 A Bild 11: Lack in Kurve 11 bonbonrosa statt mattes Weinrot, Schrift unlesbar
+- [ ] DK4 A Bild 20: Plane über der Unterführung wirkt wie verbogene Betonwand, Pfostenstummel darüber
+- [ ] DK5 B Bild 21: IFEMA-Halle, Glas gleichmäßig türkis, Dach kragt zu weit aus, Schriftzug fehlt
+- [ ] DK6 B Bild 01: Boxentore bei voller Startaufstellung geschlossen
+- [ ] DK7 B Bild 01: Tribünendach von unten sandgelb mit losen Zickzacklinien statt dunkler Blechrippen
+- [ ] DK8 B Bild 10: Tribünenwange sägezahnartig, graue Lücke, gelbes Motiv zu dünn
+- [ ] DK9 B Bild 15: Busch an der Innentribüne des Monumental
+- [ ] DK10 B Bild 06: Tribünenstirn geschlossen statt Gerüst, Kugelkronen am Hang
+- [ ] DK11 C Bild 09: Palmenkronen wie Schirme, Mauer rechts
+- [ ] DK12 C Bild 14: Fahnen zu kurz, Bildschirm über der linken Tribüne fehlt

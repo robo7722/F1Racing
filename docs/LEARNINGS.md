@@ -613,6 +613,17 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`boxendicht` meldet offene Lackausläufe als Loch:** waagerechte Messstrahlen vom Asphalt gegen die Bande zählen (15.510 Strahlen, 0 Lücken), danach Ein- und Ausfahrt ansehen.
 - **Rundgang dauert länger als 15 Minuten:** Das Warten bricht ab, das Skript läuft weiter; nicht neu starten.
 
+- **Bremstafeln als Maßstab:** Steht auf dem Foto die Tafel 100 neben einem Bauwerk, muss sie es im Spiel auch. In Madrid saßen die Tafeln 42 m zu früh; dadurch war auch der Kamerastandort der Mappe falsch und die Bildwand schien zu fehlen.
+- **Fehlt ein Bauwerk im Mappenbild,** zuerst von oben auf den Weltpunkt sehen (`mad_wv`) und dann den Kamerastandort prüfen, erst zuletzt am Bau ändern.
+- **Tunnel nach Foto von außen abgedunkelt war innen unfahrbar schwarz:** Die Abdunklung hängt jetzt von der Lage der Kamera ab. Tunnel immer auch von innen ansehen.
+- **Klipp-Meldungen vor dem Ansehen sortieren:** Strahl aus Fahrerposition auf jede Stelle, das Gelände als Verdecker mitzählen. Aus 112 Stellen wurden 14.
+- **Schachbrettdach** als Textur, nicht aus Stäben; Stäbe wirken aus der Ferne wie Drahtgeflecht.
+- **Große Lackfläche** als eine Zeichnung unter das Randband legen, sonst sticht sie durch.
+- **Werkstoffname doppelt belegt** (`M.zg`): Der zweite Bau bekommt still den Werkstoff des ersten. Vor `M.x ||=` nach dem Namen suchen.
+- **`inBld` gibt es im Bautenblock nicht;** der Aufbau bricht dort ab.
+- **Leistung mit derselben Messung vergleichen:** `leistung.js` ergab 375 Aufrufe, die Messung mit und ohne Autos 342; beide setzen Autos und Kamera verschieden.
+- **Leistung, Bodenraster (26.12.):** Das gleichmäßige 17-m-Raster kostete auf jeder Strecke 130.000 bis 200.000 Dreiecke je Bild. `kachelGrob()` fasst ebene Zellen ab 40 m neben der Strecke zusammen (Spa 180.000 auf 92.630 im ganzen Netz, Zähler `__kachelGrob`). Vergleich im selben Aufbau: `window.__ohneGrob = 1`, neu bauen, Bilder, dann `kachelGrob(trackGroup)` und dieselben Bilder; nur so sind Bäume und Büsche gleich. Vor weiteren Leistungsarbeiten zuerst `lei.js` nach dem größten gemeinsamen Posten fragen.
+
 ### Freie Flächen (26.12.)
 - **Bande steckt halb im Asphaltauslauf (Jeddah m 1290, 26.12.):** Der Auslaufstreifen liegt auf Straßenhöhe samt Querneigung, `freierZug` folgte dem tieferen Gelände. Höhe dort auf `ELEV + bankY` heben, Enden über 16 m auf die feste Bande führen (Jeddah, Miami). Nur `ELEV` ohne `bankY` erzeugte an anderer Stelle eine neue Stufe von 38 cm. `bandenstufe.js` meldete 0; `tools/pruefen/zugende.js` zeigt Stufen an den Enden und eingesunkene Stücke. In Bahrain meldet es viele Enden, dort sind die Leitplanken in echt versetzt; am Bild entscheiden.
 - **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.
