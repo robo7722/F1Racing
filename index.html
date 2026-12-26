@@ -4339,7 +4339,7 @@ function emitEffects(c, dt) {
 /* ======================= Texturen ======================= */
 function canvasTex(w, h, draw, opt = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; c.__tex = t.uuid;
   if (opt.nearest) t.magFilter = THREE.NearestFilter;
   t.userData.gez = window.__texdbg ? ((new Error().stack || '').split('\n')[2] || '').replace(/^.*?(\d+):\d+\)?$/, 'Z$1') : 1; return t;
 }
@@ -9467,6 +9467,7 @@ function buildTrack(key) { BID++;
   const _bt0 = performance.now(); TRK = TRACKS[key]; TH = THEMES[TRK.theme]; WX.th0 = TH; WX.lamps.length = 0; WX.imps.length = 0; LOWER = ['chn', 'bhr', 'jed', 'mia', 'bcn', 'hun', 'zan', 'mad', 'baku', 'cota', 'mex', 'bra', 'qat'].includes(key) ? 1.2 : 4;   /* neue Strecken: Gelände hinter der Wand nur 1,2 m statt 4 m absenken – wo das Geländeband fehlt, schwebten sonst Bäume über einer 4-m-Senke */
   trackGroup.traverse(o => {
     if (o.geometry) o.geometry.dispose();
+    if (!window.__altWeg) { if (o.isInstancedMesh) o.dispose(); for (const [g] of [[o.userData.lodHi], ...(o.userData.lodSteps || [])]) if (g && g.dispose) g.dispose(); }   /* Fernstufen und Instanzlisten der alten Strecke blieben sonst auf der Grafikkarte liegen */
     if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.userData.own) m.map.dispose(); m.dispose(); });
   });
   trackGroup.clear(); BW.length = 0; SENK.clear(); hotelRoof = null; HOTEL_LAND = null; { const k = Object.keys(TRACKS).find(q => TRACKS[q] === TRK), Q = ACG.relief || {}; FERN = Q.fern && Q.fern[k] || TRK.nos && TRK.nos.fern || null; NAH = Q.nah && Q.nah[k] || null; FLA = flaechenLaden(Q.flaechen && Q.flaechen[k], ACG.boden && ACG.boden[k]); FLW = ['yas', 'bhr', 'jed', 'qat'].includes(k) && ACG.boden && ACG.boden[k] ? flaechenLaden(null, ACG.boden[k], 1) : null; } window.__standGroups = []; window.__raeumRechteck = [];
@@ -18491,6 +18492,21 @@ const WARM = { rt: null };
 // Vorwärmen: Geometrie-Puffer und Texturen ALLER Objekte (auch der Detailstufen) werden einmal pro Streckenbau auf die Grafikkarte geladen – in einem winzigen Bild (8×8).
 // Sonst lädt der Treiber jedes Teil erst, wenn es zum ersten Mal in Sicht kommt: auf langen Strecken (Spa) ruckelt es dann während der Fahrt.
 let BID = 0, WARM_ID = -1; const LOGE_M = { id: -1, m: null }; TEX.turmBand0 = () => ACG.turm ? (TEX.turmBand = TEX.turmBand || cropTex(ACG.turm, 0, 0, 1024, 170)) : null; const TENT_M = { bid: -1, tm: null, post: null };
+// Speicher: Sobald Netze und Zeichnungen der Strecke auf der Grafikkarte liegen, braucht das Spiel die Kopien im Arbeitsspeicher nicht mehr. Läuft am Ende von
+// warmUpTrack(), das alle Netze samt Fernstufen einmal zeichnet. Prüfläufe lesen die Netze und setzen dafür window.__cpuBehalten.
+function speicherFrei() { const Z = window.__frei = [0, 0, 0, 0]; if (window.__cpuBehalten) return;
+  const Q = new Map(), G = new Set();
+  trackGroup.traverseVisible(o => { if (!o.isMesh || !o.layers.test(camera.layers)) return; const M = [].concat(o.material || []); if (!M.length || M.some(m => !m.visible)) return;
+    for (const m of M) for (const k in m) { const x = m[k]; if (x && x.isTexture && x.source) (Q.get(x.source) || Q.set(x.source, new Set()).get(x.source)).add(x); }
+    if (!o.isInstancedMesh) for (const g of [o.geometry, o.userData.lodHi, ...(o.userData.lodSteps || []).map(e => e[0])]) if (g && g.attributes && g.attributes.position && g.attributes.position.count >= 1000) G.add(g); });
+  for (const g of G) { if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox(); }
+  for (const g of G) for (const a of [g.index, ...Object.values(g.attributes)]) if (a && a.isBufferAttribute && a.usage === THREE.StaticDrawUsage && a.array.length) { Z[0] += a.array.byteLength; a.array = new a.array.constructor(0); }
+  for (const [s, T] of Q) { const c = s.data, t = [...T][0], p = renderer.properties.get(t); if (!c || !c.getContext || c.width * c.height < 262144) continue;
+    if (T.size > 1 || !t.userData.own || c.__tex !== t.uuid || !p.__webglTexture || p.__version !== t.version) { Z[3] += c.width * c.height * 4; continue; }
+    Z[1] += c.width * c.height * 4; Z[2]++; c.width = c.height = 1; }
+}
+// Verliert der Browser die Grafikkarte (App lange im Hintergrund), fehlen diese Kopien: Strecke neu bauen, Autos und Rennstand bleiben.
+renderer.domElement.addEventListener('webglcontextrestored', () => { if (!TRK) return; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); buildTrack(S.track); warmUpTrack(); } catch (e) { console.warn('Grafik wiederhergestellt', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 60); });
 function warmUpTrack() {
   if (WARM_ID === BID || window.__noWarm) return; WARM_ID = BID; const t0 = performance.now();
   try { const rt = new THREE.WebGLRenderTarget(8, 8), prev = renderer.getRenderTarget(), objs = []; scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) objs.push([o, o.visible, o.frustumCulled, o.geometry]); });
@@ -18500,7 +18516,7 @@ function warmUpTrack() {
       for (const [o, , , g0] of objs) { o.visible = true; o.frustumCulled = false; const st = o.userData && o.userData.lodSteps; if (st) o.geometry = lv === 0 ? (o.userData.lodHi || g0) : (st[lv - 1] && st[lv - 1][0]) || g0; }
       renderer.render(scene, camera); }
     for (const [o, v, fc, g] of objs) { o.visible = v; o.frustumCulled = fc; o.geometry = g; }
-    renderer.shadowMap.autoUpdate = sa; renderer.setRenderTarget(prev); rt.dispose(); renderer.info.reset();
+    renderer.shadowMap.autoUpdate = sa; renderer.setRenderTarget(prev); rt.dispose(); renderer.info.reset(); speicherFrei();
   } catch (e) { console.warn('warmUp', e); }
   window.__warmMs = Math.round(performance.now() - t0);
 }

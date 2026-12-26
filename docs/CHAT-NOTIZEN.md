@@ -105,3 +105,4 @@ Arbeitskopie `_bots/grafik`, Branch `grafik-modelle`. Nichts ist auf `main`; dor
 - „Checkst du auch die anderen Strecken ob wir uns da Speicher einsparen können?“ → P17
 - „Was muss ich abnehmen?“, danach „Abgenommen“ → Farbabstimmung (ohne Spielberg), Kart-Cockpit, F2-Cockpit abgehakt; keine Freigabe für `main` und Spielberg daraus abgeleitet
 - „Farbabsimmung dir Spielberg auch anpassen“ → P18, damit ist die Farbabstimmung auch für Spielberg freigegeben
+- „Passt“ zum Vergleichsbild Spielberg → P18 abgenommen

@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, 'qc'))
 LINUX = os.name != 'nt'
 # three.js aus einem lokalen Ordner statt vom CDN (Cloud ohne freies Netz): `npm pack three@0.160.0`, entpacken, F1THREE=<Ordner>/package
 THREE_DIR = os.environ.get('F1THREE', '')
+FREI = '--frei' in sys.argv
 from run import find_browser, kill_tree, kill_leftovers   # noqa: E402
 
 
@@ -27,7 +28,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split('?')[0] == '/index.html':
-            b = open(os.path.join(ROOT, 'index.html'), 'rb').read().replace(b'const SHOW = {', b'window.__stkEval = q => eval(q); const SHOW = {', 1)
+            b = open(os.path.join(ROOT, 'index.html'), 'rb').read().replace(b'const SHOW = {', (b'' if FREI else b'window.__cpuBehalten = 1; ') + b'window.__stkEval = q => eval(q); const SHOW = {', 1)
             if THREE_DIR: b = b.replace(b'https://cdn.jsdelivr.net/npm/three@0.160.0/', b'/__three/')
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
         if THREE_DIR and self.path.startswith('/__three/'):
@@ -120,6 +121,7 @@ def main():
     ap.add_argument('--out', default='')
     ap.add_argument('--browser', default='')
     ap.add_argument('--bleib', default='', help='Ordner: Strecke bleibt offen; jede dort abgelegte *.js läuft wie --script, Ergebnis in <name>.txt; Datei "ende" beendet')
+    ap.add_argument('--frei', action='store_true', help='wie beim Spieler: Netzkopien nach dem Hochladen freigeben (Strahltests gehen dann nicht)')
     ap.add_argument('--halde', action='store_true', help='Speicher: welche Funktionen nach dem Bau noch Skriptspeicher festhalten (MB)')
     ap.add_argument('--timeout', type=int, default=240)
     a = ap.parse_args()
