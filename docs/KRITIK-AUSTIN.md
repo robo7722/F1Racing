@@ -31,16 +31,16 @@ Boxengebäude 45 Grad, Tribüne Kurve 12 45, Haupttribüne 44, Tribüne Kurve 15
 | Lochsuche | 31.339 Strahlen, 0 leer |
 | `innen_bande` | auf der befahrbaren Seite nichts Unzulässiges |
 | `weiss` | Fahrbahn Rot gegen Grün −1,2, Blau gegen Grün 0,0 |
-| `klippd` (1500 statt 60 Stichproben je Netz) | 22 Meldungen: 19 „flimmern“ (Startportal, Aussichtsturm, Blenden der Haupttribüne, Zuschauerterrasse m 118) und 3 „Sockel zu hoch“ an Tribünen; aus der Nähe angesehen, kein Flimmern sichtbar. 14 Objekte, 39.522 Punkte geprüft |
-| `klippf` | im Endstand nicht vollständig: nur 12 Objekte erfasst, deshalb nicht aussagekräftig |
+| `klippall` (alle Netze sichtbar, 26.12.) | 19 Meldungen, 131 Objekte und 4957 Punkte: 13 bündige Lkw-Unterseiten im Fahrerlager (behoben), 2 am Startportal, 1 bei m 370, 3 „Sockel zu hoch“ an Tribünen; alle aus Fahrersicht angesehen, unauffällig |
+| `innen_bande`, Gras im Auslauf | 26.12.: Fläche rundum geschlossen (297.957 m²), innen nur Boden, Reifen und eine Bremstafel; 24.007 Strahlen, kein Gras auf Asphalt |
 | `splitter` | 0 Meldungen |
 | `ecken` | 296 Meldungen, nicht einzeln angesehen: weiße Linien und Wiesenkanten, Höhensprünge zwischen nahen Streckenteilen, 10 Knicke der Absperrung |
-| `dreiecke` | 21 Keile an fernen Bauten, aus Fahrersicht nicht zu erkennen |
+| `dreiecke` | 26.12.: 19 Keile, alle an fernen Bauten, aus Fahrersicht nicht zu erkennen |
 | `tex` | gezeichnet nur Schilder, einfarbig nur Kleinteile |
 | Ladefehler | `FEHLER_SEITE []`, keine ausgelassenen Bauten, Bemalung vollständig |
 | Andere Strecken | Spielberg: Eckpunktsumme unverändert (245 Netze, 11.324.171 Punkte); übrige Strecken nicht geladen |
 | Leistung mit 22 Autos | 244 auf 268 Zeichenaufrufe, 686.000 auf 790.000 Dreiecke im Mittel, höchstens 1.273.000 auf 1.470.000 (Autos schwanken je Messung) |
-| Weitere Prüfstände | `gras`, Lochsuche: Stand vor den letzten Änderungen an Kurve 20; `ecken`, `dreiecke`, `tex`, `innen_bande`: Stand vor den Randstein- und Lackkorrekturen |
+| Boxengasse, Weißabgleich | 26.12.: Ein- und Ausfahrt zu (30 m² Messrest); Fahrbahn neutral (0,0 / −0,7) |
 | Leistung ohne Autos | 174 auf 199 Zeichenaufrufe, 382.000 auf 485.000 Dreiecke, höchstens 611.000 auf 808.000 |
 
 ## Offen

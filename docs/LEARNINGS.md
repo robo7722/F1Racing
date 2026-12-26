@@ -538,6 +538,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Leere Stellen im Umfeld (zweite Tribüne Kurve 15, Fahrerlager, Zuschauer am Hang Kurve 11):** je Kurve Luftbild und Rennfoto im Umkreis von 100 m abgehen und jedes Bauwerk abhaken, vor der Selbstprüfung, nicht danach.
 - **Kies zieht sich zwischen zwei Absperrungen durch, Lackfelder enden ausgefranst:** kommt aus der Farberkennung. Umrisse aller Kiesbetten samt Banden über das Luftbild zeichnen (`tools/gelaende/kies_blatt.py`), falsche Stellen von Hand als Vieleck mit geraden Kanten setzen.
 - **Leistung nach Prüfläufen immer erst nach einem Neustart messen:** nach `klippd` mit eingeschalteter Sichtbarkeit 463 statt 269 Aufrufe.
+- **`innen_bande.js` bricht mit „Invalid array length“ ab:** Die Flutung erreicht den Rand des Messfelds. Zuerst Draufsicht und Bandenpunkte ansehen: In Austin war es kein Loch, die Bande steht dort 68 m neben der Strecke. Das Werkzeug misst jetzt bis 140 m und meldet „OFFEN“ mit Ort.
 - **Spielberg-Summe nur in einer eigenen `rbr`-Instanz messen:** In der offenen Austin-Instanz mit `window.__K='rbr'` neu gebaut, ergaben sich 323 statt 245 Netze (Bodendaten der Strecke vermutlich nicht geladen). Richtig: `probe.py rbr --script` mit `window.__K="rbr"` vor `spa_esum.js`.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
