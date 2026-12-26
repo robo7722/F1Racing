@@ -30,6 +30,6 @@ Führende Aufgabenliste ist `AUFGABEN.md`; hier steht nur der Status. Ältere Ta
 | Miami | vorerst fertig 26.12. | `KRITIK-MIAMI.md` |
 | Austin | vorerst fertig 26.12. | `KRITIK-AUSTIN.md` |
 | Mexiko | vorerst fertig 26.12. | `KRITIK-MEXIKO.md` |
-| Madrid | umgebaut, Reste werden behoben, Kritiker steht aus | `KRITIK-MADRID.md` |
+| Madrid | Kritiker gelaufen, Funde behoben 26.12., Klipp-Prüfung danach läuft | `KRITIK-MADRID.md` |
 
 Offen für alle: Probefahrt und Bildrate am Handy. In Mexiko steht der Kritiker für das neue Baseball-Stadion aus.

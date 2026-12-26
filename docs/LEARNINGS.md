@@ -629,6 +629,13 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Leistung, ferne Häuser (26.12.):** Instanznetze mit Fernstufe lagen in vielen kleinen Kacheln. Was weiter als die letzte Umschaltgrenze + 60 m von der Strecke steht, kommt in `chunkInstances` jetzt sofort als Fernstufe in viermal so große Kacheln (Zähler `__fernKachel`, außer Spielberg). Monaco m 2987: 461 auf 352 Aufrufe, 1,41 auf 1,10 Mio. Dreiecke, kein sichtbarer Unterschied.
 - **Messschleife zeigt überall dieselben Zahlen:** `__view` bewegt die Kamera erst mit dem nächsten gezeichneten Bild. Vor jeder Messung `await shot(...)`.
 
+### Madrid, Kritikerfunde (26.12.)
+- **`hangNetz` und `BOESCH` im Bautenblock bleiben unsichtbar:** `standSchief()` leert die Sammelliste vorher. Eigenes Netz mit `TEX.grassP` und `userData.flat` anlegen; Probe: `BOESCH.length` nach dem Aufbau muss 0 sein.
+- **Schrift fehlt still:** `rechts` und `links` sind einseitig, die Tafel zeigte nach hinten. Zuerst die Laufrichtung prüfen, nicht die Farbe.
+- **Seite „innen“ beim Blick gegen die Fahrtrichtung:** links im Bild ist dann rechts der Strecke; eine Sperrfläche lag dadurch auf der falschen Seite.
+- **Bewuchs hat mehrere Quellen:** Busch entfernt, dahinter stand noch ein Baum aus dem Waldraster (auch dessen Wiesenzweig). Sperre vor die Abfrage setzen.
+- **Tribünenwange:** eine gerade Linie knapp über allen Stufen statt eines Kastens je Reihe; `offen: 1` in `rang` baut stattdessen ein Gerüst.
+
 ### Freie Flächen (26.12.)
 - **Bande steckt halb im Asphaltauslauf (Jeddah m 1290, 26.12.):** Der Auslaufstreifen liegt auf Straßenhöhe samt Querneigung, `freierZug` folgte dem tieferen Gelände. Höhe dort auf `ELEV + bankY` heben, Enden über 16 m auf die feste Bande führen (Jeddah, Miami). Nur `ELEV` ohne `bankY` erzeugte an anderer Stelle eine neue Stufe von 38 cm. `bandenstufe.js` meldete 0; `tools/pruefen/zugende.js` zeigt Stufen an den Enden und eingesunkene Stücke. In Bahrain meldet es viele Enden, dort sind die Leitplanken in echt versetzt; am Bild entscheiden.
 - **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.
