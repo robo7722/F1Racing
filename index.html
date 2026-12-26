@@ -7942,7 +7942,18 @@ function chunkStrips(root, segLen = 900) {
     }
     root.remove(ch); g.dispose();
   }
+  if (whole && TRK !== TRACKS.rbr && !window.__ohneSaum) saumBuendel(root);
 }
+/* Säume, Lackkanten und Stücke mit demselben durchsichtigen Werkstoff (Ungarn: 12 Netze mit zusammen 900 Dreiecken) in einem Aufruf zeichnen; nur kleine Bündel, das Aussortieren hinter der Kamera sparte dort nichts */
+function saumBuendel(root) { const G = new Map(); let weg = 0;
+  for (const o of root.children) { const g = o.geometry, m = o.material; if (!o.isMesh || o.isInstancedMesh || !o.userData.strip || !o.visible || !m || Array.isArray(m) || !m.transparent || o.children.length || o.name || o.onBeforeRender !== THREE.Object3D.prototype.onBeforeRender || Object.keys(g.morphAttributes).length || g.groups.length) continue;
+    if (Object.keys(o.userData).some(k => !['strip', 'flat', 'part'].includes(k))) continue; o.updateMatrix(); if (!o.matrix.equals(new THREE.Matrix4())) continue;
+    const k = [m.uuid, o.renderOrder, o.receiveShadow, o.castShadow, !!o.userData.flat, Object.keys(g.attributes).sort().map(q => q + g.attributes[q].itemSize + g.attributes[q].array.constructor.name + g.attributes[q].normalized)].join(); (G.get(k) || G.set(k, []).get(k)).push(o); }
+  for (const L of G.values()) { if (L.length < 2 || L.reduce((a, o) => a + (o.geometry.index || o.geometry.attributes.position).count, 0) > 36000) continue;
+    const Q = L.map(o => o.geometry.index ? o.geometry.toNonIndexed() : o.geometry), g = new THREE.BufferGeometry();
+    for (const k in Q[0].attributes) { const A0 = Q[0].attributes[k], a = new A0.array.constructor(Q.reduce((s, q) => s + q.attributes[k].array.length, 0)); let n = 0; for (const q of Q) { a.set(q.attributes[k].array, n); n += q.attributes[k].array.length; } g.setAttribute(k, new THREE.BufferAttribute(a, A0.itemSize, A0.normalized)); }
+    g.computeBoundingBox(); g.computeBoundingSphere(); const o = L[0], m = new THREE.Mesh(g, o.material); m.receiveShadow = o.receiveShadow; m.castShadow = o.castShadow; m.renderOrder = o.renderOrder; m.userData = { strip: true, part: true, flat: !!o.userData.flat }; root.add(m); for (const q of L) { root.remove(q); q.geometry.dispose(); } weg += L.length - 1; }
+  window.__saumBuendel = weg; }
 // einzelnes, unbewegtes Netz für mergeGroups vormerken: Hülle steht an seiner Stelle (richtige Kachel, gleiche Höhenanpassung wie das Netz allein)
 // Boxenfront mit echter Tiefe: zurückliegende Garagen (Foto), Pfeiler, Teamschild, Vordach, Fensterband. Mitte unten im Ursprung, +z zur Boxengasse. L: Länge, k: laufende Nummer (Teams)
 // Farben der echten Boxenanlagen (nach Fotos): Wand und vorgezogene Geschosskante. Baukörper, Lage und Dach bleiben, wie sie sind; Strecken ohne gutes Foto behalten das neutrale Hellgrau
