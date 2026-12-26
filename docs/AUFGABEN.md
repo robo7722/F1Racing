@@ -4,7 +4,7 @@
 
 **Vorrang (Nutzer 26.12.2026):** „Wir sind bei 90% Verbrauch, aber das mit meiner Absicht. Alles gut. In den letzten 10% will ich noch die letzte Strecke fertig kriegen und an der Performance arbeiten“. Der Halt bei 50 % gilt dafür nicht. Ergänzt am selben Tag: Stadion, Bahrain, bewegte Umgebung und kleine Reste „gehört auch noch dazu“. Reihenfolge P1 bis P6. Nach jedem Teilschritt sichern, damit am Limit nichts verloren geht.
 - [x] (26.12.) P1 Madrid übernommen, Kritiker, A-Funde behoben, Klipp-Stellen (53 Meldungen, die 18 Orte) angesehen, höchstens 442 Aufrufe
-- [~] (26.12.: Bodenraster, Häuserkästen und ferne Häuser zusammengefasst; Monaco 461 auf 352 Aufrufe, Singapur höchstens 382, Montréal 392, Austin 430; offen: Startgitter Spa, Nachmessung) P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
+- [~] (26.12.: Bodenraster, Häuserkästen und ferne Häuser zusammengefasst; Monaco 461 auf 352 Aufrufe, Singapur höchstens 382, Montréal 392, Austin 430; Bodensäume gebündelt, Ungarn 438 auf 368; sechs weitere Strecken nachgemessen, höchstens 424; offen: Startgitter mit 22 Autos, siehe V1) P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
 - [x] P3 Bahrain m 478 bis 500 behoben und am Bild geprüft 26.12. (`foldLim`); mex, yas, mia, jed, qat gemessen, kein Fund; bra und mel ebenso 0
 - [x] (26.12.) P4 Baseball-Stadion Mexiko: Kritiker, A-Funde behoben, Bild an den Nutzer; Klipp-Stellen Mexiko (42) und Bahrain (15) angesehen, sauber, einziger Fund Büsche zwischen den Gästen im Stadion gesperrt
 - [x] P5 Bewegte Umgebung: nach Notizen entschieden 26.12.: Flame Towers entfallen (Rennen am Tag, die LED-Flammen leuchten nur im Dunkeln), Jeddah Fontäne und Rad beim Fahren verdeckt, Abu Dhabi laut Fotos nichts dergleichen, Bahrain Fahne weht; Katar: acht Fahnen an der Nordtribüne wehen (Code geprüft, `fahnenNetz`)
@@ -172,7 +172,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
 Vor der nächsten Testversion in der Cloud prüfbar:
-- [ ] V1 Spa: Ruckler am Startgitter mit 22 Autos (Zeichenaufrufe messen, Millisekunden nur am Handy)
+- [ ] V1 Spa: Ruckler am Startgitter mit 22 Autos (26.12. gemessen: 703 Aufrufe, 3,7 Mio. Dreiecke, `main` 668 und 3,4; fast alles sind die Autos samt Schatten, also dort sparen; Zeichenaufrufe messen, Millisekunden nur am Handy)
 - [x] V2 Gischt in Cockpit- und TV-Kamera, Nachtstrecken mit Regen ansehen (25.12.: Spielberg am Tag, Singapur bei Nacht)
 - [x] V3 Monza: erste Schikane wie im Original (24.12., Luftbild und Foto)
 - [ ] V4 Abu Dhabi 1335 bis 1400 m und Monaco-Absturz: prüfen, ob behoben

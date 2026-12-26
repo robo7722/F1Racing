@@ -52,4 +52,6 @@ Gleiche Messung für beide Stände (`vgl.js`): 22 Autos im Bild, zwölf Punkte j
 
 Nach dieser Messung kam die Bündelung der Bodensäume dazu (`saumBuendel`): Ungarn an der schwersten Stelle 438 auf 368 Aufrufe (−16 %), in der Tabelle noch nicht enthalten.
 
+Danach neu gebaut, angesehen (je sechs Fahrerblicke, keine Ladefehler) und an der schwersten von sechs Stellen gemessen, Aufrufe / Tsd. Dreiecke: Austin 409 / 1097, Miami 384 / 956, Spa 369 / 1261, Singapur 362 / 989, Zandvoort 414 / 1201, Interlagos 424 / 1343. Unter der Grenze von 450 Aufrufen bleiben alle; über 1,2 Mio. Dreiecken liegen Spa und Interlagos. Am Startgitter mit 22 Autos samt Schatten sind es überall 600 bis 700 Aufrufe und 3,3 bis 3,8 Mio. Dreiecke, in `main` etwa ebenso viele: Das meiste davon sind die Autos.
+
 Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texturen kosten zusätzlich Zeit, das misst nur ein echtes Gerät. Letzte Messung am Surface (23.12., Spielberg, vor den Leistungsarbeiten): neu 10,0 bis 10,4 ms gegen 7,7 bis 8,0 ms, im Cockpit 12,8 bis 13,7 gegen 8,4 bis 8,5 ms. Am S26 wurde nie gemessen.
