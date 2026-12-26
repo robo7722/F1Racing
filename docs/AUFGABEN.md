@@ -38,7 +38,8 @@
 | erledigt | Austin: Funde AK1 bis AK12 behoben, Prüfläufe, Rundgang, Spielberg-Summe unverändert | vorerst fertig 26.12. |
 | erledigt | Miami: Funde MI1 bis MI12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 26.12. |
 | erledigt | Mexiko: Funde MK1 bis MK12 behoben, übernommen 26.12. | vorerst fertig 26.12. |
-| Bot (Branch `grafik-y`) | Madrid Schritte 1 bis 4 | läuft seit 26.12. |
+| erledigt | Madrid Schritte 1 bis 4 (Branch `grafik-y`), übernommen 26.12. | `KRITIK-MADRID.md` |
+| Bot (Branch `grafik-y`) | Madrid: bekannte Reste vor dem Kritiker beheben | läuft seit 26.12. |
 | erledigt | Jeddah: Funde JK1 bis JK12 behoben (JK7 mit Rest), schwebende Gäste behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Nordschleife: Funde NK1 bis NK12 behoben, Prüfläufe, Spielberg-Summe unverändert | vorerst fertig 25.12. |
 | erledigt | Miami Schritte 1 bis 4 (Branch `grafik-v`) | übernommen 25.12. |

@@ -580,6 +580,37 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Bodenraster lag bis 0,72 m unter Asphalt und Randstein,** obwohl `groundY` nur 0,55 m absenkt: `applyElevation` zieht das Raster zusätzlich unter die Straßenhöhe, und zwar bis zur Ersatzbreite von `WL`/`WR` (60 m), wo keine feste Bande steht. Gilt vermutlich für jede Strecke mit freien Zügen und eigenem Gelände (Jeddah, Katar, Miami). In Mexiko auf `HW + 3` begrenzt und die Absenkung auf 10 cm (unter gemessenem Asphalt 22 cm) gesetzt. Messen: Strahl von oben gegen `placeY`, danach prüfen, dass das Raster nirgends durch die Asphaltflächen sticht.
 - **Zahl der geprüften Objekte in `klippf`/`klippd` schwankt mit der Ausblendung:** einmal 120, einmal 1184 Objekte. Nur Läufe mit gleicher Zahl vergleichen.
 
+### Madrid (26.12.)
+- **Höhenmodell Spanien:** Der Kartendienst des IGN liefert als TIFF gerundete oder leere Werte; als ASCII-Raster abfragen.
+- **Erdarbeiten nach der Höhenmessung:** Das amtliche Modell zeigt das Gelände vor dem Bau. Unterschied zwischen gefahrener Höhe (OpenF1) und Modell je Streckenmeter zeichnen: zeigt Einschnitte, Dämme und Unterführungen sofort.
+- **KI-Bilder und Entwürfe in Bildersammlungen neuer Strecken:** An falscher Schrift, unmöglichen Zäunen und fremden Bauten erkennen. Jedes Foto vor der Verwendung einem Streckenmeter zuordnen; gelingt das nicht, nicht verwenden.
+- **Zustand vor dem Rennen ist nicht der Rennzustand:** Auf Rundgangsfotos fehlen Lackfelder und Planen, die zum Rennen da waren.
+- **Sitzplan zeigt Tribünen, die nie aufgebaut wurden.** Das Rennfoto gilt.
+- **Rundgangsfotos blicken oft gegen die Fahrtrichtung:** zuerst Seite von Randstein und Tafel prüfen, dann den Kamerastandort festlegen. Die gelbe Brücke war dadurch lange am falschen Meter gesucht.
+- Mappenkamera früh anlegen und am Fotostandort bestimmen. Das Spiel wertet den Bildwinkel nicht aus; Spielbild stattdessen auf den Bildwinkel des Fotos zuschneiden (mittlere 66 Prozent).
+- **Neue Strecke mit gemessenem Boden** muss in der gemeinsamen Randsteinzeile stehen, sonst baut die Automatik eigene Randsteine daneben.
+- **Dünne Lacklagen auf überhöhter Fläche stechen durcheinander:** Streifen eines Bands in eine Zeichnung legen, ein Netz statt drei (`bahnen` in `madLack`).
+- **Asphaltzacken im Lack an einem Buckel:** `yasNetz` teilte Kanten unter 3,2 m nicht weiter. Für Madrid jetzt bis 1 m; auf anderen Strecken mit Buckeln (Austin, Mexiko) an denselben Zacken zu erkennen.
+- **Freie Bande schwebt über einer Senke (bis 60 cm):** Die Höhe wird über 12 m geglättet. Für Madrid einmal statt dreimal, dazu ein Fuß in Bandenfarbe bis unter den Boden (`jedPlane`). `bandenstufe` und `bandenboden` hatten die Stelle nicht als Fehler gezeigt.
+- **Hellblaue Oberkante an der freien Bande:** Der Ausschnitt der Tafelzeichnung war mit .117 höher als eine Zeile (1/9 = .111), die Nachbarzeile ragte herein. Bei neun Bandenfarben .104.
+- **Tafel wird grau:** `rueckGrau` erkennt die Rückseite an der Laufrichtung der UV-Werte. Ergänzte Flächen brauchen dieselbe Richtung, nie gleiche UV-Werte an allen Ecken (weiße Punkte durch das Relief).
+- **Angeschnittene Tafel am Zuganfang:** Beginn von `…_OFFEN` und Anfang des freien Zugs müssen auf 4 m genau zusammenfallen; danach jeden Übergang aus 10 m ansehen. Kein Prüflauf meldet das.
+- **Wiesenstreifen des Nachbarteils überspannen Lack:** Büsche und Streifen auf Lackausläufen über `excl` sperren.
+- **Tribünenbaustein `rang`** folgt dem Bogen der Bande; gerade Blöcke ließen Lücken.
+- **Ein Haus kann in drei Quellen stehen** (`OSM_…`, `umfeld.json`, eigener Bau); beim Entfernen alle drei prüfen.
+- **Doppelter Schlüssel in `WEG`** überschreibt den ersten still.
+- **Glasfarbe bei `wzCGlas`** ändert sich nur über den Shader, nicht über die Werkstofffarbe.
+- **Einseitige Wandzüge** zeigen nur ihre Innenseite: von der anderen Seite ansehen.
+- **Gepunktete sandfarbene Linie unter festen Banden:** Die Erdschürze (`skirtM`) scheint zwischen Tafel und Belag durch. Die Tafel beginnt in Monaco und Madrid 7 cm tiefer. Betrifft vermutlich weitere Strecken, dort nicht geprüft.
+- **Zeltdach wirkt aus Fahrersicht wie ein Gitter:** Das Fachwerk war im Foto unter der Plane gar nicht zu erkennen. Geschlossene graue Untersicht mit `unterLicht` und kräftige vordere Pfosten (`D.schlicht`, `D.pf`).
+- **Dächer standen an den falschen Blöcken:** Die Rundgangsfotos waren gegen die Fahrtrichtung aufgenommen. Vor dem Bauen die Blickrichtung über Blocknummer, Farbband und Krümmung bestimmen.
+- **Lackfeld mit Schrift als eine Zeichnung** (`feld(...)` samt `wort`), nicht als zwei Lagen; das Ende läuft an der weißen Linie spitz aus.
+- **Asphalt wirkt neben dem Foto zu hell:** erst messen. Die Mittelwerte lagen im Spiel bei 59 bis 103, auf den Fotos bei 59 bis 144; der Eindruck kam vom Bildausschnitt.
+- **Hallentore und Lisenen melden bündige Rückseiten als „flimmern“:** Fehlalarm, trotzdem aus Fahrersicht ansehen.
+- **Bild geöffnet, bevor es fertig war:** Unter gleichem Namen lag noch die alte Aufnahme. Zieldatei vor jeder Aufnahme löschen.
+- **`boxendicht` meldet offene Lackausläufe als Loch:** waagerechte Messstrahlen vom Asphalt gegen die Bande zählen (15.510 Strahlen, 0 Lücken), danach Ein- und Ausfahrt ansehen.
+- **Rundgang dauert länger als 15 Minuten:** Das Warten bricht ab, das Skript läuft weiter; nicht neu starten.
+
 ### Freie Flächen (26.12.)
 - **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.
 
