@@ -77,3 +77,5 @@ Alle zwölf Funde behoben und am Bild geprüft; JK7 mit Rest (die große Kuppel 
 - Prüfläufe Endstand: `klippf` 8 und `klippd` 7 Meldungen, alle aus Fahrersicht angesehen, keine zu sehen · `splitter` 0 · `dreiecke` 7 Keile in 51 bis 98 m, aus der Fahrt keiner zu sehen · `ecken` 169 an echter Bemalung · Boxengasse 0 offene Stellen · Weißabgleich Rot -1,3, Blau +2,5 · 330 Zeichenaufrufe, 764.000 Dreiecke mit 22 Autos · Spielberg-Summe unverändert · `FEHLER_SEITE []`
 
 Reste: Palmen links an der Nordkehre sehr dunkel; Kern der Gebäudebrücke türkis statt beige; hellblaue Fläche m 4200 im Foto bunt; Bremstafel m 3900 vor VELOCE; zweireihige Planen fehlen; Handy-Bildrate.
+
+- [x] (26.12.) Freie Banden auf Auslaufhöhe, Zugenden ohne Stufe (`zugende.js`: 0 Stufen, 0 eingesunken), sechs Stellen am Bild geprüft.

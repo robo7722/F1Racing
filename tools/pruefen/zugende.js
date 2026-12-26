@@ -1,0 +1,6 @@
+// Höhe freier Bandenzüge (ZWALL) gegen die Straßenhöhe samt Querneigung (= feste Bande) an beiden Enden,
+// dazu Punkte, die mehr als 8 cm unter dem Auslauf stecken. Ergänzt bandenstufe.js, das nahe Netze desselben Zugs mitzählt.
+// Aufruf in offener Strecke: bash tools/pruefen/dauer.sh js <strecke> tools/pruefen/zugende.js
+// Nur Enden mit mehr als 6 cm Unterschied; Strecken mit BANDY (Austin, Madrid) vergleichen mit bandY.
+await 0; return window.__stkEval(`(()=>{const o=[],u=[],by=(j,l)=>typeof bandY==='function'?bandY(j,l):bankY(j,l);ZWALL.forEach((r,n)=>{if(!r.Y)return;for(const e of [0,1]){const k=e?r.length-1:0,q=r[k],[,j]=nearestDist(q[0],q[1]),l=(q[0]-PX[j])*RX[j]+(q[1]-PZ[j])*RZ[j],W=(l<0?WL:WR)[j],d=ELEV[j]+by(j,l)-r.Y[k];if(Math.abs(d)>.06&&Math.abs(Math.abs(l)-W)<1.5)o.push(n+(e?' Ende':' Anfang')+' m'+(j*DS|0)+'/'+l.toFixed(0)+' '+d.toFixed(2))}
+r.forEach((q,k)=>{const [,j]=nearestDist(q[0],q[1]),l=(q[0]-PX[j])*RX[j]+(q[1]-PZ[j])*RZ[j],W=(l<0?WL:WR)[j],e=ELEV[j]+bankY(j,l)-r.Y[k];if(e>.08&&Math.abs(l)<W+1.2)u.push(n+':'+(j*DS|0)+'/'+l.toFixed(0)+' '+e.toFixed(2))})});return ZWALL.length+' Zuege; Stufen: '+o.join(', ')+' ; tiefer als Strasse: '+u.length+' '+u.slice(0,30).join(', ')})()`)

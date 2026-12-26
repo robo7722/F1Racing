@@ -69,3 +69,5 @@ Tribüne Kurve 12 73 Grad, Klub Kurve 3 68, Zeltreihe 66, Haupttribüne 60, Trib
 - [x] (26.12., gebaut und am Bild geprüft) MI10 (B) Publikum auf den Boxenbalkonen nur eine lockere Reihe
 - [x] (26.12.) MI11 (C) Start-Ziel-Linie: Karos grau, Randlinie unterbrochen, Fahrbahn davor vollflächig türkis statt grau
 - [x] (26.12., gebaut und am Bild geprüft) MI12 (C) Schrägstützen des Stadiondachs ohne Anschluss
+
+- [x] (26.12.) Stufen der freien Banden m 3318, 3388, 3476 behoben (`zugende.js`: 0), am Bild geprüft.
