@@ -6,7 +6,7 @@
 - [ ] P1 Madrid übernehmen, Kritiker, A-Funde beheben
 - [ ] P2 Leistung: Zeichenaufrufe und Dreiecke der schwersten Strecken senken, ohne sichtbaren Unterschied
 - [~] P3 Bahrain m 478 bis 500 behoben und am Bild geprüft 26.12. (`foldLim`); noch mex, jed, qat, bra, yas, mia, mel messen
-- [ ] P4 Baseball-Stadion Mexiko: Kritiker, A-Funde beheben, Bild an den Nutzer
+- [x] (26.12.) P4 Baseball-Stadion Mexiko: Kritiker, A-Funde behoben, Bild an den Nutzer
 - [~] P5 Bewegte Umgebung: nach Notizen entschieden 26.12.: Flame Towers entfallen (Rennen am Tag, die LED-Flammen leuchten nur im Dunkeln), Jeddah Fontäne und Rad beim Fahren verdeckt, Abu Dhabi laut Fotos nichts dergleichen, Bahrain Fahne weht; offen: Katar
 - [ ] P6 kleine Reste je Strecke, die auffälligsten zuerst
 
@@ -105,7 +105,7 @@ Vom Nutzer am 25.12. mit markiertem Bild (Las Vegas, Ausfahrt Kurve 1: „Ist do
 ## Mexiko: Baseball-Stadion (Nutzer 26.12.2026: „ja“)
 - [x] (26.12.) MB1 Lage und Umriss aus Luftbild und Karte, Fotos, `sicht.js`: was sieht man beim Fahren
 - [x] (26.12.) MB2 bauen, neben Foto prüfen, `klippf`/`klippd`, Leistung vorher und nachher
-- [ ] MB3 Kritiker (erst wenn Madrid nicht mehr beim Bot liegt)
+- [x] (26.12.) MB3 Kritiker gelaufen, A-Funde behoben
 
 ## Kantige Kurven (Nutzer 24.12.2026), alle Strecken
 - [x] K1 Interlagos Senna-S: Lackfläche, Gelbband und Schriften neu und glatt, Boden ohne Sprung (`MULDE`), am Bild geprüft 24.12.; ebenso „SAO PAULO“ und „BRASIL“

@@ -582,6 +582,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 - **Großes Dach auf Stützen (Baseball-Stadion, 26.12.):** Stützenköpfe aus der Dachform selbst rechnen, nicht mit festem Abstand, sonst enden sie frei in der Luft oder stechen durch. Dunkle Sockel unter dem Dach heller ansetzen als auf dem Foto, sonst sind sie im Dachschatten ein schwarzer Block. Baumreihe an der Bande erst nach dem Bau setzen, sie bestimmt den halben Eindruck.
 
+- **Fachwerk aus dünnen Zickzackstäben wirkt wie loser Draht:** Ober- und Untergurt durchgehend und dicker als die Streben, dazu Pfosten an jedem Knoten. Lamellenwand als Zeichnung in Metern mit dunklen Fugen statt Trapezblech. Dachhaut unter `unterLicht` leicht bläulich ansetzen, sonst wird sie gelb.
+
 ### Madrid (26.12.)
 - **Höhenmodell Spanien:** Der Kartendienst des IGN liefert als TIFF gerundete oder leere Werte; als ASCII-Raster abfragen.
 - **Erdarbeiten nach der Höhenmessung:** Das amtliche Modell zeigt das Gelände vor dem Bau. Unterschied zwischen gefahrener Höhe (OpenF1) und Modell je Streckenmeter zeichnen: zeigt Einschnitte, Dämme und Unterführungen sofort.

@@ -68,11 +68,11 @@ Boxengebäude 62 Grad, Haupttribüne 58, Tribüne m 2000 38, Tribüne Kurve 5 37
 | MK12 | C | Schirme (spiel_04 x 470-765 y 257-340) zu dicht; foto_04: weit verteilt, Picknicktische, sitzende Gruppen, freier Kunstrasen. | behoben: Picknicktische weit verteilt auf freiem Kunstrasen, jeder zweite mit Schirm |
 
 ## Baseball-Stadion, Kritiker Runde 1 (26.12.2026): durchgefallen, 2 A, 4 B, 2 C
-- [ ] BS1 A Dachfachwerk: lose Zickzacklinien, weiß aufblitzende Stücke, kein Obergurt erkennbar
-- [ ] BS2 A Sockel: glatte graubraune Wand statt Lamellen mit offenen Fugen, Pfosten und Schatten
-- [ ] BS3 B Freie Trägerenden an der Dachspitze, Randträger fehlt
-- [ ] BS4 B Dachunterseite weich gewellt statt straff mit geraden Nähten
-- [ ] BS5 B Rasen bis an den Bau statt rötlicher Pflasterfläche
-- [ ] BS6 B Baumkronen scheinen auf dem Dach zu stehen
-- [ ] BS7 C Strahlergruppen an der Dachkante
-- [ ] BS8 C schwarzer Riegel hinter den Zelten ohne Struktur
+- [x] (26.12., am Bild geprüft) BS1 A Dachfachwerk: lose Zickzacklinien, weiß aufblitzende Stücke, kein Obergurt erkennbar
+- [x] (26.12., am Bild geprüft) BS2 A Sockel: glatte graubraune Wand statt Lamellen mit offenen Fugen, Pfosten und Schatten
+- [x] (26.12., am Bild geprüft) BS3 B Freie Trägerenden an der Dachspitze, Randträger fehlt
+- [x] (26.12., am Bild geprüft) BS4 B Dachunterseite weich gewellt statt straff mit geraden Nähten
+- [ ] BS5 B Pflasterfläche: bleibt, aus dem Auto nur als schmaler Streifen hinter der Bande zu sehen
+- [ ] BS6 B Kronen über dem Riegel gehören zu Bäumen dahinter, bleibt
+- [x] (26.12., am Bild geprüft) BS7 C Strahlergruppen an der Dachkante
+- [x] (26.12., am Bild geprüft) BS8 C schwarzer Riegel hinter den Zelten ohne Struktur
