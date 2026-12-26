@@ -19,7 +19,8 @@ def flach(a, st, r):   # große Flecken abschwächen, Fugen und Risse bleiben
 b = lambda a: Image.fromarray(a.clip(0, 255).astype('uint8')).resize((S, S), Image.LANCZOS)
 # Putz: nur die Zeilen 0..3 ohne Flecken (obere drei Lagen genau ganze Fugenabstände), Flecken dadurch weg
 p = np.asarray(im.crop((4, 0, 506, 252)), np.float32); p = np.concatenate([p, p[:, ::-1]], 0)
-p = flach(p, .55, 26); p = naht(p, .08, 0)
+m = np.median(p, axis=(0, 1)); p = m + (p - m) * .55; p = flach(p, .55, 26);   # Fugen am Haus sind nur zart
+p = naht(p, .08, 0)
 s = flach(np.asarray(im.crop((520, 92, 1012, 470)), np.float32), .7, 22); s = naht(s, .1, .1)
 L = [b(p), b(s), im.crop((26, 518, 490, 1000)).resize((S, S), Image.LANCZOS), im.crop((520, 518, 1020, 1022)).resize((S, S), Image.LANCZOS)]
 o = Image.new('RGB', (2 * S, 2 * S))
