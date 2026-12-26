@@ -3381,7 +3381,8 @@ const FinishShader = {
       if (uEra < 0.5 && uFoto.x + uFoto.y + uFoto.z + uFoto.w > 0.0) { vec3 q = clamp(gl_FragColor.rgb, 0.0, 1.0); float mx = max(q.r, max(q.g, q.b)), s = mx - min(q.r, min(q.g, q.b));
         float mh = smoothstep(0.0, 0.05, q.b - q.g) * smoothstep(-0.02, 0.03, q.g - q.r) * smoothstep(0.5, 0.72, mx) * (1.0 - smoothstep(0.24, 0.4, s)) * uFoto.x;   // Himmel und Dunst: Türkis zu Blau
         float mg = smoothstep(0.0, 0.06, q.g - q.b) * smoothstep(-0.02, 0.05, q.g - q.r) * (1.0 - smoothstep(0.34, 0.55, s)) * uFoto.y;   // Wiese und Laub: Blaugrün zu Naturgrün
-        mg *= smoothstep(-0.07, 0.0, q.r - q.b); float dg = max(q.g - q.r, 0.0), db = max(q.b - q.r, 0.0);
+        mg *= smoothstep(-0.07, 0.0, q.r - q.b); float dg = max(q.g - q.r, 0.0), db = max(q.b - q.r, 0.0); mh *= smoothstep(0.05, 0.12, db);   // fast neutrale Flächen (weiße Linien) bleiben neutral
+       
         q += vec3(-1.0, -0.8, -0.12) * db * mh + vec3(0.36 * dg, 0.05 * max(q.g - q.b, 0.0), 0.0) * mg;
         float y = max(dot(q, vec3(0.2126, 0.7152, 0.0722)), 0.001), k = clamp((y - uFoto.w) / (1.0 - uFoto.w), 0.0, 1.0); k -= uFoto.z * k * k * k * k * (1.0 - k) * 4.0;
         gl_FragColor.rgb = clamp(q * (k / y), 0.0, 1.0); }
@@ -3576,7 +3577,7 @@ function buildComposer() {
   applyLook();
 }
 /* Fotoabstimmung aller Strecken (P15). Klassiker behalten ihr Fernsehbild, Spielberg ist abgenommen und bleibt unverändert, bis der Nutzer es freigibt. */
-const FOTO = { an: 1, tag: [1, 1, .1, .03], nacht: [0, 1, 0, 0], set(v) { const ab = !FOTO.an || FOTO.ohne(); v.set(...(ab ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : FOTO.tag)); }, ohne: () => TRK === TRACKS.rbr };
+const FOTO = { an: 1, tag: [.65, 1, .1, .012], nacht: [0, 1, 0, 0], set(v) { const ab = !FOTO.an || FOTO.ohne(); v.set(...(ab ? [0, 0, 0, 0] : TH.night ? FOTO.nacht : FOTO.tag)); }, ohne: () => TRK === TRACKS.rbr };
 function applyLook() {
   if (!composer || !TH) return;
   const L = TH.look || {}; bloomPass.strength = L.bloom ?? .5; bloomPass.threshold = L.thr ?? .9; bloomPass.radius = L.rad ?? .45;
@@ -6828,25 +6829,43 @@ function kartDispDraw(cv, kmh, rpm, idle) {   // Display im Stil eines Kart-Date
   const g = cv.getContext('2d'), w = cv.width, h = cv.height, u = w / 192; g.setTransform(u, 0, 0, u, 0, 0); g.fillStyle = '#05070a'; g.fillRect(0, 0, 192, 96);   // in 192x96-Einheiten gezeichnet, Leinwand 1,5-fach (schärfer)
   const n = 12, bw = 176 / n, f = idle ? 0 : clamp((rpm - 6000) / 8500, 0, 1);
   for (let k = 0; k < n; k++) { const on = (k + 1) / n <= f + 0.001, c = k > 9 ? '#ff3b30' : k > 6 ? '#ffd23f' : '#37e07a'; g.fillStyle = on ? c : '#1a2027'; g.fillRect(8 + k * bw + 1, 6, bw - 2, 12); }
-  g.fillStyle = '#ffffff'; g.font = '900 62px "Titillium Web",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(idle ? '--' : String(Math.round(kmh)), 96, 78);   // Tempo groß und weiß: aus dem Sitz gut lesbar
-  g.fillStyle = '#aab6c2'; g.font = '800 14px system-ui,sans-serif'; g.textAlign = 'left'; g.fillText('KM/H', 8, 92); g.textAlign = 'right'; g.fillText(idle ? '' : (Math.round(rpm / 100) / 10).toFixed(1) + 'k', 184, 92); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#ffffff'; g.font = '900 62px "Titillium Web",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(idle ? '--' : String(Math.round(kmh)), 96, 74);   // Tempo groß und weiß: aus dem Sitz gut lesbar
+  g.fillStyle = '#aab6c2'; g.font = '800 14px system-ui,sans-serif'; g.textAlign = 'left'; { const run = !idle && typeof pl !== 'undefined' && pl && raceState === 'race' && pl.lapsDone >= 0 && !pl.finished, z = run ? Math.max(0, raceTime - (pl.lapStart || 0)) : 0; g.fillStyle = '#19c8ff'; g.fillText(Math.floor(z / 60) + ':' + String(Math.floor(z % 60)).padStart(2, '0') + '.' + Math.floor(z * 10 % 10), 8, 92); } g.fillStyle = '#aab6c2'; g.textAlign = 'right'; g.fillText(idle ? '' : (Math.round(rpm / 100) / 10).toFixed(1) + 'k', 184, 92); g.setTransform(1, 0, 0, 1, 0, 0);
 }
+let KGEH = null;
+function kartGehaeuse() { if (KGEH) return KGEH; const R = (w, h, r, d, f, z) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+    const e = new THREE.ExtrudeGeometry(s, { depth: d - 2 * f, bevelEnabled: true, bevelThickness: f, bevelSize: f, bevelOffset: -f, bevelSegments: 2, curveSegments: 5 }); e.translate(0, 0, z + f); return e; };
+  const P = [[R(.162, .1, .013, .021, .003, -.0105), col(0x17191d)], [R(.146, .073, .005, .0012, .0004, .0101), col(0x050607)]];   // Gehäuse mit runden Ecken, Rahmen um den Bildschirm, darunter vier Tasten
+  for (let k = 0; k < 4; k++) { const e = R(.022, .007, .003, .004, .001, .009); e.translate((k - 1.5) * .034, -.0425, 0); P.push([e, col(k === 3 ? 0xb3261e : 0x3b4048)]); }
+  return KGEH = mergeParts(P); }
 function kartDispTick(dt) { const m = pl && pl.mesh; if (!m || !m.kart || !m.dcv) return; m.dT -= dt; if (m.dT > 0) return; m.dT = 0.07;   // ~14 Bilder/s genügen
   const kmh = Math.max(0, (pl.v || 0) * 3.6),   /* gleiche km/h wie der Tacho im HUD (vorher ×2,1 „nach Gefühl“: bis ~360 km/h) */ thr = pl.thr || 0, rpm = clamp(6200 + clamp((pl.v || 0) / (VTOP * 0.5), 0, 1.05) * 6200 + (pl.rev || 0) * 4500 + thr * 700, 5000, 14500);   // Kart-Tempo wie im Spiel skaliert (Anzeige nach Gefühl)
   kartDispDraw(m.dcv, kmh, running ? rpm : 6000 + (pl.rev || 0) * 6000, false); m.dtex.needsUpdate = true; }
-function kartSteeringWheel(T) {   // Kart-Lenkrad: Kranz mit Markierung und Griffpolstern, drei gelochte Alu-Speichen, verschraubte Nabe, Laptimer-Anzeige oben auf den Speichen
-  const g = new THREE.Group(), rub = col(0x141518), met = col(0x9aa1aa), metD = col(0x4a4f57), acc = col(T.acc === 0x16181b ? T.body : T.acc), pad = col(0x3a3d44), parts = [];
-  const add = (geo, c, rz = 0, px = 0, py = 0, pz = 0) => { if (rz) geo.rotateZ(rz); if (px || py || pz) geo.translate(px, py, pz); parts.push([geo, c]); };
-  add(new THREE.TorusGeometry(0.188, 0.021, 10, 36), rub);
-  add(new THREE.TorusGeometry(0.188, 0.0225, 8, 8, 0.34), acc, Math.PI / 2 - 0.17);   // Markierung bei 12 Uhr
-  for (const a of [Math.PI / 2 + 0.55, Math.PI / 2 - 0.55, -0.35, Math.PI + 0.35, 0.2 - Math.PI / 2 + 0.4, Math.PI * 1.5 - 0.4 - 0.2]) add(new THREE.TorusGeometry(0.188, 0.0235, 6, 5, 0.22), pad, a - 0.11);   // Griffpolster (zeigen die Drehung)
-  for (const a of [0, Math.PI, -Math.PI / 2]) { add(new THREE.BoxGeometry(0.17, 0.034, 0.008), met, a, Math.cos(a) * 0.095, Math.sin(a) * 0.095);   // flache Alu-Speiche …
-    add(new THREE.BoxGeometry(0.085, 0.011, 0.0095), metD, a, Math.cos(a) * 0.115, Math.sin(a) * 0.115); }                                              // … mit Langloch
-  add(new THREE.CylinderGeometry(0.052, 0.058, 0.03, 28).rotateX(Math.PI / 2), rub);
-  add(new THREE.CylinderGeometry(0.03, 0.03, 0.034, 20).rotateX(Math.PI / 2), met);
-  for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + 0.26; add(new THREE.CylinderGeometry(0.0055, 0.0055, 0.036, 6).rotateX(Math.PI / 2), col(0xd0d4da), 0, Math.cos(a) * 0.042, Math.sin(a) * 0.042); }   // Nabenschrauben
-  // (Anzeige: sitzt jetzt auf einer Halterung am Lenkrohr, siehe makeKart / kartDispTick)
-  const m = new THREE.Mesh(mergeParts(parts), KDRV.wheel); m.castShadow = true; g.add(m);
+// Kart-Lenkrad (P14, 26.12.2026): Wildlederkranz mit Naht, gelochte gebürstete Speichen, verschraubte Nabe. Foto-Textur (textures/kart_lenkrad.jpg, eigene Aufnahme)
+// flach von vorn auf echte Körper gelegt; alle Umrisse sind in Bildpunkten des Fotos (768²) angegeben, KLR rechnet sie in Meter um. Ein Zeichenaufruf.
+const KLR = 0.209 / 380; let KLR_M = null;
+function kartLenkradMat() { if (KLR_M) return KLR_M; const tx = new THREE.TextureLoader().load('textures/kart_lenkrad.jpg'); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const m = KLR_M = new THREE.MeshStandardMaterial({ map: tx, vertexColors: true, roughness: .92, metalness: 0 });
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+      { float me = smoothstep(0.16, 0.34, dot(texture2D(map, vMapUv).rgb, vec3(0.333))); metalnessFactor = 0.55 * me; roughnessFactor = mix(0.92, 0.36, me); }   // helle Stellen sind Aluminium, dunkle Wildleder`); };
+  m.customProgramCacheKey = () => 'kartLenkrad1'; return m; }
+function kartSteeringWheel(T) {
+  const g = new THREE.Group(), acc = col(T.acc === 0x16181b ? T.body : T.acc), W = col(0xffffff), parts = [], X = u => (u - 384) * KLR, Y = v => (384 - v) * KLR;
+  const uv = (geo, fest) => { const P = geo.attributes.position, U = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { U[i * 2] = fest ? fest[0] / 768 : 0.5 + P.getX(i) / KLR / 768; U[i * 2 + 1] = fest ? 1 - fest[1] / 768 : 0.5 + P.getY(i) / KLR / 768; } geo.setAttribute('uv', new THREE.BufferAttribute(U, 2)); return geo; };
+  const form = Q => { const s = new THREE.Shape(); Q.forEach((q, i) => i ? s.lineTo(X(q[0]), Y(q[1])) : s.moveTo(X(q[0]), Y(q[1]))); return s; };
+  const loch = (s, ax, ay, bx, by, r) => { const n = 7, w = Math.atan2(by - ay, bx - ax), Q = []; for (const [cx, cy, o] of [[bx, by, -Math.PI / 2], [ax, ay, Math.PI / 2]]) for (let k = 0; k <= n; k++) { const a = w + o + k / n * Math.PI; Q.push(new THREE.Vector2(X(cx + Math.cos(a) * r), Y(cy + Math.sin(a) * r))); } s.holes.push(new THREE.Path(Q)); };
+  const NAB = -9.5 * KLR;   // Nabenmitte liegt im Foto etwas über der Kranzmitte: alles außer dem Kranz so weit nach unten, damit nichts eiert
+  const dick = (s, d, f, z) => { const e = new THREE.ExtrudeGeometry(s, { depth: d - 2 * f, bevelEnabled: true, bevelThickness: f, bevelSize: f, bevelOffset: -f, bevelSegments: 2, curveSegments: 6 }); e.translate(0, 0, z - d / 2 + f); uv(e); e.translate(0, NAB, 0); parts.push([e, W]); };
+  parts.push([uv(new THREE.TorusGeometry(0.19, 0.0192, 14, 64)), W]);
+  { const e = new THREE.TorusGeometry(0.19, 0.0197, 14, 4, 0.085); e.rotateZ(Math.PI / 2 - 0.0425); parts.push([uv(e, [600, 330]), acc]); }   // Markierung bei 12 Uhr in Teamfarbe
+  const sp = [[400, 330], [455, 308.5], [641, 316.5], [645, 387.5], [470, 421], [400, 410]], la = [[639, 316], [662, 312], [680, 290], [700, 290], [700, 412], [687, 412], [672, 395], [643, 388]], sg = Q => Q.map(q => [766 - q[0], q[1]]);
+  { const s = form(sp); loch(s, 525, 361.5, 616.5, 354.5, 11); dick(s, .006, .0008, 0); } { const s = form(sg(sp)); loch(s, 241, 361.5, 149.5, 354.5, 11); dick(s, .006, .0008, 0); }
+  { const s = form([[345, 420], [322, 455], [346, 633], [420, 633], [442, 455], [420, 420]]); loch(s, 382.5, 512, 382.5, 603, 11.5); dick(s, .006, .0008, 0); }
+  for (const q of [la, sg(la), [[345, 631], [421, 631], [425, 650], [440, 672], [440, 692], [325, 692], [325, 672], [341, 650]]]) dick(form(q), .018, .004, 0);
+  const rund = (u, v, r, h, f, z) => { const e = new THREE.LatheGeometry([[0, 0], [r, 0], [r, h - f], [r - f, h], [0, h]].map(q => new THREE.Vector2(q[0], q[1])), r > .02 ? 48 : 12).toNonIndexed(); e.computeVertexNormals(); e.rotateX(Math.PI / 2); e.translate(X(u), Y(v), z); uv(e); e.translate(0, NAB, 0); parts.push([e, W]); };
+  rund(383, 374.5, 99 * KLR, .016, .002, -.004); rund(383, 374.5, 58.5 * KLR, .02, .0025, 0);
+  for (const [u, v] of [[382.5, 292.5], [453, 332.5], [453, 412.5], [382.5, 454], [312, 412.5], [312, 332.5]]) rund(u, v, 11.5 * KLR, .006, .0015, .0115);
+  const m = new THREE.Mesh(mergeParts(parts, true), kartLenkradMat()); m.castShadow = true; g.add(m);
   return g;
 }
 // Kart-Fernstufe (v2.66): Karts hatten keine Detailstufen – jedes kostete in jeder Entfernung ~45.000 Dreiecke (20 Karts an der Startaufstellung 700–900 Tsd.).
@@ -6900,7 +6919,7 @@ function makeKart(d, T) {
   // Sitzt wie beim echten Rennkart HINTER dem Lenkrad auf der Lenksäule (feststehend) und ist durch das obere Feld zwischen Nabe und Kranz zu lesen.
   // Vorher lag sie in derselben Ebene wie Kranz und Speichen: beim Lenken drehten die Speichen durch das Display, oben stieß es an den Kranz.
   const stalk = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.1, 0.014), new THREE.MeshStandardMaterial({ color: 0x8f969e, metalness: .85, roughness: .35 })); stalk.position.set(0, 0.06, -0.08);   /* Halter hinter dem Gehäuse (verdeckte sonst die Ziffern) */
-  const hous = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.078, 0.022), new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: .5 })); hous.position.set(0, 0.124, -0.062);
+  const hous = new THREE.Mesh(kartGehaeuse(), KDRV.wheel); hous.position.set(0, 0.124, -0.062);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.138, 0.066), new THREE.MeshBasicMaterial({ map: dtex, toneMapped: false })); scr.position.set(0, 0, 0.0115); hous.add(scr); swPivot.add(stalk, hous);
   const rl = new THREE.Object3D(), label = carLabel(d, T); label.position.y = 1.35; g.add(label); scene.add(g);
   // helm: was in der Cockpitansicht ausgeblendet wird – beim neuen Fahrer nur der Helm (Körper, Arme und Hände bleiben sichtbar).
