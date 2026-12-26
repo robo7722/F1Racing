@@ -583,6 +583,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 ### Freie Flächen (26.12.)
 - **Keil fehlt in einer Asphaltfläche (Suzuka Schikane, 26.12.):** `muldeNetze()` löschte Dreiecke, die über 60 cm neben der Straßenhöhe liegen, als „doppelte Nachbarstreifen“, auch bei freien Flächen. Diese (`fixed` und `flat`) sind jetzt ausgenommen (Suzuka, Interlagos, Monaco angesehen). Suche nach verschwundenen Dreiecken: Setzer für `geometry` am Netz abfangen und die Aufrufstelle ausgeben, nicht Filter raten.
 
+- **`bandenboden.js` maß feste Banden ohne Straßenhöhe (26.12.):** `bankY` enthält `ELEV` nicht; alle Werte hängen dann am Höhenprofil (Barcelona, Monaco, Baku) und verdecken echte Funde. Behoben. Hängen Meldungen am Höhenprofil statt an Orten, zuerst das Messskript prüfen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
