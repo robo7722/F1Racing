@@ -8627,7 +8627,13 @@ function chunkInstances(root, cell = 260, minCount = 120) {
     if (!gt.boundingSphere) gt.computeBoundingSphere();
     for (let k = 0; k < ch.count; k++) { ch.getMatrixAt(k, m4); const key = Math.floor(m4.elements[12] / cl) + ',' + Math.floor(m4.elements[14] / cl); (cells.get(key) || cells.set(key, []).get(key)).push(k); }
     if (cells.size < 2) { einfach(ch); continue; }
+    /* Was der Strecke nie näher kommt als die letzte Umschaltgrenze, zeigt nie die Nahstufe: gleich als Fernstufe in große Kacheln (Monaco: 91 Häuserkacheln) */
+    const st = !gt.userData.tree && !ch.userData.fixed && ntri > 150 && TRK !== TRACKS.rbr && gt.userData.lod || [], fg = st.filter(e => e[0]).pop(), rest = st.filter(e => !e[0]), fern = new Set();
+    if (fg) { const gross = new Map(), wd = fg[1] + 60, w2 = wd * wd;
+      for (const [key, ks] of cells) { const nah = []; for (const k of ks) { ch.getMatrixAt(k, m4); const x = m4.elements[12], z = m4.elements[14]; let da = false; for (let i = 0; i < N && !da; i += 8) da = (PX[i] - x) ** 2 + (PZ[i] - z) ** 2 < w2; if (da) nah.push(k); else { const q = Math.floor(x / cell / 4) + ',' + Math.floor(z / cell / 4); (gross.get(q) || gross.set(q, []).get(q)).push(k); } } if (nah.length) cells.set(key, nah); else cells.delete(key); }
+      for (const [q, ks] of gross) { cells.set('F' + q, ks); fern.add(ks); } window.__fernKachel = (window.__fernKachel || 0) + gross.size; }
     for (const ks of cells.values()) {
+      if (fern.has(ks)) { const im = new THREE.InstancedMesh(fg[0], ch.material, ks.length); ks.forEach((k, n) => { ch.getMatrixAt(k, m4); im.setMatrixAt(n, m4); if (ch.instanceColor) { ch.getColorAt(k, cc); im.setColorAt(n, cc); } }); im.castShadow = ch.castShadow; im.receiveShadow = ch.receiveShadow; im.renderOrder = ch.renderOrder; im.userData = { ...ch.userData, chunk: true }; im.computeBoundingSphere(); root.add(im); if (rest.length) { im.userData.lodHi = fg[0]; im.userData.lodSteps = rest; LODS.push(im); } continue; }
       const im = new THREE.InstancedMesh(ch.geometry, ch.material, ks.length);
       ks.forEach((k, n) => { ch.getMatrixAt(k, m4); im.setMatrixAt(n, m4); if (ch.instanceColor) { ch.getColorAt(k, cc); im.setColorAt(n, cc); } });
       im.castShadow = ch.castShadow; im.receiveShadow = ch.receiveShadow; im.renderOrder = ch.renderOrder; im.userData = { ...ch.userData, chunk: true };
