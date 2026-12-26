@@ -6,7 +6,7 @@ const V=[
 ['05_schikane_tunnel',1296,4,1.7,1372,8,4,60],['06_schikane_rueckblick',1326,-1,1.7,1262,7,5,60],['07_unterfuehrung1',1438,0,1.6,1395,0,4,60],['08_stuetzmauer',1548,1,1.6,1480,0,4,60],
 ['09_palmen',1645,-2,1.6,1585,6,4,60],['10_tribuene_kurve8',1690,2,1.6,1760,-8,5,60],['11_kurve11',2150,2,1.6,2080,2,5,60],['12_kurve11_rueckblick',1950,-3,1.6,1890,-2,5,60],
 ['13_bruecke_blau',2210,0,1.6,2150,0,5,60],['14_monumental_eingang',2262,-3,1.6,2325,2,5,60],['15_monumental',2560,-1,1.8,2470,-10,4,60],['16_monumental_ausgang',2700,-3,1.6,2770,-1,4,60],
-['17_kurve13_zeltdaecher',3012,-6,7,2900,0,3,60],['18_kurve13_lack',3078,13,1.7,3030,17,4,60],['19_bruecke_gelb',3070,2,1.6,3125,2,5,60],['20_unterfuehrung2',3782,0,1.6,3830,0,4,60],
+['17_kurve13_zeltdaecher',3012,-6,7,2900,0,3,60],['18_kurve13_lack',3078,13,1.7,3030,17,4,60],['19_bruecke_gelb',3182,1,1.7,3130,-3,5,60],['20_unterfuehrung2',3782,0,1.6,3830,0,4,60],
 ['21_kurve20',4462,3,1.6,4512,12,6,60],['22_kurve22',4978,-2,1.6,5040,3,6,60],];
 const NUR=window.__NUR;window.__NUR=null; // __NUR=['05','06']: nur diese Blicke
 for(const [n,...v] of V){if(NUR&&NUR.length&&!NUR.some(x=>n.startsWith(x)))continue;__view(...v);await new Promise(r=>setTimeout(r,900));await shot('mp_'+n)} return 'ok'
