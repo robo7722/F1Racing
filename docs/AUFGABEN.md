@@ -177,7 +177,7 @@ Strecke für Strecke fertig machen, nicht erst alle umbauen. Neben mir arbeitet 
 
 ## Aus der To-do-Liste im Vault (gelesen 23.12.2026)
 Vor der nächsten Testversion in der Cloud prüfbar:
-- [ ] V1 Spa: Ruckler am Startgitter mit 22 Autos (26.12. gemessen: 703 Aufrufe, 3,7 Mio. Dreiecke, `main` 668 und 3,4; fast alles sind die Autos samt Schatten, also dort sparen; Zeichenaufrufe messen, Millisekunden nur am Handy)
+- [~] (26.12.: Gegner beim Aufstellen nicht mehr doppelt gezeichnet, Barcelona 1,47 auf 1,02 Mio. Dreiecke; Bildrate am Handy offen) V1 Spa: Ruckler am Startgitter mit 22 Autos (26.12. gemessen: 703 Aufrufe, 3,7 Mio. Dreiecke, `main` 668 und 3,4; fast alles sind die Autos samt Schatten, also dort sparen; Zeichenaufrufe messen, Millisekunden nur am Handy)
 - [x] V2 Gischt in Cockpit- und TV-Kamera, Nachtstrecken mit Regen ansehen (25.12.: Spielberg am Tag, Singapur bei Nacht)
 - [x] V3 Monza: erste Schikane wie im Original (24.12., Luftbild und Foto)
 - [ ] V4 Abu Dhabi 1335 bis 1400 m und Monaco-Absturz: prüfen, ob behoben

@@ -667,6 +667,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Fotolook an Rennfotos messen** (Helligkeitsstufen, Buntheit, Farbton Grün und Himmel), dann nur helle, wenig bunte Flächen und Grün verändern. Fast neutrale Flächen ausnehmen, sonst wird die weiße Linie bläulich; Schwarzpunkt an dunklen Banden prüfen.
 - **Shader ausprobieren ohne Neubau:** `finishPass.material.fragmentShader` ersetzen und `needsUpdate = true`.
 
+### Startgitter messen (26.12.)
+- **Während der Überblendung zeichnet jeder nahe Gegner beide Stufen.** Vor jeder Messung `for(let i=0;i<14;i++)updateMeshes(0.033)`, sonst sind die Dreiecke bis zur Hälfte zu hoch. Schatten kosten im Startgitter wenig, die nahen Gegner viel.
+- **`gv.sh`:** als Ziel nur den Dateinamen angeben, sonst sieht man ein altes Blatt an.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

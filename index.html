@@ -2960,6 +2960,16 @@ THREE.ShaderChunk.lights_fragment_begin = '#ifndef PROBE_I\n#ifdef STANDARD\n#de
 THREE.ShaderChunk.opaque_fragment = 'outgoingLight = min( max( outgoingLight, vec3( 0.0 ) ), vec3( 500.0 ) );\n' + THREE.ShaderChunk.opaque_fragment;
 // Dunst mit Sonnen-Streulicht: zur Sonne hin wird der Dunst heller und nimmt ihre Farbe an (wie echte Luft) – ohne zusätzliche Uniforms,
 // die Sonnenrichtung kommt aus dem ersten Richtungslicht
+{ /* Autoschatten: 9 statt 17 Abfragen je Bildpunkt (3 x 3 mit weicher Gewichtung, gleiche Breite der Kante) */
+  const c = THREE.ShaderChunk.shadowmap_pars_fragment, i = c.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'), j = c.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', i);
+  if (i < 0 || j < 0 || window.__altSchatten) console.warn('Schattenfilter: alter Weg');
+  else THREE.ShaderChunk.shadowmap_pars_fragment = c.slice(0, i) + `#if defined( SHADOWMAP_TYPE_PCF )
+      vec2 sq = shadowCoord.xy * shadowMapSize, sm = floor( sq ), sf = sq - sm, st = 1.0 / shadowMapSize; sm = ( sm + 0.5 ) * st;
+      vec3 swx = vec3( 1.0 - sf.x, 1.0, sf.x ), swy = vec3( 1.0 - sf.y, 1.0, sf.y ); shadow = 0.0;
+      for ( int a = 0; a < 3; a ++ ) for ( int b = 0; b < 3; b ++ ) shadow += swx[ a ] * swy[ b ] * texture2DCompare( shadowMap, sm + vec2( float( a - 1 ), float( b - 1 ) ) * st, shadowCoord.z );
+      shadow *= 0.25;
+    ` + c.slice(j);
+}
 THREE.ShaderChunk.fog_fragment = THREE.ShaderChunk.fog_fragment.replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );', `vec3 fogC = fogColor;
 	#if ( defined( STANDARD ) || defined( LAMBERT ) || defined( PHONG ) ) && NUM_DIR_LIGHTS > 0
 	{ vec3 fgL = directionalLights[ 0 ].color; float fgS = pow( max( dot( normalize( - vViewPosition ), directionalLights[ 0 ].direction ), 0.0 ), 6.0 );
@@ -3755,6 +3765,7 @@ function applyAtmo() {
   hemi.color.setHex(TH.hemi[0]); hemi.groundColor.setHex(TH.hemi[1]); hemi.intensity = TH.hemi[2];
   sun.color.setHex(TH.lightCol ?? TH.sunCol); sun.intensity = TH.sunI;
   _fd.set(...(TH.fluDir || [.25, 1, .3])).normalize(); flood.intensity = TH.flood; flood.color.setHex(TH.floodCol ?? 0xfff4e6);
+  { const nass = WX.on && !TH.night; sun.shadow.autoUpdate = !nass; sun.shadow.bias = nass ? 9 : -0.0004; }   /* Regen am Tag: der Sonnenschatten ist nicht zu sehen (Sonne auf 7 bis 12 %), Karte weder zeichnen noch abfragen */
   sun.castShadow = TH.flood === 0; flood.castShadow = TH.flood > 0; flood.visible = TH.flood > 0;   /* Licht mit Stärke 0 nicht mitrechnen (sonst wertet jeder Pixel ein zweites Sonnenlicht aus) */
   renderer.toneMappingExposure = TH.exposure;
 }
@@ -5847,9 +5858,9 @@ function lodFadeApply(m) { const f = m.lf, t = Math.max(0.002, Math.min(0.998, f
   if (f.x) { for (const k in m.gh) { lodF(m[k], 0, 0); lodF(m.gh[k], 1 - t, 1); }   /* nur die getauschten Netze (Halo, Helm, Spiegel bleiben unverändert stehen) */ for (const k of ['wfl', 'wfr', 'wrl', 'wrr']) m.gh[k].rotation.x = m[k].rotation.x; }   // neue Stufe in den eigenen Netzen, alte in den Geistern
   else { const inc = f.to === 2 ? [m.far] : m.detail, out = f.to === 2 ? m.detail : [m.far]; for (const o of inc) lodF(o, 0, 0); for (const o of out) lodF(o, 1 - t, 1); } }   /* neue Stufe sofort voll, nur die alte löst sich auf: wo sich die Umrisse unterscheiden, entstehen keine Löcher (sonst schien die Fahrbahn mit ihren Linien durchs Auto) */
 function lodStep(m, want, dt) {
-  if (m.lf) { m.lf.t += dt / LOD_FADE; if (m.lf.t >= 1) { const to = m.lf.to; lodFadeEnd(m); setLod(m, to, true); } else lodFadeApply(m); return; }
+  if (m.lf) { m.lf.t += dt / LOD_FADE; if (m.lf.t >= 1 || !(dt > 0)) { const to = m.lf.to; lodFadeEnd(m); setLod(m, to, true); } else lodFadeApply(m); return; }
   if (want === m.lod) return;
-  if (!m.gh || window.__noLodFade || Math.abs(want - m.lod) > 1 || window.__noFar) { setLod(m, want); return; }   // Sprung über zwei Stufen (Kamerawechsel): sofort
+  if (!m.gh || !(dt > 0) || raceState === 'lights' || window.__noLodFade || Math.abs(want - m.lod) > 1 || window.__noFar) {   /* dt 0 (Aufstellung am Start, Pause): sofort umschalten, sonst zeichnet jeder nahe Gegner beide Stufen (157.000 statt 47.000 Dreiecke) */ setLod(m, want); return; }   // Sprung über zwei Stufen (Kamerawechsel): sofort
   const from = m.lod, x = Math.max(from, want) === 1;   // x: volle <-> mittlere Stufe (Geometrie tauschen), sonst mittlere <-> Fernmodell
   if (x) { setLod(m, want); const L = m.tp.lods[from], W = m.tp.M.W[from], G = m.gh; G.body.geometry = L.gloss; G.matte.geometry = L.matte; G.wfl.geometry = W.R[m.comp]; G.wfr.geometry = W.L[m.comp]; G.wrl.geometry = W.RL[m.comp]; G.wrr.geometry = W.RR[m.comp]; for (const k in G) G[k].visible = true; }
   else { setLod(m, 1, true); m.far.visible = true; for (const o of m.detail) o.visible = true; }   // beide sichtbar; m.lod bleibt 1 bis zum Ende (Schatten nutzt die mittlere Stufe)

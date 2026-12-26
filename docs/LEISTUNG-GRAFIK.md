@@ -55,3 +55,10 @@ Nach dieser Messung kam die Bündelung der Bodensäume dazu (`saumBuendel`): Ung
 Danach neu gebaut, angesehen (je sechs Fahrerblicke, keine Ladefehler) und an der schwersten von sechs Stellen gemessen, Aufrufe / Tsd. Dreiecke: Austin 409 / 1097, Miami 384 / 956, Spa 369 / 1261, Singapur 362 / 989, Zandvoort 414 / 1201, Interlagos 424 / 1343. Unter der Grenze von 450 Aufrufen bleiben alle; über 1,2 Mio. Dreiecken liegen Spa und Interlagos. Am Startgitter mit 22 Autos samt Schatten sind es überall 600 bis 700 Aufrufe und 3,3 bis 3,8 Mio. Dreiecke, in `main` etwa ebenso viele: Das meiste davon sind die Autos.
 
 Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texturen kosten zusätzlich Zeit, das misst nur ein echtes Gerät. Letzte Messung am Surface (23.12., Spielberg, vor den Leistungsarbeiten): neu 10,0 bis 10,4 ms gegen 7,7 bis 8,0 ms, im Cockpit 12,8 bis 13,7 gegen 8,4 bis 8,5 ms. Am S26 wurde nie gemessen.
+
+## Startgitter und Autoschatten (26.12.2026)
+- **Gegner beim Aufstellen:** Alle Autos begannen in der feinsten Stufe und blendeten dann über, dabei wurden beide Stufen gezeichnet. Solange die Ampel läuft, schaltet `lodStep` jetzt sofort um. Barcelona, 22 Autos, Verfolgerkamera: 379 auf 355 Aufrufe, 1,47 auf 1,02 Mio. Dreiecke. Nach dem Start bleibt die weiche Überblendung.
+- **Autoschatten:** 9 statt 17 Abfragen der Schattenkarte je Bildpunkt (3 x 3 mit weicher Gewichtung, im Baustein `shadowmap_pars_fragment`). Am Bild in Barcelona sauber. Zeitgewinn am Handy noch nicht gemessen. Gegenprobe mit `window.__altSchatten` vor dem Laden.
+- **Regen am Tag:** Die Schattenkarte wird nicht mehr gezeichnet (Sonne nur 7 bis 12 %). Barcelona, Startgitter: 365 auf 343 Aufrufe, 1.464.000 auf 1.411.000 Dreiecke, kein sichtbarer Unterschied. Nachtregen unverändert.
+- **Startgitter ohne laufende Überblendung gemessen:** Spa 250 Aufrufe und 955.000 Dreiecke (letzter Startplatz 280 und 1.215.000), Singapur 295 und 825.000.
+- **Geprüft nach dem Bündeln der Säume, je sechs Fahrerblicke:** Montréal, Melbourne, Suzuka, Ungarn sauber, Las Vegas (vier Blicke) ebenso.
