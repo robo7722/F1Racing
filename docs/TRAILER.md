@@ -305,3 +305,18 @@ Ergebnis: `trailer-ausgabe/F1_Grafik_Update_Trailer.mp4` (30,0 s, 1920 × 1080, 
 - **Schnitt:** `node tools/trailer/schrift_grafik.js trailer-ausgabe/schrift_grafik`, dann `python3 tools/trailer/schnitt_grafik.py "music/Hans Zimmer - F1.mp3" <Ausgabe.mp4>` (Musik ab 28,31 s, 110 BPM, Schnitte auf halbe Takte).
 - **Gemessen:** je Studio 1 bis 3 s je Bild (mit Bewegungsunschärfe im Zeitraffer rund 8 s); Studio starten 50 bis 210 s.
 - **Gelernt:** Bei 15 GB Arbeitsspeicher höchstens vier Studios offen halten; beim fünften stürzte der Aufbau ab („Target crashed“). Die neue Singapur-Nacht ist abseits der Wahrzeichen sehr dunkel: Motive dort vorher proben.
+
+## Grafik-Update, zweite Fassung (27.12.2026, 49 s)
+Wunsch des Nutzers: Abu Dhabi bleibt und erklärt den dynamischen Tag-Nacht-Wechsel; dazu Häuser vor dem Berg in Monaco, Las-Vegas-Strip, Red Bull Ring im Regen aus dem Cockpit, neue Vegetation in Spa, Zieltribüne Singapur und Wahrzeichen; darf länger sein.
+
+Ablauf (Takte zu 2,182 s): Abu Dhabi 4 · Monaco 2,5 · Las Vegas 2,5 · Singapur Zieltribüne 2,5 · Spa 2,5 · Suzuka 1,5 · Austin 1,5 · Baku 1,5 · Red Bull Ring Regen 2,5 · Schlusstafel 3,2 s.
+Ausgabe: `trailer-ausgabe/F1_Grafik_Update_Trailer_v2.mp4` (nicht im Repository, enthält geschützte Musik).
+Vorher = v3.09 (`8752c44`), Nachher = v3.15. Abu Dhabi stammt aus der ersten Fassung (v3.13).
+
+Szenen `g1_yas`, `h1`–`h5`, `w1`–`w3` in `tools/trailer/drehplan_grafik.js`; Schnitt `schnitt_grafik.py`, Texte `schrift_grafik.js`.
+Gerechnet werden nur die gebrauchten Sekunden: h-Szenen alt `NUR=0-3.1`, neu `NUR=1.5-5.5`; w-Szenen alt `NUR=0-1.95`, neu `NUR=0.9-3.3`.
+
+Learnings:
+- `TR.kam` liest Koordinatenfelder mit drei Werten **relativ zum Auto**; Weltkoordinaten brauchen einen vierten Wert.
+- Die Welthöhe einer Strecke kann zwischen zwei Fassungen völlig verschieden sein (Austin 12 gegen 166). Bei Weltkoordinaten die Höhe je Fassung bestimmen; `{s, lat, h}` hat das Problem nicht.
+- Ein Studio erst beenden, wenn die `fertig`-Datei seiner Szene da ist, sonst fehlen Bilder.

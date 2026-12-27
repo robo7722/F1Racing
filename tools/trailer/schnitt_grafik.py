@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Grafik-Trailer (30 s) schneiden: je Einstellung erst „Vorher“, dann schiebt eine schräge Kante das „Nachher“ darüber.
+"""Grafik-Trailer (rund 49 s) schneiden: je Einstellung erst „Vorher“, dann schiebt eine schräge Kante das „Nachher“ darüber.
    Aufruf: python3 tools/trailer/schnitt_grafik.py <Musik.mp3> <Ausgabe.mp4> [--aus trailer-ausgabe]
    Vorher: node tools/trailer/schrift_grafik.js <aus>/schrift_grafik. Das Ergebnis enthält geschützte Musik – nicht ins Repository."""
 import sys, os, subprocess, numpy as np
 from PIL import Image
 a = sys.argv[1:]; AUS = a[a.index('--aus') + 1] if '--aus' in a else 'trailer-ausgabe'; musik, ziel = a[0], a[1]
-FPS, W, H, BH, TAKT, MUSIK_AB = 30, 1920, 1080, 804, 2.182, 28.31; OBEN = (H - BH) // 2; GESAMT = 30 * FPS
+FPS, W, H, BH, TAKT, MUSIK_AB = 30, 1920, 1080, 804, 2.182, 28.31; OBEN = (H - BH) // 2
 # Szene, Ortsschild, Takte, Beginn der Überblendung (s), Haltezeit bei geteiltem Bild (s)
-PLAN = [('g1_yas', 'yas', 4.0, 1.1, 0.5), ('g2_spa', 'spa', 2.0, 1.1, 0.35), ('g3_sgp', 'sgp', 1.5, 0.8, 0.4),
-        ('g4_vegas', 'vegas', 1.5, 0.8, 0.4), ('g6_monaco', 'monaco', 1.5, 0.8, 0.4), ('g5_regen', 'regen', 1.5, 0.8, 0.4)]
+PLAN = [('g1_yas', 'yas', 4.0, 1.1, 0.5), ('h1_monaco', 'monaco', 2.5, 1.5, 0.5), ('h2_vegas', 'vegas', 2.5, 1.5, 0.5),
+        ('h5_ziel', 'ziel', 2.5, 1.5, 0.5), ('h4_spa', 'spa', 2.5, 1.5, 0.5),
+        ('w1_suz', 'suz', 1.5, 0.95, 0.25), ('w2_cot', 'cot', 1.5, 0.95, 0.25), ('w3_bak', 'bak', 1.5, 0.95, 0.25),
+        ('h3_rbr', 'rbr', 2.5, 1.5, 0.5)]
+SCHLUSS = 3.2   # Schlusstafel (s)
+DAUER = round(sum(p[2] for p in PLAN) * TAKT * FPS) / FPS + SCHLUSS; GESAMT = round(DAUER * FPS)
 FAHRT, SCHRAEG, BREITE = 0.35, 150, 7
 def lade(p): return np.asarray(Image.open(p).convert('RGB'), np.float32)
 def schild(n):
     im = np.asarray(Image.open(os.path.join(AUS, 'schrift_grafik', n + '.png')).convert('RGBA'), np.float32); return im[..., :3], im[..., 3:] / 255
-S = {n: schild(n) for n in ['vorher', 'nachher'] + ['ort_' + p[1] for p in PLAN]}
+S = {n: schild(n) for n in ['vorher', 'nachher'] + ['ort_' + p[1] for p in PLAN] + ['erk_yas']}
 def drauf(bild, n, k=1.0, maske=None):
     rgb, al = S[n]; al = al * k
     if maske is not None: al = al * maske
@@ -32,8 +36,8 @@ def bild_von(art, sz, i):
     if not os.path.exists(p): sys.exit('Bild fehlt: ' + p)
     return lade(p)
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-    '-ss', str(MUSIK_AB), '-t', '30', '-i', musik, '-af', 'afade=t=in:d=0.15,afade=t=out:st=28.3:d=1.7', '-map', '0:v', '-map', '1:a',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', '30', ziel], stdin=subprocess.PIPE)
+    '-ss', str(MUSIK_AB), '-t', str(DAUER), '-i', musik, '-af', f'afade=t=in:d=0.15,afade=t=out:st={DAUER - 1.7}:d=1.7', '-map', '0:v', '-map', '1:a',
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DAUER), ziel], stdin=subprocess.PIPE)
 rng = np.random.default_rng(3); geschrieben = 0; takt = 0.0
 def schreibe(innen, voll=None):
     global geschrieben
@@ -53,6 +57,7 @@ for sz, ort, takte, w, halt in PLAN:
             drauf(alt, 'vorher'); drauf(neu, 'nachher'); b = alt + (neu - alt) * m
             d = np.abs(X - x)[..., None]; b += (np.array([255, 255, 255], np.float32) - b) * np.clip(BREITE / 2 - d + 0.5, 0, 1); b += np.array([225, 6, 0], np.float32) * np.exp(-d / 18) * 0.5
         drauf(b, 'ort_' + ort, max(0, min(1, (t - 0.1) / 0.25, (n / FPS - t) / 0.2)))
+        if sz == 'g1_yas': drauf(b, 'erk_yas', max(0, min(1, (t - ende - 0.2) / 0.35, (n / FPS - t) / 0.25)))
         if anfang == 0 and t < 0.3: b *= t / 0.3
         elif anfang and k < 3: b += (255 - b) * (0.35 - 0.11 * k)   # kurzer Lichtblitz auf dem Schnitt
         schreibe(b)

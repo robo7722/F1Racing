@@ -9,10 +9,12 @@ const CSS = `${font(600)}${font(700)}${font(700, 'italic')}*{margin:0;padding:0;
 .v{left:80px;background:rgba(20,20,26,.82)}.n{right:80px;background:#e10600}
 .ort{position:absolute;left:92px;bottom:66px;display:flex;gap:24px;align-items:center;color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.7)}
 .ort i{width:14px;height:66px;background:#e10600;transform:skewX(-14deg)}.ort span{font-weight:700;font-style:italic;font-size:46px;letter-spacing:.17em}
+.erk{position:absolute;right:80px;bottom:52px;text-align:right;color:#fff;background:rgba(12,12,18,.74);padding:18px 34px 20px;border-right:12px solid #e10600}
+.erk b{display:block;font-weight:700;font-style:italic;font-size:42px;letter-spacing:.12em}.erk span{display:block;margin-top:4px;font-weight:600;font-size:28px;color:#d6d6de}
 .ti{width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,#15151b 0%,#000 68%)}
 .ti img{width:760px;filter:drop-shadow(0 0 60px rgba(255,30,0,.3))}.ti .u{margin-top:56px;font-weight:700;font-style:italic;font-size:54px;letter-spacing:.32em;color:#fff;padding-left:.32em}
 .ti .s{margin-top:16px;font-weight:600;font-size:27px;letter-spacing:.55em;color:#b9b9c4;padding-left:.55em}`;
-const ORTE = { yas: 'ABU DHABI', spa: 'SPA-FRANCORCHAMPS', sgp: 'SINGAPUR', vegas: 'LAS VEGAS', monaco: 'MONACO', regen: 'BEI JEDEM WETTER' };
+const ORTE = { yas: 'ABU DHABI', monaco: 'MONACO', vegas: 'LAS VEGAS STRIP', ziel: 'SINGAPUR · ZIELTRIBÜNE', spa: 'SPA · NEUE VEGETATION', suz: 'WAHRZEICHEN · SUZUKA', cot: 'WAHRZEICHEN · AUSTIN', bak: 'WAHRZEICHEN · BAKU', rbr: 'RED BULL RING · REGEN' };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -20,6 +22,7 @@ const ORTE = { yas: 'ABU DHABI', spa: 'SPA-FRANCORCHAMPS', sgp: 'SINGAPUR', vega
   await bild('vorher', '<div class="b" id="s"><div class="tag v">VORHER</div></div>');
   await bild('nachher', '<div class="b" id="s"><div class="tag n">NACHHER</div></div>');
   for (const [k, t] of Object.entries(ORTE)) await bild('ort_' + k, `<div class="b" id="s"><div class="ort"><i></i><span>${t}</span></div></div>`);
+  await bild('erk_yas', '<div class="b" id="s"><div class="erk"><b>DYNAMISCHER TAG-NACHT-WECHSEL</b><span>Die Sonne sinkt im Lauf des Rennens – die letzte Runde fährst du bei Nacht</span></div></div>');
   await bild('titel', `<div class="ti" id="s"><img src="data:image/png;base64,${b64(path.join(__dirname, '../../logos/LOGO.png'))}"><div class="u">DAS GRAFIK-UPDATE</div><div class="s">FORMULA RACING</div></div>`);
   await b.close(); console.log('Schriften in', out);
 })().catch(e => { console.error(e); process.exit(1); });

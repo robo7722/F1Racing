@@ -32,5 +32,37 @@ module.exports = {
     g6_monaco: { dauer: TAKT * 1.5, wisch: 0.8, ao: true, quer: 1.6,
       vor: `TR.feld(2370, 0, [[-14, 1.4], [-27, -1.4], [15, 1.2], [30, -1]]); TR.sim(20, 33.3);`,
       kams: [{ a: { von: [1.2, 3.4, 12.5], auf: [0, 1.8, -30], fov: 52 }, b: { von: [1.0, 4.6, 13.5], auf: [0, 2.2, -30], fov: 55 }, ease: 'lin', speed: 0.3 }] },
+    /* ---------- zweite Fassung (nach Rückmeldung des Nutzers) ---------- */
+    // Monaco: Häuser vor dem Berg
+    h1_monaco: { dauer: TAKT * 2.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(2760, 0, [[-14, 1.4], [-27, -1.4], [15, 1.2], [30, -1]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: { s: 2850, lat: 9, h: 20 }, auf: { s: 3100, lat: -40, h: 31 }, fov: 56 }, b: { von: { s: 2900, lat: 2, h: 23 }, auf: { s: 3140, lat: -46, h: 35 }, fov: 50 }, ease: 'lin' }] },
+    // Las Vegas: der Strip
+    h2_vegas: { dauer: TAKT * 2.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(4070, 1.5, [[-16, -2, 0.9], [-33, 2, 0.9], [20, -2.2, 0.9], [38, 1.6, 0.9]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: [0.6, 1.6, 12], auf: [0, 2.5, -30], fov: 52 }, b: { von: [0.2, 7, 18], auf: [0, 5, -36], fov: 60 }, ease: 'lin', speed: 0.3 }] },
+    // Red Bull Ring im Regen, Cockpit
+    h3_rbr: { dauer: TAKT * 2.5, wisch: 1.5, seite: true, ao: false, quer: 1.6,
+      vor: `TR.feld(2400, 0, [[14, 1.6], [28, -1.5], [44, 0.5]]); S.cam = 2; window.__camFix = null; TR.sim(50, 33.3);`, kams: [{ a: { cam: 2 } }] },
+    // Singapur: Zieltribüne
+    h5_ziel: { dauer: TAKT * 2.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(-80, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(12, 33.3);`,
+      kams: [{ a: { von: { s: 40, lat: 8, h: 7 }, auf: { s: -80, lat: -16, h: 8 }, fov: 58 }, b: { von: { s: 5, lat: 6, h: 8 }, auf: { s: -110, lat: -14, h: 8 }, fov: 58 }, ease: 'lin' }] },
+    // Wahrzeichen: Suzuka (Riesenrad)
+    w1_suz: { dauer: TAKT * 1.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(5500, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(12, 33.3);`,
+      kams: [{ a: { von: { s: 5550, lat: 4, h: 16 }, auf: { s: 20, lat: -80, h: 22 }, fov: 62 }, b: { von: { s: 5610, lat: 2, h: 14 }, auf: { s: 70, lat: -80, h: 23 }, fov: 60 }, ease: 'lin' }] },
+    // Wahrzeichen: Turm in Austin (Weltkoordinaten, Höhe gilt für die neue Fassung; im Vorher-Stand liegt die Strecke bei y = 166 statt 12, dort alle Kamerahöhen um 154 anheben)
+    w2_cot: { dauer: TAKT * 1.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(4300, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(12, 33.3);`,
+      kams: [{ a: { von: [208, 34, -146, 1], auf: [168, 48, -276, 1], fov: 55 }, b: { von: [262, 36, -184, 1], auf: [168, 48, -276, 1], fov: 55 }, ease: 'lin' }] },
+    // Wahrzeichen: Baku, Altstadtmauer und Flame Towers
+    w3_bak: { dauer: TAKT * 1.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(2760, 0, [[14, 1.4], [28, -1.4]]); TR.sim(8, 33.3);`,
+      kams: [{ a: { von: { s: 2830, lat: 0, h: 11 }, auf: { s: 2960, lat: 0, h: 9 }, fov: 62 }, b: { von: { s: 2900, lat: 0, h: 8 }, auf: { s: 3030, lat: 0, h: 8 }, fov: 58 }, ease: 'lin' }] },
+    // Spa: neue Vegetation
+    h4_spa: { dauer: TAKT * 2.5, wisch: 1.5, ao: true, quer: 1.6,
+      vor: `TR.feld(3150, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: { s: 3170, lat: 0, h: 15 }, auf: { s: 3390, lat: 0, h: 2 }, fov: 56 }, b: { von: { s: 3290, lat: 2, h: 8 }, auf: { s: 3500, lat: 0, h: 3 }, fov: 56 }, ease: 'lin' }] },
   },
 };
