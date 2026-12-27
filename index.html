@@ -4214,7 +4214,7 @@ const ABEND = {
     if (window.__abend !== undefined) { if (window.__abend !== ABEND.q) { ABEND.q = window.__abend; ABEND.setzen(ABEND.q, true); } return; }
     if (paused || !running) return;
     const c = order[0], g = Math.max(1, S.laps), soll = raceState === 'race' && c && c.lapsDone >= 0 ? clamp((c.lapsDone + modL(c.d) / L) / (g > 1 ? g - 1 : .85), 0, 1) : leaderFinished ? 1 : 0;
-    const q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.q = ABEND.ziel0 = q; ABEND.setzen(q); },
+    ABEND.q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (ABEND.q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.ziel0 = ABEND.q; ABEND.setzen(ABEND.q); },   /* q immer weiterzählen, nur das Neuzeichnen wartet: je Bild sind es bei 60 Bildern nur .00033, sonst bliebe die Sonne stehen */
   ziel0: 0,
 };
 window.__ABEND = ABEND;
@@ -5249,23 +5249,21 @@ const MODELS = { f1: CARM ? { C: CARM, W: WHEELM, helm: [0.79, 0.18], rl: [0.312
 const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.02; }   // Flankenbeschriftung
-// Reifengummi (v3.10): matte, leicht raue Lauffläche mit Fahrspuren, glattere Flanke, staubiger Rand im Streiflicht – statt einer rein schwarzen Fläche
-const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glatt am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
+// Reifengummi (v3.14): Lauffläche am Start glänzend, im Rennen matt und körnig, ohne Streifen; Flanke immer glänzend (Nutzer 27.12.2026)
+const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glänzend am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
 function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
     sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uGu; uniform float uGv, uGw; float guM = 0.0, guL = 0.0, guHo = 0.0;
       float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.318, 0.345, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
+  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.338, 0.351, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
     vec2 ga = vec2(dot(dx, t), dot(dy, t)) * k, gR = vec2(dot(dx, vWp.yz), dot(dy, vWp.yz)) / gr; float wi = 1.0 + uGv * 6.0;
     float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
-    // neu: glatter, leicht seidiger Slick; mit dem Verschleiß wächst die Körnung, zuerst an den Schultern der Lauffläche, dazu grobe Rillen (Graining)
-    float ax = abs(vWp.x), gz = guT(vec2(vWp.x * 1.3 + 0.37, a * 0.5), 0.0, vec2(dFdx(vWp.x) * 1.3, ga.x * wi * 0.5), vec2(dFdy(vWp.x) * 1.3, ga.y * wi * 0.5)), wz = clamp(uGw * 1.25 - 0.25 + 0.25 * smoothstep(0.02, 0.13, ax) * uGw + gz * 0.5 * uGw, 0.0, 1.0);
-    lauf = lauf * mix(0.1, 1.55, wz) + gz * 0.9 * wz;
-    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.040, 0.039, 0.037), mix(vec3(0.050, 0.049, 0.047), vec3(0.060, 0.058, 0.055), wz), guL); float gst = guT(vec2(vWp.x * 0.9 + 0.11, a * 0.25), 0.0, vec2(dFdx(vWp.x) * 0.9, ga.x * wi * 0.25), vec2(dFdy(vWp.x) * 0.9, ga.y * wi * 0.25)); gc *= 1.0 + mix(0.15, 0.9, wz) * gst; gc = mix(gc, vec3(0.120, 0.115, 0.106), mix(0.03, 0.10, wz) * smoothstep(0.03, 0.09, ax) * (1.0 - smoothstep(0.10, 0.14, ax)) * guL); { float b1 = guT(vec2(vWp.x * 0.55 + 0.23, 0.31), 0.0, vec2(dFdx(vWp.x) * 0.55, 0.0), vec2(dFdy(vWp.x) * 0.55, 0.0)); gc *= 1.0 + mix(0.5, 1.6, wz) * b1 * guL; gc *= 1.0 - 0.30 * smoothstep(0.095, 0.15, ax) * guL; }   /* Laufbahnen rundum, dunklere Schultern */   /* Asphaltstaub, an den Schultern mehr */
-    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.76, mix(0.70, 0.96, wz), guL) - 0.3 * guHo; }
-    else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.72); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
+    float wz = clamp(uGw, 0.0, 1.0);   /* am Start glänzend, über die Renndistanz rauer; das Korn hat keine Richtung (keine Streifen), die Flanke bleibt immer glänzend */ lauf = lauf * mix(0.04, 1.25, wz);
+    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.022, 0.022, 0.022), vec3(0.062, 0.059, 0.055), wz); gc = mix(vec3(0.040, 0.039, 0.037), gc, guL);
+    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.30, mix(0.20, 0.95, wz), guL) - 0.3 * guHo * wz * guL; }
+    else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.34); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.7 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi5'; return m; }
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi6'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -8306,18 +8304,18 @@ function nahTeile(root) { NAHT = []; const G = new Map();
     m.geometry = lo; m.userData.lodSteps = (m.userData.lodSteps || hi.userData.lod).filter(q => q[0] !== lo && !(mi && q[0] === mi[0])); m.userData.lodHi = lo; if (!LODS.includes(m)) LODS.push(m); }
   for (const g of [...NAHT]) for (const mit of g.hi.userData.mitte ? [0, 1] : [0]) { const cap = Math.min(g.n, mit ? 420 : 220), im = new THREE.InstancedMesh(mit ? g.hi.userData.mitte[0] : g.hi, g.mat, cap); if (g.T[0].C) im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3), 3); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.count = 0; im.visible = false; im.frustumCulled = false; im.renderOrder = g.ord; im.receiveShadow = g.rs; im.castShadow = false; im.userData = { ...g.ud, noChunk: true, nahSet: true, lodHi: undefined, lodSteps: undefined }; root.add(im); if (mit) { g.im2 = im; g.cap2 = cap; g.Rm = g.hi.userData.mitte[1] * (S.gfx === 'low' ? .6 : 1); } else { g.im = im; g.cap = cap; } } }
 // userData.weit: ab dort verwirft der Shader das Stück ohnehin ganz (Bäume 118 m, danach steht die Bildtafel; Büsche 225 m) – es wird gar nicht erst gerechnet. 26 m Reserve decken den Weg bis zur nächsten Auswahl ab.
-// 3.13: Die Gruppen kommen reihum über mehrere Bilder verteilt dran (vorher alle im selben Bild: alle 0,2 s ein Rechen- und Hochladestoß = kleine Ruckler). Hochgeladen wird nur, was sich geändert hat, und davon nur der benutzte Teil.
+// 3.13: Die Gruppen kommen reihum über mehrere Bilder verteilt dran (vorher alle im selben Bild: alle 0,2 s ein Rechen- und Hochladestoß = kleine Ruckler). Hochgeladen wird nur, was sich geändert hat.
 let nahI = 0, nahA = 0;
-const nahHoch = (at, n) => { at.clearUpdateRanges(); if (n >= 0) at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; };
+const nahHoch = (at, n) => { at.clearUpdateRanges(); if (n >= 0) at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; }, nahGanz = at => { at.clearUpdateRanges(); at.needsUpdate = true; };   /* nahGanz (3.14): Baum- und Requisitenlisten wieder ganz hochladen. Teilstücke in eine Liste, die die Grafikkarte gerade noch zeichnet, muss der Treiber erst umkopieren; eine ganze Liste legt er einfach neu an */
 function nahTick(zahl) { const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z;
   for (let z = Math.min(zahl, NAHT.length); z > 0; z--) { nahI = nahI % NAHT.length; const g = NAHT[nahI++]; let H1 = 0, H2 = 0, ti = 0; if (g.k !== undefined && (g.x - cx) ** 2 + (g.y - cy) ** 2 + (g.z - cz) ** 2 < 16) continue; g.x = cx; g.y = cy; g.z = cz;
     let k = 0, k2 = 0; const M2 = g.im2, mm = M2 && M2.instanceMatrix.array, mc = M2 && M2.instanceColor && M2.instanceColor.array, Rm2 = M2 ? g.Rm * g.Rm : 0, RX2 = Math.max(g.R, g.Rm || 0), hm = g.im.instanceMatrix.array, hc = g.im.instanceColor && g.im.instanceColor.array, R2 = g.R * g.R, W2 = (g.W + 26) ** 2;
     for (const t of g.T) { ti += 7919; const bs = t.m.boundingSphere, d = Math.hypot(bs.center.x - cx, bs.center.y - cy, bs.center.z - cz); if (d - bs.radius > g.W + 26) continue;   /* ganze Kachel außer Reichweite: blendet lodTick aus */
-      const a = t.m.instanceMatrix.array, c = t.C && t.m.instanceColor.array; if (d - bs.radius > RX2 && d + bs.radius < g.W) { if (!t.voll) { a.set(t.M); if (c) c.set(t.C); t.m.count = t.n; t.voll = true; nahHoch(t.m.instanceMatrix, -1); if (c) nahHoch(t.m.instanceColor, -1); } continue; }
+      const a = t.m.instanceMatrix.array, c = t.C && t.m.instanceColor.array; if (d - bs.radius > RX2 && d + bs.radius < g.W) { if (!t.voll) { a.set(t.M); if (c) c.set(t.C); t.m.count = t.n; t.voll = true; nahGanz(t.m.instanceMatrix); if (c) nahGanz(t.m.instanceColor); } continue; }
       let j = 0, h = 17; for (let i = 0; i < t.n; i++) { const o = i * 16, q = (t.M[o + 12] - cx) ** 2 + (t.M[o + 13] - cy) ** 2 + (t.M[o + 14] - cz) ** 2; if (q > W2) continue; const nah = q < R2 && k < g.cap, mit = !nah && q < Rm2 && k2 < g.cap2, D = nah ? hm : mit ? mm : a, p = nah ? k++ : mit ? k2++ : j++, e = p * 16; if (nah) H1 = Math.imul(H1, 31) + ti + i | 0; else if (mit) H2 = Math.imul(H2, 31) + ti + i | 0; else h = Math.imul(h, 31) + i | 0; for (let v = 0; v < 16; v++) D[e + v] = t.M[o + v]; if (t.C) { const F = nah ? hc : mit ? mc : c; for (let v = 0; v < 3; v++) F[p * 3 + v] = t.C[i * 3 + v]; } }
-      if (t.voll || t.key !== h || t.m.count !== j) { t.key = h; if (j) { nahHoch(t.m.instanceMatrix, j); if (c) nahHoch(t.m.instanceColor, j); } } t.voll = false; t.m.count = j; }
+      if (t.voll || t.key !== h || t.m.count !== j) { t.key = h; if (j) { nahGanz(t.m.instanceMatrix); if (c) nahGanz(t.m.instanceColor); } } t.voll = false; t.m.count = j; }
     const n1 = g.k === undefined || g.im.count !== k || g.h1 !== H1, n2 = M2 && (g.k === undefined || M2.count !== k2 || g.h2 !== H2);
-    g.k = k; g.h1 = H1; g.h2 = H2; g.im.count = k; g.im.visible = k > 0; if (k && n1) { nahHoch(g.im.instanceMatrix, k); if (hc) nahHoch(g.im.instanceColor, k); } if (M2) { M2.count = k2; M2.visible = k2 > 0; if (k2 && n2) { nahHoch(M2.instanceMatrix, k2); if (mc) nahHoch(M2.instanceColor, k2); } } } }
+    g.k = k; g.h1 = H1; g.h2 = H2; g.im.count = k; g.im.visible = k > 0; if (k && n1) { nahGanz(g.im.instanceMatrix); if (hc) nahGanz(g.im.instanceColor); } if (M2) { M2.count = k2; M2.visible = k2 > 0; if (k2 && n2) { nahGanz(M2.instanceMatrix); if (mc) nahGanz(M2.instanceColor); } } } }
 const lodP = new THREE.Vector3(1e9, 0, 0);
 function lodTick(dt) {
   { const c = camera.position; if ((c.x - lodP.x) ** 2 + (c.y - lodP.y) ** 2 + (c.z - lodP.z) ** 2 > 400) { lodT = 0; nahA = NAHT.length; } lodP.copy(c); }   /* Kamerasprung (> 20 m in einem Bild): sofort neu auswählen, sonst fehlten bis zu 0,2 s lang nahe Bäume und ihre Tafeln standen als Punktraster im Himmel */
@@ -8800,6 +8798,24 @@ function tribuenenFrei(root) {
     const palme = TRK === TRACKS.vegas && !o.userData.tafelPfosten, vorn = o.userData.tafelPfosten ? 14 : palme ? 7 : 5, rd = o.userData.tafelPfosten ? 6 : palme ? 5 : 2.2;   /* Las Vegas: Palmenkronen ragten seitlich in die Tribünen */
     for (let k = o.count - 1; k >= 0; k--) { o.getMatrixAt(k, m4); if (!drin(m4.elements[12], m4.elements[14], vorn, rd)) continue; const e = o.count - 1; if (k !== e) { o.getMatrixAt(e, m4); o.setMatrixAt(k, m4); if (o.instanceColor) { o.getColorAt(e, cc); o.setColorAt(k, cc); } } o.count--; n++; } }
   window.__freiN = n; }
+/* 3.14 (Nutzer 27.12.2026: „Manchmal sind die in Tribünen“): letzte gemeinsame Prüfung aller Pflanzen (Bäume, Büsche, Unterholz, Palmen, Fernbaumtafeln), nachdem Boden und Höhen feststehen.
+   Gemessen wird gegen die wirklich gebauten Zuschauer (Netze mit aOrt, ein Punkt je Person), damit zählen auch eigene Ränge ohne Eintrag in __standGroups, und mit dem Kronenradius statt nur mit dem Stamm.
+   Krone und Stamm haben denselben Ursprung und fallen gemeinsam weg. Prüfung: tools/pruefen/baum_tribuene.js */
+function pflanzenFrei(root) {
+  root.updateMatrixWorld(true); const V = new THREE.Vector3(), M = new THREE.Matrix4(), W = new THREE.Matrix4(), cc = new THREE.Color(), Z = new Map(), F = 4, zk = (a, b) => (a + 5000) * 10000 + b + 5000;
+  root.traverse(o => { const P = o.isMesh && !o.isInstancedMesh && o.geometry.attributes.aOrt && o.geometry.attributes.position; if (!P) return; for (let i = 0; i < P.count; i += 4) { V.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); const k = zk(Math.floor(V.x / F), Math.floor(V.z / F)); (Z.get(k) || Z.set(k, []).get(k)).push(V.x, V.y, V.z); } });
+  const St = (window.__standGroups || []).filter(g => g.userData.stand).map(g => { const [l, d] = g.userData.stand, r = g.rotation.y; return [g.position.x, g.position.z, Math.cos(r), Math.sin(r), l / 2 + .3, d + .3, (l + d) ** 2]; });
+  const inS = (x, z) => St.some(([sx, sz, c, s, h, d, R]) => { const dx = x - sx, dz = z - sz; if (dx * dx + dz * dz > R) return false; const u = dx * c - dz * s; return u > -.3 && u < d && Math.abs(dx * s + dz * c) < h; });
+  const nahe = (x, z, r, y0, y1) => { for (let a = Math.floor((x - r) / F); a <= Math.floor((x + r) / F); a++) for (let b = Math.floor((z - r) / F); b <= Math.floor((z + r) / F); b++) { const Q = Z.get(zk(a, b)); if (Q) for (let i = 0; i < Q.length; i += 3) if ((Q[i] - x) ** 2 + (Q[i + 2] - z) ** 2 < r * r && Q[i + 1] > y0 && Q[i + 1] < y1) return true; } return false; };
+  const mass = g => { if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; return [Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2, b.min.y, b.max.y]; }, weg = new Set(), ok = e => Math.round(e[12] * 5) + ',' + Math.round(e[14] * 5);
+  const pruef = (e, [R, y0, y1]) => { const sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]); if (sx > .01 && (nahe(e[12], e[14], R * sx * .85 + .3, e[13] + y0 * sy - .5, e[13] + y1 * sy + .3) || inS(e[12], e[14]))) weg.add(ok(e)); };
+  const pfl = []; root.traverse(o => { const u = o.isInstancedMesh && o.geometry.userData; if (u && (u.tree || u.busch || u.raeum) && !o.userData.tafelPfosten) pfl.push(o); });
+  for (const o of pfl) { const m = mass(o.geometry); for (let k = 0; k < o.count; k++) { o.getMatrixAt(k, M); pruef(W.multiplyMatrices(o.matrixWorld, M).elements, m); } }
+  const L = TREESPR ? TREESPR.lists : {}; for (const k of Object.keys(L)) { const [r0, , h0] = mass(TREESPR.parts[k]), foto = !TREESPR.ohneFoto, br = Math.max(r0, foto ? h0 * .29 : 0) * 1.06, m = [br, .5, Math.max(h0, foto ? br * 3.5 : 0)];   /* Fototafel 256 × 448: breiter oder höher als der 3D-Baum */ for (const it of L[k]) pruef(it[0].elements, m); }
+  window.__pflanzenWeg = weg.size; if (!weg.size) return;
+  for (const o of pfl) { let n = 0; for (let k = o.count - 1; k >= 0; k--) { o.getMatrixAt(k, M); if (!weg.has(ok(W.multiplyMatrices(o.matrixWorld, M).elements))) continue; const e = o.count - 1; if (k !== e) { o.getMatrixAt(e, M); o.setMatrixAt(k, M); if (o.instanceColor) { o.getColorAt(e, cc); o.setColorAt(k, cc); } } o.count--; n++; } if (n) { o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; o.boundingSphere = null; } }
+  for (const k of Object.keys(L)) L[k] = L[k].filter(it => !weg.has(ok(it[0].elements)));
+}
 function chunkInstances(root, cell = 260, minCount = 120) {
   const m4 = new THREE.Matrix4(), cc = new THREE.Color(); LODS = LODS.filter(m => { for (let q = m; q; q = q.parent) if (q === root) return true; return false; });   /* Fernstufen, die ein Bauteil schon selbst angemeldet hat (Burg, Dorf, Turm der Nordschleife), bleiben erhalten */
   const einfach = ch => { if (ch.count && ch.geometry.userData.lod && !ch.userData.lodHi) { ch.computeBoundingSphere(); ch.userData.lodHi = ch.geometry; ch.userData.lodSteps = ch.geometry.userData.lod; LODS.push(ch); } };   /* wenige Stücke oder nur eine Kachel: Fernstufe trotzdem anmelden */
@@ -17420,6 +17436,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
   try { bldOverlap(80, true); } catch (e) { console.warn('bldOverlap', e); } for (const c of trackGroup.children) if (c.userData.afterBld) c.userData.afterBld();   // Füll-Gebäude, die in ein gestaltetes Gebäude ragen, entfernen (Monaco hatte 12 solche Stellen)
   try { hausRelief(trackGroup); } catch (e) { console.warn('hausRelief', e); }
   try { strukturAuto(trackGroup); } catch (e) { console.warn('strukturAuto', e); }
+  try { pflanzenFrei(trackGroup); } catch (e) { console.warn('pflanzenFrei', e); window.__pflanzenWeg = String(e); }
   chunkInstances(trackGroup, TRK.nos ? 480 : 360);   /* größere Kacheln: weniger Zeichenaufrufe */
   try { grassTufts(); duenenGras(); } catch (e) { console.warn('grassTufts', e); }
   if (TRK.nos) for (const ch of trackGroup.children) if (ch.userData.part && ch.geometry.boundingSphere) { ch.boundingSphere = ch.geometry.boundingSphere; ch.userData.lodHi = ch.geometry; ch.userData.lodSteps = [[null, 1800]]; LODS.push(ch); }   // lange Strecke: weit entfernte Streckenteile (hinter Wald und Hügeln) nicht zeichnen
@@ -18754,20 +18771,30 @@ function schikanenZonen(key) {
   CUTZ = [...M, ...rest];
 }
 
-/* Schikane abgekürzt (alle Strecken, Zonen aus schikanenZonen): in der Zone die Strecke messen, die neben der Fahrbahn (mehr als 1,2 m über den Rand) zurückgelegt wird;
-   beim Verlassen der Zone mehr als 10 m → 5 s Zeitstrafe (auf die Zielzeit), Einblendung.
-   v2.71 (Wunsch): nur auf der KURVENINNENSEITE (Abkürzen). Wer außen herum fährt (Notausgang, zu weit), bekommt keine Strafe – er verliert ohnehin Zeit.
-   Innenseite = Seite des Krümmungsmittelpunkts: Vorzeichen von lat wie Vorzeichen von KS (vgl. trackAt(i, sign(KS)/k) = Krümmungsmitte); auf den fast geraden Stücken
-   zwischen den Kurven (|KS| < 1/400) zählt nichts. */
+/* Schikane abgekürzt (alle Strecken, Zonen aus schikanenZonen), Regel seit 3.14 (Nutzer 27.12.2026: Strafe kam auch ohne Abkürzen): „Track Limits“, 3 s bei leichtem Abkürzen, 5 s wenn quer durchgefahren wird (innen über 4,5 m neben der Linie oder über 6 m gespart). Strafe nur, wenn beides zutrifft:
+   1. alle vier Räder waren über den Randstein hinaus neben der Bahn (Automitte mehr als CUT_R neben der weißen Linie), 2. der gefahrene Weg durch die Zone ist mehr als CUT_M kürzer als der kürzeste erlaubte Weg (cutWeg).
+   Enge Schikanen (Monaco Hafen, Ungarn) sparen kaum Weg: Wer innen mehr als 3 m neben der Linie fährt (alle Räder hinter dem Randstein), bekommt die Strafe schon, wenn der Weg nicht mehr als 4 m länger war.
+   Randstein mitnehmen, hinausrutschen oder außen herum fahren kostet damit nie eine Strafe. Vorher reichten 10 m Fahrt auf dem inneren Randstein. Nach Zurücksetzen oder Dreher (Sprung, rückwärts) zählt die Zone nicht. */
+const CUT_R = 2.4, CUT_L = .9, CUT_M = 2;   /* CUT_L: Randstein, der beim erlaubten Weg mitzählt */
+/* Kürzester Weg innerhalb der erlaubten Breite (gespannter Faden zwischen den Rändern), aufsummiert je Streckenpunkt der Zone */
+function cutWeg(z) {
+  const [A, B] = z, n = (B - A + N) % N + 1, q = new Float32Array(n), id = k => (A + k) % N, x = k => PX[id(k)] + RX[id(k)] * q[k], y = k => PZ[id(k)] + RZ[id(k)] * q[k];
+  for (let r = 0; r < 3000; r++) { let m = 0; for (let k = 0; k < n; k++) { const i = id(k), u = Math.max(0, k - 1), v = Math.min(n - 1, k + 1), lim = HW[i] + CUT_L; let t;
+      if (u === k || v === k) { const o = u === k ? v : u; t = (x(o) - PX[i]) * RX[i] + (y(o) - PZ[i]) * RZ[i]; }
+      else { const ax = x(u), ay = y(u), dx = x(v) - ax, dy = y(v) - ay, den = RX[i] * dy - RZ[i] * dx; t = Math.abs(den) < 1e-6 ? q[k] : ((ax - PX[i]) * dy - (ay - PZ[i]) * dx) / den; }
+      t = clamp(t, -lim, lim); m = Math.max(m, Math.abs(t - q[k])); q[k] = t; } if (m < .002) break; }
+  const W = new Float32Array(n); for (let k = 1; k < n; k++) W[k] = W[k - 1] + Math.hypot(x(k) - x(k - 1), y(k) - y(k - 1)); z.q = q; return z.weg = W;
+}
 function cutCheck(c, dt) {
-  if (!CUTZ.length || raceState !== 'race' || c.finished) { c.cutZ = -1; c.cutD = 0; return; }
+  if (!CUTZ.length || raceState !== 'race' || c.finished) { c.cutZ = -1; return; }
   const i = c.idx, inZ = z => { const [A, B] = CUTZ[z]; return A <= B ? i >= A && i <= B : i >= A || i <= B; };
   let z = -1; for (let k = 0; k < CUTZ.length; k++) if (inZ(k)) { z = k; break; }
-  if (z >= 0) { if (c.cutZ !== z) { c.cutZ = z; c.cutD = c.cutG = 0; c.cutI = i; c.cutO = false; }
-    const off = Math.abs(c.lat) > HW[i] + 1.2; if (off || c.cutO) c.cutG += (((i - c.cutI) % N + N + N / 2) % N - N / 2) * DS - c.v * dt; c.cutI = i; c.cutO = off;   /* gesparter Weg: Fortschritt auf der Strecke minus gefahrene Meter, nur neben der Fahrbahn; außen herum wird er negativ */
-    if (off && Math.abs(KS[i]) > 1 / 400 && Math.sign(c.lat) === Math.sign(KS[i])) c.cutD += c.v * dt; return; }
-  if (c.cutZ >= 0 && (c.cutD > 10 || c.cutG > 5)) { c.pen = (c.pen || 0) + 5; if (c === pl) showMsg('5 s ZEITSTRAFE – SCHIKANE ABGEKÜRZT', 3.5); }
-  c.cutZ = -1; c.cutD = c.cutG = 0;
+  const dx = c.x - c.cutX, dy = c.z - c.cutY, d = Math.hypot(dx, dy); c.cutX = c.x; c.cutY = c.z;
+  if (z >= 0) { const Z = CUTZ[z], k = (i - Z[0] + N) % N; if (c.cutZ !== z) { c.cutZ = z; c.cutA = k; c.cutD = c.cutIn = 0; c.cutOff = c.cutBad = false; } else { c.cutD += d; if (d > Math.abs(c.v) * dt * 2 + 2 || c.v < -.5) c.cutBad = true; }
+    const o = Math.abs(c.lat) - HW[i]; if (o > CUT_R) c.cutOff = true; if (Math.abs(KS[i]) > 1 / 400 && Math.sign(c.lat) === Math.sign(KS[i])) c.cutIn = Math.max(c.cutIn, o); return; }
+  if (c.cutZ >= 0) { const Z = CUTZ[c.cutZ], W = Z.weg || cutWeg(Z); c.cutD += d; const vor = (i - Z[1] + N) % N < N / 2;   /* nur wer die Zone vorn verlässt */
+    c.cutG = W[W.length - 1] - W[c.cutA] - c.cutD; if (vor && c.cutOff && !c.cutBad && c.cutG > (c.cutIn > 3 ? -4 : CUT_M)) { const p = c.cutIn > 4.5 || c.cutG > 6 ? 5 : 3; c.pen = (c.pen || 0) + p; if (c === pl) showMsg(p + ' s ZEITSTRAFE – TRACK LIMITS', 3.5); } }
+  c.cutZ = -1;
 }
 // Windschatten: 0..1, wenn ein Auto 6–45 m voraus in derselben Spur fährt (nur auf Geraden)
 // Windschatten: hinter einem vorausfahrenden Auto (bis 70 m, schmaler Kegel) weniger Luftwiderstand -> mehr Beschleunigung und höhere Endgeschwindigkeit
@@ -20874,7 +20901,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.13'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.15'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -21078,10 +21105,12 @@ window.__ltest = () => LTEST;
    d. h. Bilder stehen abwechselnd 8,3 und 16,7 ms = sichtbares Ruckeln), wird nur gezeichnet, wenn seit dem letzten gezeichneten Bild mindestens
    ~1/60 s vergangen ist. Bewusst OHNE Messung der Display-Rate (die frühere Begrenzung v1.66–1.72 erkannte sie falsch): 120 Hz → jedes 2. Bild (60 FPS),
    60 Hz → jedes Bild, 144 Hz → jedes 2. (72), 90 Hz → jedes 2. (45). */
-const FPACE = { last: 0, raw: 0, mn: 1e3, n: 0, takt: 8 };   /* takt = kürzester Abstand der letzten 60 Aufrufe = Bildschirmtakt. Bei rund 90 Hz (9,3 bis 13,5 ms) wird nicht begrenzt, sonst blieben nur 45 Bilder */
+const FPACE = { last: 0, raw: 0, R: new Array(16).fill(16.7), n: 0 };
+/* 3.14: Gezeichnet wird jedes k-te Bild des Displays. Der Displaytakt ist der kürzeste der letzten 16 Abstände, folgt also binnen 0,3 s, wenn das Handy selbst zwischen 120, 96, 80 und 60 Hz
+   wechselt (3.13 merkte das erst nach bis zu 60 Bildern, die Abstände sprangen dann zwischen 8 und 21 ms: Ruckler). Ab rund 92 Hz jedes zweite Bild, darunter jedes. Nachgestellt mit tools/pruefen/bildtakt.js */
 function frame(now) { requestAnimationFrame(frame);
-  { const P = FPACE, d = now - P.raw; P.raw = now; if (d > 2 && d < P.mn) P.mn = d; if (++P.n >= 60) { P.takt = P.mn; P.mn = 1e3; P.n = 0; } }
-  if (S.pace60 === true && (isTouch || running && !paused) && !(FPACE.takt > 9.3 && FPACE.takt < 13.5)) { const d = now - FPACE.last; if (d > 0 && d < 13.5) return; } FPACE.last = now;   /* Handy: auch Menü und Showroom, die sonst mit 120 Bildern liefen */
+  { const P = FPACE, d = now - P.raw; P.raw = now; if (d > 4 && d < 40) P.R[P.n++ & 15] = d;
+    if (S.pace60 === true && (isTouch || running && !paused)) { let t = 40; for (let i = 0; i < 16; i++) if (P.R[i] < t) t = P.R[i]; if (t < 8) t = 8; const e = now - P.last; if (e > 0 && e < ((t < 10.9 ? 2 : 1) - .5) * t) return; } P.last = now; }   /* Handy: auch Menü und Showroom, die sonst mit 120 Bildern liefen */
   const t0 = performance.now(), lg = RLOG.on; let i0 = null; PERF.drew = false;
   if (lg) { const inf = renderer.info; i0 = [inf.programs.length, inf.memory.geometries, inf.memory.textures]; }
   for (const k in EVT) EVT[k] = 0;

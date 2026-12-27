@@ -82,6 +82,13 @@ Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texture
 - **Autobilder** (`liveries/`, 21 MB) wurden bei jedem Start einzeln am Server nachgefragt, jetzt liegen sie mit Prüfsumme im Dauerspeicher.
 - **App:** Einstellungen, Extras: alles einmal herunterladen (314 Dateien, 94 MB). Nicht dabei: Musik und Modelle der Klassiker. Am Handy nicht gemessen.
 
+## Ruckler nach 3.13 (3.14, 27.12.2026)
+Anlass: Nutzer nach dem Test von 3.13 „Weniger wärme, dafür mehr ruckler“. Wahrscheinliche Ursache, am Gerät noch nicht bestätigt: Die neue Begrenzung auf 60 Bilder ging von 60 oder 120 Hz aus. Schaltet das Handy auf 80 oder 96 Hz oder wechselt es, kamen die Bilder ungleichmäßig.
+- Begrenzung misst jetzt den wirklichen Bildschirmtakt und lässt jedes zweite Bild nur ab 92 Hz aus. Gerechnet mit `tools/pruefen/bildtakt.js`: 60 Hz 60 Bilder, 80 Hz 80, 96 Hz 48, 120 Hz 60, jeweils gleichmäßig.
+- Bewuchs wird beim Umschalten wieder als ganze Liste hochgeladen, weiter über mehrere Bilder verteilt; viele kleine Teilstücke können auf dem Handy stocken.
+- Neue Shader während der Fahrt als Ursache unwahrscheinlich: Spa, 420 Bilder, keine neuen.
+Die übrigen Einsparungen aus 3.13 bleiben.
+
 ## Wärme und kleine Ruckler am Handy (3.13, 26.12.2026)
 Anlass: Nutzer nach dem Test von 3.12 „Handy wird noch zu heiß und es gibt kleine Rückler“. Ohne Bildverlust geändert, gemessen in voller Fahrt (Spielberg, Spa) alt gegen neu:
 

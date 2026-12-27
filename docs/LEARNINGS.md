@@ -646,7 +646,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Hügelnetz nie nur mit Eckpunktfarben:** `landHook` (braucht `uv` und `aF`) plus Baumreihen quer zum Hang in einem Zeichenaufruf (`bakhang`). `horizTex` ist dunkel, Farbe rund (2,3 / 2,35 / 1,7), sonst wird der Wald schwarz.
 
 ### Schikanenstrafe und Ferne (26.12.)
-- **Strafe für Abkürzen gilt überall:** `schikanenZonen(key)` findet Schikanen aus der Krümmung, `cutCheck` zählt Meter innen neben der Bahn (über 10 m) oder gesparten Weg (über 5 m). Nur Meter innen zu zählen übersah gerade Fahrten über die Sehne (Zandvoort, Miami, Mexiko, Monza erste Schikane): dort ist man abwechselnd innen und außen. Prüfen: `tools/pruefen/schikanen.js`, rechnet alle Strecken in einer Minute ohne Aufbau.
+- **Strafe für Abkürzen gilt überall (Auslöseregel überholt, siehe „Track Limits“ bei 3.14):** `schikanenZonen(key)` findet Schikanen aus der Krümmung, `cutCheck` zählt Meter innen neben der Bahn (über 10 m) oder gesparten Weg (über 5 m). Nur Meter innen zu zählen übersah gerade Fahrten über die Sehne (Zandvoort, Miami, Mexiko, Monza erste Schikane): dort ist man abwechselnd innen und außen. Prüfen: `tools/pruefen/schikanen.js`, rechnet alle Strecken in einer Minute ohne Aufbau.
 - **Ferne vor dem Umbau messen:** `tools/pruefen/fernsicht.js` listet, welche fernen Flächen ohne Fototextur beim Fahren wirklich sichtbar sind; in Mexiko keine. `horizTex` ist bereits eine Fototextur, `tex.js` meldet sie fälschlich als gezeichnet.
 - **Runde Blechdächer an Wahrzeichen:** Stuck plus Stehfalze (`falz`), kein Trapezblech.
 
@@ -700,6 +700,16 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Mehrere `render()` je Bild ins selbe geglättete Ziel** lösen es jedes Mal auf (Helm- und TV-Kamera dreimal). `resHold`/`resFree` halten bis zum letzten zurück; neue Zusatzansichten dort einreihen. Tiefe nur kopieren, wenn ein Effekt sie liest (`finSync`).
 - **`needsUpdate` lädt den ganzen Puffer hoch.** Immer nur den benutzten Teil (`nahHoch`), lebende Teilchen dicht packen. Messen: `bufferSubData` abfangen und Bytes je Bild samt Spitze zählen, bei voller Fahrt.
 - **Prüfbild steht, Messung überall 0:** `probe.py` setzt nach jeder Aufnahme `REBUILD = true`, das Spiel läuft dann nicht. Vor jeder Messung `REBUILD = false`, Start über `SG.on = false; SG.armed = true; lightsT = 99`, Autopilot braucht `profBot`. Immer `raceState` und `pl.v` mit ausgeben. Regen: `window.__wx('heavy', 1)`, nicht eine Zahl.
+
+### Ruckler durch die Bildtakt-Begrenzung, Pflanzen in Tribünen (3.14, 27.12.)
+- **Jede Taktbegrenzung mit nachgebildeten Bildschirmraten prüfen** (`node tools/pruefen/bildtakt.js`: 60, 80, 96, 120 Hz und Wechsel dazwischen). 3.13 kannte nur 120 Hz; bei 80 und 96 Hz und beim Umschalten durch das Handy kamen die Bilder ungleichmäßig. Ein ungleicher Takt ruckelt sichtbar, auch wenn genug Bilder kommen. In der Cloud nur gerechnet, am Gerät zu bestätigen.
+- **Pflanzen in Tribünen:** `tribuenenFrei` prüfte nur den Stamm und nur Tribünen aus `__standGroups`. `pflanzenFrei()` prüft zuletzt alle Pflanzen samt Kronenradius gegen die gebauten Zuschauer (Zähler `__pflanzenWeg`). Messen mit `tools/pruefen/baum_tribuene.js` (ohne `--frei`), Ziel 0; Melbourne hatte 15.
+- **Fototafel ferner Bäume ist breiter oder höher als der 3D-Baum** (Feld 256 × 448): Abstände mit dem größeren Maß rechnen.
+
+### Track Limits (3.14, 27.12.)
+- **Strafe ohne Abkürzen (Nutzerfund):** Die alte Regel zählte Meter innen neben der weißen Linie; zehn Meter auf dem 1,5 m breiten Randstein reichten. Das Prüfskript fuhr nur Mitte, Sehne und außen, nie normal über den Randstein. Jede Strafregel auch mit normalem Fahren prüfen (Randstein, erste Kurve verpasst), nicht nur mit dem Verstoß.
+- **Neue Regel:** alle vier Räder jenseits des Randsteins UND kein längerer Weg als der kürzeste erlaubte (`cutWeg`, gespannter Faden). 3 s leicht, 5 s quer durch; beide heißen „Track Limits“. Enge Schikanen (Monaco Hafen, Ungarn) sparen kaum Weg, dort entscheidet der Abstand innen.
+- **`probe.py` kürzt die Zeile `RES` auf 1.500 Zeichen:** lange Ergebnisse aus `res.json` lesen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
@@ -901,3 +911,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Nacht abfragen immer mit `TH.night`:** `NACHT` ist ein Datenobjekt und auch am Tag „wahr“. Eine Fallunterscheidung damit nahm still den Nachtwert.
 - **Nackte Hauswand mitten in der Bande:** Der Kartenumriss ragt bis 70 cm vor die Wandlinie. Mit waagerechten Strahlen von der Streckenmitte den Abstand je 4 m messen und die Wandtabelle 25 cm davor setzen.
 - **Brücken aus `B.kasten` sind von unten schwarz:** eigene Fläche unter dem Träger mit `unterLicht` (am Tag rund .9), gebaut für Baku und Singapur.
+
+### Verläufe über die Zeit (Abu Dhabi, Nutzerfund 27.12.)
+- **„Die Sonne geht nicht unter“, obwohl geprüft:** `if (neu - alt < Schwelle) return` vor `alt = neu` verwirft jeden kleinen Schritt, bei 60 Bildern also alle. Den Wert immer weiterzählen, nur das teure Neuzeichnen drosseln. Verläufe mit festem Zeitschritt 1/60 in einem echten Rennen prüfen; `window.__abend` setzt den Wert direkt und der Softwarezeichner läuft zu langsam, beides hatte den Fehler verdeckt.

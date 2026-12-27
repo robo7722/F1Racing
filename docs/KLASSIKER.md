@@ -566,4 +566,6 @@ zwischen Felgenhorn und Reifenflanke um das Rad.
 3. *Messung nur über Kreismitten* – ein geneigter Ring hat seine Kreismitte fast auf der Achse; erst Scheiben längs der Achse, die Randebene oder der Vergleich
    oben/unten/vorn/hinten zeigen die Neigung. Zahlen immer mit einem Bild bei halber Radumdrehung gegenprüfen.
 
-**26.12.2026: Strafe gilt für alle Schikanen.** `schikanenZonen` bestimmt die Zonen aus der Krümmung (47 Zonen auf 22 Strecken). 5 s gibt es bei mehr als 10 m innen neben der Bahn oder mehr als 5 m gespartem Weg; wer außen herum fährt, bekommt nichts.
+**27.12.2026 (3.14): „Track Limits“, ersetzt die Regel vom 26.12.** 3 s bei leichtem Abkürzen, 5 s beim Durchfahren (innen mehr als 4,5 m neben der weißen Linie oder über 6 m gespart). Strafe nur, wenn alle vier Räder über den Randstein hinaus sind UND der Weg nicht länger war als erlaubt; Randstein, Hinausrutschen und außen herum kosten nichts. Prüfung: `tools/pruefen/schikanen.js`.
+
+**26.12.2026 (überholt): Strafe gilt für alle Schikanen.** `schikanenZonen` bestimmt die Zonen aus der Krümmung (47 Zonen auf 22 Strecken). 5 s gibt es bei mehr als 10 m innen neben der Bahn oder mehr als 5 m gespartem Weg; wer außen herum fährt, bekommt nichts.
