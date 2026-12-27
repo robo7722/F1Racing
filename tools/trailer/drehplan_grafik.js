@@ -20,5 +20,17 @@ module.exports = {
     g3_sgp: { dauer: TAKT * 1.5, wisch: 0.8, ao: true, quer: 1.6,
       vor: `TR.feld(2370, 0, [[-12, 2.4], [-25, -2], [-38, 2.2], [-52, -1.2], [16, 1.8]]); TR.sim(20, 33.3);`,
       kams: [{ a: { von: [1.6, 1.3, 9], auf: [0, 1.2, -14], fov: 46 }, b: { von: [1.4, 5.6, 15], auf: [0, 2.6, -30], fov: 54 }, ease: 'lin', speed: 0.3 }] },
+    // Singapur im Starkregen, Zeitlupe (Studio mit wetter 'heavy')
+    g5_regen: { dauer: TAKT * 1.5, wisch: 0.8, ao: true, zeitlupe: 0.5, glatt: false,
+      vor: `TR.feld(4530, 0, [[-11, 2.4], [-23, -2.0], [-36, 1.8], [14, 1.6]]); TR.sim(40, 33.3);`,
+      kams: [{ a: { von: [1.9, 0.5, 7.4], auf: [0, 0.6, 0], fov: 35 }, b: { von: [1.2, 0.45, 6.2], auf: [0, 0.6, 0], fov: 33 }, ease: 'lin' }] },
+    // Las Vegas: über den Strip, Kamera fährt vor dem Feld her
+    g4_vegas: { dauer: TAKT * 1.5, wisch: 0.8, ao: true, quer: 1.6,
+      vor: `TR.feld(4170, 1.5, [[-16, -2, 0.9], [-33, 2, 0.9], [20, -2.2, 0.9], [38, 1.6, 0.9]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: [0.6, 1.5, 11], auf: [0, 2.2, -30], fov: 52 }, b: { von: [0.2, 4.8, 15], auf: [0, 4, -34], fov: 58 }, ease: 'lin', speed: 0.3 }] },
+    // Monaco: am Hafen entlang
+    g6_monaco: { dauer: TAKT * 1.5, wisch: 0.8, ao: true, quer: 1.6,
+      vor: `TR.feld(2370, 0, [[-14, 1.4], [-27, -1.4], [15, 1.2], [30, -1]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: [1.2, 3.4, 12.5], auf: [0, 1.8, -30], fov: 52 }, b: { von: [1.0, 4.6, 13.5], auf: [0, 2.2, -30], fov: 55 }, ease: 'lin', speed: 0.3 }] },
   },
 };

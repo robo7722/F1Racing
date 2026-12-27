@@ -7,7 +7,7 @@ from PIL import Image
 a = sys.argv[1:]; AUS = a[a.index('--aus') + 1] if '--aus' in a else 'trailer-ausgabe'; musik, ziel = a[0], a[1]
 FPS, W, H, BH, TAKT, MUSIK_AB = 30, 1920, 1080, 804, 2.182, 28.31; OBEN = (H - BH) // 2; GESAMT = 30 * FPS
 # Szene, Ortsschild, Takte, Beginn der Überblendung (s), Haltezeit bei geteiltem Bild (s)
-PLAN = [('g1_yas', 'yas', 3.0, 1.1, 0.5), ('g2_spa', 'spa', 1.5, 1.1, 0.35), ('g3_sgp', 'sgp', 1.5, 0.8, 0.4),
+PLAN = [('g1_yas', 'yas', 4.0, 1.1, 0.5), ('g2_spa', 'spa', 2.0, 1.1, 0.35), ('g3_sgp', 'sgp', 1.5, 0.8, 0.4),
         ('g4_vegas', 'vegas', 1.5, 0.8, 0.4), ('g6_monaco', 'monaco', 1.5, 0.8, 0.4), ('g5_regen', 'regen', 1.5, 0.8, 0.4)]
 FAHRT, SCHRAEG, BREITE = 0.35, 150, 7
 def lade(p): return np.asarray(Image.open(p).convert('RGB'), np.float32)
@@ -44,8 +44,6 @@ for sz, ort, takte, w, halt in PLAN:
     anfang = geschrieben; takt += takte; n = round(takt * TAKT * FPS) - anfang
     for k in range(n):
         t = k / FPS; i = k
-        if sz == 'g1_yas' and k >= 72:   # nach der Überblendung läuft der Zeitraffer schneller: die restlichen Bilder in die verbleibende Zeit
-            i = 72 + round((k - 72) * (260 - 72) / max(1, n - 1 - 72))
         x = kante(t, w, halt)
         ende = w + 2 * FAHRT + halt
         if x is None: b = bild_von('alt', sz, i).copy(); drauf(b, 'vorher')
