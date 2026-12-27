@@ -9,7 +9,7 @@ Wunsch des Nutzers: „Das Feuerwerk sieht nicht mehr passend aus, erstelle neue
 - Gemessen (60 Schüsse, rund 149.000 Funkenlagen): Singapur und Las Vegas kleinster Abstand zum höchsten Bau darunter 11,3 m, keiner näher als 3 m.
   Bahrain, Jeddah, Katar nicht einzeln gemessen (gleicher Baustein).
 
-## Neue Sprites (Entwurf, wartet auf das Go; Schalter `FW_NEU` in `index.html`)
+## Neue Sprites (Go des Nutzers 27.12. „Ja“, eingeschaltet und auf `main`; Schalter `FW_NEU` in `index.html`)
 - `textures/feuerwerk.png`, erzeugt mit `tools/textur/feuerwerk.py`: Funke mit Schweif (dreht sich in Flugrichtung), Glitzerstern, Blitz, Knisterfunken.
 - Drei Formen: Kugel, goldene Weide, Knistern. Weniger, aber gestaltete Teilchen; kein weißes Überstrahlen mehr.
 - Test am Handy offen.
