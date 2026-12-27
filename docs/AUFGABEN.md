@@ -48,6 +48,8 @@
 - [x] (27.12. in 3.22, Go „Ja“) Miami: ferne Skyline vor die Baumkulisse gerückt (`R: 3500`), Austin geprüft (in Ordnung); Test am Gerät offen
 - [~] (27.12.: Durchschneiden behoben und gemessen, neue Sprites eingeschaltet, 3.23 mit Go „Ja“ auf `main`; Test am Handy offen; siehe `FEUERWERK.md`) P37 (Nutzer 27.12.2026: „Das Feuerwerk sieht nicht mehr passend aus, erstelle neue Sprites und die sollen nicht durch Tribünen clippen“)
 - [~] (27.12.: 3.24 am Bild geprüft, mit Go „Ja“ auf `main`; Test am Handy offen) P38 (Nutzer 27.12.2026: „Die Sprites vom Feuerwerk müssen in den Hintergrund also hinter Strukturen“)
+- [~] (27.12. in 3.25: `dispose()` in `evictTick` entfernt, mit `--race --frei` nachgestellt und am Bild geprüft; Test am Handy offen) P39 (Nutzer 27.12.2026 mit Handybild: „Bei Nürnburgring verschwindet irgendwann die Asphalt Texturen“) Nordschleife: Fahrbahn wird zu Wiese
+- [~] (27.12. in 3.25: Wald der Nordschleife wurde in die nächste Strecke vererbt, Aufbau brach nach manchem Wechsel ab, Miami-Bäume im Auslauf; alle 25 nach Streckenwechsel gemessen, kein Stamm auf der Fahrbahn; Test am Handy offen) P40 (Nutzer 27.12.2026 mit Handybild Interlagos: „Bei anderen Strecken stehen Bäume auf der strecke“) alle Strecken messen und beheben
 
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 
