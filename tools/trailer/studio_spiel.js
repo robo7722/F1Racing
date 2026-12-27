@@ -83,7 +83,7 @@ window.TR = (() => {
   TR.cam = sp => TR.kam(sp);   // alte Schreibweise
   // vor jedem Zeichnen: Tempo-Unschärfe/Vignette des Spiels für Außenkameras steuern, Namensschilder ausblenden
   window.__trPre = () => { if (!finishPass) return; const fu = finishPass.uniforms;
-    if (window.__camFix) { fu.uSpeed.value = TR.speed; if (TR.vig != null) fu.uVig.value = TR.vig; }
+    if (window.__camFix) { fu.uSpeed.value = TR.speed; if (fu.uBoost) fu.uBoost.value = 0; if (TR.vig != null) fu.uVig.value = TR.vig; }   /* uBoost: sonst verwischt der Boost des eigenen Autos auch feste Kameras */
     if (TR.grain != null) fu.uGrain.value = TR.grain;
     if (window.__camFix && !TR.wind && typeof streaks !== 'undefined') streaks.visible = false;   /* Luftstreifen des Spiels fliegen immer in Fahrtrichtung an der Kamera vorbei – bei eigenen Kameras (vor allem rückwärts blickenden) falsch herum, deshalb aus */
     if (!TR.labels) for (const c of cars) if (c.mesh && c.mesh.label) c.mesh.label.visible = false; };

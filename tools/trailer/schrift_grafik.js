@@ -14,7 +14,7 @@ const CSS = `${font(600)}${font(700)}${font(700, 'italic')}*{margin:0;padding:0;
 .ti{width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 55%,#15151b 0%,#000 68%)}
 .ti img{width:760px;filter:drop-shadow(0 0 60px rgba(255,30,0,.3))}.ti .u{margin-top:56px;font-weight:700;font-style:italic;font-size:54px;letter-spacing:.32em;color:#fff;padding-left:.32em}
 .ti .s{margin-top:16px;font-weight:600;font-size:27px;letter-spacing:.55em;color:#b9b9c4;padding-left:.55em}`;
-const ORTE = { yas: 'ABU DHABI', monaco: 'MONACO', vegas: 'LAS VEGAS STRIP', ziel: 'SINGAPUR · ZIELTRIBÜNE', spa: 'SPA · NEUE VEGETATION', suz: 'WAHRZEICHEN · SUZUKA', cot: 'WAHRZEICHEN · AUSTIN', bak: 'WAHRZEICHEN · BAKU', rbr: 'RED BULL RING · REGEN' };
+const ORTE = { mbs: 'SINGAPUR · MARINA BAY SANDS', miami: 'WAHRZEICHEN · MIAMI', yas: 'ABU DHABI', monaco: 'MONACO', vegas: 'LAS VEGAS STRIP', ziel: 'SINGAPUR · ZIELTRIBÜNE', spa: 'SPA · NEUE VEGETATION', suz: 'WAHRZEICHEN · SUZUKA', cot: 'WAHRZEICHEN · AUSTIN', bak: 'WAHRZEICHEN · BAKU', rbr: 'RED BULL RING · REGEN' };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

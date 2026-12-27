@@ -57,11 +57,34 @@ module.exports = {
       vor: `TR.feld(4300, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(12, 33.3);`,
       kams: [{ a: { von: [208, 34, -146, 1], auf: [168, 48, -276, 1], fov: 55 }, b: { von: [262, 36, -184, 1], auf: [168, 48, -276, 1], fov: 55 }, ease: 'lin' }] },
     // Wahrzeichen: Baku, Altstadtmauer und Flame Towers
-    w3_bak: { dauer: TAKT * 1.5, wisch: 1.5, ao: true, quer: 1.6,
+    w3_bak: { dauer: TAKT * 2, ao: true, quer: 1.6,
       vor: `TR.feld(2760, 0, [[14, 1.4], [28, -1.4]]); TR.sim(8, 33.3);`,
       kams: [{ a: { von: { s: 2830, lat: 0, h: 11 }, auf: { s: 2960, lat: 0, h: 9 }, fov: 62 }, b: { von: { s: 2900, lat: 0, h: 8 }, auf: { s: 3030, lat: 0, h: 8 }, fov: 58 }, ease: 'lin' }] },
+    // ---------- dritte Fassung ---------- Monaco: Hafenpanorama mit Stadt und Berg
+    i1_monaco: { dauer: TAKT * 3, ao: true, quer: 1.6,
+      vor: `TR.feld(2760, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(15, 33.3);`,
+      kams: [{ a: { von: { s: 2700, lat: -60, h: 60 }, auf: { s: 200, lat: 60, h: 30 }, fov: 58 }, b: { von: { s: 2730, lat: -40, h: 52 }, auf: { s: 230, lat: 60, h: 28 }, fov: 54 }, ease: 'lin' }] },
+    // Singapur: Marina Bay Sands hinter der beleuchteten Strecke (Weltkoordinaten)
+    i4_mbs: { dauer: TAKT * 3, ao: true, quer: 1.6,
+      vor: `TR.feld(4200, 0, [[14, 1.4], [34, -1.4], [52, 1], [-20, -1.2], [-48, 1.2], [-80, -1]]); TR.sim(14, 33.3);`,
+      kams: [{ a: { von: { s: 4200, lat: 0, h: 20 }, auf: [280, 58, 760, 1], fov: 50 }, b: { von: { s: 4222, lat: -2, h: 17 }, auf: [285, 62, 765, 1], fov: 46 }, ease: 'lin' }] },
+    // Las Vegas: feste Kamera auf dem Strip, das Feld fährt durch
+    i2_strip: { dauer: TAKT * 3, ao: true, quer: 1.6,
+      vor: `TR.feld(4150, 0, [[16, 1.6], [-32, -2], [-78, 2], [-130, -1.6], [-190, 1.8], [-260, -1.4]]); TR.sim(10, 33.3);`,
+      kams: [{ a: { von: { s: 4250, lat: 0, h: 9 }, auf: { s: 4400, lat: 0, h: 10 }, fov: 62 } }] },
+    // Miami: Marina
+    i5_miami: { dauer: TAKT * 2, ao: true, quer: 1.6,
+      vor: `TR.feld(1230, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(10, 33.3);`,
+      kams: [{ a: { von: { s: 1290, lat: 0, h: 17 }, auf: { s: 1430, lat: -4, h: 5 }, fov: 64 }, b: { von: { s: 1330, lat: 0, h: 13 }, auf: { s: 1470, lat: -6, h: 4 }, fov: 64 }, ease: 'lin' }] },
+    // Austin: Turm von der Seite, näher (Weltkoordinaten; die Höhe gilt für die neue Fassung, im Vorher-Stand +154)
+    i6_cot: { dauer: TAKT * 2.5, ao: true, quer: 1.6,
+      vor: `TR.feld(4300, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(12, 33.3);`,
+      kams: [{ a: { von: [122, 26, -166, 1], auf: [170, 52, -276, 1], fov: 60 }, b: { von: [84, 30, -200, 1], auf: [170, 52, -276, 1], fov: 60 }, ease: 'lin' }] },
+    // Red Bull Ring: letzte Kurven im Regen, Cockpit
+    i8_rbr: { dauer: TAKT * 3, seite: true, ao: false, quer: 1.6,
+      vor: `TR.feld(3600, 0, [[16, 1.6], [34, -1.5], [52, 0.5]]); S.cam = 2; window.__camFix = null; TR.sim(40, 33.3);`, kams: [{ a: { cam: 2 } }] },
     // Spa: neue Vegetation
-    h4_spa: { dauer: TAKT * 2.5, wisch: 1.5, ao: true, quer: 1.6,
+    h4_spa: { dauer: TAKT * 3, ao: true, quer: 1.6,
       vor: `TR.feld(3150, 0, [[14, 1.4], [28, -1.4], [-15, 1.2]]); TR.sim(20, 33.3);`,
       kams: [{ a: { von: { s: 3170, lat: 0, h: 15 }, auf: { s: 3390, lat: 0, h: 2 }, fov: 56 }, b: { von: { s: 3290, lat: 2, h: 8 }, auf: { s: 3500, lat: 0, h: 3 }, fov: 56 }, ease: 'lin' }] },
   },

@@ -320,3 +320,14 @@ Learnings:
 - `TR.kam` liest Koordinatenfelder mit drei Werten **relativ zum Auto**; Weltkoordinaten brauchen einen vierten Wert.
 - Die Welthöhe einer Strecke kann zwischen zwei Fassungen völlig verschieden sein (Austin 12 gegen 166). Bei Weltkoordinaten die Höhe je Fassung bestimmen; `{s, lat, h}` hat das Problem nicht.
 - Ein Studio erst beenden, wenn die `fertig`-Datei seiner Szene da ist, sonst fehlen Bilder.
+
+## Grafik-Update, dritte Fassung (27.12.2026, 59 s)
+Rückmeldung des Nutzers: erstes Vorher-Bild länger; Monaco andere Stelle (blauer Fleck im alten Stand); Strip als feste Einstellung mit Grafikwechsel; Singapur auf das Marina-Bay-Sands-Gebäude; Spa passt; Suzuka raus, Miami rein; Austin „naher zeigen“; Baku gut; Red Bull Ring letzte Kurve; Überblendungen langsamer.
+
+Umsetzung: Fahrt der Blendenkante 0,8 s je Hälfte (vorher 0,35). Reihenfolge (Takte): Abu Dhabi 4 · Monaco 3 (`i1`) · Strip 3 (`i2`) · Marina Bay Sands 3 (`i4`) · Spa 3 (`h4`) · Miami 2 (`i5`) · Austin 2,5 (`i6`) · Baku 2 (`w3`) · Red Bull Ring 3 (`i8`) · Schlusstafel.
+Ausgabe `trailer-ausgabe/F1_Grafik_Update_Trailer_v3.mp4`. Nachher = v3.17 (Abu Dhabi aus v3.13). Die Marina-Einstellung ist im Schnitt in beiden Fassungen gleich leicht aufgehellt (Gamma 0,82).
+„Austin naher“ wurde als „näher“ gelesen: Kamera näher und von der Seite, damit der rote Schwung zu sehen ist.
+
+Learnings:
+- Feste Kameras: der Boost des eigenen Autos (`uBoost`) verwischte die Bildränder; `studio_spiel.js` schaltet ihn jetzt ab.
+- Vor `ende` eines Studios die `fertig`-Dateien **beider** Fassungen prüfen; dreimal fehlten Bilder, weil nur auf eine gewartet wurde.

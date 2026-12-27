@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grafik-Trailer (rund 49 s) schneiden: je Einstellung erst „Vorher“, dann schiebt eine schräge Kante das „Nachher“ darüber.
+"""Grafik-Trailer (rund 59 s) schneiden: je Einstellung erst „Vorher“, dann schiebt eine schräge Kante das „Nachher“ darüber.
    Aufruf: python3 tools/trailer/schnitt_grafik.py <Musik.mp3> <Ausgabe.mp4> [--aus trailer-ausgabe]
    Vorher: node tools/trailer/schrift_grafik.js <aus>/schrift_grafik. Das Ergebnis enthält geschützte Musik – nicht ins Repository."""
 import sys, os, subprocess, numpy as np
@@ -7,13 +7,12 @@ from PIL import Image
 a = sys.argv[1:]; AUS = a[a.index('--aus') + 1] if '--aus' in a else 'trailer-ausgabe'; musik, ziel = a[0], a[1]
 FPS, W, H, BH, TAKT, MUSIK_AB = 30, 1920, 1080, 804, 2.182, 28.31; OBEN = (H - BH) // 2
 # Szene, Ortsschild, Takte, Beginn der Überblendung (s), Haltezeit bei geteiltem Bild (s)
-PLAN = [('g1_yas', 'yas', 4.0, 1.1, 0.5), ('h1_monaco', 'monaco', 2.5, 1.5, 0.5), ('h2_vegas', 'vegas', 2.5, 1.5, 0.5),
-        ('h5_ziel', 'ziel', 2.5, 1.5, 0.5), ('h4_spa', 'spa', 2.5, 1.5, 0.5),
-        ('w1_suz', 'suz', 1.5, 0.95, 0.25), ('w2_cot', 'cot', 1.5, 0.95, 0.25), ('w3_bak', 'bak', 1.5, 0.95, 0.25),
-        ('h3_rbr', 'rbr', 2.5, 1.5, 0.5)]
+PLAN = [('g1_yas', 'yas', 4.0, 1.9, 0.4), ('i1_monaco', 'monaco', 3.0, 1.6, 0.4), ('i2_strip', 'vegas', 3.0, 1.6, 0.4),
+        ('i4_mbs', 'mbs', 3.0, 1.6, 0.4), ('h4_spa', 'spa', 3.0, 1.6, 0.4), ('i5_miami', 'miami', 2.0, 1.0, 0.2),
+        ('i6_cot', 'cot', 2.5, 1.4, 0.3), ('w3_bak', 'bak', 2.0, 1.0, 0.2), ('i8_rbr', 'rbr', 3.0, 1.6, 0.4)]
 SCHLUSS = 3.2   # Schlusstafel (s)
 DAUER = round(sum(p[2] for p in PLAN) * TAKT * FPS) / FPS + SCHLUSS; GESAMT = round(DAUER * FPS)
-FAHRT, SCHRAEG, BREITE = 0.35, 150, 7
+FAHRT, SCHRAEG, BREITE = 0.8, 150, 7
 def lade(p): return np.asarray(Image.open(p).convert('RGB'), np.float32)
 def schild(n):
     im = np.asarray(Image.open(os.path.join(AUS, 'schrift_grafik', n + '.png')).convert('RGBA'), np.float32); return im[..., :3], im[..., 3:] / 255
@@ -31,10 +30,13 @@ def kante(t, w, halt):
     if t < w + FAHRT: return a + (m - a) * weich((t - w) / FAHRT)
     if t < w + FAHRT + halt: return m + 30 * (t - w - FAHRT)
     u = min(1, (t - w - FAHRT - halt) / FAHRT); s = m + 30 * halt; return s + (e - s) * weich(u)
+HELLER = {'i4_mbs': 0.82}
 def bild_von(art, sz, i):
     d = os.path.join(AUS, art, 'bilder', sz); p = os.path.join(d, '%04d.jpg' % (i + 1))
     if not os.path.exists(p): sys.exit('Bild fehlt: ' + p)
-    return lade(p)
+    b = lade(p)
+    if sz in HELLER: b = 255 * (b / 255) ** HELLER[sz]   # Nachtbild leicht aufgehellt, in beiden Fassungen gleich
+    return b
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
     '-ss', str(MUSIK_AB), '-t', str(DAUER), '-i', musik, '-af', f'afade=t=in:d=0.15,afade=t=out:st={DAUER - 1.7}:d=1.7', '-map', '0:v', '-map', '1:a',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DAUER), ziel], stdin=subprocess.PIPE)
