@@ -53,6 +53,7 @@ Noch nichts begonnen. Reihenfolge wie vom Nutzer genannt. Der Halt bei 50 % Woch
 - [ ] W2 „Physik Überarbeiten“: zuerst mit dem Nutzer klären, was stört (Rutschen, Bremsen, Lenkung, Randsteine, Gegner), Ist-Zustand messen (Rundenzeiten, Bremswege, Kurventempo); hebt die Vorgabe „Physik soll erstmal die gleiche bleiben“ (P28) auf; danach Strafen und Gegner prüfen
 - [ ] W3 „strecken von 2027 einfügen und neue Saison“: zuerst den offiziellen Kalender 2027 sowie Teams, Fahrer und Lackierungen an der Quelle prüfen, dann fehlende Strecken nach dem Ablauf von Spielberg bauen; Vermutung aus dem Gedächtnis, nicht geprüft: Portimão und Istanbul neu; klären, ob die Saison 2026 wählbar bleibt
 - [ ] W4 „englische Lokalisierung“: alle sichtbaren Texte (Menüs, Einstellungen, Meldungen, Boxenfunk, Kartstrecken) sammeln, Sprachwahl Deutsch/Englisch; Knöpfe danach mit `tools/menue/pruefen.js` auf Überlauf prüfen; die neue Einstellung im Menü zuerst als Bild zeigen
+- [ ] W5 „Autotexturen Überarbeiten (von oben gibt es Probleme)“: zuerst alle Teams von oben aufnehmen (Verfolger- und TV-Kamera, Showroom), Fehler je Auto auflisten und die Ursache messen; Vorarbeit in `IDEE-LIVERIES.md` und `KRITIK-Autos.md`; Lack 2026 kommt aus der gebackenen Textur (LEARNINGS); mit W3 abstimmen, damit die Lackierungen 2027 gleich auf der neuen Grundlage entstehen; Entwurf zuerst als Bild zeigen
 
 ## Aufgabentafel (wer macht was, nach jedem Schritt nachführen)
 | Wer | Aufgabe | Stand |
