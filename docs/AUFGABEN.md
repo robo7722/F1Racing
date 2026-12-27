@@ -45,6 +45,7 @@
 - [~] (26.12. gemessen, Ergebnis in `AUSNAHMEN-TEXTUREN.md`; Einzelfund Las Vegas geklärt) P7 (Nutzer 26.12.2026: „Wird auch nichts mehr selber gezeichnet und wird nur noch über Texturen gelöst?“) `tex.js` auf allen Strecken ohne Messung nachholen (mia, cota, mex, mad, bhr, jed, qat, vegas, yas, sgp, baku, nos, bcn, spa, zan, monza) und Shanghai Z3946 klären; was nicht in `AUSNAHMEN-TEXTUREN.md` steht, durch eigene Textur ersetzen
 
 - [x] (27.12. in 3.20, Go „Ja“) Durchsichtige Balken im Himmel (Nutzer, Miami): Baum-Fototafeln aus der Umgebungsverdeckung genommen; am Bild geprüft in Miami, Test am Gerät offen
+- [x] (27.12. in 3.22, Go „Ja“) Miami: ferne Skyline vor die Baumkulisse gerückt (`R: 3500`), Austin geprüft (in Ordnung); Test am Gerät offen
 
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 
