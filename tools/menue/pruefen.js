@@ -18,6 +18,7 @@ function audit() {
     let clip = null, scroll = false;
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const cs = getComputedStyle(p), ov = cs.overflowX + ' ' + cs.overflowY; if (!/(hidden|auto|scroll|clip)/.test(ov)) continue;
       const q = p.getBoundingClientRect(); if (r.right > q.right + 1.5 || r.bottom > q.bottom + 1.5 || r.left < q.left - 1.5 || r.top < q.top - 1.5) { clip = p; scroll = /(auto|scroll)/.test(ov) && (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1); break; } }
+    if (tag === 'button') { const g = document.createRange(); g.selectNodeContents(e); for (const q of g.getClientRects()) if (q.width > 1 && (q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1 || q.left < r.left - 1) && !(q.left >= r.left - 1 && [...e.children].some(c => getComputedStyle(c).position === 'absolute' || getComputedStyle(c).overflowX === 'hidden'))) { out.push({ k: 'Text ragt aus dem Knopf', e: name(e) }); break; } }
     if (clip) out.push({ k: scroll ? 'scrollen' : 'abgeschnitten', e: name(e), wo: name(clip).split(' „')[0] });
     else if (r.left < -1 || r.top < -1 || r.right > vw + 1 || r.bottom > vh + 1) out.push({ k: 'außerhalb', e: name(e) });
     if (txt && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible') out.push({ k: 'Text gekürzt', e: name(e) });
@@ -46,6 +47,7 @@ function audit() {
     await until('race', () => click('#mNext'));
     for (const t of ['race', 'wx', 'ai', 'help']) { await click('#rxNav [data-rx="' + t + '"]'); await shot('rennen_' + t); }
     // Einstellungen (aus dem Menü)
+    await ev(`raceSongName = () => 'FRED AGAIN.. X SWEDISH HOUSE MAFIA – TURN ON THE LIGHTS AGAIN.. (FEAT. FUTURE) [VISUALISER]'; liedKnopf(); 1`);   /* längster Titel */
     await click('#mGear'); await W(500); for (const t of ['sAudio', 'sGfx', 'sCtl', 'sExtra']) { await click('#settings .ptabs [data-tab="' + t + '"]'); await shot('einstellungen_' + t); } await click('#closeSettings'); await W(400);
     // Zeitrennen
     await ev(`showScreen('title'); 1`); await W(600); await click('#tPlay'); await W(900); await until('race', () => click('#mNext')); await click('#rxNav [data-rx="race"]'); await shot('zeitrennen');

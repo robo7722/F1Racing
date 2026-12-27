@@ -456,6 +456,8 @@ h1 b{background:linear-gradient(90deg,#ff3b2f,#ff7a45);-webkit-background-clip:t
 .pinfo{display:flex;gap:4px;flex-wrap:wrap}.pinfo span{font-size:12px;padding:3px 9px;background:#1f1f27;border:1px solid var(--f1l);color:rgba(255,255,255,.75)}.pinfo b{font-size:14px;color:#fff}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #pRace .big,#pCtl .big,#setAudio .big{margin-top:8px}
+.row2 .big{min-width:0;overflow:hidden}
+#nextSong small{display:block;max-width:100%;padding:0 10px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.3;letter-spacing:.02em;text-transform:none;font-weight:600;opacity:.75}
 #resTable tr.me td{background:rgba(225,6,0,.28)!important}
 .rvar{position:fixed;right:max(22px,env(safe-area-inset-right));top:calc(98px + env(safe-area-inset-top));z-index:4;display:flex;align-items:center;width:min(340px,40vw);padding:6px;background:rgba(12,13,19,.82);border:1px solid rgba(255,255,255,.14);border-radius:6px;backdrop-filter:blur(10px)}.rvar .rvl{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}.rvar .seg{flex:1;margin:0}@media (max-height:430px){.rvar{top:calc(92px + env(safe-area-inset-top))}}
 /* ===== v48: moderner Look – Tiefe, Licht, ruhige Bewegung ===== */
@@ -5264,7 +5266,7 @@ function gummiGlanzWeg() {
     if (s) dreh += Math.abs(k) * DS; }
   gummiKS = KS; return (gummiKurven = ende || 600);
 }
-function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.uniforms.uGg = GUMMI.g; sh.vertexShader = 'varying vec3 vWp; varying float vGr;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position; vGr = length(position.yz);');
+function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.uniforms.uGg = GUMMI.g; sh.vertexShader = 'varying vec3 vWp; varying float vGr;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position; vGr = length(position.yz);').replace('#include <shadowmap_vertex>', THREE.ShaderChunk.shadowmap_vertex.replace(/shadowNormalBias, 0 \)/g, 'shadowNormalBias + shadowWorldNormal * 0.05, 0 )'));   /* Schatten 5 cm außerhalb des Gummis abfragen: sonst zackige Eigenschatten an der Schulter */
     sh.fragmentShader = `varying vec3 vWp; varying float vGr; uniform sampler2D uGu; uniform float uGv, uGw, uGg; float guM = 0.0, guL = 0.0, guHo = 0.0;
       float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
   { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = vGr; guL = smoothstep(0.338, 0.351, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
@@ -5272,11 +5274,11 @@ function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { 
     float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
     float wz = clamp(uGw, 0.0, 1.0);   /* am Start glänzend, über die Renndistanz rauer; das Korn hat keine Richtung (keine Streifen), die Flanke bleibt immer glänzend */ lauf = lauf * mix(0.04, 1.25, wz);
     guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.022, 0.022, 0.022), vec3(0.062, 0.059, 0.055), wz); gc = mix(vec3(0.040, 0.039, 0.037), gc, guL);
-    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.30, mix(0.20, 0.95, uGg), guL) - 0.3 * guHo * wz * guL; }
-    else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.34); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
+    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.30, mix(0.33, 0.95, uGg), guL) - 0.3 * guHo * wz * guL; }
+    else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.34); diffuseColor.rgb = mix(vec3(0.030), diffuseColor.rgb, smoothstep(0.12, 0.42, abs(dot(normalize(vNormal), normalize(vViewPosition))))); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi8'; return m; }
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi9'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -18480,6 +18482,7 @@ RP.forEach((a, n) => a.addEventListener('ended', () => { rpVol[n] = 0; if (n ===
 RP.forEach((a, n) => a.addEventListener('error', () => { if (/max\.mp3$/i.test(a.src) && !maxMissing) { if (++maxTry >= MAX_FILES.length) maxMissing = true; if (n === rpCur) raceSongPick(running); } else if (n === rpCur && raceIdx >= 0 && ++rpErr <= 4) raceSongPick(running); }));   // Datei fehlt -> normale Playlist; kaputtes/fehlendes Lied -> nächstes (höchstens 4 Versuche in Folge)
 let rpErr = 0; RP.forEach(a => a.addEventListener('playing', () => { rpErr = 0; }));
 function raceSongName() { if (raceIdx === -2) return MAX_FILES[maxTry]; const sg = RACE_SONGS[raceIdx]; return sg ? (sg.artist ? sg.artist + ' – ' : '') + sg.name : '–'; }
+function liedKnopf() { const b = $('#nextSong'), n = document.createElement('small'); n.textContent = raceSongName(); b.replaceChildren('⏭ Nächstes Lied', n); }   /* Titel als eigene Zeile, lange Titel enden mit … */
 function nextSong() { raceSongPick(running); }
 function raceMusicTick(dt) {
   const base = S.music && (running || hadRace) && !document.hidden ? 0.8 * (S.volMusic ?? 0.7) * (paused ? 0.7 : 1) : 0;
@@ -18608,8 +18611,10 @@ function speicherFrei() { const Z = window.__frei = [0, 0, 0, 0]; if (window.__c
     if (T.size > 1 || !t.userData.own || c.__tex !== t.uuid || !p.__webglTexture || p.__version !== t.version) { Z[3] += c.width * c.height * 4; continue; }
     Z[1] += c.width * c.height * 4; Z[2]++; c.width = c.height = 1; }
 }
+// Strecke mitten im Rennen neu bauen (Grafikstufe gewechselt, Grafikkarte verloren): Autos, Runden, Zeiten, Reifen und Wetter bleiben unberührt, kein placeOnGrid(), kein wxPreset().
+function neuImRennen() { GFXALT = true; buildTrack(S.track); GFXALT = false; applyLook(); WARM_KEY = null; warmRace(); }
 // Verliert der Browser die Grafikkarte (App lange im Hintergrund), fehlen diese Kopien: Strecke neu bauen, Autos und Rennstand bleiben.
-renderer.domElement.addEventListener('webglcontextrestored', () => { if (!TRK) return; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); buildTrack(S.track); warmUpTrack(); } catch (e) { console.warn('Grafik wiederhergestellt', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 60); });
+renderer.domElement.addEventListener('webglcontextrestored', () => { if (!TRK) return; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); neuImRennen(); } catch (e) { console.warn('Grafik wiederhergestellt', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 60); });
 function warmUpTrack() {
   if (WARM_ID === BID || window.__noWarm) return; WARM_ID = BID; const t0 = performance.now();
   try { const rt = new THREE.WebGLRenderTarget(8, 8), prev = renderer.getRenderTarget(), objs = []; scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) objs.push([o, o.visible, o.frustumCulled, o.geometry]); });
@@ -18809,6 +18814,24 @@ function cutCheck(c, dt) {
   if (c.cutZ >= 0) { const Z = CUTZ[c.cutZ], W = Z.weg || cutWeg(Z); c.cutD += d; const vor = (i - Z[1] + N) % N < N / 2;   /* nur wer die Zone vorn verlässt */
     c.cutG = W[W.length - 1] - W[c.cutA] - c.cutD; if (vor && c.cutOff && !c.cutBad && c.cutG > (c.cutIn > 3 ? -4 : CUT_M)) { const p = c.cutIn > 4.5 || c.cutG > 6 ? 5 : 3; c.pen = (c.pen || 0) + p; if (c === pl) showMsg(p + ' s ZEITSTRAFE – TRACK LIMITS', 3.5); } }
   c.cutZ = -1;
+}
+/* Abkürzen außerhalb der Schikanen (Nutzer 27.12.2026: „Oder eine Strafe die hart genug ist“), alle Strecken außer Kart, nur das eigene Auto.
+   Gezählt wird vom Verlassen der Bahn (alle vier Räder hinter dem Randstein) bis zur Rückkehr: Fortschritt auf der Strecke minus gefahrener Weg minus dem, was die engste erlaubte Linie (Randstein innen) dort ohnehin spart.
+   Mehr als ABK_M Meter Gewinn: 5 s, je weitere 30 m noch einmal 5 s. Eine Strafe aus cutCheck im selben Stück wird angerechnet.
+   Wer quer durch das Innenfeld auf einen anderen Streckenteil fährt, wird dorthin zurückgesetzt, wo er die Bahn verlassen hat. */
+const ABK_M = 6;
+function abkCheck(c, dt) {
+  if (raceState !== 'race' || c.finished || TRK.kartOnly) { c.abk = null; return; }
+  const i = c.idx, o = Math.abs(c.lat) - HW[i]; let A = c.abk;
+  if (!A) { if (o > CUT_R) c.abk = { i, x: c.x, z: c.z, weg: 0, vor: 0, inn: 0, l: i, pen: c.pen || 0, t: 0 }; return; }
+  const d = Math.hypot(c.x - A.x, c.z - A.z); A.x = c.x; A.z = c.z; A.weg += d;
+  if (d > Math.abs(c.v) * dt * 2 + 2) { c.abk = null; return; }   /* zurückgesetzt */
+  const k = ((i - A.l + N + N / 2) % N) - N / 2 | 0, st = Math.sign(k); for (let q = 0; q !== k; q += st) { const j = (A.l + q + N) % N; A.inn += st * (HW[j] + CUT_L) * Math.abs(KS[j]) * DS; } A.vor += k * DS; A.l = i;
+  if (o > 10 && (A.t += dt) > .25) { A.t = 0; let b = 1e9, bi = i; for (let j = 0; j < N; j++) { const e = Math.hypot(c.x - PX[j], c.z - PZ[j]); if (e < b) { b = e; bi = j; } }
+    const w = Math.abs(((bi - i + N + N / 2) % N) - N / 2); if (w * DS > 60 && b < HW[bi]) { c.idx = A.i; c.abk = null; resetCar(c); if (c === pl) showMsg('ABGEKÜRZT – ZURÜCK AUF DIE STRECKE', 3); return; } }
+  if (o > 0) return;
+  c.abkG = A.vor - A.weg - A.inn; c.abk = null;
+  if (c.abkG > ABK_M) { const p = 5 + 5 * Math.floor(c.abkG / 30) - ((c.pen || 0) - A.pen); if (p > 0) { c.pen = (c.pen || 0) + p; if (c === pl) showMsg(p + ' s ZEITSTRAFE – TRACK LIMITS', 3.5); } }
 }
 // Windschatten: 0..1, wenn ein Auto 6–45 m voraus in derselben Spur fährt (nur auf Geraden)
 // Windschatten: hinter einem vorausfahrenden Auto (bis 70 m, schmaler Kegel) weniger Luftwiderstand -> mehr Beschleunigung und höhere Endgeschwindigkeit
@@ -19361,12 +19384,13 @@ function aufprall(c, dt, th) { const dh = wrapA(th - c.h), impact = Math.abs(Mat
   if (c.wallCd <= 0 && impact > 3) { c.v *= clamp(1 - impact / 60, 0.35, 0.9); c.wallCd = 0.5; if (c === pl) bump(clamp(impact / 20, 0.3, 1), 'wall'); } else c.v *= 1 - 0.6 * dt; }
 function wandBei(c, side) { const A = side > 0 ? WR : WL, i = c.idx; if (side < 0 && TRK === TRACKS.mc && NOWALL[i] & 1 && i * DS > 1245 && i * DS < 1310) return A[i] + 1.65;   /* Monaco: die sichtbare Mauer steht hier weiter hinten */
   const f = clamp(((c.x - PX[i]) * TX[i] + (c.z - PZ[i]) * TZ[i]) / DS, -1, 1), j = (i + (f < 0 ? -1 : 1) + N) % N; return Math.abs(A[j] - A[i]) > 3 ? A[i] : A[i] + (A[j] - A[i]) * Math.abs(f); }   /* Bande zwischen zwei Streckenpunkten, wie gezeichnet */
+/* Mexiko, Innenfeld rechts m 1763 bis 2260: dort steht keine Bande, also auch kein Aufprall. Abkürzen kostet Zeitstrafe oder wird zurückgesetzt (abkCheck), Nutzer 27.12.2026: „nur mit Strafe lösen“ */
 function wallCheck(c, dt) {
   c.wallCd -= dt; if (ZWALL.length) { if (ZR.bid !== BID) zBauen(); zCheck(c, dt); }
   // Hitbox gegen die Bande: gedrehtes Rechteck (schräg stehendes Auto braucht mehr Platz), Mittelpunkt der Box statt Fahrzeugursprung
   const hb = c.hb, i0 = c.idx, fr = Math.sin(c.h) * RX[i0] + Math.cos(c.h) * RZ[i0], ft = Math.sin(c.h) * TX[i0] + Math.cos(c.h) * TZ[i0];
   const latC = c.lat + fr * (hb.zf + hb.zr) / 2, side = latC >= 0 ? 1 : -1, lim = wandBei(c, side) - (hb.hw * Math.abs(ft) + (hb.zf - hb.zr) / 2 * Math.abs(fr));
-  if (Math.abs(latC) > lim && !(ZWALL.length && NOWALL[i0] & (side > 0 ? 2 : 1) && zHinten(c.x, c.z, RX[i0] * side, RZ[i0] * side))) {
+  if (Math.abs(latC) > lim && !(side > 0 && TRK === TRACKS.mex && NOWALL[i0] & 2 && i0 * DS > 1760 && i0 * DS < 2262) && !(ZWALL.length && NOWALL[i0] & (side > 0 ? 2 : 1) && zHinten(c.x, c.z, RX[i0] * side, RZ[i0] * side))) {
     const i = c.idx, push = Math.abs(latC) - lim;
     c.x -= RX[i] * side * push; c.z -= RZ[i] * side * push;
     { const so = (c.sx * RX[i] + c.sz * RZ[i]) * side; if (so > 0) { c.sx -= RX[i] * side * so; c.sz -= RZ[i] * side * so; } }   // Rutschen endet an der Bande
@@ -19404,6 +19428,7 @@ function updatePlayer(dt) {
   if (p.finished) limit = Math.max(40, p.v - 8 * dt);
   carStep(p, thr, brk, dt, limit);
   cutCheck(p, dt);
+  abkCheck(p, dt);
   if (!canDrive) p.brk = 0;
   stuckCheck(p, dt);
 }
@@ -20025,6 +20050,7 @@ function updateHUD(dt) {
     HUDD.h = pl.h; HUDD.v = pl.v; }
   if (msgT > 0) { msgT -= dt; if (msgT <= 0) $('#msg').classList.remove('show'); }
   if (!running) return;
+  if (KARTE_IN && --KARTE_IN === 0) { drawMap(); EVT.map++; }   /* Karte zwei Bilder nach den Texten: nie beides im selben Bild */
   gaugeT -= dt; if (gaugeT <= 0) { gaugeT = 1 / 30; drawGauge(); EVT.gauge++; }
   { const bp = Math.round((pl.bat || 0) * 100), bo = !!pl.boosting; if (bp !== hudBat || bo !== hudBoost) { hudBat = bp; hudBoost = bo; $('#batFill').style.height = bp + '%'; $('#batTxt').textContent = bp + '%'; $('#bat').classList.toggle('on', bo); $('#bBoost').classList.toggle('on', bo); } }
   if (pl.wrongT > 1 && msgT <= 0) showMsg('FALSCHE RICHTUNG', 0.5);
@@ -20047,9 +20073,13 @@ function updateHUD(dt) {
         if (i === 0) gp = 'Leader'; else if (c.finished && a.finished) gp = c.finishLaps === a.finishLaps ? '+' + (c.finishTime - a.finishTime).toFixed(1) : '+' + (a.finishLaps - c.finishLaps) + ' RD';
         else if (raceState === 'race') { const dd = kd(a) - kd(c); gp = dd >= L ? '+' + Math.floor(dd / L) + ' RD' : '+' + (Math.max(0, dd) / Math.max(c.v || 0, 25)).toFixed(1); }
         return '<div class="tw' + (c === pl ? ' me' : '') + (n > 0 && i - show[n - 1] > 1 ? ' cut' : '') + '"><span class="p">' + (i + 1) + '</span><i style="background:' + hex(uiCol(TEAMS[c.team])) + '"></i><span>' + c.code + '</span><span class="g">' + gp + '</span></div>'; }).join(''); }
-    setH('#tower', th); }
-  drawMap(); EVT.map++;
+    turmSetzen(th); }
+  KARTE_IN = 2;
 }
+/* Rangliste: sind nur Abstände anders, nur diese Texte tauschen; der ganze Aufbau (Layout) nur bei Platzwechsel */
+let KARTE_IN = 0; const TURM = { form: '', g: [] };
+function turmSetzen(th) { if (HUDC['#tower'] === th) return; HUDC['#tower'] = th; EVT.hud++; const el = $('#tower'), g = []; const form = th.replace(/<span class="g">([^<]*)<\/span>/g, (_, t) => { g.push(t); return '|'; });
+  const L = el.querySelectorAll('.g'); if (form !== TURM.form || L.length !== g.length) { el.innerHTML = th; TURM.form = form; } else for (let i = 0; i < g.length; i++) if (TURM.g[i] !== g[i]) L[i].textContent = g[i]; TURM.g = g; }
 function showResults() {
   if (QL) { qualiResults(); return; }
   if (cars.length === 1 && !CHP) { showTTResults(); return; }
@@ -20086,7 +20116,7 @@ function showTTResults() {   // Zeitfahren: Rundenzeiten, Bestzeit, persönliche
 
 /* ======================= Pause / Menü ======================= */
 function pause() { if (!running || resultsShown) return; paused = true; pause.t = performance.now(); $('#toMenu').textContent = CHP ? 'Speichern & Hauptmenü (Rennen wird wiederholt)' : 'Rennen beenden · Hauptmenü'; mountSettings('pause'); renderMenu(); $('#pause').classList.remove('hidden');
-  { const pos = order.indexOf(pl) + 1; $('#pInfo').innerHTML = '<span><b>P' + pos + '</b>/' + cars.length + '</span><span>Runde <b>' + clamp(pl.lapsDone + 1, 1, S.laps) + '</b>/' + S.laps + '</span><span>Beste <b>' + fmt(pl.best) + '</b></span><span>' + TRK.name + '</span>'; } $('#nextSong').textContent = '⏭ Nächstes Lied (jetzt: ' + raceSongName() + ')'; }
+  { const pos = order.indexOf(pl) + 1; $('#pInfo').innerHTML = '<span><b>P' + pos + '</b>/' + cars.length + '</span><span>Runde <b>' + clamp(pl.lapsDone + 1, 1, S.laps) + '</b>/' + S.laps + '</span><span>Beste <b>' + fmt(pl.best) + '</b></span><span>' + TRK.name + '</span>'; } liedKnopf(); }
 function resume() { if (SG.on && !SG.go && SG.outT && pause.t) SG.outT += performance.now() - pause.t; paused = false; $('#pause').classList.add('hidden'); last = performance.now(); }
 function quickRestore() { if (S.qs) { const q = S.qs; delete S.qs; Object.assign(S, q); save(); } }   // Karriere verlassen: Schwierigkeit, Runden, Startplatz, Strecke und Fahrer des Schnellen Spiels wiederherstellen
 function toMenu() {
@@ -20121,7 +20151,7 @@ for (const k of ['volMusic', 'volCar', 'volFx']) $('#' + k).addEventListener('in
 $('#resetMix').addEventListener('click', () => { S.volMusic = 0.7; S.volCar = 0.85; S.music = true; S.sound = true;   // Standard-Tonmischung (wie beim ersten Start)
   for (const k of ['volMusic', 'volCar']) { const v = Math.round(S[k] * 100), el = $('#' + k); el.value = v; el.style.setProperty('--p', v + '%'); $('#' + k + 'V').textContent = v + ' %'; }
   save(); initAudio(); initMusic(); applyVolumes(); $('#musBtn').classList.remove('off'); toast('Tonmischung zurückgesetzt'); });
-$('#nextSong').addEventListener('click', () => { nextSong(); $('#nextSong').textContent = '⏭ Nächstes Lied (jetzt: ' + raceSongName() + ')'; });
+$('#nextSong').addEventListener('click', () => { nextSong(); liedKnopf(); });
 $('#calib').addEventListener('click', () => { tiltZero = tiltAngle; showMsg('Neigung kalibriert', 1.5); resume(); });
 $('#reset').addEventListener('click', () => { resetCar(pl); resume(); });
 $('#restart').addEventListener('click', () => startRace());
@@ -20903,7 +20933,7 @@ $$('[data-step]').forEach(b => b.addEventListener('click', () => {
 }));
 $$('.seg button').forEach(b => b.addEventListener('click', () => { const k = b.parentElement.dataset.key; S[k] = b.dataset.v; save();
   if (k === 'line') applyLine();
-  if (k === 'ctrl' && running) { effCtrl = isTouch ? S.ctrl : 'touch'; if (effCtrl === 'tilt') { enableMotion(); tiltZero = tiltAngle; } layoutControls(); } if (k === 'gfx') { const was = running; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); if (TRK) { if (was) { GFXALT = true; applyLook(); } else { buildTrack(S.track); placeOnGrid(); GFXALT = false; } } } catch (e) { console.warn('Grafikwechsel', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 30); } renderMenu(); }));   /* im Rennen nur Auflösung, Effekte und Schatten umstellen; die Strecke wird erst vor dem nächsten Rennen neu gebaut (GFXALT). Ein Neubau mitten im Rennen ließ das Bild schwarz und die Sonne in Abu Dhabi stehen */
+  if (k === 'ctrl' && running) { effCtrl = isTouch ? S.ctrl : 'touch'; if (effCtrl === 'tilt') { enableMotion(); tiltZero = tiltAngle; } layoutControls(); } if (k === 'gfx') { const was = running; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); if (TRK) { if (was) neuImRennen(); else { buildTrack(S.track); placeOnGrid(); GFXALT = false; } } } catch (e) { console.warn('Grafikwechsel', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 30); } renderMenu(); }));   /* im Rennen: Strecke in der neuen Stufe neu bauen, Rennstand bleibt (neuImRennen) */
 $$('#rxNav button').forEach(b => b.addEventListener('click', () => { MENU.rx = b.dataset.rx; renderMenu(); }));   /* Rennen einstellen: Reiter */
 $$('#rxWx button').forEach(b => b.addEventListener('click', () => { S.wx = b.dataset.wx; save(); renderMenu(); }));   /* Wetterwahl */
 $$('.sw').forEach(b => b.addEventListener('click', () => { S[b.dataset.tog] = !S[b.dataset.tog]; save(); if (b.dataset.tog === 'nos') renderTracks(); renderMenu(); $$('.sw').forEach(x => x.classList.toggle('on', !!S[x.dataset.tog])); if (b.dataset.tog === 'autogas') try { layoutControls(); } catch (e) {} }));   /* auch im Pausenmenü: alle Schalter gleichen Namens nachziehen, Gas-Taste ein-/ausblenden */
@@ -20935,7 +20965,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.17'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.19'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
