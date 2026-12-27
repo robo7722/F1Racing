@@ -43,6 +43,8 @@
 - [~] (26.12.: `horizTex` ist bereits Fototextur; ferne Flächen ohne Foto beim Fahren kaum zu sehen; Silverstone und Nordschleife nachgemessen: Ferne fast durchweg Fototextur; übrige Strecken beim nächsten Umbau) P8 (Nutzer 26.12.2026: „Horizon sollte auch mit Texturen laufen“) Fernhorizont (`horizTex`) aller Strecken auf eigene Texturen umstellen: Umriss bleibt aus echten Höhendaten, Flächen (Wald, Fels, Wiese, Stadt, Wüste) aus eigenen Fototexturen; Entwurf erst als Bild zeigen, Spielberg zuletzt und nur mit Go
 - [~] (26.12. gemessen, Ergebnis in `AUSNAHMEN-TEXTUREN.md`; Einzelfund Las Vegas geklärt) P7 (Nutzer 26.12.2026: „Wird auch nichts mehr selber gezeichnet und wird nur noch über Texturen gelöst?“) `tex.js` auf allen Strecken ohne Messung nachholen (mia, cota, mex, mad, bhr, jed, qat, vegas, yas, sgp, baku, nos, bcn, spa, zan, monza) und Shanghai Z3946 klären; was nicht in `AUSNAHMEN-TEXTUREN.md` steht, durch eigene Textur ersetzen
 
+- [x] (27.12. in 3.20, Go „Ja“) Durchsichtige Balken im Himmel (Nutzer, Miami): Baum-Fototafeln aus der Umgebungsverdeckung genommen; am Bild geprüft in Miami, Test am Gerät offen
+
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 
 **Welche Datei wofür:** hier = was zu tun ist · `LEARNINGS.md` = Fehler und Lösungen · `KRITIK-OFFEN.md` = alle Funde je Strecke · `UEBERSICHT.md` = Status je Strecke · `OFFENE-PUNKTE.md` = Wünsche und Ideen · `CHAT-NOTIZEN.md` = Aussagen des Nutzers · `ARBEITSSTAND.md` = Technik und Verlauf.
