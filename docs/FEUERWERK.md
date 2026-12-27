@@ -9,6 +9,10 @@ Wunsch des Nutzers: „Das Feuerwerk sieht nicht mehr passend aus, erstelle neue
 - Gemessen (60 Schüsse, rund 149.000 Funkenlagen): Singapur und Las Vegas kleinster Abstand zum höchsten Bau darunter 11,3 m, keiner näher als 3 m.
   Bahrain, Jeddah, Katar nicht einzeln gemessen (gleicher Baustein).
 
+## Immer hinter Strukturen (3.24)
+Nutzer 27.12.: „Die Sprites vom Feuerwerk müssen in den Hintergrund also hinter Strukturen“. Der Shader `FW_V` gibt jedem Funken die Tiefe von 1200 m
+(Himmelskugel 1500 m): alles Nähere verdeckt ihn, Lage und Größe im Bild bleiben. Am Bild geprüft in Singapur (Kugel absichtlich vor die Tribüne gesetzt).
+
 ## Neue Sprites (Go des Nutzers 27.12. „Ja“, eingeschaltet und auf `main`; Schalter `FW_NEU` in `index.html`)
 - `textures/feuerwerk.png`, erzeugt mit `tools/textur/feuerwerk.py`: Funke mit Schweif (dreht sich in Flugrichtung), Glitzerstern, Blitz, Knisterfunken.
 - Drei Formen: Kugel, goldene Weide, Knistern. Weniger, aber gestaltete Teilchen; kein weißes Überstrahlen mehr.

@@ -937,3 +937,4 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Feuerwerk durch Tribünen (3.23, 27.12.)
 - **Teilchen mit weiter Flugbahn brauchen eine begrenzte Reichweite** (Luftwiderstand) und eine Zündhöhe aus den wirklichen Bauhöhen (`fwHoehen`), keine feste Zahl. Höhen vor `speicherFrei()` sammeln, danach sind die Netze leer.
+- **„Nicht durchschneiden“ hieß auch: nie davor (3.24):** Himmelserscheinungen bekommen im Shader eine ferne Tiefe (Feuerwerk 1200 m), dann verdeckt sie jedes Bauwerk. Prüfbild mit einem Fall, der absichtlich vor der Tribüne liegt.
