@@ -929,3 +929,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Ich hatte sie erst für die ferne Skyline gehalten und das als Befund genannt:** nicht vom Aussehen schließen, sondern das Objekt ausblenden und nachsehen, ob es verschwindet. Die echte Skyline (11 km) ist nur wenige Bildpunkte hoch.
 - **Ferne Türme hängen als Fetzen über dem Horizont (Miami, 27.12.):** Die dunstige Baumkulisse (Ring ab 4,7 km) steht vor `farSkyline` (R 11 km) und hat fast Himmelsfarbe, es sieht aus, als läge der Himmel davor. Miami nutzt jetzt `R: 3500`. Ferne Bauten immer vor die Kulisse setzen und aus erhöhtem Blick prüfen; Austin nutzt noch den Standardwert.
 
+### Reifen im Cockpit (3.21, 27.12.)
+- **Dreiecke auf den Reifen, dreimal gemeldet (3.17, 3.18, 3.21):** zuerst wurde nur an der Schattierung gedreht. Die Ursachen waren die Form (Modellreifen mit 2 bis 76 Ecken) und der Sägezahn-Aufdruck der Innenflanke. Bei „Kanten“ zuerst die Ecken im Netz zählen, und immer aus genau der Ansicht des Nutzers mit Zoom prüfen (`window.__camFix` vom Fahrerauge, `fov` 17).
+- **Runde Teile aus Fahrzeugmodellen** nach dem Querschnitt neu drehen (`reifenGlatt`), nicht die groben Netze der Detailstufen verwenden.
+- **Muster auf Flächen, die man fast von der Kante sieht,** durch glatte Ringe ersetzen.
