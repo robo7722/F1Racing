@@ -4176,7 +4176,7 @@ const ABEND = {
     if (ABEND.bank && ABEND.art !== WX.cur) ABEND.frei();
     ABEND.nass = WX.on ? wxTheme(WX.th0, WX.cur) : null; ABEND.art = WX.cur;
     if (!ABEND.bank || ABEND.bid !== BID) ABEND.vorbereiten();
-    ABEND.an = true; ABEND.bid = BID; TH = ABEND.th = ABEND.thema(0); ABEND.q = ABEND.ziel0 = 0; ABEND.setzen(0, true); },
+    ABEND.an = true; if (raceState !== 'race') ABEND.neu = 0; ABEND.bid = BID; TH = ABEND.th = ABEND.thema(0); ABEND.q = ABEND.ziel0 = 0; ABEND.setzen(0, true); },
   vorbereiten() {
     ABEND.frei(); const B = ABEND.bank = [], kul = ABEND.kul = WX.nofog.map(m => [m, m.color.clone()]), alt = TH;
     if (envRT) { envRT.dispose(); envRT = null; }
@@ -4198,6 +4198,7 @@ const ABEND = {
   setzen(q, sofort) {
     const { i, f, z } = ABEND.bei(q), U = skyBox.material.uniforms; ABEND.thema(q, TH);
     if (sofort) { const k = Math.min(ABEND.ST - 1, Math.floor(q * ABEND.ST)); ABEND.k = k; ABEND.A = SKYC.rt; ABEND.B = ABEND.rt2; ABEND.seite = -1; ABEND.backe(ABEND.A, k, -1); ABEND.backe(ABEND.B, k + 1, -1); }
+    else if (ABEND.seite >= 0 && (ABEND.warte = (ABEND.warte || 0) + 1) % 4) { }   /* nur jedes vierte Bild eine Himmelsseite, damit nichts ruckelt */
     else if (ABEND.seite >= 0) { ABEND.backe(ABEND.A, ABEND.k + 1, ABEND.seite); if (++ABEND.seite > 5) { ABEND.seite = -1; const a = ABEND.A; ABEND.A = ABEND.B; ABEND.B = a; } }
     else if (q * ABEND.ST >= ABEND.k + 1 && ABEND.k < ABEND.ST - 1) { ABEND.k++; ABEND.seite = 0; }
     const warten = ABEND.seite >= 0;
@@ -4210,7 +4211,9 @@ const ABEND = {
     else { NACHT.u.nlM.value.set(...z.m); for (const [m, c] of ABEND.kul) m.color.copy(c).multiplyScalar(z.kul); }
     if (composer && finishPass) FOTO.set(finishPass.uniforms.uFoto.value); },
   tick(dt) {
-    if (!ABEND.an) return; if (TH !== ABEND.th || TRK !== TRACKS.yas || ABEND.bid !== BID) { ABEND.an = false; return; }
+    if (!ABEND.an) return; if (TRK !== TRACKS.yas) { ABEND.an = false; return; }
+    if (TH !== ABEND.th || ABEND.bid !== BID) {   /* Wetter oder Strecke im laufenden Rennen neu gesetzt: am selben Punkt weitermachen (vorher blieb die Sonne ab hier stehen) */
+      ABEND.an = false; if (!running || (ABEND.neu = (ABEND.neu || 0) + 1) > 8) return; const q = ABEND.q; ABEND.start(); if (ABEND.an) { ABEND.q = ABEND.ziel0 = q; ABEND.setzen(q, true); } return; }
     if (window.__abend !== undefined) { if (window.__abend !== ABEND.q) { ABEND.q = window.__abend; ABEND.setzen(ABEND.q, true); } return; }
     if (paused || !running) return;
     const c = order[0], g = Math.max(1, S.laps), soll = raceState === 'race' && c && c.lapsDone >= 0 ? clamp((c.lapsDone + modL(c.d) / L) / (g > 1 ? g - 1 : .85), 0, 1) : leaderFinished ? 1 : 0;
@@ -5251,10 +5254,10 @@ const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.02; }   // Flankenbeschriftung
 // Reifengummi (v3.14): Lauffläche am Start glänzend, im Rennen matt und körnig, ohne Streifen; Flanke immer glänzend (Nutzer 27.12.2026)
 const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glänzend am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
-function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
-    sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uGu; uniform float uGv, uGw; float guM = 0.0, guL = 0.0, guHo = 0.0;
+function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.vertexShader = 'varying vec3 vWp; varying float vGr;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position; vGr = length(position.yz);');   /* vGr: Halbmesser je Eckpunkt. Aus dem Bildpunkt gerechnet sinkt er auf jeder ebenen Facette ab, das gab Dreiecke auf der Lauffläche */
+    sh.fragmentShader = `varying vec3 vWp; varying float vGr; uniform sampler2D uGu; uniform float uGv, uGw; float guM = 0.0, guL = 0.0, guHo = 0.0;
       float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.338, 0.351, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
+  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = vGr; guL = smoothstep(0.338, 0.351, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
     vec2 ga = vec2(dot(dx, t), dot(dy, t)) * k, gR = vec2(dot(dx, vWp.yz), dot(dy, vWp.yz)) / gr; float wi = 1.0 + uGv * 6.0;
     float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
     float wz = clamp(uGw, 0.0, 1.0);   /* am Start glänzend, über die Renndistanz rauer; das Korn hat keine Richtung (keine Streifen), die Flanke bleibt immer glänzend */ lauf = lauf * mix(0.04, 1.25, wz);
@@ -5263,7 +5266,7 @@ function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { 
     else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.34); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi6'; return m; }
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi7'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -18580,7 +18583,8 @@ function placeOnGrid() {
 const WARM = { rt: null };
 // Vorwärmen: Geometrie-Puffer und Texturen ALLER Objekte (auch der Detailstufen) werden einmal pro Streckenbau auf die Grafikkarte geladen – in einem winzigen Bild (8×8).
 // Sonst lädt der Treiber jedes Teil erst, wenn es zum ersten Mal in Sicht kommt: auf langen Strecken (Spa) ruckelt es dann während der Fahrt.
-let BID = 0, WARM_ID = -1; const LOGE_M = { id: -1, m: null }; TEX.turmBand0 = () => ACG.turm ? (TEX.turmBand = TEX.turmBand || cropTex(ACG.turm, 0, 0, 1024, 170)) : null; const TENT_M = { bid: -1, tm: null, post: null };
+let BID = 0, WARM_ID = -1, GFXALT = false;   /* GFXALT: Grafikstufe im Rennen gewechselt, Strecke noch in der alten Stufe */
+ const LOGE_M = { id: -1, m: null }; TEX.turmBand0 = () => ACG.turm ? (TEX.turmBand = TEX.turmBand || cropTex(ACG.turm, 0, 0, 1024, 170)) : null; const TENT_M = { bid: -1, tm: null, post: null };
 // Speicher: Sobald Netze und Zeichnungen der Strecke auf der Grafikkarte liegen, braucht das Spiel die Kopien im Arbeitsspeicher nicht mehr. Läuft am Ende von
 // warmUpTrack(), das alle Netze samt Fernstufen einmal zeichnet. Prüfläufe lesen die Netze und setzen dafür window.__cpuBehalten.
 function speicherFrei() { const Z = window.__frei = [0, 0, 0, 0]; if (window.__cpuBehalten) return;
@@ -19330,12 +19334,29 @@ function carStep(c, thr, brk, dt, limit) {
 }
 // Quer-Haftgrenze der Reifen in m/s²: mechanischer Grip + Abtrieb (wächst mit dem Tempo), mal Fahrzeug- und Untergrundfaktor
 function tyreGrip(c, sf) { return (c.gripMul || 1) * (sf || surfT()[c.surf] || SURF.road)[3] * (13 + (GRIP - 13) * Math.min(1, c.v * c.v / 4900)); }
+/* Freie Leitplanken (ZWALL): Aufprall genau an der sichtbaren Bande. Wo NOWALL gesetzt ist, steht an WL/WR keine Bande, dort zählt nur noch der freie Zug. */
+const ZR = { bid: -1, m: new Map() };
+function zBauen() { ZR.bid = BID; ZR.m.clear(); for (const Z of ZWALL) for (let k = 0; k + 1 < Z.length; k++) { const [ax, az] = Z[k], [bx, bz] = Z[k + 1], l = Math.hypot(bx - ax, bz - az); if (l < .02) continue; const e = [ax, az, (bx - ax) / l, (bz - az) / l, l], N2 = Math.ceil(l / 4); let alt = -1;
+  for (let j = 0; j <= N2; j++) { const key = Math.floor((ax + (bx - ax) * j / N2) / 12) * 100003 + Math.floor((az + (bz - az) * j / N2) / 12); if (key === alt) continue; alt = key; const L0 = ZR.m.get(key); if (L0) { if (L0[L0.length - 1] !== e) L0.push(e); } else ZR.m.set(key, [e]); } } }
+function zNah(x, z, f) { const a = Math.floor(x / 12), b = Math.floor(z / 12); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const Q = ZR.m.get((a + i) * 100003 + b + j); if (Q) for (const e of Q) f(e); } }
+function zHinten(x, z, dx, dz) { for (let t = 0; t < 160; t += 10) { let da = 0; zNah(x + dx * t, z + dz * t, e => { const q = dx * e[3] - dz * e[2]; if (Math.abs(q) < .02) return; const ux = e[0] - x, uz = e[1] - z, w = (ux * e[3] - uz * e[2]) / q, u = (ux * dz - uz * dx) / q; if (w > -1 && u >= -.3 && u <= e[4] + .3) da = 1; }); if (da) return true; } return false; }   /* steht in dieser Richtung überhaupt ein freier Zug? */
+function zCheck(c, dt) {
+  const hb = c.hb, fx = Math.sin(c.h), fz = Math.cos(c.h), m = (hb.zf + hb.zr) / 2, hl = (hb.zf - hb.zr) / 2; let x = c.x + fx * m, z = c.z + fz * m, tx = 0, tz = 0, hit = 0; const px = c.zpB === BID ? c.zpx : x, pz = c.zpB === BID ? c.zpz : z, neu = Math.hypot(x - px, z - pz) > 8;
+  for (let r = 0; r < 2; r++) zNah(x, z, e => { const nx = -e[3], nz = e[2], u = (x - e[0]) * e[2] + (z - e[1]) * e[3], d = (x - e[0]) * nx + (z - e[1]) * nz, d0 = neu ? d : (px - e[0]) * nx + (pz - e[1]) * nz, u0 = neu ? u : (px - e[0]) * e[2] + (pz - e[1]) * e[3], sg = d0 >= 0 ? 1 : -1, need = hb.hw * Math.abs(fx * e[2] + fz * e[3]) + hl * Math.abs(fx * nx + fz * nz);
+    if ((u < 0 || u > e[4]) && (u0 < 0 || u0 > e[4])) return; if (Math.abs(d0) > 6) return; const p = need - d * sg; if (p <= 0) return; x += nx * sg * p; z += nz * sg * p; tx = e[2]; tz = e[3]; hit = sg; });
+  c.zpB = BID; c.zpx = x; c.zpz = z; if (!hit) return;
+  c.x = x - fx * m; c.z = z - fz * m; const nx = -tz * hit, nz = tx * hit, so = c.sx * nx + c.sz * nz; if (so < 0) { c.sx -= nx * so; c.sz -= nz * so; }
+  if (fx * tx + fz * tz < 0) { tx = -tx; tz = -tz; } aufprall(c, dt, Math.atan2(tx, tz)); projectCar(c); }
+function aufprall(c, dt, th) { const dh = wrapA(th - c.h), impact = Math.abs(Math.sin(dh)) * c.v; if (Math.abs(dh) < Math.PI / 2) c.h += dh * (1 - Math.exp(-22 * dt)); if (c === pl) pl.wallT = 0.15;
+  if (c.wallCd <= 0 && impact > 3) { c.v *= clamp(1 - impact / 60, 0.35, 0.9); c.wallCd = 0.5; if (c === pl) bump(clamp(impact / 20, 0.3, 1), 'wall'); } else c.v *= 1 - 0.6 * dt; }
+function wandBei(c, side) { const A = side > 0 ? WR : WL, i = c.idx; if (side < 0 && TRK === TRACKS.mc && NOWALL[i] & 1 && i * DS > 1245 && i * DS < 1310) return A[i] + 1.65;   /* Monaco: die sichtbare Mauer steht hier weiter hinten */
+  const f = clamp(((c.x - PX[i]) * TX[i] + (c.z - PZ[i]) * TZ[i]) / DS, -1, 1), j = (i + (f < 0 ? -1 : 1) + N) % N; return Math.abs(A[j] - A[i]) > 3 ? A[i] : A[i] + (A[j] - A[i]) * Math.abs(f); }   /* Bande zwischen zwei Streckenpunkten, wie gezeichnet */
 function wallCheck(c, dt) {
-  c.wallCd -= dt;
+  c.wallCd -= dt; if (ZWALL.length) { if (ZR.bid !== BID) zBauen(); zCheck(c, dt); }
   // Hitbox gegen die Bande: gedrehtes Rechteck (schräg stehendes Auto braucht mehr Platz), Mittelpunkt der Box statt Fahrzeugursprung
   const hb = c.hb, i0 = c.idx, fr = Math.sin(c.h) * RX[i0] + Math.cos(c.h) * RZ[i0], ft = Math.sin(c.h) * TX[i0] + Math.cos(c.h) * TZ[i0];
-  const latC = c.lat + fr * (hb.zf + hb.zr) / 2, side = latC >= 0 ? 1 : -1, lim = wallAt(c.idx, side) - (hb.hw * Math.abs(ft) + (hb.zf - hb.zr) / 2 * Math.abs(fr));
-  if (Math.abs(latC) > lim) {
+  const latC = c.lat + fr * (hb.zf + hb.zr) / 2, side = latC >= 0 ? 1 : -1, lim = wandBei(c, side) - (hb.hw * Math.abs(ft) + (hb.zf - hb.zr) / 2 * Math.abs(fr));
+  if (Math.abs(latC) > lim && !(ZWALL.length && NOWALL[i0] & (side > 0 ? 2 : 1) && zHinten(c.x, c.z, RX[i0] * side, RZ[i0] * side))) {
     const i = c.idx, push = Math.abs(latC) - lim;
     c.x -= RX[i] * side * push; c.z -= RZ[i] * side * push;
     { const so = (c.sx * RX[i] + c.sz * RZ[i]) * side; if (so > 0) { c.sx -= RX[i] * side * so; c.sz -= RZ[i] * side * so; } }   // Rutschen endet an der Bande
@@ -19544,8 +19565,10 @@ function updateMeshes(dt) {
     const m = c.mesh;
     c.ey = elevAt(c) + bankAt(c); if (ZONEH.length && Math.abs(c.lat) > HW[c.idx] + 0.3) { const zh = zoneH(c.x, c.z); if (zh !== null) c.ey = zh + 0.09; } const fw = Math.sin(c.h) * TX[c.idx] + Math.cos(c.h) * TZ[c.idx];
     let roll = 0; if (BANK && BANK[c.idx]) { const l0 = c.lat; c.lat = l0 + 0.4; const hp = bankAt(c); c.lat = l0 - 0.4; const hm = bankAt(c); c.lat = l0; roll = Math.atan((hp - hm) / 0.8 * (Math.cos(c.h) * RX[c.idx] - Math.sin(c.h) * RZ[c.idx])); }
-    m.g.position.set(c.x, c.ey, c.z); m.g.rotation.set(FLAT ? 0 : -Math.atan(SLOPE[c.idx] * fw), c.h, roll);
-    m.fl.rotation.y = m.fr.rotation.y = -c.steer * 0.35;
+    m.g.position.set(c.x, c.ey, c.z); /* Nur Darstellung (Physik unverändert): Räder schlagen so weit ein, wie es zur gefahrenen Kurve passt, dazu ein kleiner Anteil vom Lenkbefehl; die Hinterachse folgt der Spur, statt nach außen zu schwenken */
+    { const yr = running ? c.yawR || 0 : 0, vv = Math.max(c.v || 0, 4), kr = yr / vv, k = Math.min(1, dt * 12), st = clamp(Math.atan(3.4 * kr) * 1.15 - (c.steer || 0) * 0.1, -0.42, 0.42), sc = clamp(Math.atan(1.7 * kr), -0.09, 0.09); m.lenkV = (m.lenkV || 0) + (st - (m.lenkV || 0)) * k; m.schwV = (m.schwV || 0) + (sc - (m.schwV || 0)) * k; }
+    m.g.rotation.set(FLAT ? 0 : -Math.atan(SLOPE[c.idx] * fw), c.h - (c === pl && S.cam > 1 ? 0 : m.schwV), roll);
+    m.fl.rotation.y = m.fr.rotation.y = m.lenkV;
     c.spin = (c.spin + (c.v || 0) * dt / (m.wr || 0.36)) % (Math.PI * 2);   // echte Raddrehzahl, ohne Deckel
     if (m.mkF1) f1Own(m, c === pl);
     if (m.f1Fahrer) { const w = running && c === pl && S.cam < 2 && (raceState === 'race' || raceState === 'lights'), F = m.f1Fahrer; F.mesh.visible = m.body.visible && !w; m.oldDrv.visible = w; }   /* von hinten sieht man nur den Helm: dort genügt der einfache Fahrer (30.000 Dreiecke weniger) */
@@ -19660,7 +19683,7 @@ const SW = (() => {
   { const L = carb.map(g => { const e = g.index ? g.toNonIndexed() : g; e.userData.foto = g.userData.foto; return e; }).filter(g => !foto || g !== body), isF = [], n = L.reduce((a, g) => a + g.attributes.position.count, 0), Pp = new Float32Array(n * 3), Nn = new Float32Array(n * 3), Uu = new Float32Array(n * 2); let o = 0;
     for (const g of L) { Pp.set(g.attributes.position.array, o * 3); Nn.set(g.attributes.normal.array, o * 3); Uu.set(g.attributes.uv.array, o * 2); if (g.userData.foto) isF.push([o, o + g.attributes.position.count]); o += g.attributes.position.count; }
     if (foto) { for (let i = 0; i < n; i++) { if (isF.some(([a, b]) => i >= a && i < b)) continue; const y = Pp[i * 3 + 1]; Uu[i * 2] = (1357 + Pp[i * 3] * LM) / 2720; Uu[i * 2 + 1] = 1 - (364 - (y - 0.0335) * LM) / 3072; }
-      const t = cropTex(ACG.lenkrad, 0, 0, 1360, 1536); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; Object.assign(bodyMat, { map: t, normalMap: null, roughness: .5, metalness: .15, emissiveMap: t, emissiveIntensity: .3 }); bodyMat.color.set(1.5, 1.5, 1.5); bodyMat.emissive.setHex(0xffffff); }
+      const t = cropTex(ACG.lenkrad, 0, 0, 1360, 1536); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; Object.assign(bodyMat, { map: t, normalMap: null, roughness: .62, metalness: .1, emissiveMap: t, emissiveIntensity: .07 }); bodyMat.color.set(.95, .95, .95); bodyMat.emissive.setHex(0xffffff); }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(Pp, 3)); mg.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(Uu, 2));
     mk(mg, bodyMat, 60);
     if (foto) { const B = ACG.lenkradG, [nv, ni, nc] = new Uint32Array(B, 0, 3), o1 = 12 + Math.ceil((nv * 6) / 4) * 4, o2 = o1 + nv * 4, o3 = o2 + nv * 4, P16 = new Int16Array(B, 12, nv * 3), pf = new Float32Array(nv * 3); for (let i = 0; i < pf.length; i++) pf[i] = P16[i] / 1e5;
@@ -20217,7 +20240,7 @@ function setupCareerRace(laps) {
   S.grid = QL ? 1 : (CHP.qpos || fieldSize()); applyPM();
   ['#results', '#pause'].forEach(x => $(x).classList.add('hidden'));
   const go = () => { placeOnGrid(); $('#go').click(); };
-  if (TRK !== TRACKS[S.track]) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();
+  if (TRK !== TRACKS[S.track] || GFXALT) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();
 }
 function careerStartQuali() { if (!CHP || CHP.round >= CAL.length) return; QL = true; CHP.phase = 'quali'; setupCareerRace(1); }
 const LEN_LAPS = { s: 3, m: 5, l: 8 }, LEN_NAME = { s: 'Kurz', m: 'Mittel', l: 'Lang' };   // Rennlänge in der Karriere: wählbar auf dem Saison-Bildschirm
@@ -20405,7 +20428,7 @@ function menuNext() {
   if (k === 'series') { setSeries(SER, true); MENU.team = (byCode(S.driver) || ALL[0]).team; return showScreen('team'); }
   if (k === 'track') {
     const go = () => showScreen('race');
-    if (TRK !== TRACKS[S.track]) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();   /* Strecke bauen UND fürs Rennen vorwärmen in einer Ladezeit */
+    if (TRK !== TRACKS[S.track] || GFXALT) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();   /* Strecke bauen UND fürs Rennen vorwärmen in einer Ladezeit */
     return;
   }
   if (k === 'team') { if (!teamOpen(MENU.team)) return; const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } return showScreen('driver'); }
@@ -20869,7 +20892,7 @@ $$('[data-step]').forEach(b => b.addEventListener('click', () => {
 }));
 $$('.seg button').forEach(b => b.addEventListener('click', () => { const k = b.parentElement.dataset.key; S[k] = b.dataset.v; save();
   if (k === 'line') applyLine();
-  if (k === 'ctrl' && running) { effCtrl = isTouch ? S.ctrl : 'touch'; if (effCtrl === 'tilt') { enableMotion(); tiltZero = tiltAngle; } layoutControls(); } if (k === 'gfx') { const was = running; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); if (TRK) { buildTrack(S.track); if (!was) placeOnGrid(); } } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 30); } renderMenu(); }));   /* im Rennen: Strecke neu aufbauen, Autos und Rennstand bleiben (nur die Bildschleife steht kurz) */
+  if (k === 'ctrl' && running) { effCtrl = isTouch ? S.ctrl : 'touch'; if (effCtrl === 'tilt') { enableMotion(); tiltZero = tiltAngle; } layoutControls(); } if (k === 'gfx') { const was = running; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); if (TRK) { if (was) { GFXALT = true; applyLook(); } else { buildTrack(S.track); placeOnGrid(); GFXALT = false; } } } catch (e) { console.warn('Grafikwechsel', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 30); } renderMenu(); }));   /* im Rennen nur Auflösung, Effekte und Schatten umstellen; die Strecke wird erst vor dem nächsten Rennen neu gebaut (GFXALT). Ein Neubau mitten im Rennen ließ das Bild schwarz und die Sonne in Abu Dhabi stehen */
 $$('#rxNav button').forEach(b => b.addEventListener('click', () => { MENU.rx = b.dataset.rx; renderMenu(); }));   /* Rennen einstellen: Reiter */
 $$('#rxWx button').forEach(b => b.addEventListener('click', () => { S.wx = b.dataset.wx; save(); renderMenu(); }));   /* Wetterwahl */
 $$('.sw').forEach(b => b.addEventListener('click', () => { S[b.dataset.tog] = !S[b.dataset.tog]; save(); if (b.dataset.tog === 'nos') renderTracks(); renderMenu(); $$('.sw').forEach(x => x.classList.toggle('on', !!S[x.dataset.tog])); if (b.dataset.tog === 'autogas') try { layoutControls(); } catch (e) {} }));   /* auch im Pausenmenü: alle Schalter gleichen Namens nachziehen, Gas-Taste ein-/ausblenden */
@@ -20901,7 +20924,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.15'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.17'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
