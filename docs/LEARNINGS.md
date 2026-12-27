@@ -919,3 +919,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Verläufe über die Zeit (Abu Dhabi, Nutzerfund 27.12.)
 - **„Die Sonne geht nicht unter“, obwohl geprüft:** `if (neu - alt < Schwelle) return` vor `alt = neu` verwirft jeden kleinen Schritt, bei 60 Bildern also alle. Den Wert immer weiterzählen, nur das teure Neuzeichnen drosseln. Verläufe mit festem Zeitschritt 1/60 in einem echten Rennen prüfen; `window.__abend` setzt den Wert direkt und der Softwarezeichner läuft zu langsam, beides hatte den Fehler verdeckt.
+
+### Durchsichtige Balken im Himmel (Miami, Nutzerfund 27.12.)
+- **Graue, halb durchsichtige Rechtecke oder „Türme“ über den Bäumen:** kommen aus der Umgebungsverdeckung (GTAO, nur Ultra). Ihr Vorlauf kennt weder die Ausstanzung noch das Drehen der Baum-Fototafeln und zeichnet volle Rechtecke. `treeSpr` ist dort jetzt ausgeblendet (alle Strecken). Neue Tafeln mit eigener Drehung im Shader ebenfalls ausnehmen.
+- **Ich hatte sie erst für die ferne Skyline gehalten und das als Befund genannt:** nicht vom Aussehen schließen, sondern das Objekt ausblenden und nachsehen, ob es verschwindet. Die echte Skyline (11 km) ist nur wenige Bildpunkte hoch.
+
