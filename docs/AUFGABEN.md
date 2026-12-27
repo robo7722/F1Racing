@@ -47,6 +47,13 @@
 
 **Welche Datei wofür:** hier = was zu tun ist · `LEARNINGS.md` = Fehler und Lösungen · `KRITIK-OFFEN.md` = alle Funde je Strecke · `UEBERSICHT.md` = Status je Strecke · `OFFENE-PUNKTE.md` = Wünsche und Ideen · `CHAT-NOTIZEN.md` = Aussagen des Nutzers · `ARBEITSSTAND.md` = Technik und Verlauf.
 
+## Nächste Woche (Nutzer 27.12.2026: „To-Dos für nächste Woche“; ab dem neuen Wochenlimit, Neustart 30.12.2026 02:00 UTC)
+Noch nichts begonnen. Reihenfolge wie vom Nutzer genannt. Der Halt bei 50 % Wochenverbrauch gilt dann wieder.
+- [ ] W1 „historische Cockpits uberarbeiten und aufwerten“: alle sechs Klassiker (`KLASSIKER.md`, `modelle/klassiker/LIESMICH.md`, `COCKPIT.md`) aus der Cockpitsicht neben Originalfotos legen, je Auto zuerst einen Entwurf als Bild zeigen, erst nach dem Go einbauen
+- [ ] W2 „Physik Überarbeiten“: zuerst mit dem Nutzer klären, was stört (Rutschen, Bremsen, Lenkung, Randsteine, Gegner), Ist-Zustand messen (Rundenzeiten, Bremswege, Kurventempo); hebt die Vorgabe „Physik soll erstmal die gleiche bleiben“ (P28) auf; danach Strafen und Gegner prüfen
+- [ ] W3 „strecken von 2027 einfügen und neue Saison“: zuerst den offiziellen Kalender 2027 sowie Teams, Fahrer und Lackierungen an der Quelle prüfen, dann fehlende Strecken nach dem Ablauf von Spielberg bauen; Vermutung aus dem Gedächtnis, nicht geprüft: Portimão und Istanbul neu; klären, ob die Saison 2026 wählbar bleibt
+- [ ] W4 „englische Lokalisierung“: alle sichtbaren Texte (Menüs, Einstellungen, Meldungen, Boxenfunk, Kartstrecken) sammeln, Sprachwahl Deutsch/Englisch; Knöpfe danach mit `tools/menue/pruefen.js` auf Überlauf prüfen; die neue Einstellung im Menü zuerst als Bild zeigen
+
 ## Aufgabentafel (wer macht was, nach jedem Schritt nachführen)
 | Wer | Aufgabe | Stand |
 |---|---|---|
