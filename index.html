@@ -4309,23 +4309,86 @@ class Particles {
     EVT.fx++;
   }
 }
-const fwP = new Particles(14000, true, true), FW = { t: 0 };
+/* Feuerwerk (3.23): eigene Teilchen mit Luftwiderstand, damit jede Kugel eine feste Reichweite hat. Gezündet wird so hoch über allem, was dort steht
+   (fwHoehen), dass kein Funke Tribünen, Bauten, Bäume oder Boden erreicht. Die neuen Sprites (textures/feuerwerk.png) warten auf die Abnahme: FW_NEU. */
+let FW_NEU = false;
+const FW_V = 'attribute float aSize; attribute float aTyp; attribute vec4 aCol; attribute vec3 aVel; varying vec4 vC; varying float vT; varying vec2 vD; uniform float uScale; uniform float uAsp; void main(){ vC = aCol; vT = aTyp; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; vec4 q = projectionMatrix * modelViewMatrix * vec4(position - aVel * 0.1, 1.0); vec2 d = gl_Position.xy / gl_Position.w - q.xy / q.w; d.x *= uAsp; vD = length(d) > 1e-5 ? normalize(d) : vec2(1.0, 0.0); gl_PointSize = aSize * uScale / max(-mv.z, 0.1); }';
+const FW_F = 'varying vec4 vC; varying float vT; varying vec2 vD; uniform sampler2D uMap; void main(){ vec2 p = gl_PointCoord - 0.5; if (vT < -0.5) { float a = smoothstep(0.5, 0.12, length(p)); if (a * vC.a < 0.005) discard; gl_FragColor = vec4(vC.rgb, vC.a * a); return; } p.y = -p.y; if (vT < 0.5) p = vec2(vD.x * p.x + vD.y * p.y, vD.x * p.y - vD.y * p.x); vec2 u = clamp(p + 0.5, 0.0, 1.0); vec4 t = texture2D(uMap, vec2((floor(vT + 0.5) + u.x) * 0.25, u.y)); vec3 c = vC.rgb * t.r + vec3(2.2) * t.g; if (max(t.r, t.g) * vC.a < 0.004) discard; gl_FragColor = vec4(c, vC.a); }';
+class Feuerwerk extends Particles {
+  constructor(n) {
+    super(n, true, true);
+    this.k = new Float32Array(n); this.t = new Float32Array(n); this.aT = new Float32Array(n); this.aV = new Float32Array(n * 3);
+    const G = this.pts.geometry; G.setAttribute('aTyp', new THREE.BufferAttribute(this.aT, 1)); G.setAttribute('aVel', new THREE.BufferAttribute(this.aV, 3));
+    this.mat.vertexShader = FW_V; this.mat.fragmentShader = FW_F; this.mat.uniforms.uAsp = { value: 1 }; this.mat.uniforms.uMap = { value: null };
+  }
+  emit(x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, grav, drag = 1.7, typ = -1) {
+    const i = this.i; this.i = (i + 1) % this.n; this.live = true; const k3 = i * 3;
+    this.p.set([x, y, z], k3); this.v.set([vx, vy, vz], k3); this.life[i] = this.max[i] = life; this.s[i * 2] = s0; this.s[i * 2 + 1] = s1; this.c.set([r, g, b, a], i * 4); this.g[i] = grav; this.k[i] = drag; this.t[i] = typ;
+  }
+  update(dt) {
+    if (!this.live) { if (this.pts.visible) this.pts.visible = false; return; }
+    let m = 0;
+    for (let i = 0; i < this.n; i++) {
+      if (this.life[i] <= 0) continue;
+      this.life[i] -= dt; if (this.life[i] <= 0) continue;
+      const t = 1 - this.life[i] / this.max[i], k = i * 3, m3 = m * 3, m4 = m * 4, d = Math.exp(-this.k[i] * dt), typ = this.t[i];
+      this.v[k] *= d; this.v[k + 2] *= d; this.v[k + 1] = this.v[k + 1] * d + this.g[i] * dt;
+      for (let j = 0; j < 3; j++) { this.p[k + j] += this.v[k + j] * dt; this.q[m3 + j] = this.p[k + j]; this.aV[m3 + j] = this.v[k + j]; }
+      this.size[m] = lerp(this.s[i * 2], this.s[i * 2 + 1], t); this.aT[m] = typ;
+      const flimmer = typ > 0.5 && typ !== 2 ? (Math.random() < 0.45 ? 0.15 : 1) : 1;   // Glitzern und Knistern
+      for (let j = 0; j < 3; j++) this.col[m4 + j] = this.c[i * 4 + j];
+      this.col[m4 + 3] = this.c[i * 4 + 3] * (typ < -0.5 ? 1 - t : 1 - t * t) * Math.min(1, t * 8 + 0.3) * flimmer;
+      m++;
+    }
+    this.pts.visible = m > 0; if (!m) { this.live = false; return; }
+    const G = this.pts.geometry; G.setDrawRange(0, m); for (const x of Object.values(G.attributes)) nahHoch(x, m);
+    EVT.fx++;
+  }
+}
+const fwP = new Feuerwerk(14000), FW = { t: 0, hoch: new Map() };
 const sparks = new Particles(3600, true, false), dust = new Particles(260, false, true);
 let PFLOOR = 0;
+const fwBild = () => { const u = fwP.mat.uniforms.uMap; if (u.value) return; u.value = new THREE.TextureLoader().load('textures/feuerwerk.png'); u.value.generateMipmaps = false; u.value.minFilter = THREE.LinearFilter; };
+// Höchste Oberkante je 20-m-Feld (Tribünen, Bauten, Bäume). Läuft beim Vorwärmen, bevor speicherFrei() die Netze im Arbeitsspeicher leert.
+function fwHoehen() {
+  const H = FW.hoch; H.clear(); if (!TH || !TH.fireworks) return;
+  const v = new THREE.Vector3(), M = new THREE.Matrix4(), rein = () => { const k = Math.floor(v.x / 20) * 4096 + Math.floor(v.z / 20); if (v.y < 260 && !(H.get(k) >= v.y)) H.set(k, v.y); };
+  trackGroup.updateMatrixWorld(true);
+  trackGroup.traverse(o => { if (!o.isMesh) return; const g = o.geometry, a = g && g.attributes.position; if (!a || !a.array.length) return;
+    if (!g.boundingSphere) g.computeBoundingSphere(); if (!(g.boundingSphere.radius < 1500)) return;   // Himmel und Fernkulisse zählen nicht
+    if (o.isInstancedMesh) { if (!g.boundingBox) g.computeBoundingBox(); const top = g.boundingBox.max.y;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); v.set(0, top, 0).applyMatrix4(M); rein(); } }
+    else for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); rein(); } });
+}
+function fwDach(x, z, r) { let h = -1e9; for (let i = Math.floor((x - r) / 20); i <= Math.floor((x + r) / 20); i++) for (let j = Math.floor((z - r) / 20); j <= Math.floor((z + r) / 20); j++) h = Math.max(h, FW.hoch.get(i * 4096 + j) ?? -1e9); return h; }
 function fireworksTick(dt) {
   if (!TH || !TH.fireworks || !running || raceState !== 'race') return;
   const sp = modL(pl.d), on = (pl.lapsDone === S.laps - 1 && sp > L - 700) || (pl.finished && raceTime - pl.finishTime < 14);
   if (!on) return; FW.t -= dt; if (FW.t > 0) return; FW.t = 0.18 + Math.random() * 0.3;
-  const pal = [[1, .25, .2], [1, .8, .25], [.3, .6, 1], [.9, .35, 1], [.35, 1, .5], [1, 1, 1], [1, .55, .15]];
-  const s0 = -200 + Math.random() * 380, side = Math.random() < .5 ? -1 : 1, p = trackAt(s0 + clamp(pl.v, 0, 95) * 2.2, side * (wallAt(trackAt(s0, 0).i, side) + 18 + Math.random() * 30)), e = FLAT ? 0 : ELEV[p.i];
-  const y = 38 + Math.random() * 42, c = pal[Math.floor(Math.random() * pal.length)], c2 = Math.random() < .35 ? pal[Math.floor(Math.random() * pal.length)] : c, n = 260 + Math.floor(Math.random() * 120), spd = 20 + Math.random() * 14;
-  PFLOOR = e - 50;
-  for (let k = 0; k < n; k++) { const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = Math.sqrt(1 - u * u), v = spd * (0.85 + Math.random() * 0.15), cc = k % 2 ? c : c2;
-    fwP.emit(p.x, y + 50, p.z, Math.cos(a) * r * v, u * v, Math.sin(a) * r * v, 1.8 + Math.random() * 1.0, 6.5, 1.4, cc[0] * 6.5, cc[1] * 6.5, cc[2] * 6.5, 1, -4.5); }
-  fwP.emit(p.x, y + 50, p.z, 0, 0, 0, 0.3, 18, 4, 3, 2.7, 2.2, 1, 0);   // Blitz in der Mitte
+  fwZuenden();
+}
+function fwZuenden() {
+  const R = Math.random, pal = [[1, .25, .2], [1, .8, .25], [.3, .6, 1], [.9, .35, 1], [.35, 1, .5], [1, 1, 1], [1, .55, .15]];
+  const weide = FW_NEU && R() < .25, knister = FW_NEU && !weide && R() < .25;
+  const drag = weide ? 1.3 : 1.7, grav = weide ? -6 : -4.5, spd = weide ? 30 + R() * 6 : 40 + R() * 14, dauer = weide ? 2.6 + R() : 1.8 + R();
+  const reich = spd / drag, unten = reich - grav / drag * dauer + 6;   // weitester Weg nach unten, dazu die halbe Sprite-Größe
+  let p = null, dach = 0;
+  for (let k = 0; k < 6; k++) { const s0 = -200 + R() * 380, side = R() < .5 ? -1 : 1, q = trackAt(s0 + clamp(pl.v, 0, 95) * 2.2, side * (wallAt(trackAt(s0, 0).i, side) + 18 + R() * 30)), h = fwDach(q.x, q.z, reich + 6);
+    if (!p || h < dach) { p = q; dach = h; } if (dach < (FLAT ? 0 : ELEV[p.i]) + 22) break; }
+  const e = FLAT ? 0 : ELEV[p.i], y = Math.max(e + 42 + R() * 38, dach + unten, e + unten);
+  const c = pal[Math.floor(R() * pal.length)], c2 = R() < .35 ? pal[Math.floor(R() * pal.length)] : c, gold = [1, .62, .22];
+  const n = FW_NEU ? 130 + Math.floor(R() * 70) : 260 + Math.floor(R() * 120), hell = FW_NEU ? 3.6 : 6.5;
+  for (let k = 0; k < n; k++) { const u = R() * 2 - 1, a = R() * Math.PI * 2, r = Math.sqrt(1 - u * u), v = spd * (0.85 + R() * 0.15), cc = weide ? gold : k % 2 ? c : c2;
+    const vx = Math.cos(a) * r * v, vy = u * v, vz = Math.sin(a) * r * v, life = dauer * (.8 + R() * .2);
+    if (!FW_NEU) fwP.emit(p.x, y, p.z, vx, vy, vz, life, 6.5, 1.4, cc[0] * hell, cc[1] * hell, cc[2] * hell, 1, grav, drag);
+    else { fwP.emit(p.x, y, p.z, vx, vy, vz, life, weide ? 13 : 12, weide ? 7 : 4, cc[0] * hell, cc[1] * hell, cc[2] * hell, 1, grav, drag, 0);
+      if (k % (knister ? 2 : 5) === 0) { const w = .55 + R() * .4; fwP.emit(p.x, y, p.z, vx * w, vy * w, vz * w, life * 1.15, knister ? 5 : 4.5, knister ? 4 : 2.4, cc[0] * hell, cc[1] * hell, cc[2] * hell, 1, grav, drag, knister ? 3 : 1); } } }
+  if (FW_NEU) fwP.emit(p.x, y, p.z, 0, 0, 0, 0.35, 16, 34, c[0] * 2.5, c[1] * 2.5, c[2] * 2.5, 1, 0, 0, 2);   // Blitz in der Mitte
+  else fwP.emit(p.x, y, p.z, 0, 0, 0, 0.3, 18, 4, 3, 2.7, 2.2, 1, 0, 0);
   if (ac && S.sound) { const t = ac.currentTime + Math.hypot(p.x - camera.position.x, p.z - camera.position.z) / 343, src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();   // Knall mit Schallverzögerung
     if (!FW.buf) { FW.buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = FW.buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
     src.buffer = FW.buf; fl.type = 'lowpass'; fl.frequency.value = 900; g.gain.value = 0.35 * (S.volCar ?? 1); src.connect(fl); fl.connect(g); g.connect(sfxBus()); src.start(t); }
+  return { x: p.x, y, z: p.z, dach, boden: e, unten: y - unten };
 }
 // Fehlzündungs-Knall (Roadster): kurzer, tiefer Plopp aus dem Auspuff
 function popSound(strong) {
@@ -18654,6 +18717,7 @@ function neuImRennen() { GFXALT = true; buildTrack(S.track); GFXALT = false; app
 renderer.domElement.addEventListener('webglcontextrestored', () => { if (!TRK) return; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); neuImRennen(); } catch (e) { console.warn('Grafik wiederhergestellt', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 60); });
 function warmUpTrack() {
   if (WARM_ID === BID || window.__noWarm) return; WARM_ID = BID; const t0 = performance.now();
+  try { fwHoehen(); if (TH && TH.fireworks && FW_NEU) fwBild(); } catch (e) { console.warn('Feuerwerk', e); }
   try { const rt = new THREE.WebGLRenderTarget(8, 8), prev = renderer.getRenderTarget(), objs = []; scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) objs.push([o, o.visible, o.frustumCulled, o.geometry]); });
     const levels = Math.max(1, ...objs.map(([o]) => o.userData && o.userData.lodSteps ? o.userData.lodSteps.length + 1 : 1)), se = renderer.shadowMap.enabled, sa = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(rt);
@@ -21002,7 +21066,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.22'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.23'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -21250,7 +21314,7 @@ function tick(now, forced) {
     fu.uSunCol.value.set(skyMat.uniforms.sunCol.value.r, skyMat.uniforms.sunCol.value.g, skyMat.uniforms.sunCol.value.b);
   }
   const ps = renderer.getDrawingBufferSize(_v2b).y / (2 * Math.tan(camera.fov * Math.PI / 360));
-  sparks.mat.uniforms.uScale.value = dust.mat.uniforms.uScale.value = fwP.mat.uniforms.uScale.value = ps;
+  sparks.mat.uniforms.uScale.value = dust.mat.uniforms.uScale.value = fwP.mat.uniforms.uScale.value = ps; fwP.mat.uniforms.uAsp.value = camera.aspect;
   if (!paused) { sparks.update(dt); dust.update(dt); fireworksTick(dt); fwP.update(dt); }
   updateStreaks(dt);
   wxTick(dt, now);

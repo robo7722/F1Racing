@@ -46,6 +46,7 @@
 
 - [x] (27.12. in 3.20, Go „Ja“) Durchsichtige Balken im Himmel (Nutzer, Miami): Baum-Fototafeln aus der Umgebungsverdeckung genommen; am Bild geprüft in Miami, Test am Gerät offen
 - [x] (27.12. in 3.22, Go „Ja“) Miami: ferne Skyline vor die Baumkulisse gerückt (`R: 3500`), Austin geprüft (in Ordnung); Test am Gerät offen
+- [~] (27.12.: Durchschneiden behoben und gemessen, 3.23; neue Sprites als Entwurf mit `FW_NEU = false`, warten auf das Go; `main` wartet auf Go; siehe `FEUERWERK.md`) P37 (Nutzer 27.12.2026: „Das Feuerwerk sieht nicht mehr passend aus, erstelle neue Sprites und die sollen nicht durch Tribünen clippen“)
 
 **Nach jedem Schritt:** 1. am Bild oder durch Messung prüfen, 2. hier abhaken, 3. committen und pushen. Neuer Wunsch des Nutzers: sofort als Punkt hier eintragen, erst dann weiterarbeiten. `[x]` = geprüft, `[~]` = teilweise, Rest steht dabei.
 

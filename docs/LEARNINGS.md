@@ -934,3 +934,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Dreiecke auf den Reifen, dreimal gemeldet (3.17, 3.18, 3.21):** zuerst wurde nur an der Schattierung gedreht. Die Ursachen waren die Form (Modellreifen mit 2 bis 76 Ecken) und der Sägezahn-Aufdruck der Innenflanke. Bei „Kanten“ zuerst die Ecken im Netz zählen, und immer aus genau der Ansicht des Nutzers mit Zoom prüfen (`window.__camFix` vom Fahrerauge, `fov` 17).
 - **Runde Teile aus Fahrzeugmodellen** nach dem Querschnitt neu drehen (`reifenGlatt`), nicht die groben Netze der Detailstufen verwenden.
 - **Muster auf Flächen, die man fast von der Kante sieht,** durch glatte Ringe ersetzen.
+
+### Feuerwerk durch Tribünen (3.23, 27.12.)
+- **Teilchen mit weiter Flugbahn brauchen eine begrenzte Reichweite** (Luftwiderstand) und eine Zündhöhe aus den wirklichen Bauhöhen (`fwHoehen`), keine feste Zahl. Höhen vor `speicherFrei()` sammeln, danach sind die Netze leer.
