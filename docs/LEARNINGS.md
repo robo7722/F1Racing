@@ -715,6 +715,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Unsichtbare Wände:** Der Aufprall rechnete mit `WL`/`WR`, auch wo die sichtbare Bande als freier Zug (`ZWALL`) woanders steht. Jetzt `zCheck` am gezeichneten Zug, `wandBei` zwischen den Streckenpunkten. Prüfen: `tools/pruefen/wand_aufprall.js` fährt alle 10 m rechnerisch nach links und rechts; `fern` nennt Orte ohne sichtbaren Zug.
 - **Schwarzes Bild nach Grafikwechsel im Rennen:** nur über `neuImRennen()` neu bauen (`buildTrack` ohne `placeOnGrid`, danach vorwärmen), nie `buildTrack` allein.
 - **Abkürzen durch das Innenfeld (3.18):** `abkCheck` vergleicht Fortschritt mit gefahrenem Weg vom Verlassen bis zur Rückkehr; über 6 m Gewinn 5 s, je weitere 30 m 5 s mehr. Prüfen mit `tools/pruefen/abkuerzung.js` (M, R, A müssen 0 sein).
+- **Strafe statt Bande (Mexiko, Nutzer 27.12.2026: „Ich habe gesagt nur mit Strafe lösen!“):** Wo in echt keine Bande belegt ist, keine erfinden. Den unsichtbaren Aufprall abschalten und das Abkürzen nur bestrafen.
 - **Reifen, gelbe Pixel am Umriss und zackige Schatten (3.18):** Flankenaufdruck bei flachem Blick ausblenden, Schatten 5 cm außerhalb des Gummis abfragen, Rauheit am Start nicht unter .33 (sonst zeichnet der Glanz die Facetten nach).
 - **Knöpfe:** `tools/menue/pruefen.js` meldet Text, der aus Knöpfen ragt; längsten Liedtitel mitprüfen.
 - **Keile auf runden Teilen im Shader:** Radius je Eckpunkt als `varying` übergeben, nicht im Bildpunkt aus der Sehne rechnen.
