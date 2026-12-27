@@ -1,0 +1,20 @@
+// Drehplan „Grafik-Update“ (27.12.2026): 30 s Vorher/Nachher-Trailer. Jede Einstellung wird zweimal gerechnet:
+// in der Fassung vor den Umbauten (v3.09, Commit 8752c44) und in der aktuellen. Gleiche Kamera, gleiche Aufstellung.
+// Streckenmeter zählen in der aktuellen Fassung (TR.ref rechnet für die alte um, siehe studio_spiel.js).
+// wisch = Sekunde, in der die Überblendung beginnt (gerechnet werden alt: 0 … wisch+1,3 s, neu: ab wisch).
+const TAKT = 2.182;   // ein Takt der Musik (110 BPM)
+const raffer = t => Math.max(0, Math.min(1, (t - 2.3) / 1.0));   // weich in den Zeitraffer
+module.exports = {
+  fps: 30, groesse: [1920, 804],
+  szenen: {
+    // Abu Dhabi: Jachthafen und Hotel, Dämmerung → Nacht im Zeitraffer
+    g1_yas: { dauer: TAKT * 4, wisch: 1.1, ao: true, quer: 1.6, zeitlupe: t => 1 + 3 * raffer(t), mb: t => t > 2.6 ? 3 : 1, verschluss: 0.8,
+      vor: `window.__abend = 0; TR.feld(3560, 0, Array.from({ length: 14 }, (_, k) => [-48 * (k + 1), k % 2 ? 1.8 : -1.8, 0.95]));
+        TR.je = t => { const u = Math.max(0, Math.min(1, (t - 2.3) / 5.9)); window.__abend = Math.round(u * 240) / 240; }; TR.sim(20, 33.3);`,
+      kams: [{ a: { von: { s: 3900, lat: -25, h: 21 }, auf: { s: 4420, lat: 0, h: 9 }, fov: 50 }, b: { von: { s: 4040, lat: -24, h: 16 }, auf: { s: 4420, lat: 0, h: 9 }, fov: 45 }, ease: 'lin' }] },
+    // Spa: Auffahrt Eau Rouge
+    g2_spa: { dauer: TAKT * 2, wisch: 1.1, ao: true, quer: 1.6,
+      vor: `TR.feld(800, 0, [[14, 1.6], [28, -1.6], [44, 0.4], [-14, -1.5], [-28, 1.4]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: { s: 896, lat: 6, h: 4 }, auf: { s: 1160, lat: 0, h: 10 }, fov: 47 }, b: { von: { s: 930, lat: 4.5, h: 4.8 }, auf: { s: 1180, lat: 0, h: 12 }, fov: 40 }, ease: 'lin' }] },
+  },
+};

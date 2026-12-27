@@ -283,3 +283,13 @@ und `…_v3_nur_Musik.mp4` (je 134 MB) – nur beim Nutzer, nicht im Repository.
 
 19 Einstellungen mit Monaco aus der Luft, RONE-Roadster auf der Nordschleife und Titel „FORMULA RACING“; Blätter in `docs/bilder/trailer_storyboard_1…3.jpg`,
 Inhalt in `tools/trailer/storyboard.json`. Die Standbilder dafür entstanden mit `studio.js` und `probe.sh`.
+
+## Trailer „Grafik-Update“ (27.12.2026, in Arbeit)
+
+Auftrag des Nutzers: rund 30 s, Vorher/Nachher mit Überblendungen, Abu Dhabi als Zeitraffer von Dämmerung zu Nacht, imposante Strecken, Regen.
+Nachgereicht: Las Vegas und Singapur zeigen (Shanghai war ein Versehen). Keine Zwischenbilder schicken, erst das fertige Video.
+
+- **Vorher:** v3.09, Commit `8752c44`, als eigene Arbeitskopie (`git worktree add --detach <Ordner> 8752c44`, Werkzeuge aus `tools/trailer/` hineinkopieren). **Nachher:** v3.13.
+- **Gleiche Kamera in beiden Fassungen:** Drehplan `tools/trailer/drehplan_grafik.js` zählt in Metern der neuen Fassung; in der alten `TR.ref = <TR.refHol() der neuen>` setzen.
+- **Aufnahme:** `DREHPLAN=$PWD/tools/trailer/drehplan_grafik.js NUR=<von-bis in s> node tools/trailer/dreh.js <Port> <Szene> --aus trailer-ausgabe/neu|alt`.
+- **Geplanter Schnitt (30 s):** Abu Dhabi 6,5 s, dann je 3,3 s Spa, Singapur, Las Vegas, Monaco, Regen, Rest Logo.
