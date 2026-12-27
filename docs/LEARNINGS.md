@@ -927,4 +927,5 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 ### Durchsichtige Balken im Himmel (Miami, Nutzerfund 27.12.)
 - **Graue, halb durchsichtige Rechtecke oder „Türme“ über den Bäumen:** kommen aus der Umgebungsverdeckung (GTAO, nur Ultra). Ihr Vorlauf kennt weder die Ausstanzung noch das Drehen der Baum-Fototafeln und zeichnet volle Rechtecke. `treeSpr` ist dort jetzt ausgeblendet (alle Strecken). Neue Tafeln mit eigener Drehung im Shader ebenfalls ausnehmen.
 - **Ich hatte sie erst für die ferne Skyline gehalten und das als Befund genannt:** nicht vom Aussehen schließen, sondern das Objekt ausblenden und nachsehen, ob es verschwindet. Die echte Skyline (11 km) ist nur wenige Bildpunkte hoch.
+- **Ferne Türme hängen als Fetzen über dem Horizont (Miami, 27.12.):** Die dunstige Baumkulisse (Ring ab 4,7 km) steht vor `farSkyline` (R 11 km) und hat fast Himmelsfarbe, es sieht aus, als läge der Himmel davor. Miami nutzt jetzt `R: 3500`. Ferne Bauten immer vor die Kulisse setzen und aus erhöhtem Blick prüfen; Austin nutzt noch den Standardwert.
 
