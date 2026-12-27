@@ -77,3 +77,5 @@ Runde 2
 
 ## Sonnenuntergang über das Rennen (26.12.2026, Wunsch des Nutzers)
 Start bei tiefer Sonne, Abendrot um die Rennmitte, danach blaue Stunde, mit Beginn der letzten Runde Nacht unter Flutlicht; unabhängig von der Rundenzahl (Fortschritt des Führenden). Regen, Zeitfahren und Qualifying behalten das bisherige Licht. Baustein `ABEND` in `index.html`. Bildrate am Handy offen.
+
+**27.12.2026 (Nutzer: „Die Sonne in Abu Dhabi geht nicht unter“):** Ab 50 Bildern je Sekunde stand der Verlauf still (`ABEND.tick` verwarf jeden Schritt unter 0,0004). Behoben in 3.14, mit einem echten 5-Runden-Rennen bei 60 Bildern geprüft. Regen lief über dieselbe Stelle und ist mit behoben.

@@ -4214,7 +4214,7 @@ const ABEND = {
     if (window.__abend !== undefined) { if (window.__abend !== ABEND.q) { ABEND.q = window.__abend; ABEND.setzen(ABEND.q, true); } return; }
     if (paused || !running) return;
     const c = order[0], g = Math.max(1, S.laps), soll = raceState === 'race' && c && c.lapsDone >= 0 ? clamp((c.lapsDone + modL(c.d) / L) / (g > 1 ? g - 1 : .85), 0, 1) : leaderFinished ? 1 : 0;
-    const q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.q = ABEND.ziel0 = q; ABEND.setzen(q); },
+    ABEND.q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (ABEND.q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.ziel0 = ABEND.q; ABEND.setzen(ABEND.q); },   /* q immer weiterzählen, nur das Neuzeichnen wartet: je Bild sind es bei 60 Bildern nur .00033, sonst bliebe die Sonne stehen */
   ziel0: 0,
 };
 window.__ABEND = ABEND;
@@ -20874,7 +20874,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.13'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.14'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
