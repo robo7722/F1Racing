@@ -701,6 +701,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **`needsUpdate` lädt den ganzen Puffer hoch.** Immer nur den benutzten Teil (`nahHoch`), lebende Teilchen dicht packen. Messen: `bufferSubData` abfangen und Bytes je Bild samt Spitze zählen, bei voller Fahrt.
 - **Prüfbild steht, Messung überall 0:** `probe.py` setzt nach jeder Aufnahme `REBUILD = true`, das Spiel läuft dann nicht. Vor jeder Messung `REBUILD = false`, Start über `SG.on = false; SG.armed = true; lightsT = 99`, Autopilot braucht `profBot`. Immer `raceState` und `pl.v` mit ausgeben. Regen: `window.__wx('heavy', 1)`, nicht eine Zahl.
 
+### Ruckler durch die Bildtakt-Begrenzung, Pflanzen in Tribünen (3.14, 27.12.)
+- **Jede Taktbegrenzung mit nachgebildeten Bildschirmraten prüfen** (`node tools/pruefen/bildtakt.js`: 60, 80, 96, 120 Hz und Wechsel dazwischen). 3.13 kannte nur 120 Hz; bei 80 und 96 Hz und beim Umschalten durch das Handy kamen die Bilder ungleichmäßig. Ein ungleicher Takt ruckelt sichtbar, auch wenn genug Bilder kommen. In der Cloud nur gerechnet, am Gerät zu bestätigen.
+- **Pflanzen in Tribünen:** `tribuenenFrei` prüfte nur den Stamm und nur Tribünen aus `__standGroups`. `pflanzenFrei()` prüft zuletzt alle Pflanzen samt Kronenradius gegen die gebauten Zuschauer (Zähler `__pflanzenWeg`). Messen mit `tools/pruefen/baum_tribuene.js` (ohne `--frei`), Ziel 0; Melbourne hatte 15.
+- **Fototafel ferner Bäume ist breiter oder höher als der 3D-Baum** (Feld 256 × 448): Abstände mit dem größeren Maß rechnen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

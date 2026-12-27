@@ -1,13 +1,15 @@
-/* Schikanen-Strafe aller Strecken: rechnet je Strecke nur Linie und Krümmung (kein Aufbau), listet die Zonen und fährt sie viermal:
-   auf der geraden Sehne (abgekürzt), Mitte, außen herum, innen mit 3 m neben dem Rand. Ausgabe je Zone [von, bis, Strafen Sehne/Mitte/außen/innen], in Klammern der gesparte Weg in Metern.
-   In einer offenen Strecke laufen lassen und sie danach schließen, die Streckendaten sind hinterher überschrieben. */
+/* Schikanen-Strafe aller Strecken: rechnet je Strecke nur Linie und Krümmung (kein Aufbau), listet die Zonen und fährt sie mit wirklichen Wegen durch cutCheck:
+   S gerade Sehne (abgekürzt, muss 5 ergeben, wo es Vorteil bringt) · M Mitte · R kürzester erlaubter Weg samt Randstein · K beide Scheitel mit 1,4 m über der weißen Linie (Randstein) ·
+   W erste Kurve verpasst, 4 m neben der Außenseite bis in die zweite Kurve, dann zurück · A ganz außen herum. M, R, K, W und A müssen 0 ergeben. T1 bis T5: auf der Sehne, aber höchstens 2,8 / 3,4 / 4 / 5 / 7 m neben der weißen Linie (leichtes bis volles Abkürzen, 0, 3 oder 5).
+   Ausgabe je Zone: [von, bis, Vorsprung der Sehne in m, größter Abstand der Sehne von der weißen Linie, Strafen S/M/R/K/W/A/T1/T2/T3/T4/T5]. In einer offenen Strecke laufen lassen und sie danach schließen, die Streckendaten sind hinterher überschrieben. */
 await 0; return window.__stkEval(`(()=>{
 const src=buildTrack.toString(),a=src.indexOf('const curve = new THREE.CatmullRomCurve3(TRK.hd.pts'),b=src.indexOf('KERB = new Uint8Array(N)'),O={};raceState='race';if(a<0||b<a)return 'Quelltext nicht gefunden';
 for(const key of Object.keys(TRACKS)){const T=TRACKS[key];if(!T.hd||!T.hd.pts)continue;TRK=T;TH=THEMES[T.theme];eval(src.slice(a,b));CUTZ=[];
 if(key==='monza')CUTZ.push([Math.round(590/DS),Math.round(790/DS)],[Math.round(1816/DS),Math.round(1968/DS)]);schikanenZonen(key);
-const f=([A,B],art)=>{const c={idx:A,lat:0,v:0,cutZ:-1,cutD:0,pen:0,finished:false},n=400;let mg=0;const p=[PX[A],PZ[A]],q=[PX[B],PZ[B]];for(let k=0;k<=n+20;k++){
-if(art===0){const u=Math.min(1,k/n),x=p[0]+(q[0]-p[0])*u,y=p[1]+(q[1]-p[1])*u;let m=1e9,j=A;for(let i=A-8;i<=B+8;i++){const g=(i+N)%N,d=(PX[g]-x)**2+(PZ[g]-y)**2;if(d<m){m=d;j=g}}c.idx=j;c.lat=(x-PX[j])*RX[j]+(y-PZ[j])*RZ[j];c.v=Math.hypot(q[0]-p[0],q[1]-p[1])/n/.02}
-else{const i=A+Math.round((B-A)*Math.min(n,k)/n);c.idx=i;c.lat=art===1?0:(art===2?-1:1)*Math.sign(KS[i])*(HW[i]+3);c.v=(B-A)*DS/n/.02}
-if(k>n)c.idx=(B+4)%N;cutCheck(c,.02);mg=Math.max(mg,c.cutG||0)}return c.pen+(art===0||art===2?'('+Math.round(mg)+')':'')};
-O[key]=CUTZ.map(z=>[Math.round(z[0]*DS),Math.round(z[1]*DS),[0,1,2,3].map(r=>f(z,r)).join('/')].join(' '))}
+const lauf=(P)=>{const c={idx:0,lat:0,v:0,pen:0,cutZ:-1,x:P[0][0],z:P[0][1]};let L=-9;c.idx=P[0][2];for(let p=1;p<P.length;p++){const n=Math.max(1,Math.ceil(Math.hypot(P[p][0]-P[p-1][0],P[p][1]-P[p-1][1])/.6));for(let s=1;s<=n;s++){c.x=P[p-1][0]+(P[p][0]-P[p-1][0])*s/n;c.z=P[p-1][1]+(P[p][1]-P[p-1][1])*s/n;c.idx=nearestIdx(c.x,c.z,c.idx,40);c.lat=(c.x-PX[c.idx])*RX[c.idx]+(c.z-PZ[c.idx])*RZ[c.idx];c.v=36;L=Math.max(L,Math.abs(c.lat)-HW[c.idx]);cutCheck(c,.0167)}}return [c.pen,c.cutG||0,L]};
+const pt=(i,q)=>{i=(i+N)%N;return [PX[i]+RX[i]*q,PZ[i]+RZ[i]*q,i]},glatt=(F)=>{for(let r=0;r<6;r++){const G=F.slice();for(let k=1;k+1<F.length;k++)F[k]=(G[k-1]+G[k]*2+G[k+1])/4}return F};
+O[key]=CUTZ.map(z=>{const [A,B]=z,n=B-A+1,v=6,I=[...Array(n+2*v)].map((_,k)=>A-v+k),at=k=>(k+N)%N;cutWeg(z);const bahn=f=>lauf(I.map((i,k)=>pt(i,f(i,k))));
+const s1=Math.sign(KS[at(A+4)]||KS[at(A+6)]),m=I.map(i=>Math.abs(KS[at(i)])>1/250?Math.sign(KS[at(i)]):0);let w=0;for(let k=0;k<m.length;k++)if(m[k]===-s1){w=k;break}
+const h0=HW.slice();for(let i=0;i<N;i++)HW[i]+=40;cutWeg(z);const QS=z.q.slice();HW=h0;cutWeg(z);const S=lauf([pt(A-v,0),pt(A,z.q[0]),pt(B,z.q[n-1]),pt(B+v,0)]),KK=glatt(I.map((i,k)=>m[k]*(HW[at(i)]+1.4))),WW=glatt(I.map((i,k)=>k<w-12||k>w+7?0:-s1*(HW[at(i)]+4)));
+return [Math.round(A*DS),Math.round(B*DS),+S[1].toFixed(1),+S[2].toFixed(1),[S[0],bahn(()=>0)[0],bahn((i)=>z.q[Math.max(0,Math.min(n-1,i-A))])[0],bahn((i,k)=>KK[k])[0],bahn((i,k)=>WW[k])[0],bahn((i,k)=>-(m[k]||0)*(HW[at(i)]+3))[0],...[2.8,3.4,4,5,7].map(u=>bahn(i=>{const k=Math.max(0,Math.min(n-1,i-A)),h=HW[at(i)]+u;return Math.max(-h,Math.min(h,QS[k]))})[0])].join('/')].join(' ')})}
 return JSON.stringify(O)})()`);
