@@ -16,5 +16,9 @@ module.exports = {
     g2_spa: { dauer: TAKT * 2, wisch: 1.1, ao: true, quer: 1.6,
       vor: `TR.feld(800, 0, [[14, 1.6], [28, -1.6], [44, 0.4], [-14, -1.5], [-28, 1.4]]); TR.sim(20, 33.3);`,
       kams: [{ a: { von: { s: 896, lat: 6, h: 4 }, auf: { s: 1160, lat: 0, h: 10 }, fov: 47 }, b: { von: { s: 930, lat: 4.5, h: 4.8 }, auf: { s: 1180, lat: 0, h: 12 }, fov: 40 }, ease: 'lin' }] },
+    // Singapur bei Nacht: an der National Gallery entlang, Kamera steigt
+    g3_sgp: { dauer: TAKT * 1.5, wisch: 0.8, ao: true, quer: 1.6,
+      vor: `TR.feld(2370, 0, [[-12, 2.4], [-25, -2], [-38, 2.2], [-52, -1.2], [16, 1.8]]); TR.sim(20, 33.3);`,
+      kams: [{ a: { von: [1.6, 1.3, 9], auf: [0, 1.2, -14], fov: 46 }, b: { von: [1.4, 5.6, 15], auf: [0, 2.6, -30], fov: 54 }, ease: 'lin', speed: 0.3 }] },
   },
 };
