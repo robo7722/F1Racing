@@ -923,3 +923,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Verläufe über die Zeit (Abu Dhabi, Nutzerfund 27.12.)
 - **„Die Sonne geht nicht unter“, obwohl geprüft:** `if (neu - alt < Schwelle) return` vor `alt = neu` verwirft jeden kleinen Schritt, bei 60 Bildern also alle. Den Wert immer weiterzählen, nur das teure Neuzeichnen drosseln. Verläufe mit festem Zeitschritt 1/60 in einem echten Rennen prüfen; `window.__abend` setzt den Wert direkt und der Softwarezeichner läuft zu langsam, beides hatte den Fehler verdeckt.
+
+### Reifen im Cockpit (3.20, 27.12.)
+- **Dreiecke auf den Reifen, dreimal gemeldet (3.17, 3.18, 3.20):** zuerst wurde nur an der Schattierung gedreht. Die Ursachen waren die Form (Modellreifen mit 2 bis 76 Ecken) und der Sägezahn-Aufdruck der Innenflanke. Bei „Kanten“ zuerst die Ecken im Netz zählen, und immer aus genau der Ansicht des Nutzers mit Zoom prüfen (`window.__camFix` vom Fahrerauge, `fov` 17).
+- **Runde Teile aus Fahrzeugmodellen** nach dem Querschnitt neu drehen (`reifenGlatt`), nicht die groben Netze der Detailstufen verwenden.
+- **Muster auf Flächen, die man fast von der Kante sieht,** durch glatte Ringe ersetzen.

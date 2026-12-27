@@ -5209,23 +5209,60 @@ function paintGeo(g, fn) {
 // RT = Reifenradius; die Textur deckt den Radius 0 … 0,927·RT ab.
 const RF_R = [0.742, 0.782, 0.822, 0.862, 0.902], RF_COVER = 0.70;   // RF_COVER: Radius der Radabdeckung (F1) als Anteil des Reifenradius
 const RF_IMG = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = './textures/reifen_flanke.png'; });
-function ringParts(hw, segs, RT) {
+// Reifengummi als glatter Drehkörper nach dem Querschnitt der nahen Modellstufe (3.20): die Modellreifen hatten nah Kanten bis 11 Grad, fern nur 2 bis 4 Ecken
+const REIFEN_PROF = new Map();
+function reifenProfil(g0) {
+  if (REIFEN_PROF.has(g0)) return REIFEN_PROF.get(g0);
+  const p = g0.attributes.position.array, cl = g0.userData.cls, ix = g0.index ? g0.index.array : null, nt = (ix ? ix.length : p.length / 3) / 3, P = [];
+  let RT = 0; for (let i = 0; i < p.length; i += 3) RT = Math.max(RT, Math.hypot(p[i + 1], p[i + 2]));
+  const rI = 0.66 * RT;
+  for (let t = 0; t < nt; t++) { const v = [0, 1, 2].map(k => ix ? ix[t * 3 + k] : t * 3 + k); if (v.some(i => cl[i] !== 5)) continue;
+    for (let a = 0; a <= 6; a++) for (let b = 0; a + b <= 6; b++) { const w = [a / 6, b / 6, 1 - (a + b) / 6], q = [0, 1, 2].map(j => w[0] * p[v[0] * 3 + j] + w[1] * p[v[1] * 3 + j] + w[2] * p[v[2] * 3 + j]), r = Math.hypot(q[1], q[2]); if (r >= rI) P.push([q[0], r]); } }
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const kr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), halb = L => { const H = []; for (const q of L) { while (H.length > 1 && kr(H[H.length - 2], H[H.length - 1], q) <= 0) H.pop(); H.push(q); } H.pop(); return H; };
+  const H = halb(P).concat(halb(P.slice().reverse()));   // Hülle gegen den Uhrzeigersinn
+  let li = 0; for (let i = 1; i < H.length; i++) if (H[(i + 1) % H.length][0] - H[i][0] > H[(li + 1) % H.length][0] - H[li][0]) li = i;   // unterste Kante der Hülle (innen offen): ihre Enden sind Anfang und Ende des Querschnitts
+  const re = (li + 1) % H.length;
+  const W = []; for (let i = re; ; i = (i + 1) % H.length) { W.push(H[i]); if (i === li) break; } W.reverse();   // von der linken Flanke über die Lauffläche zur rechten
+  if (W[0][1] > rI + 0.002) W.unshift([W[0][0], rI]); if (W[W.length - 1][1] > rI + 0.002) W.push([W[W.length - 1][0], rI]);   // beide Flanken bis hinter die Radscheibe ziehen, sonst bleibt dort ein heller Spalt
+  const o = { W, RT, rI }; REIFEN_PROF.set(g0, o); return o;
+}
+// Querlage der Flanke (Seite sd) beim Radius r
+function reifenFlanke(Pr, sd, r) { let m = -9; const W = Pr.W; for (let i = 0; i + 1 < W.length; i++) { const a = W[i], b = W[i + 1]; if ((a[1] - r) * (b[1] - r) <= 0 && a[1] !== b[1]) m = Math.max(m, sd * (a[0] + (b[0] - a[0]) * (r - a[1]) / (b[1] - a[1]))); } return m > -9 ? sd * m : sd * Math.max(...W.map(q => sd * q[0])); }
+function reifenGlatt(g, g0, segs) {
+  const Pr = reifenProfil(g0), { W, rI } = Pr, K = segs >= 24 ? 20 : segs >= 12 ? 9 : 7, n = segs * 4;
+  const len = [0]; for (let i = 1; i < W.length; i++) len.push(len[i - 1] + Math.hypot(W[i][0] - W[i - 1][0], W[i][1] - W[i - 1][1]));
+  const bei = l => { let i = 1; while (i < W.length - 1 && len[i] < l) i++; const f = (l - len[i - 1]) / (len[i] - len[i - 1] || 1); return [W[i - 1][0] + (W[i][0] - W[i - 1][0]) * f, W[i - 1][1] + (W[i][1] - W[i - 1][1]) * f]; };
+  const L = len[len.length - 1], stellen = []; for (let k = 0; k < K; k++) stellen.push(L * k / (K - 1));
+  // Punkte genau auf den Radien der Flankenmarkierung, damit diese nirgends im Gummi versinkt
+  for (const f of RF_R) for (let i = 0; i + 1 < W.length; i++) { const r = f * Pr.RT, a = W[i][1], b = W[i + 1][1]; if ((a - r) * (b - r) < 0) stellen.push(len[i] + (len[i + 1] - len[i]) * (r - a) / (b - a)); }
+  stellen.sort((a, b) => a - b); const Q = stellen.filter((l, i) => !i || l - stellen[i - 1] > 0.002).map(bei), m = Q.length;
+  const N = Q.map((q, i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(m - 1, i + 1)], dx = b[0] - a[0], dr = b[1] - a[1], l = Math.hypot(dx, dr) || 1; return [-dr / l, dx / l]; });
+  const p = g.attributes.position.array, cl = g.userData.cls, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : p.length / 3) / 3, n0 = cl.length, I = [];
+  for (let t = 0; t < nt; t++) { const v = [0, 1, 2].map(k => ix ? ix[t * 3 + k] : t * 3 + k); if (v.every(i => cl[i] === 5) && v.some(i => Math.hypot(p[i * 3 + 1], p[i * 3 + 2]) > rI + 0.015)) continue; I.push(...v); }   // alter Gummi raus, Felge und Nabe bleiben
+  const nv = m * (n + 1), o = new THREE.BufferGeometry(), muster = cl.indexOf(5);
+  for (const key of ['position', 'normal', 'uv', 'uvB']) { const A = g.attributes[key]; if (!A) continue; const s = A.itemSize, v = new Float32Array((n0 + nv) * s); for (let i = 0; i < n0; i++) for (let j = 0; j < s; j++) v[i * s + j] = A.getComponent(i, j);
+    for (let k = 0, at = n0; k <= n; k++) { const t = k / n * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t); for (let i = 0; i < m; i++, at++) {
+      if (key === 'position') v.set([Q[i][0], Q[i][1] * c, Q[i][1] * sn], at * 3); else if (key === 'normal') v.set([N[i][0], N[i][1] * c, N[i][1] * sn], at * 3); else for (let j = 0; j < s; j++) v[at * s + j] = A.getComponent(muster, j); } }
+    o.setAttribute(key, new THREE.BufferAttribute(v, s)); }
+  for (let k = 0; k < n; k++) for (let i = 0; i < m - 1; i++) { const a = n0 + k * m + i, b = a + m; I.push(a, b, a + 1, b, b + 1, a + 1); }
+  o.setIndex(I); o.computeBoundingSphere(); o.userData.cls = Uint8Array.from({ length: n0 + nv }, (_, i) => i < n0 ? cl[i] : 5); return o;
+}
+function ringParts(hw, segs, RT, innen) {
   const pos = [], nrm = [], uv = [], idx = [], n = Math.max(24, segs * 4), m = RF_R.length;
-  for (const sd of [-1, 1]) { const base = pos.length / 3;
+  for (const sd of [-1, 1]) { const base = pos.length / 3, glatt = sd === innen;   // innen nur ein glatter Farbring: das Sägezahnmuster zerfiel vom Fahrersitz aus, fast von der Kante gesehen, in Dreiecke
     for (let k = 0; k <= n; k++) { const t = k / n * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t);
-      for (const f of RF_R) { const r = f * RT; pos.push(sd * hw, r * c, r * sn); nrm.push(sd, 0, 0); uv.push(0.5 - sd * sn * f / 0.927 * 0.5, 0.5 + c * f / 0.927 * 0.5); } }
+      RF_R.forEach((f, j) => { const rf = glatt ? 0.822 + (j - 2) * 0.009 : f, r = rf * RT; pos.push(sd * hw, r * c, r * sn); nrm.push(sd, 0, 0); uv.push(...(glatt ? [0.004, 0.004] : [0.5 - sd * sn * f / 0.927 * 0.5, 0.5 + c * f / 0.927 * 0.5])); }); }
     for (let k = 0; k < n; k++) for (let j = 0; j < m - 1; j++) { const q = base + k * m + j; idx.push(q, q + 1, q + m, q + 1, q + m + 1, q + m); }
   }
   return { pos, nrm, uv, idx };
 }
-function wheelGeoM(g, hw, comp, segs, cover) {
+function wheelGeoM(g, hw, comp, segs, cover, g0, seite) {
   const cTy = new THREE.Color(0x242527), cRim = new THREE.Color(0x3b3e45), cc = new THREE.Color(COMPOUNDS_[comp]);
-  const base = paintGeo(g, (k, x, y, z, o) => o.copy(k === 5 ? cTy : cRim)); let RT = 0; { const q = g.attributes.position.array; for (let i = 0; i < q.length; i += 3) RT = Math.max(RT, Math.hypot(q[i + 1], q[i + 2])); } const R = ringParts(hw, segs, RT);
-  // Markierung auf die Reifenflanke legen: je Seite und Radius die tatsächliche Flankenposition aus dem Modell lesen (vorher fest bei ±hw – die Flanke wölbt sich nach innen, die Linie schwebte daneben)
-  { const gp = g.attributes.position.array, side = (sd, r) => { let m = -1; for (let i = 0; i < gp.length; i += 3) { const rr = Math.hypot(gp[i + 1], gp[i + 2]); if (Math.abs(rr - r) < 0.008 && sd * gp[i] > m) m = sd * gp[i]; } return m; }, cache = new Map();
-    for (let i = 0; i < R.pos.length; i += 3) { const sd = Math.sign(R.pos[i]), r = Math.round(Math.hypot(R.pos[i + 1], R.pos[i + 2]) * 1000) / 1000, key = sd + ':' + r; if (!cache.has(key)) cache.set(key, side(sd, r)); }
-    for (const sd of [-1, 1]) { const rs = RF_R.map(f => Math.round(f * RT * 1000) / 1000), xs = rs.map(r => cache.get(sd + ':' + r)), ok = xs.filter(x => x > 0), fb = ok.length ? Math.max(...ok) : hw; rs.forEach((r, j) => cache.set(sd + ':' + r, (xs[j] > 0 ? xs[j] : fb) + 0.002)); }   // fehlende Radien (grobe Fernmodelle) auffüllen
-    for (let i = 0; i < R.pos.length; i += 3) { const sd = Math.sign(R.pos[i]), r = Math.round(Math.hypot(R.pos[i + 1], R.pos[i + 2]) * 1000) / 1000; R.pos[i] = sd * cache.get(sd + ':' + r); } }
+  let RT = 0; { const q = g.attributes.position.array; for (let i = 0; i < q.length; i += 3) RT = Math.max(RT, Math.hypot(q[i + 1], q[i + 2])); } const R = ringParts(hw, segs, RT, -seite), gl = reifenGlatt(g, g0, segs), Pr = reifenProfil(g0);
+  const base = paintGeo(gl, (k, x, y, z, o) => o.copy(k === 5 ? cTy : cRim));
+  // Markierung auf die Reifenflanke legen: Querlage aus demselben Querschnitt wie der Gummi
+  for (let i = 0; i < R.pos.length; i += 3) { const sd = Math.sign(R.pos[i]), r = Math.hypot(R.pos[i + 1], R.pos[i + 2]); R.pos[i] = reifenFlanke(Pr, sd, r) + sd * 0.002; }
   const nRing = R.pos.length / 3;
   if (cover) {   // Radabdeckung (F1): flache Scheibe auf der Außenseite, trägt das Teamdesign aus der Mitte der Flankentextur (siehe wheelMat)
     const gp = g.attributes.position.array; let x = -1; for (let i = 0; i < gp.length; i += 3) { const rr = Math.hypot(gp[i + 1], gp[i + 2]); if (rr > 0.45 * RT && rr < 0.62 * RT && cover * gp[i] > x) x = cover * gp[i]; }
@@ -5242,14 +5279,14 @@ function wheelGeoM(g, hw, comp, segs, cover) {
   o.setIndex(I); o.computeBoundingSphere(); return o;
 }
 const mkWheelM = (C, cover) => C ? C.lods.map((L, l) => {
-  const sg = [24, 12, 6][l], v = (g, hw, sd) => [0, 1, 2].map(ci => wheelGeoM(g, hw, ci, sg, cover && RF_IMG ? sd : 0)), hf = C.hwf || 0.1695, hr = C.hwr || 0.2155;
-  return { L: v(L.wheelL, hf, -1), R: v(L.wheelR, hf, 1), RL: v(L.rwheelL, hr, -1), RR: v(L.rwheelR, hr, 1) };
+  const sg = [24, 12, 6][l], v = (k, hw, sd) => [0, 1, 2].map(ci => wheelGeoM(L[k], hw, ci, sg, cover && RF_IMG ? sd : 0, C.lods[0][k], sd)), hf = C.hwf || 0.1695, hr = C.hwr || 0.2155;
+  return { L: v('wheelL', hf, -1), R: v('wheelR', hf, 1), RL: v('rwheelL', hr, -1), RR: v('rwheelR', hr, 1) };
 }) : null;
 const WHEELM = mkWheelM(CARM, true), WHEELM2 = mkWheelM(CARM2);
 // Regen: Flankenmarkierung der Regenmischungen (3 = Intermediate, 4 = Regenreifen) erst erzeugen, wenn zum ersten Mal Regen fährt (spart Ladezeit und Speicher im Trockenen)
 function wxWheels(ci) { for (const [C, W, cover] of [[CARM, WHEELM, true], [CARM2, WHEELM2, false]]) { if (!C || !W || W[0].L[ci]) continue;
-  C.lods.forEach((L, l) => { const sg = [24, 12, 6][l], hf = C.hwf || 0.1695, hr = C.hwr || 0.2155, v = (g, hw, sd) => wheelGeoM(g, hw, ci, sg, cover && RF_IMG ? sd : 0);
-    W[l].L[ci] = v(L.wheelL, hf, -1); W[l].R[ci] = v(L.wheelR, hf, 1); W[l].RL[ci] = v(L.rwheelL, hr, -1); W[l].RR[ci] = v(L.rwheelR, hr, 1); }); } }
+  C.lods.forEach((L, l) => { const sg = [24, 12, 6][l], hf = C.hwf || 0.1695, hr = C.hwr || 0.2155, v = (k, hw, sd) => wheelGeoM(L[k], hw, ci, sg, cover && RF_IMG ? sd : 0, C.lods[0][k], sd);
+    W[l].L[ci] = v('wheelL', hf, -1); W[l].R[ci] = v('wheelR', hf, 1); W[l].RL[ci] = v('rwheelL', hr, -1); W[l].RR[ci] = v('rwheelR', hr, 1); }); } }
 const MODELS = { f1: CARM ? { C: CARM, W: WHEELM, helm: [0.79, 0.18], rl: [0.312, -2.329], rlS: [0.092, 0.15, 0.008], swPos: [0, 0.60, 0.665], swS: 0.78, cam: [0, 0.765, 0.30, 3.0],   /* Lenkrad IN der Cockpitwanne (vorher z 0,98 = unter dem Vorderdeck, darüber gemalt), Augenpunkt etwas weiter hinten mit leichtem Blick nach unten wie in echten Onboards */ tv: [0, 1.04, 0.02, 2.4] } : null, f2: CARM2 ? { C: CARM2, W: WHEELM2, helm: [0.80, 0.21], rl: [0.40, -2.468], rlS: [0.085, 0.075, 0.02], swPos: [0, 0.61, 0.64], swS: 0.8, cam: [0, 0.795, 0.28, 3.5],   /* swS: Lenkrad im F2 kleiner – die Kamera sitzt dort viel näher dran */ tv: [0, 1.04, 0.02, 2.4] } : null };
 const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
