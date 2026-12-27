@@ -911,3 +911,6 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Nacht abfragen immer mit `TH.night`:** `NACHT` ist ein Datenobjekt und auch am Tag „wahr“. Eine Fallunterscheidung damit nahm still den Nachtwert.
 - **Nackte Hauswand mitten in der Bande:** Der Kartenumriss ragt bis 70 cm vor die Wandlinie. Mit waagerechten Strahlen von der Streckenmitte den Abstand je 4 m messen und die Wandtabelle 25 cm davor setzen.
 - **Brücken aus `B.kasten` sind von unten schwarz:** eigene Fläche unter dem Träger mit `unterLicht` (am Tag rund .9), gebaut für Baku und Singapur.
+
+### Verläufe über die Zeit (Abu Dhabi, Nutzerfund 27.12.)
+- **„Die Sonne geht nicht unter“, obwohl geprüft:** `if (neu - alt < Schwelle) return` vor `alt = neu` verwirft jeden kleinen Schritt, bei 60 Bildern also alle. Den Wert immer weiterzählen, nur das teure Neuzeichnen drosseln. Verläufe mit festem Zeitschritt 1/60 in einem echten Rennen prüfen; `window.__abend` setzt den Wert direkt und der Softwarezeichner läuft zu langsam, beides hatte den Fehler verdeckt.

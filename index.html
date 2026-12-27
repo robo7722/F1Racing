@@ -4214,7 +4214,7 @@ const ABEND = {
     if (window.__abend !== undefined) { if (window.__abend !== ABEND.q) { ABEND.q = window.__abend; ABEND.setzen(ABEND.q, true); } return; }
     if (paused || !running) return;
     const c = order[0], g = Math.max(1, S.laps), soll = raceState === 'race' && c && c.lapsDone >= 0 ? clamp((c.lapsDone + modL(c.d) / L) / (g > 1 ? g - 1 : .85), 0, 1) : leaderFinished ? 1 : 0;
-    const q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.q = ABEND.ziel0 = q; ABEND.setzen(q); },
+    ABEND.q = Math.max(ABEND.q, Math.min(soll, ABEND.q + dt * .02)); if (ABEND.q - ABEND.ziel0 < .0004 && ABEND.seite < 0) return; ABEND.ziel0 = ABEND.q; ABEND.setzen(ABEND.q); },   /* q immer weiterzählen, nur das Neuzeichnen wartet: je Bild sind es bei 60 Bildern nur .00033, sonst bliebe die Sonne stehen */
   ziel0: 0,
 };
 window.__ABEND = ABEND;
@@ -5249,23 +5249,21 @@ const MODELS = { f1: CARM ? { C: CARM, W: WHEELM, helm: [0.79, 0.18], rl: [0.312
 const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.02; }   // Flankenbeschriftung
-// Reifengummi (v3.10): matte, leicht raue Lauffläche mit Fahrspuren, glattere Flanke, staubiger Rand im Streiflicht – statt einer rein schwarzen Fläche
-const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glatt am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
+// Reifengummi (v3.14): Lauffläche am Start glänzend, im Rennen matt und körnig, ohne Streifen; Flanke immer glänzend (Nutzer 27.12.2026)
+const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glänzend am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
 function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position;');
     sh.fragmentShader = `varying vec3 vWp; uniform sampler2D uGu; uniform float uGv, uGw; float guM = 0.0, guL = 0.0, guHo = 0.0;
       float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.318, 0.345, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
+  { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = length(vWp.yz); guL = smoothstep(0.338, 0.351, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
     vec2 ga = vec2(dot(dx, t), dot(dy, t)) * k, gR = vec2(dot(dx, vWp.yz), dot(dy, vWp.yz)) / gr; float wi = 1.0 + uGv * 6.0;
     float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
-    // neu: glatter, leicht seidiger Slick; mit dem Verschleiß wächst die Körnung, zuerst an den Schultern der Lauffläche, dazu grobe Rillen (Graining)
-    float ax = abs(vWp.x), gz = guT(vec2(vWp.x * 1.3 + 0.37, a * 0.5), 0.0, vec2(dFdx(vWp.x) * 1.3, ga.x * wi * 0.5), vec2(dFdy(vWp.x) * 1.3, ga.y * wi * 0.5)), wz = clamp(uGw * 1.25 - 0.25 + 0.25 * smoothstep(0.02, 0.13, ax) * uGw + gz * 0.5 * uGw, 0.0, 1.0);
-    lauf = lauf * mix(0.1, 1.55, wz) + gz * 0.9 * wz;
-    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.040, 0.039, 0.037), mix(vec3(0.050, 0.049, 0.047), vec3(0.060, 0.058, 0.055), wz), guL); float gst = guT(vec2(vWp.x * 0.9 + 0.11, a * 0.25), 0.0, vec2(dFdx(vWp.x) * 0.9, ga.x * wi * 0.25), vec2(dFdy(vWp.x) * 0.9, ga.y * wi * 0.25)); gc *= 1.0 + mix(0.15, 0.9, wz) * gst; gc = mix(gc, vec3(0.120, 0.115, 0.106), mix(0.03, 0.10, wz) * smoothstep(0.03, 0.09, ax) * (1.0 - smoothstep(0.10, 0.14, ax)) * guL); { float b1 = guT(vec2(vWp.x * 0.55 + 0.23, 0.31), 0.0, vec2(dFdx(vWp.x) * 0.55, 0.0), vec2(dFdy(vWp.x) * 0.55, 0.0)); gc *= 1.0 + mix(0.5, 1.6, wz) * b1 * guL; gc *= 1.0 - 0.30 * smoothstep(0.095, 0.15, ax) * guL; }   /* Laufbahnen rundum, dunklere Schultern */   /* Asphaltstaub, an den Schultern mehr */
-    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.76, mix(0.70, 0.96, wz), guL) - 0.3 * guHo; }
-    else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.72); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
+    float wz = clamp(uGw, 0.0, 1.0);   /* am Start glänzend, über die Renndistanz rauer; das Korn hat keine Richtung (keine Streifen), die Flanke bleibt immer glänzend */ lauf = lauf * mix(0.04, 1.25, wz);
+    guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.022, 0.022, 0.022), vec3(0.062, 0.059, 0.055), wz); gc = mix(vec3(0.040, 0.039, 0.037), gc, guL);
+    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.30, mix(0.20, 0.95, wz), guL) - 0.3 * guHo * wz * guL; }
+    else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.34); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * 0.7 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi5'; return m; }
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi6'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -20903,7 +20901,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.14'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.15'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
