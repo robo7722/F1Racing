@@ -5252,21 +5252,31 @@ const MODELS = { f1: CARM ? { C: CARM, W: WHEELM, helm: [0.79, 0.18], rl: [0.312
 const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
 if (RF_IMG) { const t = new THREE.Texture(RF_IMG); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; WMAT.map = t; WMAT.alphaTest = 0.02; }   // Flankenbeschriftung
-// Reifengummi (v3.14): Lauffläche am Start glänzend, im Rennen matt und körnig, ohne Streifen; Flanke immer glänzend (Nutzer 27.12.2026)
-const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 } };   // w: Verschleiß 0…1 über die Renndistanz (glänzend am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
-function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.vertexShader = 'varying vec3 vWp; varying float vGr;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position; vGr = length(position.yz);');   /* vGr: Halbmesser je Eckpunkt. Aus dem Bildpunkt gerechnet sinkt er auf jeder ebenen Facette ab, das gab Dreiecke auf der Lauffläche */
-    sh.fragmentShader = `varying vec3 vWp; varying float vGr; uniform sampler2D uGu; uniform float uGv, uGw; float guM = 0.0, guL = 0.0, guHo = 0.0;
+// Reifengummi: Glanz der Lauffläche nach den ersten drei Kurven weg (gummiGlanzWeg), Farbe und Körnung (Verschleiß) über die Renndistanz, ohne Streifen; Flanke immer glänzend (Nutzer 27.12.2026)
+const GUMMI = { tex: { value: ACG.gummi ? cropTex(ACG.gummi, 0, 0, 1024, 512, { lin: true }) : null }, v: { value: 0 }, w: { value: 0 }, g: { value: 0 } };   // g: Glanzverlust 0…1 bis zum Ausgang der dritten Kurve; w: Verschleiß 0…1 über die Renndistanz (glänzend am Start, am Ende aufgeraut); v: Tempo – schnell drehende Räder verwischen die Körnung in Laufrichtung
+// Meter ab Start/Ziel bis zum Ausgang der dritten Kurve (Richtungsänderung ab rund 20 Grad), je Streckenlinie einmal gemessen
+let gummiKS = null, gummiKurven = 0;
+function gummiGlanzWeg() {
+  if (gummiKS === KS) return gummiKurven;
+  let n = 0, dreh = 0, seite = 0, ende = 0;
+  for (let i = 0; i < N && n < 3; i++) { const k = KS[i], s = Math.abs(k) > 1 / 200 ? Math.sign(k) : 0;
+    if (s !== seite) { if (seite && dreh > 0.35) { n++; ende = i * DS; } dreh = 0; seite = s; }
+    if (s) dreh += Math.abs(k) * DS; }
+  gummiKS = KS; return (gummiKurven = ende || 600);
+}
+function gummi(m) { if (!GUMMI.tex.value) return m; m.onBeforeCompile = sh => { sh.uniforms.uGu = GUMMI.tex; sh.uniforms.uGv = GUMMI.v; sh.uniforms.uGw = GUMMI.w; sh.uniforms.uGg = GUMMI.g; sh.vertexShader = 'varying vec3 vWp; varying float vGr;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = position; vGr = length(position.yz);');
+    sh.fragmentShader = `varying vec3 vWp; varying float vGr; uniform sampler2D uGu; uniform float uGv, uGw, uGg; float guM = 0.0, guL = 0.0, guHo = 0.0;
       float guT(vec2 q, float o, vec2 gx, vec2 gy) { return textureGrad(uGu, vec2(o + (0.004 + fract(q.x) * 0.992) * 0.5, q.y), gx * vec2(0.5, 1.0), gy * vec2(0.5, 1.0)).r - 0.5; }\n` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
   { guM = step(max(vColor.r, max(vColor.g, vColor.b)), 0.03); if (guM > 0.5) { float gr = vGr; guL = smoothstep(0.338, 0.351, gr); vec2 dx = dFdx(vWp.yz), dy = dFdy(vWp.yz), t = vec2(-vWp.z, vWp.y) / max(gr * gr, 1e-4); float a = atan(vWp.z, vWp.y) * 1.27324, k = 8.0 / 6.28319;
     vec2 ga = vec2(dot(dx, t), dot(dy, t)) * k, gR = vec2(dot(dx, vWp.yz), dot(dy, vWp.yz)) / gr; float wi = 1.0 + uGv * 6.0;
     float lauf = guT(vec2(vWp.x * 3.6, a), 0.0, vec2(dFdx(vWp.x) * 3.6, ga.x * wi), vec2(dFdy(vWp.x) * 3.6, ga.y * wi)), fl = guT(vec2(a, gr * 4.0), 0.5, vec2(ga.x * wi, gR.x * 4.0), vec2(ga.y * wi, gR.y * 4.0));
     float wz = clamp(uGw, 0.0, 1.0);   /* am Start glänzend, über die Renndistanz rauer; das Korn hat keine Richtung (keine Streifen), die Flanke bleibt immer glänzend */ lauf = lauf * mix(0.04, 1.25, wz);
     guHo = mix(fl * 0.5, lauf, guL); vec3 gc = mix(vec3(0.022, 0.022, 0.022), vec3(0.062, 0.059, 0.055), wz); gc = mix(vec3(0.040, 0.039, 0.037), gc, guL);
-    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.30, mix(0.20, 0.95, wz), guL) - 0.3 * guHo * wz * guL; }
+    float schu = smoothstep(0.336, 0.352, gr) * (1.0 - smoothstep(0.352, 0.36, gr)); diffuseColor.rgb = gc * (1.0 + 1.5 * guHo) * (1.0 + 0.25 * schu); roughnessFactor = mix(0.30, mix(0.20, 0.95, uGg), guL) - 0.3 * guHo * wz * guL; }
     else { diffuseColor.rgb = mix(vec3(0.040, 0.039, 0.037), diffuseColor.rgb, smoothstep(0.15, 0.80, diffuseColor.a)); diffuseColor.a = 1.0; float gl = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(vec3(gl), diffuseColor.rgb, 0.76) * 0.74; roughnessFactor = max(roughnessFactor, 0.34); } }   /* Flankenschrift und Radabdeckung: bedruckter, staubiger Gummi statt Leuchtfarbe */`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   if (guM > 0.5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec2 dh = vec2(dFdx(guHo), dFdy(guHo)) * 0.0022; normal = normalize(abs(dt) * normal - sign(dt) * (dh.x * r1 + dh.y * r2)); }`)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi7'; return m; }
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * mix(0.7, mix(0.2, 0.7, uGw), guL) * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'gummi8'; return m; }
 gummi(WMAT);
 // Radabdeckungen der F1-Teams (Saison 2026), nach Fotos gezeichnet: je Team eine Kopie der Flankentextur mit dem Abdeckungsdesign in der Mitte
 const WHEEL_COVER = {
@@ -19869,6 +19879,7 @@ function cockpitInterior(on) {
   m.ckCut.transparent = tp.cutMatte.transparent = true; m.body.renderOrder = m.matte.renderOrder = COCK_RO; cockLast(m.tub, true); cockLast(SW.g, true); if (ARMS.f1) cockLast(ARMS.f1.g, true); }
 function drawWheel(dt) {
   GUMMI.w.value = pl && raceState !== 'grid' && pl.lapsDone >= 0 ? clamp((pl.lapsDone + modL(pl.d) / L) / Math.max(1, S.laps), 0, 1) : 0;
+  GUMMI.g.value = pl && raceState !== 'grid' && pl.lapsDone >= 0 ? clamp((pl.lapsDone * L + modL(pl.d)) / gummiGlanzWeg(), 0, 1) : 0;
   GUMMI.v.value = pl ? Math.min(1, Math.abs(pl.v || 0) / 45) : 0;
   if (cockOn && cockOn.tp.ckTop && !cockOn.tp.ckTop.done) ckTopDraw(cockOn.tp.ckTop);   // v3.06: Bild von oben, sobald die Lack-Textur da ist
   CKFILL.value = TH && TH.night ? CKFILL_NIGHT : TH && TH.nachtT ? CKFILL_NIGHT * TH.nachtT : 0;   /* Cockpit bei Nacht leicht aufgehellt (ckFill) */

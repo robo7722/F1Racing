@@ -711,6 +711,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Neue Regel:** alle vier Räder jenseits des Randsteins UND kein längerer Weg als der kürzeste erlaubte (`cutWeg`, gespannter Faden). 3 s leicht, 5 s quer durch; beide heißen „Track Limits“. Enge Schikanen (Monaco Hafen, Ungarn) sparen kaum Weg, dort entscheidet der Abstand innen.
 - **`probe.py` kürzt die Zeile `RES` auf 1.500 Zeichen:** lange Ergebnisse aus `res.json` lesen.
 
+### Aufprall, Grafikwechsel, Reifen (3.17, 27.12.)
+- **Unsichtbare Wände:** Der Aufprall rechnete mit `WL`/`WR`, auch wo die sichtbare Bande als freier Zug (`ZWALL`) woanders steht. Jetzt `zCheck` am gezeichneten Zug, `wandBei` zwischen den Streckenpunkten. Prüfen: `tools/pruefen/wand_aufprall.js` fährt alle 10 m rechnerisch nach links und rechts; `fern` nennt Orte ohne sichtbaren Zug.
+- **Schwarzes Bild nach Grafikwechsel im Rennen:** nie im laufenden Rennen die Strecke neu bauen (`speicherFrei` hat Netzkopien geleert, `ABEND` verliert seine Baunummer). Nur `applyGfx()` und `applyLook()`; `GFXALT` baut vor dem nächsten Rennen neu.
+- **Keile auf runden Teilen im Shader:** Radius je Eckpunkt als `varying` übergeben, nicht im Bildpunkt aus der Sehne rechnen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
