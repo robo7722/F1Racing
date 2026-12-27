@@ -9,7 +9,7 @@ const MIME = { html: 'text/html', js: 'text/javascript', json: 'application/json
 const PATCH = [
   ['const SHOW = {', 'window.__stkEval = q => eval(q); const SHOW = {'],
   // feste Kamera: Funktion erlaubt, zusätzlich Brennweite (fov) und Neigung (roll)
-  ['if (window.__camFix) { const f = window.__camFix; camera.position.set(...f.p); camera.lookAt(...f.t); camera.updateMatrixWorld(); }',
+  [/if \(window\.__camFix\) \{ const f = window\.__camFix;.*?camera\.updateMatrixWorld\(\); \}(?=\s*\/\/)/,
     'if (window.__camFix) { const f = typeof window.__camFix === "function" ? window.__camFix(dt, now) : window.__camFix; if (f) { camera.position.set(...f.p); camera.up.set(0, 1, 0); camera.lookAt(...f.t); if (f.roll) camera.rotateZ(f.roll); if (f.fov) { camera.fov = f.fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(); } }'],
   // Haken unmittelbar vor dem Zeichnen (Effekte überschreiben)
   ['const tR0 = performance.now(); PERF.rT = 0;', 'if (window.__trPre) window.__trPre(dt, now); const tR0 = performance.now(); PERF.rT = 0;'],
@@ -45,7 +45,7 @@ async function starte({ size = [1920, 804], dpr = 1, menue = false, fahrer = 'VE
     let f = decodeURIComponent(new URL(r.request().url()).pathname); if (f === '/') f = '/index.html'; const full = path.join(ROOT, f);
     if (!full.startsWith(ROOT) || !fs.existsSync(full) || f === '/sw.js') return r.fulfill({ status: 404, body: '' });
     let body = fs.readFileSync(full);
-    if (f === '/index.html') { let s = body.toString('utf8'); for (const [von, nach] of PATCH) { if (!s.includes(von)) log('WARNUNG: Einhängepunkt fehlt:', von.slice(0, 60)); s = s.replace(von, nach); } body = s; }
+    if (f === '/index.html') { let s = body.toString('utf8'); for (const [von, nach] of PATCH) { if (von instanceof RegExp ? !von.test(s) : !s.includes(von)) log('WARNUNG: Einhängepunkt fehlt:', String(von).slice(0, 60)); s = s.replace(von, () => nach); } body = s; }
     await r.fulfill({ body, contentType: MIME[f.split('.').pop()] || 'application/octet-stream' });
   });
   await p.goto('http://f1.test/index.html' + (menue ? '?mitpre' : '?qc=none&nopre'), { waitUntil: 'load', timeout: 900000 });

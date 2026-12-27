@@ -18,7 +18,7 @@
 - `gummiGlanzWeg()`: Kurve = Richtungsänderung ab rund 20 Grad. Spielberg 2126 m, Spa 2324 m, Monza 1850 m, Monaco 958 m, Madrid 360 m.
 - Farbe und Körnung (`GUMMI.w`, Verschleiß über die Renndistanz) unverändert; Flanke bleibt glänzend.
 
-## Dreiecke und Kanten auf den eigenen Vorderreifen (3.20, 27.12.2026)
+## Dreiecke und Kanten auf den eigenen Vorderreifen (3.21, 27.12.2026)
 
 **Wunsch:** „Die Reifen haben noch dreiecke und Kanten, korrigiere das“, „Ich meine meine eigenen Vorderreifen aus der Cockpit Ansicht“, „Ich weiß nicht ob Geometrie oder Texturen das Problem sind“.
 
