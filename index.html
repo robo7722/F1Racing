@@ -2506,7 +2506,7 @@ function wzABau(opt = {}) {
   const platz = (R, b = 7, c = '#8f8b84') => deckel(offsetPoly(R, b), .05, 'n:pflaster', c, 3);
   // Schriftzug (Leuchtbuchstaben) – eigenes kleines Netz, einzige Stelle mit erzeugter Schrift: echte Leuchtreklame
   // schon gepflanzte Bäume/Büsche, die in einem Baukörper stehen, ausblenden (spätere hält die Sperrliste fern)
-  let RA = null; const nahR = (R, x, z, m) => { for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z) < m) return true; } return false; }; const raeume = Rs => { RA = Rs; }, raeumeJetzt = Rs => { const G = new Map(), k = (a, b) => a * 4096 + b; for (const R of Rs) { let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (const [x, z] of R) { a0 = Math.min(a0, x); a1 = Math.max(a1, x); b0 = Math.min(b0, z); b1 = Math.max(b1, z); } for (let a = Math.floor((a0 - 5) / 40); a <= Math.floor((a1 + 5) / 40); a++) for (let b = Math.floor((b0 - 5) / 40); b <= Math.floor((b1 + 5) / 40); b++) { const q = k(a, b); if (!G.has(q)) G.set(q, []); G.get(q).push(R); } } const m4 = new THREE.Matrix4(), O = new THREE.Matrix4().makeScale(0, 0, 0); let n = 0; for (const o of trackGroup.children) { if (!o.isInstancedMesh || o.userData.bleibt || o.geometry.type === 'BoxGeometry' || o.geometry.type === 'CylinderGeometry' && !o.geometry.userData.tree && !o.geometry.userData.raeum) continue;   /* Stämme mit entfernen, sonst bleiben Pfähle ohne Krone stehen */ let neu = false; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); const x = m4.elements[12] + o.position.x, z = m4.elements[14] + o.position.z, L3 = G.get(k(Math.floor(x / 40), Math.floor(z / 40))); if (L3 && L3.some(R => inR(R, x, z) || nahR(R, x, z, 4.4))) { o.setMatrixAt(i, O); neu = true; n++; } } if (neu) o.instanceMatrix.needsUpdate = true; } window.__wzWeg = (window.__wzWeg || 0) + n; };
+  let RA = null; const nahR = (R, x, z, m) => { for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z) < m) return true; } return false; }; const raeume = Rs => { RA = Rs; }, raeumeJetzt = Rs => { const G = new Map(), k = (a, b) => a * 4096 + b; for (const R of Rs) { let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (const [x, z] of R) { a0 = Math.min(a0, x); a1 = Math.max(a1, x); b0 = Math.min(b0, z); b1 = Math.max(b1, z); } for (let a = Math.floor((a0 - 5) / 40); a <= Math.floor((a1 + 5) / 40); a++) for (let b = Math.floor((b0 - 5) / 40); b <= Math.floor((b1 + 5) / 40); b++) { const q = k(a, b); if (!G.has(q)) G.set(q, []); G.get(q).push(R); } } const m4 = new THREE.Matrix4(), O = new THREE.Matrix4().makeScale(0, 0, 0); let n = 0; for (const o of trackGroup.children) { if (!o.isInstancedMesh || o.userData.bleibt || o.geometry.type === 'BoxGeometry' || o.geometry.type === 'CylinderGeometry' && !o.geometry.userData.tree && !o.geometry.userData.raeum) continue;   /* Stämme mit entfernen, sonst bleiben Pfähle ohne Krone stehen */ let neu = false; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); const x = m4.elements[12] + o.position.x, z = m4.elements[14] + o.position.z, L3 = G.get(k(Math.floor(x / 40), Math.floor(z / 40))); if (L3 && L3.some(R => inR(R, x, z) || nahR(R, x, z, 4.4))) { o.setMatrixAt(i, O); neu = true; n++; } } if (neu) o.instanceMatrix.needsUpdate = true; } window.__wzAWeg = (window.__wzAWeg || 0) + n; };   /* Zahl; __wzWeg ist die Liste der ausgelassenen Häuser (gleicher Name brach nach einem Streckenwechsel den Aufbau ab) */
   // ferne Bebauung aus der Karte: je Haus eine Fotofassade und ein Dach. L = [[Geschosse, Spielart, Umriss dm]], o = { boden(x,z), frei(R), stil(f,v,A) -> [Lage, Achsbreite, Geschosshöhe gesamt, Farbe, Licht, Dachfarbe, Ziegeldach?], g }
   const ferne = (L9, o) => { grob.v = 1; let n = 0; for (const [f, sp, rr] of L9) { const R0 = []; for (let i = 0; i < rr.length; i += 2) R0.push([rr[i] / 10, rr[i + 1] / 10]); const R = ring(R0); if (!o.frei(R)) continue; let mx = 0, mz = 0; for (const [x, z] of R) { mx += x / R.length; mz += z / R.length; } const ys = R.map(([x, z]) => o.boden(x, z)), lo = Math.min(...ys), hi = Math.max(...ys); if (hi - lo > 30) continue; const P9 = R.map(([x, z]) => [x - mx, z - mz]), A = Math.abs(flaeche(P9)); if (A < 25) continue; n++; ort(mx, mz); const y0 = hi - lo > .4 ? lo - 2 : lo - .3, y1 = Math.max(lo + f * o.g, hi + Math.min(2, f) * o.g), [lay, tw, th, c, lit, dc, zi] = o.stil(f, sp, A); foto(P9, y0, y1, lay, c, tw, th, lit, sp + 1); if (zi) walm(P9, y1, Math.min(2.6, Math.sqrt(A) * .16), Math.min(5, Math.sqrt(A) * .28), 'dachziegel', dc, .45); else { if (o.krone) o.krone(f, sp, P9, y1, y0); mantel(P9, y1, P9, y1 + .8, 'putz', c, 4); deckel(P9, y1 + .15, 'kies', dc, 4); if (A > 260 && f > 2) kasten(0, y1, 0, 4.4, 2.7, 3.4, 'putz', dc, 4, sp); } } grob.v = 0; return n; };
   const fertig = () => { marke(''); const n = LIST.length, s = hiQ ? 512 : 256, D = new Uint8Array(s * s * 4 * n).fill(255), cv = document.createElement('canvas'); cv.width = cv.height = s; const g = cv.getContext('2d', { willReadFrequently: true }), G = [], FF = []; g.imageSmoothingQuality = 'high';
@@ -2536,7 +2536,7 @@ function wzABau(opt = {}) {
     m.customProgramCacheKey = () => 'wzA2' + n; const out = [];
     for (const q of CH.values()) { if (!q.p.length) continue; const b = new THREE.BufferGeometry(); for (const [a, d, z] of [['position', q.p, 3], ['normal', q.n, 3], ['aU', q.u, 2], ['aK', q.k, 4], ['color', q.c, 3]]) b.setAttribute(a, new THREE.Float32BufferAttribute(d, z)); b.computeBoundingSphere(); const w = new THREE.Mesh(b, m); w.receiveShadow = true; w.castShadow = !nacht && !!opt.schatten; w.userData.fixed = true; w.userData.clipSkip = true; w.userData.wzA = 1; trackGroup.add(w); out.push(w); }
     CH.clear(); C = null;   /* Rohlisten freigeben: Der Baustein bleibt nach dem Bau erreichbar, in Monaco hielten sie rund 200 MB fest */
-    if (RA && out[0]) { window.__wzWeg = 0; out[0].userData.afterElev = out[0].userData.afterBld = () => raeumeJetzt(RA); }   /* erst wenn alle Bäume und Büsche stehen */
+    if (RA && out[0]) { window.__wzAWeg = 0; out[0].userData.afterElev = out[0].userData.afterBld = () => raeumeJetzt(RA); }   /* erst wenn alle Bäume und Büsche stehen */
     window.__wzA = { lagen: n, dreiecke: out.reduce((s2, w) => s2 + w.geometry.attributes.position.count / 3, 0), netze: out.length, teile: Object.fromEntries(Object.entries(TEIL).map(([a, b]) => [a, Math.round(b)])) }; return out; };
   return { weich: g => { weich = g; }, ort, grob, neigung, flut, Q, Qn, T3, wr, feld, bild, wkasten, kasten, ring, deckel, mantel, einfach, innen, gesims, band, saeule, saeuleK, scheibe, stab, dreh, kuppelP, geo, sicht, gelaender, balustrade, wand, haus, foto, wandfoto, schwerter, platten, flach, walm, zelt, inR, rnd, marke, platz, ferne, raeume, fertig, L, hiQ, nacht, flaeche };
 }
@@ -3601,7 +3601,7 @@ function buildComposer() {
     syncAoCam(); const ao = new GTAOPass(scene, aoCam, innerWidth, innerHeight), aoS = ultra ? 0.75 : 0.5, aoSet = ao.setSize.bind(ao); ao.setSize = (w, h) => aoSet(Math.max(1, Math.round(w * aoS)), Math.max(1, Math.round(h * aoS)));
     ao.updateGtaoMaterial({ radius: 1.6, distanceExponent: 1.6, thickness: 2.5, scale: 1.1, samples: ultra ? 16 : 8 }); ao.updatePdMaterial({ radius: ultra ? 6 : 5, rings: 2, samples: ultra ? 12 : 8 });
     ao.blendIntensity = ultra ? 0.9 : 0.75; composer.addPass(ao);
-    { const ov = ao.overrideVisibility.bind(ao); ao.overrideVisibility = function () { ov(); this.scene.traverse(o => { if (o.isMesh && o.visible && o.material && !Array.isArray(o.material) && o.material.transparent && o.material.depthWrite === false) o.visible = false; }); }; }   /* v3.02: Lichtkegel, Lichtflecken auf der Fahrbahn und andere rein aufhellende Flächen zählen im Vorlauf der Umgebungsverdeckung nicht als Körper – sonst wurden die Flutlicht-Kegel nachts zu schwarzen Flächen und die Fahrbahn darunter dunkel (three.js blendet dort nur Punkte und Linien aus; die Sichtbarkeit stellt restoreVisibility wieder her) */
+    { const ov = ao.overrideVisibility.bind(ao); ao.overrideVisibility = function () { ov(); this.scene.traverse(o => { if (o.isMesh && o.visible && o.material && !Array.isArray(o.material) && (o.userData.treeSpr || (o.material.transparent && o.material.depthWrite === false))) o.visible = false; }); }; }   /* Baum-Fototafeln (treeSpr) ebenfalls nicht: der Vorlauf kennt weder ihre Ausstanzung noch ihr Drehen zur Kamera, sie standen dort als volle Rechtecke und lagen als durchsichtige Balken im Himmel (Miami, 27.12.) */ /* v3.02: Lichtkegel, Lichtflecken auf der Fahrbahn und andere rein aufhellende Flächen zählen im Vorlauf der Umgebungsverdeckung nicht als Körper – sonst wurden die Flutlicht-Kegel nachts zu schwarzen Flächen und die Fahrbahn darunter dunkel (three.js blendet dort nur Punkte und Linien aus; die Sichtbarkeit stellt restoreVisibility wieder her) */
   }
   bloomPass = new SoftBloomPass(ultra ? 5 : 4); bloomPass.scale = 0.25;   // Viertelauflösung reicht (das Leuchten ist ohnehin weich)   // weicher Bloom statt UnrealBloom (pixelig, flackernd)
   composer.addPass(bloomPass);
@@ -4309,23 +4309,86 @@ class Particles {
     EVT.fx++;
   }
 }
-const fwP = new Particles(14000, true, true), FW = { t: 0 };
+/* Feuerwerk (3.23): eigene Teilchen mit Luftwiderstand, damit jede Kugel eine feste Reichweite hat. Gezündet wird so hoch über allem, was dort steht
+   (fwHoehen), dass kein Funke Tribünen, Bauten, Bäume oder Boden erreicht. FW_NEU: Sprites aus textures/feuerwerk.png (vom Nutzer am 27.12. abgenommen), false = alte runde Punkte zum Vergleich. */
+let FW_NEU = true;
+const FW_V = 'attribute float aSize; attribute float aTyp; attribute vec4 aCol; attribute vec3 aVel; varying vec4 vC; varying float vT; varying vec2 vD; uniform float uScale; uniform float uAsp; void main(){ vC = aCol; vT = aTyp; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; vec4 q = projectionMatrix * modelViewMatrix * vec4(position - aVel * 0.1, 1.0); vec2 d = gl_Position.xy / gl_Position.w - q.xy / q.w; d.x *= uAsp; vD = length(d) > 1e-5 ? normalize(d) : vec2(1.0, 0.0); gl_PointSize = aSize * uScale / max(-mv.z, 0.1); vec4 h = projectionMatrix * vec4(0.0, 0.0, -1200.0, 1.0); gl_Position.z = max(gl_Position.z / gl_Position.w, h.z / h.w) * gl_Position.w; }';   /* 3.24: Tiefe wie 1200 m entfernt, jedes nähere Bauwerk verdeckt das Feuerwerk; Lage und Größe im Bild bleiben */
+const FW_F = 'varying vec4 vC; varying float vT; varying vec2 vD; uniform sampler2D uMap; void main(){ vec2 p = gl_PointCoord - 0.5; if (vT < -0.5) { float a = smoothstep(0.5, 0.12, length(p)); if (a * vC.a < 0.005) discard; gl_FragColor = vec4(vC.rgb, vC.a * a); return; } p.y = -p.y; if (vT < 0.5) p = vec2(vD.x * p.x + vD.y * p.y, vD.x * p.y - vD.y * p.x); vec2 u = clamp(p + 0.5, 0.0, 1.0); vec4 t = texture2D(uMap, vec2((floor(vT + 0.5) + u.x) * 0.25, u.y)); vec3 c = vC.rgb * t.r + vec3(2.2) * t.g; if (max(t.r, t.g) * vC.a < 0.004) discard; gl_FragColor = vec4(c, vC.a); }';
+class Feuerwerk extends Particles {
+  constructor(n) {
+    super(n, true, true);
+    this.k = new Float32Array(n); this.t = new Float32Array(n); this.aT = new Float32Array(n); this.aV = new Float32Array(n * 3);
+    const G = this.pts.geometry; G.setAttribute('aTyp', new THREE.BufferAttribute(this.aT, 1)); G.setAttribute('aVel', new THREE.BufferAttribute(this.aV, 3));
+    this.mat.vertexShader = FW_V; this.mat.fragmentShader = FW_F; this.mat.uniforms.uAsp = { value: 1 }; this.mat.uniforms.uMap = { value: null };
+  }
+  emit(x, y, z, vx, vy, vz, life, s0, s1, r, g, b, a, grav, drag = 1.7, typ = -1) {
+    const i = this.i; this.i = (i + 1) % this.n; this.live = true; const k3 = i * 3;
+    this.p.set([x, y, z], k3); this.v.set([vx, vy, vz], k3); this.life[i] = this.max[i] = life; this.s[i * 2] = s0; this.s[i * 2 + 1] = s1; this.c.set([r, g, b, a], i * 4); this.g[i] = grav; this.k[i] = drag; this.t[i] = typ;
+  }
+  update(dt) {
+    if (!this.live) { if (this.pts.visible) this.pts.visible = false; return; }
+    let m = 0;
+    for (let i = 0; i < this.n; i++) {
+      if (this.life[i] <= 0) continue;
+      this.life[i] -= dt; if (this.life[i] <= 0) continue;
+      const t = 1 - this.life[i] / this.max[i], k = i * 3, m3 = m * 3, m4 = m * 4, d = Math.exp(-this.k[i] * dt), typ = this.t[i];
+      this.v[k] *= d; this.v[k + 2] *= d; this.v[k + 1] = this.v[k + 1] * d + this.g[i] * dt;
+      for (let j = 0; j < 3; j++) { this.p[k + j] += this.v[k + j] * dt; this.q[m3 + j] = this.p[k + j]; this.aV[m3 + j] = this.v[k + j]; }
+      this.size[m] = lerp(this.s[i * 2], this.s[i * 2 + 1], t); this.aT[m] = typ;
+      const flimmer = typ > 0.5 && typ !== 2 ? (Math.random() < 0.45 ? 0.15 : 1) : 1;   // Glitzern und Knistern
+      for (let j = 0; j < 3; j++) this.col[m4 + j] = this.c[i * 4 + j];
+      this.col[m4 + 3] = this.c[i * 4 + 3] * (typ < -0.5 ? 1 - t : 1 - t * t) * Math.min(1, t * 8 + 0.3) * flimmer;
+      m++;
+    }
+    this.pts.visible = m > 0; if (!m) { this.live = false; return; }
+    const G = this.pts.geometry; G.setDrawRange(0, m); for (const x of Object.values(G.attributes)) nahHoch(x, m);
+    EVT.fx++;
+  }
+}
+const fwP = new Feuerwerk(14000), FW = { t: 0, hoch: new Map() };
 const sparks = new Particles(3600, true, false), dust = new Particles(260, false, true);
 let PFLOOR = 0;
+const fwBild = () => { const u = fwP.mat.uniforms.uMap; if (u.value) return; u.value = new THREE.TextureLoader().load('textures/feuerwerk.png'); u.value.generateMipmaps = false; u.value.minFilter = THREE.LinearFilter; };
+// Höchste Oberkante je 20-m-Feld (Tribünen, Bauten, Bäume). Läuft beim Vorwärmen, bevor speicherFrei() die Netze im Arbeitsspeicher leert.
+function fwHoehen() {
+  const H = FW.hoch; H.clear(); if (!TH || !TH.fireworks) return;
+  const v = new THREE.Vector3(), M = new THREE.Matrix4(), rein = () => { const k = Math.floor(v.x / 20) * 4096 + Math.floor(v.z / 20); if (v.y < 260 && !(H.get(k) >= v.y)) H.set(k, v.y); };
+  trackGroup.updateMatrixWorld(true);
+  trackGroup.traverse(o => { if (!o.isMesh) return; const g = o.geometry, a = g && g.attributes.position; if (!a || !a.array.length) return;
+    if (!g.boundingSphere) g.computeBoundingSphere(); if (!(g.boundingSphere.radius < 1500)) return;   // Himmel und Fernkulisse zählen nicht
+    if (o.isInstancedMesh) { if (!g.boundingBox) g.computeBoundingBox(); const top = g.boundingBox.max.y;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); M.premultiply(o.matrixWorld); v.set(0, top, 0).applyMatrix4(M); rein(); } }
+    else for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); rein(); } });
+}
+function fwDach(x, z, r) { let h = -1e9; for (let i = Math.floor((x - r) / 20); i <= Math.floor((x + r) / 20); i++) for (let j = Math.floor((z - r) / 20); j <= Math.floor((z + r) / 20); j++) h = Math.max(h, FW.hoch.get(i * 4096 + j) ?? -1e9); return h; }
 function fireworksTick(dt) {
   if (!TH || !TH.fireworks || !running || raceState !== 'race') return;
   const sp = modL(pl.d), on = (pl.lapsDone === S.laps - 1 && sp > L - 700) || (pl.finished && raceTime - pl.finishTime < 14);
   if (!on) return; FW.t -= dt; if (FW.t > 0) return; FW.t = 0.18 + Math.random() * 0.3;
-  const pal = [[1, .25, .2], [1, .8, .25], [.3, .6, 1], [.9, .35, 1], [.35, 1, .5], [1, 1, 1], [1, .55, .15]];
-  const s0 = -200 + Math.random() * 380, side = Math.random() < .5 ? -1 : 1, p = trackAt(s0 + clamp(pl.v, 0, 95) * 2.2, side * (wallAt(trackAt(s0, 0).i, side) + 18 + Math.random() * 30)), e = FLAT ? 0 : ELEV[p.i];
-  const y = 38 + Math.random() * 42, c = pal[Math.floor(Math.random() * pal.length)], c2 = Math.random() < .35 ? pal[Math.floor(Math.random() * pal.length)] : c, n = 260 + Math.floor(Math.random() * 120), spd = 20 + Math.random() * 14;
-  PFLOOR = e - 50;
-  for (let k = 0; k < n; k++) { const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = Math.sqrt(1 - u * u), v = spd * (0.85 + Math.random() * 0.15), cc = k % 2 ? c : c2;
-    fwP.emit(p.x, y + 50, p.z, Math.cos(a) * r * v, u * v, Math.sin(a) * r * v, 1.8 + Math.random() * 1.0, 6.5, 1.4, cc[0] * 6.5, cc[1] * 6.5, cc[2] * 6.5, 1, -4.5); }
-  fwP.emit(p.x, y + 50, p.z, 0, 0, 0, 0.3, 18, 4, 3, 2.7, 2.2, 1, 0);   // Blitz in der Mitte
+  fwZuenden();
+}
+function fwZuenden() {
+  const R = Math.random, pal = [[1, .25, .2], [1, .8, .25], [.3, .6, 1], [.9, .35, 1], [.35, 1, .5], [1, 1, 1], [1, .55, .15]];
+  const weide = FW_NEU && R() < .25, knister = FW_NEU && !weide && R() < .25;
+  const drag = weide ? 1.3 : 1.7, grav = weide ? -6 : -4.5, spd = weide ? 30 + R() * 6 : 40 + R() * 14, dauer = weide ? 2.6 + R() : 1.8 + R();
+  const reich = spd / drag, unten = reich - grav / drag * dauer + 6;   // weitester Weg nach unten, dazu die halbe Sprite-Größe
+  let p = null, dach = 0;
+  for (let k = 0; k < 6; k++) { const s0 = -200 + R() * 380, side = R() < .5 ? -1 : 1, q = trackAt(s0 + clamp(pl.v, 0, 95) * 2.2, side * (wallAt(trackAt(s0, 0).i, side) + 18 + R() * 30)), h = fwDach(q.x, q.z, reich + 6);
+    if (!p || h < dach) { p = q; dach = h; } if (dach < (FLAT ? 0 : ELEV[p.i]) + 22) break; }
+  const e = FLAT ? 0 : ELEV[p.i], y = Math.max(e + 42 + R() * 38, dach + unten, e + unten);
+  const c = pal[Math.floor(R() * pal.length)], c2 = R() < .35 ? pal[Math.floor(R() * pal.length)] : c, gold = [1, .62, .22];
+  const n = FW_NEU ? 130 + Math.floor(R() * 70) : 260 + Math.floor(R() * 120), hell = FW_NEU ? 3.6 : 6.5;
+  for (let k = 0; k < n; k++) { const u = R() * 2 - 1, a = R() * Math.PI * 2, r = Math.sqrt(1 - u * u), v = spd * (0.85 + R() * 0.15), cc = weide ? gold : k % 2 ? c : c2;
+    const vx = Math.cos(a) * r * v, vy = u * v, vz = Math.sin(a) * r * v, life = dauer * (.8 + R() * .2);
+    if (!FW_NEU) fwP.emit(p.x, y, p.z, vx, vy, vz, life, 6.5, 1.4, cc[0] * hell, cc[1] * hell, cc[2] * hell, 1, grav, drag);
+    else { fwP.emit(p.x, y, p.z, vx, vy, vz, life, weide ? 13 : 12, weide ? 7 : 4, cc[0] * hell, cc[1] * hell, cc[2] * hell, 1, grav, drag, 0);
+      if (k % (knister ? 2 : 5) === 0) { const w = .55 + R() * .4; fwP.emit(p.x, y, p.z, vx * w, vy * w, vz * w, life * 1.15, knister ? 5 : 4.5, knister ? 4 : 2.4, cc[0] * hell, cc[1] * hell, cc[2] * hell, 1, grav, drag, knister ? 3 : 1); } } }
+  if (FW_NEU) fwP.emit(p.x, y, p.z, 0, 0, 0, 0.35, 16, 34, c[0] * 2.5, c[1] * 2.5, c[2] * 2.5, 1, 0, 0, 2);   // Blitz in der Mitte
+  else fwP.emit(p.x, y, p.z, 0, 0, 0, 0.3, 18, 4, 3, 2.7, 2.2, 1, 0, 0);
   if (ac && S.sound) { const t = ac.currentTime + Math.hypot(p.x - camera.position.x, p.z - camera.position.z) / 343, src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();   // Knall mit Schallverzögerung
     if (!FW.buf) { FW.buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = FW.buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
     src.buffer = FW.buf; fl.type = 'lowpass'; fl.frequency.value = 900; g.gain.value = 0.35 * (S.volCar ?? 1); src.connect(fl); fl.connect(g); g.connect(sfxBus()); src.start(t); }
+  return { x: p.x, y, z: p.z, dach, boden: e, unten: y - unten };
 }
 // Fehlzündungs-Knall (Roadster): kurzer, tiefer Plopp aus dem Auspuff
 function popSound(strong) {
@@ -5209,23 +5272,60 @@ function paintGeo(g, fn) {
 // RT = Reifenradius; die Textur deckt den Radius 0 … 0,927·RT ab.
 const RF_R = [0.742, 0.782, 0.822, 0.862, 0.902], RF_COVER = 0.70;   // RF_COVER: Radius der Radabdeckung (F1) als Anteil des Reifenradius
 const RF_IMG = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = './textures/reifen_flanke.png'; });
-function ringParts(hw, segs, RT) {
+// Reifengummi als glatter Drehkörper nach dem Querschnitt der nahen Modellstufe (3.21): die Modellreifen hatten nah Kanten bis 11 Grad, fern nur 2 bis 4 Ecken
+const REIFEN_PROF = new Map();
+function reifenProfil(g0) {
+  if (REIFEN_PROF.has(g0)) return REIFEN_PROF.get(g0);
+  const p = g0.attributes.position.array, cl = g0.userData.cls, ix = g0.index ? g0.index.array : null, nt = (ix ? ix.length : p.length / 3) / 3, P = [];
+  let RT = 0; for (let i = 0; i < p.length; i += 3) RT = Math.max(RT, Math.hypot(p[i + 1], p[i + 2]));
+  const rI = 0.66 * RT;
+  for (let t = 0; t < nt; t++) { const v = [0, 1, 2].map(k => ix ? ix[t * 3 + k] : t * 3 + k); if (v.some(i => cl[i] !== 5)) continue;
+    for (let a = 0; a <= 6; a++) for (let b = 0; a + b <= 6; b++) { const w = [a / 6, b / 6, 1 - (a + b) / 6], q = [0, 1, 2].map(j => w[0] * p[v[0] * 3 + j] + w[1] * p[v[1] * 3 + j] + w[2] * p[v[2] * 3 + j]), r = Math.hypot(q[1], q[2]); if (r >= rI) P.push([q[0], r]); } }
+  P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const kr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), halb = L => { const H = []; for (const q of L) { while (H.length > 1 && kr(H[H.length - 2], H[H.length - 1], q) <= 0) H.pop(); H.push(q); } H.pop(); return H; };
+  const H = halb(P).concat(halb(P.slice().reverse()));   // Hülle gegen den Uhrzeigersinn
+  let li = 0; for (let i = 1; i < H.length; i++) if (H[(i + 1) % H.length][0] - H[i][0] > H[(li + 1) % H.length][0] - H[li][0]) li = i;   // unterste Kante der Hülle (innen offen): ihre Enden sind Anfang und Ende des Querschnitts
+  const re = (li + 1) % H.length;
+  const W = []; for (let i = re; ; i = (i + 1) % H.length) { W.push(H[i]); if (i === li) break; } W.reverse();   // von der linken Flanke über die Lauffläche zur rechten
+  if (W[0][1] > rI + 0.002) W.unshift([W[0][0], rI]); if (W[W.length - 1][1] > rI + 0.002) W.push([W[W.length - 1][0], rI]);   // beide Flanken bis hinter die Radscheibe ziehen, sonst bleibt dort ein heller Spalt
+  const o = { W, RT, rI }; REIFEN_PROF.set(g0, o); return o;
+}
+// Querlage der Flanke (Seite sd) beim Radius r
+function reifenFlanke(Pr, sd, r) { let m = -9; const W = Pr.W; for (let i = 0; i + 1 < W.length; i++) { const a = W[i], b = W[i + 1]; if ((a[1] - r) * (b[1] - r) <= 0 && a[1] !== b[1]) m = Math.max(m, sd * (a[0] + (b[0] - a[0]) * (r - a[1]) / (b[1] - a[1]))); } return m > -9 ? sd * m : sd * Math.max(...W.map(q => sd * q[0])); }
+function reifenGlatt(g, g0, segs) {
+  const Pr = reifenProfil(g0), { W, rI } = Pr, K = segs >= 24 ? 20 : segs >= 12 ? 9 : 7, n = segs * 4;
+  const len = [0]; for (let i = 1; i < W.length; i++) len.push(len[i - 1] + Math.hypot(W[i][0] - W[i - 1][0], W[i][1] - W[i - 1][1]));
+  const bei = l => { let i = 1; while (i < W.length - 1 && len[i] < l) i++; const f = (l - len[i - 1]) / (len[i] - len[i - 1] || 1); return [W[i - 1][0] + (W[i][0] - W[i - 1][0]) * f, W[i - 1][1] + (W[i][1] - W[i - 1][1]) * f]; };
+  const L = len[len.length - 1], stellen = []; for (let k = 0; k < K; k++) stellen.push(L * k / (K - 1));
+  // Punkte genau auf den Radien der Flankenmarkierung, damit diese nirgends im Gummi versinkt
+  for (const f of RF_R) for (let i = 0; i + 1 < W.length; i++) { const r = f * Pr.RT, a = W[i][1], b = W[i + 1][1]; if ((a - r) * (b - r) < 0) stellen.push(len[i] + (len[i + 1] - len[i]) * (r - a) / (b - a)); }
+  stellen.sort((a, b) => a - b); const Q = stellen.filter((l, i) => !i || l - stellen[i - 1] > 0.002).map(bei), m = Q.length;
+  const N = Q.map((q, i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(m - 1, i + 1)], dx = b[0] - a[0], dr = b[1] - a[1], l = Math.hypot(dx, dr) || 1; return [-dr / l, dx / l]; });
+  const p = g.attributes.position.array, cl = g.userData.cls, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : p.length / 3) / 3, n0 = cl.length, I = [];
+  for (let t = 0; t < nt; t++) { const v = [0, 1, 2].map(k => ix ? ix[t * 3 + k] : t * 3 + k); if (v.every(i => cl[i] === 5) && v.some(i => Math.hypot(p[i * 3 + 1], p[i * 3 + 2]) > rI + 0.015)) continue; I.push(...v); }   // alter Gummi raus, Felge und Nabe bleiben
+  const nv = m * (n + 1), o = new THREE.BufferGeometry(), muster = cl.indexOf(5);
+  for (const key of ['position', 'normal', 'uv', 'uvB']) { const A = g.attributes[key]; if (!A) continue; const s = A.itemSize, v = new Float32Array((n0 + nv) * s); for (let i = 0; i < n0; i++) for (let j = 0; j < s; j++) v[i * s + j] = A.getComponent(i, j);
+    for (let k = 0, at = n0; k <= n; k++) { const t = k / n * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t); for (let i = 0; i < m; i++, at++) {
+      if (key === 'position') v.set([Q[i][0], Q[i][1] * c, Q[i][1] * sn], at * 3); else if (key === 'normal') v.set([N[i][0], N[i][1] * c, N[i][1] * sn], at * 3); else for (let j = 0; j < s; j++) v[at * s + j] = A.getComponent(muster, j); } }
+    o.setAttribute(key, new THREE.BufferAttribute(v, s)); }
+  for (let k = 0; k < n; k++) for (let i = 0; i < m - 1; i++) { const a = n0 + k * m + i, b = a + m; I.push(a, b, a + 1, b, b + 1, a + 1); }
+  o.setIndex(I); o.computeBoundingSphere(); o.userData.cls = Uint8Array.from({ length: n0 + nv }, (_, i) => i < n0 ? cl[i] : 5); return o;
+}
+function ringParts(hw, segs, RT, innen) {
   const pos = [], nrm = [], uv = [], idx = [], n = Math.max(24, segs * 4), m = RF_R.length;
-  for (const sd of [-1, 1]) { const base = pos.length / 3;
+  for (const sd of [-1, 1]) { const base = pos.length / 3, glatt = sd === innen;   // innen nur ein glatter Farbring: das Sägezahnmuster zerfiel vom Fahrersitz aus, fast von der Kante gesehen, in Dreiecke
     for (let k = 0; k <= n; k++) { const t = k / n * Math.PI * 2, c = Math.cos(t), sn = Math.sin(t);
-      for (const f of RF_R) { const r = f * RT; pos.push(sd * hw, r * c, r * sn); nrm.push(sd, 0, 0); uv.push(0.5 - sd * sn * f / 0.927 * 0.5, 0.5 + c * f / 0.927 * 0.5); } }
+      RF_R.forEach((f, j) => { const rf = glatt ? 0.822 + (j - 2) * 0.009 : f, r = rf * RT; pos.push(sd * hw, r * c, r * sn); nrm.push(sd, 0, 0); uv.push(...(glatt ? [0.004, 0.004] : [0.5 - sd * sn * f / 0.927 * 0.5, 0.5 + c * f / 0.927 * 0.5])); }); }
     for (let k = 0; k < n; k++) for (let j = 0; j < m - 1; j++) { const q = base + k * m + j; idx.push(q, q + 1, q + m, q + 1, q + m + 1, q + m); }
   }
   return { pos, nrm, uv, idx };
 }
-function wheelGeoM(g, hw, comp, segs, cover) {
+function wheelGeoM(g, hw, comp, segs, cover, g0, seite) {
   const cTy = new THREE.Color(0x242527), cRim = new THREE.Color(0x3b3e45), cc = new THREE.Color(COMPOUNDS_[comp]);
-  const base = paintGeo(g, (k, x, y, z, o) => o.copy(k === 5 ? cTy : cRim)); let RT = 0; { const q = g.attributes.position.array; for (let i = 0; i < q.length; i += 3) RT = Math.max(RT, Math.hypot(q[i + 1], q[i + 2])); } const R = ringParts(hw, segs, RT);
-  // Markierung auf die Reifenflanke legen: je Seite und Radius die tatsächliche Flankenposition aus dem Modell lesen (vorher fest bei ±hw – die Flanke wölbt sich nach innen, die Linie schwebte daneben)
-  { const gp = g.attributes.position.array, side = (sd, r) => { let m = -1; for (let i = 0; i < gp.length; i += 3) { const rr = Math.hypot(gp[i + 1], gp[i + 2]); if (Math.abs(rr - r) < 0.008 && sd * gp[i] > m) m = sd * gp[i]; } return m; }, cache = new Map();
-    for (let i = 0; i < R.pos.length; i += 3) { const sd = Math.sign(R.pos[i]), r = Math.round(Math.hypot(R.pos[i + 1], R.pos[i + 2]) * 1000) / 1000, key = sd + ':' + r; if (!cache.has(key)) cache.set(key, side(sd, r)); }
-    for (const sd of [-1, 1]) { const rs = RF_R.map(f => Math.round(f * RT * 1000) / 1000), xs = rs.map(r => cache.get(sd + ':' + r)), ok = xs.filter(x => x > 0), fb = ok.length ? Math.max(...ok) : hw; rs.forEach((r, j) => cache.set(sd + ':' + r, (xs[j] > 0 ? xs[j] : fb) + 0.002)); }   // fehlende Radien (grobe Fernmodelle) auffüllen
-    for (let i = 0; i < R.pos.length; i += 3) { const sd = Math.sign(R.pos[i]), r = Math.round(Math.hypot(R.pos[i + 1], R.pos[i + 2]) * 1000) / 1000; R.pos[i] = sd * cache.get(sd + ':' + r); } }
+  let RT = 0; { const q = g.attributes.position.array; for (let i = 0; i < q.length; i += 3) RT = Math.max(RT, Math.hypot(q[i + 1], q[i + 2])); } const R = ringParts(hw, segs, RT, -seite), gl = reifenGlatt(g, g0, segs), Pr = reifenProfil(g0);
+  const base = paintGeo(gl, (k, x, y, z, o) => o.copy(k === 5 ? cTy : cRim));
+  // Markierung auf die Reifenflanke legen: Querlage aus demselben Querschnitt wie der Gummi
+  for (let i = 0; i < R.pos.length; i += 3) { const sd = Math.sign(R.pos[i]), r = Math.hypot(R.pos[i + 1], R.pos[i + 2]); R.pos[i] = reifenFlanke(Pr, sd, r) + sd * 0.002; }
   const nRing = R.pos.length / 3;
   if (cover) {   // Radabdeckung (F1): flache Scheibe auf der Außenseite, trägt das Teamdesign aus der Mitte der Flankentextur (siehe wheelMat)
     const gp = g.attributes.position.array; let x = -1; for (let i = 0; i < gp.length; i += 3) { const rr = Math.hypot(gp[i + 1], gp[i + 2]); if (rr > 0.45 * RT && rr < 0.62 * RT && cover * gp[i] > x) x = cover * gp[i]; }
@@ -5242,14 +5342,14 @@ function wheelGeoM(g, hw, comp, segs, cover) {
   o.setIndex(I); o.computeBoundingSphere(); return o;
 }
 const mkWheelM = (C, cover) => C ? C.lods.map((L, l) => {
-  const sg = [24, 12, 6][l], v = (g, hw, sd) => [0, 1, 2].map(ci => wheelGeoM(g, hw, ci, sg, cover && RF_IMG ? sd : 0)), hf = C.hwf || 0.1695, hr = C.hwr || 0.2155;
-  return { L: v(L.wheelL, hf, -1), R: v(L.wheelR, hf, 1), RL: v(L.rwheelL, hr, -1), RR: v(L.rwheelR, hr, 1) };
+  const sg = [24, 12, 6][l], v = (k, hw, sd) => [0, 1, 2].map(ci => wheelGeoM(L[k], hw, ci, sg, cover && RF_IMG ? sd : 0, C.lods[0][k], sd)), hf = C.hwf || 0.1695, hr = C.hwr || 0.2155;
+  return { L: v('wheelL', hf, -1), R: v('wheelR', hf, 1), RL: v('rwheelL', hr, -1), RR: v('rwheelR', hr, 1) };
 }) : null;
 const WHEELM = mkWheelM(CARM, true), WHEELM2 = mkWheelM(CARM2);
 // Regen: Flankenmarkierung der Regenmischungen (3 = Intermediate, 4 = Regenreifen) erst erzeugen, wenn zum ersten Mal Regen fährt (spart Ladezeit und Speicher im Trockenen)
 function wxWheels(ci) { for (const [C, W, cover] of [[CARM, WHEELM, true], [CARM2, WHEELM2, false]]) { if (!C || !W || W[0].L[ci]) continue;
-  C.lods.forEach((L, l) => { const sg = [24, 12, 6][l], hf = C.hwf || 0.1695, hr = C.hwr || 0.2155, v = (g, hw, sd) => wheelGeoM(g, hw, ci, sg, cover && RF_IMG ? sd : 0);
-    W[l].L[ci] = v(L.wheelL, hf, -1); W[l].R[ci] = v(L.wheelR, hf, 1); W[l].RL[ci] = v(L.rwheelL, hr, -1); W[l].RR[ci] = v(L.rwheelR, hr, 1); }); } }
+  C.lods.forEach((L, l) => { const sg = [24, 12, 6][l], hf = C.hwf || 0.1695, hr = C.hwr || 0.2155, v = (k, hw, sd) => wheelGeoM(L[k], hw, ci, sg, cover && RF_IMG ? sd : 0, C.lods[0][k], sd);
+    W[l].L[ci] = v('wheelL', hf, -1); W[l].R[ci] = v('wheelR', hf, 1); W[l].RL[ci] = v('rwheelL', hr, -1); W[l].RR[ci] = v('rwheelR', hr, 1); }); } }
 const MODELS = { f1: CARM ? { C: CARM, W: WHEELM, helm: [0.79, 0.18], rl: [0.312, -2.329], rlS: [0.092, 0.15, 0.008], swPos: [0, 0.60, 0.665], swS: 0.78, cam: [0, 0.765, 0.30, 3.0],   /* Lenkrad IN der Cockpitwanne (vorher z 0,98 = unter dem Vorderdeck, darüber gemalt), Augenpunkt etwas weiter hinten mit leichtem Blick nach unten wie in echten Onboards */ tv: [0, 1.04, 0.02, 2.4] } : null, f2: CARM2 ? { C: CARM2, W: WHEELM2, helm: [0.80, 0.21], rl: [0.40, -2.468], rlS: [0.085, 0.075, 0.02], swPos: [0, 0.61, 0.64], swS: 0.8, cam: [0, 0.795, 0.28, 3.5],   /* swS: Lenkrad im F2 kleiner – die Kamera sitzt dort viel näher dran */ tv: [0, 1.04, 0.02, 2.4] } : null };
 const COMPOUNDS = COMPOUNDS_;
 const WMAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: .05, side: THREE.DoubleSide });
@@ -8282,7 +8382,7 @@ function mergeGroups(root, cell = 350) {
 let LODS = [], lodT = 0;
 const maxInstScale = im => { const m4 = new THREE.Matrix4(); let s = 0; for (let k = 0; k < im.count; k++) { im.getMatrixAt(k, m4); s = Math.max(s, m4.getMaxScaleOnAxis()); } return s; };
 const _lodV = new THREE.Vector3();
-// weit entfernte Strecken- und Geländestücke vor/hinter dir aus dem Grafikspeicher werfen; sie werden automatisch neu hochgeladen, sobald sie wieder in Sicht kommen (Bäume teilen sich Modelle -> nicht dabei)
+// weit entfernte Strecken- und Geländestücke vor/hinter dir ausblenden (sie bleiben im Grafikspeicher); Bäume teilen sich Modelle -> nicht dabei
 let EVICT = [];
 function buildEvict(root) {
   EVICT = []; const far = camera.far;
@@ -8292,7 +8392,7 @@ function buildEvict(root) {
 }
 function evictTick() {
   for (const e of EVICT) { const d = camera.position.distanceTo(e.c) - e.r;
-    if (!e.ev && d > e.D) { if (TRK.nos) e.m.geometry.dispose(); e.m.visible = false; e.ev = true; EVT.vis++; }   /* Speicher nur auf der 20-km-Nordschleife freigeben – neu Hochladen beim Wiederkommen ruckelte */
+    if (!e.ev && d > e.D) { e.m.visible = false; e.ev = true; EVT.vis++; }   /* NIE dispose(): speicherFrei() hat die Kopie im Arbeitsspeicher geleert, beim Wiederkommen gäbe es nichts hochzuladen (Nordschleife: Fahrbahn und Banden verschwanden) */
     else if (e.ev && d < e.D - 150) { e.ev = false; e.m.visible = true; EVT.vis++; } }
 }
 // Volle Modelle nur dort, wo man sie sieht: Je Kachel zeichnet das Fernmodell alle Exemplare außer denen im Umkreis R der Kamera; diese stehen gesammelt in EINEM Netz mit dem vollen Modell.
@@ -8823,7 +8923,13 @@ function pflanzenFrei(root) {
   const inS = (x, z) => St.some(([sx, sz, c, s, h, d, R]) => { const dx = x - sx, dz = z - sz; if (dx * dx + dz * dz > R) return false; const u = dx * c - dz * s; return u > -.3 && u < d && Math.abs(dx * s + dz * c) < h; });
   const nahe = (x, z, r, y0, y1) => { for (let a = Math.floor((x - r) / F); a <= Math.floor((x + r) / F); a++) for (let b = Math.floor((z - r) / F); b <= Math.floor((z + r) / F); b++) { const Q = Z.get(zk(a, b)); if (Q) for (let i = 0; i < Q.length; i += 3) if ((Q[i] - x) ** 2 + (Q[i + 2] - z) ** 2 < r * r && Q[i + 1] > y0 && Q[i + 1] < y1) return true; } return false; };
   const mass = g => { if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; return [Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2, b.min.y, b.max.y]; }, weg = new Set(), ok = e => Math.round(e[12] * 5) + ',' + Math.round(e[14] * 5);
-  const pruef = (e, [R, y0, y1]) => { const sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]); if (sx > .01 && (nahe(e[12], e[14], R * sx * .85 + .3, e[13] + y0 * sy - .5, e[13] + y1 * sy + .3) || inS(e[12], e[14]))) weg.add(ok(e)); };
+  /* 3.25: Wo eine freie Bande (ZWALL) weit außen die feste Wand ersetzt, liegt der Auslauf dahinter „frei“ für trackFree. Stämme dort, die vor der Bande stehen, fallen weg (Miami m 4765). */
+  const TZ0 = new Map(), bis = (j, q) => { const k = j * 2 + (q > 0); let t = TZ0.get(k); if (t !== undefined) return t; const ox = PX[j], oz = PZ[j], dx = RX[j] * q, dz = RZ[j] * q; t = 0; let m = 1e9;
+    for (const r of ZWALL) for (let i = 0; i + 1 < r.length; i++) { const ax = r[i][0] - ox, az = r[i][1] - oz, ex = r[i + 1][0] - r[i][0], ez = r[i + 1][1] - r[i][1], n = dx * ez - dz * ex; if (Math.abs(n) < 1e-9) continue; const u = (ax * dz - az * dx) / n, v = (ax * ez - az * ex) / n; if (u >= 0 && u <= 1 && v > 0 && v < m) m = v; }
+    if (m < 90) t = m; TZ0.set(k, t); return t; };
+  const imAuslauf = (x, z) => { if (TRK.mc) return false; const [d, j] = nearestDist(x, z); if (d > 90) return false; const q = (x - PX[j]) * RX[j] + (z - PZ[j]) * RZ[j] < 0 ? -1 : 1; if (!(NOWALL[j] & (q < 0 ? 1 : 2)) || d >= bis(j, q) - .3) return false; window.__pflanzenInnen++; return true; };
+  window.__pflanzenInnen = 0;
+  const pruef = (e, [R, y0, y1]) => { const sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]); if (sx > .01 && (nahe(e[12], e[14], R * sx * .85 + .3, e[13] + y0 * sy - .5, e[13] + y1 * sy + .3) || inS(e[12], e[14]) || imAuslauf(e[12], e[14]))) weg.add(ok(e)); };
   const pfl = []; root.traverse(o => { const u = o.isInstancedMesh && o.geometry.userData; if (u && (u.tree || u.busch || u.raeum) && !o.userData.tafelPfosten) pfl.push(o); });
   for (const o of pfl) { const m = mass(o.geometry); for (let k = 0; k < o.count; k++) { o.getMatrixAt(k, M); pruef(W.multiplyMatrices(o.matrixWorld, M).elements, m); } }
   const L = TREESPR ? TREESPR.lists : {}; for (const k of Object.keys(L)) { const [r0, , h0] = mass(TREESPR.parts[k]), foto = !TREESPR.ohneFoto, br = Math.max(r0, foto ? h0 * .29 : 0) * 1.06, m = [br, .5, Math.max(h0, foto ? br * 3.5 : 0)];   /* Fototafel 256 × 448: breiter oder höher als der 3D-Baum */ for (const it of L[k]) pruef(it[0].elements, m); }
@@ -9558,7 +9664,7 @@ function buildTrack(key) { BID++;
     if (!window.__altWeg) { if (o.isInstancedMesh) o.dispose(); for (const [g] of [[o.userData.lodHi], ...(o.userData.lodSteps || [])]) if (g && g.dispose) g.dispose(); }   /* Fernstufen und Instanzlisten der alten Strecke blieben sonst auf der Grafikkarte liegen */
     if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.userData.own) m.map.dispose(); m.dispose(); });
   });
-  trackGroup.clear(); BW.length = 0; SENK.clear(); hotelRoof = null; HOTEL_LAND = null; { const k = Object.keys(TRACKS).find(q => TRACKS[q] === TRK), Q = ACG.relief || {}; FERN = Q.fern && Q.fern[k] || TRK.nos && TRK.nos.fern || null; NAH = Q.nah && Q.nah[k] || null; FLA = flaechenLaden(Q.flaechen && Q.flaechen[k], ACG.boden && ACG.boden[k]); FLW = ['yas', 'bhr', 'jed', 'qat'].includes(k) && ACG.boden && ACG.boden[k] ? flaechenLaden(null, ACG.boden[k], 1) : null; } window.__standGroups = []; window.__raeumRechteck = [];
+  trackGroup.clear(); trackGroup.userData = {};   /* clear() lässt die Zusatzdaten stehen: Nach der Nordschleife wurde ihr Wald in die nächste Strecke gepflanzt, mitten auf die Fahrbahn */ BW.length = 0; SENK.clear(); hotelRoof = null; HOTEL_LAND = null; { const k = Object.keys(TRACKS).find(q => TRACKS[q] === TRK), Q = ACG.relief || {}; FERN = Q.fern && Q.fern[k] || TRK.nos && TRK.nos.fern || null; NAH = Q.nah && Q.nah[k] || null; FLA = flaechenLaden(Q.flaechen && Q.flaechen[k], ACG.boden && ACG.boden[k]); FLW = ['yas', 'bhr', 'jed', 'qat'].includes(k) && ACG.boden && ACG.boden[k] ? flaechenLaden(null, ACG.boden[k], 1) : null; } window.__standGroups = []; window.__raeumRechteck = [];
 
   const curve = new THREE.CatmullRomCurve3(TRK.hd.pts.map(p => new THREE.Vector3(p[0], 0, p[1])), true, 'centripetal');
   { // Linie leicht glätten (Messpunkte haben kleine Dellen) und gleichmäßig neu abtasten
@@ -14674,7 +14780,7 @@ for (const q of [[245, -5, .133, 72, 74], [308, 84, .133, 120, 110], [310, 250, 
 /*Z*/    /*}@mia:bau*/
   }
   /* SKYLINE{ */ if (TRK === TRACKS.mia) {   /* echte Skyline (Regel: Horizont stimmt): Downtown/Brickell 21 km SSO, Sunny Isles, Aventura und Hallandale an der Küste im Osten */
-    farSkyline(trackGroup, miaLL, [[-80.191, 25.765, 265, 44, 44, 0xd9dee4, 'spire', 0], [-80.192, 25.76, 240, 40, 36, 0xc8d4de, 'step', 0], [-80.1888, 25.7728, 233, 46, 30, 0x9eb0c0, 'spire', 0], [-80.191, 25.771, 232, 42, 42, 0x8ea4b8, '', 0], [-80.1926, 25.7718, 224, 36, 30, 0xb0c0cc, '', 0.3], [-80.1876, 25.7859, 215, 30, 30, 0xeeeeea, 'step', 0], [-80.187, 25.7698, 240, 34, 30, 0xb8cad6, 'spire', 0.6], [-80.1965, 25.76862, 99, 25, 28, 0xb7c6d2, '', 0.62], [-80.19089, 25.76928, 96, 29, 30, 0xd8dee4, 'step', 0.46], [-80.18944, 25.77849, 106, 26, 19, 0x8fa4b8, '', 0.71], [-80.18985, 25.76945, 92, 31, 33, 0xe6e2da, 'step', 0.23], [-80.18959, 25.77554, 80, 32, 37, 0x9fb2c2, '', 0.12], [-80.18917, 25.78193, 99, 44, 27, 0xc9d2da, '', 0.97], [-80.18511, 25.76446, 87, 42, 49, 0xb7c6d2, '', 1.2], [-80.18689, 25.76822, 93, 38, 23, 0xd8dee4, '', 1.0], [-80.19228, 25.77973, 80, 39, 45, 0x8fa4b8, '', 0.82], [-80.19039, 25.77918, 112, 44, 53, 0xe6e2da, '', 0.97], [-80.19041, 25.76286, 81, 25, 28, 0x9fb2c2, 'step', 0.42], [-80.18989, 25.76679, 116, 26, 22, 0xc9d2da, 'step', 0.69], [-80.18989, 25.78105, 83, 46, 54, 0xb7c6d2, '', 0.68], [-80.19207, 25.77939, 140, 35, 27, 0xd8dee4, '', 0.31], [-80.18495, 25.7718, 183, 27, 19, 0x8fa4b8, '', 0.83], [-80.19304, 25.77849, 104, 43, 39, 0xe6e2da, '', 0.28], [-80.19529, 25.77775, 177, 30, 31, 0x9fb2c2, '', 1.03], [-80.19128, 25.75702, 80, 25, 23, 0xc9d2da, '', 0.97], [-80.1927, 25.77361, 198, 35, 37, 0xb7c6d2, 'step', 0.78], [-80.19056, 25.76334, 94, 35, 34, 0xd8dee4, '', 0.36], [-80.19061, 25.77025, 84, 38, 41, 0x8fa4b8, '', 0.67], [-80.19393, 25.77711, 105, 26, 25, 0xe6e2da, '', 0.24], [-80.19036, 25.78097, 107, 28, 30, 0x9fb2c2, '', 0.87], [-80.19361, 25.76434, 92, 31, 36, 0xc9d2da, '', 0.67], [-80.19143, 25.77035, 113, 40, 25, 0xb7c6d2, '', 0.94], [-80.19628, 25.77737, 118, 38, 23, 0xd8dee4, '', 1.17], [-80.18572, 25.76346, 87, 32, 28, 0x8fa4b8, '', 0.9], [-80.19087, 25.76178, 128, 37, 45, 0xe6e2da, '', 0.1], [-80.19092, 25.78196, 170, 26, 24, 0x9fb2c2, '', 1.03], [-80.19052, 25.76646, 88, 44, 44, 0xc9d2da, 'step', 0.67], [-80.19237, 25.7737, 171, 25, 23, 0xb7c6d2, '', 0.97], [-80.18724, 25.76113, 90, 40, 43, 0xd8dee4, 'step', 0.86], [-80.18633, 25.76684, 102, 35, 25, 0x8fa4b8, 'step', 0.63], [-80.18702, 25.78257, 124, 45, 51, 0xe6e2da, '', 1.09], [-80.1217, 25.925, 140, 34, 28, 0xb7c6d2, 'step', 0], [-80.1205, 25.9268, 177, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.9286, 154, 34, 28, 0x8fa4b8, '', 0], [-80.1217, 25.9304, 191, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.9322, 168, 34, 28, 0x9fb2c2, 'step', 0], [-80.1193, 25.934, 145, 34, 28, 0xc9d2da, '', 0], [-80.1217, 25.9358, 182, 34, 28, 0xb7c6d2, '', 0], [-80.1205, 25.9376, 159, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.9394, 196, 34, 28, 0x8fa4b8, 'step', 0], [-80.1217, 25.9412, 173, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.943, 150, 34, 28, 0x9fb2c2, '', 0], [-80.1193, 25.9448, 187, 34, 28, 0xc9d2da, '', 0], [-80.1217, 25.9466, 164, 34, 28, 0xb7c6d2, 'step', 0], [-80.1205, 25.9484, 141, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.9502, 178, 34, 28, 0x8fa4b8, '', 0], [-80.1217, 25.952, 155, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.9538, 192, 34, 28, 0x9fb2c2, 'step', 0], [-80.1193, 25.9556, 169, 34, 28, 0xc9d2da, '', 0], [-80.1217, 25.9574, 146, 34, 28, 0xb7c6d2, '', 0], [-80.1205, 25.9592, 183, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.961, 160, 34, 28, 0x8fa4b8, 'step', 0], [-80.1217, 25.9628, 197, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.9646, 174, 34, 28, 0x9fb2c2, '', 0], [-80.1193, 25.9664, 151, 34, 28, 0xc9d2da, '', 0], [-80.147, 25.94936, 95, 36, 27, 0xb7c6d2, 'step', 0.1], [-80.13963, 25.95773, 103, 42, 49, 0xd8dee4, 'step', 0.95], [-80.14424, 25.95156, 99, 28, 30, 0x8fa4b8, '', 0.72], [-80.13745, 25.95665, 96, 34, 23, 0xe6e2da, 'step', 0.05], [-80.14018, 25.95078, 143, 36, 22, 0x9fb2c2, 'step', 1.12], [-80.14041, 25.95671, 96, 41, 35, 0xc9d2da, '', 0.72], [-80.13955, 25.95358, 148, 39, 36, 0xb7c6d2, '', 0.33], [-80.14655, 25.95781, 149, 34, 27, 0xd8dee4, '', 1.0], [-80.14472, 25.95805, 140, 33, 35, 0x8fa4b8, '', 1.05], [-80.14295, 25.9587, 94, 27, 17, 0xe6e2da, '', 0.84], [-80.1408, 25.96069, 94, 24, 17, 0x9fb2c2, '', 0.77], [-80.14518, 25.95621, 121, 25, 28, 0xc9d2da, '', 1.0], [-80.1205, 25.99534, 136, 45, 47, 0xb7c6d2, 'step', 0.89], [-80.12003, 25.98068, 105, 28, 21, 0xd8dee4, '', 0.34], [-80.11659, 25.98998, 125, 30, 22, 0x8fa4b8, '', 0.54], [-80.11886, 25.99384, 95, 31, 28, 0xe6e2da, '', 0.23], [-80.11893, 25.99688, 113, 28, 29, 0x9fb2c2, '', 0.28], [-80.11992, 25.98615, 139, 39, 35, 0xc9d2da, 'step', 0.43], [-80.11755, 25.99548, 82, 39, 32, 0xb7c6d2, '', 0.11], [-80.11991, 25.98521, 112, 42, 29, 0xd8dee4, '', 0.19], [-80.1205, 25.98227, 109, 29, 26, 0x8fa4b8, '', 0.12], [-80.11728, 25.98812, 88, 43, 35, 0xe6e2da, 'step', 0.87]]); }
+    farSkyline(trackGroup, miaLL, [[-80.191, 25.765, 265, 44, 44, 0xd9dee4, 'spire', 0], [-80.192, 25.76, 240, 40, 36, 0xc8d4de, 'step', 0], [-80.1888, 25.7728, 233, 46, 30, 0x9eb0c0, 'spire', 0], [-80.191, 25.771, 232, 42, 42, 0x8ea4b8, '', 0], [-80.1926, 25.7718, 224, 36, 30, 0xb0c0cc, '', 0.3], [-80.1876, 25.7859, 215, 30, 30, 0xeeeeea, 'step', 0], [-80.187, 25.7698, 240, 34, 30, 0xb8cad6, 'spire', 0.6], [-80.1965, 25.76862, 99, 25, 28, 0xb7c6d2, '', 0.62], [-80.19089, 25.76928, 96, 29, 30, 0xd8dee4, 'step', 0.46], [-80.18944, 25.77849, 106, 26, 19, 0x8fa4b8, '', 0.71], [-80.18985, 25.76945, 92, 31, 33, 0xe6e2da, 'step', 0.23], [-80.18959, 25.77554, 80, 32, 37, 0x9fb2c2, '', 0.12], [-80.18917, 25.78193, 99, 44, 27, 0xc9d2da, '', 0.97], [-80.18511, 25.76446, 87, 42, 49, 0xb7c6d2, '', 1.2], [-80.18689, 25.76822, 93, 38, 23, 0xd8dee4, '', 1.0], [-80.19228, 25.77973, 80, 39, 45, 0x8fa4b8, '', 0.82], [-80.19039, 25.77918, 112, 44, 53, 0xe6e2da, '', 0.97], [-80.19041, 25.76286, 81, 25, 28, 0x9fb2c2, 'step', 0.42], [-80.18989, 25.76679, 116, 26, 22, 0xc9d2da, 'step', 0.69], [-80.18989, 25.78105, 83, 46, 54, 0xb7c6d2, '', 0.68], [-80.19207, 25.77939, 140, 35, 27, 0xd8dee4, '', 0.31], [-80.18495, 25.7718, 183, 27, 19, 0x8fa4b8, '', 0.83], [-80.19304, 25.77849, 104, 43, 39, 0xe6e2da, '', 0.28], [-80.19529, 25.77775, 177, 30, 31, 0x9fb2c2, '', 1.03], [-80.19128, 25.75702, 80, 25, 23, 0xc9d2da, '', 0.97], [-80.1927, 25.77361, 198, 35, 37, 0xb7c6d2, 'step', 0.78], [-80.19056, 25.76334, 94, 35, 34, 0xd8dee4, '', 0.36], [-80.19061, 25.77025, 84, 38, 41, 0x8fa4b8, '', 0.67], [-80.19393, 25.77711, 105, 26, 25, 0xe6e2da, '', 0.24], [-80.19036, 25.78097, 107, 28, 30, 0x9fb2c2, '', 0.87], [-80.19361, 25.76434, 92, 31, 36, 0xc9d2da, '', 0.67], [-80.19143, 25.77035, 113, 40, 25, 0xb7c6d2, '', 0.94], [-80.19628, 25.77737, 118, 38, 23, 0xd8dee4, '', 1.17], [-80.18572, 25.76346, 87, 32, 28, 0x8fa4b8, '', 0.9], [-80.19087, 25.76178, 128, 37, 45, 0xe6e2da, '', 0.1], [-80.19092, 25.78196, 170, 26, 24, 0x9fb2c2, '', 1.03], [-80.19052, 25.76646, 88, 44, 44, 0xc9d2da, 'step', 0.67], [-80.19237, 25.7737, 171, 25, 23, 0xb7c6d2, '', 0.97], [-80.18724, 25.76113, 90, 40, 43, 0xd8dee4, 'step', 0.86], [-80.18633, 25.76684, 102, 35, 25, 0x8fa4b8, 'step', 0.63], [-80.18702, 25.78257, 124, 45, 51, 0xe6e2da, '', 1.09], [-80.1217, 25.925, 140, 34, 28, 0xb7c6d2, 'step', 0], [-80.1205, 25.9268, 177, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.9286, 154, 34, 28, 0x8fa4b8, '', 0], [-80.1217, 25.9304, 191, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.9322, 168, 34, 28, 0x9fb2c2, 'step', 0], [-80.1193, 25.934, 145, 34, 28, 0xc9d2da, '', 0], [-80.1217, 25.9358, 182, 34, 28, 0xb7c6d2, '', 0], [-80.1205, 25.9376, 159, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.9394, 196, 34, 28, 0x8fa4b8, 'step', 0], [-80.1217, 25.9412, 173, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.943, 150, 34, 28, 0x9fb2c2, '', 0], [-80.1193, 25.9448, 187, 34, 28, 0xc9d2da, '', 0], [-80.1217, 25.9466, 164, 34, 28, 0xb7c6d2, 'step', 0], [-80.1205, 25.9484, 141, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.9502, 178, 34, 28, 0x8fa4b8, '', 0], [-80.1217, 25.952, 155, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.9538, 192, 34, 28, 0x9fb2c2, 'step', 0], [-80.1193, 25.9556, 169, 34, 28, 0xc9d2da, '', 0], [-80.1217, 25.9574, 146, 34, 28, 0xb7c6d2, '', 0], [-80.1205, 25.9592, 183, 34, 28, 0xd8dee4, '', 0], [-80.1193, 25.961, 160, 34, 28, 0x8fa4b8, 'step', 0], [-80.1217, 25.9628, 197, 34, 28, 0xe6e2da, '', 0], [-80.1205, 25.9646, 174, 34, 28, 0x9fb2c2, '', 0], [-80.1193, 25.9664, 151, 34, 28, 0xc9d2da, '', 0], [-80.147, 25.94936, 95, 36, 27, 0xb7c6d2, 'step', 0.1], [-80.13963, 25.95773, 103, 42, 49, 0xd8dee4, 'step', 0.95], [-80.14424, 25.95156, 99, 28, 30, 0x8fa4b8, '', 0.72], [-80.13745, 25.95665, 96, 34, 23, 0xe6e2da, 'step', 0.05], [-80.14018, 25.95078, 143, 36, 22, 0x9fb2c2, 'step', 1.12], [-80.14041, 25.95671, 96, 41, 35, 0xc9d2da, '', 0.72], [-80.13955, 25.95358, 148, 39, 36, 0xb7c6d2, '', 0.33], [-80.14655, 25.95781, 149, 34, 27, 0xd8dee4, '', 1.0], [-80.14472, 25.95805, 140, 33, 35, 0x8fa4b8, '', 1.05], [-80.14295, 25.9587, 94, 27, 17, 0xe6e2da, '', 0.84], [-80.1408, 25.96069, 94, 24, 17, 0x9fb2c2, '', 0.77], [-80.14518, 25.95621, 121, 25, 28, 0xc9d2da, '', 1.0], [-80.1205, 25.99534, 136, 45, 47, 0xb7c6d2, 'step', 0.89], [-80.12003, 25.98068, 105, 28, 21, 0xd8dee4, '', 0.34], [-80.11659, 25.98998, 125, 30, 22, 0x8fa4b8, '', 0.54], [-80.11886, 25.99384, 95, 31, 28, 0xe6e2da, '', 0.23], [-80.11893, 25.99688, 113, 28, 29, 0x9fb2c2, '', 0.28], [-80.11992, 25.98615, 139, 39, 35, 0xc9d2da, 'step', 0.43], [-80.11755, 25.99548, 82, 39, 32, 0xb7c6d2, '', 0.11], [-80.11991, 25.98521, 112, 42, 29, 0xd8dee4, '', 0.19], [-80.1205, 25.98227, 109, 29, 26, 0x8fa4b8, '', 0.12], [-80.11728, 25.98812, 88, 43, 35, 0xe6e2da, 'step', 0.87]], { R: 3500 } /* vor der Baumkulisse am Horizont (Ring ab 4700 m): dahinter schnitt diese die Türme unten ab, sie hingen als Fetzen in der Luft (Nutzerfund 27.12.); Größe und Richtung im Bild bleiben gleich */); }
   /*}@mia:lm*/
   /*@bcn:lm{*/
   /* Baustein für lange Gebäude an der Strecke (Hungaroring, Barcelona): folgt dem Gefälle stufenlos */
@@ -18617,6 +18723,7 @@ function neuImRennen() { GFXALT = true; buildTrack(S.track); GFXALT = false; app
 renderer.domElement.addEventListener('webglcontextrestored', () => { if (!TRK) return; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); neuImRennen(); } catch (e) { console.warn('Grafik wiederhergestellt', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 60); });
 function warmUpTrack() {
   if (WARM_ID === BID || window.__noWarm) return; WARM_ID = BID; const t0 = performance.now();
+  try { fwHoehen(); if (TH && TH.fireworks && FW_NEU) fwBild(); } catch (e) { console.warn('Feuerwerk', e); }
   try { const rt = new THREE.WebGLRenderTarget(8, 8), prev = renderer.getRenderTarget(), objs = []; scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) objs.push([o, o.visible, o.frustumCulled, o.geometry]); });
     const levels = Math.max(1, ...objs.map(([o]) => o.userData && o.userData.lodSteps ? o.userData.lodSteps.length + 1 : 1)), se = renderer.shadowMap.enabled, sa = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(rt);
@@ -20965,7 +21072,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.19'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.25'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -21213,7 +21320,7 @@ function tick(now, forced) {
     fu.uSunCol.value.set(skyMat.uniforms.sunCol.value.r, skyMat.uniforms.sunCol.value.g, skyMat.uniforms.sunCol.value.b);
   }
   const ps = renderer.getDrawingBufferSize(_v2b).y / (2 * Math.tan(camera.fov * Math.PI / 360));
-  sparks.mat.uniforms.uScale.value = dust.mat.uniforms.uScale.value = fwP.mat.uniforms.uScale.value = ps;
+  sparks.mat.uniforms.uScale.value = dust.mat.uniforms.uScale.value = fwP.mat.uniforms.uScale.value = ps; fwP.mat.uniforms.uAsp.value = camera.aspect;
   if (!paused) { sparks.update(dt); dust.update(dt); fireworksTick(dt); fwP.update(dt); }
   updateStreaks(dt);
   wxTick(dt, now);

@@ -923,3 +923,25 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Verläufe über die Zeit (Abu Dhabi, Nutzerfund 27.12.)
 - **„Die Sonne geht nicht unter“, obwohl geprüft:** `if (neu - alt < Schwelle) return` vor `alt = neu` verwirft jeden kleinen Schritt, bei 60 Bildern also alle. Den Wert immer weiterzählen, nur das teure Neuzeichnen drosseln. Verläufe mit festem Zeitschritt 1/60 in einem echten Rennen prüfen; `window.__abend` setzt den Wert direkt und der Softwarezeichner läuft zu langsam, beides hatte den Fehler verdeckt.
+
+### Durchsichtige Balken im Himmel (Miami, Nutzerfund 27.12.)
+- **Graue, halb durchsichtige Rechtecke oder „Türme“ über den Bäumen:** kommen aus der Umgebungsverdeckung (GTAO, nur Ultra). Ihr Vorlauf kennt weder die Ausstanzung noch das Drehen der Baum-Fototafeln und zeichnet volle Rechtecke. `treeSpr` ist dort jetzt ausgeblendet (alle Strecken). Neue Tafeln mit eigener Drehung im Shader ebenfalls ausnehmen.
+- **Ich hatte sie erst für die ferne Skyline gehalten und das als Befund genannt:** nicht vom Aussehen schließen, sondern das Objekt ausblenden und nachsehen, ob es verschwindet. Die echte Skyline (11 km) ist nur wenige Bildpunkte hoch.
+- **Ferne Türme hängen als Fetzen über dem Horizont (Miami, 27.12.):** Die dunstige Baumkulisse (Ring ab 4,7 km) steht vor `farSkyline` (R 11 km) und hat fast Himmelsfarbe, es sieht aus, als läge der Himmel davor. Miami nutzt jetzt `R: 3500`. Ferne Bauten immer vor die Kulisse setzen und aus erhöhtem Blick prüfen. Austin hat eigene Werte (`R: 3200`, `hs: 1.8`) und war am 27.12. am Bild in Ordnung.
+- **Version:** `VERSION` in `index.html` und `CACHE` in `sw.js` immer gemeinsam hochzählen; 3.21 ging mit angezeigter 3.20 hinaus.
+
+### Reifen im Cockpit (3.21, 27.12.)
+- **Dreiecke auf den Reifen, dreimal gemeldet (3.17, 3.18, 3.21):** zuerst wurde nur an der Schattierung gedreht. Die Ursachen waren die Form (Modellreifen mit 2 bis 76 Ecken) und der Sägezahn-Aufdruck der Innenflanke. Bei „Kanten“ zuerst die Ecken im Netz zählen, und immer aus genau der Ansicht des Nutzers mit Zoom prüfen (`window.__camFix` vom Fahrerauge, `fov` 17).
+- **Runde Teile aus Fahrzeugmodellen** nach dem Querschnitt neu drehen (`reifenGlatt`), nicht die groben Netze der Detailstufen verwenden.
+- **Muster auf Flächen, die man fast von der Kante sieht,** durch glatte Ringe ersetzen.
+
+### Feuerwerk durch Tribünen (3.23, 27.12.)
+- **Teilchen mit weiter Flugbahn brauchen eine begrenzte Reichweite** (Luftwiderstand) und eine Zündhöhe aus den wirklichen Bauhöhen (`fwHoehen`), keine feste Zahl. Höhen vor `speicherFrei()` sammeln, danach sind die Netze leer.
+- **„Nicht durchschneiden“ hieß auch: nie davor (3.24):** Himmelserscheinungen bekommen im Shader eine ferne Tiefe (Feuerwerk 1200 m), dann verdeckt sie jedes Bauwerk. Prüfbild mit einem Fall, der absichtlich vor der Tribüne liegt.
+
+### Streckenwechsel und Grafikspeicher (3.25, 27.12.)
+- **Immer mit Streckenwechsel prüfen, nie nur mit einer frisch geladenen Strecke:** `tools/pruefen/wechsel.js` baut viele Strecken in einer Sitzung; zwei Reihenfolgen müssen je Strecke (fast) dieselben Zahlen liefern.
+- **`trackGroup.clear()` lässt `userData` stehen:** Der Wald der Nordschleife stand in der nächsten Strecke auf der Fahrbahn. `buildTrack` leert `userData`.
+- **Ein `window.__…`-Name nur für eine Bedeutung:** `__wzWeg` war Zahl und Liste, nach Monaco brach der Aufbau von Interlagos mittendrin ab.
+- **Nach `speicherFrei()` nie eine Geometrie `dispose()`n, die wieder gebraucht wird:** Die Kopie im Arbeitsspeicher ist leer, Fahrbahn und Banden der Nordschleife verschwanden beim Fahren. Nachstellen nur mit `probe.py … --race --frei`.
+- **Freie Bande weit außen:** `trackFree` kennt nur `WL`/`WR`; `pflanzenFrei` prüft jetzt zusätzlich gegen `ZWALL`. Messen mit `tools/pruefen/baum_strecke.js` (auch Netze ohne Baum-Kennzeichen).

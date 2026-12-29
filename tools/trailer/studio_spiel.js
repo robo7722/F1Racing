@@ -28,6 +28,13 @@ window.TR = (() => {
   // Zufall festlegen (gleiche Szene → gleicher Ablauf)
   TR.seed = n => { let a = n >>> 0; Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; return 'ok'; };
 
+  /* ---------- Vorher/Nachher ---------- */
+  // Der Drehplan zählt in Streckenmetern der aktuellen Fassung. In einer älteren Fassung wird TR.ref gesetzt ([x, z] alle 10 m der aktuellen), dann gilt derselbe Punkt in der Welt.
+  TR.ref = alt ? alt.ref : null;
+  TR.um = s => { const R = TR.ref; if (!R) return s; const lr = R.L, u = ((s % lr) + lr) % lr / 10, i = Math.floor(u) % R.p.length, j = (i + 1) % R.p.length, f = u - Math.floor(u), x = R.p[i][0] + (R.p[j][0] - R.p[i][0]) * f, z = R.p[i][1] + (R.p[j][1] - R.p[i][1]) * f;
+    const k = nearestDist(x, z)[1], n = PX.length, k1 = (k + 1) % n, dx = PX[k1] - PX[k], dz = PZ[k1] - PZ[k]; return k * DS + ((x - PX[k]) * dx + (z - PZ[k]) * dz) / (Math.hypot(dx, dz) || 1); };
+  TR.refHol = () => { const p = []; for (let s = 0; s < L - 5; s += 10) { const a = window.__tAt(s, 0); p.push([+a[0].toFixed(2), +a[2].toFixed(2)]); } return JSON.stringify({ L, p }); };
+
   /* ---------- Rennen und Autos ---------- */
   // Rennen freigeben: KI fährt das eigene Auto, Ampel/HUD weg
   TR.start = () => { raceState = 'race'; raceTime = 20; SG.go = true; window.__plAI = true; profBot = buildProfile(45.5 * WX.grip, VTOP * SERPH.top, 44 * WX.brk, KR);
@@ -37,7 +44,7 @@ window.TR = (() => {
   // lat = 'ideal': auf die Ideallinie der KI, Fahrtrichtung entlang der Linie. (Neben der Linie aufgesetzt schwenkt die KI erst ein – bei Monza s = 5300 liegt die Linie 4 m
   // neben der Mitte: das Lenkrad pendelte in der ersten Sekunde zwischen +85 % und −65 %, mitten in der 1,1 s kurzen Legenden-Einstellung.)
   // Mit weichem Querziel (window.__trQuer, siehe spielstart.js) zeigt jedes Auto beim Aufsetzen entlang der Ideallinie – um seinen Abstand zu ihr versetzt –, dann gibt es nichts einzuschwenken.
-  TR.put = (c, s, lat = 0, vf = 0.9, vmax = 95) => { const ideal = lat === 'ideal', n = PX.length, i0 = trackAt(s, 0).i, ab = j => RL[j] + (c.home || 0) * 0.12; if (ideal) lat = ab(i0);
+  TR.put = (c, s, lat = 0, vf = 0.9, vmax = 95) => { s = TR.um(s); const ideal = lat === 'ideal', n = PX.length, i0 = trackAt(s, 0).i, ab = j => RL[j] + (c.home || 0) * 0.12; if (ideal) lat = ab(i0);
     const q = trackAt(s, lat); c.x = q.x; c.z = q.z; c.h = q.h; if (ideal || window.__trQuer > 0) { const j = (i0 + 4) % n, l2 = lat + ab(j) - ab(i0); c.h = Math.atan2(PX[j] + RX[j] * l2 - PX[i0] - RX[i0] * lat, PZ[j] + RZ[j] * l2 - PZ[i0] - RZ[i0] * lat); }
     c.__qa = null; c.__qr = null; c.__qv = 0; c.steer = 0; c.sx = c.sz = 0; c.yawKick = 0; c.idx = q.i; c.sPrev = modL(s); projectCar(c); c.d = modL(s); c.sPrev = modL(s); c.stuckT = 0; c.wrongT = 0; c.ovr = null; c.laneT = 0; c.__h1 = null; c.__ov = null; c.__ovV = 0; c.__stZ = 0;
     c.v = Math.min((c === pl ? profBot : profAI)[c.idx] * vf, vmax); };
@@ -56,7 +63,7 @@ window.TR = (() => {
       if (d < bd) { bd = d; best = (ELEV[i0] || 0) + ((ELEV[i1] || 0) - (ELEV[i0] || 0)) * t; } } return best; };
   // Spur eines Autos weich wechseln: Quer-Ziel (m) mit höchstens `tempo` m/s anfahren, Anfahren und Ankommen weich. (c.ovr hart umzusetzen lässt die KI am Lenkrad reißen.)
   TR.spur = (c, ziel, ms, tempo = 1.6) => { if (c.__ov == null) { c.__ov = c.ovr ?? c.lat ?? 0; c.__ovV = 0; } const dt = ms / 1000, e = ziel - c.__ov, vz = Math.max(-tempo, Math.min(tempo, e * 2.5)); c.__ovV += (vz - c.__ovV) * Math.min(1, dt * 5); c.__ov += c.__ovV * dt; c.ovr = c.__ov; c.laneT = raceTime + 9; return c.__ov; };
-  TR.trk = (s, lat = 0, h = 0) => { const a = window.__tAt(s, lat); return [a[0], a[1] + h, a[2]]; };
+  TR.trk = (s, lat = 0, h = 0) => { const a = window.__tAt(TR.um(s), lat); return [a[0], a[1] + h, a[2]]; };
   const car = k => k == null ? pl : typeof k === 'number' ? cars.filter(c => c !== pl)[k] : cars.find(c => c.code === k) || pl;
   TR.auto = car;
 
@@ -76,7 +83,7 @@ window.TR = (() => {
   TR.cam = sp => TR.kam(sp);   // alte Schreibweise
   // vor jedem Zeichnen: Tempo-Unschärfe/Vignette des Spiels für Außenkameras steuern, Namensschilder ausblenden
   window.__trPre = () => { if (!finishPass) return; const fu = finishPass.uniforms;
-    if (window.__camFix) { fu.uSpeed.value = TR.speed; if (TR.vig != null) fu.uVig.value = TR.vig; }
+    if (window.__camFix) { fu.uSpeed.value = TR.speed; if (fu.uBoost) fu.uBoost.value = 0; if (TR.vig != null) fu.uVig.value = TR.vig; }   /* uBoost: sonst verwischt der Boost des eigenen Autos auch feste Kameras */
     if (TR.grain != null) fu.uGrain.value = TR.grain;
     if (window.__camFix && !TR.wind && typeof streaks !== 'undefined') streaks.visible = false;   /* Luftstreifen des Spiels fliegen immer in Fahrtrichtung an der Kamera vorbei – bei eigenen Kameras (vor allem rückwärts blickenden) falsch herum, deshalb aus */
     if (!TR.labels) for (const c of cars) if (c.mesh && c.mesh.label) c.mesh.label.visible = false; };

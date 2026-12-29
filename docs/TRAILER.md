@@ -283,3 +283,51 @@ und `…_v3_nur_Musik.mp4` (je 134 MB) – nur beim Nutzer, nicht im Repository.
 
 19 Einstellungen mit Monaco aus der Luft, RONE-Roadster auf der Nordschleife und Titel „FORMULA RACING“; Blätter in `docs/bilder/trailer_storyboard_1…3.jpg`,
 Inhalt in `tools/trailer/storyboard.json`. Die Standbilder dafür entstanden mit `studio.js` und `probe.sh`.
+
+## Trailer „Grafik-Update“ (27.12.2026, fertig)
+
+Auftrag: rund 30 s, Vorher/Nachher mit Überblendungen, Abu Dhabi als Zeitraffer von Dämmerung zu Nacht, imposante Strecken, Regen; dazu Las Vegas und Singapur (Shanghai war ein Versehen).
+Ergebnis: `trailer-ausgabe/F1_Grafik_Update_Trailer.mp4` (30,0 s, 1920 × 1080, 30 Bilder/s, 36 MB), an den Nutzer geschickt, nicht im Repository (geschützte Musik).
+
+| Zeit | Einstellung (`drehplan_grafik.js`) |
+|---|---|
+| 0:00–0:08,7 | Abu Dhabi, Jachthafen: alt → neu, dann Zeitraffer bis Nacht |
+| 0:08,7–0:13,1 | Spa, Auffahrt Eau Rouge |
+| 0:13,1–0:16,4 | Singapur, National Gallery |
+| 0:16,4–0:19,6 | Las Vegas, Strip |
+| 0:19,6–0:22,9 | Monaco, Hafen |
+| 0:22,9–0:26,2 | Singapur im Starkregen, Zeitlupe |
+| 0:26,2–0:30 | Logo „Das Grafik-Update“ |
+
+- **Vorher:** v3.09 (`8752c44`) als eigene Arbeitskopie (`git worktree add --detach <Ordner> 8752c44`, `tools/trailer/` hineinkopieren). **Nachher:** v3.13 (3.14/3.15 aus parallelen Sitzungen sind nicht im Bild).
+- **Gleiche Kamera in beiden Fassungen:** Drehplan zählt in Metern der neuen Fassung; in der alten `TR.ref = <TR.refHol() der neuen>` setzen.
+- **Aufnahme:** `DREHPLAN=$PWD/tools/trailer/drehplan_grafik.js NUR=<von-bis s> node tools/trailer/dreh.js <Port> <Szene> --aus trailer-ausgabe/neu|alt` (alt: 0 bis Ende der Blende, neu: ab Blendenbeginn).
+- **Schnitt:** `node tools/trailer/schrift_grafik.js trailer-ausgabe/schrift_grafik`, dann `python3 tools/trailer/schnitt_grafik.py "music/Hans Zimmer - F1.mp3" <Ausgabe.mp4>` (Musik ab 28,31 s, 110 BPM, Schnitte auf halbe Takte).
+- **Gemessen:** je Studio 1 bis 3 s je Bild (mit Bewegungsunschärfe im Zeitraffer rund 8 s); Studio starten 50 bis 210 s.
+- **Gelernt:** Bei 15 GB Arbeitsspeicher höchstens vier Studios offen halten; beim fünften stürzte der Aufbau ab („Target crashed“). Die neue Singapur-Nacht ist abseits der Wahrzeichen sehr dunkel: Motive dort vorher proben.
+
+## Grafik-Update, zweite Fassung (27.12.2026, 49 s)
+Wunsch des Nutzers: Abu Dhabi bleibt und erklärt den dynamischen Tag-Nacht-Wechsel; dazu Häuser vor dem Berg in Monaco, Las-Vegas-Strip, Red Bull Ring im Regen aus dem Cockpit, neue Vegetation in Spa, Zieltribüne Singapur und Wahrzeichen; darf länger sein.
+
+Ablauf (Takte zu 2,182 s): Abu Dhabi 4 · Monaco 2,5 · Las Vegas 2,5 · Singapur Zieltribüne 2,5 · Spa 2,5 · Suzuka 1,5 · Austin 1,5 · Baku 1,5 · Red Bull Ring Regen 2,5 · Schlusstafel 3,2 s.
+Ausgabe: `trailer-ausgabe/F1_Grafik_Update_Trailer_v2.mp4` (nicht im Repository, enthält geschützte Musik).
+Vorher = v3.09 (`8752c44`), Nachher = v3.15. Abu Dhabi stammt aus der ersten Fassung (v3.13).
+
+Szenen `g1_yas`, `h1`–`h5`, `w1`–`w3` in `tools/trailer/drehplan_grafik.js`; Schnitt `schnitt_grafik.py`, Texte `schrift_grafik.js`.
+Gerechnet werden nur die gebrauchten Sekunden: h-Szenen alt `NUR=0-3.1`, neu `NUR=1.5-5.5`; w-Szenen alt `NUR=0-1.95`, neu `NUR=0.9-3.3`.
+
+Learnings:
+- `TR.kam` liest Koordinatenfelder mit drei Werten **relativ zum Auto**; Weltkoordinaten brauchen einen vierten Wert.
+- Die Welthöhe einer Strecke kann zwischen zwei Fassungen völlig verschieden sein (Austin 12 gegen 166). Bei Weltkoordinaten die Höhe je Fassung bestimmen; `{s, lat, h}` hat das Problem nicht.
+- Ein Studio erst beenden, wenn die `fertig`-Datei seiner Szene da ist, sonst fehlen Bilder.
+
+## Grafik-Update, dritte Fassung (27.12.2026, 59 s)
+Rückmeldung des Nutzers: erstes Vorher-Bild länger; Monaco andere Stelle (blauer Fleck im alten Stand); Strip als feste Einstellung mit Grafikwechsel; Singapur auf das Marina-Bay-Sands-Gebäude; Spa passt; Suzuka raus, Miami rein; Austin „naher zeigen“; Baku gut; Red Bull Ring letzte Kurve; Überblendungen langsamer.
+
+Umsetzung: Fahrt der Blendenkante 0,8 s je Hälfte (vorher 0,35). Reihenfolge (Takte): Abu Dhabi 4 · Monaco 3 (`i1`) · Strip 3 (`i2`) · Marina Bay Sands 3 (`i4`) · Spa 3 (`h4`) · Miami 2 (`i5`) · Austin 2,5 (`i6`) · Baku 2 (`w3`) · Red Bull Ring 3 (`i8`) · Schlusstafel.
+Ausgabe `trailer-ausgabe/F1_Grafik_Update_Trailer_v3.mp4`. Nachher = v3.17 (Abu Dhabi aus v3.13). Die Marina-Einstellung ist im Schnitt in beiden Fassungen gleich leicht aufgehellt (Gamma 0,82).
+„Austin naher“ wurde als „näher“ gelesen: Kamera näher und von der Seite, damit der rote Schwung zu sehen ist.
+
+Learnings:
+- Feste Kameras: der Boost des eigenen Autos (`uBoost`) verwischte die Bildränder; `studio_spiel.js` schaltet ihn jetzt ab.
+- Vor `ende` eines Studios die `fertig`-Dateien **beider** Fassungen prüfen; dreimal fehlten Bilder, weil nur auf eine gewartet wurde.
