@@ -763,6 +763,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Shaderproben:** je Lauf einen neuen `customProgramCacheKey`, sonst sieht man die alte Fassung. Der erste Eintrag eines Aufnahmelaufs zeigt das falsche Auto.
 - **Zweites `window.__race` in derselben Sitzung lädt die Seite neu:** vorher `running = false` setzen.
 
+### Neues Menü (3.31, 30.12.)
+- **Alte CSS-Regeln mit `!important` wirken weiter:** `input[type=range]{height:4px!important}` machte die Regler unbedienbar, `th{font-size:10px!important}` die Tabellenköpfe zu klein. Im neuen Menü dieselbe Eigenschaft ebenfalls mit `!important` setzen und danach am Gerät bedienen, nicht nur ansehen.
+- **Regler springt beim Ziehen zurück:** Während des Ziehens nie neu zeichnen, erst nach dem Loslassen.
+- **Ergebnisart** (Rennen, Qualifying, Zeitfahren, Saisonende) am gesetzten Titel erkennen, nicht an `QL`; die Variable ist beim Anzeigen schon wieder umgestellt.
+- **Überlaufprüfung `tools/menue/pruefen.js`** wertet nur Texte aus (abgeschnitten, unter 10,5 px, übereinander). Vorher ergaben schräge Flächen 337 Fehlalarme.
+- **Höchstens zwei Spielinstanzen gleichzeitig,** eine dritte bricht ab. Im Test eine kleine Strecke (Wackersdorf) nehmen; Silverstone baut zu lange.
+- **Saisonende nachstellen:** `CHP.races` braucht je Rennen `res` als Liste je Fahrer, sonst bricht die Tabelle ab.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

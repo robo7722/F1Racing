@@ -67,3 +67,8 @@ Bilder: `bilder/menue/vorschlag2_a.jpg` (Start, Laden, Auto, Legenden), `vorschl
 - Startplätze: 22, im Entwurf sind es 20.
 - Nicht gezeichnet, bleiben erhalten: Karrierestart (Name, 14 Helmfarben), Saison mit Tabelle, Kalender, Niveau, Rennlänge, Regenrisiko; Kalender 2027 und „Daten neu laden“ im Hub; Touch-Tasten verschieben.
 - Mehrere Auto- und Streckenbilder je Seite kosten Download; Größe vor dem Einbau messen.
+
+## Umbau (30.12.2026, Version 3.31)
+Eingebaut nach dem zweiten Vorschlag. Die Menülogik steht in `index.html` (Funktionen und Zustände mit `m3`, `M3`), das Aussehen in den Klassen unter `.m3s`. Seiten: Start, Rennen, Zeitfahren, Auto und Fahrer, Strecke, Einstellen, Karriere, Neue Karriere, Saison, F1 Hub, Einstellungen, Pause, Ergebnis.
+Geprüft: `pruefen.js` in 740x360, 915x412, 1280x720, 412x915 und 360x740 (30 Bildschirme je Größe, 0 Befunde), Klickwege, Controller, Sprachwechsel, Export und Import, Saisonende.
+Unverändert geblieben: die Glückwunschseite am Saisonende und die alte Fahrerseite hinter „Helm ansehen“.
