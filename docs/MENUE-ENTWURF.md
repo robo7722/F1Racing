@@ -93,3 +93,11 @@ Die Schritte oben (Auto, Fahrer, Strecke, Rennen) sind antippbar.
 **Offen:** Last der größeren Leinwand am Handy, Anordnung mit Kart und Legenden, Karriere und Zeitfahren im neuen Ablauf, Überlaufprüfung. Werkzeuge im selben Ordner erwarten die Arbeitskopie im Scratchpad.
 
 Bilder zur dritten Fassung: `bilder/menue/entwurf3_seiten.jpg`, `entwurf3_wand_alt_neu.jpg` (links 3.30, rechts neu), Video `entwurf3.mp4`. Beim Einbau noch zu tun: Klassenwahl und graue Schritte brauchen mehr Kontrast vor dem Schriftzug der Wand; Kart, Legenden, Karriere und Zeitfahren in dieser Führung ausarbeiten; Last der größeren Wandzeichnung messen; Überlauf und Klickwege prüfen.
+
+## LED-Wand und spiegelnder Boden (P48, Nutzer 30.12.2026: „grafik bei LED aufwerten, evt effekte oder schönere spiegelung auf dem Boden? SSR“)
+Entwurf, nicht im Spiel eingebaut. Bild `bilder/menue/led_spiegelung_alt_neu.jpg` (links 3.30, rechts neu), Video `bilder/menue/led_spiegelung.mp4`.
+- **Boden:** Bühne wird mit am Boden gespiegelter Kamera in halber Auflösung gezeichnet und im Bodenshader gelesen; Unschärfe wächst mit dem Abstand zum Boden, dazu wechselnder Glanz, Fugen, Wandlicht und Kontaktschatten. Kein SSR: Das kennt nur, was schon im Bild ist; Unterseiten der Autos und die obere Wand würden fehlen oder flimmern.
+- **Wand:** einzelne Leuchtpunkte, Lichtschein, Dunst am Wandfuß, treibende Staubteilchen. Ablauf, Kamerafahrten und Fahrerwechsel wie 3.30.
+- **Last je Bild:** Teamwahl 47 auf 44 Aufrufe, Fahrerwahl 81 auf 78, Dreiecke gleich (418.000 und 836.000), weil die doppelte Autokopie entfällt. Dazu kommen das halb aufgelöste Spiegelbild und ein aufwendigerer Bodenshader; Zeit und Wärme sind nur am Handy messbar.
+- **Geprüft:** Ferrari, McLaren, F2, Kart, Legenden, Teamwechsel, Fahrerwechsel. **Offen:** Titelbild und Streckenseite, Handy.
+- **Reihenfolge:** Kopie von 3.30, dann `wand.py`, dann `ssr.py`; Vergleich und Last mit `drei.js`, Video mit `vid.js`.
