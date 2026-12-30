@@ -32,12 +32,13 @@ const SS = 2;
         const hs = new THREE.Scene(); for (const g of [MD.C.lods[0].gloss, MD.C.lods[0].matte]) { const m = new THREE.Mesh(g, hm); m.frustumCulled = false; hs.add(m); }
         const oc = new THREE.OrthographicCamera(-XW, XW, Z1, Z0, 0.1, 20); oc.position.set(0, 10, 0); oc.up.set(0, 0, 1); oc.lookAt(0, 0, 0); oc.updateMatrixWorld();
         R.setRenderTarget(hRT); R.setClearColor(0x000000, 1); R.clear(); R.render(hs, oc); R.setRenderTarget(null); hm.dispose(); }
-      const TOPG = '\\n if (vCls < 2.5 && uTopOn > 0.5) { vec3 bn = normalize(vBN); vec2 tuv = vec2((' + XW.toFixed(3) + ' - vLP.x) / ' + (2 * XW).toFixed(3) + ', (vLP.z - (' + Z0.toFixed(3) + ')) / ' + (Z1 - Z0).toFixed(3) + ');'
-        + ' if (bn.y > 0.5 && tuv.x > 0.0 && tuv.x < 1.0 && tuv.y > 0.0 && tuv.y < 1.0 && vLP.y > texture2D(uTopH, tuv).r - 0.04) { vec4 t = texture2D(uTop, tuv); diffuseColor.rgb = mix(diffuseColor.rgb, t.rgb, t.a * smoothstep(0.5, 0.72, bn.y)); } }\\n';
+      const TOPG = '\\n float obenW = 0.0; if (vCls < 2.5 && uTopOn > 0.5) { vec3 bn = normalize(vBN); vec2 tuv = vec2((' + XW.toFixed(3) + ' - vLP.x) / ' + (2 * XW).toFixed(3) + ', (vLP.z - (' + Z0.toFixed(3) + ')) / ' + (Z1 - Z0).toFixed(3) + ');'
+        + ' if (bn.y > 0.5 && tuv.x > 0.0 && tuv.x < 1.0 && tuv.y > 0.0 && tuv.y < 1.0 && vLP.y > texture2D(uTopH, tuv).r - 0.04) { obenW = smoothstep(0.55, 0.8, bn.y); vec4 t = texture2D(uTop, tuv); diffuseColor.rgb = mix(diffuseColor.rgb, t.rgb, t.a * smoothstep(0.5, 0.72, bn.y)); } }\\n';
       mat.onBeforeCompile = (sh, r) => { if (hook) hook(sh, r);
         const v = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\\n gl_Position = vec4(uvB * 2.0 - 1.0, 0.0, 1.0); vBN = normal;'), f = sh.fragmentShader.replace('#include <opaque_fragment>', 'gl_FragColor = sRGBTransferOETF(vec4(diffuseColor.rgb, 1.0)); return;');
-        const DK = '\\n { vec3 dN = normalize(vLN);';   // Draufsicht VOR den Seitenaufklebern auftragen: wo beide greifen (geneigte Schultern), gewinnt der Seitenbogen
-        const f2 = f.includes(DK) ? f.replace(DK, TOPG + DK) : f.replace('#include <alphamap_fragment>', TOPG + '#include <alphamap_fragment>');
+        const DK = '\\n { vec3 dN = normalize(vLN);';   // Draufsicht VOR den Seitenaufklebern auftragen; an steilen Schultern gewinnt der Seitenbogen, auf Oberseiten läuft er aus (obenW), sonst wickelt sich Seitenschrift verzerrt nach oben
+        const BG = 'texture2D(uSheet, dUV) * dIn *'; if (topTex && f.includes('uSheetOn >') && !f.includes(BG)) throw new Error('Seitenbogen im Shader nicht gefunden');
+        const f2 = f.includes(DK) ? f.replace(DK, TOPG + DK).replace(BG, BG + ' (1.0 - obenW) *') : f.replace('#include <alphamap_fragment>', TOPG + '#include <alphamap_fragment>');
         if (v === sh.vertexShader || !f2.includes('uTopH, tuv') || !f2.includes('sRGBTransferOETF(vec4(diffuseColor')) throw new Error('Einhängepunkt im Shader fehlt');
         sh.vertexShader = 'attribute vec2 uvB; varying vec3 vBN;\\n' + v; sh.fragmentShader = 'uniform sampler2D uTop, uTopH; uniform float uTopOn; varying vec3 vBN;\\n' + f2;
         sh.uniforms.uTop = { value: topTex }; sh.uniforms.uTopH = { value: hRT ? hRT.texture : null }; sh.uniforms.uTopOn = { value: topTex ? 1 : 0 }; };
