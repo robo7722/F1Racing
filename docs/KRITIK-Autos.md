@@ -52,9 +52,9 @@ Bestanden: Proportionen, Lenkrad, Handschuhe, Helme, Spiegel in der TV-Ansicht, 
 ## Runde 23.12.2026, neue Bilder: durchgefallen (3 A, 7 B, 2 C)
 Ohne Fund: Grundfarben, Seitenlogos, Reifen, McLaren-Felgen, Proportionen, Halo-Form, Lenkrad, Lichtrichtung, kein Durchdringen.
 - [ ] 1 A Frontflügel wirkt wie lose Platten, untere Platte außen gezackt
-- [ ] 2 A Heckträger mit Rücklicht klobig und zu tief (Verfolgerkamera)
+- [~] 2 A Heckträger mit Rücklicht klobig und zu tief (Verfolgerkamera): 30.12. Rücklicht jetzt 28 einzelne LEDs statt Platte, F1 und F2 am Bild geprüft; Träger unverändert
 - [x] 3 A McLaren: Farbgrenzen Orange/Schwarz an Nase und Cockpitrand ausgefranst
 - [ ] 4 B Ferrari-Halo schwarz statt rot (evtl. Modelljahr) · [ ] 5 B Schatten: Umriss unklar, Kontakt am Vorderrad schwach
-- [ ] 6 B Rücklichtschein neben dem Lichtkasten · [ ] 7 B Heckteile und Cockpitboden saufen ab
+- [~] 6 B Rücklichtschein neben dem Lichtkasten (30.12. deutlich kleiner, schwacher Rest) · [ ] 7 B Heckteile und Cockpitboden saufen ab
 - [ ] 8 B Spiegelstreben im Cockpit enden in Klötzen, Ferrari-Farbgrenze ausgefranst · [ ] 9 B Helm glatt, Lichtflecken facettiert
 - [ ] 10 B Ferrari-Felgen flach · [ ] 11 C Nasenlogo aus Fahrersicht lesbar, ambipar doppelt · [ ] 12 C Ärmel wulstig

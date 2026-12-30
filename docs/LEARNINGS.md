@@ -720,6 +720,12 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Knöpfe:** `tools/menue/pruefen.js` meldet Text, der aus Knöpfen ragt; längsten Liedtitel mitprüfen.
 - **Keile auf runden Teilen im Shader:** Radius je Eckpunkt als `varying` übergeben, nicht im Bildpunkt aus der Sehne rechnen.
 
+### Autolack von oben (3.26, 30.12.)
+- **Zerrissene Schriften und Flecken von oben:** Die Seitenansicht wurde auf waagerechte Flächen gezogen. Jedes F1-Team hat jetzt eine eigene Ansicht von oben (`top` in `tools/sticker/<Team>.json`); `backen.js` blendet je nach Neigung der Fläche über.
+- **Schwelle der Überblendung (`bn.y`):** zu niedrig (.30) schneidet Seitenschriften oben an, zu hoch (.45) zieht Seitenschrift auf die Haube. Gewählt .38 / .40 bis .56 / .43 bis .61. Nach jeder Änderung alle elf Teams von oben UND schräg ansehen.
+- **Leuchtendes Rücklicht nie als massive Platte:** `rlLeds` zeichnet einzelne LEDs, dadurch wird auch der rote Schein auf der Straße klein.
+- **Nach einem Skript, das Notizen ergänzt, `git diff` lesen:** Einmal hatte es nur alte Zeilen verdoppelt.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
