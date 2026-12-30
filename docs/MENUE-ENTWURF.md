@@ -91,3 +91,5 @@ Die Schritte oben (Auto, Fahrer, Strecke, Rennen) sind antippbar.
 **LED-Wand (`tools/menue/entwurf3/wand.py`, wendet sich auf die `index.html` von 3.30 an):** doppelte Auflösung, sichtbare Module, Struktur in den Farbflächen, gefüllter Name mit dunklem Saum, Lichtleiste am Fuß, Licht hinter dem gewählten Auto, Randlicht in Teamfarbe. Ablauf, Kamerafahrten und Fahrerwechsel unverändert. Neu sind nur die Kamerablicke für Start und Rennen, im Entwurf auf beiden Seiten mit Auto.
 
 **Offen:** Last der größeren Leinwand am Handy, Anordnung mit Kart und Legenden, Karriere und Zeitfahren im neuen Ablauf, Überlaufprüfung. Werkzeuge im selben Ordner erwarten die Arbeitskopie im Scratchpad.
+
+Bilder zur dritten Fassung: `bilder/menue/entwurf3_seiten.jpg`, `entwurf3_wand_alt_neu.jpg` (links 3.30, rechts neu), Video `entwurf3.mp4`. Beim Einbau noch zu tun: Klassenwahl und graue Schritte brauchen mehr Kontrast vor dem Schriftzug der Wand; Kart, Legenden, Karriere und Zeitfahren in dieser Führung ausarbeiten; Last der größeren Wandzeichnung messen; Überlauf und Klickwege prüfen.
