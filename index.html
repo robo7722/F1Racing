@@ -21417,7 +21417,7 @@ function m3back() {
 
 
 // ---------- Einstellungen, Pause, Ergebnis: eigene Bühne im jeweiligen Fenster. Die alten Bedienelemente bleiben unsichtbar bestehen und führen die Logik aus ----------
-const m3alt = q => document.querySelector(q), m3tt = e => (e ? e.textContent : '').replace(/[›▶◎✥⏭↺⟲✕]/g, '').trim();
+const m3alt = q => document.querySelector(q), m3tt = e => (e ? e.textContent : '').replace(/[›▶◎✥⏭↺⟲✕⏱🏁️]/gu, '').trim();
 const m3zeile = (t, u, r, k = '') => `<div class="ze ${k}"><div><b>${t}</b>${u ? `<small>${u}</small>` : ''}</div>${r}</div>`;
 const m3tog = (k, t, u) => m3zeile(t, u, m3sw('tog', S[k], 0, 0, t).replace('data-m=', `data-v="${k}" data-m=`));
 const m3wahl = (k, t, u, a, w) => m3zeile(t, u, `<div class="seg3" style="width:${w}px">${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'a' : ''}">${n}</button>`).join('')}</div>`, 'br');
@@ -21449,7 +21449,7 @@ const m3schnell = (x, y, w) => {   // Pause: die Regler, die man im Rennen wirkl
 };
 const m3daten = () => {   // Ergebnis aus der vorhandenen Tabelle: gilt für Rennen, Qualifying, Zeitfahren und WM-Stände
   const T = m3alt('#resTable'), tr = [...T.querySelectorAll('tr')], ko = tr.shift(), kopf = ko ? [...ko.children].map(x => x.textContent) : [], tab = m3alt('#resTabs'), wm = tab && !tab.classList.contains('hidden');
-  const art = kopf[0] === 'Rd.' || kopf[0] === 'Lap' ? 'zeit' : typeof QL !== 'undefined' && QL ? 'quali' : wm ? 'wm' : 'rennen';
+  const art = kopf[0] === 'Rd.' || kopf[0] === 'Lap' ? 'zeit' : /^(Pole Position|Qualifying)/.test(m3alt('#resTitle').textContent) ? 'quali' : wm ? 'wm' : 'rennen';
   const z = tr.map(r => { const c = [...r.children].map(x => x.textContent), b = r.querySelector('.bar i'); return { p: c[0], f: b ? b.style.background : '#888', n: c[2], w: c.length === 7 ? c[4] : c[c.length - 1], ich: r.classList.contains('me') }; });
   return { art, z, i: z.findIndex(q => q.ich), wm };
 };
@@ -21477,8 +21477,13 @@ const M3Q = {
     if (M3.alle) return m3voll('b_ziel') + m3vv('rgba(8,9,11,.93)') + m3ib('zu', 16, 14, 'alle', 'Zurück') + `<div class="k sch" style="${m3at(74, 24)}font-size:25px" data-fit="${W - 100 - (D.wm && !hoch ? 330 : 0)}">${tit}</div>` + (D.wm ? hoch ? reiter(16, 72, W - 32) : reiter(W - 340, 16, 320) : '') + `<div class="spa" data-sc="e" style="${m3at(16, D.wm && hoch ? 126 : 76, W - 32, H - (D.wm && hoch ? 126 : 76))}padding-bottom:20px"><table class="erg">${m3alt('#resTable').innerHTML}</table></div>`;
     const aus = ich && /DNF|Ausfall|ausgef/i.test(ich.w), wort = ps === 1 ? 'Sieg' : ps <= 3 ? 'Podium' : ps <= 10 ? 'In den Punkten' : 'Ziel erreicht', dp = pl.grid - ps, fr = pl.best && isFinite(pl.best) ? pl.best : 0;
     let gross, t1, t2, t3 = '';
-    if (D.art === 'zeit') { gross = fr || pl.lapTimes && pl.lapTimes.length ? m3zeit(fr || Math.min(...pl.lapTimes)) : ''; t1 = /Neue Bestzeit/.test(tit) ? 'Neue Bestzeit' : 'Zeitfahren beendet'; t2 = `<span>${TRK.name}</span>, <span>${m3rd(S.laps)}</span>`; const b = m3best(); t3 = b && t1 !== 'Neue Bestzeit' ? 'Deine Bestzeit ' + m3zeit(b) : ''; }
+    if (D.art === 'zeit') { gross = fr || pl.lapTimes && pl.lapTimes.length ? m3zeit(fr || Math.min(...pl.lapTimes)) : ''; t1 = /Neue Bestzeit|New best/.test(tit) ? 'Neue Bestzeit' : 'Zeitfahren beendet'; t2 = `<span>${TRK.name}</span>, <span>${m3rd(S.laps)}</span>`; const b = m3best(); t3 = b && t1 !== 'Neue Bestzeit' ? 'Deine Bestzeit ' + m3zeit(b) : ''; }
     else if (D.art === 'rennen') { gross = aus ? 'DNF' : 'P' + ps; t1 = aus ? 'Ausgefallen' : `<span>${wort}</span> in <span>${TRK.name}</span>`; t2 = `<span>Von Platz ${pl.grid} gestartet</span>` + (aus ? '' : `, <span>${dp === 0 ? 'Platz gehalten' : Math.abs(dp) + (Math.abs(dp) === 1 ? ' Platz' : ' Plätze') + (dp > 0 ? ' gewonnen' : ' verloren')}</span>`); t3 = fr ? `<span>Beste Runde ${m3zeit(fr)}</span>` + (fastest && fastest.name === pl.name ? ', <span>schnellste des Rennens</span>' : '') : ''; }
+    else if (D.art === 'quali') { gross = 'P' + ps; t1 = ps === 1 ? 'Pole Position' : 'Qualifying beendet'; t2 = `<span>${TRK.name}</span>, <span>${ps === 1 ? 'du startest ganz vorn' : 'dein Startplatz fürs Rennen'}</span>`; t3 = D.z[D.i] && D.z[D.i].w ? 'Beste Runde ' + D.z[D.i].w : ''; }
+    else if (D.wm && /(\d+)\/(\d+)/.test(tit)) {
+      const rt = [...m3alt('#resTabs').children].findIndex(x => x.classList.contains('on')), mm = tit.match(/(\d+)\/(\d+)/), q = sub.replace(' 1 Punkte ', ' 1 Punkt ').split(' · ').slice(1), sp = l => l.map(x => `<span>${x}</span>`).join(', ');
+      gross = 'P' + ps; t1 = rt === 1 ? 'Stand Fahrer-WM' : rt === 2 ? 'Stand Team-WM' : `<span>${wort}</span> in <span>${TRK.name}</span>`; t2 = sp([`Rennen ${mm[1]} von ${mm[2]}`, ...q.slice(0, 2)]); t3 = sp(q.slice(2));
+    } else if (D.wm) { const q = sub.replace(' 1 Punkte ', ' 1 Punkt ').split(' · ').slice(1), sp = l => l.map(x => `<span>${x}</span>`).join(', '); gross = 'P' + (+(q[1] || '').replace(/\D/g, '') || ps); t1 = tit; t2 = sp(q.slice(0, 2)); t3 = sp(q.slice(2)); }
     else { gross = D.art === 'quali' || !ps ? ps ? 'P' + ps : '' : 'P' + ps; t1 = tit; t2 = sub; }
     // höchstens sieben Zeilen; liegt der Spieler weiter hinten, bleiben die ersten vier und seine Nachbarn stehen
     const mx = hoch ? 7 : 7 - (D.wm ? 1 : 0); let zei = D.z.map((q, i) => i); if (n > mx) zei = D.i < mx ? zei.slice(0, mx) : [...zei.slice(0, mx - 3), ...(D.i === n - 1 ? [n - 3, n - 2, n - 1] : [D.i - 1, D.i, D.i + 1])];
