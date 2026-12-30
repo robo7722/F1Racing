@@ -71,3 +71,13 @@ Lehre: Nur Fehler abgehakt, aber nie gefragt, ob das ganze Bild besser ist als v
 - [x] C12 Tempo im Navi und im Tacho verschieden
 
 Behoben 30.12. und am Bild geprüft (Tag, Regen, Volleinschlag, Nacht). B11 waren die echten Wischerarme samt Gestänge, kein Splitter. A5: Das Spiegelbild wird jetzt aus Strecke, Himmel, Wiese und den Gegnern gerechnet (vereinfachte Zeichnung, keine zweite Kamera). Rest: Umriss des Scheibenrahmens links oben leicht eckig. Abnahme durch den Nutzer offen.
+
+## Klassiker, Kritiker Runde 2 (30.12.2026, Blindvergleich alt, neu, Foto)
+Die neue Fassung ist bei allen sechs näher am Foto als die alte; gegen das Foto trotzdem alle durchgefallen. A-Funde:
+- [ ] Ferrari 312: A1 Haubenkante hinter der Scheibe zerfällt in Fetzen · A2 Seitenwände wie fleckiger Beton statt Nietblech
+- [ ] Lotus 49C: A3 weißer Keil zwischen Armaturenbrett und rechter Wand, links kleiner · A4 schwarze Abdeckung steht scharfkantig über dem roten Rand
+- [ ] MP4/4: A5 Lenkradmitte frei schwebende Platte ohne Speichen · A6 weiße Splitter zwischen Spiegel und Wanne, an den Radträgern · A7 weißer Rand mit Knicken und Facetten
+- [ ] MP4/13: A8 Fetzen um die Anzeige, loses grünes Rechteck
+- [ ] F2004: A9 Haubenzeichen ist Gekritzel mit schwarzem Strich · A10 weiße Schriftreste auf den Vorderreifen
+- [ ] RB8: A11 weiße gezackte Durchblicke unter der Anzeige
+B-Funde (auffällig): Kohlefaser zu grob (MP4/13, F2004, RB8) · Ferrari Spiegel zu groß, Bürstung zu grob, Keil rechts · Lotus offener Kreisbogen im Brett, Wand hellblau und glatt, Spiegel ohne Glas, Naht in den Speichen · MP4/4 Spiegel kantig, Scheibenrahmen eckig · MP4/13 Rand tiefschwarz, Reifenschrift verwischt · F2004 rechte Innenseite schwarz, Kopfschutz endet als Zunge · RB8 Schnellkupplung wirkt lose, Innenseiten schwarz, Logos blass · Hände wie Walzen, Handschuhrand bei 312 und Lotus wie aufgemalt
