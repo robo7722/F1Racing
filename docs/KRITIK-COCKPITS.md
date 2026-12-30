@@ -49,3 +49,14 @@ Runde 1, 30.12.2026: alle sechs durchgefallen. Koordinaten im Spielbild 1280 × 
 - [ ] B Schatten ohne Struktur
 
 **Stand 30.12.2026:** `[x]` behoben und am Bild geprüft (Tag, voller Lenkeinschlag, Bildfilter; Nacht und Regen in Singapur). Keine zweite Kritikerrunde. Abnahme durch den Nutzer offen, noch nicht auf `main`.
+
+## Vom Nutzer abgelehnt (30.12.2026): „Nein, die neuen Cockpits sehen schlechter aus als die Vorlagen“
+Alt, neu und Foto groß nebeneinander angesehen. Gegenüber dem alten Stand verschlechtert (offen):
+- [ ] alle: Lenkradplatten und Embleme wirken aufgeklebt und flach; Windschutzscheiben praktisch unsichtbar; Spiegelbild ist ein unscharfer blaugrüner Verlauf
+- [ ] Ferrari 312: Innenraum eine leere, hellblaue Wanne; Emblem zu groß; das Referenzfoto zeigt offenbar einen älteren Ferrari, richtiges Foto nötig
+- [ ] Lotus 49C: Emblem zu groß und flach, Nabe fehlt; Scheibe auf dem Foto goldgelb getönt mit rotem Rand
+- [ ] MP4/4: Reifen hellgrau und körnig statt schwarz, Goodyear-Schrift verschwunden; Naht am Kranz zu grob; Zacken an den Radträgern
+- [ ] MP4/13: Carbonplatte viel größer als auf dem Foto, Knöpfe zu groß und zu bunt
+- [ ] F2004: Platte glattgrau statt Carbon, Schriftzug klein und falsche Schrift, LED-Leiste fehlt, Lack weinrot statt leuchtend rot
+- [ ] RB8: Handschuhe verschwinden im Dunkeln, Wandschrift wirkt aufgeklebt, Lack ohne Glanz und Tiefe
+Lehre: Nur Fehler abgehakt, aber nie gefragt, ob das ganze Bild besser ist als vorher. Vor jeder Übergabe alt, neu und Foto groß nebeneinander ansehen; ist ein Punkt schlechter als vorher, gilt das Auto nicht als fertig.
