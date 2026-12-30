@@ -6263,7 +6263,7 @@ function roadMirMat() {
   m.customProgramCacheKey = () => 'roadspiegel'; return m;
 }
 function roadSpiegel() {
-  const nt = TH.night ? 1 : ABEND.an ? clamp((ABEND.q - .35) / .55, 0, 1) : 0; ROAD_HIM.value = 1 - .88 * nt;
+  const nt = TH.night ? 1 : ABEND.an ? clamp((ABEND.q - .35) / .55, 0, 1) : 0; ROAD_HIM.value = 1 - .45 * nt;
   const R = ROAD_MIR; if (!R || !N) return; const c = R.x, W = 384, H = 128, hy = 50, F = 190, sh = Math.sin(pl.h), ch = Math.cos(pl.h), n = (WX.on ? .5 : .62) * (1 - .72 * nt);
   const sk = WX.on ? [0x7d858c, 0x8b9298, 0xa9aeb2] : TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8], f = (h, k = 1) => '#' + _rc.setHex(h).multiplyScalar(k * n).getHexString();
   const g = c.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, f(sk[1], .75 - .6 * nt)); g.addColorStop(1, f(sk[2], .9 - .72 * nt)); c.fillStyle = g; c.fillRect(0, 0, W, hy + 1);
@@ -20097,7 +20097,7 @@ function roadDashTick(dt) {
     const nd = ([x, y, r], f) => { const a = RK.a0 + (RK.a1 - RK.a0) * Math.max(0, Math.min(1.02, f)), ca = Math.cos(a), sa = Math.sin(a); c.fillStyle = '#f6f7f8'; c.beginPath(); c.moveTo(x - ca * r * .04 - sa * r * .036, y - sa * r * .04 + ca * r * .036); c.lineTo(x + ca * r * .86 - sa * r * .012, y + sa * r * .86 + ca * r * .012); c.lineTo(x + ca * r * .86 + sa * r * .012, y + sa * r * .86 - ca * r * .012); c.lineTo(x - ca * r * .04 + sa * r * .036, y - sa * r * .04 - ca * r * .036); c.fill();
       c.fillStyle = '#131417'; c.beginPath(); c.arc(x, y, r * .11, 0, 7); c.fill(); c.strokeStyle = '#3c4046'; c.lineWidth = 2; c.stroke(); };
     const [tx, ty] = RK.tempo, [dx, dy] = RK.dreh;
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f6f7f8'; c.font = '700 40px system-ui,sans-serif'; c.fillText(Math.round(D.kmh), tx + 62, ty + 60);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f6f7f8'; c.font = '700 40px system-ui,sans-serif'; c.fillText(D.kz = Math.round(D.kmh), tx + 62, ty + 60);
     c.fillStyle = '#17191d'; c.fillRect(dx + 34, dy + 44, 62, 66); c.strokeStyle = '#3c4149'; c.lineWidth = 2; c.strokeRect(dx + 34, dy + 44, 62, 66); c.fillStyle = D.rpm > 6900 ? '#ff4136' : '#f6f7f8'; c.font = '800 56px system-ui,sans-serif'; c.fillText(lights ? 'N' : String(gi.g), dx + 65, dy + 80);
     c.fillStyle = '#e8ecf0'; c.font = '600 24px system-ui,sans-serif'; c.fillText(Math.round(D.temp) + ' °C', RK.rund[0], RK.rund[1] + 60);
     nd(RK.dreh, D.rpm / 8000); nd(RK.tempo, D.kmh / 360);
@@ -20134,7 +20134,7 @@ function roadDashTick(dt) {
   // Kopfzeile + Tempo
   c.fillStyle = 'rgba(8,12,18,.88)'; c.fillRect(0, 0, W, 30); c.fillStyle = '#dfe6ee'; c.font = '600 18px system-ui,sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText('▲ Navigation', 12, 16);
   const now = new Date(); c.textAlign = 'right'; c.fillText(String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), W - 12, 16);
-  c.fillStyle = 'rgba(8,12,18,.8)'; c.fillRect(10, H - 44, 132, 34); c.fillStyle = '#fff'; c.textAlign = 'left'; c.font = '700 20px system-ui,sans-serif'; c.fillText(Math.round(D.kmh) + ' km/h', 20, H - 27);
+  c.fillStyle = 'rgba(8,12,18,.8)'; c.fillRect(10, H - 44, 132, 34); c.fillStyle = '#fff'; c.textAlign = 'left'; c.font = '700 20px system-ui,sans-serif'; c.fillText((D.kz ?? Math.round(D.kmh)) + ' km/h', 20, H - 27);
   c.textAlign = 'right'; c.fillStyle = 'rgba(8,12,18,.8)'; c.fillRect(W - 142, H - 44, 132, 34); c.fillStyle = '#fff'; c.fillText((S.lang === 'en' ? 'Lap ' : 'Runde ') + Math.max(1, Math.min(S.laps, pl.lapsDone + 1)) + '/' + S.laps, W - 20, H - 27);
   D.st.needsUpdate = true;
 }

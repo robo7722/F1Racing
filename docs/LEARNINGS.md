@@ -741,6 +741,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Immer auch bei vollem Lenkeinschlag ansehen:** Weiße Splitter hinter dem Lenkrad erschienen erst dann. Ort mit einem Strahl durch den Bildpunkt bestimmen, dann eine `fix`-Regel eintragen; die erste passende Regel gilt und erfasst auch Lenkradspeichen.
 - **Vor dem Entfernen klären, was das Teil ist:** Die „schwarzen Flossen“ am MP4/4 sind die echten Endplatten. `weg` legt außerdem den Lack darunter frei.
 - **Räder stecken in `L[l].wp[k].spin/steer`** (Listen, keine Objekte), nicht in `.w`. Ein Fehler in `histPrep` lädt den Klassiker still nicht; `histLoad` im Prüfskript mit abgefangenem `console.warn` aufrufen.
+- **Schwarzes Bauteil im Innenraum:** zuerst per Strahl das Netz bestimmen (A-Säule war `interior`, nicht `black`). Nachts wird aufgehellter Himmel wieder schwarz, darum auch das Nachtbild ansehen (`ROAD_HIM`).
+- **Hände aus Kugeln wirken wie Wülste:** Mulden zwischen den Mittelhandknochen und feineres Netz (`handWeich`), Schaft eng ans Handgelenk.
 - **Je Knopffarbe ein Werkstoff kostet je einen Aufruf:** ein Netz `cockpit_knopf` mit Eckpunktfarben. Netze, die nach dem Umbau leer sind, ausblenden (MP4/4: +34 auf +12 Aufrufe).
 - **Drehkörper aus `LatheGeometry`** nach `rotateX` nicht noch einmal umdrehen. `gummi.jpg` ist ein Atlas mit zwei Hälften.
 - **Erstes Bild nach dem Öffnen der Strecke ist unbrauchbar** (falsche Kamera). Regen in `dauer.sh js`: `window.__wxForce = 'heavy'`, `__wx` wird vom Rennstart zurückgesetzt. Messskripte brauchen eine offene Strecke, sonst warten sie still.

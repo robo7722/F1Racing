@@ -62,10 +62,12 @@ Alt, neu und Foto groß nebeneinander angesehen. Gegenüber dem alten Stand vers
 Lehre: Nur Fehler abgehakt, aber nie gefragt, ob das ganze Bild besser ist als vorher. Vor jeder Übergabe alt, neu und Foto groß nebeneinander ansehen; ist ein Punkt schlechter als vorher, gilt das Auto nicht als fertig.
 
 ## Roadster (W1b), Kritiker 30.12.2026: durchgefallen
-- [ ] A1 Hand bei Volleinschlag nicht als Hand lesbar
-- [ ] A2 Unterarm glattes Rohr ohne Falten und Handgelenk
-- [ ] A3 A-Säule und Scheibenrahmen am Tag rein schwarz
-- [ ] A4 Skalen auf die linke Hälfte gedrängt, echte laufen über rund 270 Grad, Zeiger zu kurz
-- [ ] A5 Spiegelbild ist eine Zeichnung, passt nicht zur Umgebung
-- [ ] B6 Striche der Klimaregler schweben, Regler zu lang · B7 Hände geradeaus als dunkle Wülste · B8 Lenkradzeichen dünner Drahtring · B9 Düsenringe rot statt silbern · B10 Warnblinkerblende liegt auf statt eingelassen · B11 Scheibenwischer zackig
-- [ ] C12 Tempo im Navi und im Tacho verschieden
+- [x] A1 Hand bei Volleinschlag nicht als Hand lesbar
+- [x] A2 Unterarm glattes Rohr ohne Falten und Handgelenk
+- [x] A3 A-Säule und Scheibenrahmen am Tag rein schwarz
+- [x] A4 Skalen auf die linke Hälfte gedrängt, echte laufen über rund 270 Grad, Zeiger zu kurz
+- [x] A5 Spiegelbild ist eine Zeichnung, passt nicht zur Umgebung
+- [x] B6 Striche der Klimaregler schweben, Regler zu lang · B7 Hände geradeaus als dunkle Wülste · B8 Lenkradzeichen dünner Drahtring · B9 Düsenringe rot statt silbern · B10 Warnblinkerblende liegt auf statt eingelassen · B11 Scheibenwischer zackig
+- [x] C12 Tempo im Navi und im Tacho verschieden
+
+Behoben 30.12. und am Bild geprüft (Tag, Regen, Volleinschlag, Nacht). B11 waren die echten Wischerarme samt Gestänge, kein Splitter. A5: Das Spiegelbild wird jetzt aus Strecke, Himmel, Wiese und den Gegnern gerechnet (vereinfachte Zeichnung, keine zweite Kamera). Rest: Umriss des Scheibenrahmens links oben leicht eckig. Abnahme durch den Nutzer offen.
