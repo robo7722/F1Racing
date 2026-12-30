@@ -3,47 +3,49 @@
 Runde 1, 30.12.2026: alle sechs durchgefallen. Koordinaten im Spielbild 1280 × 520 (Fahrersicht, Spielberg). Das Foto zum Ferrari 312 zeigt ein älteres Auto, der Vergleich gilt dort nur eingeschränkt.
 
 ## MP4/4
-- [ ] A Vorderreifen kantig, Keile auf der Lauffläche (230,330; 1015,330)
-- [ ] A Reifen fast rein schwarz, ohne Struktur (170,440; 1090,440)
-- [ ] A Lenkrad ohne erkennbare Nabe und Speichen, weißer Fleck (625,490); Foto: Platte mit Honda-Schrift, drei breite Speichen, Naht
-- [ ] A zackige weiße und braune Flächen neben der Haube (410,410; 850,425), schwarze Dreiecke (400,335; 850,335)
-- [ ] B Spiegel als grobe Kästen, schwarzer Splitter auf dem Glas (905,365)
-- [ ] B Instrumente: Foto zeigt Band mit weißer Drehzahlskala im Bogen; blauer Streifen (630,320), Armaturenbrett in Facetten (520,455)
+- [x] A Vorderreifen kantig, Keile auf der Lauffläche (230,330; 1015,330)
+- [x] A Reifen fast rein schwarz, ohne Struktur (170,440; 1090,440)
+- [x] A Lenkrad ohne erkennbare Nabe und Speichen, weißer Fleck (625,490); Foto: Platte mit Honda-Schrift, drei breite Speichen, Naht
+- [x] A zackige weiße und braune Flächen neben der Haube (410,410; 850,425), schwarze Dreiecke (400,335; 850,335)
+- [x] B Spiegel als grobe Kästen, schwarzer Splitter auf dem Glas (905,365)
+- [~] B Instrumente: Foto zeigt Band mit weißer Drehzahlskala im Bogen; blauer Streifen (630,320), Armaturenbrett in Facetten (520,455) → Tafel lesbar, blauer Streifen oben bleibt
 ## MP4/13
-- [ ] A Kohlefasermuster viel zu groß (375,390; 600,447; 600,340)
-- [ ] A Lenkradplatte zerfällt in Schwarz, lose helle Kantensplitter (460,400; 740,370)
-- [ ] A Lenkradform: Foto mit geschlossener Nabe samt Stern, viele kleine Knöpfe
-- [ ] B Spiegelgehäuse schwarz statt silbern, verstümmeltes Logo (35,322; 1077,313)
+- [x] A Kohlefasermuster viel zu groß (375,390; 600,447; 600,340)
+- [x] A Lenkradplatte zerfällt in Schwarz, lose helle Kantensplitter (460,400; 740,370)
+- [x] A Lenkradform: Foto mit geschlossener Nabe samt Stern, viele kleine Knöpfe
+- [~] B Spiegelgehäuse schwarz statt silbern, verstümmeltes Logo (35,322; 1077,313) → Gehäuse weiter dunkel
 - [ ] B Lack blau spiegelnd statt warm silbern
-- [ ] B Vorderräder innen weiße Schlieren (345,290; 835,275), keine Rillen
+- [~] B Vorderräder innen weiße Schlieren (345,290; 835,275), keine Rillen → Schlieren weg, Rillen fehlen
 ## F2004
-- [ ] A rechter Spiegel grau mit blauem Keil (1185,375)
-- [ ] A Lenkrad: Bügel oben mit Anzeigen, Platte und Ferrari-Prallplatte fehlen, Schrift als gelber Balken (616,417)
-- [ ] A Knöpfe flach, weiße Streifen, keine Fassung
-- [ ] B Haube blass rosa mit harter Kante durch die Scheibe (615,295)
-- [ ] B Finger decken sich mit Knöpfen (690,490; 541,462)
-- [ ] B Cockpitrand eckige graue Flächen (490,355; 745,355), hellgraue Fläche (405,490)
+- [x] A rechter Spiegel grau mit blauem Keil (1185,375)
+- [x] A Lenkrad: Bügel oben mit Anzeigen, Platte und Ferrari-Prallplatte fehlen, Schrift als gelber Balken (616,417)
+- [x] A Knöpfe flach, weiße Streifen, keine Fassung
+- [~] B Haube blass rosa mit harter Kante durch die Scheibe (615,295) → Kante weg, in flacher Sicht noch rosa
+- [x] B Finger decken sich mit Knöpfen (690,490; 541,462)
+- [x] B Cockpitrand eckige graue Flächen (490,355; 745,355), hellgraue Fläche (405,490)
 ## RB8
-- [ ] A Spiegelhalter massive schwarze Platten (190,330; 965,330)
-- [ ] A Scheibe als grauer, abgeschnittener Streifen (472,328; 730,328)
+- [x] A Spiegelhalter massive schwarze Platten (190,330; 965,330)
+- [x] A Scheibe als grauer, abgeschnittener Streifen (472,328; 730,328)
 - [ ] B Display schließt die offene V-Öffnung (603,390)
-- [ ] B Knöpfe ohne Beschriftung, Regler verzerrt (570,448; 638,448)
+- [~] B Knöpfe ohne Beschriftung, Regler verzerrt (570,448; 638,448) → untere Regler noch verzerrt, keine Beschriftung
 - [ ] B Innenraum ohne Struktur
-- [ ] C Seitenschrift links weiß, rechts blau; kleine Splitter (548,384; 657,383)
+- [~] C Seitenschrift links weiß, rechts blau; kleine Splitter (548,384; 657,383) → Splitter weg, Schrift offen
 ## Lotus 49C
-- [ ] A Spiegelringe mit zerrissenen Lackresten (1095,380; 130,430)
-- [ ] A Spiegel als grobes Vieleck, Glas nur grün
-- [ ] A Schaltknauf kantig (838,470)
+- [x] A Spiegelringe mit zerrissenen Lackresten (1095,380; 130,430)
+- [x] A Spiegel als grobes Vieleck, Glas nur grün
+- [x] A Schaltknauf kantig (838,470)
 - [ ] B Haube fast schwarz, Scheibe kaum zu sehen
-- [ ] B Speichen wechseln hart von Metall zu Schwarz (515,395), Emblem zu groß
-- [ ] B Hände: Übergang Handschuh zu Haut, gepunktete Linie am Arm (755,480), Instrumentenringe eckig (590,303)
+- [~] B Speichen wechseln hart von Metall zu Schwarz (515,395), Emblem zu groß → Speichen behoben, Emblem groß
+- [~] B Hände: Übergang Handschuh zu Haut, gepunktete Linie am Arm (755,480), Instrumentenringe eckig (590,303) → Übergang bleibt
 ## Ferrari 312
-- [ ] A Seitenwände mit langen schwarzen Keilen (750,410; 830,440; 350,430)
-- [ ] A Haube kaum zu sehen (595,310)
-- [ ] A Spiegel sehr groß und oval vor den Rädern (315,345; 845,340)
-- [ ] B Speichenenden grellweiß (505,420; 685,420), weiße Haarlinie am Kranz
-- [ ] B Armaturenbrett leer, zwei Uhren ohne Zahlen (539,376; 653,374)
+- [x] A Seitenwände mit langen schwarzen Keilen (750,410; 830,440; 350,430)
+- [~] A Haube kaum zu sehen (595,310) → folgt aus der Augenhöhe, Haube fällt nach vorn ab
+- [~] A Spiegel sehr groß und oval vor den Rädern (315,345; 845,340) → Form des Modells belassen
+- [x] B Speichenenden grellweiß (505,420; 685,420), weiße Haarlinie am Kranz
+- [x] B Armaturenbrett leer, zwei Uhren ohne Zahlen (539,376; 653,374)
 - [ ] B Scheibe ohne Rahmen, Abdeckung eckig (495,317; 692,317)
 ## Alle
 - [ ] B Daumen gestreckt nach innen statt am Kranz
 - [ ] B Schatten ohne Struktur
+
+**Stand 30.12.2026:** `[x]` behoben und am Bild geprüft (Tag, voller Lenkeinschlag, Bildfilter; Nacht und Regen in Singapur). Keine zweite Kritikerrunde. Abnahme durch den Nutzer offen, noch nicht auf `main`.

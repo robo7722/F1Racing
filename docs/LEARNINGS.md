@@ -735,6 +735,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Neuer sichtbarer Text** braucht einen Eintrag in `sprache.js` (`D` oder `M`), Text in CSS-`content` oder `fillText` eine eigene Behandlung, siehe `SPRACHE.md`.
 - **Knöpfe auch im Pausenmenü im Querformat ansehen:** „Nächstes Lied“ war seit 3.18 oben und unten angeschnitten; die Überlaufprüfung hatte es nicht als Fehler hervorgehoben.
 
+### Historische Cockpits (30.12.)
+- **Immer auch bei vollem Lenkeinschlag ansehen:** Weiße Splitter hinter dem Lenkrad erschienen erst dann. Ort mit einem Strahl durch den Bildpunkt bestimmen, dann eine `fix`-Regel eintragen; die erste passende Regel gilt und erfasst auch Lenkradspeichen.
+- **Vor dem Entfernen klären, was das Teil ist:** Die „schwarzen Flossen“ am MP4/4 sind die echten Endplatten. `weg` legt außerdem den Lack darunter frei.
+- **Räder stecken in `L[l].wp[k].spin/steer`** (Listen, keine Objekte), nicht in `.w`. Ein Fehler in `histPrep` lädt den Klassiker still nicht; `histLoad` im Prüfskript mit abgefangenem `console.warn` aufrufen.
+- **Je Knopffarbe ein Werkstoff kostet je einen Aufruf:** ein Netz `cockpit_knopf` mit Eckpunktfarben. Netze, die nach dem Umbau leer sind, ausblenden (MP4/4: +34 auf +12 Aufrufe).
+- **Drehkörper aus `LatheGeometry`** nach `rotateX` nicht noch einmal umdrehen. `gummi.jpg` ist ein Atlas mit zwei Hälften.
+- **Erstes Bild nach dem Öffnen der Strecke ist unbrauchbar** (falsche Kamera). Regen in `dauer.sh js`: `window.__wxForce = 'heavy'`, `__wx` wird vom Rennstart zurückgesetzt. Messskripte brauchen eine offene Strecke, sonst warten sie still.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

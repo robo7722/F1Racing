@@ -574,10 +574,13 @@ zwischen Felgenhorn und Reifenflanke um das Rad.
 Aufnahmen: Strecke offen halten (`F1DRV=RIN F1SER=f1 bash tools/pruefen/dauer.sh auf rbr <port>`), dann den Fahrer in der offenen Strecke wechseln. `probe.py --race` ohne `--bleib` beachtet `F1DRV` nicht und zeigt ein heutiges Auto.
 
 Mängel im Ausgangsstand (Helmkamera, Spielberg):
-- [ ] Alle: Spiegelgläser sind leere helle Flächen; dunkle Innenräume ohne Zeichnung
-- [ ] Ferrari 312: Windschutzscheibe spiegelt lila und ist undurchsichtig, Innenseite rotschwarz ohne Einzelteile, leere Lenkradnabe
-- [ ] Lotus 49C: Lenkradkranz und Spiegel eckig, Lotus-Zeichen auf der Nabe unscharf mit Farbrauschen
-- [ ] McLaren MP4/4: weiße ausgefranste Flecken an Spiegeln und Rädern, Reifenschrift verwaschen, Innenwand wie grobes Holz
-- [ ] McLaren MP4/13: Lenkrad unten im Schwarz, Einzelteile eckig
-- [ ] Ferrari F2004: graue undurchsichtige Scheibe, eckige graue Teile hinter dem Lenkrad, Hände kaum zu sehen, linker Spiegel fehlt im Bild
-- [ ] Red Bull RB8: graue undurchsichtige Scheibe, Handschuhe lila, Schrift an der Bordwand verwaschen
+- [x] Alle: Spiegelgläser sind leere helle Flächen; dunkle Innenräume ohne Zeichnung
+- [x] Ferrari 312: Windschutzscheibe spiegelt lila und ist undurchsichtig, Innenseite rotschwarz ohne Einzelteile, leere Lenkradnabe
+- [x] Lotus 49C: Lenkradkranz und Spiegel eckig, Lotus-Zeichen auf der Nabe unscharf mit Farbrauschen
+- [x] McLaren MP4/4: weiße ausgefranste Flecken an Spiegeln und Rädern, Reifenschrift verwaschen, Innenwand wie grobes Holz
+- [x] McLaren MP4/13: Lenkrad unten im Schwarz, Einzelteile eckig
+- [x] Ferrari F2004: graue undurchsichtige Scheibe, eckige graue Teile hinter dem Lenkrad, Hände kaum zu sehen, linker Spiegel fehlt im Bild
+- [x] Red Bull RB8: graue undurchsichtige Scheibe, Handschuhe lila, Schrift an der Bordwand verwaschen
+
+**Stand 30.12.2026: alle sechs umgebaut, Abnahme durch den Nutzer offen, noch nicht auf `main`.** Einzelne Funde und Reste in `KRITIK-COCKPITS.md`, Last in `LEISTUNG-GRAFIK.md`. Werkzeuge in `tools/klassiker/cockpit/` (`blicke.js` nimmt auf, `last.js` misst, `teile.js` listet die Netze), jeweils mit `dauer.sh js <strecke>`.
+Bausteine in `index.html`: `histInnen` (Innenraum), `histReifen` (runde Reifen), `histTeile` samt `fix`-Regeln je Auto (Werkstoffe einzelner Stellen), `histKranz` (Lenkrad), `histPlatte` (Lenkradplatte, Uhren).

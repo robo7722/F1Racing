@@ -110,3 +110,17 @@ Anlass: Nutzer nach dem Test von 3.12 „Handy wird noch zu heiß und es gibt kl
 
 Dazu: Nachschärfen und Farbsaum werden in unscharfen Bildteilen nicht mehr gerechnet, das Raster des Lenkrad-Displays wird nur einmal gezeichnet, alte Bildspeicher werden beim Umschalten der Grafik freigegeben.
 Offen: Temperatur und Ruckler sind nur am Handy messbar. Nächste mögliche Stufe, leicht sichtbar und nur mit Go: Auflösung am Handy von 1,1 auf 0,9 Megapixel (`basePR`).
+
+### Historische Cockpits (W1, 30.12.2026)
+Zeichenaufrufe je Bild und Tausend Dreiecke, Spielberg, höchste Grafikstufe, volles Feld; Cockpitansicht (Kamera 2), alle 3 KB Daten je Bild:
+
+| Auto | vorher | neu |
+|---|---|---|
+| Ferrari 312 | 360 / 1556 | 368 / 1552 |
+| Lotus 49C | 366 / 1555 | 372 / 1560 |
+| McLaren MP4/4 | 356 / 1577 | 368 / 1598 |
+| McLaren MP4/13 | 376 / 1573 | 381 / 1581 |
+| Ferrari F2004 | 360 / 1569 | 369 / 1574 |
+| Red Bull RB8 | 367 / 1559 | 370 / 1559 |
+
+TV über dem Helm (Kamera 3): alle +2 bis +12 Aufrufe. Zwischenstand vor dem Zusammenlegen der Knöpfe: bis +34. Wärme und Bildrate nur am Handy messbar.
