@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>Entwurf P49</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&display=block">
+<style>*{box-sizing:border-box;margin:0}body{width:915px;height:412px;overflow:hidden;background:#07080b;color:#fff;font-family:"Titillium Web",sans-serif;position:relative}
+.k{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.zu{position:absolute;left:18px;top:14px;width:44px;height:44px;font-size:26px;line-height:40px;text-align:center;background:rgba(10,11,14,.75);transform:skewX(-10deg);z-index:9}
+.kopf{position:absolute;left:76px;top:15px;z-index:9;font-size:27px;line-height:1}.kopf small{display:block;font:600 12.5px "Titillium Web";font-style:normal;color:#c3c8d0;text-transform:none;letter-spacing:0;margin-top:3px}
+.f{position:absolute;overflow:hidden}.f i{position:absolute;inset:0;background-repeat:no-repeat}
+.f .s{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,9,.5),rgba(5,6,9,0) 28%,rgba(5,6,9,0) 58%,rgba(5,6,9,.93) 96%)}
+.nx i{filter:brightness(.55) saturate(.8)}
+.kante{position:absolute;height:5px;z-index:5;transform:skewX(-10deg)}
+.t{position:absolute;z-index:6}.t p{font-size:13.5px;font-weight:600;color:#d5d9e0;line-height:1.35}
+.rot{position:absolute;z-index:9;background:#e10600;height:50px;line-height:50px;font-size:19px;padding:0 30px;transform:skewX(-10deg)}.rot b{display:block;transform:skewX(10deg);font-weight:900}
+.pt{position:absolute;width:34px;height:34px;transform:skewX(-10deg);z-index:6}.pt.an{outline:2.5px solid #fff;outline-offset:3px}
+.weg{display:flex;align-items:center;gap:7px;font-size:15px}.weg span{padding:1px 10px;transform:skewX(-10deg)}.weg em{color:#fff;font-style:normal}
+</style><body><script>
+const q=new URLSearchParams(location.search),seite=q.get('s')||'klasse',an=q.get('an');const H=412,sk=62,h=[];
+const poly=(w,l=1,r=1)=>`polygon(${l?sk:0}px 0,${w}px 0,${r?w-sk:w}px 100%,0 100%)`;
+/* Bild: Fahrzeugmitte (cx, Anteil) auf die Feldmitte legen */
+const feld=(b,x,w,z,cx,cy,o={})=>{const W=915*z,HH=412*z;return `<div class="f ${o.nx?'nx':''}" style="left:${x}px;top:0;width:${w}px;height:${H}px;clip-path:${poly(w,o.l??1,o.r??1)}"><i style="background-image:url(bild/${b}.webp);background-size:${W}px ${HH}px;background-position:${w/2-cx*W+(o.dx||0)}px ${cy*H-.5*HH}px;"></i><div class="s"></div></div>`};
+if(seite==='klasse'){const K=[['kart','Kart','Kartmeisterschaft','10 Teams','#f0a800',.53],['f2','Formel 2','Der Weg nach oben','11 Teams · 22 Fahrer','#1f6fe0',.475],['f1','Formel 1','Weltmeisterschaft 2026','11 Teams · 22 Fahrer','#e10600',.47],['leg','Legenden','Sechs Klassiker','1967 bis 2012','#c8b48a',.49]];
+ const sel=an||'f1',gross=482,kl=(915+3*sk+2*0-gross+sk*0+30)/3;let x=-sk*.5;
+ K.forEach(([b,n,u,z,c,cx],i)=>{const g=b===sel,w=g?gross:kl;h.push(feld(b,x,w,g?1.02:.98,cx,g?.545:.545,{nx:!g,dx:g?-4:-2}));
+  h.push(`<div class="kante" style="left:${x+4}px;width:${w-sk-6}px;bottom:0;background:${c};height:${g?7:4}px;opacity:${g?1:.7}"></div>`);
+  const tx=Math.max(i?x+22:18,18);
+  h.push(g?`<div class="t" style="left:${tx+4}px;bottom:18px"><div class="k" style="font-size:47px;line-height:.9">${n}</div><p style="margin-top:6px;font-size:15px">${u}</p><p>${z}</p></div>`:`<div class="t" style="left:${tx}px;bottom:18px"><div class="k" style="font-size:23px;line-height:1;color:#e8ebef">${n}</div><p style="font-size:12.5px;margin-top:3px;color:#b4bac3">${u}</p></div>`);
+  if(g)h.push(`<div class="rot k" style="left:${x+w-sk-132}px;bottom:20px"><b>Weiter</b></div>`);
+  x+=w-sk+4});
+ h.push('<div class="f" style="left:0;top:0;width:915px;height:80px;background:linear-gradient(180deg,rgba(5,6,9,.82),rgba(5,6,9,0))"></div>');
+ h.push('<div class="zu">‹</div><div class="kopf k">Womit fährst du?<small>Schnelles Rennen</small></div>');}
+else{const pro=an==='pro',farbe=q.get('f')||'rot',nm=q.get('n')||'Dein Name';const F=['#e10600','#ffd400','#1c5fe0','#1c9a4a','#f0f0f0','#ff6a00','#8a2be2','#e0007a','#19c8ff','#102a6b','#8fd12a','#b7bcc2','#7a5b47','#2a2d33'],hf=farbe==='rot'?0:2;
+ h.push(`<div class="f" style="inset:0"><i style="background-image:url(bild/helm_${farbe}.webp);background-size:916px 413px;background-position:-108px 0"></i><div class="s"></div></div>`);
+ h.push('<div class="f" style="left:0;top:0;width:560px;height:90px;background:linear-gradient(180deg,rgba(5,6,9,.85),rgba(5,6,9,0))"></div>');
+ const w0=pro?212:352,w1=pro?352:212,x0=915+sk*.5-w0-w1+sk-4;
+ const P=(b,x,w,z,cx,t,u,g,c,weg)=>{h.push(feld(b,x,w,z,cx,.47,{nx:!g}));h.push(`<div class="kante" style="left:${x+4}px;width:${w-sk-6}px;bottom:0;background:${c};height:${g?7:4}px"></div>`);
+  h.push(`<div class="t" style="left:${x+30}px;bottom:${g?86:22}px;width:${w-70}px"><div class="k" style="font-size:${g?44:27}px;line-height:.95">${t}</div>${g?weg:''}<p style="font-size:${g?14:12.5}px;margin-top:5px">${u}</p></div>`);};
+ P('kart',x0,w0,1,.53,'Rookie',pro?'Start im Kart':'Top 3 bringt dich eine Klasse höher',!pro,'#f0a800','<div class="weg k" style="margin-top:8px"><span style="background:#e0a400;color:#111">Kart</span>›<span style="background:#1f6fe0">F2</span>›<span style="background:#e10600">F1</span></div>');
+ P('f1',x0+w0-sk+4,w1,1,.47,'Pro',pro?'Alle elf Teams stehen dir offen':'Direkt in die F1',pro,'#e10600','<div class="weg k" style="margin-top:8px"><span style="background:#e10600">Formel 1</span></div>');
+ const gx=pro?x0+w0-sk+4:x0,gw=pro?w1:w0;h.push(`<div class="rot k" style="left:${gx+22}px;bottom:22px"><b>Karriere starten</b></div>`);
+ h.push(`<div class="zu">‹</div><div class="kopf k">Deine Karriere<small>Name, Helm und Einstieg</small></div>`);
+ h.push(`<div class="t" style="left:24px;top:92px;width:238px;height:42px;border-bottom:3px solid #fff"><div class="k" style="font-size:29px;line-height:38px;white-space:nowrap;${nm==='Dein Name'?'opacity:.6':''}">${nm}</div></div><svg class="t" style="left:240px;top:102px" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>`);
+ h.push('<div class="t" style="left:24px;top:172px"><p>Helmfarbe</p></div>');F.forEach((c,i)=>h.push(`<div class="pt ${i===hf?'an':''}" style="left:${28+i%5*43-(i/5|0)*8}px;top:${206+(i/5|0)*46}px;background:${c};${c==='#2a2d33'?'box-shadow:inset 0 0 0 1px #777':''}"></div>`));}
+document.body.insertAdjacentHTML('beforeend',h.join(''));
+</script></body></html>

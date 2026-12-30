@@ -101,3 +101,9 @@ Entwurf, nicht im Spiel eingebaut. Bild `bilder/menue/led_spiegelung_alt_neu.jpg
 - **Last je Bild:** Teamwahl 47 auf 44 Aufrufe, Fahrerwahl 81 auf 78, Dreiecke gleich (418.000 und 836.000), weil die doppelte Autokopie entfällt. Dazu kommen das halb aufgelöste Spiegelbild und ein aufwendigerer Bodenshader; Zeit und Wärme sind nur am Handy messbar.
 - **Geprüft:** Ferrari, McLaren, F2, Kart, Legenden, Teamwechsel, Fahrerwechsel, Strecken- und Rennseite. **Offen:** Titelbild, Handy.
 - **Reihenfolge:** Kopie von 3.30, dann `wand.py`, dann `ssr.py`; Vergleich und Last mit `drei.js`, Video mit `vid.js`.
+
+## P49: Kategorien und Karriere (Entwurf 30.12.2026, wartet auf Go)
+- Kategorien „Womit fährst du?“: vier schräge Felder (Kart, Formel 2, Formel 1, Legenden) mit Spielaufnahmen vor der LED-Wand; das gewählte Feld ist breit und trägt den Knopf „Weiter“.
+- Karriere: Name und 14 Helmfarben links, großer Helm in der gewählten Farbe, rechts Rookie (Kart, F2, F1) und Pro.
+- Fällt weg: Serienlogos auf den Klassenkacheln, langer Erklärtext (Qualifying, Punkte, Ersetzen eines Fahrers). Neu: Legenden als vierte Kategorie.
+- Aufnehmen: `tools/menue/entwurf4/p49.html?s=klasse&an=f1` (kart, f2, leg) oder `?s=karriere&an=rookie&f=rot`.
