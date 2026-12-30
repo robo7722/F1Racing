@@ -6190,13 +6190,13 @@ function roadMats(paint) {
   return {
     carpaint: P({ map: paint, color: 0xffffff, metalness: .4, roughness: .4, clearcoat: .7, clearcoatRoughness: .16 }),
     carpaint_second: P({ color: 0x0c0c0e, metalness: .3, roughness: .25, clearcoat: 1 }),
-    black: new THREE.MeshStandardMaterial({ color: 0x141518, roughness: .7, metalness: .05 }),
+    black: roadLeder({ color: 0x141518, roughness: .7, metalness: .05 }, 2, 9, .3),
     chrome: new THREE.MeshStandardMaterial({ color: 0xcfd3d8, roughness: .18, metalness: 1 }),
     brakedisk: new THREE.MeshStandardMaterial({ color: 0x777a7f, roughness: .45, metalness: .8 }),
     windowglass: P({ color: 0xdfe8ec, roughness: .02, metalness: 0, transparent: true, opacity: .1, depthWrite: false }),   // klar durchsichtig (auch von innen)
-    interior: new THREE.MeshStandardMaterial({ color: 0x2d2f35, emissive: 0x0c0d10, roughness: .9, metalness: 0 }),   // weiches Kunstleder: hell genug, dass Formen und Kanten im Schatten des Dachs erkennbar bleiben
+    interior: roadLeder({ color: 0x2c2c2e, emissive: 0x070707, roughness: .72, metalness: 0 }, 1),   // weiches Kunstleder: hell genug, dass Formen und Kanten im Schatten des Dachs erkennbar bleiben
     wheelLeather: new THREE.MeshStandardMaterial({ color: 0x0e0f11, roughness: .55, metalness: .05 }),
-    mirror: new THREE.MeshStandardMaterial({ color: 0xaab4bb, roughness: .05, metalness: 1 }),
+    mirror: roadMirMat(),
     clearglass: P({ color: 0xdfe6ea, roughness: .05, metalness: .1, transparent: true, opacity: .35, depthWrite: false }),
     redglass: new THREE.MeshStandardMaterial({ color: 0x6e0808, emissive: 0xff1a10, emissiveIntensity: .15, roughness: .15, metalness: .1 }),
     orangeglass: new THREE.MeshStandardMaterial({ color: 0x9a4a06, roughness: .15, metalness: .1 }),
@@ -6207,86 +6207,186 @@ function roadMats(paint) {
   };
 }
 
-// Lenkrad-Details (lokal: Ring in der x/y-Ebene, z zeigt zum Fahrer): silberne Speichen links/rechts/unten, Prallplatte mit Emblem-Ring
-function roadWheelExtras() {
-  const g = new THREE.Group(), silver = new THREE.MeshStandardMaterial({ color: 0xb9bec4, metalness: .9, roughness: .25 }), dark = new THREE.MeshStandardMaterial({ color: 0x0c0d0f, roughness: .5 });
-  for (const a of [0, Math.PI, Math.PI / 2]) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.03, 0.012), silver); sp.position.set(Math.cos(a) * 0.115, Math.sin(a) * 0.115, 0.01); sp.rotation.z = a; g.add(sp); }
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.072, 0.04, 28).rotateX(Math.PI / 2), dark); hub.position.z = 0.025; g.add(hub);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.003, 6, 24), silver); ring.position.z = 0.046; g.add(ring);
-  for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.022, 0.006), dark); b.position.set(sx * 0.1, 0.012, 0.02); g.add(b); }
-  return g;
+// Innenraum des Roadsters (30.12., nach Innenraumfotos des ND2): Das Modell hat keine UV, darum liegt die Narbung des Kunstleders
+// im Shader von drei Seiten auf (Objektkoordinaten, x = Fahrerseite, z = Fahrtrichtung).
+let RNARB = null;
+function roadNarbe() {   // kachelbare Normalenkarte: Lederfältchen als Abstand zur Zellgrenze
+  if (RNARB) return RNARB;
+  const n = 256, G = 26, zs = n / G, P = [], H = new Float32Array(n * n), D = new Uint8Array(n * n * 4);
+  for (let i = 0; i < G * G; i++) P.push([(i % G + .1 + Math.random() * .8) * zs, ((i / G | 0) + .1 + Math.random() * .8) * zs]);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let a = 1e9, b = 1e9; const cx = x / zs | 0, cy = y / zs | 0;
+    for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const p = P[(cy + j + G) % G * G + (cx + i + G) % G]; let dx = Math.abs(p[0] - x), dy = Math.abs(p[1] - y); dx = Math.min(dx, n - dx); dy = Math.min(dy, n - dy); const d = Math.hypot(dx, dy); if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+    H[y * n + x] = Math.min(1, (b - a) / 4.2); }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = (y * n + x) * 4, dx = H[y * n + (x + n - 1) % n] - H[y * n + (x + 1) % n], dy = H[(y + n - 1) % n * n + x] - H[(y + 1) % n * n + x];
+    D[o] = 128 + dx * 100; D[o + 1] = 128 + dy * 100; D[o + 2] = 170 + H[y * n + x] * 85; D[o + 3] = 255; }
+  const t = new THREE.DataTexture(D, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  return RNARB = t;
 }
-// Cockpit nach den Fotos: beleuchtete Rundinstrumente, Mittel-Display, rot eingefasste Lüftungsdüsen, blaues Fußraumlicht
+// art 0: nur Leder · 1: Innenraum (Türbrüstung im Lack) · 2: schwarze Teile (nur die Innenseite des Verdecks wird sichtbar)
+function roadLeder(o, art, mass = 9, tief = .5) {
+  const m = new THREE.MeshStandardMaterial(o);
+  m.onBeforeCompile = sh => { sh.uniforms.uNarb = { value: roadNarbe() };
+    sh.vertexShader = 'varying vec3 vRP; varying vec3 vRN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRP = position; vRN = normal;');
+    sh.fragmentShader = 'uniform sampler2D uNarb; uniform mat3 normalMatrix; varying vec3 vRP; varying vec3 vRN; vec3 rNar; float rLack;\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        rLack = 0.; vec3 rq = vRP * ${mass.toFixed(2)}, rw = pow(abs(normalize(vRN)), vec3(4.)); rw /= rw.x + rw.y + rw.z;
+        vec3 rx = texture2D(uNarb, rq.zy).xyz, ry = texture2D(uNarb, rq.xz).xyz, rz = texture2D(uNarb, rq.xy).xyz;
+        rNar = vec3(0., rx.y - .5, rx.x - .5) * rw.x + vec3(ry.x - .5, 0., ry.y - .5) * rw.y + vec3(rz.x - .5, rz.y - .5, 0.) * rw.z;
+        diffuseColor.rgb *= rx.z * rw.x + ry.z * rw.y + rz.z * rw.z;
+        ${art === 1 ? `rLack = smoothstep(.695, .705, abs(vRP.x)) * smoothstep(.842, .846, vRP.y) * (1. - smoothstep(.985, .99, vRP.y)) * (1. - smoothstep(.02, .03, vRP.z));
+        diffuseColor.rgb = mix(diffuseColor.rgb * mix(.45, 1., smoothstep(.70, .90, vRP.y)), vec3(.15, .003, .005) * mix(.5, 1.25, smoothstep(.85, .985, vRP.y)), rLack);` : ''}
+        ${art === 2 ? 'diffuseColor.rgb += .022 * smoothstep(.98, 1.05, vRP.y) * (1. - smoothstep(-.1, .25, vRN.y));' : ''}`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .16, rLack);')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n normal = normalize(normal + normalMatrix * rNar * (1. - rLack) * ${tief.toFixed(2)});`);
+  };
+  m.customProgramCacheKey = () => 'roadleder' + art + '_' + mass + '_' + tief; return m;
+}
+// Spiegelbild: die Strecke hinter dem Auto als kleine Zeichnung (roadSpiegel), kein zweiter Durchgang durch die Szene
+let ROAD_MIR = null;
+function roadMirMat() {
+  const c = document.createElement('canvas'); c.width = 384; c.height = 128; const x = c.getContext('2d', { willReadFrequently: true }), g = x.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, '#7fa6cf'); g.addColorStop(.42, '#d5e0e8'); g.addColorStop(.44, '#4d6038'); g.addColorStop(1, '#5a5d60'); x.fillStyle = g; x.fillRect(0, 0, 384, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; ROAD_MIR = { c, x, t, k: 0 };
+  const m = new THREE.MeshBasicMaterial({ color: 0xffffff }), T = { value: t };
+  m.onBeforeCompile = sh => { sh.uniforms.uRM = T; sh.vertexShader = 'varying vec3 vRP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRP = position;');
+    sh.fragmentShader = 'uniform sampler2D uRM; varying vec3 vRP;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 rc; if (abs(vRP.x) < .5) { vec2 q = vec2((.138 - vRP.x) / .218, (vRP.y - 1.210) / .052);
+        rc = texture2D(uRM, vec2(.27 + q.x * .46, .30 + q.y * .55)).rgb * .82;
+        vec2 e = abs(q - vec2(.5, .56)) - vec2(.36, .28); float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.); rc = mix(rc, vec3(.012), smoothstep(.02, .06, d)); }   // Heckscheibe im dunklen Verdeck
+      else { float s = sign(vRP.x), u = (abs(vRP.x) - .888) / .175, v = (vRP.y - .928) / .138;
+        rc = texture2D(uRM, vec2(.5 - s * (.06 + u * .40), .12 + v * .74)).rgb * .92;
+        float k = .10 + .10 * (1. - v); rc = mix(mix(vec3(.10, .004, .008), vec3(.33, .02, .03), smoothstep(.2, .75, v)), rc, smoothstep(k - .012, k + .012, u)); }   // eigene Flanke am inneren Rand
+      diffuseColor.rgb = rc;`); };
+  m.customProgramCacheKey = () => 'roadspiegel'; return m;
+}
+function roadSpiegel() {
+  const R = ROAD_MIR; if (!R || !N) return; const c = R.x, W = 384, H = 128, hy = 50, F = 190, sh = Math.sin(pl.h), ch = Math.cos(pl.h), n = TH.night ? .18 : .62;
+  const sk = TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8], f = (h, k = 1) => '#' + _rc.setHex(h).multiplyScalar(k * n).getHexString();
+  const g = c.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, f(sk[1], TH.night ? .3 : .75)); g.addColorStop(1, f(sk[2], TH.night ? .3 : .9)); c.fillStyle = g; c.fillRect(0, 0, W, hy + 1);
+  const sand = !!TH.sandBands; c.fillStyle = f(sand ? 0x9a8a68 : 0x2e3729); c.beginPath(); c.moveTo(0, hy + 2);   // ferner Waldrand wandert mit der Fahrtrichtung
+  for (let x = 0; x <= W; x += 3) { const a = x * .011 - pl.h * 2.1; c.lineTo(x, hy - (sand ? 3 : 7 + 3.5 * Math.sin(a * 5) + 2 * Math.sin(a * 13.7 + 1) + 1.3 * Math.sin(a * 41) + 2.2 * Math.abs(Math.sin(a * 97 + Math.sin(a * 31))))); } c.lineTo(W, hy + 2); c.fill();
+  const b = c.createLinearGradient(0, hy, 0, H); b.addColorStop(0, f(sand ? 0xb09c74 : 0x68705a)); b.addColorStop(1, f(sand ? 0x9a865e : 0x565e48)); c.fillStyle = b; c.fillRect(0, hy, W, H - hy);
+  const y0 = ELEV ? ELEV[pl.idx] || 0 : 0, pr = (x, z, h) => { const dx = x - pl.x, dz = z - pl.z, d = -(dx * sh + dz * ch); return d < 1.2 ? null : [W / 2 + (-dx * ch + dz * sh) * F / d, hy + (1.15 - h) * F / d, d]; };
+  const Q = (p, q, r, s, k) => { if (!p || !q || !r || !s) return; c.fillStyle = k; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.lineTo(r[0], r[1]); c.lineTo(s[0], s[1]); c.fill(); };
+  const st = Math.max(1, Math.round(4 / DS)), as = f(0x74777a), ws = f(0xe4e6e6), wa = f(0xc9ccd0), at = (i, o, h) => pr(PX[i] + TZ[i] * o, PZ[i] - TX[i] * o, h);
+  for (let k = 56; k > 0; k--) { const i = ((pl.idx - k * st) % N + N) % N, j = (i + st) % N, hi = (ELEV ? ELEV[i] || 0 : 0) - y0, hj = (ELEV ? ELEV[j] || 0 : 0) - y0, a = HW[i], e = HW[j];
+    for (const s of [1, -1]) { const w = s > 0 ? WL : WR, l = w && w[i], m = w && w[j]; if (l && m && l < 45 && m < 45) Q(at(i, s * l, hi), at(j, s * m, hj), at(j, s * m, hj + .95), at(i, s * l, hi + .95), wa); }
+    Q(at(i, a, hi), at(j, e, hj), at(j, -e, hj), at(i, -a, hi), as);
+    for (const s of [1, -1]) Q(at(i, s * a, hi), at(j, s * e, hj), at(j, s * (e - .3), hj), at(i, s * (a - .3), hi), ws); }
+  for (const o of cars) { if (o === pl) continue; const h = (ELEV ? ELEV[o.idx] || 0 : 0) - y0, p = pr(o.x, o.z, h); if (!p || p[2] > 160) continue; const s = F / p[2];
+    c.fillStyle = f(0x101113); c.fillRect(p[0] - s, p[1] - s * .72, s * .42, s * .72); c.fillRect(p[0] + s * .58, p[1] - s * .72, s * .42, s * .72);
+    c.fillStyle = hex(uiCol(TEAMS[o.team])); c.fillRect(p[0] - s * .9, p[1] - s * .3, s * 1.8, s * .12); c.beginPath(); c.moveTo(p[0] - s * .36, p[1] - s * .18); c.lineTo(p[0] - s * .16, p[1] - s * .95); c.lineTo(p[0] + s * .16, p[1] - s * .95); c.lineTo(p[0] + s * .36, p[1] - s * .18); c.fill(); }
+  R.t.needsUpdate = true;
+}
+const _rc = new THREE.Color();
+const roadTex = (w, h, f, o) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d', o), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return [c, t]; };
+const rundRect = (w, h, r) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
+const platte = (s, d, b = .0015) => new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, b);
+const RK = { rund: [196, 204, 136], dreh: [512, 182, 168], tempo: [828, 204, 136], m: .36 / 1024, a0: Math.PI / 2, a1: Math.PI * 4.36 / 3 };   // Lage der Rundinstrumente im Kombi (Bildpunkte), Zeigerweg 0 unten → im Uhrzeigersinn
+// Cockpit nach den Fotos: Kombi mit drei Rundinstrumenten, breites Display, Lüfterleiste, Klimaregler, rot eingefasste Düsen, blaues Fußraumlicht
 function roadCabin() {
-  const g = new THREE.Group(), mk = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const dial = (x, y, r, g2, max, red, big, min = 0) => { g2.fillStyle = '#05060a'; g2.beginPath(); g2.arc(x, y, r, 0, 7); g2.fill(); g2.strokeStyle = '#c9ced6'; g2.lineWidth = r * 0.06; g2.beginPath(); g2.arc(x, y, r * 0.97, 0, 7); g2.stroke();
-    const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, n = big ? 8 : 12;
-    for (let k = 0; k <= n * 2; k++) { const a = a0 + (a1 - a0) * k / (n * 2), maj = k % 2 === 0, r1 = r * (maj ? 0.72 : 0.8); g2.strokeStyle = red && k >= n * 2 * 0.78 ? '#ff2a20' : '#f2f4f8'; g2.lineWidth = maj ? r * 0.05 : r * 0.025;
-      g2.beginPath(); g2.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g2.lineTo(x + Math.cos(a) * r * 0.88, y + Math.sin(a) * r * 0.88); g2.stroke();
-      if (maj && (big || k % 4 === 0)) { g2.fillStyle = '#f2f4f8'; g2.font = `700 ${Math.round(r * 0.17)}px system-ui,sans-serif`; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(String(Math.round(min + (max - min) * k / (n * 2))), x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55); } } };
-  // Instrumente: statischer Hintergrund + live gezeichnete Zeiger (Wassertemperatur, Drehzahl, Tempo)
-  const gbg = document.createElement('canvas'); gbg.width = 1024; gbg.height = 360;
-  { const c = gbg.getContext('2d', { willReadFrequently: true });   /* alle Instrumenten-Leinwände auf der CPU: werden im Spiel laufend hochgeladen (siehe Lenkrad-Display SW) */ c.fillStyle = '#000'; c.fillRect(0, 0, 1024, 360); dial(200, 200, 130, c, 160, false, false, 40); dial(512, 180, 170, c, 8, true, true); dial(824, 200, 130, c, 360, false, false);
-    c.fillStyle = '#9aa3ad'; c.font = '600 20px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText('°C', 200, 300); c.fillText('x1000 r/min', 512, 120); c.fillText('km/h', 824, 300); }
-  const gcv = document.createElement('canvas'); gcv.width = 1024; gcv.height = 360; gcv.getContext('2d', { willReadFrequently: true }).drawImage(gbg, 0, 0);
-  const gt = new THREE.CanvasTexture(gcv); gt.colorSpace = THREE.SRGBColorSpace;
-  const gm = new THREE.MeshBasicMaterial({ map: gt, color: new THREE.Color(1.15, 1.15, 1.15) });
-  const gp = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.127), gm); gp.position.set(0.425, 0.935, 0.07); gp.rotation.set(-0.18, Math.PI, 0); g.add(gp);
-  // Mittel-Display: Live-Navigationskarte (wird im Spiel gezeichnet, siehe roadDashTick)
-  const ncv = document.createElement('canvas'); ncv.width = 512; ncv.height = 288; { const c = ncv.getContext('2d', { willReadFrequently: true }); c.fillStyle = '#05080d'; c.fillRect(0, 0, 512, 288); }
-  const st = new THREE.CanvasTexture(ncv); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 4;
-  const sp = new THREE.Mesh(new THREE.PlaneGeometry(0.235, 0.132), new THREE.MeshBasicMaterial({ map: st, color: new THREE.Color(1.1, 1.1, 1.1) })); sp.position.set(0.0, 1.11, 0.215); sp.rotation.set(0.22, Math.PI, 0); g.add(sp);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(0.255, 0.152, 0.018), new THREE.MeshStandardMaterial({ color: 0x0a0a0b, roughness: .35, metalness: .2 })); back.position.set(0.0, 1.11, 0.228); back.rotation.x = 0.22; g.add(back);
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.03), back.material); foot.position.set(0, 1.03, 0.24); g.add(foot);
+  const g = new THREE.Group(), S1 = [], S2 = [], S3 = [], w = new THREE.Color(1, 1, 1), sil = col(0xd9dce0), dk = col(0x101113), sw = col(0x060607), rot = col(0xa8141c);
+  // lokaler Rahmen: x nach rechts, y nach oben, z zum Fahrer; t = Neigung der Fläche nach oben
+  const an = (geo, x, y, z, t = 0) => { geo.rotateX(-t); geo.rotateY(Math.PI); geo.translate(x, y, z); return geo; };
+  const ring = (r, d, x = 0, y = 0, z = 0) => new THREE.TorusGeometry(r, d, 10, 56).translate(x, y, z), zyl = (r1, r2, h, z, off = false) => new THREE.CylinderGeometry(r1, r2, h, 48, 1, off).rotateX(Math.PI / 2).translate(0, 0, z);
+  // Kombiinstrument
+  const [gcv0, gt] = roadTex(1024, 360, (x, W, H) => {
+    x.fillStyle = '#060607'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#23262b'; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(512 + s * 150, 62); x.lineTo(512 + s * 262, 74); x.lineTo(512 + s * 205, 116); x.lineTo(512 + s * 178, 122); x.fill(); }   // graue Zwickel
+    x.fillStyle = '#ffa21f'; x.font = '700 19px system-ui,sans-serif'; x.textAlign = 'center'; x.fillText('DSC', 306, 94); x.fillStyle = '#35d06a'; x.beginPath(); x.moveTo(714, 80); x.lineTo(728, 89); x.lineTo(714, 98); x.fill();
+    for (const [px, py, r] of [RK.rund, RK.dreh, RK.tempo]) { const q = x.createRadialGradient(px, py - r * .4, r * .1, px, py, r); q.addColorStop(0, '#1c1e22'); q.addColorStop(1, '#0a0b0d'); x.fillStyle = q; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); }
+    const skala = ([px, py, r], n, unter, txt, gr, rotAb) => { x.save(); x.translate(px, py); x.textAlign = 'center'; x.textBaseline = 'middle'; const a = f => RK.a0 + (RK.a1 - RK.a0) * f;
+      if (rotAb) { x.strokeStyle = '#e01b22'; x.lineWidth = r * .075; x.beginPath(); x.arc(0, 0, r * .90, a(rotAb), a(1)); x.stroke(); }
+      for (let i = 0; i <= n * unter; i++) { const h = i % unter === 0, t = a(i / (n * unter)); x.strokeStyle = h ? '#fff' : 'rgba(235,240,245,.7)'; x.lineWidth = h ? r * .032 : r * .014; x.beginPath(); x.moveTo(Math.cos(t) * r * .94, Math.sin(t) * r * .94); x.lineTo(Math.cos(t) * r * (h ? .82 : .88), Math.sin(t) * r * (h ? .82 : .88)); x.stroke(); }
+      x.fillStyle = '#f4f6f8'; x.font = `600 ${gr}px system-ui,sans-serif`; for (let i = 0; i <= n; i++) { const t = a(i / n), q = txt(i); if (q) x.fillText(q, Math.cos(t) * r * .655, Math.sin(t) * r * .655); } x.restore(); };
+    skala(RK.dreh, 8, 5, i => String(i), 38, 7 / 8); skala(RK.tempo, 9, 4, i => i % 2 ? '' : String(i * 40), 25);
+    x.fillStyle = '#aab1b9'; x.font = '500 14px system-ui,sans-serif'; x.fillText('×1000 r/min', 512, 118); x.fillText('km/h', RK.tempo[0] + 62, RK.tempo[1] + 92);
+    // links: Anzeige mit dem eigenen Auto von hinten, Fahrstreifen, Tankbogen
+    const [px, py, r] = RK.rund; x.save(); x.translate(px, py); x.strokeStyle = 'rgba(210,220,230,.55)'; x.lineWidth = 2.5; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(s * 74, 36); x.lineTo(s * 26, -70); x.stroke(); }
+    x.fillStyle = '#b0141c'; x.beginPath(); x.moveTo(-40, 24); x.quadraticCurveTo(-44, -4, -30, -8); x.lineTo(30, -8); x.quadraticCurveTo(44, -4, 40, 24); x.fill(); x.fillStyle = '#16181b'; x.beginPath(); x.moveTo(-25, -9); x.quadraticCurveTo(-18, -30, 0, -30); x.quadraticCurveTo(18, -30, 25, -9); x.fill();
+    x.fillRect(-38, 20, 12, 10); x.fillRect(26, 20, 12, 10); x.fillStyle = '#ff4a3c'; for (const s of [-1, 1]) { x.beginPath(); x.arc(s * 29, 4, 4.5, 0, 7); x.fill(); } x.fillStyle = '#e8eaed'; x.fillRect(-10, 8, 20, 6);
+    x.strokeStyle = '#e8ecf0'; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, r * .88, Math.PI * .28, Math.PI * .72); x.stroke(); for (let i = 0; i <= 8; i++) { const t = Math.PI * (.28 + .44 * i / 8); x.beginPath(); x.moveTo(Math.cos(t) * r * .88, Math.sin(t) * r * .88); x.lineTo(Math.cos(t) * r * (i % 4 ? .83 : .78), Math.sin(t) * r * (i % 4 ? .83 : .78)); x.stroke(); }
+    x.fillStyle = '#e8ecf0'; x.font = '600 17px system-ui,sans-serif'; x.fillText('E', -66, 74); x.fillText('F', 66, 74); x.restore(); }, { willReadFrequently: true });
+  const gcv = document.createElement('canvas'), gbg = gcv0; gcv.width = 1024; gcv.height = 360; gcv.getContext('2d', { willReadFrequently: true }).drawImage(gbg, 0, 0); gt.image = gcv; gt.needsUpdate = true;
+  const KP = [.423, .937, .092, .22], gp = new THREE.Mesh(an(new THREE.PlaneGeometry(.36, .1266), ...KP), new THREE.MeshBasicMaterial({ map: gt, color: new THREE.Color(.95, .95, .95) })); g.add(gp);
+  for (const [px, py, r] of [RK.rund, RK.dreh, RK.tempo]) { const x = (px - 512) * RK.m, y = (180 - py) * RK.m, R = r * RK.m;
+    S1.push([an(ring(R + .0012, .0019, x, y, .0105), ...KP), sil]); S2.push([an(zyl(R + .001, R - .0005, .0105, .005, true).translate(x, y, 0).scale(1, 1, 1), ...KP), dk]); }
+  // Display
+  const [ncv, st] = roadTex(672, 288, (x, W, H) => { x.fillStyle = '#0b1016'; x.fillRect(0, 0, W, H); }, { willReadFrequently: true }), DP = [-.002, 1.078, .196, .16];
+  g.add(new THREE.Mesh(an(new THREE.PlaneGeometry(.250, .107).translate(0, 0, .0004), ...DP), new THREE.MeshBasicMaterial({ map: st, color: new THREE.Color(1.05, 1.05, 1.05) })));
+  S2.push([an(platte(rundRect(.274, .131, .009), .013, .003).translate(0, -.001, -.0131), ...DP), sw]); S2.push([an(new THREE.BoxGeometry(.15, .07, .03).translate(0, -.075, -.024), ...DP), dk]);
+  // Luftdüsen
+  for (const [x, y, z, t, sc] of [[.68, .884, .067, .35, .9], [.135, .955, .06, .12, 1], [-.68, .884, .067, .35, .9]]) { const D = (q, l, c) => l.push([an(q.scale(sc, sc, sc), x, y, z, t), c]);
+    D(ring(.0445, .0052), S3, rot); D(ring(.0375, .0016, 0, 0, .001), S1, sil); D(zyl(.0475, .056, .055, -.028, true), S2, dk); D(zyl(.0375, .034, .03, -.014, true), S2, sw); D(new THREE.CircleGeometry(.036, 40).translate(0, 0, -.027), S2, sw);
+    for (const k of [-2, -1, 0, 1, 2]) { const h = k * .0125, l = 2 * Math.sqrt(.0365 * .0365 - h * h); D(new THREE.BoxGeometry(l, .0022, .012).rotateX(.35).translate(0, h, -.009), S2, dk); }
+    D(new THREE.BoxGeometry(.004, .070, .006).translate(0, 0, -.008), S2, dk); D(zyl(.0095, .0115, .012, -.002), S2, dk); D(ring(.0092, .0014, 0, 0, .004), S1, sil); D(zyl(.0062, .0082, .004, .005), S1, sil); }
+  // Lüfterleiste unter dem Display mit Warnblinktaster
+  const LL = [-.066, .938, .083, .42]; S2.push([an(platte(rundRect(.262, .034, .006), .016, .002).translate(0, 0, -.012), ...LL), sw]);
+  for (let k = 0; k < 4; k++) S2.push([an(new THREE.BoxGeometry(.158, .0022, .010).rotateX(.4).translate(.045, -.0105 + k * .007, .005), ...LL), dk]);
+  S1.push([an(new THREE.BoxGeometry(.262, .0016, .003).translate(0, -.0165, .004), ...LL), sil]);
+  // Klimaregler und Startknopf
+  const KR = [.074, 0, -.074].map(x => [x, .846, .004, .42]); for (const p of KR) { S1.push([an(ring(.0275, .0024, 0, 0, .012), ...p), sil]); S2.push([an(zyl(.0275, .031, .05, -.013), ...p), dk]); S2.push([an(zyl(.0165, .0178, .014, .018), ...p), sw]); S1.push([an(ring(.0168, .0011, 0, 0, .0246), ...p), sil]); }
+  const SK = [.163, .872, .026, .42]; S1.push([an(ring(.0178, .0018, 0, 0, .006), ...SK), sil]); S2.push([an(zyl(.0172, .019, .03, -.010), ...SK), sw]);
+  // Beschriftung: ein Bogen für alle Tasten (Felder 128 px)
+  const [, bt] = roadTex(640, 128, x => { x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineCap = 'round'; x.fillStyle = x.strokeStyle = '#eef1f4';
+    x.strokeStyle = '#ff3a30'; x.lineWidth = 7; for (const s of [46, 24]) { x.beginPath(); x.moveTo(64, 64 - s * .8); x.lineTo(64 + s, 64 + s * .62); x.lineTo(64 - s, 64 + s * .62); x.closePath(); x.stroke(); }
+    x.strokeStyle = '#eef1f4';
+    for (let k = 0; k < 3; k++) { const c = 192 + k * 128; for (let i = 0; i <= 8; i++) { const a = Math.PI * (.80 + 1.40 * i / 8); x.lineWidth = 3; x.strokeStyle = k === 1 ? '#eef1f4' : i < 4 ? '#58a9ff' : '#ff5a48'; if (k === 2) x.strokeStyle = '#eef1f4'; x.beginPath(); x.moveTo(c + Math.cos(a) * 55, 64 + Math.sin(a) * 55); x.lineTo(c + Math.cos(a) * 46, 64 + Math.sin(a) * 46); x.stroke(); }
+      x.fillStyle = '#eef1f4'; x.font = '700 21px system-ui,sans-serif'; x.fillText(['21°', 'AUTO', 'A/C'][k], c, 64); x.fillStyle = '#ffb02e'; x.fillRect(c - 7, 112, 14, 4); }
+    x.fillStyle = '#eef1f4'; x.font = '700 22px system-ui,sans-serif'; x.fillText('ENGINE', 576, 44); x.fillText('START', 576, 70); x.fillText('STOP', 576, 96); });
+  const feld = (k, b, h) => { const q = new THREE.PlaneGeometry(b, h), u = q.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, (k + u.getX(i)) / 5); return q; };
+  const BT = [[an(feld(0, .022, .022).translate(-.104, .0006, .0046), ...LL), w], ...KR.map((p, k) => [an(feld(k + 1, .058, .058).translate(0, 0, .0258), ...p), w]), [an(feld(4, .029, .029).translate(0, 0, .0056), ...SK), w]];
+  g.add(new THREE.Mesh(mergeParts(BT, true), new THREE.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, color: new THREE.Color(.8, .8, .8) })));
+  // Lenkstockhebel
+  for (const s of [1, -1]) { const A = new THREE.Vector3(.423 + s * .05, .905, -.012), B = new THREE.Vector3(.423 + s * .118, .916, -.032), C = new THREE.Vector3(.423 + s * .158, .920, -.040); S2.push([capsBetween(A, B, .0075)[0], dk], [capsBetween(B, C, .0115)[0], dk]); S1.push([capsBetween(B, new THREE.Vector3().lerpVectors(B, C, .12), .0119)[0], dk]); }
+  // Ziernaht auf der Beifahrerseite, liegt auf dem Brett
+  const inn = RDS.parts.filter(p => p.m === 'interior').map(p => new THREE.Mesh(p.g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))), ray = new THREE.Raycaster(), vz = new THREE.Vector3(0, 0, 1), auf = (x, y) => { ray.set(new THREE.Vector3(x, y, -.32), vz); const t = ray.intersectObjects(inn, false)[0]; return t ? t.point : null; };
+  let alt = null; for (let k = 0; k <= 62; k++) { const p = auf(-.175 - k * .008, .868); if (p && alt && Math.abs(p.z - alt.z) < .006) { const a = new THREE.Vector3().lerpVectors(alt, p, .2), b = new THREE.Vector3().lerpVectors(alt, p, .8); a.z -= .0008; b.z -= .0008; S3.push([rod([a.x, a.y, a.z], [b.x, b.y, b.z], .0009, 5), rot]); } alt = p; }
+  g.add(new THREE.Mesh(mergeParts(S1), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .95, roughness: .26 })));
+  g.add(new THREE.Mesh(mergeParts(S2), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .05, roughness: .34, side: THREE.DoubleSide })));
+  g.add(new THREE.Mesh(mergeParts(S3), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .35, roughness: .38 })));
+  // blaues Fußraumlicht (weicher Schein an Boden und Fußraumwand)
+  const gl = roadTex(64, 64, (x, W) => { const q = x.createRadialGradient(W / 2, W / 2, 2, W / 2, W / 2, W / 2); q.addColorStop(0, 'rgba(120,190,255,1)'); q.addColorStop(.5, 'rgba(60,130,255,.35)'); q.addColorStop(1, 'rgba(40,110,255,0)'); x.fillStyle = q; x.fillRect(0, 0, W, W); })[1];
+  const glM = new THREE.MeshBasicMaterial({ map: gl, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(.55, .75, 1.3) }), FL = [];
+  for (const sx of [-1, 1]) FL.push([new THREE.PlaneGeometry(.55, .6).rotateX(-Math.PI / 2).translate(sx * .42, .36, .15), w], [new THREE.PlaneGeometry(.5, .3).rotateY(Math.PI).translate(sx * .42, .5, .42), w]);
+  g.add(new THREE.Mesh(mergeParts(FL, true), glM));
   ROAD_DASH = { gbg, gcv, gt, ncv, st, t: 0, temp: 50 };
-  // runde Lüftungsdüsen: farbiger Ring, tiefe Düse, Lamellenkreuz und Drehknopf
-  const redM = new THREE.MeshStandardMaterial({ color: 0xc8141c, emissive: 0x6a0408, roughness: .3, metalness: .4 }), ventM = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: .85 }),
-    finM = new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: .5, metalness: .3 }), chrM = new THREE.MeshStandardMaterial({ color: 0xc9ccd2, roughness: .2, metalness: 1 });
-  const ringG = new THREE.TorusGeometry(0.046, 0.009, 10, 36), cupG = new THREE.CylinderGeometry(0.044, 0.04, 0.03, 28, 1, true).rotateX(Math.PI / 2), bottomG = new THREE.CircleGeometry(0.041, 28),
-    finG = new THREE.BoxGeometry(0.08, 0.005, 0.012), knobG = new THREE.CylinderGeometry(0.011, 0.011, 0.014, 16).rotateX(Math.PI / 2), chrRingG = new THREE.TorusGeometry(0.04, 0.0025, 6, 32);
-  // Positionen per Raycast auf die Armaturenbrett-Fläche gesetzt (Seitendüsen sitzen bündig in der geneigten Front, nicht mehr in der Tür)
-  for (const [x, y, z, tilt, sc] of [[0.68, 0.884, 0.067, 0.35, 0.9], [0.135, 0.955, 0.06, 0, 1], [-0.68, 0.884, 0.067, 0.35, 0.9]]) {
-    const v = new THREE.Group(); v.position.set(x, y, z); v.rotation.set(tilt, Math.PI, 0); v.scale.setScalar(sc); g.add(v);
-    v.add(new THREE.Mesh(ringG, redM)); const ch = new THREE.Mesh(chrRingG, chrM); ch.position.z = -0.004; v.add(ch);
-    const cup = new THREE.Mesh(cupG, ventM); cup.position.z = -0.016; v.add(cup); const bt = new THREE.Mesh(bottomG, ventM); bt.position.z = -0.03; v.add(bt);
-    for (const r of [0.35, 0.35 + Math.PI / 2]) { const f = new THREE.Mesh(finG, finM); f.rotation.z = r; f.position.z = -0.012; v.add(f); }
-    const kn = new THREE.Mesh(knobG, chrM); kn.position.z = -0.006; v.add(kn);
-  }
-  const glow = mk(128, 128, (c, w, h) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(40,70,255,1)'); gr.addColorStop(.6, 'rgba(30,50,255,.45)'); gr.addColorStop(1, 'rgba(20,30,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
-  const glM = new THREE.MeshBasicMaterial({ map: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(1.4, 1.4, 1.4) });
-  for (const x of [0.42, -0.42]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.6).rotateX(-Math.PI / 2), glM); f.position.set(x, 0.36, 0.15); g.add(f); const w = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.3), glM); w.position.set(x, 0.5, 0.42); w.rotation.y = Math.PI; g.add(w); }
   g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   return g;
 }
 
-// Lenkrad nach Foto: Lederkranz mit roter Naht, drei silberne Speichen (links/rechts mit Tastenfeldern, unten als V mit Plakette), Prallplatte mit Chrom-Emblem
 function roadSteeringWheel() {
-  const g = new THREE.Group(), R = 0.188, mk = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-  const leather = mk(1024, 64, (x, w, h) => { x.fillStyle = '#16171a'; x.fillRect(0, 0, w, h); for (let k = 0; k < 6000; k++) { x.fillStyle = `rgba(255,255,255,${Math.random() * .035})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 1); }
-    x.fillStyle = '#b3121c'; for (const v of [0.22, 0.78]) for (let u = 0; u < w; u += 9) x.fillRect(u, v * h - 1.5, 5, 3);
-    x.fillStyle = 'rgba(0,0,0,.6)'; for (const u of [0.22, 0.46, 0.71, 0.96]) x.fillRect(u * w, 0, 3, h); });   // Nähte + Lederstöße
-  leather.wrapS = leather.wrapT = THREE.RepeatWrapping;
-  const rimM = new THREE.MeshStandardMaterial({ map: leather, roughness: .55, metalness: .05 });
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.0205, 14, 72), rimM); rim.scale.set(1, 1, 1.15); g.add(rim);
-  const silver = new THREE.MeshStandardMaterial({ color: 0xc9cdd2, metalness: .92, roughness: .28 }), dark = new THREE.MeshStandardMaterial({ color: 0x0d0e10, roughness: .5, metalness: .1 });
-  const chrome = new THREE.MeshStandardMaterial({ color: 0xe8ecf0, metalness: 1, roughness: .12 });
-  // Prallplatte (leicht oval) + Chrom-Emblem (eigene Form)
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.083, 0.055, 40).rotateX(Math.PI / 2), dark); hub.scale.set(1.08, 0.95, 1); hub.position.set(0, 0.008, 0.03); g.add(hub);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.0035, 8, 36), chrome); ring.scale.set(1.15, 0.85, 1); ring.position.set(0, 0.012, 0.059); g.add(ring);
-  for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.004, 0.003), chrome); w.position.set(sx * 0.011, 0.01, 0.06); w.rotation.z = sx * 0.55; g.add(w); }
-  // seitliche Speichen mit Tastenfeldern
-  const btn = mk(256, 160, (x, w, h) => { x.fillStyle = '#0b0c0e'; x.fillRect(0, 0, w, h); x.strokeStyle = '#3a3d42'; x.lineWidth = 4; x.strokeRect(4, 4, w - 8, h - 8);
-    x.fillStyle = '#e9ecef'; x.font = '700 30px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; [['◄+', 64, 45], ['▶▶|', 192, 45], ['◄–', 64, 115], ['INFO', 192, 115]].forEach(([t, px, py]) => x.fillText(t, px, py));
-    x.fillStyle = '#2a2c30'; x.fillRect(w / 2 - 2, 10, 4, h - 20); x.fillRect(10, h / 2 - 2, w - 20, 4); });
-  for (const sx of [-1, 1]) {
-    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.05, 0.016), silver); sp.position.set(sx * 0.13, 0.0, 0.018); g.add(sp);
-    const lo = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.016, 0.014), silver); lo.position.set(sx * 0.115, -0.04, 0.016); lo.rotation.z = sx * 0.45; g.add(lo);
-    const pan = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.037), new THREE.MeshStandardMaterial({ map: btn, roughness: .5 })); pan.position.set(sx * 0.122, 0.003, 0.0265); g.add(pan);
-  }
-  // untere Speiche: V-Form zum Kranz mit Plakette
-  for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.12, 0.016), silver); b.position.set(sx * 0.03, -0.12, 0.014); b.rotation.z = -sx * 0.2; g.add(b); }
-  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.025, 0.006), silver); plate.position.set(0, -0.155, 0.02); g.add(plate);
+  const g = new THREE.Group(), R = .188, r0 = .0165, S1 = [], S2 = [], S3 = [], L = [], w = new THREE.Color(1, 1, 1), sil = col(0xcfd3d8), hell = col(0xf0f2f4), dk = col(0x0c0d0e);
+  // Lederkranz mit Daumenauflagen bei „zehn vor zwei“
+  const rim = new THREE.TorusGeometry(R, r0, 18, 96), P = rim.attributes.position, dick = a => .0035 * (Math.exp(-(((a - .50) / .17) ** 2)) + Math.exp(-(((a - Math.PI + .50) / .17) ** 2)));
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), a = Math.atan2(y, x), q = Math.hypot(x, y) - R, k = 1 + dick(a) / r0 * (q < 0 ? 1 : .35), e = R + q * k; P.setXYZ(i, Math.cos(a) * e, Math.sin(a) * e, P.getZ(i) * 1.12 * (1 + dick(a) / r0 * .5)); }
+  rim.computeVertexNormals(); { const A = rim.attributes.normal, m = 97; for (let j = 0; j <= 18; j++) { const a = j * m, b = a + 96, v = new THREE.Vector3().fromBufferAttribute(A, a).add(new THREE.Vector3().fromBufferAttribute(A, b)).normalize(); A.setXYZ(a, v.x, v.y, v.z); A.setXYZ(b, v.x, v.y, v.z); } for (let i = 0; i < m; i++) { const a = i, b = 18 * m + i, v = new THREE.Vector3().fromBufferAttribute(A, a).add(new THREE.Vector3().fromBufferAttribute(A, b)).normalize(); A.setXYZ(a, v.x, v.y, v.z); A.setXYZ(b, v.x, v.y, v.z); } }   // Naht des Rings glätten
+  L.push([rim, w]);
+  // rote Naht innen am Kranz, schräge Stiche
+  for (let i = 0; i < 150; i++) { const a = i / 150 * Math.PI * 2, t = 2.42, f = (b, u) => { const k = dick(b), e = R + Math.cos(u) * (r0 + k) * 1.012; return [Math.cos(b) * e, Math.sin(b) * e, Math.sin(u) * (r0 + k * .5) * 1.13]; }; S3.push([rod(f(a - .009, t - .06), f(a + .009, t + .06), .00085, 5), w]); }
+  // gewölbte Prallplatte mit Fuge
+  const pr = [[0, .056], [.02, .0553], [.038, .0528], [.052, .0484], [.0605, .0425], [.0645, .036], [.066, .028], [.066, .010]].map(p => new THREE.Vector2(p[0], p[1])).reverse();
+  L.push([new THREE.LatheGeometry(new THREE.SplineCurve(pr).getPoints(28), 56).rotateX(Math.PI / 2).scale(1.1, .98, 1).translate(0, .004, 0), w]);
+  S2.push([new THREE.CylinderGeometry(.071, .078, .034, 48).rotateX(Math.PI / 2).scale(1.1, .98, 1).translate(0, .004, .009), dk]);
+  // Emblem: kleiner Chromring mit Schwinge
+  S1.push([new THREE.TorusGeometry(.0165, .0014, 8, 44).scale(1.16, .92, 1).translate(0, .008, .0562), hell]);
+  const bogen = new THREE.CatmullRomCurve3([[-.0175, .0125], [-.009, .0105], [-.003, .0065], [0, .001], [.003, .0065], [.009, .0105], [.0175, .0125]].map(p => new THREE.Vector3(p[0], p[1], .0565))); S1.push([new THREE.TubeGeometry(bogen, 28, .0013, 6), hell]);
+  // seitliche Speichen: silberner Rahmen, Tastenfeld darin
+  for (const s of [-1, 1]) { const q = new THREE.Shape(); q.moveTo(s * .060, .029); q.quadraticCurveTo(s * .10, .031, s * .150, .020); q.quadraticCurveTo(s * .1765, .014, s * .1765, .002); q.quadraticCurveTo(s * .1765, -.006, s * .160, -.013); q.quadraticCurveTo(s * .115, -.030, s * .070, -.052); q.lineTo(s * .052, -.036); q.closePath();
+    S1.push([platte(q, .012, .003).translate(0, 0, .010), sil]); S2.push([platte(rundRect(.066, .036, .008), .007, .002).translate(s * .1115, .001, .0195), dk]); S2.push([platte(rundRect(.040, .010, .004), .005, .0015).rotateZ(s * .44).translate(s * .0985, -.0285, .0205), dk]); }
+  { const q = new THREE.Shape(); q.moveTo(-.044, -.050); q.lineTo(-.024, -.150); q.quadraticCurveTo(-.022, -.176, 0, -.177); q.quadraticCurveTo(.022, -.176, .024, -.150); q.lineTo(.044, -.050); q.closePath(); const h = new THREE.Path(); h.moveTo(-.024, -.060); h.lineTo(-.0105, -.138); h.quadraticCurveTo(0, -.147, .0105, -.138); h.lineTo(.024, -.060); h.closePath(); q.holes.push(h); S1.push([platte(q, .012, .003).translate(0, 0, .008), sil]); }
+  // Symbole auf den Tasten
+  const [, bt] = roadTex(512, 128, x => { x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = x.strokeStyle = '#eef1f4'; x.lineWidth = 3; x.font = '600 30px system-ui,sans-serif';
+    for (const k of [0, 1]) { const o = k * 256; x.globalAlpha = .28; x.beginPath(); x.moveTo(o + 128, 14); x.lineTo(o + 128, 114); x.moveTo(o + 20, 64); x.lineTo(o + 236, 64); x.stroke(); x.globalAlpha = 1; }
+    x.fillText('+', 70, 36); x.fillText('–', 70, 92); x.beginPath(); x.moveTo(170, 24); x.lineTo(188, 36); x.lineTo(170, 48); x.moveTo(190, 24); x.lineTo(208, 36); x.lineTo(190, 48); x.fill(); x.beginPath(); x.moveTo(206, 80); x.lineTo(188, 92); x.lineTo(206, 104); x.moveTo(186, 80); x.lineTo(168, 92); x.lineTo(186, 104); x.fill();
+    x.font = '700 24px system-ui,sans-serif'; x.fillText('RES', 326, 36); x.fillText('SET', 326, 92); x.beginPath(); x.arc(446, 38, 13, Math.PI * .85, Math.PI * 2.15); x.moveTo(446, 38); x.lineTo(454, 29); x.stroke(); x.fillText('OFF', 446, 92); });
+  const T = [0, 1].map(k => { const q = new THREE.PlaneGeometry(.060, .031), u = q.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, (k + u.getX(i)) / 2); return [q.translate((k ? 1 : -1) * .1115, .001, .0268), w]; });
+  g.add(new THREE.Mesh(mergeParts(L), roadLeder({ color: 0x1b1b1d, roughness: .58, metalness: 0 }, 0, 11, .45)));
+  g.add(new THREE.Mesh(mergeParts(S1), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .9, roughness: .3 })));
+  g.add(new THREE.Mesh(mergeParts(S2), new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .05, roughness: .4 })));
+  g.add(new THREE.Mesh(mergeParts(S3), new THREE.MeshStandardMaterial({ color: 0xb5141d, roughness: .7 })));
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  g.add(new THREE.Mesh(mergeParts(T, true), new THREE.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, color: new THREE.Color(.75, .75, .75) })));
   return g;
 }
 
@@ -19989,17 +20089,17 @@ function roadDashTick(dt) {
   D.rpm = (D.rpm ?? 900) + (tr - (D.rpm ?? 900)) * 0.45; D.kmh = (D.kmh ?? 0) + (pl.v * 3.6 - (D.kmh ?? 0)) * 0.6; D.temp = Math.min(92, D.temp + 0.03);
   if (D.flip) {   // Instrumente
     const c = D.gcv.getContext('2d'); c.drawImage(D.gbg, 0, 0);
-    const nd = (x, y, r, f, col) => { const a = Math.PI * 0.75 + Math.PI * 1.5 * Math.max(0, Math.min(1.02, f)); c.strokeStyle = col; c.lineWidth = r * 0.055; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x - Math.cos(a) * r * 0.14, y - Math.sin(a) * r * 0.14); c.lineTo(x + Math.cos(a) * r * 0.82, y + Math.sin(a) * r * 0.82); c.stroke();
-      c.fillStyle = '#1b1d22'; c.beginPath(); c.arc(x, y, r * 0.12, 0, 7); c.fill(); c.strokeStyle = '#555a62'; c.lineWidth = 2; c.stroke(); };
-    nd(200, 200, 130, (D.temp - 40) / 120, '#ff3b2f'); nd(512, 180, 170, D.rpm / 8000, '#ff3b2f'); nd(824, 200, 130, D.kmh / 360, '#ff3b2f');
-    c.fillStyle = '#f2f4f8'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 44px system-ui,sans-serif'; c.fillText(lights ? 'N' : String(gi.g), 512, 285);
-    c.font = '700 26px system-ui,sans-serif'; c.fillText(Math.round(D.kmh) + ' km/h', 824, 335);
-    if (D.rpm > 6900) { c.fillStyle = '#ff2a20'; c.beginPath(); c.arc(512, 335, 9, 0, 7); c.fill(); }
-    D.gt.needsUpdate = true; return;
+    const nd = ([x, y, r], f) => { const a = RK.a0 + (RK.a1 - RK.a0) * Math.max(0, Math.min(1.02, f)), ca = Math.cos(a), sa = Math.sin(a); c.fillStyle = '#f6f7f8'; c.beginPath(); c.moveTo(x - ca * r * .16 - sa * r * .028, y - sa * r * .16 + ca * r * .028); c.lineTo(x + ca * r * .86 - sa * r * .012, y + sa * r * .86 + ca * r * .012); c.lineTo(x + ca * r * .86 + sa * r * .012, y + sa * r * .86 - ca * r * .012); c.lineTo(x - ca * r * .16 + sa * r * .028, y - sa * r * .16 - ca * r * .028); c.fill();
+      c.fillStyle = '#131417'; c.beginPath(); c.arc(x, y, r * .11, 0, 7); c.fill(); c.strokeStyle = '#3c4046'; c.lineWidth = 2; c.stroke(); };
+    const [tx, ty] = RK.tempo, [dx, dy] = RK.dreh;
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f6f7f8'; c.font = '700 40px system-ui,sans-serif'; c.fillText(Math.round(D.kmh), tx + 62, ty + 60);
+    c.fillStyle = '#17191d'; c.fillRect(dx + 34, dy + 44, 62, 66); c.strokeStyle = '#3c4149'; c.lineWidth = 2; c.strokeRect(dx + 34, dy + 44, 62, 66); c.fillStyle = D.rpm > 6900 ? '#ff4136' : '#f6f7f8'; c.font = '800 56px system-ui,sans-serif'; c.fillText(lights ? 'N' : String(gi.g), dx + 65, dy + 80);
+    c.fillStyle = '#e8ecf0'; c.font = '600 24px system-ui,sans-serif'; c.fillText(Math.round(D.temp) + ' °C', RK.rund[0], RK.rund[1] + 60);
+    nd(RK.dreh, D.rpm / 8000); nd(RK.tempo, D.kmh / 360);
+    D.gt.needsUpdate = true; roadSpiegel(); return;
   }
   // Navigation: Karte in Fahrtrichtung, perspektivisch geneigt
-  const c = D.ncv.getContext('2d'), W = 512, H = 288, cx = W / 2, hy = 58, B = 90, Hc = 60, F = 190 * B / Hc;
+  const c = D.ncv.getContext('2d'), W = 672, H = 288, cx = W / 2, hy = 58, B = 90, Hc = 60, F = 190 * B / Hc;
   const sh = Math.sin(pl.h), ch = Math.cos(pl.h);
   const prj = (x, z, o) => { const dx = x - pl.x, dz = z - pl.z, f = dx * sh + dz * ch, r = -dx * ch + dz * sh, d = f + B; if (d < 12) return false; o[0] = cx + r * F / d; o[1] = hy + Hc * F / d; o[2] = d; return true; };
   const gr = c.createLinearGradient(0, hy, 0, H); gr.addColorStop(0, '#0d1a14'); gr.addColorStop(1, '#1d3326'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
@@ -20037,9 +20137,9 @@ function roadDashTick(dt) {
 // Handrahmen: Griffachse = y, Griffmitte = Ursprung, +z zum Fahrer, Außenseite = sx·x. rg = Griff- bzw. Kranzradius.
 const _ay = new THREE.Vector3(0, 1, 0), _ad = new THREE.Vector3(), _aw = new THREE.Vector3();
 function capsBetween(a, b, r, col) { const d = new THREE.Vector3().subVectors(b, a), L = d.length(), g = new THREE.CapsuleGeometry(r, Math.max(0.001, L), 5, 12);
-  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(_ay, d.normalize())); g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); return [g, col]; }
+  g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); return [g, col]; }
 function handGeo(sx, rgReal, k = 1.3, road = false) {   // k: Handschuhgröße relativ zu einer Hand am dünnen Griff – gebaut am Griff rg/k, dann um die Griffachse mit k skaliert (Finger liegen wieder auf dem echten Griff)
-  const rg = rgReal / k, P = [], V = (x, y, z) => new THREE.Vector3(x, y, z), glove = col(road ? 0x2c2624 : 0xe6e8ec), grip = col(road ? 0x1c1817 : 0x3a3d44), band = col(road ? 0x3b3330 : 0x1b1d21), seam = col(road ? 0x8a7660 : 0xffffff);   // Formel-Handschuh: helle Grundfarben – das Material färbt sie in der Teamfarbe ein (armsTick)   // Roadster: dunkle Leder-Fahrhandschuhe
+  const rg = rgReal / k, P = [], V = (x, y, z) => new THREE.Vector3(x, y, z), glove = col(road ? 0x1d1d1f : 0xe6e8ec), grip = col(road ? 0x121213 : 0x3a3d44), band = col(road ? 0x2a2a2d : 0x1b1d21), seam = col(road ? 0x3a3a3e : 0xffffff);   // Formel-Handschuh: helle Grundfarben – das Material färbt sie in der Teamfarbe ein (armsTick)   // Roadster: dunkle Leder-Fahrhandschuhe
   const d2r = Math.PI / 180, arc = (R, ph, y) => V(sx * R * Math.cos(ph * d2r), y, R * Math.sin(ph * d2r));   // φ: 0 = außen, +90 = zum Fahrer, -90 = von ihm weg
   // vier Finger: Knöchel außen-hinten am Griff, Glieder legen sich um die Rückseite nach innen (vom Fahrer aus großteils verdeckt)
   [[0.03, 0.0112, 1], [0.0085, 0.0118, 1.05], [-0.0125, 0.0112, 0.98], [-0.032, 0.0098, 0.86]].forEach(([y, r, ln]) => {
@@ -20061,7 +20161,15 @@ function handGeo(sx, rgReal, k = 1.3, road = false) {   // k: Handschuhgröße r
 const HAND_W = rg => [(rg / 1.3 + 0.017) * Math.cos(58 * Math.PI / 180) * 1.3, -0.068, (rg / 1.3 + 0.017) * Math.sin(58 * Math.PI / 180) * 1.3 + 0.012];   // Handgelenk: außen-fahrerseitig unter dem Handrücken   // Handgelenk (Handrahmen, rechte Hand; x wird mit sx gespiegelt)
 function makeArms(overlay, rg, road = false) {
   const g = new THREE.Group(), side = [], hm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, metalness: 0 });
-  const suit = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .88 }), cuffM = new THREE.MeshStandardMaterial({ color: road ? 0x2c2624 : 0xd7dadf, roughness: road ? .6 : .85 }), strapM = new THREE.MeshStandardMaterial({ color: 0x23262b, roughness: .7 });
+  const suit = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .88 }), cuffM = new THREE.MeshStandardMaterial({ color: road ? 0x1d1d1f : 0xd7dadf, roughness: road ? .6 : .85 }), strapM = new THREE.MeshStandardMaterial({ color: 0x23262b, roughness: .7 });
+  if (road) { suit.onBeforeCompile = sh => {   // Jackenärmel: Stofffalten und Gewebe, Lage im Ärmel statt Textur
+      sh.vertexShader = 'varying vec3 vAe;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAe = position;');
+      sh.fragmentShader = 'varying vec3 vAe; uniform mat3 normalMatrix; float aeF;\n' + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float aw = atan(vAe.x, vAe.z), ay = vAe.y * 34. + sin(aw * 2. + vAe.y * 9.) * 1.5 + sin(aw * 3. - vAe.y * 17.) * .7, am = .35 + .65 * smoothstep(-.4, .8, sin(aw + vAe.y * 11.));
+          aeF = cos(ay) * am; float ag = sin(ay) * am; diffuseColor.rgb *= 1. + .5 * ag - .2 * smoothstep(.5, 1., -ag); diffuseColor.rgb *= .94 + .06 * sin(aw * 190.) * sin(vAe.y * 1500.);`)
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = normalize(normal + normalize(normalMatrix * vec3(0., 1., 0.)) * aeF * -.85);'); };
+    suit.customProgramCacheKey = () => 'aermel'; }
   for (const sx of [-1, 1]) {
     const hand = new THREE.Mesh(handGeo(sx, rg, 1.3, road), hm);
     const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.047, 1, 18, 1).translate(0, 0.5, 0), suit);   // Ärmel: Länge über scale.y
@@ -20114,7 +20222,7 @@ function armsTick() {
     const E = (pl.mesh.tp && pl.mesh.tp.M.elb) || [0.11, -0.46, 0.33];   // Ellbogen-Zielpunkt (Lenkrad-Koordinaten): INNERHALB der Cockpitbreite und tief – sonst stachen die Unterarme beim Lenken durch Seitenwand und Halo
     for (const a of A.side) { const x0 = a.sx * 0.2, y0 = -0.01; poseArm(a, x0 * c - y0 * s2, x0 * s2 + y0 * c, 0.02, ang, a.sx * E[0], E[1], E[2]); }
   } else if (pl.mesh.swSpin && pl.mesh.swSpin.parent) {   // Roadster (rundes Lenkrad): Hände auf 9 und 3 Uhr, wandern mit dem Einschlag am Kranz entlang
-    const A = ARMS.road ||= makeArms(false, 0.023, true), piv = pl.mesh.swSpin.parent; A.suit.color.setHex(pl.mesh.kart ? col : 0x2b3442);   // Straßenauto: Jackenärmel statt Rennanzug
+    const A = ARMS.road ||= makeArms(false, 0.023, true), piv = pl.mesh.swSpin.parent; A.suit.color.setHex(pl.mesh.kart ? col : 0x25282d);   // Straßenauto: Jackenärmel statt Rennanzug
     if (A.g.parent !== piv) piv.add(A.g);
     const spin = -steer * 1.6, R = 0.188;
     for (const a of A.side) { const ang = (a.sx < 0 ? Math.PI : 0) + spin; poseArm(a, Math.cos(ang) * R, Math.sin(ang) * R, 0, ang - (a.sx < 0 ? Math.PI : 0), a.sx * 0.27, -0.27, 0.38); }
