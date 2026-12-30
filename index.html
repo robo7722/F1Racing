@@ -6395,7 +6395,7 @@ function roadSteeringWheel() {
   return g;
 }
 
-const ROADBIN = await fetch('./roadcar.bin').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+const [ROADBIN, HANDBIN] = await Promise.all(['./roadcar.bin', './hand_rund.bin'].map(u => fetch(u).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)));
 // Aufkleber des Roadsters, 1:1 von den Fotos des echten Autos (gebaut von tools/sticker/mx5/bauen.py): Bogen MX5.png + fertiges Netz MX5.json,
 // das 3 mm über Lack bzw. Scheibe liegt. Fehlt eine der Dateien, zeichnet roadPaint() die alte, grobe Fassung.
 const ROADSTK = !ROADBIN ? null : await Promise.all([fetch('./liveries/MX5.json').then(r => r.ok ? r.json() : null).catch(() => null),
@@ -20309,6 +20309,28 @@ function handWeich(sx, rg) {
     if (u !== V[ix(i, j, k + 1)] < 0) quad(id[ix(i - 1, j - 1, k)], id[ix(i, j - 1, k)], id[ix(i, j, k)], id[ix(i - 1, j, k)], u); }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); G.setIndex(I); return aussenRum(G);
 }
+// Hand des Roadsters aus tools/fahrer/hand_feld.py (rechte Hand im Rahmen des Griffs); aLage = Lage entlang der Hand, Finger, Abstand zum Handgelenk, Griffseite
+function handRund() {
+  const h = new Uint32Array(HANDBIN, 0, 2), n = h[0], P = new Int16Array(HANDBIN, 8, n * 4), L = new Int16Array(HANDBIN, 8 + n * 8, n * 4), N = new Int8Array(HANDBIN, 8 + n * 16, n * 4), I = new Uint16Array(HANDBIN, 8 + n * 20, h[1]);
+  const p = new Float32Array(n * 3), q = new Float32Array(n * 3), c = new Float32Array(n * 3); for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { p[i * 3 + k] = P[i * 4 + k] / 32767 * .16; q[i * 3 + k] = N[i * 4 + k] / 127; c[i * 3 + k] = Math.max(0, P[i * 4 + 3] / 32767); }
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(p, 3)); G.setAttribute('normal', new THREE.BufferAttribute(q, 3)); G.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  G.setAttribute('aLage', new THREE.BufferAttribute(L.slice(), 4, true)); G.setIndex(new THREE.BufferAttribute(I.slice(), 1)); return aussenRum(G);
+}
+// Fahrhandschuh aus Leder: Nähte zwischen den Fingern und an deren Seiten, Riegel am Handgelenk, Handfläche abgesetzt
+function handLeder(o) {
+  const m = roadLeder(o, 0, 16, .4), f = m.onBeforeCompile;
+  m.onBeforeCompile = sh => { f(sh); sh.vertexShader = 'attribute vec4 aLage; varying vec4 vLa;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLa = aLage * vec4(8., 8., .1, 4.);');
+    sh.fragmentShader = 'varying vec4 vLa; float hNa;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      { float sl = vLa.x, sq = vLa.y, cw = vLa.z, gx = vLa.w, fg = fwidth(gx) + 1e-4, fc = fwidth(cw) + 1e-5, fl = min(fwidth(sl), .2) + 1e-4, fq = min(fwidth(sq), .3) + 1e-4, lat = abs(normalize(vRN).y);
+        #define HB(x, a, b, f) (smoothstep((a) - (f), (a) + (f), x) * (1. - smoothstep((b) - (f), (b) + (f), x)))
+        #define HL(x, a, w, f) (1. - smoothstep((w), (w) + 1.3 * (f), abs((x) - (a))))
+        float fest = 1. - smoothstep(.02, .06, max(fwidth(sl), fwidth(sq) * .6)), vorn = 1. - smoothstep(-.012, 0., cw), pad = smoothstep(.38 - fg, .38 + fg, gx) * vorn, bk = (1. - pad) * vorn, fin = smoothstep(-.45, -.25, sq);
+        float zw = min(min(abs(sq - .5), abs(sq - 1.5)), abs(sq - 2.5)), rg = HB(cw, .0116, .0264, fc), seite = fin * smoothstep(1.02, 1.12, sl) * (1. - pad) * fest * HL(lat, .68, .012, fwidth(lat));
+        float na = fin * bk * max(HB(sl, .15, .86, fl) * HL(zw, 0., .03, fq) * fest, seite), kante = HL(gx, .38, .015, fg) * vorn + HL(cw, .0116, .0004, fc) + HL(cw, .0264, .0004, fc), st = step(.35, fract((vRP.x + vRP.y + vRP.z) * 420.));
+        hNa = clamp(na + kante, 0., 1.); diffuseColor.rgb *= (1. - .28 * pad) * (1. - .30 * rg) * (1. - .45 * clamp(na, 0., 1.) * mix(1., st, .5) - .35 * clamp(kante, 0., 1.)); }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .75, hNa);'); };
+  const k = m.customProgramCacheKey(); m.customProgramCacheKey = () => k + 'hand1'; return m;
+}
 // Jackenärmel: y = 0 am Handgelenk bis 1 am Ellbogen, Falten als wirkliche Form, Bündchen vorn umgeschlagen
 function aermelGeo() {
   const nu = 40, nv = 64, P = [], I = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const a = i / nu * Math.PI * 2, t = j / nv, v = Math.max(0, (t - .06) / .94);
@@ -20334,13 +20356,13 @@ function makeArms(overlay, rg, road = false) {
           float aw = atan(vAe.x, vAe.z), kw = aw * 60. + vAe.y * 520., kn = 1. - smoothstep(.6, 2.2, fwidth(kw)); diffuseColor.rgb *= 1. + .16 * sin(kw) * kn;
           float nh = abs(vAe.y - .052); diffuseColor.rgb *= 1. - .45 * (1. - smoothstep(.003, .006, nh));`); };
     suit.customProgramCacheKey = () => 'aermel2'; }
-  const HW_ = road ? handWeich(1, rg) : null, hr = road ? roadLeder({ color: 0x34343a, vertexColors: true, roughness: .5, metalness: 0 }, 0, 16, .4) : null, AE = road ? aermelGeo() : null;
+  const NEU = road && !!HANDBIN, HW_ = road ? (NEU ? handRund() : handWeich(1, rg)) : null, hr = road ? (NEU ? handLeder : o => roadLeder(o, 0, 16, .4))({ color: 0x34343a, vertexColors: true, roughness: .5, metalness: 0 }) : null, AE = road ? aermelGeo() : null;
   for (const sx of [-1, 1]) {
     if (road) {   // Roadster: durchgehende Hand, Handschuhschaft mit Riegel, Jackenärmel
       let hg = HW_; if (sx < 0) { hg = HW_.clone(); for (const n of ['position', 'normal']) { const A = hg.attributes[n]; for (let i = 0; i < A.count; i++) A.setX(i, -A.getX(i)); } aussenRum(hg); }
       const hand = new THREE.Mesh(hg, hr), fore = new THREE.Mesh(AE, suit), dr = (p, m) => new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(p.map(q => new THREE.Vector2(q[0], q[1]))).getPoints(14), 40), m);
       const cuff = dr([[.0268, -.008], [.0285, -.001], [.0302, .020], [.0318, .040], [.0322, .050]], cuffM), strap = dr([[.0290, .006], [.0312, .008], [.0316, .016], [.0312, .024], [.0296, .026]], strapM); cuffM.side = strapM.side = THREE.DoubleSide;
-      g.add(fore, cuff, strap, hand); for (const o of [fore, cuff, strap, hand]) o.frustumCulled = false; side.push({ sx, fore, cuff, strap, hand, w: [.034, -.080, .056], vor: .030 }); continue; }
+      g.add(fore, hand); if (!NEU) g.add(cuff, strap); for (const o of [fore, cuff, strap, hand]) o.frustumCulled = false; side.push({ sx, fore, cuff, strap, hand, w: NEU ? [.034, -.068, .058] : [.034, -.080, .056], vor: NEU ? .036 : .030 }); continue; }
     const hand = new THREE.Mesh(handGeo(sx, rg, 1.3, road), hm);
     const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.047, 1, 18, 1).translate(0, 0.5, 0), suit);   // Ärmel: Länge über scale.y
     const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.043, 0.09, 18, 1, true).translate(0, 0.045, 0), cuffM);   // Handschuh-Stulpe über dem Ärmel
@@ -20357,7 +20379,7 @@ function poseArm(a, gx, gy, gz, rz, ex, ey, ez) {
   const c = Math.cos(rz), s2 = Math.sin(rz), wx = a.sx * a.w[0], wy = a.w[1]; _aw.set(gx + wx * c - wy * s2, gy + wx * s2 + wy * c, gz + a.w[2]);
   _ad.set(ex - _aw.x, ey - _aw.y, ez - _aw.z); const L = _ad.length(); _ad.normalize();
   for (const o of [a.fore, a.cuff, a.strap]) { o.position.copy(_aw); o.quaternion.setFromUnitVectors(_ay, _ad); }
-  if (a.vor) a.fore.position.addScaledVector(_ad, a.vor);
+  if (a.vor) a.fore.position.addScaledVector(_ad, a.vor * (1 - .45 * Math.min(1, Math.abs(rz))));   // im geknickten Handgelenk rückt der Ärmel nach
   a.fore.scale.set(1, Math.max(0.01, L), 1);
 }
 // Lenkrad im Auto für die Außenansicht (F1/F2, alle Autos): Kopie des Cockpit-Lenkrads (Carbon-Körper + Griffe/Tasten, ohne Display), normal gezeichnet.
@@ -20398,7 +20420,7 @@ function armsTick() {
     const A = ARMS.road ||= makeArms(false, 0.023, true), piv = pl.mesh.swSpin.parent; A.suit.color.setHex(pl.mesh.kart ? col : 0x2f343c);   // Straßenauto: Jackenärmel statt Rennanzug
     if (A.g.parent !== piv) piv.add(A.g);
     const spin = -steer * 1.6, R = 0.188;
-    for (const a of A.side) { const ang = (a.sx < 0 ? Math.PI : 0) + spin; poseArm(a, Math.cos(ang) * R, Math.sin(ang) * R, 0, ang - (a.sx < 0 ? Math.PI : 0), a.sx * 0.27, -0.27, 0.38); }
+    for (const a of A.side) { const ang = (a.sx < 0 ? Math.PI : 0) + spin; const gx = Math.cos(ang) * R, gy = Math.sin(ang) * R; poseArm(a, gx, gy, 0, spin * (a.vor > .03 ? .65 : 1), a.sx * .27 + .5 * (gx - a.sx * R), -.27 + .8 * gy, .38); }   // Hand dreht sich im Griff nur zu zwei Dritteln mit, der Ellbogen folgt der Hand: sonst knickt das Handgelenk ab (Stulpe klaffte)
   }
 }
 let cockOn = null;   // Spielerauto, dessen Cockpit gerade „geöffnet“ ist (Innenraum sichtbar, Abdeckung verworfen)

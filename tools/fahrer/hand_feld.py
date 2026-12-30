@@ -138,3 +138,7 @@ if __name__ == '__main__':
     w = np.radians(15); U = np.array([0, .77875, .62733]); SW = np.array([0, .6228, -.0284])
     C, D = SW + np.array([-.19 * np.cos(w), 0, 0]) + .19 * np.sin(w) * U, np.array([np.sin(w), 0, 0]) + np.cos(w) * U
     einsetzen('kartfahrer.bin', .0192, C, D, ziel=1700, daumen='um'); einsetzen('kartfahrer.bin', .0192, C, D, daumen='um', reg=4)
+    # Roadster (MX-5): eine rechte Hand im eigenen Rahmen, im Spiel für links gespiegelt (makeArms)
+    m = Hand(.023, [.034, -.068, .058], [.048, -.19, .324], 'um').netz(); g16 = lambda a, k: np.round(np.clip(a / k, -1, 1) * 32767).astype('<i2')
+    P = np.column_stack([g16(m['v'], .16), g16(m['ao'], 1)]); L = np.column_stack([g16(m['sl'], 8), g16(m['sq'], 8), g16(m['t'], .1), g16(m['gx'], 4)]); N = np.zeros((len(P), 4), 'i1'); N[:, :3] = np.round(m['n'] * 127)
+    open('hand_rund.bin', 'wb').write(struct.pack('<II', len(P), m['f'].size) + P.tobytes() + L.tobytes() + N.tobytes() + m['f'].astype('<u2').tobytes()); print('hand_rund.bin', len(P), len(m['f']), np.abs(m['v']).max())
