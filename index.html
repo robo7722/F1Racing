@@ -1517,6 +1517,17 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .m3s .bk.ldb{overflow:hidden}.m3s .ldb>i{width:40%;background:#fff;animation:m3ld 1.5s linear infinite}@keyframes m3ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 .m3s .zl{position:relative;height:40px;border-bottom:1px solid rgba(255,255,255,.1)}.m3s .zl.wahl{background:#fff;color:#0a0b0e}
 .m3s .m3in{background:rgba(255,255,255,.1);border:0;border-bottom:3px solid #e10600;color:#fff;font-size:22px;font-weight:700;padding:0 14px;outline:0;user-select:text;-webkit-user-select:text}.m3s .m3in:focus{background:rgba(255,255,255,.18)}
+#hub.overlay.m3on { padding: 0 !important; background: #08090b !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+#hub.m3on::after, #hub.m3on::before, #hub.m3on .xh, #hub.m3on #hub-hero { display: none !important; }
+#hub.m3on .xw { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; clip-path: none !important; animation: none !important; transform: none !important; pointer-events: none; overflow: visible !important; }
+#hub.m3on .xp { position: absolute; left: var(--hx); top: var(--hy); width: var(--hb); height: var(--hh); zoom: var(--hz); overflow-y: auto; padding: 0 0 24px !important; margin: 0 !important; pointer-events: auto; background: none !important; scrollbar-width: none; }
+#hub.m3on .xmodal { pointer-events: auto; }
+.m3s .lk { background: none; border: 0; padding: 0; height: 40px; color: #fff; font: 600 14px 'Titillium Web', sans-serif; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; cursor: pointer; }
+.m3s .abs > * { position: absolute; }
+#hub.m3on :is(.xgp, .xrs, .xnw, .xtable) { background: #171a20; border: 0; border-top-color: transparent; box-shadow: none; clip-path: none; }
+#hub.m3on .xsheet { background: #171a20; border: 0; box-shadow: 0 20px 60px #000; clip-path: none; }
+#hub.m3on :is(.xchip, .xb) { background: #171a20; border: 0; box-shadow: none; clip-path: none; height: 44px; font: 600 14px 'Titillium Web', sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.75); }
+#hub.m3on :is(.xchip.on, .xb.pri) { background: #fff; color: #0d0f13; }
 /* M3-CSS-ENDE */
 </style>
 </head>
@@ -21604,6 +21615,68 @@ Object.assign(M3VON, { career: 'karriere', season: 'saison', name: 'neu' });
 function m3nameLesen() { const e = M3.el && M3.el.querySelector('.m3in'); if (e) { MENU.cName = e.value; e.blur(); } }
 document.addEventListener('keydown', e => { if (e.target.classList && e.target.classList.contains('m3in')) { e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); } }, true);
 document.addEventListener('focusout', e => { if (e.target.classList && e.target.classList.contains('m3in')) { MENU.cName = e.target.value; setTimeout(() => { if (M3.on && M3.pg === 'neu') m3render(); }, 350); } });
+
+// ===== F1 Hub: nächstes Rennen links, Tabellen, Ergebnisse und News rechts; Kalender als eigene Seite =====
+const HB = { r: 'f', ser: 'f1', pg: 'haupt' };   // Reiter f Fahrer, t Teams, r Ergebnisse, n News · Seite haupt, alle, kal
+const HB_ORT = [[/bahrain|sachir/, 'bhr'], [/dschidda|jeddah|saudi/, 'jed'], [/melbourne|austral/, 'mel'], [/suzuka|japan/, 'suz'], [/shanghai|china/, 'chn'], [/miami/, 'mia'], [/vegas/, 'vegas'], [/austin|usa/, 'cota'], [/montr|kanada/, 'mtl'], [/monaco/, 'mc'], [/silverstone|gro(ß|ss)brit/, 'sil'], [/spielberg|(ö|oe)sterreich/, 'rbr'], [/spa\b|belgien/, 'spa'], [/budapest|ungarn/, 'hun'], [/monza|italien/, 'monza'], [/madrid/, 'mad'], [/barcelona|spanien/, 'bcn'], [/zandvoort|niederlande/, 'zan'], [/baku|aserb/, 'baku'], [/singapur/, 'sgp'], [/mexiko/, 'mex'], [/paulo|brasil/, 'bra'], [/katar|lusail/, 'qat'], [/abu dhabi/, 'yas']];
+const hbEsc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const hbStrecke = n => { const s = String(n).toLowerCase(), f = HB_ORT.find(([m, k]) => m.test(s) && TRACKS[k]); return f ? f[1] : ''; };
+const hbNorm = n => String(n).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+function hbTeam(n) { const k = hbNorm(n), T = HB.ser === 'f1' ? F1_TEAMS : F2_TEAMS; if (!k) return ''; return Object.keys(T).sort((a, b) => T[b].name.length - T[a].name.length).find(t => { const m = hbNorm(T[t].name); return k.includes(m) || m.includes(k) || k.slice(0, 5) === m.slice(0, 5); }) || ''; }
+function hbZeile(r, i, x, y, b, h) {   // eine Tabellenzeile: Platz, Logo, Name, Punkte, darunter der Punktebalken in Teamfarbe
+  const tm = HB.dt === 't' ? r[0] : r[1], k = hbTeam(tm), c = F1Hub.tcol(tm) || '#8a8f98', max = Math.max(1, HB.max), kl = h < 34;
+  return m3tx(i + 1, x, y + (kl ? 8 : 9), kl ? 13 : 16, 'k', 'width:26px;') + (k ? `<img alt="" src="logos/${k}.png" onerror="this.remove()" style="${m3at(x + 28, y + (kl ? -1 : -2), 40, kl ? 32 : 38)}object-fit:contain">` : '') +
+    m3tx(hbEsc(r[0]), x + 76, y + 5, kl ? 14 : 17, 't f7', '', b - 130) + `<div class="t f7 rr" style="${m3at(x + b - 60, y + 5, 60)}font-size:${kl ? 14 : 17}px">${r[2]}</div>` +
+    `<div style="${m3at(x + 76, y + h - 9, Math.max(3, (b - 76) * r[2] / max), 3)}background:${c}"></div>`;
+}
+function hbDaten() { const d = F1Hub.std(HB.ser + (HB.dt === 't' ? 't' : 'd')); HB.max = d.r[0] ? +d.r[0][2] : 1; HB.stand = (String(d.s).match(/Stand.*$/) || [''])[0]; return d.r; }
+const hbSer = (x, y) => m3seg('hbSer', [['f1', 'F1'], ['f2', 'F2']], HB.ser, x, y, 116, 34, 14);
+const hbLink = (t, m, x, y) => `<button class="lk" data-m="${m}" style="${m3at(x, y)}">${t}</button>`;
+const M3H = {
+  haupt({ W, H, hoch, L, R }) {
+    const n = F1Hub.next(), k = hbStrecke(n.g), ort = k ? m3name(k) : (n.g.match(/\(([^)]*)\)/) || [0, n.g])[1], tab = HB.r === 'f' || HB.r === 't';
+    HB.dt = HB.r; const rs = tab ? hbDaten() : [];
+    const kopf = m3ib('zu', 16, 14, 'hbZu', 'Zurück') + m3K('F1 Hub', 74, 24, 25, 'text-shadow:0 1px 6px #000;');
+    const seg = (x, y, w) => m3seg('hbR', [['f', 'Fahrer'], ['t', 'Teams'], ['r', 'Ergebnisse'], ['n', 'News']], HB.r, x, y, w, 44, 14);
+    const links = [k ? ['Diese Strecke fahren', 'hbFahr'] : 0, ['Ganzer Kalender', 'hbKal']].filter(Boolean);
+    const bild = k ? m3st(k) : 'st_mel', leer = `<div class="t g" style="font-size:15px;white-space:normal;`;
+    if (hoch) {
+      const by = 312, y0 = by + 60, u = H - 58, h = Math.min(44, Math.max(37, (u - y0) / 10)), a = Math.floor((u - y0) / h);
+      return m3bi(bild, -L, 0, W + L + R, by, '50% 40%') + m3vl(-L, 0, W + L + R, by + 1, 'linear-gradient(0deg,#0d0f13,rgba(6,7,9,.5) 62%,rgba(6,7,9,.7))') + `<div style="${m3at(-L, by, W + L + R, H - by)}background:#0d0f13"></div>` + kopf +
+        (k ? m3bd(k, W - 206, 66, 190, 120, { dreh: -6, b: 5 }) + m3flag(k, 22, 174) : '') + m3tx('Nächstes Rennen', k ? 62 : 22, 172, 15) + m3K(ort, 21, 196, 40, '', W - 44) + m3tx(n.d, 22, 242, 16, 't f7') + links.map((l, i) => hbLink(l[0], l[1], 22 + i * (k ? 182 : 0), 264)).join('') +
+        seg(16, by, W - 32) + (tab ? rs.slice(0, a).map((r, i) => hbZeile(r, i, 20, y0 + i * h, W - 40, h)).join('') + hbLink(HB.r === 'f' ? 'Alle Fahrer' : 'Alle Teams', 'hbAlle', 20, H - 50) + m3tx(HB.stand, 118, H - 37, 12, 't g', '', W - 260) + hbSer(W - 132, H - 48) : '');
+    }
+    const x = 440, h = Math.min(46, (H - 118) / 7), a = Math.min(rs.length, Math.floor((H - 118) / h + .01)), tx = W - 24;
+    return m3bi(bild, -L, 0, 520 + L, H, '50% 50%') + m3vl(-L, 0, 520 + L, H, 'linear-gradient(0deg,rgba(6,7,9,.96),rgba(6,7,9,.55) 60%,rgba(6,7,9,.75))') + `<div style="${m3at(x, 0, W + R - x, H)}background:#0d0f13;clip-path:polygon(52px 0,100% 0,100% 100%,0 100%)"></div>` + kopf +
+      (k ? m3bd(k, 90, H - 350, 330, 190, { dreh: -6, b: 6 }) + m3flag(k, 26, H - 150) : '') + m3tx('Nächstes Rennen', k ? 66 : 26, H - 152, 15) + m3K(ort, 24, H - 128, 40, '', 400) + m3tx(n.d, 26, H - 84, 16, 't f7') + links.map((l, i) => hbLink(l[0], l[1], 26 + i * (k ? 180 : 0), H - 60)).join('') +
+      seg(506, 14, W - 506 - 24) + (tab ? rs.slice(0, a).map((r, i) => { const xx = 496 - i * 5; return hbZeile(r, i, xx, 70 + i * h, tx - xx, h); }).join('') + hbLink(HB.r === 'f' ? 'Alle Fahrer' : 'Alle Teams', 'hbAlle', 464, H - 48) + m3tx(HB.stand, 566, H - 35, 12, 't g', '', W - 740) + hbSer(tx - 116, H - 44) : '');
+  },
+  alle({ W, H, hoch }) {
+    HB.dt = HB.r === 't' ? 't' : 'f'; const rs = hbDaten();
+    const top = m3ib('zu', 16, 14, 'hbZu', 'Zurück') + m3K(HB.dt === 't' ? 'Alle Teams' : 'Alle Fahrer', 74, 17, 25) + m3tx(HB.stand, 74, 45, 13, 't g', '', W - 220) + hbSer(W - 132, 20);
+    if (hoch) return top + `<div class="spa" data-sc="hb" style="${m3at(0, 78, W, H - 78)}"><div class="abs" style="position:relative;height:${rs.length * 40 + 20}px">${rs.map((r, i) => hbZeile(r, i, 20, i * 40, W - 40, 40)).join('')}</div></div>`;
+    const sp = rs.length > 12 ? 3 : 2, z = Math.ceil(rs.length / sp), h = Math.min(40, (H - 92) / z), b = (W - 40 - (sp - 1) * 36) / sp;
+    return top + rs.map((r, i) => hbZeile(r, i, 20 + Math.floor(i / z) * (b + 36), 84 + i % z * h, b, h)).join('');
+  },
+  kal({ W }) { return m3ib('zu', 16, 14, 'hbZu', 'Zurück') + m3K('Kalender', 74, 24, 25); }
+};
+function m3hub() {
+  if (!F1Hub.on) return; const F = $('#hub'); let el = F.querySelector('.m3x');
+  if (!el) { el = document.createElement('div'); el.className = 'm3x'; F.insertBefore(el, F.firstChild); F.classList.add('m3on'); m3horch(el); }
+  const fk = GP.focus && el.contains(GP.focus) ? [GP.focus.dataset.m, GP.focus.dataset.v] : null;
+  m3buehne(el, HB.pg, M3H[HB.pg]); el.firstChild.classList.toggle('hk', M3.hoch);
+  const alt = HB.pg === 'kal' ? 't' : HB.pg === 'haupt' && (HB.r === 'r' || HB.r === 'n') ? HB.r : '', { W, hoch, z, L } = M3, o = hoch ? parseFloat(getComputedStyle(el).paddingTop) / z || 0 : 0;
+  for (const k of ['t', 'w', 'r', 'n']) $('#hub-p-' + k).classList.toggle('on', k === alt);
+  const st = F.style, [x, y] = HB.pg === 'kal' ? [16, 74] : hoch ? [16, 368 + o] : [506, 70];
+  st.setProperty('--hx', x + L + 'px'); st.setProperty('--hy', y + 'px'); st.setProperty('--hb', W - x - 16 + 'px'); st.setProperty('--hz', z); st.setProperty('--hh', (innerHeight / z - y) + 'px'); F.classList.toggle('hk', M3.hoch);
+  if (fk) { const b = [...el.querySelectorAll('button')].find(q => q.dataset.m === fk[0] && q.dataset.v === fk[1]); if (b) gpSet(b); }
+}
+Object.assign(M3A, {
+  hbZu() { if (HB.pg !== 'haupt') { HB.pg = 'haupt'; m3hub(); } else F1Hub.close(); },
+  hbR(v) { HB.r = v; m3hub(); }, hbSer(v) { HB.ser = v; m3hub(); }, hbAlle() { HB.pg = 'alle'; m3hub(); }, hbKal() { HB.pg = 'kal'; m3hub(); },
+  hbFahr() { const k = hbStrecke(F1Hub.next().g); if (!k) return; F1Hub.close(); S.track = k; save(); setMode('quick'); m3zeig('rennen'); }
+});
+if (window.F1Hub) { Object.assign(F1Hub, { neu: () => { if (HB.pg !== 'kal') m3hub(); }, auf: () => { HB.pg = 'haupt'; m3hub(); }, zurueck: () => { if (HB.pg === 'haupt') return false; M3A.hbZu(); return true; } }); if (F1Hub.on) m3hub(); let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(m3hub, 90); }); }
 /* M3-ENDE */
 // ===== Karriere-Menüs =====
 const TIER_COL = { kart: '#ffc400', f2: '#3ba7e8', f1: '#e10600' };
@@ -22594,7 +22667,7 @@ function hero(){
 }
 function openM(e){editId=e?e.id:null;$("mt").textContent=e?"Termin bearbeiten":"Neuer Termin";$("fs").value=e?e.s:"F1";$("fg").value=e?e.g:"";$("fn").value=e?e.n:"";$("fd").value=e?toInput(e.t):"";$("modal").classList.add("show")}
 function closeM(){$("modal").classList.remove("show")}
-function wmRender(){var d=STD[wm],h='<div class="xsub">'+esc(d.s)+'</div><div class="xtable">';d.r.forEach(function(r,i){var c=tcol(wm==="f1t"||wm==="f2t"?r[0]:r[1]);h+='<div class="xrow'+(c?' xtc':'')+'"'+(c?' style="--tc:'+c+'"':'')+'><span class="xpos">'+(i+1)+'</span><div class="xs"><b>'+esc(r[0])+'</b>'+(r[1]?'<i>'+esc(r[1])+'</i>':'')+'</div><div class="xtm"><b>'+r[2]+'</b><span>Pkt</span></div></div>'});$("wmlist").innerHTML=h+'</div>'}
+function wmRender(){var d=STD[wm],h='<div class="xsub">'+esc(d.s)+'</div><div class="xtable">';d.r.forEach(function(r,i){var c=tcol(wm==="f1t"||wm==="f2t"?r[0]:r[1]);h+='<div class="xrow'+(c?' xtc':'')+'"'+(c?' style="--tc:'+c+'"':'')+'><span class="xpos">'+(i+1)+'</span><div class="xs"><b>'+esc(r[0])+'</b>'+(r[1]?'<i>'+esc(r[1])+'</i>':'')+'</div><div class="xtm"><b>'+r[2]+'</b><span>Pkt</span></div></div>'});$("wmlist").innerHTML=h+'</div>';if(H.neu)H.neu()}
 function newsRender(){var h="";
   if(NEWSL&&NEWSL.length){h='<div class="xcols">'+NEWSL.map(function(n){return '<a class="xnw" href="'+esc(n.u)+'" target="_blank" rel="noopener"><small><span class="xtag '+n.s+'">'+n.s+'</span> '+fNews.format(n.t)+(n.src?' · '+esc(n.src):'')+'</small><h3>'+esc(n.title)+'</h3></a>'}).join('')+'</div><div class="xfoot2">Schlagzeilen · Stand '+NEWST+'</div>'}
   else{h='<div class="xnw"><p>Noch keine News geladen.</p></div>'}
@@ -22800,10 +22873,15 @@ function start(){
   else{render();if(Date.now()-lastLive>300000)loadLive()}
   tH=setInterval(hero,1000);tR=setInterval(render,60000);tL=setInterval(loadLive,900000)}
 function stop(){clearInterval(tH);clearInterval(tR);clearInterval(tL)}
-H.open=function(){if(H.on)return;H.on=true;document.getElementById("hub").classList.remove("hidden");start()};
+H.open=function(){if(H.on)return;H.on=true;document.getElementById("hub").classList.remove("hidden");start();if(H.auf)H.auf()};
 H.close=function(){if(!H.on)return;H.on=false;closeM();document.getElementById("hub").classList.add("hidden");stop()};
-addEventListener("keydown",function(e){if(H.on&&e.key==="Escape"){if($("modal").classList.contains("show"))closeM();else H.close()}},true);
+addEventListener("keydown",function(e){if(H.on&&e.key==="Escape"){if($("modal").classList.contains("show"))closeM();else if(!(H.zurueck&&H.zurueck()))H.close()}},true);
 var tb=document.getElementById("tHub");if(tb)tb.addEventListener("click",H.open);
+H.std=function(k){return STD[k]};H.tcol=tcol;
+H.next=function(){var now=Date.now(),e=ev.filter(function(e){return e.t>now&&e.p!==2}).sort(function(a,b){return a.t-b.t})[0];   // nächster Termin, sonst das erste noch offene Rennen 2027
+  if(e)return{g:gname(e.g),d:e.s+' '+e.n+', '+fDay.format(e.t)+', '+fTime.format(e.t)+' Uhr'};
+  var M=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  var y=Y27.find(function(y){var m=y[2].match(/(\d+)\. (\S+)$/);return m&&new Date(2027,M.indexOf(m[2]),+m[1]+1)>now})||Y27[0];return{g:y[1],d:y[2]+' 2027'}};
 window.F1Hub=H;
 })();
 </script>
