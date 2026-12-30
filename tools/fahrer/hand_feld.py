@@ -89,6 +89,15 @@ class Hand:
         w = np.exp(-(dd / .0048) ** 2) * ok * (np.abs(q0[ii] - sq[:, None]) < .42) * (np.abs(l0[ii] - sl[:, None]) < .9)
         P = np.concatenate([(roh[ii] - v[:, None]) / .005, np.ones((*ii.shape, 1))], 2); A = np.einsum('nk,nki,nkj->nij', w, P, P) + np.diag([.6, .6, .6, 1e-6])
         sl = np.linalg.solve(A, np.einsum('nk,nki,nk->ni', w, P, l0[ii])[..., None])[:, 3, 0]; sq = np.linalg.solve(A, np.einsum('nk,nki,nk->ni', w, P, q0[ii])[..., None])[:, 3, 0]
+        # Griffseite ebenso mitteln, sonst zackt die Naht zwischen Rücken und Grifffläche an den Fingerspitzen im Takt der Netzpunkte
+        rr = roh * [1, 0, 1]; rr /= np.linalg.norm(rr, axis=1)[:, None]; g0 = -(s.normal(roh) * rr).sum(1); wg = w * np.exp(-(dd / .0060) ** 2)
+        gx = (wg * g0[ii]).sum(1) / np.maximum(wg.sum(1), 1e-9)
+        # Griffseite über das Netz glätten, sonst verläuft die Naht an den Fingerkuppen gezackt
+        import scipy.sparse as sp; e = np.concatenate([f.reshape(-1, 3)[:, [0, 1]], f.reshape(-1, 3)[:, [1, 2]], f.reshape(-1, 3)[:, [2, 0]]]); _, u = np.unique(np.round(v, 5), axis=0, return_inverse=True); u = u.ravel(); e = u[e]
+        A = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (u.max() + 1,) * 2).tocsr(); A.data[:] = 1; gr = np.maximum(np.asarray(A.sum(1)).ravel(), 1)
+        G = np.bincount(u, gx) / np.bincount(u); laenge = np.median(np.linalg.norm(v[f.reshape(-1, 3)[:, 0]] - v[f.reshape(-1, 3)[:, 1]], axis=1)); lauf = int(np.clip((.0035 / laenge) ** 2 * 14, 2, 60))
+        for _ in range(lauf): G = .4 * G + .6 * (A @ G) / gr
+        gx = np.clip(G[u] * 1.15, -1, 1); print('Naht', round(laenge * 1000, 2), 'mm', lauf)
         assert np.isfinite(sl).all() and np.isfinite(sq).all(); print('Lage', sl.min().round(2), sl.max().round(2), sq.min().round(2), sq.max().round(2))
         m = dict(v=v, n=n, f=f, sl=sl, sq=sq, t=t, gx=gx, ao=np.clip(ao, 0, 1)); w0 = np.arange(41) / 40 * 2 * np.pi
         # Klettband und Endwulst: eigene saubere Ringe um die Stulpe
