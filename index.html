@@ -1539,6 +1539,10 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 /* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
 :is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
 /* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
+:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
+/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
+:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
+/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
 :is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
 </style>
 </head>
@@ -21186,7 +21190,7 @@ const M3NACHT = ['bhr', 'jed', 'sgp', 'vegas', 'qat', 'yas'], M3STADT = ['mc', '
 const m3at = (x, y, w, h) => `left:${x}px;top:${y}px;` + (w === undefined ? '' : `width:${w}px;`) + (h === undefined ? '' : `height:${h}px;`);
 const m3bild = n => `textures/menue/${n}.webp`;
 const m3bi = (n, x, y, w, h, pos = 'center', x2 = '') => `<div class="bi" style="${m3at(x, y, w, h)}background-image:url(${m3bild(n)});background-position:${pos};${x2}"></div>`;
-const m3vl = (x, y, w, h, g, x2 = '') => `<div style="${m3at(x, y, w, h)}background:${g};pointer-events:none;${x2}"></div>`;
+const m3vl = (x, y, w, h, g, x2 = '') => `<div style="position:absolute;${m3at(x, y, w, h)}background:${g};pointer-events:none;${x2}"></div>`;
 const m3tx = (t, x, y, s, k = 't', x2 = '', fit = 0) => `<div class="${k}"${fit ? ` data-fit="${fit}"` : ''} style="${m3at(x, y)}font-size:${s}px;${x2}">${t}</div>`;
 const m3K = (t, x, y, s, x2 = '', fit = 0) => m3tx(t, x, y, s, 'k', x2, fit);
 const m3re = (t, r, y, s, k = 't', x2 = '') => `<div class="${k} rr" style="right:${r}px;top:${y}px;font-size:${s}px;${x2}">${t}</div>`;
@@ -21365,7 +21369,7 @@ function m3studio() {
   try {
     if (an) {
       const d = byCode(S.driver) || ALL[0], team = an === 'team' ? MENU.team : d.team;
-      if (!SHOW.on || !SHOW.m3) { SHOW.cp = an === 'team' ? new THREE.Vector3(-34, 1.25, 1.22) : new THREE.Vector3(-14.4, 1.05, 17.2); SHOW.ct = new THREE.Vector3(0, .6, 0); SHOW.ox = SHOW.oy = 0; }
+      if (!SHOW.m3 || !SHOW.cp) { SHOW.cp = an === 'team' ? new THREE.Vector3(-34, 1.25, 1.22) : new THREE.Vector3(-14.4, 1.05, 17.2); SHOW.ct = new THREE.Vector3(0, .6, 0); SHOW.ox = SHOW.oy = 0; }
       SHOW.m3 = an; showroomTeam(team); showroomWall(team, an === 'track' ? m3name(S.track) : null); showroomPick(); SHOW.on = true;
     } else { SHOW.on = false; SHOW.m3 = null; }
   } catch (e) { console.warn('Studio', e); SHOW.on = false; SHOW.m3 = null; }
@@ -22059,13 +22063,14 @@ const WALL_PAT = [[[.36, .56, 0, 1, 0, 1], [.575, .59, 0, 1, 1, .55], [.2, .33, 
 // links das Auto, rechts der Fahrer (unterstrichen), Filmstreifen mit Lochung und flackerndes Filmkorn. Sichtbarer Wandausschnitt in der Teamwahl (Raycast gemessen):
 // Leinwand x ≈ 450…880, y ≈ 225…320 von 1024×320, Bildmitte x ≈ 630 – dort steht alles Lesbare. Fahrerwahl (zweite Wand, frontal): Bildmitte x ≈ 465. Das Jahr blendet beim Wechsel weich ein.
 function wallDrawLegend(now, W, H) { const g = W.cv.getContext('2d'), w = W.cv.width, h = W.cv.height, F = '"Titillium Web",system-ui,sans-serif', T = TEAMS[W.team], d = ALL.find(c => c.team === W.team);
-  const nm = d ? d.name.split(' ') : [], dn = (nm.length > 1 ? nm[0][0] + '. ' + nm.slice(1).join(' ') : (d ? d.name : '')).toUpperCase(), yr = String(H.year), car = H.title.toUpperCase(), c1 = W.c1, c2 = W.c2, cx = SHOW.m3 === 'track' ? 560 : MENU.scr === 'driver' && !SHOW.m3 ? 465 : 630, fi = clamp((now - (W.t0 || 0)) / 0.7, 0, 1);
+  const nm = d ? d.name.split(' ') : [], dn = SHOW.m3 === 'track' ? '' : (nm.length > 1 ? nm[0][0] + '. ' + nm.slice(1).join(' ') : (d ? d.name : '')).toUpperCase(), yr = String(H.year), car = H.title.toUpperCase(), c1 = W.c1, c2 = W.c2; let cx = SHOW.m3 === 'track' ? 560 : MENU.scr === 'driver' && !SHOW.m3 ? 465 : 630; const fi = clamp((now - (W.t0 || 0)) / 0.7, 0, 1);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b0805'); gr.addColorStop(.6, '#1d150c'); gr.addColorStop(1, '#2a1e10'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   const sk = h * .42, sh = Math.sin(now * 0.15) * 18; for (const [a, b, al, col] of [[.30, .50, .55, c1], [.515, .53, .7, '#d9b45a'], [.64, .86, .22, c2]]) { g.globalAlpha = al; g.fillStyle = col; g.beginPath(); g.moveTo(a * w + sk + sh, 0); g.lineTo(b * w + sk + sh, 0); g.lineTo(b * w + sh, h); g.lineTo(a * w + sh, h); g.fill(); }
   g.globalCompositeOperation = 'color'; g.globalAlpha = .55; g.fillStyle = '#b08a4a'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;   // Farben in Richtung Sepia
   { const gr = g.createLinearGradient(0, 0, 0, h * .5); gr.addColorStop(0, 'rgba(8,6,4,.95)'); gr.addColorStop(1, 'rgba(8,6,4,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h * .5); }
-  g.globalAlpha = fi; let fs = 64; g.font = '900 ' + fs + 'px ' + F; const yw = g.measureText(yr).width; g.lineWidth = 2; g.lineJoin = 'round'; g.strokeStyle = 'rgba(236,211,148,.95)'; g.fillStyle = 'rgba(236,211,148,.2)'; g.fillText(yr, cx - yw / 2, 306); g.strokeText(yr, cx - yw / 2, 306);
+  g.globalAlpha = fi; let fs = 64; if (SHOW.m3 === 'track') { g.font = '800 13px ' + F; const cb = g.measureText(car).width; g.font = '900 64px ' + F; const y1 = g.measureText(yr).width; fs = Math.min(50, 64 * (174 - cb) / y1); cx = 416 + cb + 14 + y1 * fs / 128; }   /* Rennseite: Name und Jahr passen links neben das Streckenbild */
+  g.font = '900 ' + fs + 'px ' + F; const yw = g.measureText(yr).width; g.lineWidth = 2; g.lineJoin = 'round'; g.strokeStyle = 'rgba(236,211,148,.95)'; g.fillStyle = 'rgba(236,211,148,.2)'; g.fillText(yr, cx - yw / 2, 306); g.strokeText(yr, cx - yw / 2, 306);
   fs = 13; g.font = '800 ' + fs + 'px ' + F; g.fillStyle = '#ecd394'; const cw = g.measureText(car).width, dw = g.measureText(dn).width, xl = cx - yw / 2 - 14 - cw, xr = cx + yw / 2 + 14;
   g.fillText(car, xl, 300); g.fillText(dn, xr, 300); g.fillStyle = 'rgba(236,211,148,.6)'; g.fillRect(xl, 304, cw, 1.5); g.fillRect(xr, 304, dw, 1.5); g.globalAlpha = 1;
   g.fillStyle = '#050403'; g.fillRect(0, 226, w, 12); g.fillStyle = 'rgba(236,211,148,.4)'; const off = (now * 40) % 10; for (let x = 4 - off; x < w; x += 10) g.fillRect(x, 229, 5, 6);   // Filmstreifen läuft langsam
@@ -22081,7 +22086,7 @@ function wallDraw(now) { const W = SHOW.wall; if (!W || !W.c1) return; if (W.tea
   for (let k = 0; k < 4; k++) { const v = i => lerp(A[k][i], B[k][i], f), x0 = v(0) * w, x1 = v(1) * w, y0 = v(2) * h, y1 = v(3) * h; g.globalAlpha = v(5); g.fillStyle = B[k][4] ? W.c2 : W.c1;
     g.beginPath(); g.moveTo(x0 + sk * (1 - y0 / h), y0); g.lineTo(x1 + sk * (1 - y0 / h), y0); g.lineTo(x1 + sk * (1 - y1 / h), y1); g.lineTo(x0 + sk * (1 - y1 / h), y1); g.closePath(); g.fill(); }
   g.globalAlpha = 1; { const gr = g.createLinearGradient(0, 0, 0, h * 0.5); gr.addColorStop(0, 'rgba(7,9,13,.95)'); gr.addColorStop(1, 'rgba(7,9,13,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h * 0.5); }
-  const nm = W.name.trim(); if (nm) { let fs = h * 0.22; g.font = '900 ' + fs + 'px ' + F; const mw = g.measureText(nm).width, lim = w * 0.25; if (mw > lim) { fs *= lim / mw; g.font = '900 ' + fs + 'px ' + F; }
+  const nm = W.name.trim(); if (nm) { let fs = h * 0.22; g.font = '900 ' + fs + 'px ' + F; const mw = g.measureText(nm).width, lim = w * (SHOW.m3 === 'track' ? 0.185 : 0.25); if (mw > lim) { fs *= lim / mw; g.font = '900 ' + fs + 'px ' + F; }
     const t = now - (W.t0 || 0), shown = Math.floor(t * 16), x0 = w / 2 - g.measureText(nm).width / 2, yb = h * 0.9, glitch = t < nm.length / 16 + 0.3 || (now % 5.3) < 0.2, GL = '#/\\<>01X=+';
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const draw = (dx, stroke, fill) => { for (let i = 0; i < nm.length; i++) { if (i >= shown + 2) break; const ch = i < shown ? nm[i] : GL[Math.floor(Math.random() * GL.length)], x = x0 + g.measureText(nm.slice(0, i)).width + dx; if (fill) { g.fillStyle = fill; g.fillText(ch, x, yb); } if (stroke) { g.strokeStyle = stroke; g.strokeText(ch, x, yb); } } };
