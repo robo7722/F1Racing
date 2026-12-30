@@ -239,3 +239,7 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - Zandvoort (12 Funde aus Runde 4) und Spa (38 Klippmeldungen angesehen) vorerst fertig. Gemeinsame Bausteine korrigiert: Splitter am Ende gemessener Kiesbetten, weicher Auslauf der Reifenspuren (`spurAuslauf`); Spielberg nicht betroffen (eigener Zweig).
 - Als N채chstes Monza: R채nder am abgerollten Luftbild messen, dann Schritte 4 bis 7. Bot: Melbourne (Branch `grafik-h`).
 - ElevenLabs: Nutzer hat dauerhafte Erlaubnis best채tigt, Probeaufruf ohne Abfrage durchgelaufen.
+
+### 30.12.2026, Cockpits
+- W1 (sechs Klassiker) 체berarbeitet und erneut vorgelegt, W1b (Roadster) vorgelegt. Beides nur auf `grafik-modelle`, `main` steht auf 3.28. N채chste Version 3.29 erst nach Abnahme.
+- P41 (H채nger im Rennen), W2 und W3 erst nach Absprache mit dem Nutzer.

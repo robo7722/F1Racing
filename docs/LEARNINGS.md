@@ -750,6 +750,9 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Eckige Griffe:** `histRund`. **Maße in `HIST_ZEICH`:** `k` ist je Millimeter. **Reifenschrift** je Seite auf Spiegelschrift prüfen. Überhängende Wandstreifen werden schwarz.
 - **Heißladen (`heiss.py`) erfasst die Anzugtabelle nicht,** Handschuhfarben erst nach einem Neubau beurteilen.
 - **Erstes Bild nach dem Öffnen der Strecke ist unbrauchbar** (falsche Kamera). Regen in `dauer.sh js`: `window.__wxForce = 'heavy'`, `__wx` wird vom Rennstart zurückgesetzt. Messskripte brauchen eine offene Strecke, sonst warten sie still.
+- **Last nur bei gleicher Grafikstufe vergleichen:** `probe.py` öffnet mit `high`, mit `--gfx ultra` kommen durch die Umgebungsverdeckung rund 229 Aufrufe dazu. Stufe (`S.gfx`) und aktive Durchgänge immer mit ausgeben.
+- **Spiegel zeigt nachts im Prüfbild noch Abendhimmel:** nur im Standbild; im laufenden Rennen zeichnet `roadSpiegel()` ihn neu. Vor der Aufnahme einige Bilder laufen lassen.
+- **Vergleichsfoto zuerst dem richtigen Modell zuordnen:** Zum Ferrari 312 lag das Foto eines älteren Ferrari in der Mappe, bis kurz vor dem Vorlegen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.

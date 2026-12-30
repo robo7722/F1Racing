@@ -123,4 +123,6 @@ Zeichenaufrufe je Bild und Tausend Dreiecke, Spielberg, höchste Grafikstufe, vo
 | Ferrari F2004 | 360 / 1569 | 369 / 1574 |
 | Red Bull RB8 | 367 / 1559 | 370 / 1559 |
 
-TV über dem Helm (Kamera 3): alle +2 bis +12 Aufrufe. Zwischenstand vor dem Zusammenlegen der Knöpfe: bis +34. Wärme und Bildrate nur am Handy messbar.
+Nach der Überarbeitung, frisch gebaut, Grafikstufe `high`, Kamera 2: Ferrari 312 369 / 1537, Lotus 375 / 1543, MP4/4 368 / 1588, MP4/13 382 / 1568, F2004 368 / 1560, RB8 372 / 1550; Kamera 3: 359 bis 384 Aufrufe. Rund 600 Aufrufe in einer späteren Messung kamen von der Stufe `ultra`: Umgebungsverdeckung (`GTAOPass`) zeichnet die Szene ein weiteres Mal, rund 229 Aufrufe.
+
+Zwischenstand vor der Überarbeitung, TV über dem Helm (Kamera 3): alle +2 bis +12 Aufrufe. Zwischenstand vor dem Zusammenlegen der Knöpfe: bis +34. Wärme und Bildrate nur am Handy messbar.

@@ -52,13 +52,13 @@ Runde 1, 30.12.2026: alle sechs durchgefallen. Koordinaten im Spielbild 1280 × 
 
 ## Vom Nutzer abgelehnt (30.12.2026): „Nein, die neuen Cockpits sehen schlechter aus als die Vorlagen“
 Alt, neu und Foto groß nebeneinander angesehen. Gegenüber dem alten Stand verschlechtert (offen):
-- [ ] alle: Lenkradplatten und Embleme wirken aufgeklebt und flach; Windschutzscheiben praktisch unsichtbar; Spiegelbild ist ein unscharfer blaugrüner Verlauf
-- [ ] Ferrari 312: Innenraum eine leere, hellblaue Wanne; Emblem zu groß; das Referenzfoto zeigt offenbar einen älteren Ferrari, richtiges Foto nötig
-- [ ] Lotus 49C: Emblem zu groß und flach, Nabe fehlt; Scheibe auf dem Foto goldgelb getönt mit rotem Rand
-- [ ] MP4/4: Reifen hellgrau und körnig statt schwarz, Goodyear-Schrift verschwunden; Naht am Kranz zu grob; Zacken an den Radträgern
-- [ ] MP4/13: Carbonplatte viel größer als auf dem Foto, Knöpfe zu groß und zu bunt
-- [ ] F2004: Platte glattgrau statt Carbon, Schriftzug klein und falsche Schrift, LED-Leiste fehlt, Lack weinrot statt leuchtend rot
-- [ ] RB8: Handschuhe verschwinden im Dunkeln, Wandschrift wirkt aufgeklebt, Lack ohne Glanz und Tiefe
+- [~] alle: Lenkradplatten und Embleme wirken aufgeklebt und flach; Windschutzscheiben praktisch unsichtbar; Spiegelbild ist ein unscharfer blaugrüner Verlauf
+- [~] Ferrari 312: Innenraum eine leere, hellblaue Wanne; Emblem zu groß; das Referenzfoto zeigt offenbar einen älteren Ferrari, richtiges Foto nötig
+- [~] Lotus 49C: Emblem zu groß und flach, Nabe fehlt; Scheibe auf dem Foto goldgelb getönt mit rotem Rand
+- [~] MP4/4: Reifen hellgrau und körnig statt schwarz, Goodyear-Schrift verschwunden; Naht am Kranz zu grob; Zacken an den Radträgern
+- [~] MP4/13: Carbonplatte viel größer als auf dem Foto, Knöpfe zu groß und zu bunt
+- [~] F2004: Platte glattgrau statt Carbon, Schriftzug klein und falsche Schrift, LED-Leiste fehlt, Lack weinrot statt leuchtend rot
+- [~] RB8: Handschuhe verschwinden im Dunkeln, Wandschrift wirkt aufgeklebt, Lack ohne Glanz und Tiefe
 Lehre: Nur Fehler abgehakt, aber nie gefragt, ob das ganze Bild besser ist als vorher. Vor jeder Übergabe alt, neu und Foto groß nebeneinander ansehen; ist ein Punkt schlechter als vorher, gilt das Auto nicht als fertig.
 
 ## Roadster (W1b), Kritiker 30.12.2026: durchgefallen
@@ -74,10 +74,19 @@ Behoben 30.12. und am Bild geprüft (Tag, Regen, Volleinschlag, Nacht). B11 ware
 
 ## Klassiker, Kritiker Runde 2 (30.12.2026, Blindvergleich alt, neu, Foto)
 Die neue Fassung ist bei allen sechs näher am Foto als die alte; gegen das Foto trotzdem alle durchgefallen. A-Funde:
-- [ ] Ferrari 312: A1 Haubenkante hinter der Scheibe zerfällt in Fetzen · A2 Seitenwände wie fleckiger Beton statt Nietblech
-- [ ] Lotus 49C: A3 weißer Keil zwischen Armaturenbrett und rechter Wand, links kleiner · A4 schwarze Abdeckung steht scharfkantig über dem roten Rand
-- [ ] MP4/4: A5 Lenkradmitte frei schwebende Platte ohne Speichen · A6 weiße Splitter zwischen Spiegel und Wanne, an den Radträgern · A7 weißer Rand mit Knicken und Facetten
-- [ ] MP4/13: A8 Fetzen um die Anzeige, loses grünes Rechteck
-- [ ] F2004: A9 Haubenzeichen ist Gekritzel mit schwarzem Strich · A10 weiße Schriftreste auf den Vorderreifen
-- [ ] RB8: A11 weiße gezackte Durchblicke unter der Anzeige
+- [x] Ferrari 312: A1 Haubenkante hinter der Scheibe zerfällt in Fetzen · A2 Seitenwände wie fleckiger Beton statt Nietblech
+- [~] Lotus 49C: A3 weißer Keil zwischen Armaturenbrett und rechter Wand, links kleiner · A4 schwarze Abdeckung steht scharfkantig über dem roten Rand
+- [~] MP4/4: A5 Lenkradmitte frei schwebende Platte ohne Speichen · A6 weiße Splitter zwischen Spiegel und Wanne, an den Radträgern · A7 weißer Rand mit Knicken und Facetten
+- [~] MP4/13: A8 Fetzen um die Anzeige, loses grünes Rechteck
+- [x] F2004: A9 Haubenzeichen ist Gekritzel mit schwarzem Strich · A10 weiße Schriftreste auf den Vorderreifen
+- [x] RB8: A11 weiße gezackte Durchblicke unter der Anzeige
 B-Funde (auffällig): Kohlefaser zu grob (MP4/13, F2004, RB8) · Ferrari Spiegel zu groß, Bürstung zu grob, Keil rechts · Lotus offener Kreisbogen im Brett, Wand hellblau und glatt, Spiegel ohne Glas, Naht in den Speichen · MP4/4 Spiegel kantig, Scheibenrahmen eckig · MP4/13 Rand tiefschwarz, Reifenschrift verwischt · F2004 rechte Innenseite schwarz, Kopfschutz endet als Zunge · RB8 Schnellkupplung wirkt lose, Innenseiten schwarz, Logos blass · Hände wie Walzen, Handschuhrand bei 312 und Lotus wie aufgemalt
+
+**Überarbeitet 30.12.2026,** geprüft bei Tag, Nacht, Starkregen und vollem Lenkeinschlag, alt, neu und Foto nebeneinander (`FEHLER_SEITE []`). Keine weitere Kritikerrunde. Erneut vorgelegt, Abnahme offen, nicht auf `main`. Offene Reste:
+- alle: Handschuhe wirken als Walzen
+- Ferrari 312: Spiegel groß, Bürstung grob, Scheibenrahmen eckig, Innenwände hell
+- Lotus 49C: Kreisbogen im Brett rechts, feine Naht in den Speichen, schwarze Abdeckung über dem roten Rand (A4)
+- MP4/4: kleine weiße Stücke neben den Spiegeln (A6), Knicke am weißen Rand (A7), eckige Flächen neben der Anzeige
+- MP4/13: heller Fleck in der Öffnung rechts, Spiegel dunkel statt silbern, Platte größer als auf dem Foto
+- F2004: rechte Innenseite schwarz, Griffe glatt
+- RB8: Innenseiten schwarz
