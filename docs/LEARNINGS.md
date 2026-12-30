@@ -765,6 +765,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 ### Neues Menü (3.31, 30.12.)
 - **Alte CSS-Regeln mit `!important` wirken weiter:** `input[type=range]{height:4px!important}` machte die Regler unbedienbar, `th{font-size:10px!important}` die Tabellenköpfe zu klein. Im neuen Menü dieselbe Eigenschaft ebenfalls mit `!important` setzen und danach am Gerät bedienen, nicht nur ansehen.
+- **Schräge Schrift erschien gerade (`#menu * { font-style: normal !important }`):** Im CSS stand `italic`, am Bild war alles aufrecht, fünf Durchsichten hatten es übersehen. Fertige Seiten immer direkt neben den abgenommenen Entwurf legen und Schriftart, Schräge und Gewicht vergleichen; innere Elemente (`span`) mit erfassen.
 - **Regler springt beim Ziehen zurück:** Während des Ziehens nie neu zeichnen, erst nach dem Loslassen.
 - **Ergebnisart** (Rennen, Qualifying, Zeitfahren, Saisonende) am gesetzten Titel erkennen, nicht an `QL`; die Variable ist beim Anzeigen schon wieder umgestellt.
 - **Überlaufprüfung `tools/menue/pruefen.js`** wertet nur Texte aus (abgeschnitten, unter 10,5 px, übereinander). Vorher ergaben schräge Flächen 337 Fehlalarme.

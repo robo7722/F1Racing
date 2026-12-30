@@ -1529,6 +1529,10 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 #hub.m3on :is(.xchip, .xb) { background: #171a20; border: 0; box-shadow: none; clip-path: none; height: 44px; font: 600 14px 'Titillium Web', sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.75); }
 #hub.m3on :is(.xchip.on, .xb.pri) { background: #fff; color: #0d0f13; }
 /* M3-CSS-ENDE */
+/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
+:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
+/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
+:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
 </style>
 </head>
 <body>
@@ -22169,7 +22173,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.30'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.31'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
