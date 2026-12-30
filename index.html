@@ -6223,11 +6223,12 @@ function roadNarbe() {   // kachelbare Normalenkarte: Lederfältchen als Abstand
   return RNARB = t;
 }
 // art 0: nur Leder · 1: Innenraum (Türbrüstung im Lack) · 2: schwarze Teile (nur die Innenseite des Verdecks wird sichtbar)
+const ROAD_HIM = { value: 1 };   // Himmel innen: Streulicht, nachts gedämpft
 function roadLeder(o, art, mass = 9, tief = .5) {
   const m = new THREE.MeshStandardMaterial(o);
-  m.onBeforeCompile = sh => { sh.uniforms.uNarb = { value: roadNarbe() };
+  m.onBeforeCompile = sh => { sh.uniforms.uNarb = { value: roadNarbe() }; sh.uniforms.uHim = ROAD_HIM;
     sh.vertexShader = 'varying vec3 vRP; varying vec3 vRN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRP = position; vRN = normal;');
-    sh.fragmentShader = 'uniform sampler2D uNarb; uniform mat3 normalMatrix; varying vec3 vRP; varying vec3 vRN; vec3 rNar; float rLack;\n' + sh.fragmentShader
+    sh.fragmentShader = 'uniform sampler2D uNarb; uniform mat3 normalMatrix; varying vec3 vRP; varying vec3 vRN; vec3 rNar; float rLack; uniform float uHim;\n' + sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
         rLack = 0.; vec3 rq = vRP * ${mass.toFixed(2)}, rw = pow(abs(normalize(vRN)), vec3(4.)); rw /= rw.x + rw.y + rw.z;
         vec3 rx = texture2D(uNarb, rq.zy).xyz, ry = texture2D(uNarb, rq.xz).xyz, rz = texture2D(uNarb, rq.xy).xyz;
@@ -6237,6 +6238,7 @@ function roadLeder(o, art, mass = 9, tief = .5) {
         diffuseColor.rgb = mix(diffuseColor.rgb * mix(.45, 1., smoothstep(.70, .90, vRP.y)), vec3(.15, .003, .005) * mix(.5, 1.25, smoothstep(.85, .985, vRP.y)), rLack);` : ''}
         ${art === 2 ? 'diffuseColor.rgb += .022 * smoothstep(.98, 1.05, vRP.y) * (1. - smoothstep(-.1, .25, vRN.y));' : ''}`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, .16, rLack);')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>${art === 2 ? '\n totalEmissiveRadiance += vec3(.017, .0172, .018) * uHim * smoothstep(1., 1.08, vRP.y) * (1. - smoothstep(-.1, .25, vRN.y));' : ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n normal = normalize(normal + normalMatrix * rNar * (1. - rLack) * ${tief.toFixed(2)});`);
   };
   m.customProgramCacheKey = () => 'roadleder' + art + '_' + mass + '_' + tief; return m;
@@ -6260,9 +6262,10 @@ function roadMirMat() {
   m.customProgramCacheKey = () => 'roadspiegel'; return m;
 }
 function roadSpiegel() {
-  const R = ROAD_MIR; if (!R || !N) return; const c = R.x, W = 384, H = 128, hy = 50, F = 190, sh = Math.sin(pl.h), ch = Math.cos(pl.h), n = TH.night ? .18 : .62;
-  const sk = TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8], f = (h, k = 1) => '#' + _rc.setHex(h).multiplyScalar(k * n).getHexString();
-  const g = c.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, f(sk[1], TH.night ? .3 : .75)); g.addColorStop(1, f(sk[2], TH.night ? .3 : .9)); c.fillStyle = g; c.fillRect(0, 0, W, hy + 1);
+  const nt = TH.night ? 1 : ABEND.an ? clamp((ABEND.q - .35) / .55, 0, 1) : 0; ROAD_HIM.value = 1 - .88 * nt;
+  const R = ROAD_MIR; if (!R || !N) return; const c = R.x, W = 384, H = 128, hy = 50, F = 190, sh = Math.sin(pl.h), ch = Math.cos(pl.h), n = (WX.on ? .5 : .62) * (1 - .72 * nt);
+  const sk = WX.on ? [0x7d858c, 0x8b9298, 0xa9aeb2] : TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8], f = (h, k = 1) => '#' + _rc.setHex(h).multiplyScalar(k * n).getHexString();
+  const g = c.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, f(sk[1], .75 - .6 * nt)); g.addColorStop(1, f(sk[2], .9 - .72 * nt)); c.fillStyle = g; c.fillRect(0, 0, W, hy + 1);
   const sand = !!TH.sandBands; c.fillStyle = f(sand ? 0x9a8a68 : 0x2e3729); c.beginPath(); c.moveTo(0, hy + 2);   // ferner Waldrand wandert mit der Fahrtrichtung
   for (let x = 0; x <= W; x += 3) { const a = x * .011 - pl.h * 2.1; c.lineTo(x, hy - (sand ? 3 : 7 + 3.5 * Math.sin(a * 5) + 2 * Math.sin(a * 13.7 + 1) + 1.3 * Math.sin(a * 41) + 2.2 * Math.abs(Math.sin(a * 97 + Math.sin(a * 31))))); } c.lineTo(W, hy + 2); c.fill();
   const b = c.createLinearGradient(0, hy, 0, H); b.addColorStop(0, f(sand ? 0xb09c74 : 0x68705a)); b.addColorStop(1, f(sand ? 0x9a865e : 0x565e48)); c.fillStyle = b; c.fillRect(0, hy, W, H - hy);

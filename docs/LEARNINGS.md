@@ -736,6 +736,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Knöpfe auch im Pausenmenü im Querformat ansehen:** „Nächstes Lied“ war seit 3.18 oben und unten angeschnitten; die Überlaufprüfung hatte es nicht als Fehler hervorgehoben.
 
 ### Historische Cockpits (30.12.)
+- **„Die neuen Cockpits sehen schlechter aus als die Vorlagen“ (Nutzer 30.12.):** Vorgelegt, obwohl der Vergleich mit dem alten Stand fehlte. Vor jedem Vorlegen alt, neu und Originalfoto groß untereinander; ist ein einziger Punkt schlechter als vorher, ist es nicht fertig. Glatte einfarbige Werkstoffe durch Narbung, Blech oder Carbon ersetzen (`roadLeder`, `roadNarbe`), Spiegel mit `roadSpiegel`.
+- **„Cannot access … before initialization“:** eine Konstante aus einem späteren Block in einer früh laufenden Funktion; eigene Hilfsvektoren in die Funktion legen.
 - **Immer auch bei vollem Lenkeinschlag ansehen:** Weiße Splitter hinter dem Lenkrad erschienen erst dann. Ort mit einem Strahl durch den Bildpunkt bestimmen, dann eine `fix`-Regel eintragen; die erste passende Regel gilt und erfasst auch Lenkradspeichen.
 - **Vor dem Entfernen klären, was das Teil ist:** Die „schwarzen Flossen“ am MP4/4 sind die echten Endplatten. `weg` legt außerdem den Lack darunter frei.
 - **Räder stecken in `L[l].wp[k].spin/steer`** (Listen, keine Objekte), nicht in `.w`. Ein Fehler in `histPrep` lädt den Klassiker still nicht; `histLoad` im Prüfskript mit abgefangenem `console.warn` aufrufen.
