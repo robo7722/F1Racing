@@ -4,6 +4,7 @@ Aufruf:  python3 tools/fahrer/hand_feld.py            -> setzt die Hände in f1f
 Rahmen der Hand: Ursprung Faustmitte, y Griffachse, z zum Fahrer, x nach außen; Meter. Notizen: docs/HAENDE.md
 Braucht: numpy, scikit-image, fast_simplification."""
 import json, struct, sys, os, numpy as np
+from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 import fast_simplification as fs
 R = lambda a: np.radians(a)
@@ -65,6 +66,7 @@ class Hand:
         g = np.stack(np.meshgrid(*[lo[k] + h * np.arange(N[k]) for k in range(3)], indexing='ij'), -1).reshape(-1, 3)
         F = np.concatenate([s.feld(g[i:i + 400000])[0] for i in range(0, len(g), 400000)]).reshape(N)
         v, f, _, _ = marching_cubes(F, 0, spacing=(h, h, h)); v = (v + lo).astype(np.float32); f = f.astype(np.int32)
+        roh = v[::3].astype(float)
         v, f = fs.simplify(v, f, target_count=ziel, agg=2); v = v.astype(float)
         n = s.normal(v); v -= n * np.clip(s.feld(v)[0], -.0006, .0006)[:, None]; n = s.normal(v)
         a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; fn = np.cross(b - a, c - a)
@@ -73,6 +75,13 @@ class Hand:
         ao = np.ones(len(v))
         for d, w in ((.003, .3), (.007, .35), (.014, .35)): ao -= w * (1 - np.clip(s.feld(v + n * d, False)[0] / d, 0, 1))
         _, sl, sq, t = s.feld(v); rad = v * [1, 0, 1]; rad /= np.linalg.norm(rad, axis=1)[:, None]; gx = -(n * rad).sum(1)
+        # Längs- und Querlage: örtliche Ausgleichsebene über das dichte Rohnetz. Die Rohwerte stehen an den Gelenken still
+        # und springen dann, Farbkanten und Nähte zackten dort. Nie von einem Finger zum nächsten mitteln.
+        _, l0, q0, _ = s.feld(roh); baum = cKDTree(roh); dd, ii = baum.query(v, k=240, distance_upper_bound=.011); ok = np.isfinite(dd); ii[~ok] = 0; dd[~ok] = 1
+        w = np.exp(-(dd / .0048) ** 2) * ok * (np.abs(q0[ii] - sq[:, None]) < .42) * (np.abs(l0[ii] - sl[:, None]) < .9)
+        P = np.concatenate([(roh[ii] - v[:, None]) / .005, np.ones((*ii.shape, 1))], 2); A = np.einsum('nk,nki,nkj->nij', w, P, P) + np.diag([.6, .6, .6, 1e-6])
+        sl = np.linalg.solve(A, np.einsum('nk,nki,nk->ni', w, P, l0[ii])[..., None])[:, 3, 0]; sq = np.linalg.solve(A, np.einsum('nk,nki,nk->ni', w, P, q0[ii])[..., None])[:, 3, 0]
+        assert np.isfinite(sl).all() and np.isfinite(sq).all(); print('Lage', sl.min().round(2), sl.max().round(2), sq.min().round(2), sq.max().round(2))
         m = dict(v=v, n=n, f=f, sl=sl, sq=sq, t=t, gx=gx, ao=np.clip(ao, 0, 1)); w0 = np.arange(41) / 40 * 2 * np.pi
         # Klettband und Endwulst: eigene saubere Ringe um die Stulpe
         e1 = np.cross(s.ax, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(s.ax, e1); ru = lambda t: .0272 + .0058 * np.clip(t / .046, 0, 1) ** .8 + .0045 * np.clip(t / .046, 0, 1) ** 4
