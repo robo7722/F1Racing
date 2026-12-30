@@ -60,3 +60,12 @@ Alt, neu und Foto groß nebeneinander angesehen. Gegenüber dem alten Stand vers
 - [ ] F2004: Platte glattgrau statt Carbon, Schriftzug klein und falsche Schrift, LED-Leiste fehlt, Lack weinrot statt leuchtend rot
 - [ ] RB8: Handschuhe verschwinden im Dunkeln, Wandschrift wirkt aufgeklebt, Lack ohne Glanz und Tiefe
 Lehre: Nur Fehler abgehakt, aber nie gefragt, ob das ganze Bild besser ist als vorher. Vor jeder Übergabe alt, neu und Foto groß nebeneinander ansehen; ist ein Punkt schlechter als vorher, gilt das Auto nicht als fertig.
+
+## Roadster (W1b), Kritiker 30.12.2026: durchgefallen
+- [ ] A1 Hand bei Volleinschlag nicht als Hand lesbar
+- [ ] A2 Unterarm glattes Rohr ohne Falten und Handgelenk
+- [ ] A3 A-Säule und Scheibenrahmen am Tag rein schwarz
+- [ ] A4 Skalen auf die linke Hälfte gedrängt, echte laufen über rund 270 Grad, Zeiger zu kurz
+- [ ] A5 Spiegelbild ist eine Zeichnung, passt nicht zur Umgebung
+- [ ] B6 Striche der Klimaregler schweben, Regler zu lang · B7 Hände geradeaus als dunkle Wülste · B8 Lenkradzeichen dünner Drahtring · B9 Düsenringe rot statt silbern · B10 Warnblinkerblende liegt auf statt eingelassen · B11 Scheibenwischer zackig
+- [ ] C12 Tempo im Navi und im Tacho verschieden
