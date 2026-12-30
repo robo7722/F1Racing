@@ -6997,7 +6997,8 @@ function loadFahrer(KFBIN) {
     const bi = h.bi !== undefined ? new Uint8Array(KFBIN, b + h.bi, h.nv * 4).slice() : new Uint8Array(h.nv * 4), bw = h.bw !== undefined ? new Uint8Array(KFBIN, b + h.bw, h.nv * 4).slice() : (() => { const a = new Uint8Array(h.nv * 4); for (let i = 0; i < h.nv; i++) a[i * 4] = 255; return a; })();
     g.setAttribute('aBi', new THREE.BufferAttribute(Float32Array.from(bi), 4)); g.setAttribute('aBw', new THREE.BufferAttribute(bw, 4, true));
     g.setIndex(new THREE.BufferAttribute((h.i32 ? new Uint32Array(KFBIN, b + h.idx, h.ni) : new Uint16Array(KFBIN, b + h.idx, h.ni)).slice(), 1));
-    { const rg = g.attributes.aReg.array, I = g.index.array; if (rg.some(x => x > 3.5)) { g.userData.voll = I; g.setIndex(new THREE.BufferAttribute(I.filter((_, i) => rg[I[i - i % 3]] < 3.5), 1)); } }   // Handpaar 4 (enger Griff, dünner Kranz) nur für die Klassiker, siehe histDrvGeo
+    { const rg = g.attributes.aReg.array, I = g.index.array; if (rg.some(x => x > 3.5)) { g.userData.voll = I; g.setIndex(new THREE.BufferAttribute(I.filter((_, i) => rg[I[i - i % 3]] < 3.5), 1));
+        const N = g.userData.nah = new THREE.BufferGeometry(); for (const k in g.attributes) N.setAttribute(k, g.attributes[k]); N.setIndex(new THREE.BufferAttribute(I.filter((_, i) => rg[I[i - i % 3]] !== 3), 1)); } }   // Handpaar 4 (enger Griff, dünner Kranz) nur für die Klassiker, siehe histDrvGeo
     g.computeBoundingSphere();
     return { geo: g, helm: h.helm, tilt: h.helmTilt || 0, swExt: h.swExt || 0, swC: new THREE.Vector3(...(h.swC || [0, 0.5005, 0.1235])), swAx: new THREE.Vector3(...(h.swAx || [0, 0.6273, -0.7788])), rimR: h.rimR || 0.188, grip: h.grip ? new THREE.Vector3(...h.grip) : null, arm: (h.arm || [[-0.2, 0.78, -0.57], [-0.29, 0.56, -0.36], [-0.24, 0.58, -0.08]]).map(a => new THREE.Vector3(...a)) };
   } catch (e) { console.warn('fahrer.bin', e); return null; }
@@ -7091,7 +7092,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
               float li = fin * bk * smoothstep(0.55, 0.65, sq) * (1.0 - einsatz) * (LINIE(sl, 1.46, 0.030, fl) + LINIE(sl, 1.60, 0.030, fl)); c = mix(c, gd, min(li, 1.0));
               float ln = bk * (1.0 - smoothstep(0.58, 0.60, sl)) * LINIE(sq, 1.5 - 0.5 * (0.6 - sl), 0.07, fq) * fin; c = mix(c, gd, ln);
               na = max(sn, 0.0);
-              c = mix(c, mix(uGlove, gd, 0.8) * 0.9, strap); c = mix(c, uAcc * 0.9, strap * BAND(sq, 0.70, 0.76, fq));
+              c = mix(c, gd * 0.8, strap); c = mix(c, uAcc * 0.9, strap * BAND(sq, 0.70, 0.76, fq));
             } else if (uGlA < 1.5) {   // Lederhandschuh der Sechziger: Nähte auf dem Rücken, Löcher über den Knöcheln
               na = fin * bk * max(BAND(sl, 0.15, 0.86, fl) * LINIE(zw, 0.0, 0.03, fq) * fest, sn); float fz = fract(sq + 0.5) - 0.5, lo = 1.0 - smoothstep(0.85, 1.0, length(vec2(fz / 0.17, (sl - 0.94) / 0.075))); lo *= 0.0;
               c *= 0.80 + 0.32 * gr; c = mix(c, uGlove * 0.10, lo); hf -= lo * 0.8; c *= mix(1.0, 0.82, strap);
@@ -7199,7 +7200,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; }'); };   /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
-  m.customProgramCacheKey = () => 'kartFahrer20';
+  m.customProgramCacheKey = () => 'kartFahrer21';
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
@@ -7517,7 +7518,7 @@ function makeKart(d, T) {
   const rl = new THREE.Object3D(), label = carLabel(d, T); label.position.y = 1.35; g.add(label); scene.add(g);
   // helm: was in der Cockpitansicht ausgeblendet wird – beim neuen Fahrer nur der Helm (Körper, Arme und Hände bleiben sichtbar).
   // Cockpit: Augen knapp unter der Helmmitte (Visierhöhe), Blick ~21° nach unten – Lenkrad und Hände im Bild (cam[3] = Blicksenkung, siehe Helmkamera).
-  return { g, fl, fr, wfl, wfr, rr, label, helm: kf ? drv.userData.helm : drv, rl, kart: true, kartFahrer: !!kf, wr: 0.2, swSpin, sw: swPivot, dcv, dtex, dT: 0, cam: kf ? [0, KFAHRER.helm[1] - 0.005, KFAHRER.helm[2] + 0.12, 10] : [0, 0.74, -0.5, 0.3], camS: 0.72 };   /* Cockpit: Augen im Helm des Fahrers */
+  return { g, fl, fr, wfl, wfr, rr, label, helm: kf ? drv.userData.helm : drv, rl, kart: true, kartFahrer: !!kf, kfb: kf, wr: 0.2, swSpin, sw: swPivot, dcv, dtex, dT: 0, cam: kf ? [0, KFAHRER.helm[1] - 0.005, KFAHRER.helm[2] + 0.12, 10] : [0, 0.74, -0.5, 0.3], camS: 0.72 };   /* Cockpit: Augen im Helm des Fahrers */
 }
 function envAll(o) { o.traverse(m => { if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(x => { x.userData.env = true; }); }); return o; }   // Autos behalten volle Spiegelungen
 function makeCar(d) { const r = makeCar0(d); envAll(r.g || r); return r; }
@@ -20381,6 +20382,8 @@ const ARMS = { f1: null, road: null }, _gc = new THREE.Color(), _gw = new THREE.
 function armsTick() {
   const cock = running && (S.cam === 2 || S.cam === 3) && !!(pl && pl.mesh), road = !!(pl && pl.mesh && (pl.mesh.road || pl.mesh.kart || pl.mesh.hist)), col = pl && TEAMS[pl.team] ? uiCol(TEAMS[pl.team]) : 0xffffff;
   const own = !!(pl && pl.mesh && (pl.mesh.kartFahrer || pl.mesh.mkF1 || pl.mesh.hist));   // neuer Fahrer (Kart, F1/F2): eigene Arme und Hände am Modell, keine eingeblendeten
+  if (pl && pl.mesh && pl.mesh.kfb && !pl.mesh.handNah && KFAHRER.geo.userData.nah) {   // eigener Kart: fein modelliertes Handpaar, die Gegner behalten das einfache
+    const m = pl.mesh, N = KFAHRER.geo.userData.nah; m.handNah = true; if (m.kl) for (const e of m.kl) if (e[0] === m.kfb) e[1] = N; if (!m.klOn) m.kfb.geometry = N; }
   if (ARMS.f1) ARMS.f1.g.visible = cock && !road && !own; if (ARMS.road) ARMS.road.g.visible = cock && road && !own;
   if (own) return;
   if (!cock) return;

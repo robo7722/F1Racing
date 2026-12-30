@@ -67,7 +67,7 @@ class Hand:
         F = np.concatenate([s.feld(g[i:i + 400000])[0] for i in range(0, len(g), 400000)]).reshape(N)
         v, f, _, _ = marching_cubes(F, 0, spacing=(h, h, h)); v = (v + lo).astype(np.float32); f = f.astype(np.int32)
         roh = v[::3].astype(float)
-        v, f = fs.simplify(v, f, target_count=ziel, agg=2); v = v.astype(float)
+        v, f = fs.simplify(v, f, target_count=ziel, agg=2 if ziel > 3000 else 8); v = v.astype(float)
         n = s.normal(v); v -= n * np.clip(s.feld(v)[0], -.0006, .0006)[:, None]; n = s.normal(v)
         a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; fn = np.cross(b - a, c - a)
         if (fn * n[f[:, 0]]).sum() < 0: f = f[:, ::-1]
@@ -123,7 +123,7 @@ def einsetzen(datei, rg, c, d, ziel=9000, daumen='hoch', reg=3):   # reg 3: Hand
     for side in (0, 1):
         sp = np.array([-1 if side else 1, 1, 1.]); M = rahmen(c * sp, d * sp, h['swAx'], side)
         if m is None:
-            S, E, W = [np.array(v) for v in h['arm']]; H = Hand(rg, M @ (W - c), M @ (E - W), daumen); m = H.netz(ziel=ziel)
+            S, E, W = [np.array(v) for v in h['arm']]; H = Hand(rg, M @ (W - c), M @ (E - W), daumen); m = H.netz(h=.0013 if ziel > 3000 else .0038, ziel=ziel)
         v = m['v'] @ M + c * sp; n = m['n'] @ M; f = m['f'] if np.linalg.det(M) > 0 else m['f'][:, ::-1]; N = len(v); b = len(o['pos'])
         x = np.clip((m['t'] + .01) / .09, 0, 1); x = x * x * (3 - 2 * x); u = np.round(255 * x); bw = np.stack([255 - u, u, 0 * u, 0 * u], 1); bi = np.tile([[3, 2, 0, 0], [6, 5, 0, 0]][side], (N, 1))
         a = dict(pos=v, nrm=n, uv=np.stack([m['sl'], m['sq']], 1), reg=np.full((N, 1), reg), ry=m['t'][:, None], rest=np.stack([m['gx'], m['t'], 1 + .9 * (1 - m['ao'])], 1), rn=np.round(m['n'] * 127), bi=bi, bw=bw)
@@ -134,3 +134,7 @@ if __name__ == '__main__':
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
     C, D = np.array([-.1512, .6016, .6328]), np.array([-.1375, .9848, .1066])
     einsetzen('f1fahrer.bin', .0215, C, D); einsetzen('f1fahrer.bin', .0140, C, D, daumen='um', reg=4)
+    # Kart: Kranz 19 cm, Rohr 1,92 cm; Griff 15 Grad über der Mitte. Region 3 grob (alle 22 Karts teilen das Netz), Region 4 fein nur für den eigenen Kart (geoNah)
+    w = np.radians(15); U = np.array([0, .77875, .62733]); SW = np.array([0, .6228, -.0284])
+    C, D = SW + np.array([-.19 * np.cos(w), 0, 0]) + .19 * np.sin(w) * U, np.array([np.sin(w), 0, 0]) + np.cos(w) * U
+    einsetzen('kartfahrer.bin', .0192, C, D, ziel=1700, daumen='um'); einsetzen('kartfahrer.bin', .0192, C, D, daumen='um', reg=4)
