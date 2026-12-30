@@ -110,3 +110,8 @@ Eingebaut auf `grafik-modelle`, geprüft bei 915 x 412 (Deutsch und Englisch, je
 - Karriere: Name und 14 Helmfarben links, großer Helm in der gewählten Farbe, rechts Rookie (Kart, F2, F1) und Pro.
 - Fällt weg: Serienlogos auf den Klassenkacheln, langer Erklärtext (Qualifying, Punkte, Ersetzen eines Fahrers). Neu: Legenden als vierte Kategorie.
 - Aufnehmen: `tools/menue/entwurf4/p49.html?s=klasse&an=f1` (kart, f2, leg) oder `?s=karriere&an=rookie&f=rot`.
+
+## Kategorien und Karriere eingebaut (P49, 30.12.2026)
+- Go „Beide Seiten einbauen“. Seiten `klasse` und `neu` in `M3P`, Felder aus `m3feld`, Bilder `textures/menue/kl_*.webp` und `helm_<farbe>.webp`.
+- Weg: Schnelles Rennen oder Zeitfahren, Kategorie, Auto, Fahrer, Strecke, Rennen. Die Klassenreiter auf der Autoseite entfallen, Legenden sind die vierte Kategorie.
+- Prüfen: `tools/menue/pruefen.js` enthält beide Seiten. Bilder: `docs/bilder/menue/p49_eingebaut_*.jpg`.

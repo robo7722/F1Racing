@@ -778,6 +778,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Höchstens zwei Spielinstanzen gleichzeitig,** eine dritte bricht ab. Im Test eine kleine Strecke (Wackersdorf) nehmen; Silverstone baut zu lange.
 - **Saisonende nachstellen:** `CHP.races` braucht je Rennen `res` als Liste je Fahrer, sonst bricht die Tabelle ab.
 
+- **Autoseite schwarz nach einer neuen Seite ohne Studio (30.12.):** `showScreen` zeichnet beim Verlassen die alte Seite noch einmal, `m3studio` schaltete dabei das neue Studio ab. Seiten außerhalb von `M3STUDIO` schalten nur ab, wenn auch die Zielseite (`MENU.scr`) kein Studio hat. Nach jeder neuen Menüseite Hin- und Rückweg ansehen.
+
 ### Bedienung mit mehreren Fingern (30.12.)
 - **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
 - **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.
