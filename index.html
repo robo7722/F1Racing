@@ -6485,7 +6485,7 @@ const _hInv = new THREE.Matrix4(), _hRel = new THREE.Matrix4();
 function histRel(o, root, dst) { _hInv.copy(root.matrixWorld).invert(); _hRel.multiplyMatrices(_hInv, o.matrixWorld); _hRel.decompose(dst.position, dst.quaternion, dst.scale); return dst; }
 function histLoad(team) {
   const H = HIST_CAR[team]; if (!H) return Promise.resolve(null); if (HIST.tpl[team]) return Promise.resolve(HIST.tpl[team]);
-  HIST.sichtP ||= fetch('modelle/klassiker/fahrer_sicht.json?v=7').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { HIST.sicht = j; });
+  HIST.sichtP ||= fetch('modelle/klassiker/fahrer_sicht.json?v=8').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { HIST.sicht = j; });
   return HIST.wait[team] ||= HIST.sichtP.then(() => import('three/addons/loaders/GLTFLoader.js')).then(({ GLTFLoader }) => new GLTFLoader().loadAsync('modelle/klassiker/' + H.file + '.glb?v=' + ({ mclaren_mp44: 4, ferrari_f2004: 2, mclaren_mp413: 2 }[H.file] || 1)))   /* MP4/13 v2: Reifen einfarbig (tools/klassiker/reifen_einfarbig.py) */   /* McLaren v3 / Ferrari v2: Aufkleber/Sponsoren = Originale des Nutzers mit echter Deckkraft (tools/klassiker/textur_ersetzen.py) */
     .then(gl => { const T = histPrep(gl.scene, H); HIST.tpl[team] = T; histDone(team); return T; })
     .catch(e => { console.warn('Klassiker ' + team, e); delete HIST.wait[team]; return null; });
@@ -6836,17 +6836,17 @@ function histFill(m) {
 // Das Bau-Lenkrad des Modells (Lage _swQ, F1-Griffe) wird per Q auf die Lage dieses Lenkrads gedreht und auf den Griffradius sw.g skaliert (kartArmsIK).
 // Sichtbarkeit: modelle/klassiker/fahrer_sicht.json listet je Auto die Dreiecke des Rumpfs, die aus irgendeiner Kamera zu sehen sind (Messung mit
 // tools/klassiker/fahrer_sicht.js) – alle übrigen Rumpf-Dreiecke (Beine im Monocoque, Rücken im Sitz …) fallen weg. Arme und Hände bleiben immer (sie bewegen sich).
-function histDrvGeo(file) { const K = F1FAHRER, V = HIST.sicht && HIST.sicht[file]; if (!V || V.n !== K.geo.index.count / 3) return K.geo;
+function histDrvGeo(file) { const K = F1FAHRER, V = HIST.sicht && HIST.sicht[file], I = K.geo.userData.voll || K.geo.index.array; if (!V || V.n !== I.length / 3) return K.geo;
   HIST.dgeo ||= {}; if (HIST.dgeo[file]) return HIST.dgeo[file];
-  const bits = Uint8Array.from(atob(V.vis), c => c.charCodeAt(0)), I = K.geo.index.array, B = K.geo.attributes.aBi.array, W = K.geo.attributes.aBw.array, keep = [];
+  const bits = Uint8Array.from(atob(V.vis), c => c.charCodeAt(0)), R = K.geo.attributes.aReg.array, B = K.geo.attributes.aBi.array, W = K.geo.attributes.aBw.array, keep = [];
   const arm = v => { for (let k = 0; k < 4; k++) if (B[v * 4 + k] > 0 && W[v * 4 + k] > 0) return true; return false; };
-  for (let t = 0; t < I.length / 3; t++) { const a = I[t * 3], b = I[t * 3 + 1], c = I[t * 3 + 2]; if ((bits[t >> 3] >> (t & 7)) & 1 || arm(a) || arm(b) || arm(c)) keep.push(a, b, c); }
+  for (let t = 0; t < I.length / 3; t++) { const a = I[t * 3], b = I[t * 3 + 1], c = I[t * 3 + 2]; if (K.geo.userData.voll && R[a] === 3) continue; if ((bits[t >> 3] >> (t & 7)) & 1 || arm(a) || arm(b) || arm(c)) keep.push(a, b, c); }
   const g = new THREE.BufferGeometry(); for (const k in K.geo.attributes) g.setAttribute(k, K.geo.attributes[k]); g.setIndex(keep); g.boundingSphere = K.geo.boundingSphere;
   return (HIST.dgeo[file] = g); }
 const _hQ = new THREE.Quaternion(); let HK = null;   // HK: Fahrerdaten mit der Faustlage für runde Kränze (F1_FIST_H)
 function histDriver(m, T, SD, hp, piv) {
   const K = HK ||= Object.assign(Object.create(F1FAHRER), { fist: f1Fist(F1FAHRER, F1_FIST_H) }), H = m.H;
-  const mesh = new THREE.Mesh(window.__histFull ? K.geo : histDrvGeo(H.file), kartFahrerMat('F1S_' + m.hist, col(SD.base), col(SD.acc), { sec: col(SD.sec), style: SD.style, glove: col(SD.glove) }));
+  const mesh = new THREE.Mesh(window.__histFull ? K.geo : histDrvGeo(H.file), kartFahrerMat('F1S_' + m.hist, col(SD.base), col(SD.acc), { sec: col(SD.sec), style: SD.style, glove: col(SD.glove), gl: SD.gl }));
   const off = new THREE.Vector3(hp[0], hp[1] + 0.005, hp[2]).sub(new THREE.Vector3(...K.helm)); mesh.position.copy(off); m.g.add(mesh);   // am Auto, nicht an der Detailstufe: sonst verschwand der Körper ab 18 m und der Helm schwebte allein
   const AXb = new THREE.Vector3(0, 0, 1).applyQuaternion(_swQ), r0 = K.fist.c.clone().add(K.fist.o).sub(K.swC); r0.addScaledVector(AXb, -r0.dot(AXb));
   const RIM = H.sw.g * K.rimR / r0.length(), AX = new THREE.Vector3(0, 0, 1).applyQuaternion(piv.quaternion), Q = piv.quaternion.clone().multiply(_hQ.copy(_swQ).invert());
@@ -6994,6 +6994,7 @@ function loadFahrer(KFBIN) {
     const bi = h.bi !== undefined ? new Uint8Array(KFBIN, b + h.bi, h.nv * 4).slice() : new Uint8Array(h.nv * 4), bw = h.bw !== undefined ? new Uint8Array(KFBIN, b + h.bw, h.nv * 4).slice() : (() => { const a = new Uint8Array(h.nv * 4); for (let i = 0; i < h.nv; i++) a[i * 4] = 255; return a; })();
     g.setAttribute('aBi', new THREE.BufferAttribute(Float32Array.from(bi), 4)); g.setAttribute('aBw', new THREE.BufferAttribute(bw, 4, true));
     g.setIndex(new THREE.BufferAttribute((h.i32 ? new Uint32Array(KFBIN, b + h.idx, h.ni) : new Uint16Array(KFBIN, b + h.idx, h.ni)).slice(), 1));
+    { const rg = g.attributes.aReg.array, I = g.index.array; if (rg.some(x => x > 3.5)) { g.userData.voll = I; g.setIndex(new THREE.BufferAttribute(I.filter((_, i) => rg[I[i - i % 3]] < 3.5), 1)); } }   // Handpaar 4 (enger Griff, dünner Kranz) nur für die Klassiker, siehe histDrvGeo
     g.computeBoundingSphere();
     return { geo: g, helm: h.helm, tilt: h.helmTilt || 0, swExt: h.swExt || 0, swC: new THREE.Vector3(...(h.swC || [0, 0.5005, 0.1235])), swAx: new THREE.Vector3(...(h.swAx || [0, 0.6273, -0.7788])), rimR: h.rimR || 0.188, grip: h.grip ? new THREE.Vector3(...h.grip) : null, arm: (h.arm || [[-0.2, 0.78, -0.57], [-0.29, 0.56, -0.36], [-0.24, 0.58, -0.08]]).map(a => new THREE.Vector3(...a)) };
   } catch (e) { console.warn('fahrer.bin', e); return null; }
@@ -7014,7 +7015,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
     KFMAT.tex = ld('textures/kart_fahrer.jpg', true); KFMAT.weave = ld('textures/kart_stoff.jpg', false, true); }
   if (des && !KFMAT.arm) { KFMAT.arm = new THREE.TextureLoader().load('textures/f1_arm_stoff.jpg', gleich); KFMAT.arm.anisotropy = 8; KFMAT.arm.wrapS = KFMAT.arm.wrapT = THREE.RepeatWrapping; KFMAT.gl = new THREE.TextureLoader().load('textures/handschuh.jpg', gleich); KFMAT.gl.anisotropy = 8; }   // F1/F2: eigene hochauflösende Stofftextur nur für die Ärmel (tools/fahrer/arm_stoff.py)
   const dark = suit.clone().multiplyScalar(0.28).lerp(col(0x101114), 0.5);
-  const U = { uSuit: { value: suit }, uAcc: { value: acc }, uDark: { value: dark }, uSec: { value: des ? des.sec : suit.clone() }, uGlove: { value: des && des.glove ? des.glove : acc }, uStyle: { value: des ? des.style : 0 }, uStyleV: { value: des ? des.style : 0 }, uCut: { value: 0 }, uShoe: { value: col(0x141518) }, uPatch: { value: col(0xf2f2ee) }, uWeave: { value: KFMAT.weave }, uArmT: { value: des ? KFMAT.arm : KFMAT.weave }, uGlT: { value: KFMAT.gl || KFMAT.weave },
+  const U = { uSuit: { value: suit }, uAcc: { value: acc }, uDark: { value: dark }, uSec: { value: des ? des.sec : suit.clone() }, uGlove: { value: des && des.glove ? des.glove : acc }, uStyle: { value: des ? des.style : 0 }, uGlA: { value: des && des.gl || 0 }, uStyleV: { value: des ? des.style : 0 }, uCut: { value: 0 }, uShoe: { value: col(0x141518) }, uPatch: { value: col(0xf2f2ee) }, uWeave: { value: KFMAT.weave }, uArmT: { value: des ? KFMAT.arm : KFMAT.weave }, uGlT: { value: des && des.gl === 1 ? roadNarbe() : KFMAT.gl || KFMAT.weave },
     uBone: { value: Array.from({ length: 7 }, () => new THREE.Matrix4()) } };   // Arm-Knochen: je Kart vor dem Zeichnen gesetzt (kartArmsIK in onBeforeRender)
   const m = new THREE.MeshPhysicalMaterial({ map: KFMAT.tex, roughness: .85, metalness: 0, sheen: 1, sheenRoughness: .45, sheenColor: 0xffffff, side: THREE.DoubleSide });
   m.userData.U = U;
@@ -7024,7 +7025,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       uniform mat4 uBone[7]; uniform float uStyleV;
       ` + sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n mat4 skM = uBone[int(aBi.x)] * aBw.x + uBone[int(aBi.y)] * aBw.y + uBone[int(aBi.z)] * aBw.z + uBone[int(aBi.w)] * aBw.w; objectNormal = normalize(mat3(skM) * objectNormal);')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n if (uStyleV > 0.5) { if (aReg > 2.5) { if (aRest.z > 0.5) transformed += normal * 0.0045 * smoothstep(0.008, 0.034, aRest.y); } else if (aReg > 0.5 && aReg < 1.5) transformed -= normal * 0.0070 * (1.0 - smoothstep(0.512, 0.560, aRest.y)); }   /* F1/F2: Stulpe etwas weiter, Ärmel darin schmaler – vorher stieß der Ärmel zackig durch den Handschuh */ transformed = (skM * vec4(transformed, 1.0)).xyz; vReg = aReg; vRy = aRy; vRest = aRest; vRN = aRN; vBP = position; vBN = normal;');
-    sh.fragmentShader = `uniform vec3 uSuit, uAcc, uDark, uShoe, uPatch, uSec, uGlove; uniform float uStyle, uCut; uniform sampler2D uWeave, uArmT, uGlT; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN; varying vec3 vBP; varying vec3 vBN;
+    sh.fragmentShader = `uniform vec3 uSuit, uAcc, uDark, uShoe, uPatch, uSec, uGlove; uniform float uStyle, uCut, uGlA; uniform sampler2D uWeave, uArmT, uGlT; varying float vReg; varying float vRy; varying vec3 vRest; varying vec3 vRN; varying vec3 vBP; varying vec3 vBN;
       float gH = 0.0, gRough = 0.85, gMetal = 0.0, gSheen = 1.0, gBump = 1.0; vec3 gEm = vec3(0.0);
       float bnd(float x, float a, float b, float w) { return smoothstep(a - w, a, x) * (1.0 - smoothstep(b, b + w, x)); }
       float ln(float x, float a, float w) { return 1.0 - smoothstep(0.0, w, abs(x - a)); }
@@ -7046,6 +7047,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
         return texture2D(uArmT, p.yz).rgb * b.x + texture2D(uArmT, p.xz + 0.37).rgb * b.y + texture2D(uArmT, p.xy + 0.71).rgb * b.z; }
       // Handschuh-Foto dreiseitig auf die Modellposition (Meter): überall gleich groß, nichts gestreckt; o = Spalte im Bild (Strick / Wildleder)
       float gloT(vec2 q, float o) { return textureGrad(uGlT, vec2(o + fract(q.x) * 0.492, q.y), dFdx(q) * vec2(0.5, 1.0), dFdy(q) * vec2(0.5, 1.0)).r; }
+      float gloLed(vec3 p, vec3 n) { vec3 b = pow(abs(normalize(n)), vec3(5.0)); b /= max(b.x + b.y + b.z, 1e-4); return clamp(0.78 - 1.6 * (1.0 - (texture2D(uGlT, p.zy).b * b.x + texture2D(uGlT, p.xz + 0.37).b * b.y + texture2D(uGlT, p.xy + 0.71).b * b.z)), 0.0, 1.0); }   // Ledernarbung
       float gloFoto(vec3 p, vec3 n, float o) { vec3 b = pow(abs(normalize(n)), vec3(5.0)); b /= max(b.x + b.y + b.z, 1e-4); return gloT(p.zy, o) * b.x + gloT(p.xz + 0.37, o) * b.y + gloT(p.xy + 0.71, o) * b.z; }
       vec3 bumpN(vec3 pos, vec3 n, vec2 d, float fd) { vec3 sx = dFdx(pos), sy = dFdy(pos), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1) * fd;
         return normalize(abs(det) * n - sign(det) * (d.x * r1 + d.y * r2)); }
@@ -7061,7 +7063,42 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
                  : p.y < 0.635 ? 0.089 : p.y < 0.66 ? mix(0.089, 0.1, (p.y - 0.635) / 0.025) : 0.1 + max(0.0, p.y - 0.74) * 0.5;
         bool glove = vReg > 2.5, shoe = !glove && vRy < 0.072, arm = !glove && p.y > 0.4 && p.y < 0.82 && ax > ta, leg = !glove && !arm && p.y < 0.535;
         if (glove) { c = uGlove;
-          if (uStyle > 0.5) {   // F1/F2: schlichtes Design aus der Geometrie (aRest der Handschuhe, tools/fahrer/f1_hand_nachbearbeitung.py) statt der fleckigen Foto-Textur:
+          if (vRest.z > 0.5) {   // Hände aus tools/fahrer/hand_feld.py: uv = (Lage entlang der Hand: 0 Handgelenk, 1 Knöchel, 1–4 Finger; Finger 0–3, Daumen −1.2), aRest = (Griffseite, Abstand hinter dem Handgelenk, 1 + Verdeckung), aRN = Normale im Rahmen der Hand
+            vec3 gd = dot(uSuit, vec3(0.299, 0.587, 0.114)) > 0.5 ? uSec : uSuit; if (dot(abs(gd - uGlove), vec3(1.0)) < 0.25) gd = uGlove * 0.35;
+            float gx = vRest.x, cw = vRest.y, sl = vMapUv.x, sq = vMapUv.y, ao = clamp(1.0 - (vRest.z - 1.0) / 0.9, 0.0, 1.0), lat = abs(n.y);
+            float fg = fwidth(gx) + 1e-4, fc = fwidth(cw) + 1e-5, fl = min(fwidth(sl), 0.2) + 1e-4, fq = min(fwidth(sq), 0.3) + 1e-4;
+            float fest = 1.0 - smoothstep(0.05, 0.14, max(fwidth(sl), fwidth(sq) * 0.6));   // keine Naht dort, wo die Lage zwischen zwei Gliedern springt
+            float vorn = 1.0 - smoothstep(-0.012, 0.0, cw), pad = smoothstep(0.38 - fg, 0.38 + fg, gx) * vorn, bk = (1.0 - pad) * vorn, fin = smoothstep(-0.45, -0.25, sq), dau = 1.0 - smoothstep(-1.0, -0.8, sq);
+            #define BAND(x, a, b, f) (smoothstep((a) - (f), (a) + (f), x) * (1.0 - smoothstep((b) - (f), (b) + (f), x)))
+            #define LINIE(x, a, w, f) (1.0 - smoothstep((w), (w) + 1.3 * (f), abs((x) - (a))))
+            float strap = BAND(cw, 0.0116, 0.0264, fc), sm = LINIE(gx, 0.38, 0.015, fg) * vorn, na = 0.0, hf = 0.0;
+            float seite = fin * smoothstep(1.02, 1.12, sl) * (1.0 - pad), einsatz = seite * smoothstep(0.70 - 0.04, 0.70 + 0.04, lat), sn = seite * fest * LINIE(lat, 0.68, 0.012, fwidth(lat));
+            float nah = smoothstep(0.02, 0.09, length(fwidth(vBP)) * 46.0), gr = uGlA > 0.5 && uGlA < 1.5 ? gloLed(vBP * 24.0, vBN) : mix(gloFoto(vBP * 30.0, vBN, 0.004), gloFoto(vBP * 26.0, vBN, 0.504), pad); gr = mix(gr, 0.5, nah);
+            float knick = (LINIE(sl, 1.97, 0.02, fl) + LINIE(sl, 2.05, 0.02, fl)) * fin * bk * fest;   // Dehnfalten über den Fingergelenken
+            float zw = min(min(abs(sq - 0.5), abs(sq - 1.5)), abs(sq - 2.5));
+            if (uGlA < 0.5) {   // heutiger Rennhandschuh
+              float kf = fin * bk * BAND(sl, 0.60, 1.02, fl), fz = fract(sq + 0.5) - 0.5, za = sl - 0.10 * abs(fz) * 2.0;
+              c = mix(c, gd * 0.9, einsatz);
+              vec3 kc = gd * (1.0 + 0.35 * step(0.0, fz)) + 0.012; kc = mix(kc, gd * 0.7 + 0.01, smoothstep(0.80 - fl, 0.80 + fl, za) * 0.8); c = mix(c, kc, kf);
+              float kr = fin * bk * (LINIE(sl, 0.60, 0.012, fl) + LINIE(sl, 1.02, 0.012, fl)); c = mix(c, uAcc * 0.9, min(kr, 1.0));
+              hf += kf * (0.25 - 0.9 * LINIE(za, 0.80, 0.010, fl) - 0.7 * LINIE(zw, 0.0, 0.03, fq));
+              float kup = fin * bk * (1.0 - smoothstep(0.35, 0.45, sq)) * BAND(sl, 2.2, 2.86, fl) + dau * bk * BAND(sl, 2.05, 2.62, fl); c = mix(c, mix(uAcc, gd, 0.15) * 0.9, kup);
+              float li = fin * bk * smoothstep(0.55, 0.65, sq) * (1.0 - einsatz) * (LINIE(sl, 1.46, 0.030, fl) + LINIE(sl, 1.60, 0.030, fl)); c = mix(c, gd, min(li, 1.0));
+              float ln = bk * (1.0 - smoothstep(0.58, 0.60, sl)) * LINIE(sq, 1.5 - 0.5 * (0.6 - sl), 0.07, fq) * fin; c = mix(c, gd, ln);
+              na = max(sn, 0.0);
+              c = mix(c, mix(uGlove, gd, 0.8) * 0.9, strap); c = mix(c, uAcc * 0.9, strap * BAND(sq, 0.70, 0.76, fq));
+            } else if (uGlA < 1.5) {   // Lederhandschuh der Sechziger: Nähte auf dem Rücken, Löcher über den Knöcheln
+              na = fin * bk * max(BAND(sl, 0.15, 0.86, fl) * LINIE(zw, 0.0, 0.03, fq) * fest, sn); float fz = fract(sq + 0.5) - 0.5, lo = 1.0 - smoothstep(0.85, 1.0, length(vec2(fz / 0.17, (sl - 0.94) / 0.075))); lo *= fin * bk;
+              c *= 0.80 + 0.32 * gr; c = mix(c, uGlove * 0.10, lo); hf -= lo * 0.8; c *= mix(1.0, 0.82, strap);
+            } else {   // 1988 bis 2004: einfarbig mit Rückenfeld in der zweiten Farbe
+              float b2 = fin * bk * BAND(sl, 0.40, 0.66, fl); c = mix(c, gd * 0.95, b2); hf += b2 * 0.2; na = fin * bk * max(sn, BAND(sl, 0.70, 1.0, fl) * LINIE(zw, 0.0, 0.03, fq) * fest); c = mix(c, mix(uGlove, gd, 0.6) * 0.9, strap);
+            }
+            c = mix(c, uGlA > 0.5 && uGlA < 1.5 ? uGlove * 0.72 : mix(vec3(0.075), uGlove * 0.25, 0.35), pad);
+            float stich = step(0.35, fract((vBP.x + vBP.y + vBP.z) * 420.0)), kante = LINIE(cw, 0.0116, 0.0004, fc) + LINIE(cw, 0.0264, 0.0004, fc);
+            c *= 1.0 - 0.40 * clamp(na, 0.0, 1.0) * mix(1.0, stich, 0.5) - 0.18 * min(knick, 1.0) - 0.30 * clamp(sm + kante, 0.0, 1.0);
+            c *= mix(0.30, 1.0, ao); diffuseColor.rgb = vec3(0.84 + 0.5 * (gr - 0.5)) ; hf += -na * 0.45 - knick * 0.35 - clamp(sm, 0.0, 1.0) * 0.4;
+            gH = (gr - 0.5) * 0.14 + hf;
+          } else if (uStyle > 0.5) {   // F1/F2: schlichtes Design aus der Geometrie (aRest der Handschuhe, tools/fahrer/f1_hand_nachbearbeitung.py) statt der fleckigen Foto-Textur:
             // x = Griffseite (Fläche zeigt zur Griffachse), y = Abstand hinter dem Handgelenk (Stulpe), z = 1 wenn Daten vorhanden
             vec3 gd = dot(uSuit, vec3(0.299, 0.587, 0.114)) > 0.5 ? uSec : uSuit; if (dot(abs(gd - uGlove), vec3(1.0)) < 0.25) gd = uGlove * 0.35;
             float has = step(0.5, vRest.z), gx = vRest.x, cw = vRest.y, fwg = fwidth(gx) + 1e-4, fwc = fwidth(cw) + 1e-4;
@@ -7082,7 +7119,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
             float falt = has * (1.0 - smoothstep(0.0, 0.05, abs(cw + 0.004))) * sin(cw * 520.0 + 2.4 * sin(ht * 95.0 + hy * 40.0)) * 0.5;
             c *= 1.0 + 0.10 * falt;
             diffuseColor.rgb = vec3(0.84 + 0.5 * (gr - 0.5));                              // Foto-Textur der Vorlage nicht mehr verwenden
-            gH = (gr - 0.5) * 0.14 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25 + na * 0.35 + falt * 0.55; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 ? 0.8 : 0.0; }
+            gH = (gr - 0.5) * 0.14 - clamp(sm + sc, 0.0, 1.0) * 0.5 + strap * 0.25 + na * 0.35 + falt * 0.55; } gRough = 0.62; gSheen = 0.35; gBump = uStyle > 0.5 || vRest.z > 0.5 ? 0.8 : 0.0; }
         else if (shoe) { c = uShoe; gRough = 0.38; gSheen = 0.0; gBump = 0.15;
           c = mix(c, uAcc, bnd(p.y, 0.052, 0.062, 0.001)); if (p.y < 0.006) { c = vec3(0.07); gRough = 0.8; } }
         else {
@@ -7154,7 +7191,7 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; }'); };   /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
-  m.customProgramCacheKey = () => 'kartFahrer16';
+  m.customProgramCacheKey = () => 'kartFahrer18';
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
@@ -7588,11 +7625,11 @@ const SUIT_F1 = {
   HAA: { base: 0xf0f0f0, sec: 0x16181b, acc: 0xd2201e, style: 2, glove: 0xe6e8ec },
   AUD: { base: 0xa3a8ad, sec: 0x16181b, acc: 0xe8321e, style: 1, glove: 0xe6e8ec },
   CAD: { base: 0x202226, sec: 0x2b2e33, acc: 0xf0f0f0, style: 4, glove: 0xe6e8ec },
-  H_LOT: { base: 0xe6e0cc, sec: 0xc8102e, acc: 0xd9b45a, style: 0, glove: 0x7a5636 },   // Klassiker: 1970 heller Overall, Lederhandschuhe
-  H_MCL: { base: 0xf2f2f2, sec: 0xd71920, acc: 0xd71920, style: 1, glove: 0xf2f2f2 },
-  H_FER: { base: 0xd10a0a, sec: 0xf0f0f0, acc: 0xffd400, style: 3, glove: 0xd10a0a },
-  H_F67: { base: 0xe8e6de, sec: 0xe8e6de, acc: 0xc81414, style: 0, glove: 0x7a5636 },   // 1967 heller Overall, Lederhandschuhe
-  H_MCL98: { base: 0xb9bdc2, sec: 0x18181a, acc: 0xd71920, style: 1, glove: 0xb9bdc2 },   // West McLaren: silbern, Unterteil schwarz, rote Streifen
+  H_LOT: { gl: 1, base: 0xe6e0cc, sec: 0xc8102e, acc: 0xd9b45a, style: 0, glove: 0x7a5636 },   // Klassiker: 1970 heller Overall, Lederhandschuhe
+  H_MCL: { gl: 2, base: 0xf2f2f2, sec: 0xd71920, acc: 0xd71920, style: 1, glove: 0xf2f2f2 },
+  H_FER: { gl: 2, base: 0xd10a0a, sec: 0xf0f0f0, acc: 0xffd400, style: 3, glove: 0xd10a0a },
+  H_F67: { gl: 1, base: 0xe8e6de, sec: 0xe8e6de, acc: 0xc81414, style: 0, glove: 0x7a5636 },   // 1967 heller Overall, Lederhandschuhe
+  H_MCL98: { gl: 2, base: 0xb9bdc2, sec: 0x18181a, acc: 0xd71920, style: 1, glove: 0xb9bdc2 },   // West McLaren: silbern, Unterteil schwarz, rote Streifen
   H_RBR: { base: 0x1c2b5e, sec: 0xd8102c, acc: 0xffc906, style: 3, glove: 0x3450c4 },
 };
 function suitDesign(d, T) {   // F2: aus der Lackierung (Hauptfarbe, Unterteil bzw. Flügelfarbe)
@@ -7619,7 +7656,7 @@ function f1Wheel(MD) { const s = MD.swS || 1; return { C: new THREE.Vector3(...(
 function f1Driver(d, T, MD, g) {
   const K = F1FAHRER, D = suitDesign(d, T), key = 'F1S_' + (d.liv || d.team);
   K.fist ||= f1Fist(K);
-  const mesh = new THREE.Mesh(K.geo, kartFahrerMat(key, col(D.base), col(D.acc), { sec: col(D.sec), style: D.style, glove: col(D.glove) })); mesh.castShadow = true;
+  const mesh = new THREE.Mesh(K.geo, kartFahrerMat(key, col(D.base), col(D.acc), { sec: col(D.sec), style: D.style, glove: col(D.glove), gl: D.gl })); mesh.castShadow = true;
   const off = new THREE.Vector3(0, MD.helm[0] + 0.005, MD.helm[1]).sub(new THREE.Vector3(...K.helm));   // F2: Helm sitzt etwas anders als im F1, an dem das Modell gebaut ist
   mesh.position.copy(off); g.add(mesh);
   const U = mesh.material.userData.U, W = f1Wheel(MD), bones = Array.from({ length: 7 }, () => new THREE.Matrix4()), Cl = new THREE.Vector3(), st = { mesh, off, spin: 0, cut: false, bones };
