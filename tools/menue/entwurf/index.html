@@ -1,0 +1,108 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=f/g.css><script src=daten.js></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rot:#e10600;--li:rgba(255,255,255,.13);--fl:rgba(24,26,30,.78);--gr:rgba(255,255,255,.62)}
+body{width:915px;height:412px;overflow:hidden;background:#0c0d10;color:#fff;font:400 13px/1.25 "Titillium Web"}
+.s{position:absolute;inset:0;display:none}.s.on{display:block}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.top{position:absolute;left:28px;right:28px;top:14px;height:44px;display:flex;align-items:center;gap:14px;z-index:3}
+.ib{width:44px;height:44px;display:grid;place-items:center;background:var(--fl);border:1px solid var(--li);flex:none}
+.ib svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+h1{font:italic 900 24px/1 "Titillium Web";text-transform:uppercase;letter-spacing:.01em}
+.sub{color:var(--gr);font-size:13px}
+.go{position:absolute;right:28px;bottom:20px;height:54px;padding:0 26px;background:var(--rot);display:flex;align-items:center;gap:14px;font:italic 900 19px/1 "Titillium Web";text-transform:uppercase;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);z-index:4}
+.go i{width:0;height:0;border:7px solid transparent;border-left:11px solid #fff;border-right:0}
+.la{font:600 12px/1 "Titillium Web";color:var(--gr)}
+.p{background:var(--fl);border:1px solid var(--li)}
+.seg{display:flex;border:1px solid var(--li);background:rgba(10,11,13,.6);height:44px}
+.seg b{flex:1;display:grid;place-items:center;font-weight:600;font-size:14px;color:rgba(255,255,255,.72);padding:0 6px;text-align:center;line-height:1.05}
+.seg b+b{border-left:1px solid rgba(255,255,255,.07)}.seg b.a{background:#f1f2f4;color:#111;font-weight:700}
+.sw{width:50px;height:28px;background:#3a3d44;border:1px solid var(--li);position:relative;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:#aab0b8}.sw.a{background:#f1f2f4}.sw.a:after{left:25px;background:#111}
+.trk{fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;vector-effect:none}
+.fl svg,.fl img{width:22px;height:auto;display:block}
+.fl{display:inline-block}
+/* 1 Start */
+.menu{position:absolute;left:28px;top:182px;width:300px;z-index:3}
+.res{position:absolute;left:28px;top:70px;z-index:3}
+.nav{position:absolute;left:28px;right:28px;bottom:20px;display:flex;gap:10px;z-index:3}
+.nav a{flex:1;height:74px;padding:13px 16px;background:rgba(20,22,26,.82);border:1px solid var(--li);border-top:2px solid rgba(255,255,255,.55)}
+.nav b{display:block;font:italic 900 19px/1 "Titillium Web";text-transform:uppercase;margin-bottom:7px}
+.nav span{font-size:13px;color:var(--gr);white-space:nowrap}
+/* 2 Übersicht */
+.zeile{position:absolute;display:block}
+.f{position:absolute;background:var(--fl);border:1px solid var(--li);padding:12px 14px;overflow:hidden}
+.f h2{font:italic 900 22px/1 "Titillium Web";text-transform:uppercase;margin-top:7px}
+.f .sub{margin-top:5px;display:block}
+.pf{position:absolute;right:12px;top:12px;font-size:12px;color:#fff;border-bottom:1px solid rgba(255,255,255,.5);line-height:1.2}
+</style>
+<body>
+<svg width=0 height=0 style=position:absolute><symbol id=zu viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></symbol><symbol id=x viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id=reg viewBox="0 0 24 24"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><path d="M13 4h6v6h-6zM5 14h6v6H5z"/></symbol><symbol id=herz viewBox="0 0 24 24"><path d="M12 3l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.4 6.300 20.500l1.200-6.400L2.800 9.700l6.400-.8z"/></symbol></svg>
+<div id=root></div>
+<script>
+const ic=(n,c='')=>`<div class="ib ${c}"><svg><use href="#${n}"/></svg></div>`;
+const T=k=>D.t[k], M=k=>D.m[k];
+const trk=(k,w,s=2.6,o='')=>`<svg viewBox="0 0 100 60" width="${w}" height="${w*.6}" style="${o}"><path class=trk style="stroke-width:${s}" d="${T(k).d}"/></svg>`;
+const fl=k=>`<span class=fl>${T(k).fl}</span>`;
+const auto='background-image:linear-gradient(90deg,rgba(8,9,11,.92) 0,rgba(8,9,11,.55) 34%,rgba(8,9,11,0) 60%),linear-gradient(0deg,rgba(8,9,11,.85) 0,rgba(8,9,11,0) 40%),url(roh/team.png);background-size:auto,auto,108%;background-position:0 0,0 0,105px 30%;background-repeat:no-repeat';
+const kopf=(t,s='',r='reg')=>`<div class=top>${ic('zu')}<div><h1>${t}</h1></div>${s?`<div class=sub style="margin-top:3px">${s}</div>`:''}<div style=flex:1></div>${ic(r)}</div>`;
+const S={};
+S.start=`<div class=bg style="background-image:linear-gradient(90deg,rgba(8,9,11,.9) 0,rgba(8,9,11,.45) 36%,rgba(8,9,11,0) 62%),linear-gradient(0deg,rgba(8,9,11,.9) 0,rgba(8,9,11,0) 38%),url(roh/team.png);background-size:auto,auto,112%;background-position:0 0,0 0,60px 40%;background-repeat:no-repeat"></div>
+<div class=top><img src=logos/LOGO.png onerror="this.remove()" height=24><div style=flex:1></div><div class=sub>3.29</div>${ic('reg')}</div>
+<div class=res><div class=la style="font-size:14px">Letztes Rennen</div><h1 style="font-size:46px;margin:8px 0 10px">Spa</h1><div style="font-size:15px;line-height:1.45">George Russell, Mercedes<br><span class=sub style="font-size:15px">5 Runden, trocken, Gegner mittel</span></div>
+<div style="display:flex;gap:10px;margin-top:20px"><div class=go style="position:static">Losfahren<i></i></div><div class=p style="height:54px;padding:0 20px;display:grid;place-items:center;font-weight:700;font-size:15px">Ändern</div></div></div>
+<div class=nav><a><b>Rennen</b><span>Alles frei wählen</span></a><a><b>Zeitfahren</b><span>Allein gegen die Uhr</span></a><a><b>Karriere</b><span>Kart, Lauf 1 von 3</span></a><a><b>F1 Hub</b><span>WM, Termine, News</span></a></div>`;
+S.rennen=`<div class=bg style="${auto}"></div>${kopf('Rennen')}
+<div class=f style="left:28px;top:72px;width:300px;height:118px"><div class=pf>Ändern</div><div class=la>Klasse und Auto</div><h2>Mercedes</h2><span class=sub>George Russell, Nummer 63</span><img src=logos/MER.png style="position:absolute;right:14px;bottom:12px;height:34px"><div style="position:absolute;left:14px;bottom:12px;font-weight:700">Formel 1, Saison 2026</div></div>
+<div class=f style="left:28px;top:200px;width:300px;height:118px"><div class=pf>Ändern</div><div class=la>Strecke</div><h2>Spa</h2><span class=sub>7,004 km, 19 Kurven</span><div style="position:absolute;left:14px;bottom:12px;display:flex;gap:8px;align-items:center;font-weight:700">${fl('spa')} Belgien</div>${trk('spa',104,2.4,'position:absolute;right:12px;bottom:12px')}</div>
+<div class=f style="left:28px;bottom:20px;width:588px;height:54px;padding:0;display:flex;align-items:stretch">${[['Runden','5'],['Start','P10'],['Wetter','Trocken'],['Gegner','Mittel'],['Fahrhilfen','Keine']].map(a=>`<div style="flex:1;padding:9px 14px;border-right:1px solid rgba(255,255,255,.08)"><div class=la>${a[0]}</div><div style="font-weight:700;font-size:16px;margin-top:4px">${a[1]}</div></div>`).join('')}<div style="padding:0 14px;display:grid;place-items:center"><span class=pf style=position:static>Ändern</span></div></div>
+<div class=go>Rennen starten<i></i></div>`;
+const teams=['MER','FER','MCL','RBR','AST','WIL','RB','ALP','HAA','AUD','CAD'];
+S.auto=`<div class=bg style="background-image:linear-gradient(90deg,rgba(8,9,11,.95) 0,rgba(8,9,11,.8) 30%,rgba(8,9,11,0) 52%),linear-gradient(0deg,rgba(8,9,11,.9) 0,rgba(8,9,11,0) 40%),url(roh/team.png);background-size:auto,auto,100%;background-position:0 0,0 0,130px 30%;background-repeat:no-repeat"></div>${kopf('Auto und Fahrer')}
+<div class=seg style="position:absolute;left:290px;top:14px;width:470px;z-index:4">${['Formel 1','Legenden','Formel 2','Kart'].map((n,i)=>`<b class="${i?'':'a'}">${n}</b>`).join('')}</div>
+<div style="position:absolute;left:28px;top:72px;width:330px;display:grid;grid-template-columns:1fr 1fr;gap:6px;z-index:3">${teams.map((k,i)=>`<div style="height:49px;display:flex;align-items:center;gap:10px;padding:0 10px;font-weight:700;font-size:14px;border:1px solid ${i?'var(--li)':'#fff'};background:${i?'var(--fl)':'#f1f2f4'};color:${i?'#fff':'#111'}"><span style="width:34px;height:26px;display:grid;place-items:center;background:#23262c"><img src=logos/${k}.png style="max-width:28px;max-height:20px;filter:brightness(1.5)"></span>${M(k).n}</div>`).join('')}</div>
+<div style="position:absolute;left:384px;bottom:20px;display:flex;gap:8px;z-index:3">${[['63','George Russell'],['12','Kimi Antonelli']].map((a,i)=>`<div style="width:146px;height:54px;padding:0 12px;display:flex;align-items:center;gap:10px;border:1px solid ${i?'var(--li)':'#fff'};background:${i?'var(--fl)':'#f1f2f4'};color:${i?'#fff':'#111'}"><span style="font:italic 900 24px/1 'Titillium Web'">${a[0]}</span><b style="font-size:14px;line-height:1.1">${a[1].replace(' ','<br>')}</b></div>`).join('')}</div>
+<div class=go>Übernehmen</div>`;
+const st=['spa','mel','chn','suz','bhr','jed','mia','mtl','mc','bcn','rbr','sil','hun','zan','monza','mad','baku','sgp'];
+S.strecke=`<div class=bg style="background:linear-gradient(120deg,#1b1d22,#0c0d10 60%)"></div>${kopf('Strecke')}
+<div class=seg style="position:absolute;left:290px;top:14px;width:470px;z-index:4">${['Alle','Zuletzt','Favoriten','Stadt','Nacht'].map((n,i)=>`<b class="${i?'':'a'}">${n}</b>`).join('')}</div>
+<div style="position:absolute;left:28px;top:72px;width:560px;height:340px;overflow:hidden"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${st.map((k,i)=>`<div style="height:92px;padding:9px 10px;position:relative;border:1px solid ${i?'var(--li)':'#fff'};background:${i?'var(--fl)':'#f1f2f4'};color:${i?'#fff':'#111'}"><b style="font-size:14px;display:block">${T(k).n}</b>${trk(k,78,3,'position:absolute;left:28px;bottom:8px;').replace('class=trk style="',`class=trk style="stroke:${i?'#dfe2e6':'#111'};`)}<span style="position:absolute;left:10px;bottom:9px;width:16px">${fl(k).replace('<svg','<svg style="width:16px"')}</span></div>`).join('')}</div></div>
+<div class=f style="right:28px;top:72px;width:271px;height:246px;padding:14px 16px"><h2 style="margin:0;font-size:26px">Spa</h2><span class=sub>Circuit de Spa-Francorchamps</span>${trk('spa',168,1.9,'position:absolute;left:52px;top:72px')}<div style="position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between">${[['7,004 km','Länge'],['19','Kurven'],['44','Runden']].map(a=>`<div><b style="font-size:16px">${a[0]}</b><div class=la style="margin-top:4px">${a[1]}</div></div>`).join('')}</div></div>
+<div class=go>Übernehmen</div>`;
+const step=(v)=>`<div style="display:flex;height:44px;border:1px solid var(--li);background:rgba(10,11,13,.6)"><span style="width:44px;display:grid;place-items:center;font-size:22px;border-right:1px solid var(--li)">−</span><b style="flex:1;display:grid;place-items:center;font-size:19px">${v}</b><span style="width:44px;display:grid;place-items:center;font-size:20px;border-left:1px solid var(--li)">+</span></div>`;
+const seg=(a,n)=>`<div class=seg>${a.map((x,i)=>`<b class="${i==n?'a':''}">${x}</b>`).join('')}</div>`;
+const bl=(l,i,w,h='')=>`<div style="flex:${w}"><div class=la style="margin-bottom:7px;display:flex;justify-content:space-between"><span>${l}</span><span>${h}</span></div>${i}</div>`;
+S.ergebnis=`<div class=bg style="background:linear-gradient(90deg,rgba(8,9,11,.93),rgba(8,9,11,.72)),url(roh/spa.jpg) center/cover"></div>
+<div style="position:absolute;left:28px;top:22px"><div class=la style="font-size:14px">Spa, 5 Runden</div><h1 style="font-size:52px;margin:6px 0 6px">Platz 4</h1><div style="font-size:15px">Von P10 gestartet, sechs Plätze gewonnen</div>
+<div style="display:flex;gap:26px;margin-top:22px">${[['1:47,312','Beste Runde'],['+8,4 s','Rückstand'],['0 s','Strafen']].map(a=>`<div><b style="font-size:20px">${a[0]}</b><div class=la style="margin-top:4px">${a[1]}</div></div>`).join('')}</div></div>
+<div style="position:absolute;right:28px;top:22px;width:400px">${[['1','Max Verstappen','8:58,104'],['2','Lando Norris','+3,1'],['3','Charles Leclerc','+6,0'],['4','George Russell','+8,4'],['5','Lewis Hamilton','+9,7'],['6','Oscar Piastri','+12,2']].map(a=>`<div style="height:42px;margin-bottom:4px;display:flex;align-items:center;padding:0 14px;gap:14px;border:1px solid var(--li);${a[0]=='4'?'background:#f1f2f4;color:#111':'background:var(--fl)'}"><b style="width:18px;font-size:16px">${a[0]}</b><b style="flex:1;font-size:15px">${a[1]}</b><span style="font-size:14px">${a[2]}</span></div>`).join('')}</div>
+<div style="position:absolute;left:28px;bottom:20px;display:flex;gap:10px">${['Menü','Nochmal'].map(n=>`<div class=p style="height:54px;padding:0 26px;display:grid;place-items:center;font-weight:700;font-size:15px">${n}</div>`).join('')}</div>
+<div class=go>Nächste Strecke<i></i></div>`;
+S.regeln=`<div class=bg style="background:linear-gradient(120deg,#1b1d22,#0c0d10 60%)"></div>${kopf('Rennen einstellen')}
+<div style="position:absolute;left:28px;right:28px;top:76px;display:flex;flex-direction:column;gap:15px">
+<div style="display:flex;gap:20px">${bl('Runden',`<div style="display:flex;gap:8px"><div style="flex:1.05">${step(5)}</div><div style="flex:1.4">${seg(['3','5','10','20','44'],1)}</div></div>`,1.75)}${bl('Startplatz',step('P10'),1,'hinter Albon')}</div>
+<div style="display:flex;gap:20px">${bl('Wetter',seg(['Trocken','Leichter Regen','Starker Regen','Zufall'],0),1,'Slicks, volle Haftung')}${bl('Gegner',seg(['Leicht','Mittel','Schwer','Profi','Legende'],1),1,'bremsen früh, fahren sauber')}</div>
+<div style="display:flex;gap:20px">${bl('Ideallinie',seg(['Aus','Nur Bremsen','Voll'],0),1)}<div style="flex:1"><div class=la style="margin-bottom:7px">Fahrhilfen</div><div style="display:flex;gap:8px">${['Auto-Gas','Bremsassistent'].map(n=>`<div style="flex:1;height:44px;padding:0 12px;border:1px solid var(--li);display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px">${n}<span class=sw></span></div>`).join('')}</div></div></div></div>
+<div class=go>Übernehmen</div>`;
+const leiste=(a,n,y=72,h=52)=>`<div style="position:absolute;left:28px;top:${y}px;width:200px">${a.map((x,i)=>`<div style="height:${h}px;display:flex;align-items:center;padding:0 16px;font-weight:700;font-size:15px;border-left:3px solid ${i==n?'#fff':'rgba(255,255,255,.14)'};background:${i==n?'rgba(255,255,255,.12)':'none'};color:${i==n?'#fff':'rgba(255,255,255,.68)'}">${x}</div>`).join('')}</div>`;
+const zl=(t,u,r)=>`<div style="min-height:62px;display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(255,255,255,.1)"><div style="flex:1"><b style="font-size:15px">${t}</b>${u?`<div class=sub style="margin-top:2px">${u}</div>`:''}</div>${r}</div>`;
+S.einst=`<div class=bg style="background:linear-gradient(120deg,#1b1d22,#0c0d10 60%)"></div>${kopf('Einstellungen').replace(/<div class="ib "><svg><use href="#reg".*$/,'</div>')}
+${leiste(['Steuerung','Bild','Ton','Allgemein','Zusatzinhalte','Spielstand'],1)}
+<div style="position:absolute;left:260px;right:28px;top:66px">
+${zl('Grafikstufe','Schön: Schatten, Spiegelungen und Tempo-Effekte',`<div style="width:300px">${seg(['Schnell','Schön','Ultra'],1)}</div>`)}
+${zl('Auf 60 Bilder begrenzen','Gleichmäßiger, das Handy bleibt kühler','<span class="sw a"></span>')}
+${zl('Bildstil der Zeit bei Klassikern','Lotus als alter Film, McLaren 1988 als VHS-Aufnahme','<span class="sw a"></span>')}
+${zl('Bildrate anzeigen','Kleine Anzeige oben im Rennen','<span class=sw></span>')}
+<div class=sub style="margin-top:16px">Änderungen gelten sofort und werden von selbst gespeichert.</div></div>`;
+S.pause=`<div class=bg style="background-image:linear-gradient(90deg,rgba(8,9,11,.96) 0,rgba(8,9,11,.86) 42%,rgba(8,9,11,.35) 100%),url(roh/spa.jpg);filter:none"></div>
+<div style="position:absolute;left:28px;top:22px"><h1 style="font-size:34px">Pause</h1><div style="margin-top:9px;font-size:15px">Spa, Runde 1 von 5, Platz 10</div></div>
+<div class=go style="right:auto;left:28px;bottom:auto;top:104px;width:270px;height:60px;font-size:21px">Weiterfahren<i style="margin-left:auto"></i></div>
+<div style="position:absolute;left:28px;top:176px;width:270px;display:flex;flex-direction:column;gap:8px">${['Zurück auf die Strecke','Neu starten','Rennen beenden'].map(n=>`<div class=p style="height:48px;padding:0 18px;display:flex;align-items:center;font-weight:700;font-size:15px">${n}</div>`).join('')}</div>
+<div class=p style="position:absolute;right:28px;top:22px;width:420px;bottom:22px;padding:14px 20px 0;background:rgba(18,20,24,.9)"><div style="font-weight:700;font-size:16px;margin-bottom:12px">Schnell ändern</div>
+${[['Musik',70],['Motor',85],['Effekte',60]].map(a=>`<div style="display:flex;align-items:center;gap:14px;height:40px"><span style="width:62px;font-weight:600;font-size:14px">${a[0]}</span><div style="flex:1;height:4px;background:#454952;position:relative"><i style="position:absolute;left:0;top:0;bottom:0;width:${a[1]}%;background:#fff"></i><i style="position:absolute;left:calc(${a[1]}% - 8px);top:-10px;width:16px;height:24px;background:#fff"></i></div><span style="width:30px;text-align:right">${a[1]}</span></div>`).join('')}
+<div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span style="width:62px;font-weight:600;font-size:14px">Ideallinie</span><div style="flex:1">${seg(['Aus','Bremsen','Voll'],0)}</div></div>
+<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="width:62px;font-weight:600;font-size:14px">Lenkung</span><div style="flex:1">${seg(['Neigen','Touch'],1)}</div></div>
+<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="width:62px;font-weight:600;font-size:14px">Bild</span><div style="flex:1">${seg(['Schnell','Schön','Ultra'],1)}</div></div>
+<div style="margin-top:14px;display:flex;justify-content:space-between;font-weight:600;font-size:14px"><span>Nächstes Lied</span><span>Alle Einstellungen</span></div></div>`;
+root.innerHTML=Object.entries(S).map(([k,v])=>`<div class=s id=s_${k}>${v}</div>`).join('');
+document.getElementById('s_'+(location.hash.slice(1)||'start')).className='s on';
+</script>
