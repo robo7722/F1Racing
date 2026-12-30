@@ -28,7 +28,7 @@ class Hand:
         t0 = s.W + np.array([-.012, .012, .000]); q = rg + .0115
         if daumen == 'hoch': T = [t0, arc(q + .007, 66, .006), arc(q + .0015, 92, .032), arc(q - .001, 108, .055)]
         else: T = [t0, arc(q + .008, 64, .010), arc(q + .002, 98, .026), arc(q + .000, 128, .034)]
-        s.T = T; s.Tr = [.0165, .0140, .0118, .0098]
+        s.gerade = daumen == 'hoch'; s.T = T; s.Tr = [.0165, .0140, .0118, .0098]
     def feld(s, p, fein=True):
         """Abstand, dazu Längs-/Querlage und Lage der Nähte"""
         n = len(p); ws = np.zeros(n); sl = np.zeros(n); sq = np.zeros(n)
@@ -57,6 +57,8 @@ class Hand:
         q = p - s.W; t = q @ s.ax; rr = np.linalg.norm(q - np.outer(t, s.ax), axis=1); k = np.clip(t / .046, 0, 1); rs = .0272 + .0058 * k ** .8 + .0045 * k ** 4 - .55 * np.maximum(-t, 0)
         d = np.maximum(np.maximum(rr - rs, t - .046), -t - .018); f = smin(f, d, .009 * np.clip(1 - (t - .004) / .012, .06, 1))
         f = np.maximum(f, t - .046); sl = sl / np.maximum(ws, 1e-30); sq = sq / np.maximum(ws, 1e-30)
+        if s.gerade:   # gerader Griff (F1, F2): der Handschuh legt sich an, Ballen und Stulpe dringen nicht ein (geprüft mit check_lenkrad.py)
+            f = -smin(-f, np.hypot(p[:, 0], p[:, 2]) - s.rg - .0010, .0020)
         if fein:   # Knöchelschutz: glatt aufgesetztes Feld über den Knöcheln, nur außen
             rad = p * [1, 0, 1]; rad /= np.maximum(np.linalg.norm(rad, axis=1), 1e-9)[:, None]; st = lambda a, b, x: (lambda h: h * h * (3 - 2 * h))(np.clip((x - a) / (b - a), 0, 1))
             ab = np.linalg.norm(p * [1, 0, 1], axis=1); f = f - .0015 * st(.58, .66, sl) * (1 - st(1.02, 1.10, sl)) * st(s.rg + .010, s.rg + .014, ab) * st(-.35, .0, sq)
