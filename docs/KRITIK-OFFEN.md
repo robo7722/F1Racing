@@ -363,3 +363,6 @@ Drei A-, sechs B- und drei C-Funde, Liste in `KRITIK-BARCELONA.md`; offen sind C
 ## Austin und Mexiko, Kritiker Runde 1 (26.12.2026)
 - [x] (26.12. behoben, am Bild geprüft; Reste in der Datei) Austin AK1 bis AK12 (7 A, 4 B, 1 C), Einzelheiten in `KRITIK-AUSTIN.md`
 - [x] Mexiko MK1 bis MK12 behoben und am Bild geprüft, vorerst fertig, Einzelheiten in `KRITIK-MEXIKO.md` (dort auch der alte Eintrag zum Foro Sol)
+
+## Historische Cockpits (30.12.2026)
+Runde 1 durchgefallen, Funde und Haken in `KRITIK-COCKPITS.md`.
