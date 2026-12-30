@@ -241,5 +241,5 @@ bulle.bin, umfeld.json, relief.json, lenkrad.bin, textures/*.jpg des Umbaus, sp�
 - ElevenLabs: Nutzer hat dauerhafte Erlaubnis bestätigt, Probeaufruf ohne Abfrage durchgelaufen.
 
 ### 30.12.2026, Cockpits
-- W1 (sechs Klassiker) überarbeitet und erneut vorgelegt, W1b (Roadster) vorgelegt. Beides nur auf `grafik-modelle`, `main` steht auf 3.28. Nächste Version 3.29 erst nach Abnahme.
+- 3.29 am 30.12.2026 mit Go „3.29 veröffentlichen“ auf `main`: W1 (sechs Klassiker-Cockpits) und W1b (Roadster-Cockpit). Probeläufe normales Rennen, Klassiker und Roadster mit `--frei` in Ordnung; bekannter alter Tonfehler beim Laden eines Klassikers siehe P44. Danach: P42 (Hände), P43 (Menü, zuerst Vorschlag).
 - P41 (Hänger im Rennen), W2 und W3 erst nach Absprache mit dem Nutzer.
