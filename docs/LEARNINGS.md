@@ -745,6 +745,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Hände aus Kugeln wirken wie Wülste:** Mulden zwischen den Mittelhandknochen und feineres Netz (`handWeich`), Schaft eng ans Handgelenk.
 - **Je Knopffarbe ein Werkstoff kostet je einen Aufruf:** ein Netz `cockpit_knopf` mit Eckpunktfarben. Netze, die nach dem Umbau leer sind, ausblenden (MP4/4: +34 auf +12 Aufrufe).
 - **Drehkörper aus `LatheGeometry`** nach `rotateX` nicht noch einmal umdrehen. `gummi.jpg` ist ein Atlas mit zwei Hälften.
+- **Lackwerte über 1 (F2004)** strahlen nachts und bei Regen orange und flach; stark spiegelnder Lack wird am Tag durch den Himmel himbeerrot. Lack immer bei Tag, Nacht und Regen ansehen, `envMapIntensity` im `lack`-Eintrag begrenzen (sechster Wert).
+- **Weiße Splitter im Radinneren** sind keine Karosserieteile, `fix` erfasst sie nicht: `radGrau` setzen (Faktor, rund .1).
+- **Eckige Griffe:** `histRund`. **Maße in `HIST_ZEICH`:** `k` ist je Millimeter. **Reifenschrift** je Seite auf Spiegelschrift prüfen. Überhängende Wandstreifen werden schwarz.
+- **Heißladen (`heiss.py`) erfasst die Anzugtabelle nicht,** Handschuhfarben erst nach einem Neubau beurteilen.
 - **Erstes Bild nach dem Öffnen der Strecke ist unbrauchbar** (falsche Kamera). Regen in `dauer.sh js`: `window.__wxForce = 'heavy'`, `__wx` wird vom Rennstart zurückgesetzt. Messskripte brauchen eine offene Strecke, sonst warten sie still.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
