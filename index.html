@@ -1443,7 +1443,7 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 .m3s button:active { filter: brightness(1.25); }
 .m3s button.gpf, .m3s button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .m3s .bi { background-size: cover; background-position: center; background-repeat: no-repeat; }
-.m3s .k { font-style: italic; font-weight: 900; font-size: 20px; line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
+.m3s .k { font-style: italic; font-weight: 900; font-size: 20px; line-height: 1.05; white-space: nowrap; }
 .m3s .t { white-space: nowrap; }
 .m3s .g { color: var(--gr); }
 .m3s .f7 { font-weight: 700; }
@@ -1453,7 +1453,7 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 .m3s .ib { width: 44px; height: 44px; background: var(--d); }
 .m3s .ib svg { position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.2; }
 .m3s .go, .m3s .zw { height: 56px; clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); white-space: nowrap; }
-.m3s button.go { background: var(--rot); font: italic 900 20px/56px "Titillium Web", sans-serif; text-transform: uppercase; padding: 0 50px 0 24px; }
+.m3s button.go { background: var(--rot); font: italic 900 20px/56px "Titillium Web", sans-serif; padding: 0 50px 0 24px; }
 .m3s .go:after { content: ""; position: absolute; right: 24px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 12px solid #fff; border-right: 0; }
 .m3s .go.ohne { padding-right: 24px; } .m3s .go.ohne:after { display: none; }
 .m3s button.zw { background: rgba(255,255,255,.14); font: 700 16px/56px "Titillium Web", sans-serif; padding: 0 22px; }
@@ -21175,12 +21175,11 @@ function showScreen(k) {
   nb.innerHTML = (k === 'race' ? (MENU.mode === 'tt' ? 'Zeitrennen starten' : 'Rennen starten') : car && k === 'series' ? 'Karriere starten' : k === 'season' ? seasonNextLabel() : car && k === 'driver' ? 'Saison starten' : 'Weiter') + ' <span>›</span>';
   renderMenu();
   if (k === 'track') { renderTracks(); renderMenu(); }   // Streckenliste je nach Klasse (Kartbahnen nur beim Kart)
-  if (M3VON[k] && !M3.helm && !(car && k === 'series')) return m3zeig(k === 'race' && car ? 'start' : M3VON[k]); m3aus();
+  if (M3VON[k] && !(car && k === 'series')) return m3zeig(k === 'race' && car ? 'start' : M3VON[k]); m3aus();
   if (k === 'title') renderTitle(); else if (k === 'series') { if (!car) setSeries(SER, true); renderSeriesCards(); } else if (k === 'career') renderCareer(); else if (k === 'season') renderSeason();  else if (k === 'name') renderName();
 }
 function menuNext() {
   if (M3.on) return M3A[{ auto: 'autoOk', fahrer: 'fahrerOk', strecke: 'streckeOk' }[M3.pg] || 'los']();
-  if (M3.helm) return menuBack();
   const k = MENU.scr, car = MENU.mode === 'career';
   if (k === 'title') return;
   if (k === 'name') return careerNameNext();
@@ -21297,7 +21296,7 @@ const M3P = {
   auto({ W, H }) {
     const car = MENU.mode === 'career', T = TEAMS[MENU.team], leg = !!T.hist, H0 = HIST_CAR[MENU.team], auf = !car || teamOpen(MENU.team), ds = ALL.filter(c => c.team === MENU.team);
     const keys = Object.keys(TEAMS).filter(k => TEAMS[k].hist ? !car && leg && HIST_CAR[k] : !leg && (!TEAMS[k].playerOnly || (S.rone && !car))); if (leg) keys.sort((a, b) => HIST_CAR[a].year - HIST_CAR[b].year);
-    const bw = W - 24 - 246 + M3.L, kw = Math.max(leg ? 104 : 52, (W - 270 - 4 * (keys.length - 1)) / keys.length);
+    const bw = W - 24 - 246 + M3.L, kw = Math.max(leg ? 100 : 52, (W - 294 - 4 * (keys.length - 1)) / keys.length);
     return m3sl() + m3schr('team') + (car ? '' : m3leiste('klasse', [['f1', 'Formel 1'], ['f2', 'Formel 2'], ['kart', 'Kart'], ['leg', 'Legenden']], leg ? 'leg' : SER, 'right:16px;top:58px'))
       + `<div class="k sch ein" data-fit="400" style="${m3at(24, 72)}font-size:46px">${H0 ? H0.title : T.name}</div><div class="t sch" style="${m3at(25, 124)}font-size:15px;color:#f0f2f5">${H0 ? H0.year + ', ' : ''}${ds.map(c => c.name).join(', ')}</div>`
       + (auf ? '' : `<div class="t f7 sch" style="${m3at(25, 150)}font-size:15px;color:#ffd23a">${lockMsg(MENU.team)}</div>`) + (T.road && !car ? m3seg('rmode', [['f1', 'Rennversion'], ['street', 'Serie']], S.rmode === 'street' ? 'street' : 'f1', 24, 156, 216, 40) : '')
@@ -21311,8 +21310,8 @@ const M3P = {
     const bk = (t, v, y) => `<span class="ab t" style="${m3at(16, y)}font-size:14px;color:#dfe3e8">${t}</span><i class="ab" style="${m3at(72, y + 7, 144, 5)}background:rgba(255,255,255,.2)"><i class="ab" style="left:0;top:0;height:5px;width:${v.toFixed(0)}%;background:#fff"></i></i>`;
     const ka = (c, i) => { const a = c === d, n = c.name.split(' '), nn = n.length > 1 ? n.slice(1).join(' ') : c.name, vn = n.length > 1 ? n[0] : '';
       if (viel) return `<button data-m="fahrer" data-v="${c.code}" class="p4f${a ? ' a' : ''}" style="${m3at(24, 72 + i * 58, 232, 52)}border-top:0;border-left:4px solid ${fb}"><span class="k ab" style="${m3at(12, 14)}font-size:24px">${c.num}</span><span class="t f7 ab" data-fit="160" style="${m3at(58, 15)}font-size:17px">${c.name}</span></button>`;
-      return `<button data-m="fahrer" data-v="${c.code}" class="p4f${a ? ' a' : ''} ein" style="${i ? 'right:24px;' : 'left:24px;'}top:92px;width:232px;height:206px;border-top-color:${a ? '#fff' : fb}"><span class="k ab" style="${m3at(16, 10)}font-size:56px">${c.num}</span>${a ? '<span class="t f7 ab" style="right:16px;top:16px;font-size:14px">Gewählt</span>' : ''}<span class="t ab" style="${m3at(16, 78)}font-size:15px;color:#dfe3e8">${vn}</span><span class="k ab" data-fit="200" style="${m3at(16, 99)}font-size:25px">${nn}</span>${bk('Tempo', 55 + 45 * (c.skill - mn) / (mx - mn || 1), 140)}${bk('Auto', team, 166)}</button>`; };
-    return m3sl('m') + m3schr('driver') + ds.map(ka).join('') + `<button class="p4x" data-m="helm" style="left:24px;bottom:22px">Helm ansehen</button>` + m3wt(car ? 'Saison starten' : 'Weiter', 'fahrerOk');
+      return `<button data-m="fahrer" data-v="${c.code}" class="p4f${a ? ' a' : ''} ein" style="${i ? 'right:24px;' : 'left:24px;'}top:92px;width:232px;height:206px;border-top-color:${a ? '#fff' : fb}"><span class="k ab" style="${m3at(16, 10)}font-size:56px">${c.num}</span>${a ? '<span class="t f7 ab" style="right:16px;top:16px;font-size:14px">Gewählt</span>' : ''}<span class="t ab" style="${m3at(16, 78)}font-size:15px;color:#dfe3e8"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1px solid rgba(255,255,255,.5);background:${hex(c.helmet)}"></i>${vn}</span><span class="k ab" data-fit="200" style="${m3at(16, 99)}font-size:25px">${nn}</span>${bk('Tempo', 55 + 45 * (c.skill - mn) / (mx - mn || 1), 140)}${bk('Auto', team, 166)}</button>`; };
+    return m3sl('m') + m3schr('driver') + ds.map(ka).join('') + m3wt(car ? 'Saison starten' : 'Weiter', 'fahrerOk');
   },
   strecke({ W, H }) {
     const k = S.track, t = TRACKS[k], alle = m3strecken(), fav = S.fav || [], zul = S.zuletzt || [], f = M3.filt, st = fav.includes(k);
@@ -21322,7 +21321,7 @@ const M3P = {
     return m3sl() + m3schr('track') + m3leiste('filter', [['alle', 'Alle'], ['zul', 'Zuletzt'], ['fav', 'Favoriten'], ['stadt', 'Stadt'], ['nacht', 'Nacht']], f, 'right:16px;top:58px')
       + `<div class="ein" style="${m3at(24, 68)}display:flex;align-items:center;gap:6px"><span class="k sch" style="font-size:44px">${m3name(k)}</span><button data-m="fav" aria-label="Favorit" style="width:44px;height:44px;font-size:26px;line-height:44px;text-align:center;color:${st ? '#ffd23a' : '#fff'}">${st ? '★' : '☆'}</button></div>`
       + `<div class="t sch" data-fit="330" style="${m3at(25, 120)}font-size:15px;color:#f0f2f5">${t.full && t.full !== t.name ? t.full + ', ' : ''}${m3land(k)}</div>` + m3mini(k, 24, 158, 150, 126, 3.4)
-      + `<div class="ab" style="${m3at(194, 160)}">${w3.map(([a, b]) => `<div style="margin-bottom:7px"><b class="t" style="display:block;font-size:19px;line-height:1.15">${b}</b><span class="t" style="display:block;font-size:14px;color:#c9ced6">${a}</span></div>`).join('')}</div>`
+      + `<div class="ab" style="${m3at(194, 160)}">${w3.map(([a, b]) => `<div class="t" style="margin-bottom:12px;line-height:28px"><b style="font-size:21px;font-weight:900">${b}</b><span style="font-size:14px;color:#c9ced6;margin-left:7px">${a}</span></div>`).join('')}</div>`
       + `<div class="rei" data-sc="s" style="left:${-M3.L}px;width:${W - 246 + M3.L}px;bottom:20px;height:78px;gap:4px;padding-left:${24 + M3.L}px">${l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="p4k${x === k ? ' a' : ''}" style="width:104px"><span class="t f7 ab" data-fit="88" style="${m3at(8, 6)}font-size:14px">${m3name(x)}</span>${m3mini(x, 10, 28, 84, 42, 2)}</button>`).join('')}${leer}</div>` + m3wt('Weiter', 'streckeOk');
   },
   rennen({ W, H }) {
@@ -21395,7 +21394,6 @@ const M3A = {
   fahrer(c) { S.driver = c; save(); placeOnGrid(); renderMenu(); }, rmode(v) { m3setz('rmode', v); },
   autoOk() { if (MENU.mode === 'career') { if (!teamOpen(MENU.team)) return toast(lockMsg(MENU.team)); const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } } showScreen('driver'); },
   fahrerOk() { const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } if (MENU.mode === 'career') return careerPickCommit(); showScreen('track'); },
-  helm() { m3aus(); M3.helm = true; showScreen('driver'); },
   filter(v) { M3.filt = v; M3.el.querySelectorAll('[data-sc]').forEach(x => x.remove()); m3render(); },
   strecke(k) { S.track = k; const t = TRACKS[k]; if (S.laps > t.laps && !t.extra) S.laps = t.laps; save(); renderMenu(); }, streckeOk() { showScreen('race'); },
   fav() { const k = S.track, f = S.fav || []; m3setz('fav', f.includes(k) ? f.filter(x => x !== k) : [...f, k]); },
@@ -21412,7 +21410,6 @@ const M3A = {
 };
 // Zurück innerhalb der neuen Seiten; true = erledigt
 function m3back() {
-  if (M3.helm) { M3.helm = false; showScreen('driver'); return true; }
   if (!M3.on) return false;
   if (M3.pg === 'saison' || (M3.pg === 'auto' && CAREER)) { if (M3.pg === 'auto' && !CHP) { const c = loadChamp(); if (c) m3karLaden(); } m3zeig('karriere'); return true; }
   const z = { auto: 'title', fahrer: 'team', strecke: 'driver', rennen: 'track', karriere: 'title', neu: 'title' }[M3.pg];
