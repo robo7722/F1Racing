@@ -1429,8 +1429,13 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 /* M3-CSS-ANFANG  Menü nach docs/MENUE-ENTWURF.md (zweite Fassung): skalierte Bühne, Maße in Bühneneinheiten */
 #menu.m3on > *:not(#m3) { display: none !important; }
 #menu.m3on { background: #08090b; }
-#m3 { position: absolute; inset: 0; overflow: hidden; background: #08090b; display: none; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) 0 env(safe-area-inset-left, 0); --rot: #e10600; --gr: rgba(255,255,255,.7); --d: rgba(10,11,14,.72); }
-#menu.m3on #m3 { display: block; }
+#menu.m3on::after, #menu.m3on::before { display: none !important; }
+:is(#settings, #pause, #results).m3on > *:not(.m3x) { display: none !important; }
+:is(#settings, #pause, #results).overlay.m3on { padding: 0 !important; background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+:is(#settings, #pause, #results).m3on::after, :is(#settings, #pause, #results).m3on::before { display: none !important; }
+#m3, .m3x { position: absolute; inset: 0; overflow: hidden; background: #08090b; display: none; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) 0 env(safe-area-inset-left, 0); --rot: #e10600; --gr: rgba(255,255,255,.7); --d: rgba(10,11,14,.72); }
+#menu.m3on #m3, .m3x { display: block; }
+#pause .m3x { background: rgba(6,7,9,.25); }
 .m3s { position: absolute; transform-origin: 0 0; color: #fff; font: 400 14px/1.3 "Titillium Web", system-ui, sans-serif; user-select: none; -webkit-user-select: none; text-shadow: none; }
 .m3s * { box-sizing: border-box; margin: 0; }
 .m3s > *, .m3s .ab { position: absolute; }
@@ -1478,6 +1483,35 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 .m3s.neu > .ein { animation: m3ein .28s cubic-bezier(.2,.8,.3,1) both; }
 @keyframes m3ein { from { opacity: 0; transform: translateX(-26px); } }
 @media (prefers-reduced-motion: reduce) { .m3s.neu > .ein { animation: none; } }
+.m3s .ze { display: flex; align-items: center; gap: 14px; min-height: 54px; padding: 7px 16px; margin-bottom: 6px; background: rgba(255,255,255,.07); }
+.m3s .ze > div:first-child { flex: 1 1 0; min-width: 0; }
+.m3s .ze b { display: block; font-size: 16px; font-weight: 700; } .m3s .ze small { display: block; font-size: 13px; line-height: 1.3; color: var(--gr); }
+.m3s .ze .sw3, .m3s .ze .seg3 { position: relative; left: 0 !important; top: 0 !important; flex: none; }
+.m3s .ze .seg3 { background: rgba(255,255,255,.1); }
+.m3s .ze .zk { flex: none; height: 40px; padding: 0 16px; font-weight: 700; font-size: 15px; background: rgba(255,255,255,.16); }
+.m3s .ze .zk.rot { background: #7a0d0a; }
+.m3s.hk .ze.br { flex-wrap: wrap; } .m3s.hk .ze.br > div:first-child { flex-basis: 100%; } .m3s.hk .ze.br .seg3 { width: 100% !important; }
+.m3s input[type=range] { -webkit-appearance: none; appearance: none; width: 260px; height: 40px; background: none; margin: 0; padding: 0; border: 0; box-shadow: none; flex: 0 1 260px; min-width: 0; touch-action: pan-y; }
+.m3s input[type=range]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, #fff var(--p, 50%), rgba(255,255,255,.22) var(--p, 50%)); border: 0; border-radius: 0; }
+.m3s input[type=range]::-moz-range-track { height: 6px; background: rgba(255,255,255,.22); } .m3s input[type=range]::-moz-range-progress { height: 6px; background: #fff; }
+.m3s input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; margin-top: -10px; background: #fff; border: 0; border-radius: 0; box-shadow: none; transform: skewX(-12deg); }
+.m3s input[type=range]::-moz-range-thumb { width: 14px; height: 26px; background: #fff; border: 0; border-radius: 0; }
+.m3s input[type=range].gpf { outline: 3px solid #fff; }
+.m3s textarea { display: block; width: 100%; height: 76px; margin-bottom: 6px; padding: 10px 12px; font: 400 13px/1.35 monospace; color: #fff; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.25); border-radius: 0; resize: none; user-select: text; -webkit-user-select: text; }
+.m3s .pt { font-size: 13px; line-height: 1.45; color: var(--gr); margin: 0 0 8px; white-space: normal; }
+.m3s .gfk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.m3s .gfk button { position: relative; height: 124px; overflow: hidden; background: #111; }
+.m3s .gfk i { position: absolute; inset: 0; background: center/cover; } .m3s .gfk i + i { background: linear-gradient(transparent 25%, rgba(6,7,9,.92)); }
+.m3s .gfk button.a { box-shadow: inset 0 0 0 3px #fff; } .m3s .gfk button.a:after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #fff; }
+.m3s .gfk span { position: absolute; left: 14px; right: 6px; bottom: 28px; } .m3s .gfk small { position: absolute; left: 14px; right: 6px; bottom: 9px; font-size: 13px; line-height: 1.2; color: rgba(255,255,255,.85); }
+.m3s.hk .gfk button { height: 140px; } .m3s.hk .gfk span { bottom: 46px; left: 10px; } .m3s.hk .gfk small { left: 10px; top: 97px; bottom: auto; font-size: 12px; }
+.m3s .erg { width: 100%; border-collapse: collapse; font-size: 15px; } .m3s .erg th { font-weight: 400; font-size: 13px; text-align: left; color: var(--gr); padding: 0 10px 6px; background: none; position: static; }
+.m3s .erg td { height: 36px; padding: 0 10px; border: 0; border-top: 1px solid rgba(255,255,255,.12); background: none; color: #fff; white-space: nowrap; }
+.m3s .erg td.num, .m3s .erg td.pts { text-align: right; font-variant-numeric: tabular-nums; } .m3s .erg td.num:first-child { font: italic 900 17px "Titillium Web", sans-serif; text-align: left; }
+.m3s .erg td.bar { width: 5px; padding: 0; } .m3s .erg td.bar i { display: block; width: 5px; height: 26px; border-radius: 0; }
+.m3s .erg tr.me td { background: #fff !important; color: #0b0c0f; font-weight: 700; }
+.m3s.hk .erg td:nth-child(4), .m3s.hk .erg th:nth-child(4) { display: none; } .m3s.hk .erg { font-size: 13px; } .m3s.hk .erg td, .m3s.hk .erg th { padding-left: 6px; padding-right: 6px; } .m3s.hk .erg td.bar { padding: 0; }
+body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: none !important; }
 /* M3-CSS-ENDE */
 </style>
 </head>
@@ -18558,7 +18592,7 @@ function gpStart() {
   if (resultsShown) return gpPress();
   if (!$('#menu').classList.contains('hidden')) { if (MENU.scr === 'title') $('#qPlay').click(); else menuNext(); gpSet(null); }
 }
-function gpTab(d) { const L = gpLayer(); if (!L) return; const tabs = [...L.querySelectorAll('.ptabs button')].filter(e => e.getClientRects().length); if (!tabs.length) return; const i = tabs.findIndex(t => t.classList.contains('on')); tabs[(i + d + tabs.length) % tabs.length].click(); gpSet(null); }
+function gpTab(d) { const L = gpLayer(); if (!L) return; const tabs = [...L.querySelectorAll('.ptabs button, .m3s [data-reiter]')].filter(e => e.getClientRects().length); if (!tabs.length) return; const i = tabs.findIndex(t => t.classList.contains('on')); tabs[(i + d + tabs.length) % tabs.length].click(); gpSet(null); }
 addEventListener('pointerdown', () => { if (GP.focus) gpSet(null); }, true);
 
 let tiltAngle = 0, tiltZero = 0, tiltSeen = false, motionOn = false, levelR = 0;
@@ -21138,7 +21172,7 @@ const m3voll = n => m3bi(n, -M3.L, 0, M3.W + M3.L + M3.R, M3.H);
 const m3vv = g => m3vl(-M3.L, 0, M3.W + M3.L + M3.R, M3.H, g);
 const m3ser = k => k.startsWith('K_') ? 'kart' : k.startsWith('F2_') ? 'f2' : 'f1';
 const m3car = (k, a, x, y, w, x2 = '') => `<img class="car" alt="" src="${m3bild('a_' + m3ser(k) + '_' + k + '_' + a)}" ${a === 'v2' || a === 'f' ? `onerror="this.onerror=null;this.src='${m3bild('a_' + m3ser(k) + '_' + k + '_v')}'"` : ''} style="${m3at(x, y, w)}${x2}">`;
-const m3st = k => ({ genk: 'b_kart', wack: 'b_kart' }[k] || 'st_' + k);
+const m3st = k => 'st_' + k;
 const m3flag = (k, x, y) => `<div class="fl" style="${m3at(x, y)}">${flagSVG(k)}</div>`;
 const m3mix = (n, f) => { const a = [n >> 16 & 255, n >> 8 & 255, n & 255]; return 'rgb(' + a.map(v => Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1))).join() + ')'; };
 const m3lauf = (T, w) => { const n = uiCol(T), l = (.3 * (n >> 16 & 255) + .59 * (n >> 8 & 255) + .11 * (n & 255)) / 255, f = l > .6 ? .62 : l < .16 ? 1.22 : 1; return `linear-gradient(${w}deg,${m3mix(n, .28 * Math.min(f, 1))},${m3mix(n, f * (f > 1 ? 1 : .95))})`; };
@@ -21202,7 +21236,7 @@ const M3P = {
       return m3bi(m3st(k), -M3.L, 0, W + M3.L + M3.R, sy + 40, '50% 50%') + m3vl(-M3.L, 0, W + M3.L + M3.R, sy + 40, 'linear-gradient(rgba(6,7,9,.35),rgba(6,7,9,.1) 30%,rgba(6,7,9,.95) 96%)')
         + m3tx(art, 22, sy - 196, 15, 't sch') + m3K(m3name(k), 20, sy - 172, 62, 'line-height:1', W - 40) + m3tx(sub, 22, sy - 106, 15, 't g sch', '', W - 44)
         + m3go('Losfahren', 'los', m3at(18, sy - 74, 236)) + `<button class="li" data-m="${tt ? 'zeit' : 'rennen'}" style="${m3at(280, sy - 56)}font-size:15px">Ändern</button>`
-        + felder.map(([m, t, u, b, pos], i) => `<button data-m="${m}" class="bi ein" style="${m3at(-M3.L, sy + i * 104, W + M3.L + M3.R, 126)}clip-path:polygon(0 22px,100% 0,100% 100px,0 100%);${b ? `background-image:linear-gradient(90deg,rgba(6,7,9,.85),rgba(6,7,9,.15) 70%),url(${m3bild(b)});background-position:center,${pos}` : 'background:linear-gradient(200deg,#2b4fae,#13224f 60%,#070a14)'}">` + `<span class="k ab" style="${m3at(22 + M3.L, 44)}font-size:28px">${t}</span><span class="t ab" style="${m3at(23 + M3.L, 76)}font-size:14px;color:rgba(255,255,255,.8)">${u}</span></button>`).join('') + kopf;
+        + felder.map(([m, t, u, b, pos], i) => `<button data-m="${m}" class="bi ein" style="${m3at(-M3.L, sy + i * 104, W + M3.L + M3.R, 126)}clip-path:polygon(0 22px,100% 0,100% 100px,0 100%);${b ? `background-image:linear-gradient(90deg,rgba(6,7,9,.85),rgba(6,7,9,.15) 70%),url(${m3bild(b)});background-position:center,${pos}` : 'background:linear-gradient(200deg,#2b4fae,#13224f 60%,#070a14)'}">` + (b ? '' : `<i class="ab umr" style="left:${W * .42}px;top:30px;font-size:58px">${bst ? m3zeit(bst) : '1:13,4'}</i>` + m3car(d.team, 'v', 0, 0, 200, `position:absolute;left:${W - 214}px;top:34px`)) + `<span class="k ab" style="${m3at(22 + M3.L, 44)}font-size:28px">${t}</span><span class="t ab" style="${m3at(23 + M3.L, 76)}font-size:14px;color:rgba(255,255,255,.8)">${u}</span></button>`).join('') + kopf;
     }
     const a = Math.max(380, Math.round(W * .437)), dx = 52, b = (W + M3.R + dx - a) / 4;
     const st = felder.map(([m, t, u, bi, pos], i) => {
@@ -21281,7 +21315,7 @@ const M3P = {
     const stp = (x, y, w) => `<div class="stp" style="${m3at(x, y, w)}"><button data-m="runde" data-v="-1" aria-label="Weniger Runden">−</button><b>${S.laps}</b><button data-m="runde" data-v="1" aria-label="Mehr Runden">+</button></div>`;
     const lap = (x, y, w) => m3seg('runden', L.map(v => [String(v), String(v)]), String(S.laps), x, y, w), dif = (x, y, w) => m3seg('gegner', Object.keys(DIFF_NAME).map(v => [v, DIFF_NAME[v]]), S.diff, x, y, w);
     const go = GRIDP => { const o = gridOrder().map(z => Array.isArray(z) ? z[1] : z.name), me = (byCode(S.driver) || ALL[0]).name, r = o.filter(x => x !== me), a = r[S.grid - 2], b = r[S.grid - 1], nn = x => x.split(' ').slice(-1)[0]; return [a ? `<span>Vor dir ${nn(a)}</span>` : '<span>Du startest ganz vorn</span>', b ? `<span>hinter dir ${nn(b)}</span>` : ''].filter(Boolean).join(', '); };
-    const gr = (x, y, w) => { const sp = Math.min(40, w / Math.ceil(n / 2)); let s = ''; for (let i = 1; i <= n; i++) { const c = (i - 1) >> 1, u = (i - 1) % 2; s += `<button data-m="platz" data-v="${i}" aria-label="Startplatz ${i}" class="${S.grid === i ? '' : ''}" style="${m3at(x + c * sp + u * sp * .28, y + u * 34, sp - 4, 30)}background:${S.grid === i ? '#e10600' : 'rgba(255,255,255,.14)'};text-align:center;font-weight:700;font-size:13px;line-height:30px">${i}</button>`; } return s; };
+    const gr = (x, y, w) => { const sp = Math.min(40, w / (Math.ceil(n / 2) + .28)); let s = ''; for (let i = 1; i <= n; i++) { const c = (i - 1) >> 1, u = (i - 1) % 2; s += `<button data-m="platz" data-v="${i}" aria-label="Startplatz ${i}" class="${S.grid === i ? '' : ''}" style="${m3at(x + c * sp + u * sp * .28, y + u * 34, sp - 4, 30)}background:${S.grid === i ? '#e10600' : 'rgba(255,255,255,.14)'};text-align:center;font-weight:700;font-size:13px;line-height:30px">${i}</button>`; } return s; };
     const st = (x, y, w) => m3seg('steuer', [['tilt', 'Neigen'], ['touch', 'Touch']], S.ctrl, x, y, w), ln = (x, y, w) => m3seg('linie', [['off', 'Keine Linie'], ['brake', 'Nur Bremsen'], ['full', 'Volle Linie']], S.line, x, y, w);
     const kopf = m3ib('zu', 16, 14, 'zurueck', 'Zurück') + m3K(tt ? 'Zeitfahren einstellen' : 'Rennen einstellen', 74, 17, hoch ? 21 : 25, '', hoch ? 220 : 400) + m3tx(`<span>${m3name(k)}</span>, <span>${m3kurz(T)}</span>`, 74, 43, 14, 't g') + m3go('Fertig', 'zurueck', `right:16px;top:12px;height:48px;line-height:48px`, 'go ohne');
     const grund = m3voll('b_regen_helm') + m3vv('rgba(7,8,10,.86)') + kopf, hilf = (x, y, w) => lb('Fahrhilfen', x, y) + ln(x, y + 24, w) + lb('Auto-Gas', x, y + 88) + m3sw('autogas', S.autogas, x + 72, y + 84, 'Auto-Gas') + lb('Bremshilfe', x + w - 144, y + 88) + m3sw('assist', S.assist, x + w - 50, y + 84, 'Bremshilfe');
@@ -21297,21 +21331,25 @@ const M3P = {
 const M3VON = { title: 'start', series: 'auto', team: 'auto', driver: 'auto', track: 'strecke', race: 'rennen' };
 function m3zeig(pg) { M3.pg = pg; M3.neu = true; M3.on = true; $('#menu').classList.add('m3on'); SHOW.on = false; $('#menu').classList.remove('carbg'); m3render(); try { gpSet(null); } catch (e) {} }
 function m3aus() { M3.on = false; $('#menu').classList.remove('m3on'); }
+const m3horch = el => el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && M3A[b.dataset.m]) M3A[b.dataset.m](b.dataset.v, b); });
 function m3render() {
   if (!M3.on) return;
-  if (!M3.el) { M3.el = document.createElement('div'); M3.el.id = 'm3'; $('#menu').appendChild(M3.el);
-    M3.el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && M3A[b.dataset.m]) { M3A[b.dataset.m](b.dataset.v, b); } }); }
-  const cs = getComputedStyle(M3.el), l = parseFloat(cs.paddingLeft) || 0, r = parseFloat(cs.paddingRight) || 0, o = parseFloat(cs.paddingTop) || 0, vw = innerWidth, vh = innerHeight, hoch = vh > vw * 1.05;
+  if (!M3.el) { M3.el = document.createElement('div'); M3.el.id = 'm3'; $('#menu').appendChild(M3.el); m3horch(M3.el); }
+  m3buehne(M3.el, M3.pg, M3P[M3.pg]);
+}
+// Zeichnet eine Seite auf die skalierte Bühne im Träger el (Menü, Einstellungen, Pause, Ergebnis)
+function m3buehne(el, pg, f) {
+  const cs = getComputedStyle(el), l = parseFloat(cs.paddingLeft) || 0, r = parseFloat(cs.paddingRight) || 0, o = parseFloat(cs.paddingTop) || 0, vw = innerWidth, vh = innerHeight, hoch = vh > vw * 1.05;
   const z = hoch ? Math.min((vw - l - r) / 412, (vh - o) / 800) : Math.min(vh / 412, (vw - l - r) / 850);
   Object.assign(M3, { W: (vw - l - r) / z, H: (vh - (hoch ? o : 0)) / z, L: l / z, R: r / z, hoch, z });
-  const pos = {}; M3.el.querySelectorAll('[data-sc]').forEach(x => pos[x.dataset.sc] = [x.scrollLeft, x.scrollTop]);
-  const alt = M3.el.firstChild && M3.el.firstChild.dataset.pg === M3.pg;
-  M3.el.innerHTML = `<div class="m3s${M3.neu ? ' neu' : ''}" data-pg="${M3.pg}" style="left:${l}px;top:${hoch ? o : 0}px;width:${M3.W}px;height:${M3.H}px;transform:scale(${z})">${M3P[M3.pg](M3)}</div>`; M3.neu = false;
-  M3.el.querySelectorAll('[data-band]').forEach(x => { const c = m3band(x.dataset.band, Math.round(x.offsetWidth), Math.round(x.offsetHeight), JSON.parse(x.dataset.bo)); c.style.cssText = 'width:100%;height:100%;display:block'; x.appendChild(c); });
-  m3fit(); M3.el.querySelectorAll('[data-sc]').forEach(x => { const p = pos[x.dataset.sc]; if (alt && p) { x.scrollLeft = p[0]; x.scrollTop = p[1]; } else { const a = x.querySelector(`[data-key="${x.dataset.sc === 't' ? MENU.team : S.track}"]`); if (a) { x.scrollLeft = a.offsetLeft - x.clientWidth / 2 + a.offsetWidth / 2; x.scrollTop = a.offsetTop - x.offsetTop - 60; } } });
+  const pos = {}; el.querySelectorAll('[data-sc]').forEach(x => pos[x.dataset.sc] = [x.scrollLeft, x.scrollTop]);
+  const alt = el.firstChild && el.firstChild.dataset.pg === pg;
+  el.innerHTML = `<div class="m3s${M3.neu ? ' neu' : ''}" data-pg="${pg}" style="left:${l}px;top:${hoch ? o : 0}px;width:${M3.W}px;height:${M3.H}px;transform:scale(${z})">${f(M3)}</div>`; M3.neu = false;
+  el.querySelectorAll('[data-band]').forEach(x => { const c = m3band(x.dataset.band, Math.round(x.offsetWidth), Math.round(x.offsetHeight), JSON.parse(x.dataset.bo)); c.style.cssText = 'width:100%;height:100%;display:block'; x.appendChild(c); });
+  m3fit(el); el.querySelectorAll('[data-sc]').forEach(x => { const p = pos[x.dataset.sc]; if (alt && p) { x.scrollLeft = p[0]; x.scrollTop = p[1]; } else { const a = x.querySelector(`[data-key="${x.dataset.sc === 't' ? MENU.team : x.dataset.sc === 'e' ? 'ich' : S.track}"]`); if (a) { x.scrollLeft = a.offsetLeft - x.clientWidth / 2 + a.offsetWidth / 2; x.scrollTop = a.offsetTop - x.offsetTop - 60; } } });
 }
 // Zu lange Texte (auch nach dem Übersetzen) werden kleiner statt abgeschnitten
-function m3fit() { if (!M3.el) return; M3.el.querySelectorAll('[data-fit]').forEach(e => { const w = +e.dataset.fit; if (!e.dataset.fs) e.dataset.fs = parseFloat(e.style.fontSize); e.style.fontSize = e.dataset.fs + 'px'; const alt = e.style.right; if (e.classList.contains('ab') && e.style.left === '0px') e.style.right = 'auto'; const b = e.scrollWidth; e.style.right = alt; if (b > w) e.style.fontSize = (e.dataset.fs * w / b).toFixed(2) + 'px'; }); }
+function m3fit(el = M3.el) { if (!el) return; el.querySelectorAll('[data-fit]').forEach(e => { const w = +e.dataset.fit; if (!e.dataset.fs) e.dataset.fs = parseFloat(e.style.fontSize); e.style.fontSize = e.dataset.fs + 'px'; const alt = e.style.right; if (e.classList.contains('ab') && e.style.left === '0px') e.style.right = 'auto'; const b = e.scrollWidth; e.style.right = alt; if (b > w) e.style.fontSize = (e.dataset.fs * w / b).toFixed(2) + 'px'; }); }
 function m3geste() {   // Vollbild, Neigungssensor und Ton brauchen die Berührung selbst, nicht erst das Ende des Ladens
   try { if (isTouch) { if (!standalone && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); if (S.ctrl === 'tilt') enableMotion(); } initAudio(); } catch (e) {}
 }
@@ -21319,7 +21357,9 @@ function m3los() {
   if (M3.laedt) return; m3geste();
   if (!m3strecken().includes(S.track)) S.track = 'monza';
   S.zuletzt = [S.track, ...(S.zuletzt || []).filter(k => k !== S.track)].slice(0, 8); save();
-  const go = () => { M3.laedt = false; $('#go').click(); };
+  m3baue(() => { M3.laedt = false; $('#go').click(); });
+}
+function m3baue(go) {   // Strecke bauen, falls nötig, danach go()
   if (TRK !== TRACKS[S.track] || GFXALT) { M3.laedt = true; loading(true); wzLaden(S.track).then(() => setTimeout(() => { let gut = false; try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); gut = true; } finally { loading(false); if (!gut) M3.laedt = false; } go(); }, 30)); } else go();
 }
 const m3setz = (k, v) => { S[k] = v; save(); renderMenu(); };
@@ -21356,6 +21396,109 @@ function m3back() {
   return false;
 }
 { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (M3.on) m3render(); }, 80); }); new MutationObserver(() => { if (M3.on && !$('#menu').classList.contains('hidden')) m3fit(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); }
+
+
+// ---------- Einstellungen, Pause, Ergebnis: eigene Bühne im jeweiligen Fenster. Die alten Bedienelemente bleiben unsichtbar bestehen und führen die Logik aus ----------
+const m3alt = q => document.querySelector(q), m3tt = e => (e ? e.textContent : '').replace(/[›▶◎✥⏭↺⟲✕]/g, '').trim();
+const m3zeile = (t, u, r, k = '') => `<div class="ze ${k}"><div><b>${t}</b>${u ? `<small>${u}</small>` : ''}</div>${r}</div>`;
+const m3tog = (k, t, u) => m3zeile(t, u, m3sw('tog', S[k], 0, 0, t).replace('data-m=', `data-v="${k}" data-m=`));
+const m3wahl = (k, t, u, a, w) => m3zeile(t, u, `<div class="seg3" style="width:${w}px">${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'a' : ''}">${n}</button>`).join('')}</div>`, 'br');
+const m3regler = (id, t) => { const v = m3alt('#' + id).value; return m3zeile(t, '', `<input type="range" min="0" max="100" step="1" value="${v}" data-r="${id}" aria-label="${t}" style="--p:${v}%">`); };
+const m3knopf = (id, t, u, n, k = '') => m3zeile(t, u, `<button class="zk ${k}" data-m="alt" data-v="${id}">${n}</button>`);
+const M3E = { bild: 'Bild', ton: 'Ton', steuer: 'Steuerung', extra: 'Zusatzinhalte', stand: 'Spielstand', allg: 'Allgemein' };
+const m3imRennen = () => settingsFrom === 'pause';
+const M3EB = {   // Inhalt der sechs Bereiche
+  bild: () => `<div class="gfk">` + [['low', 'Schnell', 'Lange Akkulaufzeit', 'saturate(.75) contrast(.9) blur(.7px)'], ['high', 'Schön', 'Empfohlen für dein Gerät', 'none'], ['ultra', 'Ultra', 'Alle Effekte', 'contrast(1.08) saturate(1.1)']].map(([v, t, u, f]) => `<button data-m="seg" data-k="gfx" data-v="${v}" class="${S.gfx === v ? 'a' : ''}"><i style="background-image:url(${m3bild('b_zweikampf')});filter:${f}"></i><i></i><span class="k" style="font-size:20px">${t}</span><small>${u}</small></button>`).join('') + '</div>'
+    + m3tog('pace60', 'Bildrate begrenzen', '60 Bilder je Sekunde, das Handy bleibt kühler') + m3tog('level', 'Horizont waagerecht halten', 'Das Bild kippt beim Neigen nicht mit') + (m3imRennen() ? '' : m3tog('histFx', 'Zeitfilter der Klassiker', 'Filmlook passend zum Baujahr, nur Schön und Ultra')),
+  ton: () => m3regler('volMusic', 'Musik') + m3regler('volCar', 'Motor') + m3regler('volFx', 'Effekte') + m3knopf('nextSong', 'Rennmusik', `<span>${raceSongName()}</span>`, 'Nächstes Lied') + m3knopf('resetMix', 'Tonmischung', 'Alle Regler auf den Ausgangswert', 'Standard'),
+  steuer: () => m3wahl('ctrl', 'Lenken', '', [['tilt', 'Neigen'], ['touch', 'Touch']], 220) + m3wahl('line', 'Ideallinie', '', [['off', 'Aus'], ['brake', 'Nur Bremsen'], ['full', 'Voll']], 300) + m3tog('assist', 'Bremshilfe', 'Bremst vor Kurven mit') + m3tog('autogas', 'Auto-Gas', 'Du lenkst und bremst nur')
+    + m3knopf('calib', 'Neigung geradestellen', 'Handy so halten, wie du fährst, dann tippen', 'Geradestellen') + m3tog('invert', 'Neigung umkehren', 'Falls das Auto falsch herum lenkt') + m3knopf('editCtl', 'Touch-Tasten', 'Lage der Tasten auf dem Bildschirm', 'Verschieben')
+    + `<p class="pt" style="margin-top:12px">${M3.pc}</p>`,
+  extra: () => m3tog('rone', 'RONE Racing', 'Schaltet das Zusatzteam frei') + m3tog('nos', 'Nordschleife', 'Die komplette Nordschleife mit 20,8 km als Zusatzstrecke') + m3app(),
+  stand: () => m3zeile('Spielstand sichern', 'Die Karriere wird von selbst gespeichert. Mit dem Code nimmst du sie auf ein anderes Gerät mit.', '') + `<textarea data-code spellcheck="false" aria-label="Spielstand-Code" placeholder="${m3alt('#saveCode').placeholder}">${m3alt('#saveCode').value.replace(/</g, '&lt;')}</textarea>`
+    + `<div style="display:flex;gap:8px;margin-bottom:18px"><button class="zw" data-m="alt" data-v="saveExp">${m3tt(m3alt('#saveExp'))}</button><button class="zw" data-m="alt" data-v="saveImp">${m3tt(m3alt('#saveImp'))}</button></div>`
+    + m3knopf('careerReset', 'Karriere neu beginnen', 'Löscht Namen, Freischaltungen, Upgrades und die laufende Saison', m3tt(m3alt('#careerReset')), 'rot'),
+  allg: () => m3wahl('lang', 'Sprache', '', [['de', 'Deutsch'], ['en', 'English']], 220) + (m3imRennen() ? '' : m3tog('perfHud', 'Debug-Menü', 'Bildrate und Ruckler-Protokoll für die Entwicklung')) + m3zeile('Version', '', `<span>${VERSION}</span>`)
+    + `<div style="margin:16px 0 8px;font-weight:700;font-size:16px">Mitwirkende</div>` + [...m3alt('#creditSongs').closest('.field').querySelectorAll('p')].map(p => `<p class="pt">${p.innerHTML.replace(/ id="[^"]*"/g, '')}</p>`).join('')
+};
+function m3app() { const a = m3alt('#appLaden'); if (!a || a.classList.contains('hidden') || a.style.display === 'none' || a.hidden) return ''; const i = m3alt('#alBalken i'); return m3zeile('Alle Strecken laden', `<span>${m3tt(m3alt('#alStand'))}</span>`, `<button class="zk" data-m="alt" data-v="alKnopf">${m3tt(m3alt('#alKnopf'))}</button>`) + `<div class="bk"><i style="width:${i ? i.style.width || '0%' : '0%'}"></i></div>`; }
+const m3schnell = (x, y, w) => {   // Pause: die Regler, die man im Rennen wirklich braucht
+  const sch = (k, t, yy) => m3tx(t, 18, yy, 16, 't ab f7') + m3sw('tog', S[k], w - 68, yy - 3, t).replace('data-m=', `data-v="${k}" data-m=`).replace('class="sw3', 'class="ab sw3');
+  const sg = (k, a, yy) => `<div class="seg3 ab" style="${m3at(18, yy, w - 36, 44)}background:rgba(255,255,255,.1)">${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'a' : ''}">${n}</button>`).join('')}</div>`, v = m3alt('#volMusic').value;
+  return `<div class="ein" style="${m3at(x, y, w, 306)}background:rgba(7,8,10,.86)">` + m3tx('Schnell ändern', 18, 12, 16, 't ab g') + sg('gfx', [['low', 'Schnell'], ['high', 'Schön'], ['ultra', 'Ultra']], 44) + sg('ctrl', [['tilt', 'Neigen'], ['touch', 'Touch']], 96)
+    + sch('assist', 'Bremshilfe', 156) + sch('autogas', 'Auto-Gas', 194) + m3tx('Musik', 18, 230, 16, 't ab f7') + `<input class="ab" type="range" min="0" max="100" value="${v}" data-r="volMusic" aria-label="Musik" style="${m3at(w - 198, 221, 180, 40)}--p:${v}%">`
+    + `<button class="ab li" data-m="alt" data-v="calib" style="${m3at(18, 268)}font-size:15px">Neigung jetzt geradestellen</button></div>`;
+};
+const m3daten = () => {   // Ergebnis aus der vorhandenen Tabelle: gilt für Rennen, Qualifying, Zeitfahren und WM-Stände
+  const T = m3alt('#resTable'), tr = [...T.querySelectorAll('tr')], ko = tr.shift(), kopf = ko ? [...ko.children].map(x => x.textContent) : [], tab = m3alt('#resTabs'), wm = tab && !tab.classList.contains('hidden');
+  const art = kopf[0] === 'Rd.' || /^Lap$/.test(kopf[0]) && kopf.length < 1 ? 'zeit' : typeof QL !== 'undefined' && QL ? 'quali' : wm ? 'wm' : 'rennen';
+  const z = tr.map(r => { const c = [...r.children].map(x => x.textContent), b = r.querySelector('.bar i'); return { p: c[0], f: b ? b.style.background : '#888', n: c[2], w: c.length === 7 ? c[4] : c[c.length - 1], ich: r.classList.contains('me') }; });
+  return { art, z, i: z.findIndex(q => q.ich), wm };
+};
+const m3naechste = () => { const nk = TRACKS[S.track].kartOnly, a = m3strecken().filter(k => !nk || TRACKS[k].kartOnly); return a[(a.indexOf(S.track) + 1) % a.length]; };
+const M3Q = {
+  settings({ W, H, hoch }) {
+    let b = M3.sb || 'bild'; const ber = Object.keys(M3E).filter(k => !(m3imRennen() && (k === 'extra' || k === 'stand'))); if (!ber.includes(b)) b = M3.sb = 'bild';
+    const kopf = m3ib('zu', 16, 14, 'einstZu', 'Zurück') + `<div class="k sch" style="${m3at(74, 24)}font-size:25px">Einstellungen</div>`;
+    const hg = m3bi('b_garage_cockpit', -M3.L, 0, W + M3.L + M3.R, H) + m3vv(hoch ? 'linear-gradient(rgba(8,9,11,.8),rgba(8,9,11,.92) 30%)' : 'linear-gradient(90deg,rgba(8,9,11,.95) 24%,rgba(8,9,11,.86))');
+    const re = (k, st) => `<button data-reiter data-m="bereich" data-v="${k}" class="${k === b ? 'on wahl f7' : ''}" style="${st}">${M3E[k]}</button>`;
+    if (hoch) { const rz = Math.ceil(ber.length / 3), bw = (W - 44) / 3; return hg + kopf + ber.map((k, i) => re(k, m3at(16 + i % 3 * (bw + 6), 76 + Math.floor(i / 3) * 50, bw, 44) + 'line-height:44px;padding:0 6px;text-align:center;font-size:16px;' + (k === b ? '' : 'background:rgba(255,255,255,.08)'))).join('') + `<div class="spa" data-sc="s${b}" style="${m3at(16, 90 + rz * 50, W - 32, H - 90 - rz * 50)}padding-bottom:24px">${M3EB[b]()}</div>`; }
+    return hg + kopf + ber.map((k, i) => re(k, m3at(20, 78 + i * 52, 180, 48) + 'font-size:17px;line-height:48px;padding:0 14px')).join('') + `<div class="spa" data-sc="s${b}" style="${m3at(232, 78, Math.min(W - 252, 760), H - 78)}padding-bottom:20px">${M3EB[b]()}</div>`;
+  },
+  pause({ W, H, hoch }) {
+    const pos = order.indexOf(pl) + 1, tt = typeof cars !== 'undefined' && cars.length < 2, info = `<span>${TRK.name}</span>, <span>Runde ${clamp(pl.lapsDone + 1, 1, S.laps)} von ${S.laps}</span>${tt ? '' : `, <span>Platz ${pos}</span>`}${pl.best && isFinite(pl.best) ? `, <span>Beste Runde ${m3zeit(pl.best)}</span>` : ''}`;
+    const li = [['reset', 'Zurück auf die Strecke'], ['restart', 'Neu starten'], ['alleEin', 'Alle Einstellungen'], ['toMenu', CHP ? 'Speichern und beenden' : 'Rennen beenden']], bw = hoch ? W - 60 : 330, y0 = 170;
+    const liste = li.map(([a, t], i) => `<button class="ein" data-m="${a === 'alleEin' ? a : 'alt'}" data-v="${a}" style="${m3at(28, y0 + i * 52, bw, 52)}${i ? 'border-top:1px solid rgba(255,255,255,.16);' : ''}animation-delay:${i * .03}s"><span class="k ab" data-fit="${bw - 8}" style="${m3at(2, 16)}">${t}</span></button>`).join('') + (CHP ? m3tx('Das Rennen wird beim nächsten Mal wiederholt', 30, y0 + 4 * 52 - 2, 13, 't g') : '');
+    return (hoch ? m3vl(0, 0, W, 400, 'rgba(7,8,10,.93)', 'clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)') : m3vl(-M3.L, 0, 430 + M3.L, H, 'rgba(7,8,10,.93)', 'clip-path:polygon(0 0,100% 0,calc(100% - 52px) 100%,0 100%)'))
+      + m3K('Pause', 28, 24, 34) + m3tx(info, 29, 62, 15, 't g', '', bw + 20) + m3go('Weiterfahren', 'alt', m3at(24, 98, bw), 'go', 'resume') + liste + m3schnell(hoch ? 20 : W - 355, hoch ? H - 336 : Math.max(20, (H - 306) / 2), hoch ? W - 40 : 335);
+  },
+  results({ W, H, hoch }) {
+    const D = m3daten(), ich = D.z[D.i], ps = ich ? +ich.p : 0, auto = m3alt('#again'), n = D.z.length, tit = m3tt(m3alt('#resTitle')), sub = m3alt('#resSub').textContent, breit = W + M3.L + M3.R;
+    const reiter = (x, y, w) => `<div class="seg3" style="${m3at(x, y, w, 40)}">${[...m3alt('#resTabs').children].map(b => `<button data-reiter data-m="wm" data-v="${b.dataset.rt}" class="${b.classList.contains('on') ? 'a on' : ''}" style="line-height:40px">${m3tt(b)}</button>`).join('')}</div>`;
+    const raus = `<button class="zw" data-m="alt" data-v="resMenu" style="POS">${D.wm || CHP ? 'Speichern und Menü' : 'Menü'}</button>`;
+    if (M3.alle) return m3voll('b_ziel') + m3vv('rgba(8,9,11,.93)') + m3ib('zu', 16, 14, 'alle', 'Zurück') + `<div class="k sch" style="${m3at(74, 24)}font-size:25px" data-fit="${W - 100 - (D.wm && !hoch ? 330 : 0)}">${tit}</div>` + (D.wm ? hoch ? reiter(16, 72, W - 32) : reiter(W - 340, 16, 320) : '') + `<div class="spa" data-sc="e" style="${m3at(16, D.wm && hoch ? 126 : 76, W - 32, H - (D.wm && hoch ? 126 : 76))}padding-bottom:20px"><table class="erg">${m3alt('#resTable').innerHTML}</table></div>`;
+    const aus = ich && /DNF|Ausfall|ausgef/i.test(ich.w), wort = ps === 1 ? 'Sieg' : ps <= 3 ? 'Podium' : ps <= 10 ? 'In den Punkten' : 'Ziel erreicht', dp = pl.grid - ps, fr = pl.best && isFinite(pl.best) ? pl.best : 0;
+    let gross, t1, t2, t3 = '';
+    if (D.art === 'zeit') { gross = fr || pl.lapTimes && pl.lapTimes.length ? m3zeit(fr || Math.min(...pl.lapTimes)) : ''; t1 = /Neue Bestzeit/.test(tit) ? 'Neue Bestzeit' : 'Zeitfahren beendet'; t2 = `<span>${TRK.name}</span>, <span>${m3rd(S.laps)}</span>`; const b = m3best(); t3 = b && t1 !== 'Neue Bestzeit' ? 'Deine Bestzeit ' + m3zeit(b) : ''; }
+    else if (D.art === 'rennen') { gross = aus ? 'DNF' : 'P' + ps; t1 = aus ? 'Ausgefallen' : `<span>${wort}</span> in <span>${TRK.name}</span>`; t2 = `<span>Von Platz ${pl.grid} gestartet</span>` + (aus ? '' : `, <span>${dp === 0 ? 'Platz gehalten' : Math.abs(dp) + (Math.abs(dp) === 1 ? ' Platz' : ' Plätze') + (dp > 0 ? ' gewonnen' : ' verloren')}</span>`); t3 = fr ? `<span>Beste Runde ${m3zeit(fr)}</span>` + (fastest && fastest.name === pl.name ? ', <span>schnellste des Rennens</span>' : '') : ''; }
+    else { gross = D.art === 'quali' || !ps ? ps ? 'P' + ps : '' : 'P' + ps; t1 = tit; t2 = sub; }
+    // höchstens sieben Zeilen; liegt der Spieler weiter hinten, bleiben die ersten vier und seine Nachbarn stehen
+    const mx = hoch ? 7 : 7 - (D.wm ? 1 : 0); let zei = D.z.map((q, i) => i); if (n > mx) zei = D.i < mx ? zei.slice(0, mx) : [...zei.slice(0, mx - 3), ...(D.i === n - 1 ? [n - 3, n - 2, n - 1] : [D.i - 1, D.i, D.i + 1])];
+    const lw = hoch ? W - 40 : 391, lx = hoch ? 20 : W - lw - 24, ly = hoch ? H - 7 * 41 - (D.wm ? 208 : 192) : D.wm ? 70 : 24;
+    const liste = zei.map((q, i) => { const r = D.z[q]; return `<div class="ein" style="${m3at(lx, ly + i * 41, lw, 37)}background:${r.ich ? '#fff' : 'rgba(10,11,14,.72)'};color:${r.ich ? '#0b0c0f' : '#fff'};animation-delay:${i * .03}s"><i class="ab" style="${m3at(0, 0, 5, 37)}background:${r.f}"></i><span class="k ab" style="left:14px;top:9px;font-size:18px">${r.p}</span><span class="t ab" data-fit="${lw - 170}" style="left:50px;top:8px;font-size:16px;${r.ich ? 'font-weight:700' : ''}">${r.n}</span><span class="t ab" style="right:14px;top:9px;font-size:15px;font-variant-numeric:tabular-nums">${r.w}</span></div>`; }).join('');
+    const alle = `<button class="li" data-m="alle" style="${m3at(lx, ly + zei.length * 41 + 10)}font-size:15px">${D.art === 'zeit' ? 'Alle Runden' : D.wm && n < 15 ? 'Ganze Tabelle' : `Alle ${n} Plätze`}</button>`, tabs = D.wm ? reiter(lx, hoch ? ly - 50 : 18, lw) : '';
+    const next = D.art === 'rennen' && !CHP ? m3naechste() : null, haupt = next ? m3go(`<span>Nächste:</span> <span>${m3name(next)}</span>`, 'naechste', 'POS', 'go', next) : m3go(m3tt(auto), 'alt', 'POS', 'go', 'again'), noch = next ? m3go('Nochmal', 'alt', 'POS', 'zw', 'again') : '';
+    const an = (h, p) => h.replace('POS', p), gz = D.art === 'zeit' ? 84 : aus ? 130 : 190, bi = D.art === 'zeit' || D.art === 'quali' ? m3st(S.track) : 'b_ziel';
+    if (hoch) return m3bi(bi, -M3.L, 0, breit, ly - 20, '50% 30%') + m3vl(-M3.L, 0, breit, ly - 20, 'linear-gradient(rgba(8,9,11,.15),rgba(8,9,11,.55) 55%,#08090b)') + m3K(gross, 18, 46, D.art === 'zeit' ? 72 : 130, 'line-height:.8;', W - 40) + m3K(t1, 20, ly - (D.wm ? 172 : 130), 27, '', W - 40) + m3tx(t2, 20, ly - (D.wm ? 138 : 96), 15, 't sch', '', W - 40) + m3tx(t3, 20, ly - (D.wm ? 114 : 72), 15, 't f7 sch', '', W - 40) + tabs + liste + alle
+      + an(haupt, `left:16px;top:${H - 136}px;width:${W - 32}px`) + an(raus, `left:16px;top:${H - 72}px;${noch ? `width:${(W - 40) / 2}px;` : `width:${W - 32}px;`}text-align:center`) + an(noch, `left:${16 + (W - 40) / 2 + 8}px;top:${H - 72}px;width:${(W - 40) / 2}px;text-align:center`);
+    return m3voll(bi) + m3vv('linear-gradient(90deg,rgba(8,9,11,.35),rgba(8,9,11,.9) 56%)') + m3vv('linear-gradient(transparent 40%,rgba(8,9,11,.85))') + m3K(gross, 18, 42, gz, 'line-height:.8;', lx - 40) + m3K(t1, 26, 222, 28, '', lx - 50) + m3tx(t2, 26, 254, 15, 't sch', '', lx - 50) + m3tx(t3, 26, 278, 15, 't f7 sch', '', lx - 50) + tabs + liste + alle
+      + `<div style="left:18px;bottom:14px;display:flex;gap:8px">` + an(raus, '') + an(noch, '') + (next ? '' : an(haupt, '')) + '</div>' + (next ? an(haupt, 'right:22px;bottom:14px') : '');
+  }
+};
+function m3fenster(id) {
+  const F = $('#' + id); if (!F || F.classList.contains('hidden')) return;
+  if (id === 'results' && !m3alt('#resTable tr')) return;
+  let el = F.querySelector('.m3x'); if (!el) { el = document.createElement('div'); el.className = 'm3x'; F.appendChild(el); F.classList.add('m3on'); m3horch(el);
+    el.addEventListener('input', e => { const r = e.target.dataset.r; if (r) { e.target.style.setProperty('--p', e.target.value + '%'); const a = $('#' + r); a.value = e.target.value; a.dispatchEvent(new Event('input', { bubbles: true })); a.dispatchEvent(new Event('change', { bubbles: true })); } else if ('code' in e.target.dataset) $('#saveCode').value = e.target.value; }); }
+  const ak = document.activeElement; if (el.contains(ak) && (ak.type === 'range' || ak.tagName === 'TEXTAREA') || GP.focus && GP.focus.type === 'range' && el.contains(GP.focus)) return;   // Regler oder Textfeld in Benutzung: nicht neu aufbauen
+  if (!M3.pc) M3.pc = 'Am Rechner: Pfeiltasten oder WASD zum Fahren. Controller: rechter Trigger Gas, linker Trigger Bremse, linker Stick lenkt.';
+  const fk = GP.focus && el.contains(GP.focus) ? [GP.focus.dataset.m, GP.focus.dataset.k, GP.focus.dataset.v] : null;
+  m3buehne(el, id, M3Q[id]); el.firstChild.classList.toggle('hk', M3.hoch);
+  if (fk) { const b = [...el.querySelectorAll('button')].find(x => x.dataset.m === fk[0] && x.dataset.k === fk[1] && x.dataset.v === fk[2]); if (b) gpSet(b); }
+}
+const m3fensterAlle = () => ['settings', 'pause', 'results'].forEach(m3fenster);
+Object.assign(M3A, {
+  alt(v) { if (v === 'saveImp' || v === 'saveExp') document.activeElement.blur(); $('#' + v).click(); }, tog(v) { const b = m3alt(`.sw[data-tog="${v}"]`); if (b) b.click(); }, seg(v, b) { const a = m3alt(`.seg[data-key="${b.dataset.k}"] button[data-v="${v}"]`); if (a) a.click(); },
+  bereich(v) { M3.sb = v; m3fenster('settings'); }, einstZu() { closeSettings(); }, alleEin() { openSettings('pause'); }, wm(v) { const b = m3alt(`#resTabs button[data-rt="${v}"]`); if (b) b.click(); }, alle() { M3.alle = !M3.alle; m3fenster('results'); },
+  naechste(k) { toMenu(); S.track = k; if (S.laps > TRACKS[k].laps && !TRACKS[k].extra) S.laps = TRACKS[k].laps; save(); m3zeig('rennen'); m3los(); }
+});
+{ // Jede Änderung an den alten Bedienelementen oder das Öffnen eines Fensters zeichnet die neue Bühne neu
+  let t = 0; const neu = () => { if (!t) t = setTimeout(() => { t = 0; m3fensterAlle(); }, 60); };
+  for (const id of ['settings', 'pause', 'results']) { const F = $('#' + id);
+    new MutationObserver(() => { document.body.classList.toggle('m3pz', ['settings', 'pause', 'results'].some(k => !$('#' + k).classList.contains('hidden'))); if (!F.classList.contains('hidden')) { M3.neu = true; if (id === 'results') M3.alle = false; m3fenster(id); } }).observe(F, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(neu).observe(F.querySelector('.card'), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-checked'] }); }
+  addEventListener('resize', neu); new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+}
 /* M3-ENDE */
 // ===== Karriere-Menüs =====
 const TIER_COL = { kart: '#ffc400', f2: '#3ba7e8', f1: '#e10600' };
@@ -22125,13 +22268,10 @@ loading(false); $('#menu').classList.remove('hidden'); showScreen('title');
 window.__scene = () => scene; window.__cam = () => camera; window.__perf = (k = 20) => { const was = paused; paused = false; renderer.info.autoReset = false; renderer.info.reset(); let t = performance.now(); const t0 = t; for (let i = 0; i < k; i++) tick(t += 40, true); last = performance.now(); const gl = renderer.getContext(); gl.finish(); const ms = (performance.now() - t0) / k, r = renderer.info.render; const o = { calls: Math.round(r.calls / k), tris: Math.round(r.triangles / k), ms: +ms.toFixed(2), pr: renderer.getPixelRatio() }; renderer.info.autoReset = true; paused = was; return o; };   /* Test: Zeichenaufrufe/Bild und Zeit pro Bild (CPU+GPU, mit gl.finish) */
 // Testhilfen: Menü per Code bedienen (Strecke bauen, Rennen starten, feste Kamera)
 window.vb = () => [...document.querySelectorAll('button,.btn,[role=button],.card,.trk,div[onclick]')].filter(b => b.offsetParent !== null); window.W8 = ms => new Promise(r => setTimeout(r, ms));
-window.__go = async (name, ser) => { if (running) { location.reload(); return; } const q = s2 => document.querySelector(s2);   // Schnelles Spiel -> Klasse -> Strecke (wartet, bis sie gebaut ist)
-  for (let k = 0; k < 6 && !(q('#qPlay') && q('#qPlay').offsetParent); k++) { const b = vb().find(b => b.textContent.trim() === '‹'); if (b) b.click(); await W8(500); }
-  q('#qPlay').click(); await W8(600); const sc = ser && q('#serCards [data-ser="' + ser + '"]'); if (sc) { sc.click(); await W8(200); }
-  for (let k = 0; k < 6 && q('#menu').dataset.scr !== 'track'; k++) { q('#mNext').click(); await W8(600); }   // Klasse -> Team -> Fahrer -> Strecke
-  const cards = [...document.querySelectorAll('#tracks .tcard')], t = cards.find(e => e.querySelector('.tn') && new RegExp('^' + name + '$', 'i').test(e.querySelector('.tn').textContent.trim())) || cards.find(e => new RegExp(name, 'i').test(e.textContent));   /* zuerst genau nach dem Kartentitel – „Spa“ traf sonst „Spanien“ auf der Barcelona-Karte */ if (t) { t.click(); await W8(200); } q('#mNext').click();
-  for (let k = 0; k < 180 && q('#menu').dataset.scr !== 'race'; k++) await W8(500); };   // wartet, bis die Strecke gebaut ist
-window.__race = async (name, ser) => { name = await name; await window.__go(name, ser); for (let k = 0; k < 12 && !running; k++) { document.querySelector('#mNext').click(); await W8(700); } return running; };
+window.__go = async (name, ser) => { if (running) { location.reload(); return; } if (ser) setSeries(ser, true);   // Strecke nach Name oder Kürzel wählen und bauen; danach steht das Rennen bereit
+  const l = Object.keys(TRACKS), n = String(name).toLowerCase(), k = l.find(k => k === n) || l.find(k => TRACKS[k].name.toLowerCase() === n) || l.find(k => (TRACKS[k].name + ' ' + (TRACKS[k].full || '') + ' ' + (TRACKS[k].land || '')).toLowerCase().includes(n));
+  if (!k) throw Error('Strecke unbekannt: ' + name); S.track = k; save(); m3zeig('rennen'); await new Promise(r => m3baue(() => { M3.laedt = false; r(); })); };
+window.__race = async (name, ser) => { await window.__go(await name, ser); $('#go').click(); for (let k = 0; k < 40 && !running; k++) await W8(250); return running; };
 window.__build = async k => { await wzLaden(k); buildTrack(k); return TRK.name; };
 window.__pace = () => { const out = { trk: TRK.name, L: Math.round(L) }, sv = SERPH;   /* Test: geschätzte Rundenzeiten je Klasse – Spieler am Limit (ideal) und KI je Schwierigkeit */
   for (const ser of Object.keys(SERIES)) { const ph = SERIES[ser] && SERIES[ser].ph; if (!ph) continue; const o = out[ser] = {}; o.ideal = +lapEst(buildProfile(GRIP * ph.grip, VTOP * ph.top, BRAKE * ph.brk, KR), ph.acc, VTOP * ph.top).toFixed(2);
