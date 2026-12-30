@@ -457,6 +457,7 @@ h1 b{background:linear-gradient(90deg,#ff3b2f,#ff7a45);-webkit-background-clip:t
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #pRace .big,#pCtl .big,#setAudio .big{margin-top:8px}
 .row2 .big{min-width:0;overflow:hidden}
+#nextSong{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:0!important;line-height:1.15!important;padding:0 6px!important;white-space:nowrap}   /* Titel unter der Beschriftung, sonst brach sie im Querformat um und war angeschnitten */
 #nextSong small{display:block;max-width:100%;padding:0 10px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.3;letter-spacing:.02em;text-transform:none;font-weight:600;opacity:.75}
 #resTable tr.me td{background:rgba(225,6,0,.28)!important}
 .rvar{position:fixed;right:max(22px,env(safe-area-inset-right));top:calc(98px + env(safe-area-inset-top));z-index:4;display:flex;align-items:center;width:min(340px,40vw);padding:6px;background:rgba(12,13,19,.82);border:1px solid rgba(255,255,255,.14);border-radius:6px;backdrop-filter:blur(10px)}.rvar .rvl{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}.rvar .seg{flex:1;margin:0}@media (max-height:430px){.rvar{top:calc(92px + env(safe-area-inset-top))}}
@@ -1721,6 +1722,7 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
     <p class="hint left">PC: Pfeiltasten/WASD lenken und Gas, Leertaste = Bremse, Shift/E = ERS, C = Kamera, P = Pause · Controller: Stick lenken, RT Gas, LT Bremse, RB ERS, Y Kamera, rechter Stick Kamera drehen, Start Pause · Menü: Steuerkreuz + A</p>
   </section></div>
   <div class="ppane" id="sExtra"><section class="panel" id="setExtra">
+    <div class="field"><label>Sprache / Language</label><div class="seg" data-key="lang"><button data-v="de" lang="de">Deutsch</button><button data-v="en" lang="en">English</button></div></div>
     <div class="field hidden" id="appLaden" style="margin-bottom:14px"><label>Alle Strecken auf dem Gerät <span id="alStand">wird geprüft …</span></label>
       <div id="alBalken" style="height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;margin:6px 0 10px"><i style="display:block;height:100%;width:0;background:#e10600;transition:width .25s"></i></div>
       <button class="big alt" id="alKnopf">Jetzt herunterladen</button>
@@ -1779,6 +1781,7 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 <div id="editBar" class="box hidden"><span>Tasten ziehen zum Verschieben</span><button id="editReset">Zurücksetzen</button><button id="editDone" class="pri">Fertig</button></div>
 <div id="rot">Für mehr Übersicht das Handy quer halten</div>
 
+<script>try { if (JSON.parse(localStorage.getItem('f1rennen') || '{}').lang === 'en') document.write('<script src="./sprache.js"><\/script>'); } catch (e) {}   // englische Fassung, siehe docs/SPRACHE.md</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -1799,7 +1802,7 @@ const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfor
 const standalone = matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 /* ======================= Einstellungen ======================= */
-const S = { pace60: isTouch, rmode: 'f1', level: true, songHist: [], rone: false, histFx: true, nos: false, perfHud: false, mode: 'race', ttBest: {}, song: 0, track: 'monza', driver: 'RUS', laps: 5, grid: 10, ctrl: 'touch', diff: 'mid', autogas: false, assist: false, sound: true, music: true, invert: false, cam: 0, gfx: 'high', wx: 'dry', line: 'off', champLaps: 3, volMusic: 0.7, volCar: 0.85 };
+const S = { lang: 'de', pace60: isTouch, rmode: 'f1', level: true, songHist: [], rone: false, histFx: true, nos: false, perfHud: false, mode: 'race', ttBest: {}, song: 0, track: 'monza', driver: 'RUS', laps: 5, grid: 10, ctrl: 'touch', diff: 'mid', autogas: false, assist: false, sound: true, music: true, invert: false, cam: 0, gfx: 'high', wx: 'dry', line: 'off', champLaps: 3, volMusic: 0.7, volCar: 0.85 };
 try { Object.assign(S, JSON.parse(localStorage.getItem('f1rennen') || '{}')); } catch (e) {}
 if (!S.v40) { S.rmode = 'f1'; S.v40 = true; }   // Roadster: Standard ist die F1-Variante
 if (!S.v17) { S.ctrl = 'touch'; S.autogas = false; S.assist = false; S.v17 = true; try { localStorage.setItem('f1rennen', JSON.stringify(S)); } catch (e) {} }
@@ -19901,7 +19904,7 @@ function roadDashTick(dt) {
   c.fillStyle = 'rgba(8,12,18,.88)'; c.fillRect(0, 0, W, 30); c.fillStyle = '#dfe6ee'; c.font = '600 18px system-ui,sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText('▲ Navigation', 12, 16);
   const now = new Date(); c.textAlign = 'right'; c.fillText(String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), W - 12, 16);
   c.fillStyle = 'rgba(8,12,18,.8)'; c.fillRect(10, H - 44, 132, 34); c.fillStyle = '#fff'; c.textAlign = 'left'; c.font = '700 20px system-ui,sans-serif'; c.fillText(Math.round(D.kmh) + ' km/h', 20, H - 27);
-  c.textAlign = 'right'; c.fillStyle = 'rgba(8,12,18,.8)'; c.fillRect(W - 142, H - 44, 132, 34); c.fillStyle = '#fff'; c.fillText('Runde ' + Math.max(1, Math.min(S.laps, pl.lapsDone + 1)) + '/' + S.laps, W - 20, H - 27);
+  c.textAlign = 'right'; c.fillStyle = 'rgba(8,12,18,.8)'; c.fillRect(W - 142, H - 44, 132, 34); c.fillStyle = '#fff'; c.fillText((S.lang === 'en' ? 'Lap ' : 'Runde ') + Math.max(1, Math.min(S.laps, pl.lapsDone + 1)) + '/' + S.laps, W - 20, H - 27);
   D.st.needsUpdate = true;
 }
 // Fahrerhände in der Cockpit-Ansicht: anatomischer Rennhandschuh um den Griff (Finger in je drei Gliedern, Daumen vorn), Stulpe mit Klettband, Ärmel zum Ellbogen
@@ -21051,7 +21054,7 @@ $$('[data-step]').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.step, dd = +b.dataset.d;
   S[k] = k === 'laps' ? clamp(S.laps + dd, 1, 99) : clamp(S.grid + dd, 1, fieldSize()); save(); if (k === 'grid') placeOnGrid(); renderMenu();
 }));
-$$('.seg button').forEach(b => b.addEventListener('click', () => { const k = b.parentElement.dataset.key; S[k] = b.dataset.v; save();
+$$('.seg button').forEach(b => b.addEventListener('click', () => { const k = b.parentElement.dataset.key; if (k === 'lang' && S.lang === b.dataset.v) return; S[k] = b.dataset.v; save(); if (k === 'lang') return location.reload();
   if (k === 'line') applyLine();
   if (k === 'ctrl' && running) { effCtrl = isTouch ? S.ctrl : 'touch'; if (effCtrl === 'tilt') { enableMotion(); tiltZero = tiltAngle; } layoutControls(); } if (k === 'gfx') { const was = running; REBUILD = true; loading(true); setTimeout(() => { try { applyGfx(); if (TRK) { if (was) neuImRennen(); else { buildTrack(S.track); placeOnGrid(); GFXALT = false; } } } catch (e) { console.warn('Grafikwechsel', e); } finally { loading(false); REBUILD = false; last = performance.now(); pauseDrawn = 0; } }, 30); } renderMenu(); }));   /* im Rennen: Strecke in der neuen Stufe neu bauen, Rennstand bleibt (neuImRennen) */
 $$('#rxNav button').forEach(b => b.addEventListener('click', () => { MENU.rx = b.dataset.rx; renderMenu(); }));   /* Rennen einstellen: Reiter */
@@ -21085,7 +21088,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.27'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.28'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -21555,9 +21558,10 @@ function store(){wr(UKEY,user);wr(HKEY,hide);build()}
 function parts(ts){var o={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(ts).forEach(function(p){o[p.type]=p.value});return o}
 function toInput(ts){var p=parts(ts);return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute}
 function fromInput(v){var m=v.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(!m)return NaN;var base=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]);var g=base;for(var i=0;i<3;i++){var p=parts(g);g=base-(Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute)-g)}return g}
-var fDay=new Intl.DateTimeFormat("de-DE",{timeZone:TZ,weekday:"short",day:"2-digit",month:"2-digit"});
-var fTime=new Intl.DateTimeFormat("de-DE",{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
-var fShort=new Intl.DateTimeFormat("de-DE",{timeZone:TZ,day:"numeric",month:"short"});
+var GEB=document.documentElement.lang==="en"?"en-GB":"de-DE";
+var fDay=new Intl.DateTimeFormat(GEB,{timeZone:TZ,weekday:"short",day:"2-digit",month:"2-digit"});
+var fTime=new Intl.DateTimeFormat(GEB,{timeZone:TZ,hour:"2-digit",minute:"2-digit"});
+var fShort=new Intl.DateTimeFormat(GEB,{timeZone:TZ,day:"numeric",month:"short"});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function vis(){var now=Date.now();return ev.filter(function(e){return(filt==="ALL"||e.s===filt)&&(showPast||e.t>=now-3*3600e3)}).sort(function(a,b){return a.t-b.t})}
 var wm="f1d";
@@ -21669,7 +21673,7 @@ function loadF2(){var W="https://en.wikipedia.org/w/api.php?format=json&formatve
     if(goodRows(dr,10,STD.f2d.r[0][2])){STD.f2d={s:"Formel 2 · Fahrer · live (Wikipedia, Abruf "+t+")",r:dr.map(function(r){return[r[0],tm[nrm(r[0])]||"",r[2]]})};ok=true}
     var tr=wikiRows(h,"t");if(goodRows(tr,5,STD.f2t.r[0][2])){STD.f2t={s:"Formel 2 · Teams · live (Wikipedia, Abruf "+t+")",r:tr};ok=true}
     if(!ok)throw new Error("Tabelle nicht erkannt ("+dr.length+"/"+tr.length+" Zeilen)");saveStd();wmRender()})}
-var NEWSL=null,NEWST="",fNews=new Intl.DateTimeFormat("de-DE",{timeZone:TZ,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+var NEWSL=null,NEWST="",fNews=new Intl.DateTimeFormat(GEB,{timeZone:TZ,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 function loadNews(){return tf("https://raw.githubusercontent.com/robo7722/F1/main/news.json?"+Date.now(),9000).then(function(r){if(!r.ok)throw new Error("news.json HTTP "+r.status);return r.json()}).then(function(j){
   if(!j.items||!j.items.length)throw new Error("news.json leer");
   NEWSL=j.items;NEWST=fNews.format(j.at);wr("f1hub.news.v2",{at:j.at,items:j.items});newsRender()})}

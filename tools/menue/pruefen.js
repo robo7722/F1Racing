@@ -2,6 +2,7 @@
 // und prüft die Lage aller Bedienelemente und Texte: außerhalb des Fensters, von einem Bereich abgeschnitten, von etwas anderem überdeckt, Text passt nicht ins Feld,
 // Kopfzeile überlappt. Für jede Bildschirmgröße ein Ordner mit Bildern und befunde.json.
 //   node tools/menue/pruefen.js <Ausgabeordner> [BreitexHöhe ...]        z. B. node tools/menue/pruefen.js pruefung 740x360 852x393 1280x720
+//   --en  prüft die englische Fassung und nennt alle Texte, für die sprache.js keine Übersetzung hat (offen.json)
 //   --ohne-rennen  lässt Pause und Ergebnis weg (spart den Rennstart)
 const { spiel } = require('../textur/spiel.js'); const fs = require('fs'); const path = require('path');
 function audit() {
@@ -30,9 +31,10 @@ function audit() {
 }
 (async () => {
   const a = process.argv.slice(2), norace = a.includes('--ohne-rennen'); if (norace) a.splice(a.indexOf('--ohne-rennen'), 1);
+  const en = a.includes('--en'); if (en) a.splice(a.indexOf('--en'), 1);
   const out = a.shift() || 'menue-pruefung', sizes = (a.length ? a : ['740x360', '852x393', '1280x720']).map(x => x.split('x').map(Number));
   for (const [w, h] of sizes) { const dir = path.join(out, w + 'x' + h); fs.mkdirSync(dir, { recursive: true }); const F = {}; let nr = 0;
-    const { b, p, ev } = await spiel({ w, h, query: '?qc=none' });
+    const { b, p, ev } = await spiel({ w, h, query: '?qc=none', lang: en ? 'en' : '' });
     await p.waitForFunction(() => typeof window.__race === 'function', null, { timeout: 300000 }); await p.waitForTimeout(1200);
     await ev(`window.__noPre = true; window.__noWarm = true; S.track = 'spa'; S.driver = 'RUS'; S.laps = 5; S.grid = 10; S.wx = 'light'; S.sound = false; S.music = false; 1`);
     const W = ms => p.waitForTimeout(ms), scr = () => p.evaluate(() => document.querySelector('#menu').dataset.scr), click = s => p.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, s);
@@ -60,6 +62,10 @@ function audit() {
     await until('season', async s => { if (s === 'name') await p.evaluate(() => { const i = document.querySelector('#cName'); i.value = 'Robert'; i.dispatchEvent(new Event('input', { bubbles: true })); }); if (s === 'career') await click('#carCards .tcard, #carCards button'); else await click('#mNext'); if (s !== 'name') return; });
     for (const t of ['race', 'table', 'cal', 'up']) if (await click('#seTabs [data-t="' + t + '"]')) await shot('saison_' + t);
     await ev(`showScreen('career'); 1`); await W(700); await shot('karriere_klassen');
+    // F1-Hub
+    await ev(`showScreen('title'); 1`); await W(500); if (await p.evaluate(() => { const e = document.querySelector('#tHub'); if (e) e.click(); return !!e; })) { await W(1500);
+      for (let k = 0; k < 5; k++) if (await p.evaluate(k => { const e = document.querySelectorAll('#hub .ptabs button, #hub [role=tab]')[k]; if (e) e.click(); return !!e; }, k)) { await W(700); await shot('hub_' + k); } }
+    if (en) { const o = await p.evaluate(() => [...window.__spOffen]); fs.writeFileSync(path.join(dir, 'offen.json'), JSON.stringify(o, null, 1)); console.log('  ohne Übersetzung: ' + o.length); for (const t of o) console.log('    ' + t.slice(0, 160)); }
     fs.writeFileSync(path.join(dir, 'befunde.json'), JSON.stringify(F, null, 1));
     const n = Object.values(F).reduce((s, x) => s + x.length, 0); console.log(w + 'x' + h + ': ' + nr + ' Bildschirme, ' + n + ' Befunde');
     for (const [k, v] of Object.entries(F)) { const g = {}; for (const x of v) { const key = x.k + (x.wo ? ' in ' + x.wo : '') + (x.von ? ' von ' + x.von.split(' „')[0] : ''); (g[key] = g[key] || []).push(x.e.split(' „')[1] ? '„' + x.e.split(' „')[1] : x.e); }

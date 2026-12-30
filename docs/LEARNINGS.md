@@ -731,6 +731,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Texturen, die `TextureLoader` nach dem Vorwärmen liefert,** landen erst beim ersten Zeichnen auf der Grafikkarte: im Ladeaufruf `renderer.initTexture` mitgeben. Messen mit `tools/pruefen/spaetshader.js`.
 - **Bildvergleich „0 Unterschied“ immer mit Helligkeit ausgeben:** Ein leeres Bild ergibt ebenfalls 0. Nur mit `--race` messen.
 
+### Sprache (3.28, 30.12.)
+- **Neuer sichtbarer Text** braucht einen Eintrag in `sprache.js` (`D` oder `M`), Text in CSS-`content` oder `fillText` eine eigene Behandlung, siehe `SPRACHE.md`.
+- **Knöpfe auch im Pausenmenü im Querformat ansehen:** „Nächstes Lied“ war seit 3.18 oben und unten angeschnitten; die Überlaufprüfung hatte es nicht als Fehler hervorgehoben.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
