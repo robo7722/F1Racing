@@ -102,6 +102,9 @@ Entwurf, nicht im Spiel eingebaut. Bild `bilder/menue/led_spiegelung_alt_neu.jpg
 - **Geprüft:** Ferrari, McLaren, F2, Kart, Legenden, Teamwechsel, Fahrerwechsel, Strecken- und Rennseite. **Offen:** Titelbild, Handy.
 - **Reihenfolge:** Kopie von 3.30, dann `wand.py`, dann `ssr.py`; Vergleich und Last mit `drei.js`, Video mit `vid.js`.
 
+### Stand Einbau P47 und P48 (30.12.2026)
+Eingebaut auf `grafik-modelle`, geprüft bei 915 x 412 (Deutsch und Englisch, je 30 Bildschirme, 0 Befunde), dazu Rennstart (Monza, Kart Wackersdorf), Zeitfahren, Legenden, Fahrerwechsel und Controller. Gegenüber 3.30 entfallen: eigene Klassenseite (Klassen stehen auf der Autoseite), vier Reiter der Rennseite, Brotkrumen unten; Rundenzahl über Pfeile; der Helmtext ist ein Farbpunkt.
+
 ## P49: Kategorien und Karriere (Entwurf 30.12.2026, wartet auf Go)
 - Kategorien „Womit fährst du?“: vier schräge Felder (Kart, Formel 2, Formel 1, Legenden) mit Spielaufnahmen vor der LED-Wand; das gewählte Feld ist breit und trägt den Knopf „Weiter“.
 - Karriere: Name und 14 Helmfarben links, großer Helm in der gewählten Farbe, rechts Rookie (Kart, F2, F1) und Pro.

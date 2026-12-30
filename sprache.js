@@ -25,7 +25,7 @@ const D = {
 'Als Rookie beginnst du im Kart: Schaffst du in jeder Klasse einen Platz unter den Top 3, steigst du auf – Kart → Formula 2 → Formula 1. Als Pro startest du direkt in der Formula 1. In der F2 und F1 wählst du ein Team und ersetzt einen der beiden Fahrer.':
   'As a rookie you begin in karting: finish in the top 3 of each class to move up – Kart → Formula 2 → Formula 1. As a pro you start directly in Formula 1. In F2 and F1 you choose a team and replace one of its two drivers.',
 'Vor jedem Rennen fährst du eine Qualifying-Runde, die über deinen Startplatz entscheidet. Nach dem Rennen gibt es Punkte nach den FIA-Regeln.': 'Before each race you drive one qualifying lap that decides your grid position. After the race, points are awarded under FIA rules.',
-'Trocken': 'Dry', 'volle Haftung': 'full grip', 'Leichter Regen': 'Light rain', 'Starker Regen': 'Heavy rain', 'Zufall': 'Random', 'Regenrisiko': 'Chance of rain', 'wird ausgelost': 'drawn at random', 'Regenreifen': 'Wet tyres', 'wie in echt': 'as in real life', 'Steuerung': 'Controls', 'Neigen': 'Tilt', 'Weiter': 'Next', 'Weiter ›': 'Next ›',
+'volle Länge': 'full distance', 'Nur Bremspunkte': 'Braking points only', 'Runden im Grand Prix': 'Grand Prix laps', 'Tempo': 'Pace', 'Gewählt': 'Selected', 'Sofort starten': 'Start now', 'Schnelles Rennen': 'Quick race', 'Trocken': 'Dry', 'volle Haftung': 'full grip', 'Leichter Regen': 'Light rain', 'Starker Regen': 'Heavy rain', 'Zufall': 'Random', 'Regenrisiko': 'Chance of rain', 'wird ausgelost': 'drawn at random', 'Regenreifen': 'Wet tyres', 'wie in echt': 'as in real life', 'Steuerung': 'Controls', 'Neigen': 'Tilt', 'Weiter': 'Next', 'Weiter ›': 'Next ›',
 'Die Gegner lassen viel Platz und bremsen sehr früh. Zum Kennenlernen von Auto und Strecke.': 'Opponents leave plenty of room and brake very early. For getting to know the car and the track.',
 'Die Gegner fahren sauber, bremsen aber früh. Gut zum Einfahren auf einer neuen Strecke.': 'Opponents drive cleanly but brake early. Good for learning a new track.',
 'Die Gegner fahren nah am Limit und nutzen jeden Fehler aus.': 'Opponents drive close to the limit and punish every mistake.',
@@ -118,6 +118,9 @@ const mon = s => s.replace(/Januar|Februar|März|Mai|Juni|Juli|Oktober|Dezember/
 const LETTER = /\p{L}{2}/u, komma = s => s.replace(/(\d),(\d)/g, '$1.$2');
 let T;   // Übersetzer, unten
 const M = [   // [Muster, Ersatz]; t(…) übersetzt ein Teilstück
+  [/^(?:(.+) )?zurück$/, (s, a) => a ? T(a) + ', previous' : 'back'], [/^(.+) weiter$/, (_, a) => T(a) + ', next'],
+  [/^Zufall, (\d+) % Regen$/, (_, a) => 'Random, ' + a + ' % rain'], [/^(.+), volle Länge$/, (_, a) => T(a) + ', full distance'],
+  [/^(.+), (\d+ Runden?), (.+)$/, (_, a, b, c) => T(a) + ', ' + T(b) + ', ' + T(c)], [/^(.+), (Aserbaidschan|Australien|Bahrain|Belgien|Brasilien|China|Deutschland|Großbritannien|Italien|Japan|Kanada|Katar|Mexiko|Monaco|Niederlande|Saudi-Arabien|Singapur|Spanien|USA|Ungarn|VAE|Österreich)$/, (_, a, b) => a + ', ' + T(b)],
   [/^(BREMSE = KUPPLUNG|KUPPLUNG|KUPPLUNG \(S\/↓\)|GAS).* HALTEN$/, k => 'HOLD ' + k.replace(/ HALTEN$/, '').replace(/KUPPLUNG/g, 'CLUTCH').replace(/BREMSE/g, 'BRAKE').replace(/GAS/g, 'THROTTLE')],
   [/^([\d.,]+) (km|t|s|MB|km\/h)$/, k => komma(k)], [/^\+?(\d+) Rd\.$/, k => k.replace(/^(\+?1) Rd\.$/, '$1 lap').replace('Rd.', 'laps')], [/^(\d+) von (\d+)$/, (_, a, b) => a + ' of ' + b], [/^(\d+) Runden pro Rennen$/, (_, a) => a + ' laps per race'],
   [/^Runde (.+)$/, (_, a) => 'Lap ' + a], [/^RUNDE (.*)$/, (_, a) => 'LAP ' + a], [/^Letzte (.+)$/, (_, a) => 'Last ' + a], [/^Beste (.+)$/, (_, a) => 'Best ' + a], [/^Beste Runde (.+)$/, (_, a) => 'Best lap ' + a],

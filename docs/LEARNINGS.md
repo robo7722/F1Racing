@@ -771,6 +771,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Teamfarbe der LED-Wand wurde rosa:** additiver Dunst mit Weißanteil und graue Lichtbänder. Schein und Dunst nur in reiner Teamfarbe addieren, die Farbe vergrößert neben dem alten Stand ansehen.
 - **Das Spiel läuft nur quer („Es gibt kein Hochformat!“):** kein Hochformat entwerfen, prüfen oder zeigen.
 - **Menüseiten mit 3D-Studio laufen, bevor eine Strecke geladen ist:** `TH` und `N` sind dann leer (`roadSpiegel` brach ab, die Legenden fehlten still). Logos nie auf weiße Auswahlflächen setzen, ein weiß oder schwarz gefiltertes Wappen wird dort zum Fleck.
+- **Helle Haarlinie am Rand schräger Knöpfe:** Schräge am Knopf und Gegenschräge an der Schrift ergeben beim Zusammensetzen einen Saum. Schräge nur auf die Fläche (`::before`), Schrift ungedreht lassen.
 - **Regler springt beim Ziehen zurück:** Während des Ziehens nie neu zeichnen, erst nach dem Loslassen.
 - **Ergebnisart** (Rennen, Qualifying, Zeitfahren, Saisonende) am gesetzten Titel erkennen, nicht an `QL`; die Variable ist beim Anzeigen schon wieder umgestellt.
 - **Überlaufprüfung `tools/menue/pruefen.js`** wertet nur Texte aus (abgeschnitten, unter 10,5 px, übereinander). Vorher ergaben schräge Flächen 337 Fehlalarme.

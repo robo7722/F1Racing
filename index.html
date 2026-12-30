@@ -1488,8 +1488,10 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 .m3s button.p4e { right: 12px; top: 8px; height: 44px; padding: 0 12px; font-size: 14px; line-height: 44px; color: #eef1f4; }
 .m3s .p4l { display: flex; height: 44px; background: rgba(10,13,17,.62); }
 .m3s .p4l button { position: relative; height: 44px; padding: 0 12px; font-size: 14px; line-height: 44px; color: #d3d8df; white-space: nowrap; } .m3s .p4l button.a { color: #fff; font-weight: 700; }
-.m3s button.p4go { right: 28px; bottom: 20px; height: 54px; min-width: 196px; padding: 0 22px; background: #e10600; transform: skewX(-9deg); text-align: center; }
-.m3s .p4go .k { display: block; line-height: 54px; font-size: 20px; transform: skewX(9deg); }
+.m3s button.p4go { right: 28px; bottom: 20px; height: 54px; min-width: 196px; padding: 0 22px; background: none; isolation: isolate; text-align: center; }
+/* Schräge nur auf der Fläche: Schräge am Knopf und Gegenschräge an der Schrift ergaben rechts eine helle Haarlinie */
+.m3s button.p4go::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e10600; transform: skewX(-9deg); }
+.m3s .p4go .k { display: block; line-height: 54px; font-size: 20px; }
 .m3s .p4t button { display: block; position: relative; width: 100%; height: 50px; padding: 0 18px; } .m3s .p4t .k { display: block; font-size: 25px; line-height: 50px; color: #f0f2f5; }
 .m3s .p4t button.a { height: 58px; background: #fff; transform: skewX(-9deg); } .m3s .p4t button.a .k { color: #0b0d11; font-size: 29px; line-height: 58px; transform: skewX(9deg); }
 .m3s button.p4k { height: 100%; background: rgba(18,22,28,.72); } .m3s button.p4k.a { background: rgba(60,68,80,.92); box-shadow: inset 0 -3px 0 #fff; }
