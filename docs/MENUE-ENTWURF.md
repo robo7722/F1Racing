@@ -39,8 +39,31 @@ Neu als Funktion (gibt es heute nicht): letztes Rennen wiederholen, Streckenfilt
 | Balken Fahrer-Tempo und Auto, Helm | Auto und Fahrer (im Entwurf noch nicht gezeichnet) |
 | Vor/hinter dir am Startplatz | neben dem Startplatz (im Entwurf nur der Vordermann) |
 
-## Noch nicht entworfen
+## Noch nicht entworfen (nur erste Fassung; Karriere, Hub und Hochformat sind in der zweiten Fassung unten entworfen)
 Karriere (Name, Klassen, Saison), F1 Hub, Hochformat. Sie bekämen dieselben Bausteine; der Hub zuerst kürzer (Tabelle, letztes und nächstes Rennen) mit „Alle anzeigen“, technische Statuszeile weg. Eigenes Bild dazu vor deren Umbau.
 
 ## Reihenfolge nach dem Go
 Start und Rennübersicht, dann Auto/Strecke/Einstellen, dann Einstellungen/Pause/Ergebnis, zuletzt Karriere und Hub. Je Schritt `tools/menue/pruefen.js`, Deutsch und Englisch.
+
+# Zweite Fassung vom 30.12.2026 (P43b, noch NICHT gebaut)
+
+Rückmeldung des Nutzers zur ersten: „Design geht in die richtige Richtung, Gib dir mehr Mühe und schau dir andere spiele und Designs an“.
+
+Bilder: `bilder/menue/vorschlag2_a.jpg` (Start, Laden, Auto, Legenden), `vorschlag2_b.jpg` (Rennen, Einstellungen, Karriere, Hub), `vorschlag2_c.jpg` (Strecke, Rennen einstellen, Pause, Ergebnis), `vorschlag2_hoch.jpg` (Hochformat). Quelle: `tools/menue/entwurf/entwurf2.html`, `teil.css`, `teil.js`; Aufnahme mit `r2.js`. Die Bilder der Autos und Strecken stammen aus dem Spiel und liegen nicht im Repository.
+
+## Was von Vorbildern übernommen wurde (Ideen, keine Inhalte)
+- Forza Motorsport, [Royale](https://weareroyale.com/case-studies/forza-motorsport/): räumliches Streckenband mit START-Schild, große Konturschrift, schräge Schnitte.
+- Forza, [Territory Studio](https://territorystudio.com/project/forza/): große Kachel mit dem letzten Rennen, Auto groß, Leiste kleiner Autobilder, Leistungsbalken.
+- Gran Turismo 7: umständliche Wege wurden kritisiert ([VGC](https://www.videogameschronicle.com/review/gran-turismo-7-2/)), daher alles in höchstens zwei Tipps vom Start.
+- F1 25: als überladen kritisiert ([AltChar](https://www.altchar.com/reviews/f1-25-review-a-stunning-racing-game-with-a-few-missteps-as0HF5l0VD4T)), daher je Seite nur eine Hauptaktion.
+
+## Neu gegenüber der ersten Fassung
+- Teamfarbe füllt die Seite, großes Auto aus dem Spiel, Balken Fahrer und Auto, Helm.
+- Karriere, Hub, Ladebildschirm, Legenden und Hochformat sind entworfen.
+- Neue Funktionen: letztes Rennen wiederholen, Streckenfilter und Favoriten, Schnell ändern in der Pause, Nächste Strecke im Ergebnis, „Diese Strecke fahren“ im Hub.
+
+## Beim Einbau beachten
+- Balkenwerte, Ergebniszeiten und Karrierestand in den Bildern sind Platzhalter.
+- Startplätze: 22, im Entwurf sind es 20.
+- Nicht gezeichnet, bleiben erhalten: Karrierestart (Name, 14 Helmfarben), Saison mit Tabelle, Kalender, Niveau, Rennlänge, Regenrisiko; Kalender 2027 und „Daten neu laden“ im Hub; Touch-Tasten verschieben.
+- Mehrere Auto- und Streckenbilder je Seite kosten Download; Größe vor dem Einbau messen.

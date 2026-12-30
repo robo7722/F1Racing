@@ -23,3 +23,5 @@ Auftrag: „Verbessere Die Hände bei allen Lenkräder.“ Vorbild für Form, N�
 ## Offen
 - Grobe Hände der Kart-Gegner nur im Aufbau, nicht aus der Nähe. MX-5 bei Regen nicht eigens angesehen.
 - Test am Handy.
+
+Bilder vom Endstand 30.12.2026, gerade und voll eingeschlagen: `bilder/haende_1.jpg` (F1, F2, RB8, MX-5, Kart), `bilder/haende_2.jpg` (Lotus, Ferrari 312, MP4/4, MP4/13, F2004). Abstand Handschuh zum Griff: F1 1,6 mm, F2 1,1 mm.

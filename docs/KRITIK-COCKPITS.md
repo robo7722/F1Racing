@@ -90,3 +90,7 @@ B-Funde (auffällig): Kohlefaser zu grob (MP4/13, F2004, RB8) · Ferrari Spiegel
 - MP4/13: heller Fleck in der Öffnung rechts, Spiegel dunkel statt silbern, Platte größer als auf dem Foto
 - F2004: rechte Innenseite schwarz, Griffe glatt
 - RB8: Innenseiten schwarz
+
+## Funde beim Ansehen der Hände (30.12.2026, offen)
+- [ ] MP4/13: schwarze Zacken links unten an der Innenwand, gerade und bei Einschlag.
+- [ ] F2004: helle Splitter rechts neben dem Daumen bei vollem Linkseinschlag.
