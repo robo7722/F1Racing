@@ -53,7 +53,7 @@ class Hand:
             da = d if da is None else smin(da, d, .005)
         f = smin(ha, fi, .0065); f = smin(f, da, .0085)
         # Stulpe: Rohr entlang des Unterarms, am Ende glatt abgeschnitten
-        q = p - s.W; t = q @ s.ax; rr = np.linalg.norm(q - np.outer(t, s.ax), axis=1); k = np.clip(t / .046, 0, 1); rs = .0272 + .0058 * k ** .8 - .55 * np.maximum(-t, 0)
+        q = p - s.W; t = q @ s.ax; rr = np.linalg.norm(q - np.outer(t, s.ax), axis=1); k = np.clip(t / .046, 0, 1); rs = .0272 + .0058 * k ** .8 + .0045 * k ** 4 - .55 * np.maximum(-t, 0)
         d = np.maximum(np.maximum(rr - rs, t - .046), -t - .018); f = smin(f, d, .009 * np.clip(1 - (t - .004) / .012, .06, 1))
         f = np.maximum(f, t - .046); sl = sl / np.maximum(ws, 1e-30); sq = sq / np.maximum(ws, 1e-30)
         if fein:   # Knöchelschutz: glatt aufgesetztes Feld über den Knöcheln, nur außen
@@ -75,7 +75,7 @@ class Hand:
         _, sl, sq, t = s.feld(v); rad = v * [1, 0, 1]; rad /= np.linalg.norm(rad, axis=1)[:, None]; gx = -(n * rad).sum(1)
         m = dict(v=v, n=n, f=f, sl=sl, sq=sq, t=t, gx=gx, ao=np.clip(ao, 0, 1)); w0 = np.arange(41) / 40 * 2 * np.pi
         # Klettband und Endwulst: eigene saubere Ringe um die Stulpe
-        e1 = np.cross(s.ax, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(s.ax, e1); ru = lambda t: .0272 + .0058 * np.clip(t / .046, 0, 1) ** .8
+        e1 = np.cross(s.ax, [0, 1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(s.ax, e1); ru = lambda t: .0272 + .0058 * np.clip(t / .046, 0, 1) ** .8 + .0045 * np.clip(t / .046, 0, 1) ** 4
         for prof in ([(.0115, -.0008), (.0118, .0008), (.0126, .0014), (.0254, .0014), (.0262, .0008), (.0265, -.0008)], [(.0400, -.0006), (.0408, .0007), (.0425, .0013), (.0445, .0013), (.0463, .0006), (.0468, -.0012), (.0462, -.0040)]):
             q = np.array([(t, ru(t) + o) for t, o in prof]); dq = np.gradient(q, axis=0); nq = np.stack([-dq[:, 1], dq[:, 0]], 1); nq /= np.linalg.norm(nq, axis=1)[:, None]; k = len(q); b = len(m['v'])
             u = np.cos(w0)[:, None] * e1 + np.sin(w0)[:, None] * e2; V = s.W + q[None, :, :1] * s.ax + q[None, :, 1:] * u[:, None]; NN = nq[None, :, :1] * s.ax + nq[None, :, 1:] * u[:, None]
