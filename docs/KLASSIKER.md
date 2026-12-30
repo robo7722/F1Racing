@@ -569,3 +569,15 @@ zwischen Felgenhorn und Reifenflanke um das Rad.
 **27.12.2026 (3.14): „Track Limits“, ersetzt die Regel vom 26.12.** 3 s bei leichtem Abkürzen, 5 s beim Durchfahren (innen mehr als 4,5 m neben der weißen Linie oder über 6 m gespart). Strafe nur, wenn alle vier Räder über den Randstein hinaus sind UND der Weg nicht länger war als erlaubt; Randstein, Hinausrutschen und außen herum kosten nichts. Prüfung: `tools/pruefen/schikanen.js`.
 
 **26.12.2026 (überholt): Strafe gilt für alle Schikanen.** `schikanenZonen` bestimmt die Zonen aus der Krümmung (47 Zonen auf 22 Strecken). 5 s gibt es bei mehr als 10 m innen neben der Bahn oder mehr als 5 m gespartem Weg; wer außen herum fährt, bekommt nichts.
+
+## Überarbeitung der Cockpits (W1, begonnen 30.12.2026)
+Aufnahmen: Strecke offen halten (`F1DRV=RIN F1SER=f1 bash tools/pruefen/dauer.sh auf rbr <port>`), dann den Fahrer in der offenen Strecke wechseln. `probe.py --race` ohne `--bleib` beachtet `F1DRV` nicht und zeigt ein heutiges Auto.
+
+Mängel im Ausgangsstand (Helmkamera, Spielberg):
+- [ ] Alle: Spiegelgläser sind leere helle Flächen; dunkle Innenräume ohne Zeichnung
+- [ ] Ferrari 312: Windschutzscheibe spiegelt lila und ist undurchsichtig, Innenseite rotschwarz ohne Einzelteile, leere Lenkradnabe
+- [ ] Lotus 49C: Lenkradkranz und Spiegel eckig, Lotus-Zeichen auf der Nabe unscharf mit Farbrauschen
+- [ ] McLaren MP4/4: weiße ausgefranste Flecken an Spiegeln und Rädern, Reifenschrift verwaschen, Innenwand wie grobes Holz
+- [ ] McLaren MP4/13: Lenkrad unten im Schwarz, Einzelteile eckig
+- [ ] Ferrari F2004: graue undurchsichtige Scheibe, eckige graue Teile hinter dem Lenkrad, Hände kaum zu sehen, linker Spiegel fehlt im Bild
+- [ ] Red Bull RB8: graue undurchsichtige Scheibe, Handschuhe lila, Schrift an der Bordwand verwaschen
