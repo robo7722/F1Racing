@@ -13,6 +13,13 @@ Auftrag: „Verbessere Die Hände bei allen Lenkräder.“ Vorbild für Form, N�
 - Last gegen 3.29, Cockpitansicht am Red Bull Ring (Aufrufe / tausend Dreiecke): F1 374/1691 gegen 357/1651 (TV-Ansicht 374/1692 gegen 373/1696), MP4/4 371/1586 gegen 368/1588, MX-5 391/1737 gegen 394/1757, Kart 449/1117 gegen 445/1061. Kleine Unterschiede schwanken von Lauf zu Lauf.
 - Download zusammen rund 1,6 MB größer (`f1fahrer.bin` 1,1 auf 1,7 MB, `kartfahrer.bin` 0,5 auf 1,3 MB, neu `hand_rund.bin` 0,16 MB).
 
+## Zweite Runde (P42b, „Die Hände clippen noch.“)
+- Vorher war nur der Griffabstand von F1 und F2 gemessen. Jetzt wird jede Hand gegen das wirkliche Lenkradnetz gerechnet: `tools/lenkrad/hand_klipp.py`, bei 0, 0,6 und 1 Einschlag, alle zehn Lenkräder.
+- Behoben: Finger in Speichen, Knöpfen und Kranz, leere Stulpe bei Einschlag, Unterarm folgt der Hand (MX-5), F1/F2 zeigen am Anschlag 40° statt 55° (nur Darstellung, Physik gleich).
+- Nachts lief eine Punktlinie um dunkle Hand- und Ärmelkanten (Streiflicht auf dem Stoffrelief): Relief und Direktlicht laufen genau am Umriss aus, Schlüssel `kartFahrer28`.
+- Angesehen: Tag alle zehn bei 0 und vollem Einschlag; Regen F1, MP4/4, F2004, F2; Nacht F1, Lotus, RB8, F2, MX-5; `--frei` F1, F2, MX-5. Last wie zuvor (F1 374/1691, MP4/4 370/1586, MX-5 390/1737, Kart 449/1117).
+- Belassen, weil außerhalb des Bildes: Ärmel berührt den Schoß bei MP4/4 und F2004.
+
 ## Offen
-- MX-5 bei Nacht und Regen nicht eigens angesehen; grobe Hände der Kart-Gegner nur im Aufbau, nicht aus der Nähe.
+- Grobe Hände der Kart-Gegner nur im Aufbau, nicht aus der Nähe. MX-5 bei Regen nicht eigens angesehen.
 - Test am Handy.

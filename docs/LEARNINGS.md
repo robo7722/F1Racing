@@ -757,6 +757,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 ### Hände und aufgesetzte Teile (30.12.)
 - **„Das Lotus Logo schwebt noch“ (Nutzer):** Aufgesetzte Teile (Zeichen, Naben, Knöpfe) immer schräg und bei Lenkeinschlag ansehen, nicht nur von vorn; die Nabe hinter der Platte mit bauen.
 - **Hand steckt im Griff, am Bild kaum zu sehen:** Der wirkliche Griff ist am unteren Ende dicker als der angenommene Zylinder. Nach jedem Umbau von Hand oder Lenkrad `tools/lenkrad/check_lenkrad.py` laufen lassen, Abstand muss über 0 mm liegen.
+- **„Die Hände clippen noch“ (Nutzer):** Nur zwei von zehn Lenkrädern waren gemessen. Einen Fund sofort an allen Autos prüfen, gegen das wirkliche Netz (`hand_klipp.py`), immer auch bei vollem Einschlag im echten Cockpitbild.
+- **Leere Stulpe oder Knick am Handgelenk:** Ärmelende muss in der Stulpe liegen; Ringe messen statt Winkel vermuten. Der Unterarm folgt der Hand.
+- **Punktlinie um dunkle Kanten bei Nacht:** Relief (`bumpN`) im Streiflicht; am Umriss ausblenden, nicht an Rauheit oder Farbe drehen.
+- **Shaderproben:** je Lauf einen neuen `customProgramCacheKey`, sonst sieht man die alte Fassung. Der erste Eintrag eines Aufnahmelaufs zeigt das falsche Auto.
 - **Zweites `window.__race` in derselben Sitzung lädt die Seite neu:** vorher `running = false` setzen.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)

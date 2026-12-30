@@ -7217,10 +7217,10 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = gRough;')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += gEm;')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor = gMetal;')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump, faceDirection);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bumpN(-vViewPosition, normal, vec2(dFdx(gH), dFdy(gH)) * 0.0025 * gBump * smoothstep(0.03, 0.24, abs(dot(normalize(vNormal), normalize(vViewPosition)))), faceDirection);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.sheenColor = diffuseColor.rgb * 0.6 * gSheen + 0.05 * gSheen;')
-      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; }'); };   /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
-  m.customProgramCacheKey = () => 'kartFahrer27';
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n if (uStyle > 0.5) { float ck = vReg > 2.5 ? 0.5 : 0.62; reflectedLight.directDiffuse *= ck; reflectedLight.indirectDiffuse *= ck; reflectedLight.directSpecular *= 0.5; sheenSpecularDirect *= 0.3; sheenSpecularIndirect *= 0.3; float kr = smoothstep(0.04, 0.3, abs(dot(normalize(vNormal), normalize(vViewPosition)))); reflectedLight.directSpecular *= kr; reflectedLight.directDiffuse *= kr; }'); };   /* Streiflicht genau am Umriss ausgeblendet, sonst nachts eine Punktlinie um Hand und Ärmel. */ /* F1/F2: Hände und Arme liegen in der Cockpitwanne – Wände und Halo nehmen etwa die Hälfte des Lichts */
+  m.customProgramCacheKey = () => 'kartFahrer28';
   return (KFMAT[tk] = m);
 }
 // Arme folgen dem Lenkrad wie echte Arme: Die Hand bleibt am Kranz (dreht mit dem Lenkrad um dessen Achse), Schulter fest,
