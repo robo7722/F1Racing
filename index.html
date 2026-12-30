@@ -21193,7 +21193,7 @@ const m3flag = (k, x, y) => `<div class="fl" style="${m3at(x, y)}">${flagSVG(k)}
 const m3mix = (n, f) => { const a = [n >> 16 & 255, n >> 8 & 255, n & 255]; return 'rgb(' + a.map(v => Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1))).join() + ')'; };
 const m3lauf = (T, w) => { const n = uiCol(T), l = (.3 * (n >> 16 & 255) + .59 * (n >> 8 & 255) + .11 * (n & 255)) / 255, f = l > .6 ? .62 : l < .16 ? 1.22 : 1; return `linear-gradient(${w}deg,${m3mix(n, .28 * Math.min(f, 1))},${m3mix(n, f * (f > 1 ? 1 : .95))})`; };
 const m3kurz = T => T.short || T.name;
-const m3zeit = s => { const m = Math.floor(s / 60), r = (s - m * 60).toFixed(3); return m + ':' + (r < 10 ? '0' : '') + r.replace('.', ','); };
+const m3zeit = s => { const m = Math.floor(s / 60), r = (s - m * 60).toFixed(3); return m + ':' + (r < 10 ? '0' : '') + r; };
 const m3ttKey = () => { const T = TEAMS[(byCode(S.driver) || ALL[0]).team]; return SER !== 'f1' ? S.track + '|' + SER : T && T.hist ? null : T && T.road ? S.track + '|' + (S.rmode === 'street' ? 'street' : 'road') : S.track; };
 const m3best = () => { const k = m3ttKey(); return k && (S.ttBest || {})[k]; };
 const m3strecken = () => Object.keys(TRACKS).filter(k => { const t = TRACKS[k]; return t.pts && (!t.extra || S.nos) && (!t.kartOnly || SER === 'kart'); });
@@ -21258,7 +21258,7 @@ const M3P = {
     const st = felder.map(([m, t, u, bi, pos], i) => {
       const x = a + i * b - dx, w = b + dx + 2;
       return `<button data-m="${m}" class="ein" style="${m3at(x, 0, w, H)}overflow:hidden;background:#0a0b0e;animation-delay:${i * .04}s;clip-path:polygon(55px 0,100% 0,${b + 2}px 100%,3px 100%)">`
-        + (bi ? `<i class="ab bi" style="${m3at(0, 0, w, H * .82)}background-image:url(${m3bild(bi)});background-position:${pos};-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)"></i>` : `<i class="ab" style="${m3at(0, 0, w, H)}background:linear-gradient(200deg,#2b4fae,#13224f 60%,#070a14)"></i><span class="ab umr" style="${m3at(34, 48)}font-size:44px;line-height:1">${bst ? m3zeit(bst).slice(0, -2) : '1:12,4'}</span>${m3car(d.team, 'v', -30, 130, w + 50, 'position:absolute;').replace('class="car"', 'class="car ab"')}`)
+        + (bi ? `<i class="ab bi" style="${m3at(0, 0, w, H * .82)}background-image:url(${m3bild(bi)});background-position:${pos};-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)"></i>` : `<i class="ab" style="${m3at(0, 0, w, H)}background:linear-gradient(200deg,#2b4fae,#13224f 60%,#070a14)"></i><span class="ab umr" style="${m3at(34, 48)}font-size:44px;line-height:1">${bst ? m3zeit(bst).slice(0, -2) : '1:12.4'}</span>${m3car(d.team, 'v', -30, 130, w + 50, 'position:absolute;').replace('class="car"', 'class="car ab"')}`)
         + `<i class="ab" style="${m3at(0, H - 150, w, 150)}background:linear-gradient(transparent,rgba(6,7,9,.92) 60%)"></i><span class="k ab" data-fit="${b - 12}" style="${m3at(18, H - 62)}font-size:22px">${t}</span><span class="t ab" data-fit="${b - 8}" style="${m3at(16, H - 36)}font-size:13px;color:rgba(255,255,255,.8)">${u}</span></button>`;
     }).join('');
     return m3bi(m3st(k), -M3.L, 0, a + 70 + M3.L, H, '50% 50%') + m3vl(-M3.L, 0, a + 70 + M3.L, H, 'linear-gradient(0deg,rgba(6,7,9,.95),rgba(6,7,9,.62) 38%,rgba(6,7,9,.05) 64%)') + st
@@ -21449,7 +21449,7 @@ const m3schnell = (x, y, w) => {   // Pause: die Regler, die man im Rennen wirkl
 };
 const m3daten = () => {   // Ergebnis aus der vorhandenen Tabelle: gilt für Rennen, Qualifying, Zeitfahren und WM-Stände
   const T = m3alt('#resTable'), tr = [...T.querySelectorAll('tr')], ko = tr.shift(), kopf = ko ? [...ko.children].map(x => x.textContent) : [], tab = m3alt('#resTabs'), wm = tab && !tab.classList.contains('hidden');
-  const art = kopf[0] === 'Rd.' || /^Lap$/.test(kopf[0]) && kopf.length < 1 ? 'zeit' : typeof QL !== 'undefined' && QL ? 'quali' : wm ? 'wm' : 'rennen';
+  const art = kopf[0] === 'Rd.' || kopf[0] === 'Lap' ? 'zeit' : typeof QL !== 'undefined' && QL ? 'quali' : wm ? 'wm' : 'rennen';
   const z = tr.map(r => { const c = [...r.children].map(x => x.textContent), b = r.querySelector('.bar i'); return { p: c[0], f: b ? b.style.background : '#888', n: c[2], w: c.length === 7 ? c[4] : c[c.length - 1], ich: r.classList.contains('me') }; });
   return { art, z, i: z.findIndex(q => q.ich), wm };
 };
@@ -21497,8 +21497,10 @@ function m3fenster(id) {
   const F = $('#' + id); if (!F || F.classList.contains('hidden')) return;
   if (id === 'results' && !m3alt('#resTable tr')) return;
   let el = F.querySelector('.m3x'); if (!el) { el = document.createElement('div'); el.className = 'm3x'; F.appendChild(el); F.classList.add('m3on'); m3horch(el);
+    el.addEventListener('click', e => { if (e.target.closest('button')) { M3.klick = 1; setTimeout(() => { M3.klick = 0; }, 250); } }, true);   // ein Tipp auf einen Knopf darf immer neu aufbauen
+    el.addEventListener('pointerdown', e => { M3.zieh = e.target.type === 'range'; }); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { M3.zieh = false; });
     el.addEventListener('input', e => { const r = e.target.dataset.r; if (r) { e.target.style.setProperty('--p', e.target.value + '%'); const a = $('#' + r); a.value = e.target.value; a.dispatchEvent(new Event('input', { bubbles: true })); a.dispatchEvent(new Event('change', { bubbles: true })); } else if ('code' in e.target.dataset) $('#saveCode').value = e.target.value; }); }
-  const ak = document.activeElement; if (el.contains(ak) && (ak.type === 'range' || ak.tagName === 'TEXTAREA') || GP.focus && GP.focus.type === 'range' && el.contains(GP.focus)) return;   // Regler oder Textfeld in Benutzung: nicht neu aufbauen
+  const ak = document.activeElement; if (el.contains(ak) && (ak.type === 'range' && M3.zieh || ak.tagName === 'TEXTAREA' && !M3.klick) || !M3.klick && GP.focus && GP.focus.type === 'range' && el.contains(GP.focus)) return;   // Regler oder Textfeld in Benutzung: nicht neu aufbauen
   if (!M3.pc) M3.pc = 'Am Rechner: Pfeiltasten oder WASD zum Fahren. Controller: rechter Trigger Gas, linker Trigger Bremse, linker Stick lenkt.';
   const fk = GP.focus && el.contains(GP.focus) ? [GP.focus.dataset.m, GP.focus.dataset.k, GP.focus.dataset.v] : null;
   m3buehne(el, id, M3Q[id]); el.firstChild.classList.toggle('hk', M3.hoch);
@@ -21507,7 +21509,7 @@ function m3fenster(id) {
 const m3fensterAlle = () => ['settings', 'pause', 'results'].forEach(m3fenster);
 Object.assign(M3A, {
   alt(v) { if (v === 'saveImp' || v === 'saveExp') document.activeElement.blur(); $('#' + v).click(); }, tog(v) { const b = m3alt(`.sw[data-tog="${v}"]`); if (b) b.click(); }, seg(v, b) { const a = m3alt(`.seg[data-key="${b.dataset.k}"] button[data-v="${v}"]`); if (a) a.click(); },
-  bereich(v) { M3.sb = v; m3fenster('settings'); }, einstZu() { closeSettings(); }, alleEin() { openSettings('pause'); }, wm(v) { const b = m3alt(`#resTabs button[data-rt="${v}"]`); if (b) b.click(); }, alle() { M3.alle = !M3.alle; m3fenster('results'); },
+  bereich(v) { M3.sb = v; m3fenster('settings'); }, einstZu() { closeSettings(); }, alleEin() { openSettings('pause'); }, wm(v) { const b = m3alt(`#resTabs button[data-rt="${v}"]`); if (b) b.click(); }, alle() { M3.alle = !M3.alle; m3fenster('results'); if (M3.alle) requestAnimationFrame(() => { const z = [...document.querySelectorAll('.m3s .me')].find(e => e.getClientRects().length); if (z) z.scrollIntoView({ block: 'center' }); }); },
   naechste(k) { toMenu(); S.track = k; if (S.laps > TRACKS[k].laps && !TRACKS[k].extra) S.laps = TRACKS[k].laps; save(); m3zeig('rennen'); m3los(); }
 });
 { // Jede Änderung an den alten Bedienelementen oder das Öffnen eines Fensters zeichnet die neue Bühne neu
@@ -21630,7 +21632,7 @@ function hbZeile(r, i, x, y, b, h) {   // eine Tabellenzeile: Platz, Logo, Name,
     m3tx(hbEsc(r[0]), x + 76, y + 5, kl ? 14 : 17, 't f7', '', b - 130) + `<div class="t f7 rr" style="${m3at(x + b - 60, y + 5, 60)}font-size:${kl ? 14 : 17}px">${r[2]}</div>` +
     `<div style="${m3at(x + 76, y + h - 9, Math.max(3, (b - 76) * r[2] / max), 3)}background:${c}"></div>`;
 }
-function hbDaten() { const d = F1Hub.std(HB.ser + (HB.dt === 't' ? 't' : 'd')); HB.max = d.r[0] ? +d.r[0][2] : 1; HB.stand = (String(d.s).match(/Stand.*$/) || [''])[0]; return d.r; }
+function hbDaten() { const d = F1Hub.std(HB.ser + (HB.dt === 't' ? 't' : 'd')); HB.max = d.r[0] ? +d.r[0][2] : 1; HB.stand = (String(d.s).match(/Stand.*$/) || [(String(d.s).match(/Abruf (.*Uhr)/) || ['', ''])[1].replace(/^(.+)$/, 'Live, $1')])[0]; return d.r; }
 const hbSer = (x, y) => m3seg('hbSer', [['f1', 'F1'], ['f2', 'F2']], HB.ser, x, y, 116, 34, 14);
 const hbLink = (t, m, x, y) => `<button class="lk" data-m="${m}" style="${m3at(x, y)}">${t}</button>`;
 const M3H = {
