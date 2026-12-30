@@ -14,7 +14,7 @@ const { spiel } = require('../textur/spiel.js'); const fs = require('fs');
   if (w === 'c') { await ev('window.__results()'); await W(400); await K('Alle '); await K('[data-m=alle]'); await K('Nächste', 14000); await W(8000); console.log(await st()); }
   if (w === 'd') {
     await ev("m3zeig('start')"); await W(500); await K('[data-m=karriere]'); await p.fill('.m3in', 'Test Fahrer'); await K('[data-m=kHelm]'); console.log('Name', await p.inputValue('.m3in')); await K('Pro'); await K('Rookie'); await K('Karriere starten', 1200);
-    await K('Übernehmen', 1200); await K('Tabelle'); await K('Kalender'); await K('[data-m=zurueck]'); console.log(await st()); await K('[data-m=kSaison]'); await K('Legende'); await K('Kurz'); await K('Qualifying', 800); await p.waitForFunction(() => window.__stkEval('running'), null, { timeout: 50000 }).catch(() => 0);
+    await K('[data-m=autoOk]', 1200); await K('[data-m=fahrerOk]', 1200); await K('[data-m=kSaison]'); await K('Tabelle'); await K('Kalender'); await K('[data-m=zurueck]'); console.log(await st()); await K('[data-m=kSaison]'); await K('Legende'); await K('Kurz'); await K('Qualifying', 800); await p.waitForFunction(() => window.__stkEval('running'), null, { timeout: 50000 }).catch(() => 0);
     console.log(await st(), await ev("[CHP.diff, CHP.len, CAREER.name, S.mode].join()")); await ev('pause()'); await W(300); await K('beenden', 1500); console.log(await st());
   }
   if (w === 'e') {
@@ -25,7 +25,7 @@ const { spiel } = require('../textur/spiel.js'); const fs = require('fs');
     for (const f of ['F1', 'F2', 'ALL']) { await p.evaluate(f => { const l = [...document.querySelectorAll('#hub .xchip')].filter(e => e.getClientRects().length); console.log(l.length); const x = l[['ALL', 'F1', 'F2'].indexOf(f)]; x && x.click(); }, f); await W(300); console.log(f, await p.evaluate(() => [...document.querySelectorAll('#hub .xchip')].map(e => e.textContent + (e.classList.contains('on') ? '*' : '')).join())); }
     await k('#hub-rl'); await W(1500); await h('neu geladen'); await k('#hub [data-m=hbZu]'); await h('zurück'); await k('#hub [data-m=hbR][data-v=r]'); await k('#hub .xrs'); console.log('aufgeklappt', await p.evaluate(() => { const e = document.querySelector('#hub .xrs'); return e.offsetHeight; }));
     if (o) await p.screenshot({ path: o + '/hub_auf.png' }); await k('#hub [data-m=hbFahr]'); await h('fahren'); console.log(await ev('S.track'));
-    await k('.m3s [data-m=zurueck]'); await h('zurück'); await k('.m3s [data-m=hub]'); await p.keyboard.press('Escape'); await W(400); await h('Escape zu');
+    for (let i = 0; i < 4 && await ev("M3.pg !== 'start'"); i++) await k('.m3s [data-m=zurueck]'); await h('zurück'); await k('.m3s [data-m=hub]'); await p.keyboard.press('Escape'); await W(400); await h('Escape zu');
   }
   await b.close();
 })();

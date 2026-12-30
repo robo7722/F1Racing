@@ -777,6 +777,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Höchstens zwei Spielinstanzen gleichzeitig,** eine dritte bricht ab. Im Test eine kleine Strecke (Wackersdorf) nehmen; Silverstone baut zu lange.
 - **Saisonende nachstellen:** `CHP.races` braucht je Rennen `res` als Liste je Fahrer, sonst bricht die Tabelle ab.
 
+### Bedienung mit mehreren Fingern (30.12.)
+- **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
+- **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.

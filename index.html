@@ -20846,7 +20846,9 @@ function toMenu() {
   placeOnGrid(); showScreen('title');
 }
 $('#pauseBtn').addEventListener('click', pause);
-$('#camBtn').addEventListener('click', toggleCam);
+// „click“ gibt es nur für den ersten Finger: Beim Lenken und Gasgeben muss die Berührung selbst zählen, der nachfolgende „click“ desselben Fingers nicht noch einmal
+{ let schon = false; const el = $('#camBtn'); el.addEventListener('pointerdown', e => { schon = e.pointerType === 'touch' && e.isPrimary; if (e.pointerType === 'touch') { e.preventDefault(); toggleCam(); } });
+  el.addEventListener('click', () => { if (schon) schon = false; else toggleCam(); }); }
 $('#musBtn').addEventListener('click', () => { S.music = !S.music; if (S.music && !S.volMusic) S.volMusic = 0.7; save(); initAudio(); initMusic(); $('#musBtn').classList.toggle('off', !S.music); });
 $('#resume').addEventListener('click', resume);
 let settingsFrom = null;
