@@ -1528,7 +1528,14 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 #hub.m3on .xsheet { background: #171a20; border: 0; box-shadow: 0 20px 60px #000; clip-path: none; }
 #hub.m3on :is(.xchip, .xb) { background: #171a20; border: 0; box-shadow: none; clip-path: none; height: 44px; font: 600 14px 'Titillium Web', sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.75); }
 #hub.m3on :is(.xchip.on, .xb.pri) { background: #fff; color: #0d0f13; }
+#menu.m3on.led, #menu.m3on.led #m3 { background: none; }
+.m3s .lg svg { display: block; width: 100%; height: 100%; }
+.m3s .tw { background: #33373f; box-shadow: inset 0 0 0 2px #fff; }
 /* M3-CSS-ENDE */
+/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
+:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
+/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
+:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
 /* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
 :is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
 /* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
@@ -6371,6 +6378,7 @@ function roadMirMat() {
   m.customProgramCacheKey = () => 'roadspiegel'; return m;
 }
 function roadSpiegel() {
+  if (!TH || !N) return;   // im Menü ist noch keine Strecke geladen
   const nt = TH.night ? 1 : ABEND.an ? clamp((ABEND.q - .35) / .55, 0, 1) : 0; ROAD_HIM.value = 1 - .45 * nt;
   const R = ROAD_MIR; if (!R || !N) return; const c = R.x, W = 384, H = 128, hy = 50, F = 190, sh = Math.sin(pl.h), ch = Math.cos(pl.h), n = (WX.on ? .5 : .62) * (1 - .72 * nt);
   const sk = WX.on ? [0x7d858c, 0x8b9298, 0xa9aeb2] : TH.sky || [0x2468c4, 0x86bfee, 0xe6f0f8], f = (h, k = 1) => '#' + _rc.setHex(h).multiplyScalar(k * n).getHexString();
@@ -21284,10 +21292,10 @@ const M3P = {
         + m3go(los, 'los', m3at(16, H - 76, W - 32)) + m3kopf(titel);
     }
     const f = Math.round(W * .612), fy = H - 56;
-    return m3bi(m3st(k), f - 180, 0, W - f + 180 + M3.R, H, '50% 50%') + m3vl(f - 180, 0, W - f + 180 + M3.R, H, 'linear-gradient(0deg,rgba(6,7,9,.92) 14%,rgba(6,7,9,.35) 60%,rgba(6,7,9,.6))')
-      + `<div style="${m3at(-M3.L, 0, f + M3.L, H)}background:${m3lauf(T, 120)};clip-path:polygon(0 0,100% 0,calc(100% - 52px) 100%,0 100%);overflow:hidden"><div class="umr ab" style="${m3at(-14 + M3.L, 74)}font-size:172px">${m3kurz(T)}</div><i class="ab" style="left:0;right:0;top:${H - 170}px;height:170px;background:linear-gradient(transparent,rgba(6,7,9,.85) 70%)"></i></div>`
+    return `<div style="${m3at(f - 52, 0, W - f + 52 + M3.R, H)}clip-path:polygon(52px 0,100% 0,100% 100%,0 100%);overflow:hidden">${m3bi(m3st(k), 0, 0, W - f + 52 + M3.R, H, '50% 50%')}${m3vl(0, 0, W - f + 52 + M3.R, H, 'linear-gradient(0deg,rgba(6,7,9,.92) 14%,rgba(6,7,9,.35) 60%,rgba(6,7,9,.6))')}</div>`
+      + `<div style="${m3at(-M3.L, 0, f + M3.L, H)}background:linear-gradient(rgba(6,7,9,.85),transparent 24%,transparent 58%,rgba(6,7,9,.9) 80%);clip-path:polygon(0 0,100% 0,calc(100% - 52px) 100%,0 100%)"></div>`
       + `<button data-m="zuAuto" aria-label="Auto wechseln" style="${m3at(0, 70, f - 60, fy - 70)}"></button><button data-m="zuStrecke" aria-label="Strecke wechseln" style="${m3at(f, 62, W - f, fy - 62)}"></button>`
-      + m3car(d.team, v, 22, H - 300, 478) + m3K(T.name, 26, H - 112, 30, '', 330) + m3tx(d.name, 27, H - 81, 16, 't sch') + `<button class="li" data-m="zuAuto" style="right:${W - f + 48}px;top:${H - 81}px;font-size:15px">Auto wechseln</button>`
+      + m3K(T.name, 26, H - 112, 30, '', 330) + m3tx(d.name, 27, H - 81, 16, 't sch') + `<button class="li" data-m="zuAuto" style="right:${W - f + 48}px;top:${H - 81}px;font-size:15px">Auto wechseln</button>`
       + m3bd(k, f, 62, W - f - 15, H - 216, { b: 6, hoch: 10 }) + m3K(m3name(k), f + 28, H - 150, 30, '', W - f - 48) + m3tx(m3lk(k), f + 29, H - 118, 15, 't g') + `<button class="li" data-m="zuStrecke" style="right:20px;top:${H - 90}px;font-size:15px">Strecke wechseln</button>`
       + m3vl(-M3.L, fy, W + M3.L + M3.R, 56, 'rgba(6,7,9,.92)') + `<button data-m="zuEin" aria-label="Einstellen" style="${m3at(0, fy, W - 280, 56)}"></button>` + `<div class="t f7" data-fit="${W - 420}" style="${m3at(26, fy + 17)}font-size:16px;pointer-events:none">${zus.map(z => `<span style="margin-right:26px">${z}</span>`).join('')}</div><button class="li" data-m="zuEin" style="right:288px;top:${fy + 17}px;font-size:16px">Einstellen</button>`
       + m3go(los, 'los', `right:${-M3.R}px;top:${fy}px;padding-right:${54 + M3.R}px`) + m3kopf(titel);
@@ -21302,13 +21310,14 @@ const M3P = {
     const ok = auf ? 'Übernehmen' : 'Gesperrt', lock = auf ? '' : (typeof lockMsg === 'function' ? lockMsg(MENU.team) : '');
     const mehr = (T.road ? m3seg('rmode', [['f1', 'Rennversion'], ['street', 'Serie']], S.rmode === 'street' ? 'street' : 'f1', hoch ? 16 : W - 236, hoch ? 566 : 184, hoch ? W - 32 : 216, 40) : '');
     const tk = (k, w, h) => { const t = TEAMS[k], a = k === MENU.team, off = car && !teamOpen(k), hi = HIST_CAR[k];
-      return `<button data-m="team" data-v="${k}" class="${a ? 'wahl' : ''}" data-key="${k}" style="width:${w}px;height:${h}px;${a ? '' : 'background:var(--d);'}${off ? 'opacity:.45' : ''}"><i class="ab" style="left:0;right:0;bottom:0;height:3px;background:${hex(uiCol(t))}"></i><img alt="" loading="lazy" class="ab" src="${m3bild('a_' + m3ser(k) + '_' + k + '_s')}" style="left:6px;top:${hi ? 6 : 8}px;width:${w - 12}px;height:${h - 48}px;object-fit:contain"><span class="t f7 ab" data-fit="${w - 10}" style="left:0;right:0;text-align:center;top:${h - 38}px;font-size:${hi ? 14 : 13}px">${hi ? hi.title : m3kurz(t)}</span><span class="t g ab" style="left:0;right:0;text-align:center;top:${h - 21}px;font-size:12px">${hi ? hi.year : off ? 'gesperrt' : ALL.filter(c => c.team === k).map(c => c.code).join(' ')}</span></button>`; };
-    const v = ds.indexOf(d) > 0 ? 'v2' : 'v', grund = m3vv(m3lauf(T, hoch ? 170 : 115)) + `<div class="umr" style="${m3at(-10, hoch ? 128 : 70)}font-size:${hoch ? 142 : 240}px">${H0 ? H0.year : m3kurz(T)}</div>` + m3vl(-M3.L, hoch ? 330 : H - 170, W + M3.L + M3.R, hoch ? H - 330 : 170, 'linear-gradient(transparent,rgba(6,7,9,.88) 60%)');
+      return `<button data-m="team" data-v="${k}" class="${a ? 'tw' : ''}" data-key="${k}" style="width:${w}px;height:${h}px;${a ? '' : 'background:var(--d);'}${off ? 'opacity:.45' : ''}"><i class="ab" style="left:0;right:0;bottom:0;height:3px;background:${hex(uiCol(t))}"></i><span class="ab lg" style="left:0;right:0;top:${hi ? 5 : 8}px;height:${h - 44}px">${teamBadge(k)}</span><span class="t f7 ab" data-fit="${w - 10}" style="left:0;right:0;text-align:center;top:${h - 38}px;font-size:${hi ? 14 : 13}px">${hi ? hi.title : m3kurz(t)}</span><span class="t g ab" style="left:0;right:0;text-align:center;top:${h - 21}px;font-size:12px">${hi ? hi.year : off ? 'gesperrt' : ALL.filter(c => c.team === k).map(c => c.code).join(' ')}</span></button>`; };
+    const v = ds.indexOf(d) > 0 ? 'v2' : 'v', grund = hoch ? m3vv(m3lauf(T, 170)) + m3vl(-M3.L, 330, W + M3.L + M3.R, H - 330, 'linear-gradient(transparent,rgba(6,7,9,.88) 60%)')
+      : m3vl(-M3.L, 0, W + M3.L + M3.R, 110, 'linear-gradient(rgba(6,7,9,.88),transparent)') + m3vl(-M3.L, H - 150, W + M3.L + M3.R, 150, 'linear-gradient(transparent,rgba(6,7,9,.85) 55%)') + m3vl(W - 230, 0, 230 + M3.R, H, 'linear-gradient(270deg,rgba(6,7,9,.8),transparent)');
     const titel = m3kopf(car ? 'Dein Team' : 'Auto und Fahrer', hoch ? '' : `<span>${H0 ? H0.title : T.name}</span>`);
     if (hoch) return grund + m3car(MENU.team, v, 4, m3ser(MENU.team) === 'kart' ? 114 : 176, W - 8) + titel + (car ? '' : kl) + m3K(H0 ? H0.title : T.name, 18, 366, 26, '', W - 36) + ds.map((c, i) => dk(c, i, 16 + 193 * i, 404, ds.length > 1 ? 187 : 380)).join('')
       + bk('Fahrer', pace, 16, 478, 182) + bk('Auto', team, 214, 478, 182) + mehr + `<button class="li" data-m="helm" style="${m3at(16, 524)}font-size:15px">Helm ansehen</button>` + (lock ? m3tx(lock, 150, 524, 14, 't g', '', 240) : '')
       + `<div class="spa" data-sc="t" style="${m3at(16, T.road ? 616 : 558, W - 32, H - 84 - (T.road ? 616 : 558))}display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start">${keys.map(k => tk(k, 122, 84).replace('style="', 'style="position:relative;')).join('')}</div>` + m3go(ok, 'autoOk', m3at(16, H - 72, W - 32) + (auf ? '' : 'filter:grayscale(1)'));
-    return grund + (m3ser(MENU.team) === 'kart' ? m3car(MENU.team, v, Math.round(W / 2 - 170), 66, 384) : m3car(MENU.team, v, Math.round(W / 2 - 235), H - 334, 496)) + titel + (car ? '' : kl) + ds.map((c, i) => dk(c, i, 20, 92 + 62 * i, 196)).join('')
+    return grund + titel + (car ? '' : kl) + ds.map((c, i) => dk(c, i, 20, 92 + 62 * i, 196)).join('')
       + bk('Fahrer', pace, W - 167, 80, 148) + bk('Auto', team, W - 167, 120, 148) + (mehr || `<button class="li" data-m="helm" style="right:19px;top:172px;font-size:15px">Helm ansehen</button>`) + (lock ? `<div class="t g rr" data-fit="330" style="right:19px;top:210px;font-size:14px">${lock}</div>` : '') + m3go(ok, 'autoOk', `right:16px;top:${H - 172}px;height:50px;line-height:50px;` + (auf ? '' : 'filter:grayscale(1)'), 'go ohne')
       + `<div class="rei" data-sc="t" style="${m3at(-M3.L, H - 98, W + M3.L + M3.R)}padding:0 ${20 + M3.R}px 10px ${20 + M3.L}px;gap:4px">${keys.map(k => tk(k, leg ? 142 : Math.max(76, (W - 40 - 4 * (keys.length - 1)) / keys.length), 88)).join('')}</div>`;
   },
@@ -21349,14 +21358,26 @@ const M3P = {
 };
 // Welche alte Seite führt auf welche neue; fehlt der Eintrag, zeigt das Menü die bisherige Seite
 const M3VON = { title: 'start', series: 'auto', team: 'auto', driver: 'auto', track: 'strecke', race: 'rennen' };
-function m3zeig(pg) { M3.pg = pg; M3.neu = true; M3.on = true; $('#menu').classList.add('m3on'); SHOW.on = false; $('#menu').classList.remove('carbg'); m3render(); try { gpSet(null); } catch (e) {} }
-function m3aus() { M3.on = false; $('#menu').classList.remove('m3on'); }
+function m3zeig(pg) { M3.pg = pg; M3.neu = true; M3.on = true; $('#menu').classList.add('m3on'); $('#menu').classList.remove('carbg'); m3render(); try { gpSet(null); } catch (e) {} }
+// Studio mit LED-Wand hinter den Seiten „Auto und Fahrer“ (schräg von vorn) und „Rennen“ (von der Seite); die Kamera fährt dazwischen
+function m3studio() {
+  const an = { auto: 'team', rennen: 'track' }[M3.pg] || null;
+  try {
+    if (an) {
+      const d = byCode(S.driver) || ALL[0], team = an === 'team' ? MENU.team : d.team;
+      if (!SHOW.on || !SHOW.m3) { SHOW.cp = an === 'team' ? new THREE.Vector3(-34, 1.25, 1.22) : new THREE.Vector3(-14.4, 1.05, 17.2); SHOW.ct = new THREE.Vector3(0, .6, 0); SHOW.ox = SHOW.oy = 0; }
+      SHOW.m3 = an; showroomTeam(team); showroomWall(team, an === 'track' ? m3name(S.track) : null); showroomPick(); SHOW.on = true;
+    } else { SHOW.on = false; SHOW.m3 = null; }
+  } catch (e) { console.warn('Studio', e); SHOW.on = false; SHOW.m3 = null; }
+  $('#menu').classList.toggle('led', SHOW.on);
+}
+function m3aus() { M3.on = false; SHOW.m3 = null; $('#menu').classList.remove('m3on', 'led'); }
 const m3horch = el => el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && M3A[b.dataset.m]) M3A[b.dataset.m](b.dataset.v, b); });
 function m3render() {
   if (!M3.on) return;
   if (!M3.el) { M3.el = document.createElement('div'); M3.el.id = 'm3'; $('#menu').appendChild(M3.el); m3horch(M3.el); }
   const ae = document.activeElement; if (ae && ae.classList.contains('m3in') && M3.pg === 'neu') return;   // Bildschirmtastatur offen: Eingabefeld nicht ersetzen
-  m3buehne(M3.el, M3.pg, M3P[M3.pg]);
+  m3studio(); m3buehne(M3.el, M3.pg, M3P[M3.pg]);
 }
 // Zeichnet eine Seite auf die skalierte Bühne im Träger el (Menü, Einstellungen, Pause, Ergebnis)
 function m3buehne(el, pg, f) {
@@ -22038,7 +22059,7 @@ const WALL_PAT = [[[.36, .56, 0, 1, 0, 1], [.575, .59, 0, 1, 1, .55], [.2, .33, 
 // links das Auto, rechts der Fahrer (unterstrichen), Filmstreifen mit Lochung und flackerndes Filmkorn. Sichtbarer Wandausschnitt in der Teamwahl (Raycast gemessen):
 // Leinwand x ≈ 450…880, y ≈ 225…320 von 1024×320, Bildmitte x ≈ 630 – dort steht alles Lesbare. Fahrerwahl (zweite Wand, frontal): Bildmitte x ≈ 465. Das Jahr blendet beim Wechsel weich ein.
 function wallDrawLegend(now, W, H) { const g = W.cv.getContext('2d'), w = W.cv.width, h = W.cv.height, F = '"Titillium Web",system-ui,sans-serif', T = TEAMS[W.team], d = ALL.find(c => c.team === W.team);
-  const nm = d ? d.name.split(' ') : [], dn = (nm.length > 1 ? nm[0][0] + '. ' + nm.slice(1).join(' ') : (d ? d.name : '')).toUpperCase(), yr = String(H.year), car = H.title.toUpperCase(), c1 = W.c1, c2 = W.c2, cx = MENU.scr === 'driver' ? 465 : 630, fi = clamp((now - (W.t0 || 0)) / 0.7, 0, 1);
+  const nm = d ? d.name.split(' ') : [], dn = (nm.length > 1 ? nm[0][0] + '. ' + nm.slice(1).join(' ') : (d ? d.name : '')).toUpperCase(), yr = String(H.year), car = H.title.toUpperCase(), c1 = W.c1, c2 = W.c2, cx = SHOW.m3 === 'track' ? 560 : MENU.scr === 'driver' && !SHOW.m3 ? 465 : 630, fi = clamp((now - (W.t0 || 0)) / 0.7, 0, 1);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b0805'); gr.addColorStop(.6, '#1d150c'); gr.addColorStop(1, '#2a1e10'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   const sk = h * .42, sh = Math.sin(now * 0.15) * 18; for (const [a, b, al, col] of [[.30, .50, .55, c1], [.515, .53, .7, '#d9b45a'], [.64, .86, .22, c2]]) { g.globalAlpha = al; g.fillStyle = col; g.beginPath(); g.moveTo(a * w + sk + sh, 0); g.lineTo(b * w + sk + sh, 0); g.lineTo(b * w + sh, h); g.lineTo(a * w + sh, h); g.fill(); }
@@ -22076,7 +22097,7 @@ const SHOW_SW = 1.2;   // Teamwechsel: Schwenkwinkel der Kamera (~70°) – das 
 const SHOW_POS = [[0, 0, 0], [0, 0, 2.45]], SHOW_ROT = -Math.PI / 2;   /* Fahrerwahl: Autos dicht nebeneinander – passen zwischen die Fahrertafeln */
 function showroomTeam(team) {
   if (HIST_CAR[team] && !HIST.tpl[team]) histLoad(team).then(T => { if (!T) toast('Klassiker konnte nicht geladen werden – Internetverbindung prüfen'); });   // Klassiker: Modell erst jetzt laden; fertig -> histDone baut den Showroom neu
-  initShowroom(); if (SHOW.team === team && SHOW.ser === SER) return; const swing = MENU.scr === 'team' && !!SHOW.cp && SHOW.cars.length > 0 && SHOW.ser === SER && TEAMS[SHOW.team]; SHOW.team = team; SHOW.ser = SER;
+  initShowroom(); if (SHOW.team === team && SHOW.ser === SER) return; const swing = (SHOW.m3 || MENU.scr) === 'team' && !!SHOW.cp && SHOW.cars.length > 0 && SHOW.ser === SER && TEAMS[SHOW.team]; SHOW.team = team; SHOW.ser = SER;
   const drop = L => { for (const m of L) { SHOW.stage.remove(m.g); m.g.traverse(o => { if (o.isSprite) o.material.map.dispose(); }); } };
   if (swing && !SHOW.old) { SHOW.old = SHOW.cars; SHOW.orbT = 0; } else drop(SHOW.cars);   // Teamwechsel: das bisherige Auto bleibt stehen, bis die Kamera weggeschwenkt ist
   const tl = ALL.filter(c => c.team === team);
@@ -22101,24 +22122,24 @@ function showroomCareer(c) { initShowroom(); const key = 'career|' + c.ser + '|'
   for (const o of [...SHOW.tts, ...SHOW.rings]) o.visible = false; if (SHOW.gridRing) SHOW.gridRing.visible = false;
   scene.remove(m.g); m.label.visible = false; m.code = c.driver; m.slot = 0; m.g.rotation.set(0, SHOW_ROT, 0); m.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); showroomMirror(m); SHOW.stage.add(m.g);
   SHOW.cars = [m]; SHOW.team = key; SHOW.ser = SER; showroomPick(); return true; }
-function showroomPick() { const scr = MENU.scr, has = SHOW.cars.some(x => x.code === S.driver);
-  SHOW.cars.forEach((m, n0) => { const n = m.slot ?? n0, sel = m.code === S.driver, solo = scr === 'team' ? n === 0 : has ? sel : n === 0;
+function showroomPick() { const scr = SHOW.m3 || MENU.scr, has = SHOW.cars.some(x => x.code === S.driver);
+  SHOW.cars.forEach((m, n0) => { const n = m.slot ?? n0, sel = m.code === S.driver, solo = scr === 'team' && !SHOW.m3 ? n === 0 : has ? sel : n === 0;
     m.g.visible = scr === 'driver' ? true : solo; const P = scr === 'driver' ? (SHOW.cars.length === 1 ? [0, 0, (SHOW_POS[0][2] + SHOW_POS[1][2]) / 2] : SHOW_POS[n % 2]) : SHOW_POS[0];   /* Klassiker (ein Fahrer): Auto mittig zwischen den Plätzen, dorthin schaut die Kamera */ m.g.position.set(P[0], 0, P[2]);
     const sp = SHOW.spots[n % 2]; sp.visible = m.g.visible; sp.position.set(P[0] - 2.5, 8, P[2] + 1); sp.target.position.set(P[0], 0, P[2]); sp.intensity = scr === 'driver' ? (sel ? 60 : 10) : 30; }); if (SHOW.old) for (const m of SHOW.cars) m.g.visible = false; }
 const _sp = new THREE.Vector3(), _st = new THREE.Vector3();
 function showroomFrame(dt) {
-  const cam = SHOW.cam, scr = MENU.scr, W2 = innerWidth, H2 = innerHeight; SHOW.t += dt; const t = SHOW.t;
+  const cam = SHOW.cam, scr = SHOW.m3 || MENU.scr, W2 = innerWidth, H2 = innerHeight; SHOW.t += dt; const t = SHOW.t;
   if (SHOW.scr !== scr) { SHOW.scr = scr; showroomPick(); }
   SHOW.wT = (SHOW.wT || 0) - dt; if (SHOW.wT <= 0) { SHOW.wT = 1 / 15; wallDraw(SHOW.t); }
   if (SHOW.sweep) SHOW.sweep.offset.x = (SHOW.sweep.offset.x - dt * 0.035) % 1;
   let ox = 0, oy = 0;
   if (scr === 'driver') { _sp.set(-34, 1.25, 1.22); _st.set(0, 0.6, 1.22); }                       // frontal auf beide Autos
-  else if (scr === 'track') { _sp.set(-0.4, 1.46, 21.4); _st.set(-0.4, 0.6, 0); ox = -0.175; oy = 0.06; }   // genau von der Seite, Auto rechts neben der Infotafel
+  else if (scr === 'track') { _sp.set(-0.4, 1.46, 21.4); _st.set(-0.4, 0.6, 0); ox = SHOW.m3 ? .215 : -0.175; oy = SHOW.m3 ? -.02 : 0.06; if (SHOW.m3) _sp.z = 27; }   // genau von der Seite, Auto rechts neben der Infotafel
   else if (scr === 'title') { _st.set(-0.2, 0.55, 0); _sp.set(-5.4, 1.15, 7.0);
     const hb = (SHOW.hb ||= document.querySelector('#cPlay .hbody')), r = hb.getBoundingClientRect();
     if (r.width > 10) { const d = 5.4 / (0.5 * r.width / W2) / (2 * Math.tan(SHOW_FOV / 2 * Math.PI / 180) * (W2 / H2)); _sp.sub(_st).setLength(d).add(_st); ox = -((r.left + r.width * 0.71) / W2 - 0.5); oy = -((r.top + r.height * 0.46) / H2 - 0.5);   /* Auto rechts in der Kachel: links unten bleibt die Taste frei */
       const key = [r.left, r.top, r.width, r.height].map(Math.round).join(','); if (SHOW.hole !== key) { SHOW.hole = key; const st = $('#menu').style; st.setProperty('--hx', r.left + 'px'); st.setProperty('--hy', r.top + 'px'); st.setProperty('--hw', r.width + 'px'); st.setProperty('--hh', r.height + 'px'); } } }
-  else { _sp.set(-14.4, 1.05, 17.2); _st.set(-0.35, 0.55, 0); oy = 0.03; }   /* flacher Blickwinkel: Kamera knapp über Radhöhe */                              // Teamwahl: nah, schräg von vorn
+  else { _sp.set(-14.4, 1.05, 17.2); _st.set(-0.35, 0.55, 0); oy = SHOW.m3 ? -.05 : 0.03; }   /* flacher Blickwinkel: Kamera knapp über Radhöhe */                              // Teamwahl: nah, schräg von vorn
   _sp.x += Math.sin(t * 0.27) * 0.5; _sp.y += Math.sin(t * 0.19) * 0.1; _sp.z += Math.cos(t * 0.23) * 0.4;   // leichtes Schweben – nie ganz statisch
   if (!SHOW.cp) { SHOW.cp = _sp.clone(); SHOW.ct = _st.clone(); SHOW.ox = ox; SHOW.oy = oy; }
   const k = 1 - Math.exp(-dt * (scr === 'title' ? 6 : 2.1)); SHOW.cp.lerp(_sp, k); SHOW.ct.lerp(_st, k); cam.position.copy(SHOW.cp);
