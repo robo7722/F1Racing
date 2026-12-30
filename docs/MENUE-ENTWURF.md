@@ -99,5 +99,5 @@ Entwurf, nicht im Spiel eingebaut. Bild `bilder/menue/led_spiegelung_alt_neu.jpg
 - **Boden:** Bühne wird mit am Boden gespiegelter Kamera in halber Auflösung gezeichnet und im Bodenshader gelesen; Unschärfe wächst mit dem Abstand zum Boden, dazu wechselnder Glanz, Fugen, Wandlicht und Kontaktschatten. Kein SSR: Das kennt nur, was schon im Bild ist; Unterseiten der Autos und die obere Wand würden fehlen oder flimmern.
 - **Wand:** einzelne Leuchtpunkte, Lichtschein, Dunst am Wandfuß, treibende Staubteilchen. Ablauf, Kamerafahrten und Fahrerwechsel wie 3.30.
 - **Last je Bild:** Teamwahl 47 auf 44 Aufrufe, Fahrerwahl 81 auf 78, Dreiecke gleich (418.000 und 836.000), weil die doppelte Autokopie entfällt. Dazu kommen das halb aufgelöste Spiegelbild und ein aufwendigerer Bodenshader; Zeit und Wärme sind nur am Handy messbar.
-- **Geprüft:** Ferrari, McLaren, F2, Kart, Legenden, Teamwechsel, Fahrerwechsel. **Offen:** Titelbild und Streckenseite, Handy.
+- **Geprüft:** Ferrari, McLaren, F2, Kart, Legenden, Teamwechsel, Fahrerwechsel, Strecken- und Rennseite. **Offen:** Titelbild, Handy.
 - **Reihenfolge:** Kopie von 3.30, dann `wand.py`, dann `ssr.py`; Vergleich und Last mit `drei.js`, Video mit `vid.js`.
