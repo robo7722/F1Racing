@@ -13,7 +13,8 @@ def arc(r, ph, y): return np.array([r * np.cos(R(ph)), y, r * np.sin(R(ph))])
 def weiter(r0, ph, r1, l):   # Winkel nach einer Sehne der Länge l von Radius r0 zu r1 (von der Fahrerseite weg)
     return ph - np.degrees(np.arccos(np.clip((r0 * r0 + r1 * r1 - l * l) / (2 * r0 * r1), -1, 1)))
 class Hand:
-    def __init__(s, rg, W, ax, daumen='hoch'):
+    def __init__(s, rg, W, ax, daumen='hoch', bogen=0):   # bogen: Radius des runden Kranzes, 0 = gerader Griff
+        s.bogen = bogen
         s.rg, s.W, s.ax = rg, np.array(W), np.array(ax) / np.linalg.norm(ax); G = s.G = []   # Glieder: Punkte, Radien, Finger, Länge
         fy = [.0350, .0122, -.0105, -.0312]; fr = [.0106, .0110, .0104, .0092]; L = [(.041, .025, .021), (.045, .029, .022), (.041, .027, .022), (.033, .021, .020)]
         ph0 = [16, 12, 6, -2]; s.MCP = []
@@ -21,6 +22,9 @@ class Hand:
             r = fr[i]; R0 = rg + r + .0095 - (.002 if i == 3 else 0); y = fy[i]; P = [arc(R0, ph0[i], y)]; ph = ph0[i]; ro = R0
             for j, l in enumerate(L[i]):
                 rn = rg + r * (1.0, .96, .90)[j] + .0005; ph = weiter(ro, ph, rn, l); y -= .0012 * (i - 1) * .3 - (.0008 if i == 3 else 0); P.append(arc(rn, ph, y)); ro = rn
+            if bogen:   # runder Kranz: Finger gehen vorn um den Kranz und liegen dann flach HINTER Speichen und Stegen, sie greifen nicht durch sie hindurch
+                a = rg + r + .0008; z2, z3 = -max(a * .86, .0060 + r), -(.0060 + r * .90); P[1] = np.array([.0015, P[1][1], -a - .0003]); l1, l2 = L[i][1], L[i][2] * .92
+                P[2] = np.array([P[1][0] - np.sqrt(l1 * l1 - (P[1][2] - z2) ** 2), P[2][1], z2]); P[3] = np.array([P[2][0] - np.sqrt(l2 * l2 - (z3 - z2) ** 2), P[3][1], z3])
             s.MCP.append(P[0]); G.append(dict(P=P, r=[r * 1.10, r * 1.04, r * .97, r * .86], art='f', i=i))
         side = np.cross(s.ax, [1, 0, 0]); side /= np.linalg.norm(side); up = side if side[1] > 0 else -side
         s.M = [(s.W - s.ax * .004 + up * (.013 - .0088 * i), s.MCP[i], .0145, fr[i] * 1.22) for i in range(4)]
@@ -31,6 +35,8 @@ class Hand:
         s.gerade = daumen == 'hoch'; s.T = T; s.Tr = [.0165, .0140, .0118, .0098]
     def feld(s, p, fein=True):
         """Abstand, dazu Längs-/Querlage und Lage der Nähte"""
+        if s.bogen:   # Kranzbogen: Griffbereich der Hand mitbiegen, Handgelenk bleibt
+            k = np.clip((np.hypot(p[:, 0], p[:, 2]) - .032) / .026, 0, 1); k = 1 - k * k * (3 - 2 * k); p = p.copy(); p[:, 0] += k * np.clip(np.abs(p[:, 1]), 0, .05) ** 2 / (2 * s.bogen)
         n = len(p); ws = np.zeros(n); sl = np.zeros(n); sq = np.zeros(n)
         def kap(a, b, ra, rb, wulst=0):
             ba = b - a; h = np.clip(((p - a) @ ba) / (ba @ ba), 0, 1); d = np.linalg.norm(p - a - h[:, None] * ba, axis=1)
@@ -57,7 +63,7 @@ class Hand:
         q = p - s.W; t = q @ s.ax; rr = np.linalg.norm(q - np.outer(t, s.ax), axis=1); k = np.clip(t / .046, 0, 1); rs = .0272 + .0058 * k ** .8 + .0045 * k ** 4 - .55 * np.maximum(-t, 0)
         d = np.maximum(np.maximum(rr - rs, t - .046), -t - .018); f = smin(f, d, .009 * np.clip(1 - (t - .004) / .012, .06, 1))
         f = np.maximum(f, t - .046); sl = sl / np.maximum(ws, 1e-30); sq = sq / np.maximum(ws, 1e-30)
-        if s.gerade:   # gerader Griff (F1, F2): der Handschuh legt sich an, Ballen und Stulpe dringen nicht ein (geprüft mit check_lenkrad.py)
+        if True:   # Griff oder Kranz ausgespart: der Handschuh legt sich an, Ballen und Stulpe dringen nicht ein (geprüft mit check_lenkrad.py)
             f = -smin(-f, np.hypot(p[:, 0], p[:, 2]) - s.rg - .0010, .0020)
         if fein:   # Knöchelschutz: glatt aufgesetztes Feld über den Knöcheln, nur außen
             rad = p * [1, 0, 1]; rad /= np.maximum(np.linalg.norm(rad, axis=1), 1e-9)[:, None]; st = lambda a, b, x: (lambda h: h * h * (3 - 2 * h))(np.clip((x - a) / (b - a), 0, 1))
@@ -117,7 +123,7 @@ def schreiben(datei, h, o):
     else: h.pop('i32', None)
     j = json.dumps(h, separators=(',', ':')).encode(); j += b' ' * (-(len(j) + 4) % 4); j += b' ' * 0
     open(datei, 'wb').write(struct.pack('<I', len(j)) + j + B)
-def einsetzen(datei, rg, c, d, ziel=9000, daumen='hoch', reg=3):   # reg 3: Hand für F1- und F2-Griffe, 4: enge Hand für runde Kränze (Klassiker)
+def einsetzen(datei, rg, c, d, ziel=9000, daumen='hoch', reg=3, bogen=0):   # reg 3: Hand für F1- und F2-Griffe, 4: enge Hand für runde Kränze (Klassiker)
     h, o = lesen(datei); weg = o['reg'][:, 0] == reg; neu = np.cumsum(~weg) - 1; ix = o['idx']; ix = ix[~weg[ix].any(1)]
     for k in o:
         if k != 'idx': o[k] = o[k][~weg]
@@ -125,7 +131,7 @@ def einsetzen(datei, rg, c, d, ziel=9000, daumen='hoch', reg=3):   # reg 3: Hand
     for side in (0, 1):
         sp = np.array([-1 if side else 1, 1, 1.]); M = rahmen(c * sp, d * sp, h['swAx'], side)
         if m is None:
-            S, E, W = [np.array(v) for v in h['arm']]; H = Hand(rg, M @ (W - c), M @ (E - W), daumen); m = H.netz(h=.0013 if ziel > 3000 else .0038, ziel=ziel)
+            S, E, W = [np.array(v) for v in h['arm']]; H = Hand(rg, M @ (W - c), M @ (E - W), daumen, bogen); m = H.netz(h=.0013 if ziel > 3000 else .0038, ziel=ziel)
         v = m['v'] @ M + c * sp; n = m['n'] @ M; f = m['f'] if np.linalg.det(M) > 0 else m['f'][:, ::-1]; N = len(v); b = len(o['pos'])
         x = np.clip((m['t'] + .01) / .09, 0, 1); x = x * x * (3 - 2 * x); u = np.round(255 * x); bw = np.stack([255 - u, u, 0 * u, 0 * u], 1); bi = np.tile([[3, 2, 0, 0], [6, 5, 0, 0]][side], (N, 1))
         a = dict(pos=v, nrm=n, uv=np.stack([m['sl'], m['sq']], 1), reg=np.full((N, 1), reg), ry=m['t'][:, None], rest=np.stack([m['gx'], m['t'], 1 + .9 * (1 - m['ao'])], 1), rn=np.round(m['n'] * 127), bi=bi, bw=bw)
@@ -135,12 +141,12 @@ def einsetzen(datei, rg, c, d, ziel=9000, daumen='hoch', reg=3):   # reg 3: Hand
 if __name__ == '__main__':
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
     C, D = np.array([-.1512, .6016, .6328]), np.array([-.1375, .9848, .1066])
-    einsetzen('f1fahrer.bin', .0215, C, D); einsetzen('f1fahrer.bin', .0140, C, D, daumen='um', reg=4)
+    einsetzen('f1fahrer.bin', .0215, C, D); einsetzen('f1fahrer.bin', .0148, C, D, daumen='um', reg=4, bogen=.15)
     # Kart: Kranz 19 cm, Rohr 1,92 cm; Griff 15 Grad über der Mitte. Region 3 grob (alle 22 Karts teilen das Netz), Region 4 fein nur für den eigenen Kart (geoNah)
     w = np.radians(15); U = np.array([0, .77875, .62733]); SW = np.array([0, .6228, -.0284])
     C, D = SW + np.array([-.19 * np.cos(w), 0, 0]) + .19 * np.sin(w) * U, np.array([np.sin(w), 0, 0]) + np.cos(w) * U
-    einsetzen('kartfahrer.bin', .0192, C, D, ziel=1700, daumen='um'); einsetzen('kartfahrer.bin', .0192, C, D, daumen='um', reg=4)
+    einsetzen('kartfahrer.bin', .0192, C, D, ziel=1700, daumen='um', bogen=.19); einsetzen('kartfahrer.bin', .0192, C, D, daumen='um', reg=4, bogen=.19)
     # Roadster (MX-5): eine rechte Hand im eigenen Rahmen, im Spiel für links gespiegelt (makeArms)
-    m = Hand(.023, [.034, -.068, .058], [.048, -.19, .324], 'um').netz(); g16 = lambda a, k: np.round(np.clip(a / k, -1, 1) * 32767).astype('<i2')
+    m = Hand(.023, [.034, -.068, .058], [.048, -.19, .324], 'um', .185).netz(); g16 = lambda a, k: np.round(np.clip(a / k, -1, 1) * 32767).astype('<i2')
     P = np.column_stack([g16(m['v'], .16), g16(m['ao'], 1)]); L = np.column_stack([g16(m['sl'], 8), g16(m['sq'], 8), g16(m['t'], .1), g16(m['gx'], 4)]); N = np.zeros((len(P), 4), 'i1'); N[:, :3] = np.round(m['n'] * 127)
     open('hand_rund.bin', 'wb').write(struct.pack('<II', len(P), m['f'].size) + P.tobytes() + L.tobytes() + N.tobytes() + m['f'].astype('<u2').tobytes()); print('hand_rund.bin', len(P), len(m['f']), np.abs(m['v']).max())
