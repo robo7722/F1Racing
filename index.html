@@ -6708,9 +6708,10 @@ function kartFahrerMat(tk, suit, acc, des = null) {   // des (F1/F2-Anzüge): { 
   // Kniekehle und Achsel, Strickbündchen an den Ärmeln, Brust-/Gürtel-Aufnäher. Handschuhe: Wildleder, Schuhe: Glattleder.
   // Bereiche (aReg): 0 Rumpf, 1 Arm, 2 Bein, 3 Handschuh. Ruhe-Koordinaten: y 0 (Sohle) … 0,86 (Hals), z vorn.
   if (KFMAT[tk]) return KFMAT[tk];
-  if (!KFMAT.tex) { const ld = (u, srgb, rep) => { const t = new THREE.TextureLoader().load(u); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const gleich = t => { try { renderer.initTexture(t); } catch (e) {} };   /* sofort nach dem Laden auf die Grafikkarte, nicht erst beim ersten Bild im Cockpit (Ruckler) */
+  if (!KFMAT.tex) { const ld = (u, srgb, rep) => { const t = new THREE.TextureLoader().load(u, gleich); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
     KFMAT.tex = ld('textures/kart_fahrer.jpg', true); KFMAT.weave = ld('textures/kart_stoff.jpg', false, true); }
-  if (des && !KFMAT.arm) { KFMAT.arm = new THREE.TextureLoader().load('textures/f1_arm_stoff.jpg'); KFMAT.arm.anisotropy = 8; KFMAT.arm.wrapS = KFMAT.arm.wrapT = THREE.RepeatWrapping; KFMAT.gl = new THREE.TextureLoader().load('textures/handschuh.jpg'); KFMAT.gl.anisotropy = 8; }   // F1/F2: eigene hochauflösende Stofftextur nur für die Ärmel (tools/fahrer/arm_stoff.py)
+  if (des && !KFMAT.arm) { KFMAT.arm = new THREE.TextureLoader().load('textures/f1_arm_stoff.jpg', gleich); KFMAT.arm.anisotropy = 8; KFMAT.arm.wrapS = KFMAT.arm.wrapT = THREE.RepeatWrapping; KFMAT.gl = new THREE.TextureLoader().load('textures/handschuh.jpg', gleich); KFMAT.gl.anisotropy = 8; }   // F1/F2: eigene hochauflösende Stofftextur nur für die Ärmel (tools/fahrer/arm_stoff.py)
   const dark = suit.clone().multiplyScalar(0.28).lerp(col(0x101114), 0.5);
   const U = { uSuit: { value: suit }, uAcc: { value: acc }, uDark: { value: dark }, uSec: { value: des ? des.sec : suit.clone() }, uGlove: { value: des && des.glove ? des.glove : acc }, uStyle: { value: des ? des.style : 0 }, uStyleV: { value: des ? des.style : 0 }, uCut: { value: 0 }, uShoe: { value: col(0x141518) }, uPatch: { value: col(0xf2f2ee) }, uWeave: { value: KFMAT.weave }, uArmT: { value: des ? KFMAT.arm : KFMAT.weave }, uGlT: { value: KFMAT.gl || KFMAT.weave },
     uBone: { value: Array.from({ length: 7 }, () => new THREE.Matrix4()) } };   // Arm-Knochen: je Kart vor dem Zeichnen gesetzt (kartArmsIK in onBeforeRender)
@@ -21084,7 +21085,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.26'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.27'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;

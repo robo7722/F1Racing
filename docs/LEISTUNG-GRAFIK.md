@@ -76,6 +76,14 @@ Aufrufe und Dreiecke zeigen nur einen Teil: Aufwendigere Shader und mehr Texture
 - **Grafikspeicher der Texturen (26.12.2026, gerechnet aus Breite × Höhe × 5,33):** Madrid 520 auf 461 MB, weil eine einzige Lackzeichnung (Schrift LUMEA, m 2104) mit 2048 × 7281 Bildpunkten 79 MB belegte; jetzt 1024 × 3640, am Bild gleich. Montréal 343, Mexiko 464, Monaco 291 MB, dort keine einzelne Zeichnung über 27 MB. Richtwert für Bodenschriften: 20 bis 40 Bildpunkte je Meter.
 - Ebenso gemessen: Las Vegas 273, Bahrain 287, Jeddah 344, Katar 378 MB (größte Einzeldatei `wz_qat_teppich.jpg`, 45 MB, nicht geändert).
 
+## 60-Bilder-Modus, Cockpit und TV-Kamera (3.27, 30.12.2026)
+Anlass: Nutzer 29.12.2026 „60FPS Modus erzeugt noch Rückler, ohne Cap läuft es flüssig aber Handy wird heiß.“ Am Handy noch nicht bestätigt.
+- **Fester Zeigetakt:** Bei 120-Hz-Anzeige wird ein Bild berechnet und erst beim nächsten Anzeigetakt gezeigt, dazu läuft die Spielzeit geglättet. Nachgestellt (`zeigetakt.js`): 16,67 ms je Bild, mit Zittern 16,26 bis 16,94. Preis: rund 8 ms mehr Verzögerung. Bei 60 Hz unverändert.
+- **Durchsichtige beidseitige Flächen in einem Durchgang** (`einPass`): Neuaufbereitung von Werkstoffen je Bild 10 bis 16 auf 0. Bildvergleich (`doppelpass.js`): Monaco und Spielberg 0 Bildpunkte, Singapur höchstens 141 mit kleiner Abweichung.
+- **Zeichenaufrufe vorher/nachher je Kamera (0/1/2 Cockpit/3 TV):** Barcelona 239/406/200/155 auf 224/386/187/143, Spielberg 230/355/189/187 auf 207/325/167/173.
+- **Vier Texturen (Ärmel, Handschuh, Fahrer, Stoff)** wurden erst beim ersten Bild im Cockpit hochgeladen, jetzt beim Laden (`spaetshader.js`: 4 auf 0). Neue Shader im Rennen: keine.
+- **Cockpitteile:** Alle Netze über 1.500 Dreiecke sind im Bild zu sehen (`unsichtbar.js`, geradeaus und zu beiden Seiten), dort ist nichts zu sparen.
+
 ## Ladezeit (26.12.2026)
 - **Bauzeit der Strecke, alt auf neu** (Millisekunden in der Cloud, nur als Verhältnis brauchbar): Spielberg 12.740 auf 8.924, Monaco 14.499 auf 6.148, Abu Dhabi 21.611 auf 8.645, Suzuka 31.627 auf 17.023, Shanghai 13.276 auf 8.746, Bahrain 17.912 auf 14.072, Barcelona 12.139 auf 7.610, Ungarn 10.643 auf 7.397, Zandvoort 15.875 auf 9.986, Baku 14.980 auf 10.799, Interlagos 29.961 auf 18.076, Katar 11.186 auf 6.811, Silverstone 27.483 auf 12.543, Spa 18.195 auf 10.247, Nordschleife 24.841 auf 18.452. Kein klarer Gewinn: Singapur, Melbourne, Monza, Las Vegas (3.880 auf 5.458), Montréal, Madrid, Austin, Mexiko. Jeddah und Miami: Zeit wegen Überlast des Rechners nicht verwertbar. Je ein Lauf, Rechner nebenher belegt. Eckpunktsummen auf allen 25 Strecken alt und neu genau gleich.
 - **Wodurch:** Zwischenspeicher für die Bodenhöhe (`TERRZ`), Vorprüfung bei Vielecken (`VIELECK`), Zellenlisten bei Suzuka, schnellere Lochsuche.

@@ -726,6 +726,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Leuchtendes Rücklicht nie als massive Platte:** `rlLeds` zeichnet einzelne LEDs, dadurch wird auch der rote Schein auf der Straße klein.
 - **Nach einem Skript, das Notizen ergänzt, `git diff` lesen:** Einmal hatte es nur alte Zeilen verdoppelt.
 
+### Bildtakt und späte Uploads (3.27, 30.12.)
+- **Begrenzung auf 60 Bilder ruckelt trotz genug Bildern:** Berechnen und Zeigen trennen (`FPACE`, `fpRechne`, `fpZeig`), Spielzeit glätten. Nach Größenwechsel oder ohne `composer` direkt zeichnen, sonst blitzt es schwarz (`bildNeu`).
+- **Texturen, die `TextureLoader` nach dem Vorwärmen liefert,** landen erst beim ersten Zeichnen auf der Grafikkarte: im Ladeaufruf `renderer.initTexture` mitgeben. Messen mit `tools/pruefen/spaetshader.js`.
+- **Bildvergleich „0 Unterschied“ immer mit Helligkeit ausgeben:** Ein leeres Bild ergibt ebenfalls 0. Nur mit `--race` messen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
