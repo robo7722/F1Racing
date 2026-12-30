@@ -72,3 +72,22 @@ Bilder: `bilder/menue/vorschlag2_a.jpg` (Start, Laden, Auto, Legenden), `vorschl
 Eingebaut nach dem zweiten Vorschlag. Die Menülogik steht in `index.html` (Funktionen und Zustände mit `m3`, `M3`), das Aussehen in den Klassen unter `.m3s`. Seiten: Start, Rennen, Zeitfahren, Auto und Fahrer, Strecke, Einstellen, Karriere, Neue Karriere, Saison, F1 Hub, Einstellungen, Pause, Ergebnis.
 Geprüft: `pruefen.js` in 740x360, 915x412, 1280x720, 412x915 und 360x740 (30 Bildschirme je Größe, 0 Befunde), Klickwege, Controller, Sprachwechsel, Export und Import, Saisonende.
 Unverändert geblieben: die Glückwunschseite am Saisonende und die alte Fahrerseite hinter „Helm ansehen“.
+
+## Dritte Fassung (P47, 30.12.2026): andere Führung, LED-Wand wie in 3.30
+Anlass (Nutzer): „Ich mag die neue hybrite Führung nicht, mache es anders. Schaue die wie es andere machen. Die LED Wand fand ich gut mit den Animationen auch beim Fahrerwechsel. Werte diese grafisch weiter auf aber lasse die so wie die war“. Nur Entwurf, nichts eingebaut, 3.31 bleibt unveröffentlicht.
+
+**Was andere machen:** Asphalt 8 hat sein Hauptmenü entrümpelt, dem Auto mehr Platz gegeben und alle Rennen an einer Stelle gesammelt (Gameloft-Blog, gelesen). An F1 25 werden verschachtelte Menüs kritisiert, an Forza Motorsport 7 Kacheln und Umwege zur Garage (nur Suchergebnisse, Seiten nicht selbst gelesen).
+
+**Führung:** eine Entscheidung je Seite, immer derselbe Weg.
+1. Start: eine Liste (Schnelles Rennen, Karriere, Zeitfahren, F1 Hub, Einstellungen) und „Sofort starten“ mit den letzten Einstellungen.
+2. Auto: Teamlogos unten; die Klasse (Formel 1, Formel 2, Kart, Legenden) oben rechts statt auf einer eigenen Seite.
+3. Fahrer: Kamerafahrt und Fahrerwechsel wie in 3.30, je Fahrer eine Tafel am Rand, die Autos bleiben frei.
+4. Strecke: Band zum Wischen, Umriss und Eckdaten.
+5. Rennen: alle Einstellungen auf einer Seite statt in vier Reitern.
+Die Schritte oben (Auto, Fahrer, Strecke, Rennen) sind antippbar.
+
+**Fällt gegenüber 3.30 weg:** die eigene Seite für die Klasse, die vier Reiter auf der Rennseite, die Brotkrumen unten.
+
+**LED-Wand (`tools/menue/entwurf3/wand.py`, wendet sich auf die `index.html` von 3.30 an):** doppelte Auflösung, sichtbare Module, Struktur in den Farbflächen, gefüllter Name mit dunklem Saum, Lichtleiste am Fuß, Licht hinter dem gewählten Auto, Randlicht in Teamfarbe. Ablauf, Kamerafahrten und Fahrerwechsel unverändert. Neu sind nur die Kamerablicke für Start und Rennen, im Entwurf auf beiden Seiten mit Auto.
+
+**Offen:** Last der größeren Leinwand am Handy, Anordnung mit Kart und Legenden, Karriere und Zeitfahren im neuen Ablauf, Überlaufprüfung. Werkzeuge im selben Ordner erwarten die Arbeitskopie im Scratchpad.

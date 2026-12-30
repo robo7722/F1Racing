@@ -1,0 +1,49 @@
+(()=>{ window.__p47=1; if(!SCR.includes('race'))SCR=['title','series','team','driver','track','race'];
+const st=document.createElement('style');st.textContent=`
+body div[style*="99999"]{display:none!important}
+#menu{background:none!important} #menu:before,#menu:after{display:none!important}
+#p47 h1,#p47 .li span,#p47 .go span,#p47 .fa .nr,#p47 .fa .nn{font-style:italic!important}
+#menu>*:not(#p47):not(canvas){visibility:hidden!important} #menu .scr *,#menu .top *{visibility:hidden!important}
+#p47,#p47 *{visibility:visible!important;box-sizing:border-box} #p47{position:absolute;inset:0;z-index:99;pointer-events:none;color:#fff;font-family:"Titillium Web",sans-serif}
+#p47 *{font-style:normal} #p47 button,#p47 .tap{pointer-events:auto;cursor:pointer;background:none;border:0;color:inherit;font-family:inherit;padding:0;margin:0}
+#p47 .g{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,10,.86) 0,rgba(5,7,10,.62) 27%,rgba(5,7,10,0) 48%),linear-gradient(0deg,rgba(5,7,10,.8) 0,rgba(5,7,10,0) 34%),linear-gradient(180deg,rgba(5,7,10,.72) 0,rgba(5,7,10,0) 20%)}
+#p47 .g.m{background:linear-gradient(0deg,rgba(5,7,10,.78) 0,rgba(5,7,10,0) 36%),linear-gradient(180deg,rgba(5,7,10,.75) 0,rgba(5,7,10,0) 22%)}
+#p47 .bk{position:absolute;left:24px;top:14px;height:40px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#c9ced6} #p47 .bk b{font-size:26px;line-height:1;color:#fff;font-weight:600;margin-top:-4px}
+#p47 .st{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;gap:34px;height:40px;align-items:center}
+#p47 .st button{height:40px;font-weight:700;font-size:15px;color:#8b929d;position:relative} #p47 .st .ok{color:#dfe3e8} #p47 .st .on{color:#fff;font-weight:900}
+#p47 .st .on:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;background:#fff}
+#p47 .ge{position:absolute;right:24px;top:14px;height:40px;font-weight:700;font-size:14px;color:#c9ced6}
+#p47 .go{position:absolute;right:24px;bottom:20px;height:54px;min-width:196px;padding:0 26px!important;background:#e10600!important;font-weight:900;font-size:20px;font-style:italic;transform:skewX(-9deg)} #p47 .go span{display:block;transform:skewX(9deg);font-style:italic}
+#p47 h1{position:absolute;margin:0;font-weight:900;font-style:italic;line-height:.92;letter-spacing:-.01em;text-transform:none}
+#p47 .li{position:absolute;left:24px;top:84px;width:290px} #p47 .li button{display:flex;align-items:center;width:100%;height:50px;font-weight:900;font-style:italic;font-size:25px;padding:0 18px;text-align:left;color:#e6e9ee}
+#p47 .li button.on{background:#fff;color:#0b0d11;transform:skewX(-9deg);height:58px;font-size:29px} #p47 .li button.on span{transform:skewX(9deg);font-style:italic} #p47 .li span{font-style:italic}
+#p47 .sub{position:absolute;font-weight:600;font-size:14px;color:#c9ced6}
+#p47 .lg{position:absolute;left:24px;right:246px;bottom:20px;height:54px;display:flex;gap:4px} #p47 .lg button{flex:1;height:54px;background:rgba(18,22,28,.72);display:flex;align-items:center;justify-content:center;border-bottom:3px solid transparent}
+#p47 .lg button.on{background:rgba(60,68,80,.9);border-bottom-color:#fff} #p47 .lg svg,#p47 .lg img,#p47 .lg canvas{max-width:38px;max-height:34px} #p47 .lg b,#p47 .lg small,#p47 .lg span{display:none}
+#p47 .kl{position:absolute;right:24px;top:66px;display:flex;gap:20px} #p47 .kl button{height:40px;font-weight:700;font-size:14px;color:#98a0ab} #p47 .kl .on{color:#fff;font-weight:900;border-bottom:3px solid #fff}
+#p47 .fa{position:absolute;top:92px;width:232px;height:206px;padding:14px 18px!important;text-align:left;border-top:4px solid rgba(255,255,255,.22)!important;background:linear-gradient(180deg,rgba(10,13,17,.8),rgba(10,13,17,.45))!important;transition:none}
+#p47 .fa.on{border-top-color:#fff!important;background:linear-gradient(180deg,rgba(48,55,66,.92),rgba(20,24,30,.8))!important} #p47 .fa .nr{font-weight:900;font-style:italic;font-size:56px;line-height:.85;display:block} #p47 .fa .vn{display:block;margin-top:10px;font-size:15px;font-weight:600;color:#c9ced6} #p47 .fa .nn{display:block;font-size:25px;font-weight:900;font-style:italic;line-height:1.05}
+#p47 .ba{display:grid;grid-template-columns:52px 1fr;align-items:center;font-size:13px;font-weight:600;color:#c9ced6;margin-top:9px} #p47 .ba i{display:block;height:4px;background:rgba(255,255,255,.18)} #p47 .ba i u{display:block;height:4px;background:#fff}
+#p47 .fa em{position:absolute;right:16px;top:18px;font-size:13px;font-weight:700;color:#fff;opacity:.0} #p47 .fa.on em{opacity:1}
+#p47 .tb{position:absolute;left:24px;right:246px;bottom:20px;height:78px;display:flex;gap:4px;overflow:hidden} #p47 .tb button{flex:0 0 104px;height:78px;background:rgba(18,22,28,.74);padding:7px 9px!important;text-align:left;border-bottom:3px solid transparent;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden}
+#p47 .tb button.on{background:rgba(60,68,80,.92);border-bottom-color:#fff} #p47 .tb svg.u{display:block;width:84px;height:42px;margin-top:3px}
+#p47 .um{position:absolute;left:24px;top:188px;width:150px;height:112px} #p47 svg.u path,#p47 svg.u polyline,#p47 svg.u polygon{fill:none!important;stroke:#fff!important}
+#p47 .da{position:absolute;left:190px;top:192px;display:grid;gap:5px;font-size:13px;color:#aab1bb;font-weight:600} #p47 .da b{color:#fff;font-size:19px;font-weight:900;margin-right:6px}
+#p47 .ro{position:absolute;left:24px;top:104px;width:372px} #p47 .ro div{display:grid;grid-template-columns:142px 34px 1fr 34px;align-items:center;height:40px;border-bottom:1px solid rgba(255,255,255,.13);font-size:15px;font-weight:600;color:#c9ced6} #p47 .ro div b{color:#fff;text-align:center;font-weight:700;font-size:16px} #p47 .ro button{font-size:22px;height:40px;color:#fff}
+`;document.head.appendChild(st);
+const o=document.createElement('div');o.id='p47';document.querySelector('#menu').appendChild(o);
+const U=(k,w=84,h=42)=>`<canvas class="u" data-k="${k}" width="${w*2}" height="${h*2}" style="display:block;width:${w}px;height:${h}px;margin-top:3px"></canvas>`;
+const V=[['Renndauer','5 Runden'],['Startplatz','10'],['Wetter','Trocken'],['Gegner','Mittel'],['Ideallinie','Nur Bremspunkte'],['Gas und Bremse','Selbst']];
+const W=()=>(byCode(S.driver)||ALL[0]);
+window.__d47=(scr)=>{ if(scr)showScreen(scr); document.querySelector('#menu').classList.add('carbg'); const s=MENU.scr,T=TEAMS[MENU.team]||{},D=W();
+ const order=['team','driver','track','race'],n=order.indexOf(s),NM=['Auto','Fahrer','Strecke','Rennen'];
+ const top=n<0?'':`<button class="bk"><b>‹</b></button><div class="st">${NM.map((x,i)=>`<button class="${i===n?'on':i<n?'ok':''}">${x}</button>`).join('')}</div><button class="ge">Einstellungen</button>`;
+ let h='';
+ if(s==='title')h=`<div class="g"></div><h1 style="left:42px;top:26px;font-size:34px">Formula 1</h1><div class="li"><button class="on"><span>Schnelles Rennen</span></button><button><span>Karriere</span></button><button><span>Zeitfahren</span></button><button><span>F1 Hub</span></button><button><span>Einstellungen</span></button></div>
+  <div class="sub" style="right:236px;bottom:24px;text-align:right;line-height:1.35"><b style="font-size:16px;color:#fff">${D.name}, ${TEAMS[D.team].name}</b><br>${TRACKS[S.track].name}, 5 Runden, trocken</div><button class="go"><span>Sofort starten</span></button>`;
+ if(s==='team'){const ds=ALL.filter(c=>c.team===MENU.team).map(c=>c.name).join(', ');h=`<div class="g m"></div><h1 style="left:24px;top:72px;font-size:46px">${T.name}</h1><div class="sub" style="left:24px;top:120px">${ds}</div><div class="kl"><button class="on">Formel 1</button><button>Formel 2</button><button>Kart</button><button>Legenden</button></div><div class="lg">${[...document.querySelectorAll('#teams [data-team]')].map(b=>`<button data-t="${b.dataset.team}" class="${b.dataset.team===MENU.team?'on':''}">${teamBadge(b.dataset.team)}</button>`).join('')}</div><button class="go"><span>Weiter</span></button>`;}
+ if(s==='driver'){const c=SHOW.cars.length?SHOW.cars.map(m=>byCode(m.code)):ALL.filter(c=>c.team===MENU.team);h=`<div class="g m"></div>`+c.slice(0,2).map((d,i)=>{const p=d.name.split(' ');return `<button class="fa ${d.code===S.driver?'on':''}" data-d="${d.code}" style="${i?'right':'left'}:24px"><em>Gewählt</em><span class="nr">${d.num??d.nr??d.no??''}</span><span class="vn">${p[0]}</span><span class="nn">${p.slice(1).join(' ')}</span><span class="ba">Tempo<i><u style="width:${i?93:97}%"></u></i></span><span class="ba">Auto<i><u style="width:91%"></u></i></span></button>`}).join('')+`<button class="go"><span>Weiter</span></button>`;}
+ if(s==='track'){const t=TRACKS[S.track],ti=TRACK_INFO[S.track]||{},K=['monza','spa','sil','silverstone','suz','suzuka','mc','monaco','bra','rbr','hun','zan','bcn','sgp','mel','mtl','baku'].filter(k=>TRACKS[k]);const L=[S.track,...K.filter(k=>k!==S.track)].slice(0,8);h=`<div class="g"></div><h1 style="left:24px;top:76px;font-size:44px">${t.name}</h1><div class="sub" style="left:24px;top:124px">${t.full}<br>${t.land}</div><div class="um">${U(S.track,150,112)}</div><div class="da"><div><b>${String(t.km).replace(/ ?km/,'')}</b>km</div><div><b>${ti.turns||''}</b>Kurven</div><div><b>${t.laps}</b>Runden im Grand Prix</div></div><div class="tb">${L.map(k=>`<button class="${k===S.track?'on':''}">${TRACKS[k].name}${U(k)}</button>`).join('')}</div><button class="go"><span>Weiter</span></button>`;}
+ if(s==='race')h=`<div class="g"></div><h1 style="left:24px;top:64px;font-size:32px">${TRACKS[S.track].name}</h1><div class="ro">${V.map(v=>`<div>${v[0]}<button>‹</button><b>${v[1]}</b><button>›</button></div>`).join('')}</div><button class="go"><span>Rennen starten</span></button>`;
+ o.innerHTML=h+top;o.querySelectorAll('canvas.u').forEach(c=>trkMap(c,TRACKS[c.dataset.k],'#fff',c.width>200?4:2.5)); return 1;};
+return 1})()

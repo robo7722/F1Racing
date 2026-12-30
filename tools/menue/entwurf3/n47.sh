@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/252742676029/scratchpad; F='for(let i=0;i<50;i++)showroomFrame(.1);1'; J=$(cat p43/p47.js)
+rm -rf n47; timeout 170 node p43/bild330.js n47 q de "0=$J" "a=S.driver='LEC';S.track='monza';showScreen('team');document.querySelector('[data-team=FER]').click();__d47('title');$F" "b=__d47('team');$F" "c=S.driver='LEC';__d47('driver');$F" "d=__d47('track');$F" "e=__d47('race');$F" 2>&1 | grep -v "kein m3" | cut -c1-300
