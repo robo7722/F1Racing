@@ -754,6 +754,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Spiegel zeigt nachts im Prüfbild noch Abendhimmel:** nur im Standbild; im laufenden Rennen zeichnet `roadSpiegel()` ihn neu. Vor der Aufnahme einige Bilder laufen lassen.
 - **Vergleichsfoto zuerst dem richtigen Modell zuordnen:** Zum Ferrari 312 lag das Foto eines älteren Ferrari in der Mappe, bis kurz vor dem Vorlegen.
 
+### Hände und aufgesetzte Teile (30.12.)
+- **„Das Lotus Logo schwebt noch“ (Nutzer):** Aufgesetzte Teile (Zeichen, Naben, Knöpfe) immer schräg und bei Lenkeinschlag ansehen, nicht nur von vorn; die Nabe hinter der Platte mit bauen.
+- **Hand steckt im Griff, am Bild kaum zu sehen:** Der wirkliche Griff ist am unteren Ende dicker als der angenommene Zylinder. Nach jedem Umbau von Hand oder Lenkrad `tools/lenkrad/check_lenkrad.py` laufen lassen, Abstand muss über 0 mm liegen.
+- **Zweites `window.__race` in derselben Sitzung lädt die Seite neu:** vorher `running = false` setzen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
