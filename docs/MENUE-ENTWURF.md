@@ -138,3 +138,6 @@ Nutzer: „LERNE NEUE SKILLS UND ANLEITUNGEN WIE MAN GESTALTET. MACHE MIR DANN A
 - **Streckenmodell:** Architekturmodell der Strecke aus den Spieldaten (Gelände, Häuser, Boote, Wald). Je Strecke ein eigenes Modell als fertiges Bild; Häuser aus OpenStreetMap (ODbL, Quelle bei Einbau nennen).
 - **Fiele weg:** LED-Wand und sichtbare Filterleiste nur auf der Streckenauswahl (bleiben bei Auto, Fahrer, Rennen), Karriere-Übersicht. Offen: Platz für Upgrades, Nordschleife und Kartstrecken in der Übersicht.
 - **Gestaltungsregeln** (Skill `frontend-design`, Vorbilder auf interfaceingame.com): eine mutige Idee, Rest ruhig; helle oder satte Fläche statt dunklem Schleier über einem Screenshot; ein Hauptknopf; Normalschreibung; nichts unter 13 px; keine Etiketten in Großbuchstaben, Pfeile, gleichförmigen Schattenkarten, Neonakzente auf Schwarz. Probe: Passt die Seite zu jedem beliebigen Spiel, ist sie durchgefallen.
+
+## Stand nach Entwurf 6 (31.12.2026)
+Plakat verworfen („hässlich“), Streckenmodell gestoppt (Nutzer: „Such anderes Design“). Entwurf 7 geht von der LED-Wand aus, Quelle `tools/menue/entwurf7/`.
