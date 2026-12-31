@@ -1,6 +1,6 @@
 // Kurze Spielaufnahmen fürs Menü, Bild für Bild gerechnet (auch ohne Grafikkarte ruckelfrei).
 // Aufruf: window.__FILM = {ab: Streckenmeter, n: Bilder, kam: 'mit'|'drohne'|'front', …} davor,
-// dann python3 tools/pruefen/probe.py <strecke> --race --script <datei> --size 1098x496. Bilder stehen in res.json.
+// dann python3 tools/pruefen/probe.py <strecke> --race --script <datei> --size 1098,696. Bilder stehen in res.json.
 const E = window.__stkEval, F = Object.assign({ ab: 300, n: 100, fps: 25, kam: 'mit', q: .9 }, window.__FILM), raf = window.requestAnimationFrame, qc = window.__qcF;
 await shot('warm');
 window.requestAnimationFrame = () => 0; window.__qcF = null; await new Promise(r => setTimeout(r, 1200));

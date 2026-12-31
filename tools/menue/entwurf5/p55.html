@@ -3,13 +3,13 @@
 *{box-sizing:border-box;margin:0}body{width:915px;height:412px;overflow:hidden;background:#07080b;color:#fff;font-family:"Titillium Web",sans-serif;position:relative}
 canvas,.v{position:absolute;inset:0;width:915px;height:412px}
 .a{position:absolute;white-space:nowrap}.b{font-weight:900;font-style:italic;line-height:.95;letter-spacing:-.015em}
-.n{font-weight:600}.go{position:absolute;right:28px;bottom:24px;height:52px;line-height:50px;padding:0 34px;font-weight:900;font-style:italic;font-size:21px}
+.n{font-weight:600}.n b{font-weight:700}.go{position:absolute;right:28px;bottom:24px;height:52px;line-height:50px;padding:0 34px;font-weight:900;font-style:italic;font-size:21px}
 .go:before{content:"";position:absolute;inset:0;background:#e10600;transform:skewX(-9deg);z-index:-1}
 </style><body><canvas id="c" width="1830" height="824"></canvas><div id="u" class="v"></div><script src="daten.js"></script><script>
 // Bild zur Zeit t (Sekunden). Alles hängt nur von t ab, damit Bild und Video genau gleich sind
 const q=new URLSearchParams(location.search),SZ=q.get('s')||'strecke',g=c.getContext('2d'),F={};
 const kl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),aus=x=>1-Math.pow(1-kl(x),4),mix=(a,b,u)=>a+(b-a)*u;
-async function lade(n){if(F[n])return;const A=F[n]=[];for(let i=0;i<(FILM[n]||0);i++){const m=new Image;m.src='film/'+n+'/'+String(i).padStart(3,'0')+'.jpg';A.push(m)}await Promise.all(A.map(m=>m.decode().catch(()=>0)))}
+async function lade(n){if(F[n])return;const A=F[n]=[];for(let i=0;i<(FILM[n]||0);i++){const m=new Image;m.src=n[1]=='_'?'../../../textures/menue/'+(n[0]=='b'?'st_':n[0]=='h'?'helm_':'a_f1_')+n.slice(2)+'.webp':'film/'+n+'/'+String(i).padStart(3,'0')+'.jpg';A.push(m)}await Promise.all(A.map(m=>m.decode().catch(()=>0)))}
 function film(n,t,x=0,y=0,w=915,h=412,z=1){const A=F[n];if(!A||!A.length)return;const m=A[Math.floor(t*25)%A.length],r=Math.max(w/m.width,h/m.height)*z;g.drawImage(m,x+(w-m.width*r)/2,y+(h-m.height*r)/2,m.width*r,m.height*r)}
 const schr=(x0,x1,y0=0,y1=412,k=.16)=>{g.beginPath();g.moveTo(x0+(412-y0)*k,y0);g.lineTo(x1+(412-y0)*k,y0);g.lineTo(x1+(412-y1)*k,y1);g.lineTo(x0+(412-y1)*k,y1);g.closePath()};
 const dunkel=(...v)=>v.forEach(([x0,y0,x1,y1,a,b])=>{const l=g.createLinearGradient(x0,y0,x1,y1);l.addColorStop(0,`rgba(5,6,9,${a})`);l.addColorStop(1,`rgba(5,6,9,${b})`);g.fillStyle=l;g.fillRect(0,0,915,412)});
@@ -19,9 +19,9 @@ const zeile=(x,y,s,txt,u,o={})=>`<div class="a" style="left:${x}px;top:${y-s*.12
 function umriss(k,x,y,w,h,u,lauf,st=3.2){const P=STR[k].p,X=P.map(p=>p[0]),Y=P.map(p=>p[1]),a=Math.min(...X),b=Math.max(...X),d=Math.min(...Y),e=Math.max(...Y),r=Math.min(w/(b-a),h/(e-d)),Q=P.map(p=>[x+(p[0]-(a+b)/2)*r+w/2,y+(p[1]-(d+e)/2)*r+h/2]),n=Math.round(Q.length*aus(u));
  g.lineJoin=g.lineCap='round';for(const [f,l] of [['rgba(0,0,0,.45)',st+4],['#fff',st]]){g.strokeStyle=f;g.lineWidth=l;g.beginPath();for(let i=0;i<=n;i++){const p=Q[i%Q.length];g[i?'lineTo':'moveTo'](p[0],p[1])}g.stroke()}
  if(lauf>=0){const L=26;for(let i=0;i<L;i++){const p=Q[(Math.floor(lauf*Q.length)+i)%Q.length],p2=Q[(Math.floor(lauf*Q.length)+i+1)%Q.length];g.strokeStyle=`rgba(225,6,0,${(i+1)/L})`;g.lineWidth=st+1.2;g.beginPath();g.moveTo(...p);g.lineTo(...p2);g.stroke()}}}
-const zurueck=`<div class="a b" style="left:26px;top:14px;font-size:34px">‹</div>`;
+const zurueck=`<div class="a b" style="left:24px;top:2px;font-size:56px;line-height:1">‹</div>`;
 const go=(t,u=1)=>`<div class="go" style="z-index:3;transform:translateX(${(1-aus(u))*60}px);opacity:${kl(u*2)}">${t}</div>`;
-const S5={strecke:strecke,klasse:klasse,karriere:karriere};
+const S5={strecke:strecke,klasse:klasse,karriere:karriere,helm:helm,tabelle:tabelle,einst:einst};
 function strecke(t){const W=[['bra',0],['mc',3.2],['sgp',6.2],['spa',9.2]];let i=0;while(i<W.length-1&&t>=W[i+1][1])i++;const [k,t0]=W[i],d=t-t0,vor=i?W[i-1][0]:null,D=STR[k],wi=vor?aus(d/.55):1;
  if(vor&&wi<1){film(vor,t-W[i-1][1],-60*wi);g.save();schr(mix(960,-80,wi),1100);g.clip();film(k,d,mix(120,0,wi));g.restore();g.save();schr(mix(960,-80,wi)-7,mix(960,-80,wi));g.fillStyle='#e10600';g.fill();g.restore()}else film(k,d,0,0,915,412,1);
  dunkel([0,0,520,0,.78,0],[0,412,0,215,.88,0],[0,0,0,95,.5,0]);
@@ -36,11 +36,40 @@ function klasse(t){const K=[['kart','Kart','Sprintrennen auf vier Kartbahnen'],[
  if(wi<1){film(K[v][0],t-W[i-1][1],0,ab?-50*wi:50*wi);g.save();g.beginPath();const y=ab?mix(430,-70,wi):mix(-20,480,wi);if(ab){g.moveTo(0,y+60);g.lineTo(915,y);g.lineTo(915,500);g.lineTo(0,500)}else{g.moveTo(0,y);g.lineTo(915,y-60);g.lineTo(915,-90);g.lineTo(0,-90)}g.closePath();g.clip();film(K[k][0],d,0,(ab?70:-70)*(1-wi));g.restore();g.strokeStyle='#e10600';g.lineWidth=7;g.beginPath();g.moveTo(-9,ab?y+61:y+1);g.lineTo(924,ab?y-1:y-61);g.stroke()}else film(K[k][0],d);
  dunkel([0,0,560,0,.86,0],[0,412,0,300,.55,0]);
  const mi=v>=0?mix(v,k,aus(d/.45)):k;let h=zurueck,y=58;K.forEach((z,j)=>{const an=1-kl(Math.abs(j-mi)),s=mix(42,70,an);h+=T(76,y,s,z[1],{o:mix(.55,1,an)});if(an>.5)h+=T(78,y+s*.98,16,z[2],{k:'n',o:an*2-1,c:'#e3e6eb'});y+=mix(54,104,an)});return h+go('Weiter',i?1:d/.6)}
-function karriere(t){film('monza',t);dunkel([0,0,560,0,.84,0],[0,412,0,230,.8,0]);const e=(t+.1)/.6;umriss('monza',690,48,180,170,(t-.2)/1.1,t>1.5?((t-1.5)/7)%1:-1);
- const X=[['1','Antonelli','242'],['2','Russell','231'],['3','Leclerc','198']];
- return zurueck+T(76,24,15,'Nächstes Rennen, Lauf 14 von 24',{k:'n',c:'#e3e6eb',o:kl(e*2)})+zeile(74,46,84,'Monza',e)+T(76,138,16.5,'<b>Startplatz 18</b> &nbsp; 53 Runden, trocken',{k:'n',o:kl(e*2-.5)})
- +T(76,262,15,'Deine Saison',{k:'n',c:'#e3e6eb'})+T(74,284,44,'P11')+T(142,296,15,'34 Punkte<br>7 fehlen auf P10',{k:'n',st:'line-height:1.25;margin-top:-6px'})
- +T(76,356,18,'Qualifying fahren',{o:.95})+T(252,356,18,'Tabelle',{o:.95})+T(344,356,18,'Neue Karriere',{o:.95})+go('Rennen starten',t/.6)}
+const SAI=['mel','chn','suz','bhr','jed','mia','mtl','mc','bcn','rbr','sil','spa','hun','zan','monza','mad','baku','sgp','cota','mex','bra','vegas','qat','yas'],ERG=[12,9,10,7,14,8,8,11,6,7,9,5,8,6];
+function karriere(t){film('monza',t);dunkel([0,0,560,0,.84,0],[0,412,0,200,.92,0]);const e=(t+.1)/.6;umriss('monza',690,74,180,170,(t-.2)/1.1,t>1.5?((t-1.5)/7)%1:-1);
+ // Band der Saison: gefahrene Rennen mit Ergebnis, das nächste groß; läuft beim Öffnen von Melbourne bis Monza
+ const w=62,mi=mix(7,14,aus((t-.1)/1.1));let h='';g.save();g.beginPath();g.rect(0,290,664,122);g.clip();SAI.forEach((r,j)=>{const an=1-kl(Math.abs(j-mi)),X=402+(j-mi)*(w+5)+(j>mi?kl(j-mi)*56:0),B=w+an*56,Y=mix(338,320,an);if(X>690||X+B<-20)return;
+  g.save();g.beginPath();const s=9;g.moveTo(X+s,Y);g.lineTo(X+B+s,Y);g.lineTo(X+B,392);g.lineTo(X,392);g.closePath();g.clip();film('b_'+r,0,X-4,Y-4,B+18,84);g.fillStyle=j<14?'rgba(5,6,9,.5)':j>14?'rgba(5,6,9,.68)':'rgba(5,6,9,.12)';g.fillRect(X-10,Y,B+40,90);
+  g.fillStyle='#fff';if(j<14){g.font='italic 900 24px "Titillium Web"';g.fillText('P'+ERG[j],X+13,376)}else{g.font=`italic 900 ${j==14?17:15}px "Titillium Web"`;g.fillText(j==14?'6. Sept.':String(j+1),X+13,382)}
+  if(j==14){g.fillStyle='#e10600';g.fillRect(X-10,387,B+30,6)}g.restore()});g.restore();
+ return zurueck+T(76,24,15,'Nächstes Rennen, Lauf 15 von 24',{k:'n',c:'#e3e6eb',o:kl(e*2)})+zeile(74,46,84,'Monza',e)+T(76,140,16.5,'<b>5,793 km</b> &nbsp; 53 Runden, trocken',{k:'n',o:kl(e*2-.5)})
+ +T(74,196,54,'P7',{o:kl(e*2-.7)})+T(142,203,16,'84 Punkte<br>5 fehlen auf P6',{k:'n',o:kl(e*2-.7),st:'line-height:1.3'})
+ +T(700,24,15,'Tabelle',{k:'n'})+T(774,24,15,'Einstellungen',{k:'n'})+go('Qualifying',t/.6)}
+// Neue Karriere: Helm groß, die Farbe wischt über das ganze Bild
+const HF=['e10600','ffd400','1d6fb8','1c9a4a','f0f0f0','ff6a00','8a2be2','e0007a','19c8ff','102a6b','8fd12a','b7bcc2','7a5b47','16181b'];
+function helm(t){const W=[[0,0],[1,1.8],[2,3.4],[7,5]];let i=0;while(i<W.length-1&&t>=W[i+1][1])i++;const [k,t0]=W[i],v=i?W[i-1][0]:-1,u=v>=0?aus((t-t0)/.6):1,z=1.42,X=[150,-32+0],bild=n=>film('h_'+HF[n],0,120,-16,915,412,z+.03*Math.sin(t*.5));
+ if(u<1){bild(v);g.save();schr(-90,mix(-90,1000,u));g.clip();bild(k);g.restore();g.save();schr(mix(-90,1000,u),mix(-90,1000,u)+6);g.fillStyle='#fff';g.fill();g.restore()}else bild(k);
+ dunkel([428,0,560,0,1,0],[0,0,600,0,.93,0],[0,412,0,300,.5,0]);const e=(t+.1)/.6;let h=zurueck+zeile(74,14,34,'Neue Karriere',e);
+ h+=T(76,76,15,'Dein Name',{k:'n',c:'#e3e6eb'})+T(74,94,38,'Alex Muster')+`<div class="a" style="left:76px;top:142px;width:${330*aus((t-.1)/.6)}px;height:2px;background:#fff"></div>`;
+ h+=T(76,160,15,'Helmfarbe',{k:'n',c:'#e3e6eb'});HF.forEach((f,j)=>{const an=j==k?u:j==v?1-u:0,x=76+(j%7)*48,y=188+(j>6?46:0);h+=`<div class="a" style="left:${x}px;top:${y}px;width:40px;height:38px;transform:skewX(-9deg) scale(${1+an*.12});background:#${f};box-shadow:0 0 0 ${an*3}px #07080b,0 0 0 ${an*5.5}px #fff;z-index:${an>.5?2:1}"></div>`});
+ h+=T(74,300,30,'Rookie')+T(76,336,15,'Start im Kart, dann Formel 2<br>und Formel 1',{k:'n',c:'#e3e6eb',st:'line-height:1.3'})+T(280,300,30,'Pro',{o:.6})+T(282,336,15,'Direkt in die Formel 1',{k:'n',o:.6})
+ +`<div class="a" style="left:76px;top:388px;width:${92*aus((t-.3)/.6)}px;height:4px;background:#e10600"></div>`;return h+go('Karriere starten',t/.6)}
+// Tabelle: Balken in Teamfarbe wachsen, die eigene Zeile steht groß
+const TB=[['Antonelli','00d7b6',242],['Russell','00d7b6',231],['Leclerc','e8002d',198],['Hamilton','e8002d',176],['Verstappen','3671c6',171],['Piastri','ff8000',89],['Du','ff8000',84],['Hadjar','3671c6',71],['Alonso','229971',30],['Gasly','ff87bc',28]];
+function tabelle(t){const l=g.createLinearGradient(0,0,915,412);l.addColorStop(0,'#0a0b0f');l.addColorStop(1,'#15171d');g.fillStyle=l;g.fillRect(0,0,915,412);film('b_monza',0,0,0,915,412,1.05);g.fillStyle='rgba(6,7,10,.8)';g.fillRect(0,0,915,412);
+ g.save();schr(590,1100);g.clip();const m=g.createLinearGradient(590,0,915,412);m.addColorStop(0,'#ff8000');m.addColorStop(1,'#8a3d00');g.fillStyle=m;g.fillRect(500,0,500,412);g.restore();
+ let h=zurueck+zeile(74,14,34,'Tabelle',(t+.1)/.6)+T(330,24,15,'<b style="border-bottom:3px solid #e10600;padding-bottom:5px">Fahrer</b>',{k:'n'})+T(402,24,15,'Teams',{k:'n',o:.75}),y=72;
+ TB.forEach((z,j)=>{const ich=z[0]=='Du',H=ich?46:31,u=aus((t-.08-j*.045)/.7),B=(22+300*z[2]/242)*u;g.save();g.beginPath();const x=232,b=H-(ich?14:21),yy=y+(H-b)/2;g.moveTo(x+b*.16,yy);g.lineTo(x+B+b*.16,yy);g.lineTo(x+B,yy+b);g.lineTo(x,yy+b);g.closePath();g.fillStyle='#'+z[1];g.fill();g.restore();
+  const s=ich?30:17,o=kl((t-j*.045)/.25);h+=T(ich?72:78,y+(H-s*1.02)/2,s,(j+1),{o})+T(ich?110:110,y+(H-s*1.02)/2,s,z[0],{o})+T(x+B+12,y+(H-s*1.02)/2,s*.95,Math.round(z[2]*u),{o});y+=H});
+ const u=aus((t-.15)/.9);film('a_MCL_v',0,mix(1000,560,u),196,400,150,1);
+ return h+T(680,62,120,'P7',{o:kl((t-.1)/.3)})+T(684,180,16,'5 Punkte bis P6<br>55 mehr als P8'.replace('55','13'),{k:'n',st:'line-height:1.3',o:kl((t-.2)/.3)})}
+// Einstellungen: das Bild füllt die Seite und zeigt die gewählte Stufe
+function einst(t){film('f1',t);dunkel([0,0,330,0,.93,.25],[915,0,330,0,.9,.25],[0,412,0,300,.5,0]);const L=['Bild','Ton','Steuerung','Zusatzinhalte','Spielstand','Allgemein'];let h=zurueck+zeile(74,14,34,'Einstellungen',(t+.1)/.6);
+ L.forEach((x,i)=>h+=T(76,78+i*49-(i?-12:0),i?22:42,x,{o:(i?.75:1)*kl((t+.1)/.3)}));
+ const G=['Schnell','Schön','Ultra'],sel=t<2?1:2,u=t<2?1:aus((t-2)/.35);G.forEach((x,i)=>{h+=T(462+i*140,78,30,x,{o:i==sel?1:.6})});const p=t<2?1:mix(1,2,u);h+=`<div class="a" style="left:${462+p*140}px;top:116px;width:84px;height:4px;background:#e10600"></div>`+T(462,128,15,sel==1?'Empfohlen für dein Gerät':'Alle Effekte, das Handy wird wärmer',{k:'n',c:'#e3e6eb'});
+ [['Bildrate begrenzen','60 Bilder je Sekunde, das Handy bleibt kühler',1],['Horizont waagerecht halten','Das Bild kippt beim Neigen nicht mit',0],['Zeitfilter der Klassiker','Filmlook passend zum Baujahr',1]].forEach((z,i)=>{const y=184+i*68,an=i==1?aus((t-3.2)/.3):z[2];
+  h+=T(462,y,19,z[0],{k:'n',st:'font-weight:700'})+T(462,y+25,15,z[1],{k:'n',c:'#d5d9df'})+`<div class="a" style="left:825px;top:${y+8}px;width:58px;height:30px;transform:skewX(-9deg);background:${an>.5?'#e10600':'#4a4f59'}"><div style="position:absolute;top:4px;left:${mix(4,32,an)}px;width:22px;height:22px;background:#fff"></div></div>`+(i<2?`<div class="a" style="left:462px;top:${y+56}px;width:421px;height:1px;background:rgba(255,255,255,.22)"></div>`:'')});return h}
 window.bild=t=>{g.setTransform(2,0,0,2,0,0);g.fillStyle='#07080b';g.fillRect(0,0,915,412);u.innerHTML=S5[SZ](t)};
-window.fertig=(async()=>{await Promise.all(Object.keys(FILM).map(lade));await document.fonts.ready;bild(+(q.get('t')||1.6));return 1})();
+window.fertig=(async()=>{await Promise.all(Object.keys(FILM).map(lade));await Promise.all(["italic 900 20px","900 20px","700 20px","600 20px","400 20px"].map(f=>document.fonts.load(f+' "Titillium Web"')));await document.fonts.ready;bild(+(q.get('t')||1.6));return 1})();
 </script></body></html>

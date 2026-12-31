@@ -785,6 +785,10 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **„Hässliches und unnötiger Screen“ (Karriere-Übersicht):** Eine Seite, auf der es nichts zu entscheiden gibt, entfällt; der Knopf führt direkt zum nächsten Schritt.
 - **Auto steckt in Kurven im Boden:** Die Autos folgten nur der gerechneten Straßenhöhe in der Fahrzeugmitte. Belag, Randstein, Lack und Auslauf liegen höher. Jetzt steht jedes Auto über `bodenTafel()` und `radLage()` auf vier Radpunkten des gezeichneten Bodens. Neue Bodenflächen brauchen `userData.flat`, wenn sie durchsichtig sind. Prüfen mit `tools/pruefen/auto_boden.js` auf allen Strecken.
 
+- **Höhentabelle neben der Fahrbahn hatte Löcher an den Nähten** zweier Streifen: ein leeres Feld aus den Nachbarfeldern füllen. An Belagskanten zählt die ganze Reifenbreite, nicht nur die Radmitte. Auffällige Messwerte erst je Rad einzeln nachsehen, viele waren Messfehler.
+- **Kameraruhe messen:** Auto und Kamera wackeln absichtlich zufällig; `Math.random` vorher festsetzen, sonst vergleicht man Zufall.
+- **`probe.py`:** `--size` mit Komma (`1098,696`, das Bild wird 200 px niedriger), Fahrzeugklasse im Rennen über `--ser`, nicht über `F1SER`.
+
 ### Bedienung mit mehreren Fingern (30.12.)
 - **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
 - **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.
