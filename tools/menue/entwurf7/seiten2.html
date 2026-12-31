@@ -1,0 +1,85 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="../entwurf5/daten.js"></script><script src="../entwurf6/gemein.js"></script>
+<style>
+@font-face{font-family:Arc;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}body{width:915px;height:412px;overflow:hidden;background:#0a0b0d;color:#fff;font:520 15px/1.35 Arc;position:relative}
+#b{position:absolute;left:0;top:0;width:915px;height:412px;object-fit:cover}
+#u{position:absolute;inset:0;background:linear-gradient(#0a0b0d00 60%,#0a0b0dcc 86%,#0a0b0d),linear-gradient(90deg,#0a0b0dd9,#0a0b0db8 38%,#0a0b0d00 72%),linear-gradient(#0a0b0db3,#0a0b0d00 26%)}#u.l{background:linear-gradient(#0a0b0d00 55%,#0a0b0dd9 84%,#0a0b0d)}
+#u.w{background:linear-gradient(90deg,#0a0b0df2,#0a0b0de6 42%,#0a0b0d99 60%,#0a0b0d1a 78%)}#u.x{background:linear-gradient(90deg,#0a0b0df5,#0a0b0dee 58%,#0a0b0d99 72%,#0a0b0d26 92%)}
+#u.v{background:#0a0b0dd9}
+.a{position:absolute}
+h1{position:absolute;font-weight:800;font-stretch:120%;letter-spacing:-.045em;line-height:.95;white-space:nowrap}
+#k{position:absolute;right:26px;bottom:18px;height:50px;padding:0 28px;background:var(--f);color:var(--t);font:760 18px/50px Arc;letter-spacing:-.01em;border-radius:4px}
+#z{position:absolute;left:36px;top:18px;width:44px;height:44px;display:grid;place-items:center;background:#0a0b0db0;border-radius:4px}
+#nav{position:absolute;left:100px;top:18px;height:44px;display:flex;gap:26px;align-items:center;font:700 18px/44px Arc;letter-spacing:-.015em;color:#ffffff8c;white-space:nowrap}#nav .an{color:#fff}
+.wort{font-weight:760;font-stretch:118%;letter-spacing:-.035em;line-height:1.05;white-space:nowrap}
+.wort p{color:#ffffff8c}.wort p.an{color:#fff;font-weight:800}
+.wert{display:flex;gap:30px}.wert div,.paar{white-space:nowrap}.wert b,.gr{display:block;font:760 25px/1.1 Arc;font-stretch:112%;letter-spacing:-.03em}.wert span{font-size:14px;color:#ffffffb8}
+#lo{position:absolute;left:30px;bottom:14px;width:655px;height:56px;display:flex;gap:4px;align-items:center}#lo i{flex:1;height:50px;background:center/contain no-repeat;opacity:.5}#lo i.an{opacity:1;flex:1.35}
+table{border-collapse:collapse;position:absolute}td{height:40px;border-bottom:1px solid #ffffff1f;white-space:nowrap;padding:0 14px 0 0;font-size:16px;font-weight:600}td.p{font:760 20px Arc;font-stretch:112%;letter-spacing:-.03em;width:42px}td.r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}td.m{color:#ffffffb8;font-size:14px;font-weight:520}td.st{width:15px}td.st i{display:block;width:5px;height:24px}
+tr.ich td{background:var(--f);color:var(--t);border:0}tr.ich td:first-child{padding-left:10px;border-radius:4px 0 0 4px}tr.ich td:last-child{padding-right:12px;border-radius:0 4px 4px 0}
+.z{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid #ffffff1f;font-size:16px;font-weight:600;white-space:nowrap}
+.z .o{display:flex;gap:20px;color:#ffffff8c}.z .o b{font-weight:760;color:#fff;box-shadow:0 3px 0 var(--f)}
+.sw{width:46px;height:26px;border-radius:13px;background:#ffffff40;position:relative}.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}.sw.an{background:var(--f)}.sw.an::after{left:23px}
+.sl{width:200px;height:4px;background:#ffffff40;position:relative}.sl i{position:absolute;left:0;top:0;height:4px;background:var(--f)}.sl::after{content:"";position:absolute;left:calc(var(--x) - 11px);top:-9px;width:22px;height:22px;border-radius:50%;background:#fff}
+svg.um{fill:none;stroke:#fff;stroke-width:4;stroke-linejoin:round;overflow:visible}
+.zw{position:absolute;height:50px;font:700 17px/50px Arc;white-space:nowrap}
+</style><body><img id="b"><div id="u"></div><script>
+const Q=location.search.slice(1),N=e=>document.body.insertAdjacentHTML('beforeend',e),B=document.body.style,U=document.getElementById('u');
+const bild=(s,f,t='#0a0b0d',k='')=>{B.setProperty('--f',f);B.setProperty('--t',t);U.className=k;window.warten=1;const im=document.getElementById('b');im.onload=()=>window.warten=0;im.src=s.includes('/')?s:'bild/'+s+'.jpg'};
+const zur=()=>N('<div id="z"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4"><path d="M13 3 6 10l7 7"/></svg></div>');
+const nav=(l,a)=>N('<div id="nav">'+l.map((x,i)=>`<span class="${i==a?'an':''}">${x}</span>`).join('')+'</div>');
+const kn=t=>N(`<div id="k">${t}</div>`),um=(k,w,h,x='')=>`<svg class="um" width="${w}" height="${h}" ${x}><path d="${glatt(punkte(k,w,h))}"/></svg>`;
+const H=(t,x,y,g)=>N(`<h1 style="left:${x}px;top:${y}px;font-size:${g}px">${t}</h1>`),A=(x,y,t,s='')=>N(`<div class="a" style="left:${x}px;top:${y}px;${s}">${t}</div>`);
+const W=(l,s='')=>`<div class="wert" style="${s}">`+l.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')+'</div>';
+const worte=(l,a,x,y,g1,g2,ab=8)=>N(`<div class="a wort" style="left:${x}px;top:${y}px">`+l.map((t,i)=>`<p class="${i==a?'an':''}" style="font-size:${i==a?g2:g1}px;padding:${ab/2}px 0">${t}</p>`).join('')+'</div>');
+const ORA='#ff8000',ROT='#e0141e',SA=['Rennen','Tabelle','Kalender','Upgrades'],C={MCL:ORA,FER:'#e8202b',MER:'#00d2be',RBR:'#3671c6',AST:'#229971',WIL:'#3b8ff3',RB:'#7d9cff',ALP:'#ff5fb4',HAA:'#c9ccd0',AUD:'#e4002b',CAD:'#c8a562'};
+const tab=(z,x,y,w)=>N(`<table style="left:${x}px;top:${y}px;width:${w}px">`+z.map(r=>`<tr class="${r.ich?'ich':''}">${r.t}</tr>`).join('')+'</table>'),st=c=>`<td class="st"><i style="background:${C[c]}"></i></td>`;
+const S={
+ team(){bild('wand_LEC',ROT,'#fff','l');zur();nav(['Formel 1','Formel 2','Kart','Legenden'],0);
+  worte(['Charles Leclerc','Lewis Hamilton'],0,36,92,30,46,10);A(38,202,W([['16','Startnummer'],['95','Fahrer'],['94','Auto']]));A(38,262,'Helm ansehen','font-weight:700;font-size:16px;border-bottom:2px solid #fff;padding-bottom:2px');
+  N('<div id="lo">'+['MER','FER','MCL','RBR','AST','WIL','RB','ALP','HAA','AUD','CAD'].map((t,i)=>`<i class="${i==1?'an':''}" style="background-image:url(../../../logos/${t}.png)"></i>`).join('')+'</div>');kn('Ferrari fahren')},
+ rennen(z){bild(z?'spa_NOR':'mel_NOR',ORA);zur();H(z?'Spa':'Melbourne',36,z?170:178,64);
+  A(40,z?240:248,z?'Zeitfahren, 7,004 km. Deine Bestzeit 1:46,118':'Rennen, 5,278 km. Lando Norris im McLaren');
+  if(!z)A(845,18,'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 6h9M17 6h3M2 16h3M11 16h9"/><circle cx="14" cy="6" r="3"/><circle cx="8" cy="16" r="3"/></svg>','width:44px;height:44px;display:grid;place-items:center;background:#0a0b0db0;border-radius:4px');A(40,300,W(z?[['Trocken','Wetter'],['Keine','Ideallinie'],['An','Geisterauto']]:[['5','Runden'],['P10','Startplatz'],['Regen','Wetter'],['Mittel','Gegner'],['Aus','Ideallinie']],'gap:26px'));
+  A(40,364,'Strecke wechseln','font-weight:700;font-size:16px');A(200,364,'Auto wechseln','font-weight:700;font-size:16px');kn(z?'Zeitfahren starten':'Rennen starten')},
+ zeit(){S.rennen(1)},
+ neu(){bild('wack_MLE',ORA,'#0a0b0d','w');zur();nav(['Neue Karriere'],0);
+  worte(['Rookie'],0,36,84,40,56,0);A(38,146,'Du beginnst im Kart und steigst über<br>die Formel 2 in die Formel 1 auf.');worte(['Pro'],-1,36,196,40,56,0);A(38,243,'Gleich Formel 1, alle Teams offen.','color:#ffffffa6');
+  A(38,290,'Name','color:#ffffffb8;font-size:14px');A(38,308,'Alex Muster','font-weight:700;font-size:20px;width:190px;border-bottom:2px solid #fff;padding-bottom:4px');
+  A(262,290,'Helmfarbe','color:#ffffffb8;font-size:14px');A(258,311,['#ff8000','#e0141e','#ffd800','#1fa34a','#00a7b5','#2467e0','#7a3fd0','#e64aa0','#fff','#9aa0a6','#23262b','#7b4a2b','#b7e000','#0d2c66'].map((c,i)=>`<i style="width:${i?26:30}px;height:${i?26:30}px;border-radius:50%;background:${c};border:${i?'1px solid #ffffff59':'3px solid #fff'}"></i>`).join(''),'display:grid;grid-template-columns:repeat(7,30px);gap:7px 9px;align-items:center;justify-items:center;width:270px');kn('Karriere starten')},
+ saison(){bild('mel_NOR',ORA);zur();nav(SA,0);H('Melbourne',36,150,64);A(40,220,'Erstes von 24 Rennen, 6. bis 8. März. Das Qualifying steht an.');
+  A(40,262,W([['P5','in der Tabelle'],['5,278 km','Länge'],['35 %','Regenrisiko']],'gap:34px'));
+  A(40,336,W([['Mittel','Niveau der Gegner'],['5 Runden','Rennlänge']],'gap:34px'));kn('Zum Qualifying')},
+ tabelle(){bild('wand_NOR',ORA,'#0a0b0d','w');zur();nav(SA,1);
+  const l=[['RUS','George Russell','MER','Mercedes',68],['LEC','Charles Leclerc','FER','Ferrari',61],['VER','Max Verstappen','RBR','Red Bull',55],['PIA','Oscar Piastri','MCL','McLaren',49],['','Alex Muster','MCL','McLaren',46],['HAM','Lewis Hamilton','FER','Ferrari',40],['ANT','Kimi Antonelli','MER','Mercedes',37]];
+  tab(l.map((r,i)=>({ich:i==4,t:`<td class="p">${i+1}</td>${st(r[2]).replace(i==4?C.MCL:'~','#0a0b0d')}<td>${r[1]}</td><td class="m" style="${i==4?'color:#0a0b0d':''}">${r[3]}</td><td class="r p">${r[4]}</td>`})),36,82,480);
+  A(600,31,'<span style="font-weight:760;box-shadow:0 3px 0 var(--f)">Fahrer</span><span style="color:#ffffff99;margin-left:22px">Teams</span>','font-size:16px;font-weight:600');A(40,374,'Weiterscrollen bis Platz 20','color:#ffffffb8;font-size:14px')},
+ kalender(){bild('mel_NOR',ORA,'#0a0b0d','v');zur();nav(SA,2);
+  const l=[['mel','Melbourne','8. März'],['chn','Shanghai','15. März'],['suz','Suzuka','29. März'],['bhr','Bahrain','12. April'],['jed','Jeddah','19. April'],['mia','Miami','3. Mai'],['mtl','Montréal','24. Mai'],['mc','Monaco','7. Juni']];
+  l.forEach((r,i)=>{const x=40+(i%4)*216,y=i<4?92:252;A(x,y,um(r[0],118,74,`style="stroke-width:${i?2.5:5};stroke:${i?'#fff':ORA}"`));A(x,y+86,`<span class="gr" style="font-size:22px">${r[1]}</span><span style="font-size:14px;color:#ffffffb8">${r[2]}${i?'':', jetzt dran'}</span>`)})},
+ upgrades(){bild('wand_NOR',ORA,'#0a0b0d','w');zur();nav(SA,3);
+  worte(['Motor','Aerodynamik','Fahrwerk','Bremsen','Reifen und Traktion','Getriebe und ERS'],0,36,84,24,38,9);
+  A(36,352,'<b style="font:760 25px Arc;letter-spacing:-.03em">60 Punkte</b> übrig','white-space:nowrap');
+  A(330,94,'Stufe 1 von 5','font-weight:700;font-size:16px');A(330,122,[1,0,0,0,0].map(x=>`<i style="width:36px;height:8px;background:${x?'var(--f)':'#ffffff40'}"></i>`).join(''),'display:flex;gap:5px');
+  A(330,152,[['Topspeed','331','334 km/h'],['Beschleunigung','74','78']].map(r=>`<div style="padding:7px 0;white-space:nowrap"><span style="color:#ffffffb8;font-size:14px">${r[0]}</span><br><span style="font-size:19px;color:#ffffffa6">${r[1]}</span><span style="font:760 23px Arc;letter-spacing:-.03em;margin-left:14px">${r[2]}</span></div>`).join(''));kn('Motor verbessern, 14 Punkte')},
+ hub(){bild('spa_NOR',ORA,'#0a0b0d','w');zur();nav(['Fahrer','Teams','Ergebnisse','News','Kalender'],1);A(600,31,'<span style="font-weight:760;box-shadow:0 3px 0 var(--f)">F1</span><span style="color:#ffffff99;margin-left:22px">F2</span>','font-size:16px;font-weight:600');
+  const l=[['MER','Mercedes',312],['FER','Ferrari',286],['MCL','McLaren',271],['RBR','Red Bull',198],['WIL','Williams',87]];
+  tab(l.map((r,i)=>({t:`<td class="p" style="height:50px">${i+1}</td><td style="width:62px"><i style="display:block;width:44px;height:34px;background:url(../../../logos/${r[0]}.png) center/contain no-repeat"></i></td><td style="font-size:19px;font-weight:700">${r[1]}</td><td class="r p">${r[2]}</td>`})),36,82,440);
+  A(40,350,'Nächstes Rennen','color:#ffffffb8;font-size:14px');A(40,367,'Bahrain, 12. bis 14. März 2027','font-weight:700;font-size:17px');kn('Bahrain fahren')},
+ einst(){bild('spa_NOR',ORA,'#0a0b0d','x');zur();nav(['Einstellungen'],0);worte(['Bild','Ton','Steuerung','Zusatzinhalte','Spielstand','Allgemein'],0,36,80,25,36,12);
+  A(270,84,`<div class="z">Grafik<span class="o"><span>Schnell</span><b>Schön</b><span>Ultra</span></span></div><div class="z">Bildrate begrenzen<i class="sw an"></i></div><div class="z">Horizont waagerecht halten<i class="sw"></i></div><div class="z">Zeitfilter der Klassiker<i class="sw an"></i></div>`,'width:370px');A(270,292,'Das Bild rechts zeigt jede Stufe sofort.','color:#ffffffb8;font-size:14px')},
+ ton(){bild('spa_NOR',ORA,'#0a0b0d','x');zur();nav(['Einstellungen'],0);worte(['Bild','Ton','Steuerung','Zusatzinhalte','Spielstand','Allgemein'],1,36,80,25,36,12);
+  A(270,84,[['Musik',55],['Motor',80],['Effekte',70]].map(r=>`<div class="z">${r[0]}<span class="sl" style="--x:${r[1]}%"><i style="width:${r[1]}%"></i></span></div>`).join('')+'<div class="z">Rennmusik<span style="box-shadow:0 2px 0 #fff">Nächstes Lied</span></div><div class="z">Tonmischung<span>Standard</span></div>','width:370px')},
+ steuerung(){bild('spa_NOR',ORA,'#0a0b0d','x');zur();nav(['Einstellungen'],0);worte(['Bild','Ton','Steuerung','Zusatzinhalte','Spielstand','Allgemein'],2,36,80,25,36,12);
+  A(290,84,`<div class="z">Lenken<span class="o"><b>Neigen</b><span>Touch</span></span></div><div class="z">Ideallinie<span class="o"><span>Aus</span><b>Nur Bremsen</b><span>Voll</span></span></div><div class="z">Bremshilfe<i class="sw an"></i></div><div class="z">Auto-Gas<i class="sw"></i></div><div class="z">Neigung umkehren<i class="sw"></i></div><div class="z">Neigung<span style="box-shadow:0 2px 0 #fff">Jetzt geradestellen</span></div>`,'width:360px')},
+ pause(){bild('../../../textures/menue/st_spa.webp',ORA,'#0a0b0d','w');U.style.background='linear-gradient(90deg,#0a0b0df2,#0a0b0dd9 40%,#0a0b0db0)';
+  A(40,28,'Pause, Runde 2 von 5, Platz 7','font-weight:600;font-size:16px');worte(['Weiterfahren','Auf die Strecke setzen','Neu starten','Alle Einstellungen','Rennen beenden'],0,36,66,28,52,14);
+  A(500,66,`<div class="z">Grafik<span class="o"><span>Schnell</span><b>Schön</b><span>Ultra</span></span></div><div class="z">Lenken<span class="o"><b>Neigen</b><span>Touch</span></span></div><div class="z">Bremshilfe<i class="sw an"></i></div><div class="z">Auto-Gas<i class="sw"></i></div><div class="z">Musik<i class="sw an"></i></div><div class="z">Neigung<span style="box-shadow:0 2px 0 #fff">Jetzt geradestellen</span></div>`,'width:379px')},
+ ergebnis(){bild('spa_NOR',ORA);zur();N(`<h1 style="left:34px;top:78px;font-size:150px;letter-spacing:-.065em">P3</h1>`);A(40,226,'Auf dem Podium in Spa. Von Platz 10 gestartet, sieben Plätze gewonnen.');
+  A(40,268,W([['+4,218','auf den Sieger'],['1:46,902','beste Runde'],['15','Punkte']],'gap:34px'));A(40,364,'Alle Plätze','font-weight:700;font-size:16px');A(156,364,'Nochmal','font-weight:700;font-size:16px');A(252,364,'Zum Menü','font-weight:700;font-size:16px');kn('Nächstes Rennen: Hungaroring')},
+ plaetze(){bild('spa_NOR',ORA,'#0a0b0d','x');zur();nav(['Alle Plätze in Spa'],0);
+  const l=[['George Russell','MER','','1:46,410',2],['Charles Leclerc','FER','+2,904','1:46,655',1],['Alex Muster','MCL','+4,218','1:46,902',10],['Max Verstappen','RBR','+6,031','1:46,780',3],['Oscar Piastri','MCL','+7,540','1:47,015',5],['Lewis Hamilton','FER','+9,866','1:47,132',4],['Kimi Antonelli','MER','+11,207','1:47,204',6]];
+  A(338,66,'Abstand','font-size:13px;color:#ffffffb8');A(424,66,'Beste Runde','font-size:13px;color:#ffffffb8');A(520,66,'Start','font-size:13px;color:#ffffffb8');
+  tab(l.map((r,i)=>({ich:i==2,t:`<td class="p">${i+1}</td>${i==2?'<td class="st"><i style="background:#0a0b0d"></i></td>':st(r[1])}<td style="width:206px">${r[0]}</td><td class="r" style="width:86px">${r[2]||'Sieger'}</td><td class="r" style="width:96px">${r[3]}</td><td class="r">${r[4]}</td>`})),36,88,520)}
+};S[Q]();
+</script>

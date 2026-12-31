@@ -147,3 +147,9 @@ Plakat verworfen („hässlich“), Streckenmodell gestoppt (Nutzer: „Such and
 - Streckenauswahl: Name, eine Datenzeile, Leiste aus Streckenumrissen, ein Knopf in Teamfarbe. Start und Fahrzeugklasse: große Wörterliste, das Auto wechselt mit.
 - Fällt weg: Kacheln und schräge Felder, die Karriere-Übersicht (Karriere führt direkt zum nächsten Rennen). Bleibt: LED-Wand mit Animationen, Kamerafahrten, Fahrerwechsel, Teamlogos.
 - Bewegung per Code, keine Videos. Bestzeiten im Entwurf sind Platzhalter. Team- und Fahrerwahl, Karriere, Kalender, Einstellungen sind noch nicht im neuen Stil gezeichnet; Last am Handy noch nicht gemessen.
+
+### Entwurf 7, übrige Seiten (31.12.2026)
+Nutzer: „Ja, übrige Menüseiten in diesem Stil ausarbeiten“. Fünfzehn Seiten als Bild: `docs/bilder/menue/e7_rennen.jpg`, `e7_karriere.jpg`, `e7_einstellungen.jpg`, Quelle `tools/menue/entwurf7/seiten2.html?<name>`. Nichts eingebaut; Einbau erst nach Go.
+- Entfällt: Karriere-Übersicht Kart/F2/F1, Flaggen im Kalender (Streckenumrisse stattdessen).
+- Nicht gezeichnet, beim Einbau im selben Aufbau übernehmen: Zusatzinhalte, Spielstand, Allgemein, Fahrer, Ergebnisse und News im Hub, Hub-Kalender mit Filter und „Daten neu laden“, Helmansicht, F2-, Kart- und Legenden-Auswahl.
+- Lesbarkeit: Schrift links braucht einen Verlauf von links UND oben; Werte enden vor dem Auto (x unter 500), Einstellungszeilen vor x 650.
