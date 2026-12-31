@@ -18124,30 +18124,30 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
 }
 /* Höhe des gezeichneten Bodens über der Straßenhöhe (ELEV + bankY), je Streckenpunkt und alle 50 cm quer bis 15 m, aus den wirklichen Netzen abgelesen (Belag, Randsteine, Lack, Auslauf).
    Darauf stehen die Autos mit allen vier Rädern; vorher galt nur die gerechnete Straßenhöhe und Reifen steckten bis 20 cm in Randsteinen und Ausläufen. Vor speicherFrei() rechnen. */
-let BODT = null; const BOD_K = 61, BOD_M = 30;
+let BODT = null; const BOD_K = 145, BOD_M = 72; /* alle 25 cm bis 18 m neben der Mitte */
 function bodenTafel() {
   BODT = null; const Z = 4, G = new Map(), T = [], q0 = (x, z) => (x + 5000) * 20000 + z + 5000, V = new THREE.Vector3();
-  for (let i = 0; i < N; i += 2) for (let l = -16; l <= 16; l += 4) { const a = Math.floor((PX[i] + RX[i] * l) / Z), b = Math.floor((PZ[i] + RZ[i] * l) / Z); for (let u = -1; u <= 1; u++) for (let w = -1; w <= 1; w++) { const q = q0(a + u, b + w); if (!G.has(q)) G.set(q, []); } }
+  for (let i = 0; i < N; i += 2) for (let l = -18; l <= 18; l += 4) { const a = Math.floor((PX[i] + RX[i] * l) / Z), b = Math.floor((PZ[i] + RZ[i] * l) / Z); for (let u = -1; u <= 1; u++) for (let w = -1; w <= 1; w++) { const q = q0(a + u, b + w); if (!G.has(q)) G.set(q, []); } }
   const geh = o => { if (!o.visible) return; for (const c of o.children) geh(c); if (!o.isMesh || o.isInstancedMesh || o.userData.tree || !o.geometry.attributes.position) return;
-    const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || m.transparent || m.colorWrite === false || m.depthWrite === false) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || m.colorWrite === false) return; const lz = m.transparent || m.depthWrite === false ? 0.06 : 1; /* gemalte, durchsichtige Bodenlagen nur, wenn sie auf Straßenhöhe liegen */ if (lz < 1 && !o.userData.flat) return;
     const g = o.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, X = new Float32Array(p.count * 3); if (!p.array || !p.array.length) return;
     for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); X[3 * i] = V.x; X[3 * i + 1] = V.y; X[3 * i + 2] = V.z; }
     for (let i = 0; i + 2 < n; i += 3) {
       const a = 3 * (ix ? ix.getX(i) : i), b = 3 * (ix ? ix.getX(i + 1) : i + 1), c = 3 * (ix ? ix.getX(i + 2) : i + 2);
       const x0 = Math.floor(Math.min(X[a], X[b], X[c]) / Z), x1 = Math.floor(Math.max(X[a], X[b], X[c]) / Z), z0 = Math.floor(Math.min(X[a + 2], X[b + 2], X[c + 2]) / Z), z1 = Math.floor(Math.max(X[a + 2], X[b + 2], X[c + 2]) / Z); if (!((x1 - x0) * (z1 - z0) < 4e4)) continue;
       const ux = X[b] - X[a], uy = X[b + 1] - X[a + 1], uz = X[b + 2] - X[a + 2], vx = X[c] - X[a], vy = X[c + 1] - X[a + 1], vz = X[c + 2] - X[a + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; if (Math.abs(ny) < 1e-6 || Math.abs(ny) < 0.6 * Math.hypot(nx, ny, nz)) continue;
-      let t = -1; for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const l = G.get(q0(x, z)); if (!l) continue; if (t < 0) { t = T.length; T.push(X[a], X[a + 1], X[a + 2], X[b], X[b + 1], X[b + 2], X[c], X[c + 1], X[c + 2]); } l.push(t); }
+      let t = -1; for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const l = G.get(q0(x, z)); if (!l) continue; if (t < 0) { t = T.length; T.push(X[a], X[a + 1], X[a + 2], X[b], X[b + 1], X[b + 2], X[c], X[c + 1], X[c + 2], lz); } l.push(t); }
     } };
   trackGroup.updateMatrixWorld(true); geh(trackGroup);
   const D = new Float32Array(N * BOD_K);
   for (let i = 0; i < N; i++) { const e = FLAT ? 0 : ELEV[i]; for (let k = 0; k < BOD_K; k++) {
-    const lat = (k - BOD_M) / 2, x = PX[i] + RX[i] * lat, z = PZ[i] + RZ[i] * lat, l = G.get(q0(Math.floor(x / Z), Math.floor(z / Z))); if (!l) continue; const y0 = e + bankY(i, lat); let h = -9;
-    for (const t of l) { const d = (T[t + 5] - T[t + 8]) * (T[t] - T[t + 6]) + (T[t + 6] - T[t + 3]) * (T[t + 2] - T[t + 8]); if (!d) continue; const a = ((T[t + 5] - T[t + 8]) * (x - T[t + 6]) + (T[t + 6] - T[t + 3]) * (z - T[t + 8])) / d, b = ((T[t + 8] - T[t + 2]) * (x - T[t + 6]) + (T[t] - T[t + 6]) * (z - T[t + 8])) / d; if (a < -1e-6 || b < -1e-6 || a + b > 1.000001) continue; const y = a * T[t + 1] + b * T[t + 4] + (1 - a - b) * T[t + 7] - y0; if (y > h && y < 0.45) h = y; }
+    const lat = (k - BOD_M) / 4, x = PX[i] + RX[i] * lat, z = PZ[i] + RZ[i] * lat, l = G.get(q0(Math.floor(x / Z), Math.floor(z / Z))); if (!l) continue; const y0 = e + bankY(i, lat), hm = Math.abs(lat) < wallAt(i, lat < 0 ? -1 : 1) - 0.4 ? 0.9 : 0.45; let h = -9;
+    for (const t of l) { const d = (T[t + 5] - T[t + 8]) * (T[t] - T[t + 6]) + (T[t + 6] - T[t + 3]) * (T[t + 2] - T[t + 8]); if (!d) continue; const a = ((T[t + 5] - T[t + 8]) * (x - T[t + 6]) + (T[t + 6] - T[t + 3]) * (z - T[t + 8])) / d, b = ((T[t + 8] - T[t + 2]) * (x - T[t + 6]) + (T[t] - T[t + 6]) * (z - T[t + 8])) / d; if (a < -1e-6 || b < -1e-6 || a + b > 1.000001) continue; const y = a * T[t + 1] + b * T[t + 4] + (1 - a - b) * T[t + 7] - y0; if (y > h && y < hm && y < T[t + 9]) h = y; }
     if (h > -0.6) D[i * BOD_K + k] = h; } }
   BODT = D;
 }
 function bodenBei(d, lat) {
-  const f = modL(d) / DS, i0 = Math.floor(f) % N, i1 = (i0 + 1) % N, t = f - Math.floor(f), y = (FLAT ? 0 : ELEV[i0] + (ELEV[i1] - ELEV[i0]) * t) + bankY(i0, lat) * (1 - t) + bankY(i1, lat) * t, g = lat * 2 + BOD_M; if (g < 0 || g >= BOD_K - 1) return y;
+  const f = modL(d) / DS, i0 = Math.floor(f) % N, i1 = (i0 + 1) % N, t = f - Math.floor(f), y = (FLAT ? 0 : ELEV[i0] + (ELEV[i1] - ELEV[i0]) * t) + bankY(i0, lat) * (1 - t) + bankY(i1, lat) * t, g = lat * 4 + BOD_M; if (g < 0 || g >= BOD_K - 1) return y;
   const k = Math.floor(g), u = g - k, a = i0 * BOD_K + k, b = i1 * BOD_K + k; return y + (BODT[a] * (1 - u) + BODT[a + 1] * u) * (1 - t) + (BODT[b] * (1 - u) + BODT[b + 1] * u) * t;
 }
 /* Auto auf seine vier Räder stellen: Höhe, Nicken und Wanken als Abweichung von der Straßenlage, kurz geglättet wie von der Federung */
