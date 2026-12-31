@@ -24,7 +24,7 @@ const go=(t,u=1)=>`<div class="go" style="z-index:3;transform:translateX(${(1-au
 const S5={strecke:strecke,klasse:klasse,karriere:karriere,helm:helm,tabelle:tabelle,einst:einst,kalender:kalender};
 function strecke(t){const W=[['bra',0],['mc',3.2],['sgp',6.2],['spa',9.2]];let i=0;while(i<W.length-1&&t>=W[i+1][1])i++;const [k,t0]=W[i],d=t-t0,vor=i?W[i-1][0]:null,D=STR[k],wi=vor?aus(d/.55):1;
  if(vor&&wi<1){film(vor,t-W[i-1][1],-60*wi);g.save();schr(mix(960,-80,wi),1100);g.clip();film(k,d,mix(120,0,wi));g.restore();g.save();schr(mix(960,-80,wi)-7,mix(960,-80,wi));g.fillStyle='#e10600';g.fill();g.restore()}else film(k,d,0,0,915,412,1);
- dunkel([0,0,520,0,.78,0],[0,412,0,215,.88,0],[0,0,0,95,.5,0]);
+ dunkel([0,0,520,0,.78,0],[0,412,0,215,.88,0],[0,0,0,110,.62,0],[915,0,640,0,.45,0]);
  const e=vor?(d-.18)/.5:(d+.1)/.6;umriss(k,672,62,196,190,(d-.2)/1.1,d>1.5?((d-1.5)/7)%1:-1);
  const R=['mel','chn','suz','mia','mtl','mc','bcn','spa','sil','hun','zan','monza','baku','sgp','cota','bra','vegas','yas'],w=104,x=R.indexOf(k),xv=vor?R.indexOf(vor):x,mitte=mix(xv,x,aus(d/.5));
  g.save();g.beginPath();g.rect(0,300,690,112);g.clip();R.forEach((r,j)=>{const an=1-kl(Math.abs(j-mitte)),X=26+(j-mitte)*(w+6)+w+ 6+(j>mitte?an*0+kl(j-mitte)*34:0),B=w+an*34,Y=mix(334,324,an);if(X>700||X+B<-40)return;
@@ -37,7 +37,7 @@ function klasse(t){const K=[['kart','Kart','Sprintrennen auf vier Kartbahnen'],[
  dunkel([0,0,560,0,.86,0],[0,412,0,300,.55,0]);
  const mi=v>=0?mix(v,k,aus(d/.45)):k;let h=zurueck,y=58;K.forEach((z,j)=>{const an=1-kl(Math.abs(j-mi)),s=mix(42,70,an);h+=T(76,y,s,z[1],{o:mix(.55,1,an)});if(an>.5)h+=T(78,y+s*.98,16,z[2],{k:'n',o:an*2-1,c:'#e3e6eb'});y+=mix(54,104,an)});return h+go('Weiter',i?1:d/.6)}
 const SAI=['mel','chn','suz','bhr','jed','mia','mtl','mc','bcn','rbr','sil','spa','hun','zan','monza','mad','baku','sgp','cota','mex','bra','vegas','qat','yas'],ERG=[12,9,10,7,14,8,8,11,6,7,9,5,8,6];
-function karriere(t){film('monza',t);dunkel([0,0,560,0,.84,0],[0,412,0,200,.92,0]);const e=(t+.1)/.6;umriss('monza',690,74,180,170,(t-.2)/1.1,t>1.5?((t-1.5)/7)%1:-1);
+function karriere(t){film('monza',t);dunkel([0,0,560,0,.84,0],[0,412,0,200,.92,0],[0,0,0,110,.6,0],[915,0,640,0,.45,0]);const e=(t+.1)/.6;umriss('monza',690,74,180,170,(t-.2)/1.1,t>1.5?((t-1.5)/7)%1:-1);
  // Band der Saison: gefahrene Rennen mit Ergebnis, das nächste groß; läuft beim Öffnen von Melbourne bis Monza
  const w=62,mi=mix(7,14,aus((t-.1)/1.1));let h='';g.save();g.beginPath();g.rect(0,290,664,122);g.clip();SAI.forEach((r,j)=>{const an=1-kl(Math.abs(j-mi)),X=402+(j-mi)*(w+5)+(j>mi?kl(j-mi)*56:0),B=w+an*56,Y=mix(338,320,an);if(X>690||X+B<-20)return;
   g.save();g.beginPath();const s=9;g.moveTo(X+s,Y);g.lineTo(X+B+s,Y);g.lineTo(X+B,392);g.lineTo(X,392);g.closePath();g.clip();film('b_'+r,0,X-4,Y-4,B+18,84);g.fillStyle=j<14?'rgba(5,6,9,.5)':j>14?'rgba(5,6,9,.68)':'rgba(5,6,9,.12)';g.fillRect(X-10,Y,B+40,90);
