@@ -18122,7 +18122,7 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
   trackGroup.updateMatrixWorld(true); trackGroup.traverse(o => { o.matrixAutoUpdate = false; o.matrixWorldAutoUpdate = true; });
   for (const o of [FLYER.obj, WHEEL_ROT.obj, ...BW.map(x => x[0])]) if (o && o.parent) o.matrixAutoUpdate = true;   // bewegte Teile (Riesenrad, Lichtkegel, Fontänen)
 }
-/* Höhe des gezeichneten Bodens über der Straßenhöhe (ELEV + bankY), je Streckenpunkt und alle 50 cm quer bis 15 m, aus den wirklichen Netzen abgelesen (Belag, Randsteine, Lack, Auslauf).
+/* Höhe des gezeichneten Bodens über der Straßenhöhe (ELEV + bankY), je Streckenpunkt und alle 25 cm quer bis 18 m, aus den wirklichen Netzen abgelesen (Belag, Randsteine, Lack, Auslauf).
    Darauf stehen die Autos mit allen vier Rädern; vorher galt nur die gerechnete Straßenhöhe und Reifen steckten bis 20 cm in Randsteinen und Ausläufen. Vor speicherFrei() rechnen. */
 let BODT = null; const BOD_K = 145, BOD_M = 72; /* alle 25 cm bis 18 m neben der Mitte */
 function bodenTafel() {
@@ -18144,6 +18144,12 @@ function bodenTafel() {
     const lat = (k - BOD_M) / 4, x = PX[i] + RX[i] * lat, z = PZ[i] + RZ[i] * lat, l = G.get(q0(Math.floor(x / Z), Math.floor(z / Z))); if (!l) continue; const y0 = e + bankY(i, lat), hm = Math.abs(lat) < wallAt(i, lat < 0 ? -1 : 1) - 0.4 ? 0.9 : 0.45; let h = -9;
     for (const t of l) { const d = (T[t + 5] - T[t + 8]) * (T[t] - T[t + 6]) + (T[t + 6] - T[t + 3]) * (T[t + 2] - T[t + 8]); if (!d) continue; const a = ((T[t + 5] - T[t + 8]) * (x - T[t + 6]) + (T[t + 6] - T[t + 3]) * (z - T[t + 8])) / d, b = ((T[t + 8] - T[t + 2]) * (x - T[t + 6]) + (T[t] - T[t + 6]) * (z - T[t + 8])) / d; if (a < -1e-6 || b < -1e-6 || a + b > 1.000001) continue; const y = a * T[t + 1] + b * T[t + 4] + (1 - a - b) * T[t + 7] - y0; if (y > h && y < hm && y < T[t + 9]) h = y; }
     if (h > -0.6) D[i * BOD_K + k] = h; } }
+  /* Naht zwischen zwei Flächen: dort traf der Messpunkt nur das Raster rund 60 cm darunter, ein Rad sackte ein (Zandvoort m 3465). Einzelne Löcher bis drei Punkte Länge schließen. */
+  const E = D.slice(), hoch = (i, k, r) => { let m = -9; for (let u = 1; u < 4; u++) m = Math.max(m, E[((i + r * u + N) % N) * BOD_K + k]); return m; };
+  for (let i = 0; i < N; i++) for (let k = 0; k < BOD_K; k++) { const q = i * BOD_K + k, v = E[q]; let w = Math.min(hoch(i, k, -1), hoch(i, k, 1)); if (k > 1 && k < BOD_K - 2) w = Math.max(w, Math.min(Math.max(E[q - 1], E[q - 2]), Math.max(E[q + 1], E[q + 2]))); if (w - v > 0.08) D[q] = w; }
+  /* Ein Reifen ist rund 30 cm breit und liegt auf der höchsten Stelle darunter, an einer Belagskante also noch auf dem Asphalt. */
+  const F = D.slice();
+  for (let i = 0; i < N; i++) for (let k = 1; k < BOD_K - 1; k++) { const q = i * BOD_K + k, m = Math.max(F[q - 1], F[q + 1]); if (m - F[q] > 0.04) D[q] = m; }
   BODT = D;
 }
 function bodenBei(d, lat) {
