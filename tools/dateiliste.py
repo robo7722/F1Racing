@@ -9,7 +9,7 @@ neue Liste käme bei Spielern mit gespeichertem Stand nie an.
 """
 import hashlib, os, re, subprocess, sys
 ORDNER = ('textures/', 'sounds/', 'fahrer/', 'liveries/')
-ENDUNG = ('.jpg', '.png', '.webp', '.bin', '.glb', '.json', '.wav', '.mp3', '.webmanifest')
+ENDUNG = ('.jpg', '.png', '.webp', '.bin', '.glb', '.json', '.wav', '.mp3', '.woff2', '.webmanifest')
 EIGEN = ('max.mp3',)   # liegt im Musik-Speicher
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
