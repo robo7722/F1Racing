@@ -785,6 +785,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **„Hässliches und unnötiger Screen“ (Karriere-Übersicht):** Eine Seite, auf der es nichts zu entscheiden gibt, entfällt; der Knopf führt direkt zum nächsten Schritt.
 - **Auto steckt in Kurven im Boden:** Die Autos folgten nur der gerechneten Straßenhöhe in der Fahrzeugmitte. Belag, Randstein, Lack und Auslauf liegen höher. Jetzt steht jedes Auto über `bodenTafel()` und `radLage()` auf vier Radpunkten des gezeichneten Bodens. Neue Bodenflächen brauchen `userData.flat`, wenn sie durchsichtig sind. Prüfen mit `tools/pruefen/auto_boden.js` auf allen Strecken.
 
+- **„AI slop“, dreimal hässliche Menüs (Nutzer 31.12.):** Jedes Mal Screenshot, dunkler Verlauf, weiße Schrift, Kachelleiste, nur neu sortiert. Vor jeder Gestaltung Anleitung und Vorbilder studieren, mindestens zwei grundverschiedene Richtungen bauen, selbst hart kritisieren, erst dann zeigen. Regeln in `MENUE-ENTWURF.md`, Entwurf 6. Keine Videos.
 - **Höhentabelle neben der Fahrbahn hatte Löcher an den Nähten** zweier Streifen: ein leeres Feld aus den Nachbarfeldern füllen. An Belagskanten zählt die ganze Reifenbreite, nicht nur die Radmitte. Auffällige Messwerte erst je Rad einzeln nachsehen, viele waren Messfehler.
 - **Kameraruhe messen:** Auto und Kamera wackeln absichtlich zufällig; `Math.random` vorher festsetzen, sonst vergleicht man Zufall.
 - **`probe.py`:** `--size` mit Komma (`1098,696`, das Bild wird 200 px niedriger), Fahrzeugklasse im Rennen über `--ser`, nicht über `F1SER`.

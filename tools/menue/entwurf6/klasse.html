@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:BS;src:url(schrift/BigShoulders-Bold.ttf)}@font-face{font-family:BG;src:url(schrift/BricolageGrotesque-Bold.ttf)}@font-face{font-family:IS;src:url(schrift/InstrumentSans-Regular.ttf)}@font-face{font-family:IS;font-weight:700;src:url(schrift/InstrumentSans-Bold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:915px;height:412px;overflow:hidden;position:relative;font:400 15px/1.35 IS}
+.f{position:absolute;overflow:hidden}.f img{position:absolute}h2{position:absolute;font-weight:700;line-height:.85}.f p{position:absolute}
+.s{position:absolute;height:22px;background:radial-gradient(closest-side,#0008,#0000)}
+</style><body><script>
+const A=new URLSearchParams(location.search).get('a')||'plakat',U='../../../textures/menue/';
+const K=[['Formel 1','22 Autos, 25 Strecken','a_f1_FER_v','#e2243b','#fff'],['Formel 2','Gleiche Autos für alle','a_f2_F2_ART_v','#1f5fd1','#fff'],['Kart','Klein, laut und eng','a_kart_K_BLZ_v','#f4c21b','#1d1208'],['Legenden','Sechs Autos ab 1967','a_f1_H_LOT_v','#0d6b47','#fff']];
+if(A=='plakat'){const R=[[0,0,560,412],[560,0,355,138],[560,138,355,137],[560,275,355,137]];
+document.body.innerHTML=K.map((k,i)=>{const[x,y,w,h]=R[i],g=!i;return`<div class=f style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${k[3]};color:${k[4]}">
+<h2 style="left:${g?28:18}px;top:${g?58:16}px;font-family:BS;font-size:${g?150:50}px">${k[0]}</h2><p style="left:${g?30:18}px;${g?'top:196px;font-size:17px':'bottom:14px;width:110px'}">${k[1]}</p>
+<div class=s style="right:${g?20:6}px;bottom:${g?16:4}px;width:${g?500:210}px"></div><img src="${U+k[2]}.webp" style="${g?'width:520px;right:14px;bottom:16px':(i==2?'height:112px;right:24px;bottom:8px':'width:232px;right:4px;bottom:10px')}"></div>`}).join('')+'<b style="position:absolute;left:30px;top:16px;color:#fff">Zurück</b>'}
+</script>

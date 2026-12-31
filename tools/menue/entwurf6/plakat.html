@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><script src="../entwurf5/daten.js"></script><script src="gemein.js"></script>
+<style>
+@font-face{font-family:BS;src:url(schrift/BigShoulders-Bold.ttf)}@font-face{font-family:IS;src:url(schrift/InstrumentSans-Regular.ttf)}@font-face{font-family:IS;font-weight:700;src:url(schrift/InstrumentSans-Bold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:915px;height:412px;overflow:hidden;position:relative;font:400 16px/1.4 IS}
+.p{position:absolute;top:0;height:412px;overflow:hidden}
+h1{position:absolute;z-index:1;font:700 170px/.8 BS;letter-spacing:0;white-space:nowrap}
+.t{position:absolute;left:28px;bottom:90px;width:262px}.k{position:absolute;left:28px;bottom:28px;height:48px;padding:0 24px;border:0;font:700 18px IS}
+img{position:absolute}
+</style><body><script>
+const P={spa:{f:'#0d6b47',d:'#084a31',t:'#f2fbf6',x:'Eau Rouge geht bergauf durch den Wald, und oben siehst du nicht, wohin.',car:'FER',dreh:-1.45},
+mc:{pos:'left:470px;top:16px',w:350,h:330,f:'#e2243b',d:'#ae1328',t:'#fff',x:'Zwischen Leitplanken und Hafen ist kein Meter übrig.',car:'MCL',dreh:0},
+zan:{pos:'left:400px;top:24px',w:440,h:380,f:'#f26a0f',d:'#c24e00',t:'#fff',x:'Zwei Steilkurven in den Dünen, direkt am Meer.',car:'RBR',dreh:0},
+bcn:{f:'#f4c21b',d:'#cf9f00'},suz:{f:'#f1f3f5',d:'#d3d8dd'},hun:{f:'#2f8f5b',d:'#1f6d42'},mia:{f:'#17b8b0'},mtl:{f:'#1f5fd1'}};
+P.bcn.t=P.suz.t='#1d1208';
+const NAV={spa:['bcn','zan'],mc:['mtl','bcn'],zan:['hun','suz']};
+const k=new URLSearchParams(location.search).get('k')||'spa',N=NAV[k],o=P[k],s=STR[k];
+const rand=(q,l)=>`<div class=p style="${l}:0;width:44px;background:${P[q].f};color:${P[q].t||'#fff'}"><b style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font:700 24px BS;white-space:nowrap">${q=="hun"?"Budapest":STR[q].n}</b></div>`;
+document.body.innerHTML=rand(N[0],'left')+rand(N[1],'right')+`<div class=p style="left:44px;right:44px;background:${o.f};color:${o.t}">
+<div style="position:absolute;right:26px;top:22px">${band(k,235,152,{b:12,dreh:o.dreh,schatten:o.d,grenze:.3})}</div>
+<div style="position:absolute;left:28px;top:16px;font-weight:700;display:flex;gap:24px"><span>Zurück</span><span>Alle Strecken</span></div>
+<h1 style="left:26px;top:58px">${s.n}</h1>
+<p class=t>${o.x}<br><b>${s.km.replace(/(,\d)\d+/,'$1')}, ${s.t} Kurven</b></p><button class=k style="background:#fff;color:${o.d}">In ${s.n} fahren</button>
+<div style="position:absolute;right:30px;bottom:24px;width:500px;height:26px;background:radial-gradient(closest-side,#000a,#0000)"></div>
+<img src="../../../textures/menue/a_f1_${o.car}_v.webp" style="width:520px;right:6px;bottom:20px"></div>`;
+document.fonts.ready.then(()=>{const h=document.querySelector('h1');h.style.fontSize=Math.min(170,170*480/h.offsetWidth)+'px'});
+</script>

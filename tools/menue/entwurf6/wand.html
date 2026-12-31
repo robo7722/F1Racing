@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><script src="../entwurf5/daten.js"></script><script src="gemein.js"></script>
+<style>@font-face{font-family:BS;src:url(schrift/BigShoulders-Bold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:915px;height:412px;overflow:hidden;background:#fff;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}
+a{position:relative;overflow:hidden}a svg{position:absolute;right:8px;bottom:8px}b{position:absolute;left:10px;top:4px;font:700 30px/1 BS;letter-spacing:-.01em}</style><body><script>
+const F={mel:'#e8b21a',chn:'#8e1220',suz:'#f0f1f3',mia:'#12a7a2',mtl:'#1f5fd1',mc:'#e2243b',bcn:'#f4c21b',rbr:'#1f3f8f',sil:'#16325c',spa:'#0d6b47',hun:'#7fb23a',zan:'#f26a0f',monza:'#0a7a3c',mad:'#7a2fa0',baku:'#1b93c4',sgp:'#e0457b',cota:'#a8391f',mex:'#d4147a',bra:'#ffd21f',vegas:'#5a2a8c',qat:'#7d1f45',yas:'#1d6fb8',jed:'#0b7f6a',bhr:'#d9b27a'};
+const H={mel:1,suz:1,bcn:1,bra:1,bhr:1};
+document.body.innerHTML=Object.keys(F).map(k=>`<a style="background:${F[k]};color:${H[k]?'#17130a':'#fff'}">${band(k,92,50,{b:4.6,gl:4,lim:9,linie:'#0000',asphalt:H[k]?'#17130a':'#fff'}).replace(/<rect[^>]*>/,'')}<b>${({rbr:'Spielberg',hun:'Budapest',mex:'Mexiko'})[k]||STR[k].n}</b></a>`).join('');
+</script>

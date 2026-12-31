@@ -131,3 +131,10 @@ Angesehen: alle Menüseiten quer, 915 × 412. Reihenfolge nach Wirkung.
 - Ein geplanter Ablauf je Seite. Kein Hochschieben und Einblenden auf jedem Teil.
 - Bewegung zeigt, was sich geändert hat (Umriss, Punkte, Platz), und wird bei „Bewegung verringern“ abgeschaltet.
 - Häufige Aktionen reagieren sofort, ohne Übergang.
+
+## Entwurf 6: zwei neue Richtungen (31.12.2026, wartet auf Entscheidung, nichts eingebaut)
+Nutzer: „LERNE NEUE SKILLS UND ANLEITUNGEN WIE MAN GESTALTET. MACHE MIR DANN ANNEHMBARE VORSCHLÄGE STATT DEIN AI SLOP MENÜ“. Quelle in `tools/menue/entwurf6/`, Bilder `docs/bilder/menue/v6_*.jpg`.
+- **Plakat:** jede Strecke eine eigene Farbfläche, sehr großer Name, freigestelltes Auto, Fahrbahn mit Randsteinen, Nachbarstrecken als Farbstreifen am Rand. Dazu Übersicht aller Strecken und Seite Fahrzeugklasse.
+- **Streckenmodell:** Architekturmodell der Strecke aus den Spieldaten (Gelände, Häuser, Boote, Wald). Je Strecke ein eigenes Modell als fertiges Bild; Häuser aus OpenStreetMap (ODbL, Quelle bei Einbau nennen).
+- **Fiele weg:** LED-Wand und sichtbare Filterleiste nur auf der Streckenauswahl (bleiben bei Auto, Fahrer, Rennen), Karriere-Übersicht. Offen: Platz für Upgrades, Nordschleife und Kartstrecken in der Übersicht.
+- **Gestaltungsregeln** (Skill `frontend-design`, Vorbilder auf interfaceingame.com): eine mutige Idee, Rest ruhig; helle oder satte Fläche statt dunklem Schleier über einem Screenshot; ein Hauptknopf; Normalschreibung; nichts unter 13 px; keine Etiketten in Großbuchstaben, Pfeile, gleichförmigen Schattenkarten, Neonakzente auf Schwarz. Probe: Passt die Seite zu jedem beliebigen Spiel, ist sie durchgefallen.
