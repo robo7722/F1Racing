@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><script src="../entwurf5/daten.js"></script><script src="../entwurf6/gemein.js"></script>
+<style>
+@font-face{font-family:Arc;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}body{width:915px;height:412px;overflow:hidden;background:#000;color:#fff;font:500 15px/1.35 Arc;position:relative}
+#b{position:absolute;left:0;top:0;width:915px;height:412px;object-fit:cover}
+#u{position:absolute;inset:0;background:linear-gradient(#0a0b0d00 60%,#0a0b0dd9 86%,#0a0b0d)}
+#u.w{background:linear-gradient(90deg,#0a0b0de0,#0a0b0db0 24%,#0a0b0d00 47%)}
+h1{position:absolute;left:36px;bottom:104px;font-size:64px;line-height:.9;font-weight:800;font-stretch:120%;letter-spacing:-.045em;white-space:nowrap}
+#i{position:absolute;left:40px;bottom:80px;font-size:15px;font-weight:560}
+#r{position:absolute;left:32px;bottom:14px;width:610px;height:58px;display:flex;gap:6px;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}
+#r svg{min-width:0;width:68px;flex:0 0 68px;height:58px;overflow:visible;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;opacity:.5}
+#r svg.an{opacity:1;stroke-width:4;stroke:var(--f);flex-basis:80px}
+#w{position:absolute;left:36px;top:50%;transform:translateY(-50%);font-weight:760;font-stretch:118%;letter-spacing:-.035em;line-height:1.02;white-space:nowrap}
+#w p{font-size:38px;color:#ffffff8c;padding:5px 0}#w p.an{font-size:58px;color:#fff;font-weight:800}
+#w small{display:block;font:560 15px/1.35 Arc;letter-spacing:0;margin:5px 0 7px;color:#fff}
+#k{position:absolute;right:26px;bottom:18px;height:50px;padding:0 28px;background:var(--f);color:var(--t,#fff);font:760 18px/50px Arc;letter-spacing:-.01em;border-radius:4px}
+#z{position:absolute;left:36px;top:18px;width:44px;height:44px;display:grid;place-items:center;background:#0a0b0db0;border-radius:4px}
+</style><body><img id="b"><div id="u"></div><script>
+const KL=['Formel 1','Formel 2','Kart','Legenden'],HA=['Rennen','Karriere','Zeitfahren','Einstellungen'];
+const P={
+ mc:{b:'mc_LEC',h:'Monaco',f:'#e0141e',i:'3,337 km, 5 Runden. Deine Bestzeit 1:14,302',r:['mc','bcn','rbr','sil','spa','hun','zan','monza'],t:'Fahren'},
+ spa:{b:'spa_NOR',h:'Spa',f:'#ff8000',d:'#0a0b0d',i:'7,004 km, 3 Runden. Deine Bestzeit 1:46,118',r:['spa','hun','zan','monza','mad','baku','sgp','cota'],t:'Fahren'},
+ vegas:{b:'vegas_RUS',h:'Las Vegas',f:'#00d2be',d:'#0a0b0d',i:'6,201 km, 5 Runden. Noch keine Bestzeit',r:['vegas','qat','yas','mel','chn','suz','bhr','jed'],t:'Fahren'},
+ f1:{b:'mc_LEC',w:KL,a:0,f:'#e0141e',i:'Elf Teams, die Saison 2026',t:'Team wählen'},
+ f2:{b:'zan_CAM',w:KL,a:1,f:'#ffd800',d:'#0a0b0d',i:'Gleiche Autos, enge Rennen',t:'Team wählen'},
+ kart:{b:'wack_MLE',w:KL,a:2,f:'#e0141e',i:'Kurze Strecken, viel Rutschen',t:'Kart wählen'},
+ leg:{b:'monza_SEN',w:KL,a:3,f:'#e0141e',i:'Sechs Klassiker und der Roadster',t:'Auto wählen'},
+ haupt:{b:'spa_NOR',w:HA,a:0,f:'#ff8000',d:'#0a0b0d',i:'Zuletzt: Spa, McLaren, 3 Runden',t:'Weiterfahren',s:1}
+}[location.search.slice(1)];
+const N=e=>document.body.insertAdjacentHTML('beforeend',e),B=document.body.style;B.setProperty('--f',P.f);if(P.d)B.setProperty('--t',P.d);window.warten=1;const im=document.getElementById('b');im.onload=()=>window.warten=0;im.src='bild/'+P.b+'.jpg';
+if(!P.s)N('<div id="z"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.4"><path d="M13 3 6 10l7 7"/></svg></div>');
+if(P.w){u.className='w';N('<div id="w">'+P.w.map((x,i)=>`<p class="${i==P.a?'an':''}">${x}${i==P.a?`<small>${P.i}</small>`:''}</p>`).join('')+'</div>')}
+else N(`<h1>${P.h}</h1><div id="i">${P.i}</div><div id="r">`+P.r.map((k,i)=>`<svg class="${i?'':'an'}"><path transform="translate(${i?8:6} ${i?9:5})" d="${glatt(punkte(k,i?52:66,i?40:48))}"/></svg>`).join('')+'</div>');
+N(`<div id="k">${P.t}</div>`);
+</script>

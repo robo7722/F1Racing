@@ -141,3 +141,9 @@ Nutzer: „LERNE NEUE SKILLS UND ANLEITUNGEN WIE MAN GESTALTET. MACHE MIR DANN A
 
 ## Stand nach Entwurf 6 (31.12.2026)
 Plakat verworfen („hässlich“), Streckenmodell gestoppt (Nutzer: „Such anderes Design“). Entwurf 7 geht von der LED-Wand aus, Quelle `tools/menue/entwurf7/`.
+
+## Entwurf 7 „Studio“ (31.12.2026, zu „Such anderes Design“), wartet auf Go
+- Alle Seiten spielen im vorhandenen 3D-Studio: Die LED-Wand zeigt die gewählte Strecke, das eigene Auto steht davor, beides spiegelt sich im Boden. Bilder: `docs/bilder/menue/e7_strecke.jpg`, `e7_start_klasse.jpg`, Quelle `tools/menue/entwurf7/`.
+- Streckenauswahl: Name, eine Datenzeile, Leiste aus Streckenumrissen, ein Knopf in Teamfarbe. Start und Fahrzeugklasse: große Wörterliste, das Auto wechselt mit.
+- Fällt weg: Kacheln und schräge Felder, die Karriere-Übersicht (Karriere führt direkt zum nächsten Rennen). Bleibt: LED-Wand mit Animationen, Kamerafahrten, Fahrerwechsel, Teamlogos.
+- Bewegung per Code, keine Videos. Bestzeiten im Entwurf sind Platzhalter. Team- und Fahrerwahl, Karriere, Kalender, Einstellungen sind noch nicht im neuen Stil gezeichnet; Last am Handy noch nicht gemessen.
