@@ -10196,7 +10196,7 @@ function pitZone(i, side) { if (TRK.noPit || side !== (TRK.pitOut ? -inSign : in
 var WZ_LISTE;   /* var: das Laden beginnt vor dieser Zeile */ 
 async function wzLaden(key, liste) { if (liste) WZ_LISTE = liste; const L = (WZ_LISTE || {})[key] || []; for (const k in ACG) if (k.startsWith('wz_') && !L.includes(k.slice(3))) delete ACG[k];
   await Promise.all(L.filter(k => !ACG['wz_' + k]).map(k => new Promise(ok => { const i = new Image(); i.onload = () => { ACG['wz_' + k] = i; ok(); }; i.onerror = () => ok(); i.src = `textures/wz_${k}.jpg`; }))); }
-function buildTrack(key) { BID++;
+function buildTrack(key) { BID++; BODT = null;
   const _bt0 = performance.now(); TRK = TRACKS[key]; TH = THEMES[TRK.theme]; WX.th0 = TH; WX.lamps.length = 0; WX.imps.length = 0; LOWER = ['chn', 'bhr', 'jed', 'mia', 'bcn', 'hun', 'zan', 'mad', 'baku', 'cota', 'mex', 'bra', 'qat'].includes(key) ? 1.2 : 4;   /* neue Strecken: Gelände hinter der Wand nur 1,2 m statt 4 m absenken – wo das Geländeband fehlt, schwebten sonst Bäume über einer 4-m-Senke */
   trackGroup.traverse(o => {
     if (o.geometry) o.geometry.dispose();
@@ -18118,8 +18118,46 @@ const lawn = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math
   try { nahTeile(trackGroup); } catch (e) { console.warn('nahTeile', e); }
   buildEvict(trackGroup); for (const e of EVICT) e.m.userData.evRef = e;
   // feste Objekte (Bäume, Felsen, Absperrungen, Gebäude …): Positionen nur einmal beim Laden berechnen, nicht mehr in jedem Bild
+  try { bodenTafel(); } catch (e) { console.warn('bodenTafel', e); }
   trackGroup.updateMatrixWorld(true); trackGroup.traverse(o => { o.matrixAutoUpdate = false; o.matrixWorldAutoUpdate = true; });
   for (const o of [FLYER.obj, WHEEL_ROT.obj, ...BW.map(x => x[0])]) if (o && o.parent) o.matrixAutoUpdate = true;   // bewegte Teile (Riesenrad, Lichtkegel, Fontänen)
+}
+/* Höhe des gezeichneten Bodens über der Straßenhöhe (ELEV + bankY), je Streckenpunkt und alle 50 cm quer bis 15 m, aus den wirklichen Netzen abgelesen (Belag, Randsteine, Lack, Auslauf).
+   Darauf stehen die Autos mit allen vier Rädern; vorher galt nur die gerechnete Straßenhöhe und Reifen steckten bis 20 cm in Randsteinen und Ausläufen. Vor speicherFrei() rechnen. */
+let BODT = null; const BOD_K = 61, BOD_M = 30;
+function bodenTafel() {
+  BODT = null; const Z = 4, G = new Map(), T = [], q0 = (x, z) => (x + 5000) * 20000 + z + 5000, V = new THREE.Vector3();
+  for (let i = 0; i < N; i += 2) for (let l = -16; l <= 16; l += 4) { const a = Math.floor((PX[i] + RX[i] * l) / Z), b = Math.floor((PZ[i] + RZ[i] * l) / Z); for (let u = -1; u <= 1; u++) for (let w = -1; w <= 1; w++) { const q = q0(a + u, b + w); if (!G.has(q)) G.set(q, []); } }
+  const geh = o => { if (!o.visible) return; for (const c of o.children) geh(c); if (!o.isMesh || o.isInstancedMesh || o.userData.tree || !o.geometry.attributes.position) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || m.transparent || m.colorWrite === false || m.depthWrite === false) return;
+    const g = o.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, X = new Float32Array(p.count * 3); if (!p.array || !p.array.length) return;
+    for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); X[3 * i] = V.x; X[3 * i + 1] = V.y; X[3 * i + 2] = V.z; }
+    for (let i = 0; i + 2 < n; i += 3) {
+      const a = 3 * (ix ? ix.getX(i) : i), b = 3 * (ix ? ix.getX(i + 1) : i + 1), c = 3 * (ix ? ix.getX(i + 2) : i + 2);
+      const x0 = Math.floor(Math.min(X[a], X[b], X[c]) / Z), x1 = Math.floor(Math.max(X[a], X[b], X[c]) / Z), z0 = Math.floor(Math.min(X[a + 2], X[b + 2], X[c + 2]) / Z), z1 = Math.floor(Math.max(X[a + 2], X[b + 2], X[c + 2]) / Z); if (!((x1 - x0) * (z1 - z0) < 4e4)) continue;
+      const ux = X[b] - X[a], uy = X[b + 1] - X[a + 1], uz = X[b + 2] - X[a + 2], vx = X[c] - X[a], vy = X[c + 1] - X[a + 1], vz = X[c + 2] - X[a + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; if (Math.abs(ny) < 1e-6 || Math.abs(ny) < 0.6 * Math.hypot(nx, ny, nz)) continue;
+      let t = -1; for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const l = G.get(q0(x, z)); if (!l) continue; if (t < 0) { t = T.length; T.push(X[a], X[a + 1], X[a + 2], X[b], X[b + 1], X[b + 2], X[c], X[c + 1], X[c + 2]); } l.push(t); }
+    } };
+  trackGroup.updateMatrixWorld(true); geh(trackGroup);
+  const D = new Float32Array(N * BOD_K);
+  for (let i = 0; i < N; i++) { const e = FLAT ? 0 : ELEV[i]; for (let k = 0; k < BOD_K; k++) {
+    const lat = (k - BOD_M) / 2, x = PX[i] + RX[i] * lat, z = PZ[i] + RZ[i] * lat, l = G.get(q0(Math.floor(x / Z), Math.floor(z / Z))); if (!l) continue; const y0 = e + bankY(i, lat); let h = -9;
+    for (const t of l) { const d = (T[t + 5] - T[t + 8]) * (T[t] - T[t + 6]) + (T[t + 6] - T[t + 3]) * (T[t + 2] - T[t + 8]); if (!d) continue; const a = ((T[t + 5] - T[t + 8]) * (x - T[t + 6]) + (T[t + 6] - T[t + 3]) * (z - T[t + 8])) / d, b = ((T[t + 8] - T[t + 2]) * (x - T[t + 6]) + (T[t] - T[t + 6]) * (z - T[t + 8])) / d; if (a < -1e-6 || b < -1e-6 || a + b > 1.000001) continue; const y = a * T[t + 1] + b * T[t + 4] + (1 - a - b) * T[t + 7] - y0; if (y > h && y < 0.45) h = y; }
+    if (h > -0.6) D[i * BOD_K + k] = h; } }
+  BODT = D;
+}
+function bodenBei(d, lat) {
+  const f = modL(d) / DS, i0 = Math.floor(f) % N, i1 = (i0 + 1) % N, t = f - Math.floor(f), y = (FLAT ? 0 : ELEV[i0] + (ELEV[i1] - ELEV[i0]) * t) + bankY(i0, lat) * (1 - t) + bankY(i1, lat) * t, g = lat * 2 + BOD_M; if (g < 0 || g >= BOD_K - 1) return y;
+  const k = Math.floor(g), u = g - k, a = i0 * BOD_K + k, b = i1 * BOD_K + k; return y + (BODT[a] * (1 - u) + BODT[a + 1] * u) * (1 - t) + (BODT[b] * (1 - u) + BODT[b + 1] * u) * t;
+}
+/* Auto auf seine vier Räder stellen: Höhe, Nicken und Wanken als Abweichung von der Straßenlage, kurz geglättet wie von der Federung */
+const RADH = [0, 0, 0, 0];
+function radLage(c, dt, nick, roll) {
+  const i = c.idx, sh = Math.sin(c.h), ch = Math.cos(c.h), ft = sh * TX[i] + ch * TZ[i], fr = sh * RX[i] + ch * RZ[i], qt = ch * TX[i] - sh * TZ[i], qr = ch * RX[i] - sh * RZ[i], s = c.mesh.camS || 1, l = 1.7 * s, b = 0.77 * s;
+  for (let k = 0; k < 4; k++) { const v = k < 2 ? l : -l, q = k & 1 ? -b : b; RADH[k] = bodenBei(c.d + ft * v + qt * q, c.lat + fr * v + qr * q); }
+  const m = (RADH[0] + RADH[1] + RADH[2] + RADH[3]) / 4, n = (RADH[0] + RADH[1] - RADH[2] - RADH[3]) / (4 * l), w = (RADH[0] + RADH[2] - RADH[1] - RADH[3]) / (4 * b), r = Math.abs(RADH[0] - (m + n * l + w * b));
+  const y = m + Math.max(0, r - 0.006) - c.ey, p = n - nick, a = Math.atan(w) - roll, B = c.radL || (c.radL = { y, p, a, k: y }), k = dt > 0 && Math.abs(y - B.y) < 0.4 ? 1 - Math.exp(-dt * 24) : 1;
+  B.y += (y - B.y) * k; B.p += (p - B.p) * k; B.a += (a - B.a) * k; B.k += (y - B.k) * (k < 1 ? 1 - Math.exp(-dt * 5) : 1); return B;
 }
 /* ======================= Gebackene Schatten + Umgebungsverdeckung =======================
    Beim Laden der Strecke einmal berechnet: die Sonne (bzw. das Flutlicht) wirft von allen statischen Objekten Schatten auf Strecke und Gelände,
@@ -20247,11 +20285,12 @@ function step(dt) {
 function updateMeshes(dt) {
   for (const c of cars) {
     const m = c.mesh;
-    c.ey = elevAt(c) + bankAt(c); if (ZONEH.length && Math.abs(c.lat) > HW[c.idx] + 0.3) { const zh = zoneH(c.x, c.z); if (zh !== null) c.ey = zh + 0.09; } const fw = Math.sin(c.h) * TX[c.idx] + Math.cos(c.h) * TZ[c.idx];
+    c.ey = elevAt(c) + bankAt(c); if (!BODT && ZONEH.length && Math.abs(c.lat) > HW[c.idx] + 0.3) { const zh = zoneH(c.x, c.z); if (zh !== null) c.ey = zh + 0.09; } const fw = Math.sin(c.h) * TX[c.idx] + Math.cos(c.h) * TZ[c.idx];
     let roll = 0; if (BANK && BANK[c.idx]) { const l0 = c.lat; c.lat = l0 + 0.4; const hp = bankAt(c); c.lat = l0 - 0.4; const hm = bankAt(c); c.lat = l0; roll = Math.atan((hp - hm) / 0.8 * (Math.cos(c.h) * RX[c.idx] - Math.sin(c.h) * RZ[c.idx])); }
+    let nick = FLAT ? 0 : SLOPE[c.idx] * fw; c.eyK = c.ey; if (BODT) { const B = radLage(c, dt, nick, roll); c.eyK += B.k; c.ey += B.y; nick += B.p; roll += B.a; }
     m.g.position.set(c.x, c.ey, c.z); /* Nur Darstellung (Physik unverändert): Räder schlagen so weit ein, wie es zur gefahrenen Kurve passt, dazu ein kleiner Anteil vom Lenkbefehl; die Hinterachse folgt der Spur, statt nach außen zu schwenken */
     { const yr = running ? c.yawR || 0 : 0, vv = Math.max(c.v || 0, 4), kr = yr / vv, k = Math.min(1, dt * 12), st = clamp(Math.atan(3.4 * kr) * 1.15 - (c.steer || 0) * 0.1, -0.42, 0.42), sc = clamp(Math.atan(1.7 * kr), -0.09, 0.09); m.lenkV = (m.lenkV || 0) + (st - (m.lenkV || 0)) * k; m.schwV = (m.schwV || 0) + (sc - (m.schwV || 0)) * k; }
-    m.g.rotation.set(FLAT ? 0 : -Math.atan(SLOPE[c.idx] * fw), c.h - (c === pl && S.cam > 1 ? 0 : m.schwV), roll);
+    m.g.rotation.set(-Math.atan(nick), c.h - (c === pl && S.cam > 1 ? 0 : m.schwV), roll);
     m.fl.rotation.y = m.fr.rotation.y = m.lenkV;
     c.spin = (c.spin + (c.v || 0) * dt / (m.wr || 0.36)) % (Math.PI * 2);   // echte Raddrehzahl, ohne Deckel
     if (m.mkF1) f1Own(m, c === pl);
@@ -20708,7 +20747,7 @@ function updateCamera(dt) {
     camera.position.copy(TCAM.sp); camera.lookAt(TCAM.st);
     if (camera.fov !== 50) { camera.fov = 50; camera.updateProjectionMatrix(); }
   } else {
-    const p = pl; tx = p.x; tz = p.z; const ey = p.ey || 0, sl = FLAT ? 0 : SLOPE[p.idx]; camTY = ey;
+    const p = pl; tx = p.x; tz = p.z; const ey = p.eyK || 0, sl = FLAT ? 0 : SLOPE[p.idx]; camTY = ey;
     camH += wrapA(p.h - camH) * (1 - Math.exp(-dt * (S.cam === 2 || S.cam === 3 ? 14 : 5.2)));
     camOrb += ((GP.rx || 0) * Math.PI * (S.cam === 2 ? 65 / 180 : S.cam === 3 ? 0 : 1) - camOrb) * Math.min(1, dt * 7); camPit += ((GP.ry || 0) - camPit) * Math.min(1, dt * 7);   // rechter Stick: um das Auto drehen / Blick im Cockpit
     const oh = camH + (S.cam === 2 || S.cam === 3 ? 0 : camOrb), fx = Math.sin(oh), fz = Math.cos(oh);
