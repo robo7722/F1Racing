@@ -115,3 +115,19 @@ Eingebaut auf `grafik-modelle`, geprüft bei 915 x 412 (Deutsch und Englisch, je
 - Go „Beide Seiten einbauen“. Seiten `klasse` und `neu` in `M3P`, Felder aus `m3feld`, Bilder `textures/menue/kl_*.webp` und `helm_<farbe>.webp`.
 - Weg: Schnelles Rennen oder Zeitfahren, Kategorie, Auto, Fahrer, Strecke, Rennen. Die Klassenreiter auf der Autoseite entfallen, Legenden sind die vierte Kategorie.
 - Prüfen: `tools/menue/pruefen.js` enthält beide Seiten. Bilder: `docs/bilder/menue/p49_eingebaut_*.jpg`.
+
+## Durchsicht aller Seiten (P55, 31.12.2026)
+Angesehen: alle Menüseiten quer, 915 × 412. Reihenfolge nach Wirkung.
+1. **Kategorien, Karriere-Übersicht:** Standbilder in schrägen Feldern. Neu: ein Film aus dem Spiel über die ganze Seite, die Auswahl wechselt ihn; die Übersicht entfällt.
+2. **Streckenauswahl:** kleine Kacheln, Auto ohne Bezug zur Strecke. Neu: Film der Strecke, der Umriss zeichnet sich.
+3. **Neue Karriere:** Farbtafel statt Helm. Neu: großer Helm, der die Farbe sofort annimmt.
+4. **Saison (Rennen, Tabelle, Kalender):** halbleere Listen auf dunklem Foto. Neu: nächste Strecke groß, Tabelle mit Punktebalken, Kalender als Band.
+5. **F1 Hub, Kalender:** Kalenderseite noch im alten Aussehen, sehr kleine Schrift, technische Statuszeilen sichtbar.
+6. **Einstellungen:** ordentlich, aber nur graue Balken; Vorschau zeigt nicht, was sich ändert.
+7. **Pause, Ergebnis:** tragen schon, brauchen nur den geplanten Ablauf (Platzziffer, dann Liste).
+
+### Regeln für Bewegung
+- Antworten auf eine Berührung unter 300 ms, schnell los und weich aus; nur Lage und Deckkraft bewegen; jederzeit unterbrechbar.
+- Ein geplanter Ablauf je Seite. Kein Hochschieben und Einblenden auf jedem Teil.
+- Bewegung zeigt, was sich geändert hat (Umriss, Punkte, Platz), und wird bei „Bewegung verringern“ abgeschaltet.
+- Häufige Aktionen reagieren sofort, ohne Übergang.

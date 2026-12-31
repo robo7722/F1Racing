@@ -780,6 +780,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 
 - **Autoseite schwarz nach einer neuen Seite ohne Studio (30.12.):** `showScreen` zeichnet beim Verlassen die alte Seite noch einmal, `m3studio` schaltete dabei das neue Studio ab. Seiten außerhalb von `M3STUDIO` schalten nur ab, wenn auch die Zielseite (`MENU.scr`) kein Studio hat. Nach jeder neuen Menüseite Hin- und Rückweg ansehen.
 
+### Menü wirkt billig, Auto steckt im Boden (Nutzer 31.12.)
+- **„Keine Animationen, sieht richtig billig aus“, „Auch Design“ (Nutzer):** Standbilder in schrägen Feldern, halbleere dunkle Seiten und dieselbe graue Kachel für alles wirken billig, auch wenn nichts überläuft. Je Seite ein großes Motiv in Bewegung (Aufnahme aus dem Spiel oder LED-Wand) und genau ein geplanter Ablauf beim Öffnen; keine verstreuten Einblendungen auf jedem Teil. Regeln in `MENUE-ENTWURF.md`.
+- **„Hässliches und unnötiger Screen“ (Karriere-Übersicht):** Eine Seite, auf der es nichts zu entscheiden gibt, entfällt; der Knopf führt direkt zum nächsten Schritt.
+- **Auto steckt in Kurven im Boden:** Die Autos folgten nur der gerechneten Straßenhöhe in der Fahrzeugmitte. Belag, Randstein, Lack und Auslauf liegen höher. Jetzt steht jedes Auto über `bodenTafel()` und `radLage()` auf vier Radpunkten des gezeichneten Bodens. Neue Bodenflächen brauchen `userData.flat`, wenn sie durchsichtig sind. Prüfen mit `tools/pruefen/auto_boden.js` auf allen Strecken.
+
 ### Bedienung mit mehreren Fingern (30.12.)
 - **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
 - **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.
