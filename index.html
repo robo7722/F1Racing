@@ -1632,6 +1632,18 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 #hub.m3on .xp .xny { margin-top: 4px; } #hub.m3on .xp :is(.xny h2, .xny h2 b) { font-size: 22px; font-weight: 760; color: #fff; }
 #hub.m3on .xp :is(.xtag, .xspr) { background: none !important; border: 0; padding: 0; min-width: 0; font-size: 14px !important; font-weight: 700; color: #ffffffb8; } #hub.m3on .xp .xspr { margin-left: 10px; }
 #hub.m3on .xp .xaside .xchip { flex: 0 0 auto; padding-right: 18px; font-size: 16px; } #hub.m3on .xp #hub-rl { align-self: flex-start; }
+/* Meldung und Saisonende im Stil des Studios */
+.toast{left:auto!important;right:26px!important;top:16px!important;transform:translateY(-12px)!important;padding:11px 16px!important;border:0!important;border-radius:4px!important;background:#16181d!important;box-shadow:none!important;font:640 15px Arc,system-ui,sans-serif!important;letter-spacing:-.01em;transition:opacity .2s,transform .2s!important}
+.toast.on{transform:none!important}
+#congrats,#congrats *{font-family:Arc,system-ui,sans-serif!important;font-style:normal!important;text-transform:none!important}
+#congrats{background-image:linear-gradient(0deg,color-mix(in srgb,var(--tc,#e10600) 30%,#08090b),#08090b 62%)!important}
+#congrats .cgtro{display:none}#congrats .cgcard{width:100%;height:100%;box-sizing:border-box;padding:0 clamp(26px,4.4vw,60px);text-align:left;display:flex;flex-direction:column;justify-content:center;animation:none}
+#congrats #cgKick{margin:0 0 6px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:#fff}
+#congrats #cgName{margin:0;font-size:clamp(44px,8.4vw,86px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+#congrats #cgTeam{margin:8px 0 22px;font-size:16px;font-weight:560;letter-spacing:0;color:#ffffffc7}
+#congrats .cgstats{justify-content:flex-start;gap:34px;margin:0}#congrats .cgstats div{min-width:0;padding:0;background:none;border:0}
+#congrats .cgstats b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}#congrats .cgstats small{font-size:14px;letter-spacing:0;color:#ffffffc7}
+#congrats #cgOk{position:absolute;right:26px;bottom:18px;height:50px;min-width:0;padding:0 28px;border:0!important;border-radius:4px!important;background:#fff!important;color:#0a0b0d!important;box-shadow:none!important;font-size:18px!important;font-weight:760!important;letter-spacing:-.01em!important;clip-path:none!important;transform:none!important}#congrats #cgConf{left:45%}#congrats #cgOk span{display:none!important}
 /* M3-CSS-ENDE */
 /* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
 :is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
@@ -21166,8 +21178,8 @@ function careerSeasonEnd(myPos) {
   if (CHP.done) return;
   const t = CHP.ser; CHP.done = true; CHP.finalPos = myPos; CAREER.seasons[t]++; CAREER.best[t] = Math.min(CAREER.best[t] || 99, myPos);
   let msg = '';
-  if (t === 'kart') { if (myPos <= 3) { if (!CAREER.unlock.f2) msg = 'Formula 2 freigeschaltet!'; CAREER.unlock.f2 = true; } else msg = 'Für die Formula 2 brauchst du einen Platz unter den Top 3.'; }
-  if (t === 'f2') { if (myPos <= 3) { if (!CAREER.unlock.f1) msg = 'Formula 1 freigeschaltet!'; CAREER.unlock.f1 = true; msg += (msg ? ' ' : '') + (myPos === 1 ? 'Alle F1-Teams stehen dir offen.' : myPos === 2 ? 'Mittelfeld- und Hinterbänkler-Teams stehen dir offen.' : 'Cadillac, Aston Martin und Audi stehen dir offen.'); } else msg = 'Für die Formula 1 brauchst du einen Platz unter den Top 3.'; }
+  if (t === 'kart') { if (myPos <= 3) { if (!CAREER.unlock.f2) msg = 'Formel 2 freigeschaltet!'; CAREER.unlock.f2 = true; } else msg = 'Für die Formel 2 brauchst du einen Platz unter den Top 3.'; }
+  if (t === 'f2') { if (myPos <= 3) { if (!CAREER.unlock.f1) msg = 'Formel 1 freigeschaltet!'; CAREER.unlock.f1 = true; msg += (msg ? ' ' : '') + (myPos === 1 ? 'Alle F1-Teams stehen dir offen.' : myPos === 2 ? 'Mittelfeld- und Hinterbänkler-Teams stehen dir offen.' : 'Cadillac, Aston Martin und Audi stehen dir offen.'); } else msg = 'Für die Formel 1 brauchst du einen Platz unter den Top 3.'; }
   if (t === 'f1') {
     const order = teamStandings().map(r => r.k), rk = order.indexOf(CHP.team) + 1;
     CAREER.f1Rank = { order, mine: CHP.team }; CAREER.up = { lv: {}, earned: 0, spent: 0 };
@@ -21477,9 +21489,9 @@ function m3studio() {
   if (!M3STUDIO.includes(M3.pg)) { M3.st = null; if (!M3STUDIO.includes(M3VON[MENU.scr])) SHOW.on = false; }   // beim Verlassen zeichnet showScreen die alte Seite noch einmal: das neue Studio nicht wieder abschalten
   else if (SHOW.on && M3.st && !['start','saison','neu'].includes(M3.pg)) {
     const n = m3stk(), a = M3.st; M3.st = n;
-    try { const T = n[0] !== a[0] || n[1] !== a[1]; if (T) { showroomTeam(n[0]); showroomPick(); } if (T || (n[2] !== a[2] && M3.pg === 'strecke')) showroomWall(n[0], M3.pg === 'strecke' ? TRACKS[n[2]].name : null); } catch (e) { console.warn('Studio', e); }
+    try { const T = n[0] !== a[0] || n[1] !== a[1] || SHOW.team !== n[0]; if (T) { showroomTeam(n[0]); showroomPick(); } if (T || (n[2] !== a[2] && M3.pg === 'strecke')) showroomWall(n[0], M3.pg === 'strecke' ? TRACKS[n[2]].name : null); } catch (e) { console.warn('Studio', e); }
   } else M3.st = m3stk();
-  if (SHOW.on && M3.pg === 'neu') showroomCareer(s7neuC());
+  if (SHOW.on && M3.pg === 'neu' && MENU.scr === 'name') showroomCareer(s7neuC());   // showScreen zeichnet die alte Seite noch einmal, da gilt schon das neue Auto
   if (SHOW.on) try { wallBild(m3bildK()); } catch (e) { console.warn('Streckenbild', e); }
   $('#menu').classList.toggle('led', SHOW.on);
 }
@@ -21621,7 +21633,7 @@ const M3Q = {
       if (pl.grid) t2 = `<span>Von Platz ${pl.grid} gestartet</span>` + (aus ? '.' : `, <span>${dp === 0 ? 'Platz gehalten' : Math.abs(dp) + (Math.abs(dp) === 1 ? ' Platz' : ' Plätze') + (dp > 0 ? ' gewonnen' : ' verloren')}</span>.`);
       V = [...sieg, ...best, ...(D.wm ? (punkte && +punkte.textContent ? [[punkte.textContent, +punkte.textContent === 1 ? 'Punkt' : 'Punkte']] : []) : !aus && PTS[ps - 1] ? [[PTS[ps - 1], PTS[ps - 1] === 1 ? 'Punkt' : 'Punkte']] : [])];
       if (ende) { const p = +(q[1] || '').replace(/\D/g, '') || ps; gross = 'P' + p; t1 = `<span>${tit}</span>`; t2 = sp(q.slice(2)); V = [[(q[0] || '').replace(/\D/g, ''), 'Punkte'], [p, 'Platz in der Tabelle']]; }
-      else if (D.wm) t2 += `</div><div class="i7 ein" style="${m3at(40, 322)}font-size:15px">${sp(q)}`;
+      else if (D.wm) t2 += `</div><div class="i7 ein" style="${m3at(40, 332)}font-size:15px">${sp(q)}`;
     }
     return s7bg('l') + raus + nav + `<div class="p7g ein" data-fit="560" style="${m3at(34, 72)}font-size:${D.art === 'zeit' ? 100 : 146}px;line-height:144px">${gross}</div>`
       + `<div class="i7 ein" style="${m3at(40, 216)}font-size:19px;font-weight:700">${t1}</div><div class="i7 ein" style="${m3at(40, 242)}font-size:16px">${t2}</div>` + s7v(V, 40, 274, 34)

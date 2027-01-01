@@ -8,8 +8,8 @@ const { spiel } = require('../textur/spiel.js'); const fs = require('fs');
   const G = async a => { try { await ev('(()=>{' + a + '})()'); } catch (e) { console.log('FEHLER', a, String(e).slice(0, 120)); } await W(350); await p.screenshot({ path: `${o}/${w}${String(n++).padStart(2, '0')}.png` }); };
   if (w === 'm') {
     for (const m of ['race', 'tt']) { await G(`MENU.mode='${m}';m3zeig('start')`); await G("m3zeig('rennen')"); await G("m3zeig('einstellen')"); }
-    await G("MENU.mode='race';m3zeig('klasse')"); await G("m3zeig('neu')"); await G("MENU.mode='race';m3zeig('strecke')"); await G("m3zeig('auto')"); await G("M3A.klasse('leg')"); await G("M3A.klasse('kart')"); await G("M3A.klasse('f1')");
-    await G("m3zeig('neu')"); await G("window.__season('kart');m3zeig('karriere')"); await G("m3zeig('saison')"); for (const r of ['table', 'cal']) await G(`M3A.kReiter('${r}')`);
+    await G("MENU.mode='race';m3zeig('klasse')"); await G("showScreen('name')"); await G("MENU.mode='race';m3zeig('strecke')"); await G("m3zeig('auto')"); await G("M3A.klasse('leg')"); await G("M3A.klasse('kart')"); await G("M3A.klasse('f1')");
+    await G("showScreen('name')"); await G("window.__season('kart');m3zeig('karriere')"); await G("m3zeig('saison')"); for (const r of ['table', 'cal']) await G(`M3A.kReiter('${r}')`);
     await G("window.__season('f1');m3zeig('karriere')"); await G("m3zeig('saison')"); for (const r of ['table', 'cal', 'up']) await G(`M3A.kReiter('${r}')`);
     await G("CHP.done=true;CHP.finalPos=1;m3zeig('saison');M3A.kReiter('race')"); await G("CHP.finalPos=4;m3zeig('saison')"); await G("CHP=null;MENU.mode='career';careerPickTeam('f2')");
     await G("m3zeig('start');document.querySelector('.m3s [data-m=hub]').click()"); for (const r of ['t', 'r', 'n', 'f']) await G(`M3A.hbR('${r}')`); await G('M3A.hbAlle()'); await G('M3A.hbKal()');

@@ -46,7 +46,7 @@ function audit() {
     for (const t of ['bild', 'ton', 'steuer', 'extra', 'stand', 'allg']) await auf('einst_' + t, `M3A.bereich('${t}')`);
     await ev('M3A.einstZu(); 1');
     // Karriere: neu, Klassen, Saison mit allen Reitern
-    await auf('karriere_neu', "CAREER = null; m3zeig('neu')");
+    await auf('karriere_neu', "CAREER = null; showScreen('name')");
     await auf('klasse', "MENU.mode = 'race'; showScreen('series')");
     for (const t of ['kart', 'f1']) { await ev(`window.__season('${t}'); CAREER.up.earned = 60; 1`); await ev("m3zeig('saison'); 1"); await W(300);
       for (const r of await p.evaluate(() => [...document.querySelectorAll('.m3s [data-m=kReiter]')].map(e => e.dataset.v))) await auf('saison_' + t + '_' + r, `M3A.kReiter('${r}')`); }
