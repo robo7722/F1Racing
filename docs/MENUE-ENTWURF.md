@@ -182,3 +182,11 @@ Nutzer: „Die Menülogik und Animationen von da sollen bleiben“, „Kombinier
 - Unverändert aus 3.30: Seitenfolge, Kamerafahrten, Teamschwenk, Fahrerfahrt, Auswahl durch Antippen und weiter nur per Knopf.
 - Neu: Schrift Archivo, Schritte als Wörter, ein heller Knopf rechts unten, Start als Wörterliste, gewählte Strecke auf der LED-Wand (Start, Strecke, Rennen), Wand mit doppelter Auflösung und feineren Leuchtpunkten, Auto auch auf der Rennseite.
 - Noch nicht gestaltet: Karriere, F1 Hub, Einstellungen, Pause, Ergebnis, Legenden. Nicht geprüft: Englisch, Überlauf, Handy.
+
+### Entwurf 8b (01.01.2027, wartet auf Abnahme)
+Nutzer: Strecken auf der ganzen LED-Wand, „Rennen“ umbauen, neue Klassenauswahl mit Legenden als eigener Kategorie, stärkere Spiegelung. Bild: `docs/bilder/menue/e8b_neu_auf_3.30.jpg`; nach `skin.py`, `fix1` bis `fix3` noch `fix4.py` bis `fix6.py` anwenden.
+- Start, Klasse, Strecke, Rennen: das Streckenbild füllt die ganze Wand, die Seitenwand ist dort aus. Team und Fahrer behalten die Teamwand.
+- Klasse: Wörterliste Kart, Formel 2, Formel 1, Legenden; der Saison/Legenden-Umschalter auf der Teamseite entfällt.
+- Rennen: acht Einstellungen als Felder mit Pfeilen, bedient die vorhandenen Knöpfe aus 3.30.
+- Boden: weniger deckend, Wand und Auto spiegeln stärker.
+- Beim Einbau beachten: `roadSpiegel` braucht `(TH || {}).night`, sonst fehlen die Legenden vor dem ersten Streckenbau.
