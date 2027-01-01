@@ -1594,6 +1594,21 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .s7 .o8 { display: flex; gap: 24px; } .s7 .o8 button { text-decoration-color: transparent; color: #ffffffa0; } .s7 .o8 button.an { color: #fff; text-decoration-color: #fff; }
 .s7 .l7 { bottom: 14px; height: 56px; align-items: center; gap: 4px; } .s7 .l7 button { position: relative; flex: 1 0 54px; height: 50px; opacity: .55; transition: opacity .18s; } .s7 .l7 button.an { opacity: 1; flex-grow: 1.35; } .s7 .l7 button.zu { opacity: .25; }
 .s7 .l7 button > :is(img, svg, span:only-child) { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; } .s7 .l7 button.tx { flex: 0 0 auto; padding: 0 12px 0 6px; } .s7 .l7 .tx b { display: block; font-weight: 700; font-size: 16px; white-space: nowrap; } .s7 .l7 .tx span { font-size: 14px; color: #ffffffc4; }
+.s7 .lb7 { position:absolute; font-size:14px; font-weight:600; color:#aeb6c2; }
+.s7 .f7 { position:absolute; display:grid; grid-template-columns:272px; gap:6px; }
+.s7 .f7.zwei { grid-template-columns:214px 214px; }
+.s7 .f7 button { display:flex; align-items:center; height:52px; padding:0 14px 0 0; text-align:left; background:rgba(10,13,18,.78) !important; color:#dfe4ea; box-shadow:inset 0 0 0 1px rgba(255,255,255,.26); }
+.s7 .f7 b { flex:0 0 62px; text-align:center; font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+.s7 .f7 span { font-size:19px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s7 .f7.zwei button { height:42px; } .s7 .f7.zwei b { flex-basis:46px; font-size:21px; } .s7 .f7.zwei span { font-size:15px; }
+.s7 .f7 button.an { background:var(--f) !important; color:var(--t); box-shadow:none; }
+.s7 .g7 { position:absolute; bottom:14px; display:grid; gap:3px; }
+.s7 .g7 button { position:relative; height:54px; min-width:0; padding:0; background:rgba(10,13,18,.74) !important; color:#dfe4ea; }
+.s7 .g7 button svg { left:50% !important; top:6px !important; transform:translateX(-50%); }
+.s7 .g7 button span { position:absolute; left:2px; right:2px; bottom:5px; text-align:center; font-size:11px; font-weight:600; line-height:13px; white-space:nowrap; overflow:hidden; }
+.s7 .g7 button.an { background:var(--f) !important; color:var(--t); }
+.s7 .l7.leg { height:auto; display:grid; grid-template-columns:repeat(3,172px); gap:5px; left:36px !important; }
+.s7 .l7.leg button { height:50px; padding:0 12px; opacity:1; text-align:left; background:rgba(10,13,18,.74) !important; } .s7 .l7.leg button.an { background:var(--f) !important; color:var(--t); }
 .s7 .r7l { bottom: 14px; height: 58px; gap: 2px; -webkit-mask: linear-gradient(90deg,#000 88%,#0000); mask: linear-gradient(90deg,#000 88%,#0000); } .s7 .r7l button { position: relative; flex: 0 0 68px; height: 58px; color: #fff; opacity: .6; } .s7 .r7l button.an { flex-basis: 80px; color: var(--f); opacity: 1; }
 .s7 .o7l { display: flex; gap: 24px; } .s7 .o7l button { font-weight: 700; font-size: 18px; line-height: 36px; letter-spacing: -.015em; color: #ffffffa0; box-shadow: inset 0 -3px 0 #0000; } .s7 .o7l button.an { color: #fff; box-shadow: inset 0 -3px 0 var(--f); }
 .s7 .t7, .s7 .kal7 { overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain; -webkit-mask: linear-gradient(#000 calc(100% - 34px),#0000); mask: linear-gradient(#000 calc(100% - 34px),#0000); padding-bottom: 30px; }
@@ -21290,6 +21305,7 @@ function flagSVG(k) {
 }
 const contrast = n => { const c = new THREE.Color(n); return .3 * c.r + .59 * c.g + .11 * c.b > .5 ? '#06080c' : '#ffffff'; };
 function showScreen(k) {
+  if (k === 'driver') k = 'team';   /* Fahrer und Auto sind eine Seite */ if (k !== 'team' && k !== 'track') MENU.rueck = false;
   if (k === 'title' && S.frei && !running) { const [ser, d, t, l] = S.frei; S.frei = null; setMode('quick'); if (ser !== SER) (S.drv ||= {})[ser] = d; else S.driver = d; SERIES._dirty = true; setSeries(ser, true); S.track = t; S.laps = l; save(); }   // aus der Karriere zurück: vorherige Auswahl
   if (k === 'career') k = CHP ? 'season' : 'title';   // die Übersicht Kart, F2, F1 gibt es nicht mehr
   if (k === 'upgrade') { MENU.seTab = 'up'; k = 'season'; }   // Upgrades sind jetzt ein Reiter des Saison-Bildschirms
@@ -21452,13 +21468,13 @@ const M3P = {
     const keys = Object.keys(TEAMS).filter(k => TEAMS[k].hist ? !car && leg && HIST_CAR[k] : !leg && (!TEAMS[k].playerOnly || (S.rone && !car)));
     if (leg) keys.sort((a, b) => (HIST_CAR[a].year || 0) - (HIST_CAR[b].year || 0));
     const gr = ds.length > 2 ? [36, 24] : [46, 30], nach = c => { const n = c.name.split(' '); return ds.length > 2 && n.length > 1 ? n.slice(1).join(' ') : c.name; };
-    return s7sl('l') + s7zu() + (car ? s7nav('', [['', 'Karriere, ' + (SER === 'f2' ? 'Formel 2' : SER === 'kart' ? 'Kart' : 'Formel 1')]]) : s7nav('klasseT', [['f1', 'Formel 1'], ['f2', 'Formel 2'], ['kart', 'Kart'], ['leg', 'Legenden']], m3klasse()))
-      + `<div class="w7 o7 spa" data-sc="f" style="left:36px;top:78px;max-height:140px">${ds.map(c => `<button data-m="fahrer" data-v="${c.code}" class="ein${c === d ? ' an' : ''}" style="font-size:${gr[c === d ? 0 : 1]}px">${nach(c)}</button>`).join('')}</div>`
-      + (d ? s7v([[d.num, 'Startnummer'], ...(H0 ? [[H0.year, 'Baujahr']] : [])].filter(x => x[0] !== undefined && x[0] !== ''), 38, 226) : '')
+    return s7sl('l') + s7zu() + (car ? s7nav('', [['', 'Karriere, ' + (SER === 'f2' ? 'Formel 2' : SER === 'kart' ? 'Kart' : 'Formel 1')]]) : s7nav('', [['', { f1: 'Formel 1', f2: 'Formel 2', kart: 'Kart', leg: 'Legenden' }[m3klasse()]]]))
+      + (ds.length > 1 ? `<div class="lb7" style="left:38px;top:76px">Fahrer</div><div class="f7${ds.length > 3 ? ' zwei' : ''}" style="left:36px;top:98px">${ds.map(c => `<button data-m="fahrer" data-v="${c.code}" class="ein${c === d ? ' an' : ''}" aria-pressed="${c === d}"><b>${c.num ?? ''}</b><span>${c.name}</span></button>`).join('')}</div>`
+        : d ? `<h1 class="ein" data-fit="420" style="left:36px;top:78px;font-size:44px">${d.name}</h1>` + s7v([[d.num, 'Startnummer'], ...(H0 ? [[H0.year, 'Baujahr']] : [])].filter(x => x[0] !== undefined && x[0] !== ''), 38, 226) : '')
       + (auf ? '' : `<div class="i7" data-fit="520" style="left:38px;top:286px;font-size:15px;color:#ffd23a">${lockMsg(MENU.team)}</div>`)
       + (T.road && !car ? `<div class="o8" style="left:38px;top:284px">${[['f1', 'Rennversion'], ['street', 'Serie']].map(([v, t]) => `<button data-m="rmode" data-v="${v}" class="${(S.rmode || 'f1') === v ? 'an' : ''}">${t}</button>`).join('')}</div>` : '')
-      + `<div class="l7 rei" data-sc="t" style="left:30px;width:${W - 292}px">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
-      + s7k(!auf ? 'Gesperrt' : car ? 'Saison starten' : leg ? 'Strecke wählen' : m3kurz(T) + ' fahren', 'autoOk', T, !auf);
+      + `<div class="lb7" style="left:38px;bottom:${leg ? 126 : 76}px">${leg ? 'Auto' : 'Team'}</div><div class="l7${leg ? ' leg' : ''}" style="left:30px;width:${W - 292}px;${s7stil(T)}">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
+      + s7k(!auf ? 'Gesperrt' : MENU.rueck ? 'Übernehmen' : car ? 'Saison starten' : leg ? 'Strecke wählen' : m3kurz(T) + ' fahren', 'autoOk', T, !auf);
   },
   fahrer(M) { return M3P.auto(M); },
   strecke({ W, H }) {
@@ -21467,9 +21483,9 @@ const M3P = {
     const b = S.mode === 'tt' && m3best();
     return s7sl() + s7zu() + s7nav('filter', [['alle', 'Alle'], ['zul', 'Zuletzt'], ['fav', 'Favoriten'], ['stadt', 'Stadt'], ['nacht', 'Nacht']], f)
       + `<button class="z7 r7${st ? ' an' : ''}" data-m="fav" aria-label="Favorit"><svg viewBox="0 0 20 20"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg></button>`
-      + `<h1 class="ein" data-fit="600" style="left:36px;bottom:104px;font-size:64px">${m3name(k)}</h1><div class="i7 ein" data-fit="600" style="left:40px;bottom:80px;font-size:15px">${[s7komma(t.km), t.kartOnly ? '' : n].filter(Boolean).join(', ')}. ${b ? 'Deine Bestzeit ' + m3zeit(b) : t.full || m3land(k) || ''}</div>`
-      + `<div class="r7l rei" data-sc="s" style="left:32px;width:${W - 290}px;${s7stil()}">${l.length ? l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="${x === k ? 'an' : ''}" aria-label="${m3name(x)}">${m3mini(x, 8, 8, x === k ? 64 : 52, 42, x === k ? 4 : 2, 'currentColor')}</button>`).join('') : `<span class="i7" style="position:static;line-height:58px;padding-left:8px">${f === 'fav' ? 'Noch keine Favoriten. Tippe oben rechts auf den Stern.' : 'Noch keine Strecke gefahren.'}</span>`}</div>`
-      + s7k('Fahren', 'streckeOk');
+      + `<h1 class="ein" data-fit="600" style="left:36px;top:${H < 380 ? 66 : 84}px;font-size:60px">${m3name(k)}</h1><div class="i7 ein" data-fit="600" style="left:40px;top:${H < 380 ? 130 : 150}px;font-size:15px">${[s7komma(t.km), t.kartOnly ? '' : n].filter(Boolean).join(', ')}. ${b ? 'Deine Bestzeit ' + m3zeit(b) : t.full || m3land(k) || ''}</div>`
+      + `<div class="g7" style="left:32px;width:${W - 268}px;grid-template-columns:repeat(9,1fr);${s7stil()}">${l.length ? l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="${x === k ? 'an' : ''}" aria-label="${m3name(x)}">${m3mini(x, 0, 0, 44, 26, 2.4, 'currentColor')}<span>${m3name(x)}</span></button>`).join('') : `<span class="i7" style="position:static;line-height:58px;padding-left:8px">${f === 'fav' ? 'Noch keine Favoriten. Tippe oben rechts auf den Stern.' : 'Noch keine Strecke gefahren.'}</span>`}</div>`
+      + s7k(MENU.rueck ? 'Übernehmen' : 'Weiter', 'streckeOk');
   },
   rennen({ W, H }) {
     const k = S.track, t = TRACKS[k], tt = S.mode === 'tt', bst = tt && m3best(), d = byCode(S.driver) || ALL[0], T = TEAMS[d.team], H0 = HIST_CAR[d.team], an = v => v ? 'An' : 'Aus';
@@ -21535,7 +21551,7 @@ const m3setz = (k, v) => { S[k] = v; save(); renderMenu(); };
 function m3frei(m) { setMode(m); if (SERIES._dirty) setSeries(SER, true); MENU.team = (byCode(S.driver) || ALL[0]).team; MENU.leg = !!TEAMS[MENU.team].hist; if (!m3strecken().includes(S.track)) S.track = 'monza'; showScreen('series'); }
 const M3A = {
   rennen() { m3frei('quick'); }, zeit() { m3frei('tt'); }, karriere() { $('#cPlay').click(); }, hub() { $('#tHub').click(); }, einst() { openSettings('menu'); }, install() { $('#install').click(); }, los() { if (M3.pg === 'start') setMode(S.mode === 'tt' ? 'tt' : 'quick'); m3los(); },
-  schritt(v) { if (v !== MENU.scr) showScreen(v); },
+  schritt(v) { if (v === MENU.scr) return; MENU.rueck = MENU.scr === 'race' && (v === 'team' || v === 'track'); showScreen(v); },   /* rueck: von der Rennseite geholt, Knopf und Zurück führen dorthin zurück */
   zurueck() { menuBack(); }, klasseOk() { showScreen('team'); },
   klasse(v) {
     const leg = v === 'leg', ser = leg ? 'f1' : v; if (ser !== SER) setSeries(ser);
@@ -21543,9 +21559,9 @@ const M3A = {
     MENU.team = (byCode(S.driver) || ALL[0]).team; MENU.leg = leg; if (!m3strecken().includes(S.track)) S.track = 'monza'; save(); M3.el.querySelectorAll('[data-sc]').forEach(x => x.remove()); renderMenu();
   },
   team(k) { if (MENU.mode === 'career' && !teamOpen(k)) { MENU.team = k; m3render(); return; } MENU.team = k; const c = ALL.find(c => c.team === k); if ((byCode(S.driver) || {}).team !== k && c) { S.driver = c.code; save(); placeOnGrid(); } if (MENU.scr === 'driver') showScreen('team'); else renderMenu(); },
-  fahrer(c) { S.driver = c; save(); placeOnGrid(); if (MENU.scr !== 'driver') showScreen('driver'); else renderMenu(); }, rmode(v) { m3setz('rmode', v); },
-  autoOk() { if (MENU.mode === 'career') { if (!teamOpen(MENU.team)) return toast(lockMsg(MENU.team)); const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } } M3A.fahrerOk(); }, klasseT(v) { if (v !== m3klasse()) { M3A.klasse(v); showScreen('team'); } },
-  fahrerOk() { const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } if (MENU.mode === 'career') return careerPickCommit(); showScreen('track'); },
+  fahrer(c) { if (c === S.driver) return; const alt = S.driver; S.driver = c; save(); placeOnGrid(); fahrerLicht(alt); m3render(); }, rmode(v) { m3setz('rmode', v); },
+  autoOk() { if (MENU.mode === 'career') { if (!teamOpen(MENU.team)) return toast(lockMsg(MENU.team)); const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } } M3A.fahrerOk(); },
+  fahrerOk() { const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } if (MENU.mode === 'career') return careerPickCommit(); showScreen(MENU.rueck ? 'race' : 'track'); },
   filter(v) { M3.filt = v; M3.el.querySelectorAll('[data-sc]').forEach(x => x.remove()); m3render(); },
   strecke(k) { S.track = k; const t = TRACKS[k]; if (S.laps > t.laps && !t.extra) S.laps = t.laps; save(); renderMenu(); }, streckeOk() { showScreen('race'); },
   fav() { const k = S.track, f = S.fav || []; m3setz('fav', f.includes(k) ? f.filter(x => x !== k) : [...f, k]); },
@@ -21563,6 +21579,7 @@ const M3A = {
 };
 // Zurück innerhalb der neuen Seiten; true = erledigt
 function m3back() {
+  if (M3.on && MENU.rueck) { showScreen('race'); return true; }
   if (!M3.on) return false;
   if ((M3.pg === 'auto' || M3.pg === 'fahrer') && MENU.mode === 'career') { M3.sr = 'race'; const c = loadChamp(); if (c) m3karLaden(); else showScreen('title'); return true; }
   const z = { klasse: 'title', auto: 'series', fahrer: 'series', strecke: 'team', rennen: 'track', saison: 'title', neu: 'title' }[M3.pg];
@@ -22302,14 +22319,18 @@ function showroomCareer(c) { initShowroom(); const hl = c.helm || (CAREER || {})
   for (const o of [...SHOW.tts, ...SHOW.rings]) o.visible = false; if (SHOW.gridRing) SHOW.gridRing.visible = false;
   scene.remove(m.g); m.label.visible = false; m.code = c.driver; m.slot = 0; m.g.rotation.set(0, SHOW_ROT, 0); m.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); showroomMirror(m); SHOW.stage.add(m.g);
   SHOW.cars = [m]; SHOW.team = key; SHOW.ser = SER; showroomPick(); return true; }
+/* Fahrerwechsel: immer derselbe Ablauf. Die Wand stört, das Licht geht aus, im Dunkeln wird das Auto getauscht, das Licht geht wieder an. Die Kamera bleibt stehen. */
+function fahrerLicht(alt) { if (!SHOW.wall || SHOW.cars.length < 2) return showroomPick(); SHOW.fwAlt = alt; SHOW.fw = SHOW.t; wallWechsel(SHOW.wall.da); }
+function fahrerLauf() { if (SHOW.fw === undefined) return; const p = (SHOW.t - SHOW.fw) / WAND_T; if (p >= .5 && SHOW.fwAlt) { SHOW.fwAlt = null; showroomPick(); }
+  const h = p >= 1 ? 1 : Math.pow(Math.abs(1 - 2 * clamp(p, 0, 1)), .7); for (const sp of SHOW.spots) sp.intensity = 30 * h; if (p >= 1) SHOW.fw = undefined; }
 function showroomPick() { const scr = MENU.scr, has = SHOW.cars.some(x => x.code === S.driver);
-  SHOW.cars.forEach((m, n0) => { const n = m.slot ?? n0, sel = m.code === S.driver, solo = scr === 'team' ? n === 0 : has ? sel : n === 0;
-    m.g.visible = scr === 'driver' ? true : solo; const P = scr === 'driver' ? (SHOW.cars.length === 1 ? [0, 0, (SHOW_POS[0][2] + SHOW_POS[1][2]) / 2] : SHOW_POS[n % 2]) : SHOW_POS[0];   /* Klassiker (ein Fahrer): Auto mittig zwischen den Plätzen, dorthin schaut die Kamera */ m.g.position.set(P[0], 0, P[2]);
+  SHOW.cars.forEach((m, n0) => { const n = m.slot ?? n0, sel = m.code === (SHOW.fwAlt || S.driver), solo = has ? sel : n === 0;
+    m.g.visible = scr === 'driver' ? true : solo; const P = scr === 'driver' ? (SHOW.cars.length === 1 ? [0, 0, (SHOW_POS[0][2] + SHOW_POS[1][2]) / 2] : SHOW_POS[n % 2]) : scr === 'track' || scr === 'race' ? [SHOW_POS[0][0] + 1.9, 0, SHOW_POS[0][2] - 1.6] : SHOW_POS[0];   /* Klassiker (ein Fahrer): Auto mittig zwischen den Plätzen, dorthin schaut die Kamera */ m.g.position.set(P[0], 0, P[2]);
     const sp = SHOW.spots[n % 2]; sp.visible = m.g.visible; sp.position.set(P[0] - 2.5, 8, P[2] + 1); sp.target.position.set(P[0], 0, P[2]); sp.intensity = scr === 'driver' ? (sel ? 60 : 10) : 30; }); if (SHOW.old) for (const m of SHOW.cars) m.g.visible = false; }
 const _sp = new THREE.Vector3(), _st = new THREE.Vector3();
 const SHOW_BILD = [-5.7, 1.2, 4.9, -3.75, 1.42, 0, 44];   /* Kamera vor dem Streckenbild, auf allen Seiten dieselbe: Ort, Ziel, Bildwinkel */
 function showroomFrame(dt) {
-  const cam = SHOW.cam, scr = MENU.scr, W2 = innerWidth, H2 = innerHeight; SHOW.t += dt; const t = SHOW.t;
+  const cam = SHOW.cam, scr = MENU.scr, W2 = innerWidth, H2 = innerHeight; SHOW.t += dt; fahrerLauf(); const t = SHOW.t;
   if (SHOW.scr !== scr) { SHOW.scr = scr; showroomPick(); }
   SHOW.wT = (SHOW.wT || 0) - dt; if (SHOW.wT <= 0) { SHOW.wT = 1 / 15; wallDraw(SHOW.t); }
   STU.t.value = t;
