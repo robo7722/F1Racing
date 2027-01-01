@@ -21075,7 +21075,8 @@ function upMul(extra = {}) {
 function applyPM() { Object.assign(PM, CHP && CHP.career && CHP.ser === 'f1' && CAREER ? upMul() : { top: 1, grip: 1, brk: 1, acc: 1 }); }
 const statRows = m => [['Topspeed', (VTOP * 3.6 * m.top).toFixed(0) + ' km/h', m.top], ['Beschleunigung', (11.5 * m.acc).toFixed(1) + ' m/s²', m.acc], ['Kurvengrip', (GRIP * m.grip / 9.81).toFixed(2) + ' g', m.grip], ['Bremskraft', (BRAKE * m.brk / 9.81).toFixed(2) + ' g', m.brk]];
 function setMode(m) {
-  const was = MENU.mode; MENU.mode = m; $('#menu').dataset.m = m; S.mode = m === 'tt' ? 'tt' : 'race';
+  const was = MENU.mode; if (m === 'career' && was !== m && !S.frei) { S.frei = [SER, S.driver, S.track, S.laps]; save(); }   /* Auswahl des freien Rennens merken, die Karriere setzt eigene Werte */
+  MENU.mode = m; $('#menu').dataset.m = m; S.mode = m === 'tt' ? 'tt' : 'race';
   if (was !== m && (was === 'career' || m === 'career')) SERIES._dirty = true;   // Fahrerfeld neu aufbauen (Spieler-Slot nur in der Karriere)
   SCR = ['title', 'series', 'team', 'driver', 'track', 'race'];   /* erst Team und Fahrer, dann die Strecke (Wunsch) – auf der Streckenwahl steht das gewählte Auto */
   $('#mSteps').innerHTML = ['Klasse', 'Team', 'Fahrer', 'Strecke', m === 'tt' ? 'Zeitrennen' : 'Rennen'].map((t, k) => '<i><b>' + (k + 1) + '</b>' + t + '</i>').join('');
@@ -21289,6 +21290,7 @@ function flagSVG(k) {
 }
 const contrast = n => { const c = new THREE.Color(n); return .3 * c.r + .59 * c.g + .11 * c.b > .5 ? '#06080c' : '#ffffff'; };
 function showScreen(k) {
+  if (k === 'title' && S.frei && !running) { const [ser, d, t, l] = S.frei; S.frei = null; setMode('quick'); if (ser !== SER) (S.drv ||= {})[ser] = d; else S.driver = d; SERIES._dirty = true; setSeries(ser, true); S.track = t; S.laps = l; save(); }   // aus der Karriere zurück: vorherige Auswahl
   if (k === 'career') k = CHP ? 'season' : 'title';   // die Übersicht Kart, F2, F1 gibt es nicht mehr
   if (k === 'upgrade') { MENU.seTab = 'up'; k = 'season'; }   // Upgrades sind jetzt ein Reiter des Saison-Bildschirms
   if (k === 'title') { setMode('quick'); CHP = null; QL = false; applyPM(); quickRestore(); }   // geladene Saison nicht in Schnelle Rennen mitnehmen (sonst zählt ein Schnelles Rennen als Karriere-Rennen)
@@ -21298,7 +21300,7 @@ function showScreen(k) {
   const idx = SCR.indexOf(k); $$('#mSteps i').forEach((e, n) => { e.classList.toggle('on', n + 1 === idx); e.classList.toggle('done', n + 1 < idx); });
   if ((k === 'team' || k === 'driver' || k === 'track' || k === 'race') && MENU.team && TEAMS[MENU.team]) { SHOW.on = true; showroomTeam(MENU.team); showroomWall(MENU.team, k === 'track' && TRACKS[S.track] ? TRACKS[S.track].name : null); }
   else if (k === 'series' && MENU.mode !== 'career') { try { const d0 = byCode(S.driver) || ALL[0]; showroomTeam(d0.team); showroomWall(d0.team, null); SHOW.on = true; } catch (e) { SHOW.on = false; } }
-  else if (k === 'title') { try { const cc = CAREER ? loadChamp() : null; if (!(cc && showroomCareer(cc))) { const d0 = byCode(S.driver) || ALL[0]; showroomTeam(d0.team); showroomWall(d0.team, ' '); } SHOW.on = true; } catch (e) { SHOW.on = false; } $('#menu').classList.toggle('carbg', SHOW.on); }   // Hauptmenü: das eigene Auto steht im Fenster der Karriere-Kachel
+  else if (k === 'title') { try { const d0 = byCode(S.driver) || ALL[0]; showroomTeam(d0.team); showroomWall(d0.team, ' '); SHOW.on = true; } catch (e) { SHOW.on = false; } $('#menu').classList.toggle('carbg', SHOW.on); }   // Startseite: das Auto zu „Zuletzt: …“, nicht das der Karriere
   else if (k === 'season' || k === 'name') { try { SHOW.on = k === 'name' ? showroomCareer(s7neuC()) : showroomCareer(CHP); if (k === 'season') showroomWall(CHP.team, null); } catch (e) { SHOW.on = false; } }
   else SHOW.on = false;
   const nb = $('#mNext'), car = MENU.mode === 'career';
@@ -21455,7 +21457,7 @@ const M3P = {
       + (d ? s7v([[d.num, 'Startnummer'], [H0 ? H0.title : T.name, H0 ? 'Baujahr ' + H0.year : 'Auto']].filter(x => x[0] !== undefined && x[0] !== ''), 38, 226) : '')
       + (auf ? '' : `<div class="i7" data-fit="520" style="left:38px;top:286px;font-size:15px;color:#ffd23a">${lockMsg(MENU.team)}</div>`)
       + (T.road && !car ? `<div class="o8" style="left:38px;top:284px">${[['f1', 'Rennversion'], ['street', 'Serie']].map(([v, t]) => `<button data-m="rmode" data-v="${v}" class="${(S.rmode || 'f1') === v ? 'an' : ''}">${t}</button>`).join('')}</div>` : '')
-      + `<div class="l7 rei" data-sc="t" style="left:30px;width:${W - 270}px">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
+      + `<div class="l7 rei" data-sc="t" style="left:30px;width:${W - 292}px">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
       + s7k(!auf ? 'Gesperrt' : car ? 'Saison starten' : leg ? 'Strecke wählen' : m3kurz(T) + ' fahren', 'autoOk', T, !auf);
   },
   fahrer(M) { return M3P.auto(M); },
@@ -21466,7 +21468,7 @@ const M3P = {
     return s7sl() + s7zu() + s7nav('filter', [['alle', 'Alle'], ['zul', 'Zuletzt'], ['fav', 'Favoriten'], ['stadt', 'Stadt'], ['nacht', 'Nacht']], f)
       + `<button class="z7 r7${st ? ' an' : ''}" data-m="fav" aria-label="Favorit"><svg viewBox="0 0 20 20"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg></button>`
       + `<h1 class="ein" data-fit="600" style="left:36px;bottom:104px;font-size:64px">${m3name(k)}</h1><div class="i7 ein" data-fit="600" style="left:40px;bottom:80px;font-size:15px">${[s7komma(t.km), t.kartOnly ? '' : n].filter(Boolean).join(', ')}. ${b ? 'Deine Bestzeit ' + m3zeit(b) : t.full || m3land(k) || ''}</div>`
-      + `<div class="r7l rei" data-sc="s" style="left:32px;width:${W - 290}px;${s7stil()}">${l.length ? l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="${x === k ? 'an' : ''}" aria-label="${m3name(x)}">${m3mini(x, 8, 8, x === k ? 64 : 52, 42, x === k ? 4 : 2, 'currentColor')}</button>`).join('') : `<span class="i7" style="position:static;line-height:58px">${f === 'fav' ? 'Noch keine Favoriten. Tippe oben rechts auf den Stern.' : 'Noch keine Strecke gefahren.'}</span>`}</div>`
+      + `<div class="r7l rei" data-sc="s" style="left:32px;width:${W - 290}px;${s7stil()}">${l.length ? l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="${x === k ? 'an' : ''}" aria-label="${m3name(x)}">${m3mini(x, 8, 8, x === k ? 64 : 52, 42, x === k ? 4 : 2, 'currentColor')}</button>`).join('') : `<span class="i7" style="position:static;line-height:58px;padding-left:8px">${f === 'fav' ? 'Noch keine Favoriten. Tippe oben rechts auf den Stern.' : 'Noch keine Strecke gefahren.'}</span>`}</div>`
       + s7k('Fahren', 'streckeOk');
   },
   rennen({ W, H }) {
@@ -22005,7 +22007,7 @@ function buildMenu2() {
   $('#saveExp').addEventListener('click', () => { try { $('#saveCode').value = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, career: CAREER, champ: loadChamp() })))); $('#saveCode').select(); try { navigator.clipboard.writeText($('#saveCode').value); } catch (e) {} toast(CAREER ? 'Spielstand exportiert (in der Zwischenablage)' : 'Noch keine Karriere vorhanden'); } catch (e) { toast('Export fehlgeschlagen'); } });
   loadRepoLogos();
   $('#saveImp').addEventListener('click', () => { try { const o = JSON.parse(decodeURIComponent(escape(atob($('#saveCode').value.trim())))); if (!o || o.v !== 1 || !o.career || o.career.v !== 1) throw 0; CAREER = o.career; CAREER.name = cleanName(CAREER.name) || 'Fahrer'; saveCar(); if (o.champ) { CHP = o.champ; saveChamp(); } else { try { localStorage.removeItem('f1champ'); } catch (e) {} } CHP = null; SERIES._dirty = true; toast('Spielstand importiert: ' + CAREER.name); } catch (e) { toast('Ungültiger Exportcode'); } });
-  $('#careerReset').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.arm) { b.dataset.arm = ''; b.textContent = 'Karriere zurücksetzen'; resetCareer(); toast('Karriere zurückgesetzt'); } else { b.dataset.arm = '1'; b.textContent = 'Wirklich löschen? Nochmal tippen'; setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Karriere zurücksetzen'; }, 4000); } });
+  $('#careerReset').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.arm) { b.dataset.arm = ''; b.textContent = 'Karriere zurücksetzen'; resetCareer(); toast('Karriere zurückgesetzt'); } else { b.dataset.arm = '1'; b.textContent = 'Wirklich löschen?'; setTimeout(() => { b.dataset.arm = ''; b.textContent = 'Karriere zurücksetzen'; }, 4000); } });
   $('#cName').addEventListener('keydown', e => { e.stopPropagation(); });   // Enter springt nicht mehr weiter: Karriere startet nur per Klick auf den Button
   $('#champLaps').addEventListener('input', e => { S.champLaps = +e.target.value; save(); renderMenu(); });
   $('#tSettings').addEventListener('click', () => openSettings('menu'));
