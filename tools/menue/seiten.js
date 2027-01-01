@@ -1,0 +1,19 @@
+// Nimmt nur die Überlagerungen auf (Einstellungen, F1 Hub, Pause, Ergebnis, Karriere, Pokal): node tools/menue/seiten.js <ordner> [--en] [--nur=set,hub,kar,race]
+const { spiel } = require('../textur/spiel.js'); const fs = require('fs');
+(async () => {
+  const o = process.argv[2], en = process.argv.includes('--en'), nur = ((process.argv.find(a => a.startsWith('--nur=')) || '').slice(6) || 'set,hub,kar,race').split(','); fs.mkdirSync(o, { recursive: true });
+  const { b, p, ev } = await spiel({ w: 915, h: 412, dpr: 1, handy: true, query: '?qc=none', lang: en ? 'en' : '' });
+  p.on('pageerror', e => console.log('FEHLER', e.message));
+  await p.waitForFunction(() => window.__race, null, { timeout: 90000 });
+  const W = t => p.waitForTimeout(t), shot = async n => { await p.screenshot({ path: `${o}/${n}.png` }); console.log(n, await p.evaluate(() => { const L = [...document.querySelectorAll('.overlay:not(.hidden)')].pop(), R = []; if (!L) return 'keine Überlagerung';
+    for (const e of L.querySelectorAll('button,span,b,td,th,p,h2,label,small,i,em,div')) { if (!e.offsetParent || ![...e.childNodes].some(c => c.nodeType === 3 && c.data.trim())) continue; const r = e.getBoundingClientRect(), f = parseFloat(getComputedStyle(e).fontSize); if (!r.width || r.bottom < 0 || r.top > innerHeight) continue; const t = e.textContent.trim().slice(0, 18); if (f < 10.5) R.push('klein ' + f + ' ' + t); if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible') R.push('abgeschnitten ' + t); if (r.right > innerWidth + 1) R.push('rechts raus ' + t); }
+    return R.length + ' Befunde ' + R.slice(0, 6).join(' | '); })); };
+  const click = s => p.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, s);
+  if (nur.includes('set')) { await click('#tSettings'); for (const k of ['sAudio', 'sGfx', 'sCtl', 'sExtra']) { await click(`#settings [data-tab=${k}]`); await W(500); await shot('set_' + k); } await ev("$('pExtraX')").catch(() => 0); await p.evaluate(() => { const e = document.querySelector('#sExtra'); e.scrollTop = 1e5; }); await W(200); await shot('set_sExtra2'); await click('#settingsDone'); await W(300); }
+  if (nur.includes('hub')) { await click('#tHub'); await W(900); for (const k of ['t', 'w', 'r', 'n']) { await click(`#hub .ptabs [data-k=${k}]`); await W(500); await shot('hub_' + k); } await click('#hub-close'); }
+  if (nur.includes('kar')) { await ev("MENU.mode = 'career'; CAREER = null; showScreen('name'); 1"); await W(1500); await shot('kar_name'); await ev("window.__season('f1'); CAREER.up.earned = 60; showScreen('season'); 1"); await W(2500); await shot('kar_saison');
+    const T = await p.evaluate(() => [...document.querySelectorAll('.setabs button, #seBtns button')].map(e => e.id + '|' + e.textContent.trim())); console.log(T.join(' ; ')); const n = await p.evaluate(() => document.querySelectorAll('.setabs button').length); for (let i = 0; i < n; i++) { await p.evaluate(i => document.querySelectorAll('.setabs button')[i].click(), i); await W(700); await shot('kar_tab' + i); } await ev("MENU.mode = 'quick'; 1"); }
+  if (nur.includes('race')) { await ev("CHP = null; 1"); await p.evaluate(() => window.__race('Wackersdorf', 'kart')); await W(1500); await ev('pause(); 1'); await W(600); for (const k of ['pRace', 'pAudio', 'pGfx', 'pCtl']) { await click(`#pause [data-tab=${k}]`); await W(400); await shot('pause_' + k); } await ev('resume(); 1'); await p.evaluate(() => window.__results()); await W(900); await shot('ergebnis');
+    await p.evaluate(() => { document.querySelector('#results').classList.add('hidden'); document.querySelector('#cgName').textContent = 'Max Verstappen'; document.querySelector('#cgTeam').textContent = 'Red Bull Racing'; document.querySelector('#congrats').classList.remove('hidden'); }); await W(900); await shot('pokal'); }
+  await b.close();
+})().catch(e => { console.error('ABBRUCH', e.message); process.exit(1); });
