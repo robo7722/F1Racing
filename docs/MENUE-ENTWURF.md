@@ -197,5 +197,5 @@ Rennseite: Auto startbereit mit dem Heck zum Betrachter, dreht beim Öffnen weic
 ### Einbau als 3.34 (01.01.2027, nur `grafik-modelle`)
 Go des Nutzers („Ja“) für Entwurf 8c. Menü-Code von 3.30 plus die Spielkorrekturen seitdem (Boden unter den Autos, mehrere Finger, leeres Tempo, Fahrerfeld erst beim Rennstart), Entwurf 8c und neuer Streckenladebildschirm. Bild: `docs/bilder/menue/einbau_3.34.jpg`. Klickwege: `tools/menue/entwurf8/weg.js`, `weg3.js`. Die älteren Skripte in `tools/menue/` (pruefen.js, weg.js) passen nur zum 3.33-Menü.
 
-### 3.35 nach dem Handytest (01.01.2027, wartet auf Go für `main`)
+### 3.35 nach dem Handytest (01.01.2027, mit Go auf `main`)
 Bild: `docs/bilder/menue/p58_3.35.jpg`. Rennseite vor dem Laden, Ladebildschirm mit großem Streckenlayout, Streckenbilder Melbourne und Barcelona ohne fremde Autos, Wand je Klasse im Stil der Legenden (`wallKlasse`), Auto auf der Streckenseite frei neben dem Text, leichter Dunst im Studio (`SHOW.dunst`), Klassenwechsel ohne langen Hänger. Weiter geht es überall nur über den Knopf. Noch im Aussehen von 3.30: Einstellungen, Pause, Ergebnis, F1 Hub.
