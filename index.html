@@ -21631,7 +21631,7 @@ function wallDrawLegend(now, W, H) { W.cv.getContext('2d').setTransform(2, 0, 0,
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = .04 + Math.random() * .05; g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.globalAlpha = 1;   // leichtes Projektorflackern
   { const gr = g.createLinearGradient(0, h * .8, 0, h); gr.addColorStop(0, 'rgba(5,7,11,0)'); gr.addColorStop(1, 'rgba(5,7,11,.5)'); g.fillStyle = gr; g.fillRect(0, h * .8, w, h * .2); }
   W.tx.needsUpdate = true; }
-// Klassenseite: Kart, Formel 2, Formel 1 und Legenden im selben Stil (Schrägbänder, große Ziffer, Autoname, Filmstreifen, Korn), ausgerichtet am sichtbaren Wandstück SHOW.wr
+// Klassenseite: Kart, Formel 2, Formel 1 und Legenden im selben Stil (Schrägbänder, große Ziffer, Autoname, Korn; Filmstreifen nur bei Legenden), ausgerichtet am sichtbaren Wandstück SHOW.wr
 function wallKlasse(now, W) { const R = SHOW.wr, T = TEAMS[W.team]; if (!R || !T) return false; const H = HIST_CAR[W.team], kd = T.kind || 'f1', kl = H ? 'leg' : MENU.mode === 'career' ? MENU.startAs || 'kart' : kd, g = W.cv.getContext('2d'), w = W.cv.width / 2, h = W.cv.height / 2, [x0, y0, x1] = R, bw = x1 - x0, bh = h - y0, F = '"Titillium Web",system-ui,sans-serif';
   if (W.kl !== kl + W.team) { W.kl = kl + W.team; W.kt = now; } const t = now - W.kt, fi = clamp(t / .5, 0, 1), c = new THREE.Color(W.c1), hell = H ? '#ecd394' : '#' + c.clone().lerp(new THREE.Color(0xffffff), .72).getHexString(), X = f => x0 + bw * f, Y = f => y0 + bh * f;
   g.setTransform(2, 0, 0, 2, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
@@ -21642,7 +21642,7 @@ function wallKlasse(now, W) { const R = SHOW.wr, T = TEAMS[W.team]; if (!R || !T
   const zi = H ? String(H.year) : { kart: 'KART', f2: 'F2', f1: 'F1' }[kl], nm = H ? H.title : kd === kl ? T.name : ''; g.globalAlpha = fi; g.lineJoin = 'round';
   let fs = bh * .66; g.font = '900 ' + fs + 'px ' + F; const mw = g.measureText(zi).width; if (mw > bw * .36) { fs *= bw * .36 / mw; g.font = '900 ' + fs + 'px ' + F; } const zw = g.measureText(zi).width, zx = X(.7) - zw / 2, zy = Y(.7); g.lineWidth = 1.4; g.strokeStyle = hell; g.globalAlpha = fi * .3; g.fillStyle = hell; g.fillText(zi, zx, zy); g.globalAlpha = fi; g.strokeText(zi, zx, zy);
   if (nm) { g.font = '800 ' + bh * .085 + 'px ' + F; const q = nm.toUpperCase(), nw = g.measureText(q).width, nx = X(.7) - nw / 2, ny = zy - fs * .7 - bh * .05; g.fillText(q, nx, ny); g.fillRect(nx, ny + bh * .025, nw, .8); }
-  g.globalAlpha = .85; g.fillStyle = '#050403'; g.fillRect(0, Y(.9), w, bh * .075); g.globalAlpha = .4; g.fillStyle = hell; for (let x = 4 - (now * 14) % 6; x < w; x += 6) g.fillRect(x, Y(.92), 3, bh * .035);   // Filmstreifen läuft langsam
+  if (H) { g.globalAlpha = .85; g.fillStyle = '#050403'; g.fillRect(0, Y(.9), w, bh * .075); g.globalAlpha = .4; g.fillStyle = hell; for (let x = 4 - (now * 14) % 6; x < w; x += 6) g.fillRect(x, Y(.92), 3, bh * .035); }   // Filmstreifen nur bei den Legenden (Nutzer 01.01.2027)
   if (!W.grain) { const n = W.grain = document.createElement('canvas'); n.width = 256; n.height = 96; const q = n.getContext('2d'), im = q.createImageData(256, 96); for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.random() * 255; im.data[i + 3] = 255; } q.putImageData(im, 0, 0); }
   g.globalCompositeOperation = 'overlay'; g.globalAlpha = H ? .18 : .1; { const ox = Math.floor(Math.random() * 256), oy = Math.floor(Math.random() * 96); for (let x = -ox; x < w; x += 256) for (let y = -oy; y < h; y += 96) g.drawImage(W.grain, x, y); } g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   if (t < .55) for (let i = 0; i < 7; i++) { const d = .03 + Math.random() * .08, y = y0 + Math.random() * bh * (1 - d); g.drawImage(W.cv, x0 * 2, y * 2, bw * 2, bh * d * 2, x0 + (Math.random() - .5) * bw * .22, y, bw, bh * d); }   // derselbe Glitch wie beim Streckenwechsel
@@ -21794,7 +21794,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.35'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.36'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;

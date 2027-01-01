@@ -199,3 +199,6 @@ Go des Nutzers („Ja“) für Entwurf 8c. Menü-Code von 3.30 plus die Spielkor
 
 ### 3.35 nach dem Handytest (01.01.2027, mit Go auf `main`)
 Bild: `docs/bilder/menue/p58_3.35.jpg`. Rennseite vor dem Laden, Ladebildschirm mit großem Streckenlayout, Streckenbilder Melbourne und Barcelona ohne fremde Autos, Wand je Klasse im Stil der Legenden (`wallKlasse`), Auto auf der Streckenseite frei neben dem Text, leichter Dunst im Studio (`SHOW.dunst`), Klassenwechsel ohne langen Hänger. Weiter geht es überall nur über den Knopf. Noch im Aussehen von 3.30: Einstellungen, Pause, Ergebnis, F1 Hub.
+
+### 3.36 (01.01.2027, wartet auf Go für `main`)
+- Klassenwahl: Filmstreifen auf der LED-Wand nur noch bei den Legenden (`wallKlasse`), Kart, Formel 2 und Formel 1 ohne. Prüfen: `node tools/menue/klassenwand.js <ordner>`.
