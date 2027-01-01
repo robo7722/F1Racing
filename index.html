@@ -1213,7 +1213,7 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 #hub #hub-p-n.on,#hub #hub-p-r.on{display:block}
 #hub .xcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;align-items:start}
 #hub #hub-p-n .xnw,#hub #hub-p-r .xrs{display:block;margin:0}
-#hub .xfoot2{column-span:all;text-align:center;color:var(--mut);font-size:11px;padding:6px 0 2px}
+#hub .xfoot2{column-span:all;text-align:center;color:var(--mut);font-size:13px;padding:10px 0 2px}
 
 /* gemeinsame Karten: Graphitglas, 9-px-Ecken */
 #hub .xgp,#hub .xrs,#hub .xnw,#hub .xhero,#hub .xsheet,#hub .xtable{background:linear-gradient(180deg,rgba(74,78,86,.42),rgba(34,36,42,.62));border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.26);box-shadow:0 10px 24px -14px rgba(0,0,0,.75)}
@@ -1292,13 +1292,13 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 #hub .xrb{border-top:1px solid rgba(255,255,255,.1);padding:0 12px 6px}
 #hub .xss{border-top:1px solid rgba(255,255,255,.09)}#hub .xss:first-child{border-top:0}
 #hub .xss>summary{padding:10px 22px 10px 0}
-#hub .xss>summary b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--f1r);margin-bottom:2px}
+#hub .xss>summary b{display:block;font-size:16px;color:#fff;margin-bottom:2px}
 #hub .xsw{font-size:13px;display:block}
 #hub .xtb{padding-bottom:8px}
-#hub .xtr{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;margin:3px 0;font-size:12.5px;}
+#hub .xtr{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;margin:3px 0;font-size:13px;}
 #hub .xtr .xp0{width:24px;text-align:right;color:var(--mut);flex:none}
 #hub .xtr .xn{flex:1;min-width:0}#hub .xtr .xn em{display:block}
-#hub .xtr .xt0{font-variant-numeric:tabular-nums;text-align:right;font-size:12px;flex:none}
+#hub .xtr .xt0{font-variant-numeric:tabular-nums;text-align:right;font-size:13px;flex:none}
 #hub .xtr .xt0.fl{color:#b84dff;font-weight:700}
 #hub .xtr .xpt{width:26px;text-align:right;font-weight:800;flex:none}
 
@@ -1603,10 +1603,11 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .s7 .up7 button { font-size: 24px; padding: 4px 0; line-height: 1.15; } .s7 .up7 button.an { font-size: 32px; } .s7 .st7 { display: flex; gap: 5px; } .s7 .st7 i { width: 36px; height: 8px; border-radius: 2px; background: #ffffff33; } .s7 .st7 .an { background: #fff; } .s7 .st7 .nx { background: var(--f); }
 .s7 .ze7 > div { display: flex; align-items: center; justify-content: space-between; min-height: 40px; border-bottom: 1px solid #ffffff1f; font-weight: 600; font-size: 16px; white-space: nowrap; } .s7 .ze7 b { font-weight: 760; font-size: 21px; letter-spacing: -.02em; } .s7 .ze7 small { font-weight: 560; font-size: 18px; color: #ffffff80; margin-right: 12px; }
 .s7 .neu7 button { font-size: 38px; padding: 3px 0; } .s7 .neu7 button.an { font-size: 54px; } .s7 .neu7 button:not(.an) small { color: #ffffffa6; }
-.s7 input.s7in { position: absolute; height: 38px; padding: 0; background: none !important; border: 0 !important; border-bottom: 2px solid #fff !important; border-radius: 0; color: #fff; font-weight: 700; font-size: 20px; outline: 0; } .s7 input.s7in::placeholder { color: #ffffff80; } .s7 .hf7 { display: grid; grid-template-columns: repeat(7,36px); gap: 4px; } .s7 .hf7 button { width: 36px; height: 36px; border: 5px solid #0000; background-clip: padding-box !important; } #menu .m3s.s7 .hf7 button { border-radius: 50% !important; } .s7 .hf7 button.an { border-color: #fff; border-width: 3px; }
+.s7 input.s7in { position: absolute; height: 38px; padding: 0; background: none !important; border: 0 !important; border-bottom: 2px solid #fff !important; border-radius: 0; color: #fff; font-weight: 700; font-size: 20px; outline: 0; } .s7 input.s7in::placeholder { color: #ffffff80; } .s7 .hf7 { display: grid; grid-template-columns: repeat(7,36px); gap: 4px; } .s7 .hf7 button { width: 36px; height: 36px; border: 5px solid #0000; background-clip: padding-box !important; } #menu .m3s.s7 .hf7 button { border-radius: 50% !important; } .s7 .hf7 button:last-child:not(.an) { box-shadow: inset 0 0 0 1.5px #ffffff73; } .s7 .hf7 button.an { border-color: #fff; border-width: 3px; }
 .s7.neu .ein { animation: s7ein .28s cubic-bezier(.2,.8,.2,1) both; } @keyframes s7ein { from { opacity: 0; transform: translateX(-14px); } }
 @media (prefers-reduced-motion: reduce) { .s7 .ein { animation: none !important; } }
 :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 * { font-family: Arc, system-ui, sans-serif !important; } :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 :is(.z7,.k7) { border-radius: 4px !important; }
+.s7 .u7.up { background: linear-gradient(90deg,#0a0b0df2,#0a0b0de6 50%,#0a0b0dd9 80%,#0a0b0d8c); }
 .s7 .u7.p { background: linear-gradient(90deg,#0a0b0df2,#0a0b0dd9 40%,#0a0b0dc4); }
 .s7 .car { position: absolute; } .s7 .sp7 { position: absolute; inset: 0; } .s7 .sp7 .car { transform: scaleY(-1); transform-origin: 50% 86%; opacity: .3; filter: blur(2px); -webkit-mask: linear-gradient(#0000 45%,#000); mask: linear-gradient(#0000 45%,#000); }
 .s7 .e7l button { font-size: 23px; padding: 7px 0; } .s7 .e7l button.an { font-size: 30px; } .s7 .p7 button { font-size: 28px; padding: 7px 0; color: #ffffffd0; } .s7 .p7 button.an { font-size: 50px; }
@@ -21485,7 +21486,7 @@ function m3studio() {
 function m3aus() { M3.on = false; M3.st = null; $('#menu').classList.remove('m3on', 'led'); }
 const m3horch = el => el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && M3A[b.dataset.m]) M3A[b.dataset.m](b.dataset.v, b); });
 function m3render() {
-  if (!M3.on) return;
+  if (!M3.on || (M3.pg === 'saison' && !CHP)) return;   // „Zurück" gibt die Saison frei, bevor die Seite wechselt
   if (!M3.el) { M3.el = document.createElement('div'); M3.el.id = 'm3'; $('#menu').appendChild(M3.el); m3horch(M3.el); }
   const ae = document.activeElement; if (ae && ae.classList.contains('m3in') && M3.pg === 'neu') return;   // Bildschirmtastatur offen: Eingabefeld nicht ersetzen
   m3studio(); m3buehne(M3.el, M3.pg, M3P[M3.pg]);
@@ -21618,7 +21619,7 @@ const M3Q = {
     else if (D.art === 'quali') { t1 = ps === 1 ? `<span>Pole Position</span> in ${ort}.` : `<span>Qualifying beendet</span> in ${ort}.`; t2 = ps === 1 ? '<span>Du startest ganz vorn.</span>' : `<span>Du startest von Platz ${ps}.</span>`; V = [[m3dz(ich.w), 'beste Runde']]; }
     else {
       if (pl.grid) t2 = `<span>Von Platz ${pl.grid} gestartet</span>` + (aus ? '.' : `, <span>${dp === 0 ? 'Platz gehalten' : Math.abs(dp) + (Math.abs(dp) === 1 ? ' Platz' : ' Plätze') + (dp > 0 ? ' gewonnen' : ' verloren')}</span>.`);
-      V = [...sieg, ...best, ...(D.wm ? (punkte && +punkte.textContent ? [[punkte.textContent, 'Punkte']] : []) : !aus && PTS[ps - 1] ? [[PTS[ps - 1], PTS[ps - 1] === 1 ? 'Punkt' : 'Punkte']] : [])];
+      V = [...sieg, ...best, ...(D.wm ? (punkte && +punkte.textContent ? [[punkte.textContent, +punkte.textContent === 1 ? 'Punkt' : 'Punkte']] : []) : !aus && PTS[ps - 1] ? [[PTS[ps - 1], PTS[ps - 1] === 1 ? 'Punkt' : 'Punkte']] : [])];
       if (ende) { const p = +(q[1] || '').replace(/\D/g, '') || ps; gross = 'P' + p; t1 = `<span>${tit}</span>`; t2 = sp(q.slice(2)); V = [[(q[0] || '').replace(/\D/g, ''), 'Punkte'], [p, 'Platz in der Tabelle']]; }
       else if (D.wm) t2 += `</div><div class="i7 ein" style="${m3at(40, 322)}font-size:15px">${sp(q)}`;
     }
@@ -21687,7 +21688,7 @@ Object.assign(M3P, {
     if (rt === 'kal') return kopf('v') + `<div class="kal7" data-sc="k" style="left:0;top:76px;bottom:0;right:0">${CAL.map(([t, dat], i) => { const r = CHP.races[i], jetzt = i === CHP.round && !done; return `<div class="ein" ${jetzt ? 'data-key="jetzt"' : ''} style="animation-delay:${Math.min(i, 8) * 30}ms"><svg-h>${m3mini(t, 0, 0, 118, 74, jetzt ? 5 : 2.5, jetzt ? 'var(--f)' : r ? '#ffffff70' : '#fff')}</svg-h><b>${m3name(t)}</b><span>${[s7tag(dat), r ? 'Platz ' + r.pos : jetzt ? 'jetzt dran' : ''].filter(Boolean).join(', ')}</span></div>`; }).join('').replace(/svg-h/g, 'p')}</div>`;
     if (rt === 'up') {
       const av = CAREER.up.earned - CAREER.up.spent, sel = MENU.upSel || UPG[0].id, l0 = upLv(sel), A = statRows(upMul()), B = l0 < UMAX ? statRows(upMul({ [sel]: l0 + 1 })) : null, U = UPG.find(u => u.id === sel), c0 = ucost(l0), nm = t => t.replace(' & ', ' und ');
-      return kopf('w') + `<div class="w7 o7 up7" style="left:36px;top:78px">${UPG.map((u, i) => `<button data-m="kUpg" data-v="${u.id}" class="ein${u.id === sel ? ' an' : ''}" style="animation-delay:${i * 30}ms">${nm(u.name)}</button>`).join('')}</div>`
+      return kopf('up') + `<div class="w7 o7 up7" style="left:36px;top:78px">${UPG.map((u, i) => `<button data-m="kUpg" data-v="${u.id}" class="ein${u.id === sel ? ' an' : ''}" style="animation-delay:${i * 30}ms">${nm(u.name)}</button>`).join('')}</div>`
         + `<div class="i7" style="left:38px;bottom:26px;font-size:16px"><b style="font-size:25px;font-weight:760;letter-spacing:-.03em">${av}</b> Punkte übrig</div>`
         + `<div class="i7" style="left:390px;top:88px;font-size:16px;font-weight:700;color:#fff">Stufe ${l0} von ${UMAX}</div><div class="st7" style="left:390px;top:118px">${Array.from({ length: UMAX }, (_, i) => `<i class="${i < l0 ? 'an' : i === l0 ? 'nx' : ''}"></i>`).join('')}</div>`
         + `<div class="i7" style="left:390px;top:136px;width:${Math.min(430, W - 430)}px;font-size:15px;white-space:normal">${U.desc}</div>`
@@ -21709,7 +21710,7 @@ Object.assign(M3P, {
     const o = (v, t, u, an, i) => `<button data-m="kStart" data-v="${v}" class="ein${an ? ' an' : ''}" style="animation-delay:${i * 40}ms">${t}<small>${u}</small></button>`;
     return s7sl('w') + s7zu() + s7nav('', [['', 'Neue Karriere']]) + `<div class="w7 o7 neu7" style="left:36px;top:70px">${o('kart', 'Rookie', 'Du beginnst im Kart und steigst über<br>die Formel 2 in die Formel 1 auf.', !pro, 0)}${o('f1', 'Pro', 'Gleich Formel 1, alle Teams offen.', pro, 1)}</div>`
       + `<div class="i7" style="left:38px;top:286px;font-size:14px">Name</div><input class="m3in s7in" style="left:38px;top:306px;width:190px" type="text" maxlength="16" autocomplete="off" spellcheck="false" value="${esc7(MENU.cName || '')}" placeholder="Dein Name" aria-label="Dein Name">`
-      + `<div class="i7" style="left:232px;top:286px;font-size:14px">Helmfarbe</div><div class="hf7" style="left:226px;top:306px">${F.map(c => `<button data-m="kHelm" data-v="${c}" class="${c === h ? 'an' : ''}" aria-label="Helmfarbe" style="background:${hex(c)}"></button>`).join('')}</div>` + s7k('Karriere starten', 'kNeu', s7karT());
+      + `<div class="i7" style="left:252px;top:286px;font-size:14px">Helmfarbe</div><div class="hf7" style="left:246px;top:306px">${F.map(c => `<button data-m="kHelm" data-v="${c}" class="${c === h ? 'an' : ''}" aria-label="Helmfarbe" style="background:${hex(c)}"></button>`).join('')}</div>` + s7k('Karriere starten', 'kNeu', s7karT());
   }
 });
 function esc7(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }

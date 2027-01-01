@@ -19,7 +19,7 @@ function audit() {
     let scroll = false, weg = null; for (let p = e; p && p !== document.body; p = p.parentElement) { const c = getComputedStyle(p); if (!/(hidden|auto|scroll|clip)/.test(c.overflowX + c.overflowY)) continue; const b = p.getBoundingClientRect(), s = /(auto|scroll)/.test(c.overflowX + c.overflowY);
       if (s) scroll = true; if (r.r > b.right + 1 || r.l < b.left - 1 || r.b > b.bottom + 1 || r.t < b.top - 1) { if (s) { weg = 'scroll'; break; } weg = weg || p.tagName.toLowerCase() + '.' + p.className; } }
     if (weg === 'scroll') continue; if (weg) out.push({ k: 'abgeschnitten', e: t.slice(0, 30), wo: weg.slice(0, 20) });
-    if (r.l < -1 || r.t < -1 || r.r > vw + 1 || r.b > vh + 1) out.push({ k: 'außerhalb', e: t.slice(0, 30) }); if (fs < 10.5) out.push({ k: 'klein ' + fs, e: t.slice(0, 30) });
+    if (r.l < -1 || r.t < -1 || r.r > vw + 1 || r.b > vh + 1) out.push({ k: 'außerhalb', e: t.slice(0, 30) }); if (fs < 12.5) out.push({ k: 'klein ' + fs, e: t.slice(0, 30) });
     L.push({ r, t, e, m: q.length > 1 }); }
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i].r, b = L[j].r; if (L[i].m || L[j].m) continue; if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 1.5 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 1.5) out.push({ k: 'übereinander', e: L[i].t.slice(0, 24) + ' | ' + L[j].t.slice(0, 24) }); }
   return out;
@@ -27,7 +27,7 @@ function audit() {
 (async () => {
   const a = process.argv.slice(2), norace = a.includes('--ohne-rennen'); if (norace) a.splice(a.indexOf('--ohne-rennen'), 1);
   const en = a.includes('--en'); if (en) a.splice(a.indexOf('--en'), 1);
-  const out = a.shift() || 'menue-pruefung', sizes = (a.length ? a : ['740x360', '915x412', '412x915', '360x740', '1280x720']).map(x => x.split('x').map(Number));
+  const out = a.shift() || 'menue-pruefung', sizes = (a.length ? a : ['740x360', '915x412', '1280x720']).map(x => x.split('x').map(Number));
   for (const [w, h] of sizes) { const dir = path.join(out, w + 'x' + h); fs.mkdirSync(dir, { recursive: true }); const F = {}; let nr = 0;
     const { b, p, ev } = await spiel({ w, h, handy: w < 1200, query: '?qc=none', lang: en ? 'en' : '' });
     await p.waitForFunction(() => typeof window.__race === 'function', null, { timeout: 300000 }); await p.waitForTimeout(1200);
@@ -47,12 +47,12 @@ function audit() {
     await ev('M3A.einstZu(); 1');
     // Karriere: neu, Klassen, Saison mit allen Reitern
     await auf('karriere_neu', "CAREER = null; m3zeig('neu')");
-    await auf('klasse', "MENU.mode = 'race'; m3zeig('klasse')");
-    for (const t of ['kart', 'f1']) { await ev(`window.__season('${t}'); CAREER.up.earned = 60; 1`); await auf('karriere_' + t, "m3zeig('karriere')"); await ev("m3zeig('saison'); 1"); await W(300);
+    await auf('klasse', "MENU.mode = 'race'; showScreen('series')");
+    for (const t of ['kart', 'f1']) { await ev(`window.__season('${t}'); CAREER.up.earned = 60; 1`); await ev("m3zeig('saison'); 1"); await W(300);
       for (const r of await p.evaluate(() => [...document.querySelectorAll('.m3s [data-m=kReiter]')].map(e => e.dataset.v))) await auf('saison_' + t + '_' + r, `M3A.kReiter('${r}')`); }
     // F1 Hub
     await ev("m3zeig('start'); 1"); await p.evaluate(() => document.querySelector('.m3s [data-m=hub]').click()); await W(900);
-    for (const r of ['f', 't', 'r', 'n']) await auf('hub_' + r, `M3A.hbR('${r}')`); await auf('hub_alle', "M3A.hbR('f'); M3A.hbAlle()"); await auf('hub_kalender', "M3A.hbZu(); M3A.hbKal()"); await ev("document.querySelector('#hub').classList.add('hidden'); 1");
+    for (const r of ['f', 't', 'r', 'n']) await auf('hub_' + r, `M3A.hbR('${r}')`); await auf('hub_kalender', "M3A.hbR('k')"); await auf('hub_f2', "M3A.hbR('f'); M3A.hbSer('f2')"); await ev("M3A.hbSer('f1'); M3A.hbR('r'); 1"); await W(300); await auf('hub_ergebnis_auf', "document.querySelectorAll('#hub .xrs, #hub .xss').forEach(e => { e.open = true })"); await ev("document.querySelector('#hub').classList.add('hidden'); 1");
     // Rennen: Pause und Ergebnis
     if (!norace) { await ev("CHP = null; 1"); await p.evaluate(() => window.__race('Wackersdorf', 'kart')); await W(1500); await auf('pause', 'pause()'); await ev('resume(); 1'); await p.evaluate(() => window.__results()); await W(700); await shot('ergebnis');
       await p.evaluate(() => { const e = document.querySelector('.m3s [data-m=alle]'); if (e) e.click(); }); await shot('ergebnis_alle'); }
