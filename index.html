@@ -1592,7 +1592,7 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .s7 .v7 button { position: relative; } .s7 .v7 button:before { content: ""; position: absolute; inset: -6px -13px; }
 .s7 .x7, .s7 .o8 button { font-weight: 700; font-size: 16px; line-height: 34px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; text-decoration-color: #ffffff70; white-space: nowrap; }
 .s7 .o8 { display: flex; gap: 24px; } .s7 .o8 button { text-decoration-color: transparent; color: #ffffffa0; } .s7 .o8 button.an { color: #fff; text-decoration-color: #fff; }
-.s7 .l7 { bottom: 14px; height: 56px; align-items: center; gap: 4px; } .s7 .l7 button { position: relative; flex: 1 0 54px; height: 50px; opacity: .55; transition: opacity .18s; } .s7 .l7 button.an { opacity: 1; flex-grow: 1.35; } .s7 .l7 button.zu { opacity: .25; }
+.s7 .l7 { display: flex; bottom: 14px; height: 56px; align-items: center; gap: 4px; } .s7 .l7 button { position: relative; flex: 1 0 54px; height: 50px; opacity: .55; transition: opacity .18s; } .s7 .l7 button.an { opacity: 1; flex-grow: 1.35; } .s7 .l7 button.zu { opacity: .25; }
 .s7 .l7 button > :is(img, svg, span:only-child) { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; } .s7 .l7 button.tx { flex: 0 0 auto; padding: 0 12px 0 6px; } .s7 .l7 .tx b { display: block; font-weight: 700; font-size: 16px; white-space: nowrap; } .s7 .l7 .tx span { font-size: 14px; color: #ffffffc4; }
 .s7 .lb7 { position:absolute; font-size:14px; font-weight:600; color:#aeb6c2; }
 .s7 .f7 { position:absolute; display:grid; grid-template-columns:272px; gap:6px; }
@@ -1605,7 +1605,7 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .s7 .g7 { position:absolute; bottom:14px; display:grid; gap:3px; }
 .s7 .g7 button { position:relative; height:54px; min-width:0; padding:0; background:rgba(10,13,18,.74) !important; color:#dfe4ea; }
 .s7 .g7 button svg { left:50% !important; top:6px !important; transform:translateX(-50%); }
-.s7 .g7 button span { position:absolute; left:2px; right:2px; bottom:5px; text-align:center; font-size:11px; font-weight:600; line-height:13px; white-space:nowrap; overflow:hidden; }
+.s7 .g7 button span { position:absolute; left:2px; right:2px; bottom:5px; text-align:center; font-size:11px; font-weight:600; line-height:13px; letter-spacing:-.02em; white-space:nowrap; }
 .s7 .g7 button.an { background:var(--f) !important; color:var(--t); }
 .s7 .l7.leg { height:auto; display:grid; grid-template-columns:repeat(3,172px); gap:5px; left:36px !important; }
 .s7 .l7.leg button { height:50px; padding:0 12px; opacity:1; text-align:left; background:rgba(10,13,18,.74) !important; } .s7 .l7.leg button.an { background:var(--f) !important; color:var(--t); }
@@ -21470,10 +21470,10 @@ const M3P = {
     const gr = ds.length > 2 ? [36, 24] : [46, 30], nach = c => { const n = c.name.split(' '); return ds.length > 2 && n.length > 1 ? n.slice(1).join(' ') : c.name; };
     return s7sl('l') + s7zu() + (car ? s7nav('', [['', 'Karriere, ' + (SER === 'f2' ? 'Formel 2' : SER === 'kart' ? 'Kart' : 'Formel 1')]]) : s7nav('', [['', { f1: 'Formel 1', f2: 'Formel 2', kart: 'Kart', leg: 'Legenden' }[m3klasse()]]]))
       + (ds.length > 1 ? `<div class="lb7" style="left:38px;top:76px">Fahrer</div><div class="f7${ds.length > 3 ? ' zwei' : ''}" style="left:36px;top:98px">${ds.map(c => `<button data-m="fahrer" data-v="${c.code}" class="ein${c === d ? ' an' : ''}" aria-pressed="${c === d}"><b>${c.num ?? ''}</b><span>${c.name}</span></button>`).join('')}</div>`
-        : d ? `<h1 class="ein" data-fit="420" style="left:36px;top:78px;font-size:44px">${d.name}</h1>` + s7v([[d.num, 'Startnummer'], ...(H0 ? [[H0.year, 'Baujahr']] : [])].filter(x => x[0] !== undefined && x[0] !== ''), 38, 226) : '')
+        : d ? `<h1 class="ein" data-fit="420" style="left:36px;top:78px;font-size:44px">${d.name}</h1>` + s7v([[d.num, 'Startnummer'], ...(H0 ? [[H0.year, 'Baujahr']] : [])].filter(x => x[0] !== undefined && x[0] !== ''), leg ? 290 : 38, leg ? 136 : 226) : '')
       + (auf ? '' : `<div class="i7" data-fit="520" style="left:38px;top:286px;font-size:15px;color:#ffd23a">${lockMsg(MENU.team)}</div>`)
       + (T.road && !car ? `<div class="o8" style="left:38px;top:284px">${[['f1', 'Rennversion'], ['street', 'Serie']].map(([v, t]) => `<button data-m="rmode" data-v="${v}" class="${(S.rmode || 'f1') === v ? 'an' : ''}">${t}</button>`).join('')}</div>` : '')
-      + `<div class="lb7" style="left:38px;bottom:${leg ? 126 : 76}px">${leg ? 'Auto' : 'Team'}</div><div class="l7${leg ? ' leg' : ''}" style="left:30px;width:${W - 292}px;${s7stil(T)}">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
+      + `<div class="lb7" style="left:38px;bottom:${leg ? 184 : 76}px">${leg ? 'Auto' : 'Team'}</div><div class="l7${leg ? ' leg' : ''}" style="left:30px;width:${W - 292}px;${s7stil(T)}">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
       + s7k(!auf ? 'Gesperrt' : MENU.rueck ? 'Übernehmen' : car ? 'Saison starten' : leg ? 'Strecke wählen' : m3kurz(T) + ' fahren', 'autoOk', T, !auf);
   },
   fahrer(M) { return M3P.auto(M); },
@@ -21484,7 +21484,7 @@ const M3P = {
     return s7sl() + s7zu() + s7nav('filter', [['alle', 'Alle'], ['zul', 'Zuletzt'], ['fav', 'Favoriten'], ['stadt', 'Stadt'], ['nacht', 'Nacht']], f)
       + `<button class="z7 r7${st ? ' an' : ''}" data-m="fav" aria-label="Favorit"><svg viewBox="0 0 20 20"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg></button>`
       + `<h1 class="ein" data-fit="600" style="left:36px;top:${H < 380 ? 66 : 84}px;font-size:60px">${m3name(k)}</h1><div class="i7 ein" data-fit="600" style="left:40px;top:${H < 380 ? 130 : 150}px;font-size:15px">${[s7komma(t.km), t.kartOnly ? '' : n].filter(Boolean).join(', ')}. ${b ? 'Deine Bestzeit ' + m3zeit(b) : t.full || m3land(k) || ''}</div>`
-      + `<div class="g7" style="left:32px;width:${W - 268}px;grid-template-columns:repeat(9,1fr);${s7stil()}">${l.length ? l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="${x === k ? 'an' : ''}" aria-label="${m3name(x)}">${m3mini(x, 0, 0, 44, 26, 2.4, 'currentColor')}<span>${m3name(x)}</span></button>`).join('') : `<span class="i7" style="position:static;line-height:58px;padding-left:8px">${f === 'fav' ? 'Noch keine Favoriten. Tippe oben rechts auf den Stern.' : 'Noch keine Strecke gefahren.'}</span>`}</div>`
+      + `<div class="g7" style="left:32px;width:${W - 268}px;grid-template-columns:repeat(9,1fr);${s7stil()}">${l.length ? l.map(x => `<button data-m="strecke" data-v="${x}" data-key="${x}" class="${x === k ? 'an' : ''}" aria-label="${m3name(x)}">${m3mini(x, 0, 0, 44, 26, 2.4, 'currentColor')}<span>${m3name(x).replace(/^Mexi[kc]o.*/, x => x.slice(0, 6))}</span></button>`).join('') : `<span class="i7" style="position:static;line-height:58px;padding-left:8px">${f === 'fav' ? 'Noch keine Favoriten. Tippe oben rechts auf den Stern.' : 'Noch keine Strecke gefahren.'}</span>`}</div>`
       + s7k(MENU.rueck ? 'Übernehmen' : 'Weiter', 'streckeOk');
   },
   rennen({ W, H }) {
@@ -22108,33 +22108,16 @@ const SHOW = { on: false, scene: null, cam: null, cars: [], team: null, t: 0, ri
    Der Boden liest es am eigenen Bildpunkt; die Tiefe sagt, wie weit das Gespiegelte entfernt ist: am Reifen scharf, nach oben immer weicher. */
 const STU = { t: { value: 0 }, farbe: { value: new THREE.Color(0xe10600) }, auto: { value: [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0)] }, rt: null, cam: null };
 const STU_VS = 'varying vec2 vUv; varying vec3 vP; varying float vZ; void main() { vUv = uv; vP = position; vec4 m = modelViewMatrix * vec4(position, 1.); vZ = -m.z; gl_Position = projectionMatrix * m; }';
-/* LED-Wand auf allen Menüseiten: Teamgrafik (map) oder Streckenbild (fa alt, fb neu) laufen über dieselben Leuchtpunkte und Module. gl = Fortschritt des Bildwechsels:
-   Module fallen aus, Zeilen verrutschen, Farben laufen auseinander, dann baut sich das neue Bild Modul für Modul auf. ka/kb: 1 = Streckenbild, ha/hb = Helligkeit, qa/qb = Seitenverhältnis und Horizont */
-const WAND_SCHIRM = [-10.5, 8.05, .42, 5.72];   /* Schirm für Streckenbilder in Metern auf der Wand: links, rechts, unten, oben */
-function studioWand(tx) { const V = (x, y) => ({ value: new THREE.Vector2(x, y) }); return new THREE.ShaderMaterial({ uniforms: { map: { value: tx }, fa: { value: tx }, fb: { value: tx }, ka: { value: 0 }, kb: { value: 0 }, ha: { value: 1 }, hb: { value: 1 }, qa: V(2.8, .5), qb: V(2.8, .5), gl: { value: 1 }, samen: { value: 1 }, farbe: STU.farbe, schirm: { value: new THREE.Vector4(...WAND_SCHIRM) }, t: STU.t }, vertexShader: STU_VS, toneMapped: false, fragmentShader: `
-  uniform sampler2D map, fa, fb; uniform float ka, kb, ha, hb, gl, samen, t; uniform vec2 qa, qb; uniform vec4 schirm; uniform vec3 farbe; varying vec2 vUv; varying vec3 vP; varying float vZ;
-  float z1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7)) + samen * 7.13) * 43758.5453); }
-  vec2 fotoUv(vec2 m, vec2 q) { vec2 g = vec2(schirm.y - schirm.x, schirm.w - schirm.z), u = (m - schirm.xz) / g; float w = g.x / g.y; if (w > q.x) { float h = q.x / w; u.y = u.y * h + clamp(q.y - .5 * h + .06, 0., 1. - h); } else u.x = (u.x - .5) * w / q.x + .5; return u; }
-  vec3 inhalt(vec2 m, float neu, float lod) { float k = neu > .5 ? kb : ka; if (k < .5) { vec2 u = (m + vec2(22., 0.)) / vec2(44., 13.75); return lod < 0. ? texture2D(map, u).rgb : textureLod(map, u, lod).rgb; }
-    vec2 c = clamp(m, schirm.xz, schirm.yw); vec3 f; if (neu > .5) { vec2 u = fotoUv(c, qb); f = (lod < 0. ? texture2D(fb, u).rgb : textureLod(fb, u, lod).rgb) * hb; } else { vec2 u = fotoUv(c, qa); f = (lod < 0. ? texture2D(fa, u).rgb : textureLod(fa, u, lod).rgb) * ha; } return f; }
-  vec3 bunt(vec2 m, float neu, float d) { if (d < .004) return inhalt(m, neu, -1.); return vec3(inhalt(m + vec2(d, 0.), neu, 0.).r, inhalt(m, neu, 0.).g, inhalt(m - vec2(d, 0.), neu, 0.).b); }
+/* LED-Wand: auf jeder Menüseite dieselbe Leinwand (wallDraw) hinter denselben Leuchtpunkten, mit oder ohne Streckenbild */
+function studioWand(tx) { return new THREE.ShaderMaterial({ uniforms: { map: { value: tx }, t: STU.t }, vertexShader: STU_VS, toneMapped: false, fragmentShader: `
+  uniform sampler2D map; uniform float t; varying vec2 vUv; varying vec3 vP; varying float vZ;
   void main() {
-    vec2 m = vP.xy + vec2(0., 6.875), mo = floor(m), fu = fract(m); float an = step(gl, .9999), z = z1(mo), wo = .12 + .5 * clamp(abs(m.x + 2.) / 12., 0., 1.) + .3 * z;   /* von der Bildmitte nach außen */
-    float neu = step(wo, gl), nah = an * smoothstep(.16, 0., abs(gl - wo)), st = an * sin(3.1416 * clamp(gl * 1.08, 0., 1.)), ta = floor(gl * 11.);
-    float ze = floor(m.y * 5.), v = z1(vec2(ze, ta)), ve = st * step(.55, v) * (v - .775) * 7. * step(.35, z1(vec2(floor(m.x / 4.), ze + ta))), d = st * (.10 + .22 * z1(vec2(ta, ze * 3.)));
-    float foto = neu > .5 ? kb : ka;
-    vec2 N = vec2(20., 20.) * (1. + .6 * foto), g = m * N, f = fract(g) - .5; float fw = max(fwidth(vP.x), fwidth(vP.y)) * N.x; vec2 mv = m + vec2(ve, 0.);
-    vec3 a = bunt((floor(mv * N) + .5) / N, neu, d), b = bunt(mv, neu, d);
+    vec2 m = vP.xy + vec2(0., 6.875), G = vec2(44., 13.75), N = vec2(20.), f = fract(m * N) - .5; float fw = max(fwidth(vP.x), fwidth(vP.y)) * N.x;
+    vec3 a = texture2D(map, ((floor(m * N) + .5) / N + vec2(22., 0.)) / G).rgb, b = texture2D(map, (m + vec2(22., 0.)) / G).rgb;
     float rr = length(f), p = smoothstep(.47, .47 - clamp(fw, .1, .4), rr) * (1.38 - 1.2 * rr * rr), k = smoothstep(.42, .85, fw);   /* einzelne Leuchtpunkte, in der Ferne glatt (kein Flimmern) */
-    vec3 c = mix(a * p, b * .74, k), h = inhalt(m, neu, 3.5) * .10 + inhalt(m, neu, 5.5) * .08; { float hm = min(h.r, min(h.g, h.b)); h = max(vec3(0.), h - hm * .9); }   /* Lichtschein auf den Platten rund um helle Flächen */
+    vec2 u = (m + vec2(22., 0.)) / G; vec3 c = mix(a * p, b * .74, k), h = textureLod(map, u, 3.5).rgb * .10 + textureLod(map, u, 5.5).rgb * .08; { float hm = min(h.r, min(h.g, h.b)); h = max(vec3(0.), h - hm * .9); }   /* Lichtschein auf den Platten rund um helle Flächen */
     float q = vUv.x * 1.0 + vUv.y * .13 - t * .035, s1 = fract(q), s2 = fract(q * 1. + .55), sw = exp(-pow((s1 - .5) / .085, 2.)) + .5 * exp(-pow((s2 - .5) / .03, 2.));   /* wandernde Lichtbänder wie bisher */
-    c += h * (1. - .6 * foto) + (c * .38 + mix(p, .7, k) * vec3(.004, .0045, .006)) * sw * (1. - .55 * foto); c = max(vec3(0.), mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.14));
-    if (foto > .5) { float fx = fwidth(vP.x) * 1.2, fy = fwidth(vP.y) * 1.2; vec2 o = min(fu, 1. - fu); float ju = min(smoothstep(.008, .014 + fx, o.x), smoothstep(.008, .014 + fy, o.y));   /* Modulfugen, je Modul ein Hauch andere Helligkeit, Rahmen, dunkles Gehäuse mit Lichtschein */
-      c = mix(c, b * .96, .34 * (1. - k)) * (.93 + .09 * fract(sin(dot(mo, vec2(12.99, 78.23))) * 437.5)) * mix(.62, 1., ju); c *= 1. + .05 * (vP.y / 6.);
-      vec2 r0 = max(schirm.xz - m, m - schirm.yw); float au = max(r0.x, r0.y), l = length(max(r0, 0.)); vec3 sch = inhalt(m, neu, 6.) * (.20 * exp(-l * 1.5) + .035) * (.75 + .25 * step(.03, min(o.x, o.y))) + vec3(.006, .007, .009);
-      float ra = smoothstep(.0, .02, au) * smoothstep(.13, .11, au), ka2 = smoothstep(.0, .012 + fy, au) * smoothstep(.034 + fy, .02, au); c = mix(c, sch, smoothstep(0., .015 + fy, au)); c = mix(c, vec3(.018, .020, .024), ra) + ka2 * (farbe * .55 + .10) * .8; }
-    { float y = m.y, lf = smoothstep(.30, .05, y) * kb * foto; c += lf * lf * (farbe * .9 + .22) * .9; }   /* Lichtleiste am Fuß */
-    float aus = an * step(.5, z1(mo + ta)) * smoothstep(.02, .10, nah); c *= 1. - .92 * aus; c += nah * nah * (farbe * .8 + .25) * .55 * step(.6, z1(vec2(ze, ta + mo.x))); c *= 1. - .25 * st;   /* ausgefallene und neu zündende Module */
+    c += h + (c * .38 + mix(p, .7, k) * vec3(.004, .0045, .006)) * sw; c = max(vec3(0.), mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.14));
     gl_FragColor = vec4(c, 1.);
     #include <colorspace_fragment>
   }` }); }
@@ -22252,18 +22235,29 @@ function wallRaster(W) { if (W.ras) return W.ras; const M = f => { const c = doc
     linien: M((g, w, h) => { g.strokeStyle = 'rgba(190,205,225,.16)'; g.lineWidth = 1.5; for (let x = -h; x < w; x += 22) { g.beginPath(); g.moveTo(x + h * .42, 0); g.lineTo(x, h); g.stroke(); } }),
     carbon: M((g, w, h) => { for (let y = 0; y < h; y += 12) for (let x = 0; x < w; x += 24) { const o = (y / 12) % 2 ? 12 : 0; g.fillStyle = 'rgba(0,0,0,.20)'; g.beginPath(); g.moveTo(x + o, y); g.lineTo(x + o + 10, y); g.lineTo(x + o + 5, y + 10); g.lineTo(x + o - 5, y + 10); g.fill(); } }),
     module: M((g, w, h) => { const p = w / 44; let z = 7; for (let x = 0; x < w; x += p) for (let y = h; y > 0; y -= p) { z = (z * 16807) % 2147483647; const v = z / 2147483647; g.fillStyle = v > .5 ? `rgba(255,255,255,${(v - .5) * .07})` : `rgba(0,0,0,${(.5 - v) * .16})`; g.fillRect(x, y - p, p, p); g.fillStyle = 'rgba(0,0,0,.38)'; g.fillRect(x, y - p, 1.4, p); g.fillRect(x, y - p, p, 1.4); } }) }; }
-// Streckenbild auf der LED-Wand (Studio-Menü): scharfes Foto statt Leuchtpunkten, der Horizont liegt auf Augenhöhe der Kamera, damit die Straße in den Studioboden läuft
-const WB_HZ = { mc: .56, spa: .55, sgp: .56, vegas: .55 }, WB = {};
-function wallTex(k) { const B = WB[k]; if (B) return B; const im = new Image(), o = WB[k] = { im }; im.onload = () => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; try { renderer.initTexture(t); } catch (e) {} o.q = im.width / im.height; o.t = t; }; im.onerror = () => { o.weg = true; }; im.src = `textures/menue/st_${k}.webp`; return o; }
+// Streckenbild auf der LED-Wand: eine schräge Fläche in derselben Grafik wie die Teamfarben. Beim Laden entstehen die aufgehellte Fassung und die rote und blaue für den Glitch
+const WB = {}, WB_L = .24, WB_R = .665, WB_O = .55, WB_U = .975;   /* Lage der Bildfläche als Anteil der Wand: links, rechts, oben, unten */
+function wallTex(k) { const B = WB[k]; if (B) return B; const im = new Image(), o = WB[k] = {}; im.onload = () => {
+    const bw = Math.round((WB_R - WB_L + .066) * 2048), bh = Math.round((WB_U - WB_O) * 640), q = bw / bh, iq = im.width / im.height, sw = iq > q ? im.height * q : im.width, sh = iq > q ? im.height : im.width / q;
+    const mal = ton => { const c = document.createElement('canvas'); c.width = bw; c.height = bh; const g = c.getContext('2d'); g.drawImage(im, (im.width - sw) / 2, (im.height - sh) * .5, sw, sh, 0, 0, bw, bh); if (ton) { g.globalCompositeOperation = 'multiply'; g.fillStyle = ton; g.fillRect(0, 0, bw, bh); } else { g.globalCompositeOperation = 'lighter'; g.globalAlpha = M3NACHT.includes(k) ? .55 : .28; g.drawImage(c, 0, 0); } return c; };
+    o.c = mal(null); o.r = mal('#ff283c'); o.b = mal('#28dcff'); }; im.onerror = () => { o.weg = true; }; im.src = `textures/menue/st_${k}.webp`; return o; }
 function wallBild(k) { const W = SHOW.wall; if (W) { if (k) wallTex(k); W.bild = k || null; } }
-const WAND_T = .7;   /* Dauer des Bildwechsels der LED-Wand in Sekunden, auf jeder Seite gleich */
-function wallWechsel(zu) { const W = SHOW.wall, U = SHOW.w1.material.uniforms, B = zu && WB[zu]; U.fa.value = U.fb.value; U.ka.value = U.kb.value; U.ha.value = U.hb.value; U.qa.value.copy(U.qb.value);
-  U.kb.value = B ? 1 : 0; if (B) { U.fb.value = B.t; U.hb.value = M3NACHT.includes(zu) ? 1.3 : 1.02; U.qb.value.set(B.q, 1 - (WB_HZ[zu] || .5)); } W.da = zu; W.gA = SHOW.t; U.samen.value = (U.samen.value + 1) % 17; }
+const WAND_T = .7;   /* Dauer des Fahrerwechsels in Sekunden */
+// Inhalt der Wand wechseln: genau der Ablauf des Teamwechsels (Farbflächen wandern, Schrift tippt sich mit Glitch neu)
+function wallWechsel(zu) { const W = SHOW.wall; W.vor = W.da; W.da = zu; W.t0 = W.tp0 = SHOW.t; W.pv = W.pat || 0; W.pat = (W.pv + 1) % WALL_PAT.length; }
 // Jedes Bild: Ist das gewünschte Streckenbild geladen, wechselt die Wand; bis dahin bleibt das bisherige Bild stehen
-function wallLauf() { const W = SHOW.wall; if (!W) return; const U = SHOW.w1.material.uniforms, B = W.bild && WB[W.bild], zu = B ? (B.t ? W.bild : B.weg ? null : W.da) : null;
-  if (W.da === undefined) { W.da = null; if (zu) wallWechsel(zu); W.gA = -9; } else if (zu !== W.da) wallWechsel(zu);
-  U.gl.value = clamp((SHOW.t - W.gA) / WAND_T, 0, 1); const halb = U.gl.value < .5 ? U.ka.value : U.kb.value; SHOW.w2.visible = !halb; for (const d of SHOW.dunst || []) d.visible = !halb; SHOW.floor.material.uniforms.wand.value = halb ? (U.gl.value < .5 ? U.fa.value : U.fb.value) : W.tx; }
-function wallDraw(now) { const W = SHOW.wall; if (!W) return; const U = SHOW.w1.material.uniforms; if (!W.c1 || (U.kb.value && (U.ka.value || U.gl.value >= 1))) return;   /* nur zeichnen, solange die Teamgrafik zu sehen ist */ if (W.team && HIST_CAR[W.team] && TEAMS[W.team]) return wallDrawLegend(now, W, HIST_CAR[W.team]); const g = W.cv.getContext('2d'), w = W.cv.width / 2, h = W.cv.height / 2, sk = h * 0.42, E = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, F = '"Titillium Web",system-ui,sans-serif';
+function wallLauf() { const W = SHOW.wall; if (!W || !W.c1) return; const B = W.bild && WB[W.bild], zu = B ? (B.c ? W.bild : B.weg ? null : W.da || null) : null; if (zu !== (W.da || null)) wallWechsel(zu); }
+function wallGlitch(W, now) { return now - (W.t0 || 0) < wallText(W).length / 16 + .3 || (now % 5.3) < .2; }
+function wallText(W) { return W.da && TRACKS[W.da] ? String(TRACKS[W.da].short || TRACKS[W.da].name).toUpperCase() : W.name.trim(); }
+function wallFoto(g, now, W, w, h, R) { const neu = W.da && WB[W.da], alt = W.vor && WB[W.vor], p = clamp((now - (W.tp0 || 0)) / .9, 0, 1), f = p * p * (3 - 2 * p); if (!(neu && neu.c) && (!(alt && alt.c) || f >= 1)) return;
+  const sk = h * .42, y0 = WB_O * h, y1 = WB_U * h, s0 = sk * (1 - WB_O), s1 = sk * (1 - WB_U), L = WB_L * w, br = (WB_R - WB_L) * w, X = L + s1, bw = br + s0 - s1, gl = wallGlitch(W, now), ve = gl ? 5 : 0;
+  const teil = (B, a, e) => { if (!B || !B.c || e <= a) return; const xa = L + br * a, xe = L + br * e, weg = () => { g.beginPath(); g.moveTo(xa + s0, y0); g.lineTo(xe + s0, y0); g.lineTo(xe + s1, y1); g.lineTo(xa + s1, y1); g.closePath(); };
+    g.save(); g.globalAlpha = 1; weg(); g.fillStyle = '#05070b'; g.fill(); g.clip(); const zoom = 1.035 + .025 * Math.sin(now * .22), zw = bw * zoom, zh = (y1 - y0) * zoom, zx = X - (zw - bw) * (.5 + .4 * Math.sin(now * .13)), zy = y0 - (zh - y1 + y0) * .5;
+    if (gl) { g.globalCompositeOperation = 'lighter'; g.drawImage(B.r, zx - ve, zy, zw, zh); g.drawImage(B.b, zx + ve, zy, zw, zh); g.globalCompositeOperation = 'source-over'; for (let k = 0; k < 4; k++) { const t = Math.random(), d = .03 + Math.random() * .07, dx = (Math.random() - .5) * w * .07; g.drawImage(B.c, 0, B.c.height * t * (1 - d), B.c.width, B.c.height * d, zx + dx, zy + zh * t * (1 - d), zw, zh * d); } } else g.drawImage(B.c, zx, zy, zw, zh);
+    const lx = ((now * .16) % 1.6 - .3) * w, gs = g.createLinearGradient(lx, 0, lx + 90, 40); gs.addColorStop(0, 'rgba(255,255,255,0)'); gs.addColorStop(.5, 'rgba(255,255,255,.13)'); gs.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gs; g.fillRect(0, 0, w, h); g.restore();
+    g.lineWidth = 1.6; g.strokeStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.moveTo(xa + s0, y0); g.lineTo(xa + s1, y1); g.stroke(); };
+  if (f < 1) teil(alt, neu && neu.c ? f : 0, neu && neu.c ? 1 : 1 - f); teil(neu, 0, f); g.globalAlpha = 1; }
+function wallDraw(now) { const W = SHOW.wall; if (!W) return; if (!W.c1) return; if (W.team && HIST_CAR[W.team] && TEAMS[W.team]) { wallDrawLegend(now, W, HIST_CAR[W.team]); const g = W.cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.globalCompositeOperation = 'source-over'; wallFoto(g, now, W, W.cv.width / 2, W.cv.height / 2); return; } const g = W.cv.getContext('2d'), w = W.cv.width / 2, h = W.cv.height / 2, sk = h * 0.42, E = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, F = '"Titillium Web",system-ui,sans-serif';
   g.setTransform(2, 0, 0, 2, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#07090d'); gr.addColorStop(0.55, '#12151b'); gr.addColorStop(1, '#1b1f27'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   const R = wallRaster(W); { const gr = g.createRadialGradient(w * .6, h * 1.05, 10, w * .6, h * 1.05, w * .34); gr.addColorStop(0, W.c1); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .28 + .05 * Math.sin(now * .9); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.globalAlpha = .5; g.drawImage(R.linien, 0, 0, w, h); g.globalAlpha = 1; }
   if (MENU.scr === 'driver' && SHOW.cars.length > 1) { const n = Math.max(0, SHOW.cars.findIndex(m => m.code === S.driver)); W.sel = lerp(W.sel ?? n, n, .22); W.selX = 465 + (W.sel * 2 - 1) * 58; }   /* Lichthof in der Teamfarbe und feine Schraffur */
@@ -22275,8 +22269,8 @@ function wallDraw(now) { const W = SHOW.wall; if (!W) return; const U = SHOW.w1.
       const lx = ((now * .16 + k * .27) % 1.6 - .3) * w, gs = g.createLinearGradient(lx, 0, lx + 90, 40); gs.addColorStop(0, 'rgba(255,255,255,0)'); gs.addColorStop(.5, 'rgba(255,255,255,.13)'); gs.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = al; g.fillStyle = gs; g.fillRect(0, 0, w, h); g.restore();
       g.globalAlpha = Math.min(1, al + .2); g.lineWidth = 1.4; g.strokeStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.moveTo(x0 + sk * (1 - y0 / h), y0); g.lineTo(x0 + sk * (1 - y1 / h), y1); g.stroke(); } }   /* Farbfläche mit Verlauf, Struktur, wanderndem Glanz und heller Kante */
   g.globalAlpha = 1; { const gr = g.createLinearGradient(0, 0, 0, h * 0.5); gr.addColorStop(0, 'rgba(7,9,13,.95)'); gr.addColorStop(1, 'rgba(7,9,13,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h * 0.5); }
-  const nm = W.name.trim(); if (nm) { let fs = h * 0.22; g.font = '900 ' + fs + 'px ' + F; const mw = g.measureText(nm).width, lim = w * 0.25; if (mw > lim) { fs *= lim / mw; g.font = '900 ' + fs + 'px ' + F; }
-    const t = now - (W.t0 || 0), shown = Math.floor(t * 16), x0 = w / 2 - g.measureText(nm).width / 2, yb = h * 0.9, glitch = t < nm.length / 16 + 0.3, GL = '#/\\<>01X=+';
+  wallFoto(g, now, W, w, h); const nm = W.da ? '' : wallText(W); if (nm) { let fs = h * 0.22; g.font = '900 ' + fs + 'px ' + F; const mw = g.measureText(nm).width, lim = w * 0.25; if (mw > lim) { fs *= lim / mw; g.font = '900 ' + fs + 'px ' + F; }
+    const t = now - (W.t0 || 0), shown = Math.floor(t * 16), x0 = w / 2 - g.measureText(nm).width / 2, yb = h * 0.9, glitch = wallGlitch(W, now), GL = '#/\\<>01X=+';
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const draw = (dx, stroke, fill) => { for (let i = 0; i < nm.length; i++) { if (i >= shown + 2) break; const ch = i < shown ? nm[i] : GL[Math.floor(Math.random() * GL.length)], x = x0 + g.measureText(nm.slice(0, i)).width + dx; if (fill) { g.fillStyle = fill; g.fillText(ch, x, yb); } if (stroke) { g.strokeStyle = stroke; g.strokeText(ch, x, yb); } } };
     g.lineWidth = 2; if (glitch) { g.globalCompositeOperation = 'lighter'; draw(-5, 'rgba(255,40,60,.8)', null); draw(5, 'rgba(40,220,255,.8)', null); g.globalCompositeOperation = 'source-over'; }
@@ -22320,7 +22314,7 @@ function showroomCareer(c) { initShowroom(); const hl = c.helm || (CAREER || {})
   scene.remove(m.g); m.label.visible = false; m.code = c.driver; m.slot = 0; m.g.rotation.set(0, SHOW_ROT, 0); m.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); showroomMirror(m); SHOW.stage.add(m.g);
   SHOW.cars = [m]; SHOW.team = key; SHOW.ser = SER; showroomPick(); return true; }
 /* Fahrerwechsel: immer derselbe Ablauf. Die Wand stört, das Licht geht aus, im Dunkeln wird das Auto getauscht, das Licht geht wieder an. Die Kamera bleibt stehen. */
-function fahrerLicht(alt) { if (!SHOW.wall || SHOW.cars.length < 2) return showroomPick(); SHOW.fwAlt = alt; SHOW.fw = SHOW.t; wallWechsel(SHOW.wall.da); }
+function fahrerLicht(alt) { if (!SHOW.wall || SHOW.cars.length < 2) return showroomPick(); SHOW.fwAlt = alt; SHOW.fw = SHOW.t; wallWechsel(SHOW.wall.da || null); }
 function fahrerLauf() { if (SHOW.fw === undefined) return; const p = (SHOW.t - SHOW.fw) / WAND_T; if (p >= .5 && SHOW.fwAlt) { SHOW.fwAlt = null; showroomPick(); }
   const h = p >= 1 ? 1 : Math.pow(Math.abs(1 - 2 * clamp(p, 0, 1)), .7); for (const sp of SHOW.spots) sp.intensity = 30 * h; if (p >= 1) SHOW.fw = undefined; }
 function showroomPick() { const scr = MENU.scr, has = SHOW.cars.some(x => x.code === S.driver);
@@ -22328,7 +22322,7 @@ function showroomPick() { const scr = MENU.scr, has = SHOW.cars.some(x => x.code
     m.g.visible = scr === 'driver' ? true : solo; const P = scr === 'driver' ? (SHOW.cars.length === 1 ? [0, 0, (SHOW_POS[0][2] + SHOW_POS[1][2]) / 2] : SHOW_POS[n % 2]) : scr === 'track' || scr === 'race' ? [SHOW_POS[0][0] + 1.9, 0, SHOW_POS[0][2] - 1.6] : SHOW_POS[0];   /* Klassiker (ein Fahrer): Auto mittig zwischen den Plätzen, dorthin schaut die Kamera */ m.g.position.set(P[0], 0, P[2]);
     const sp = SHOW.spots[n % 2]; sp.visible = m.g.visible; sp.position.set(P[0] - 2.5, 8, P[2] + 1); sp.target.position.set(P[0], 0, P[2]); sp.intensity = scr === 'driver' ? (sel ? 60 : 10) : 30; }); if (SHOW.old) for (const m of SHOW.cars) m.g.visible = false; }
 const _sp = new THREE.Vector3(), _st = new THREE.Vector3();
-const SHOW_BILD = [-5.7, 1.2, 4.9, -3.75, 1.42, 0, 44];   /* Kamera vor dem Streckenbild, auf allen Seiten dieselbe: Ort, Ziel, Bildwinkel */
+const SHOW_BILD = null;   /* Kamera vor dem Streckenbild, auf allen Seiten dieselbe: Ort, Ziel, Bildwinkel */
 function showroomFrame(dt) {
   const cam = SHOW.cam, scr = MENU.scr, W2 = innerWidth, H2 = innerHeight; SHOW.t += dt; fahrerLauf(); const t = SHOW.t;
   if (SHOW.scr !== scr) { SHOW.scr = scr; showroomPick(); }
@@ -22345,7 +22339,7 @@ function showroomFrame(dt) {
   if (scr === 'title') { _sp.set(-16.5, 1.15, 19.5); _st.set(-0.35, 0.55, 0); ox = -0.15; oy = 0.02; }
   if (scr === 'race') { _sp.set(-19, 1.2, 14.5); _st.set(-0.35, 0.6, 0); ox = -0.17; oy = 0.02; }
   wallLauf(); const fs = !!(SHOW.wall && SHOW.wall.bild); let fov = SHOW_FOV;
-  if (fs) { const B = SHOW_BILD; _sp.set(B[0] + Math.sin(t * .21) * .16, B[1] + Math.sin(t * .17) * .03, B[2] + Math.cos(t * .19) * .1); _st.set(B[3], B[4], B[5]); fov = B[6]; ox = oy = 0; }
+  if (fs && SHOW_BILD) { const B = SHOW_BILD; _sp.set(B[0] + Math.sin(t * .21) * .16, B[1] + Math.sin(t * .17) * .03, B[2] + Math.cos(t * .19) * .1); _st.set(B[3], B[4], B[5]); fov = B[6]; ox = oy = 0; }
   if (SHOW.fk !== fs) { SHOW.fk = fs; SHOW.fa = t; }   // Fahrt zwischen naher und weiter Kamera, kein Schnitt
   if (!fs) _sp.x += Math.sin(t * 0.27) * 0.5, _sp.y += Math.sin(t * 0.19) * 0.1, _sp.z += Math.cos(t * 0.23) * 0.4;   // leichtes Schweben – nie ganz statisch
   if (!SHOW.cp) { SHOW.cp = _sp.clone(); SHOW.ct = _st.clone(); SHOW.ox = ox; SHOW.oy = oy; SHOW.fov = fov; }
