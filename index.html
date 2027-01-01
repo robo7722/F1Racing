@@ -21564,7 +21564,7 @@ const M3A = {
 // Zurück innerhalb der neuen Seiten; true = erledigt
 function m3back() {
   if (!M3.on) return false;
-  if ((M3.pg === 'auto' || M3.pg === 'fahrer') && CAREER) { M3.sr = 'race'; const c = loadChamp(); if (c) m3karLaden(); else showScreen('title'); return true; }
+  if ((M3.pg === 'auto' || M3.pg === 'fahrer') && MENU.mode === 'career') { M3.sr = 'race'; const c = loadChamp(); if (c) m3karLaden(); else showScreen('title'); return true; }
   const z = { klasse: 'title', auto: 'series', fahrer: 'series', strecke: 'team', rennen: 'track', saison: 'title', neu: 'title' }[M3.pg];
   if (z) { showScreen(z); return true; }
   return false;
