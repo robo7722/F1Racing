@@ -5,6 +5,7 @@ const { spiel } = require('../textur/spiel.js'); const fs = require('fs');
   const { b, p, ev } = await spiel({ w: 915, h: 412, dpr: 1, handy: true, query: '?qc=none', lang: en ? 'en' : '' });
   p.on('pageerror', e => console.log('FEHLER', e.message));
   await p.waitForFunction(() => window.__race, null, { timeout: 90000 });
+  await p.addStyleTag({ content: 'body > div[style*="99999"] { display: none !important; }' });
   const W = t => p.waitForTimeout(t), shot = async n => { await p.screenshot({ path: `${o}/${n}.png` }); console.log(n, await p.evaluate(() => { const L = [...document.querySelectorAll('.overlay:not(.hidden)')].pop(), R = []; if (!L) return 'keine Überlagerung';
     for (const e of L.querySelectorAll('button,span,b,td,th,p,h2,label,small,i,em,div')) { if (!e.offsetParent || ![...e.childNodes].some(c => c.nodeType === 3 && c.data.trim())) continue; const r = e.getBoundingClientRect(), f = parseFloat(getComputedStyle(e).fontSize); if (!r.width || r.bottom < 0 || r.top > innerHeight) continue; const t = e.textContent.trim().slice(0, 18); if (f < 10.5) R.push('klein ' + f + ' ' + t); if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible') R.push('abgeschnitten ' + t); if (r.right > innerWidth + 1) R.push('rechts raus ' + t); }
     return R.length + ' Befunde ' + R.slice(0, 6).join(' | '); })); };

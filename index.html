@@ -1552,6 +1552,141 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 #loading#loading.bild .ldBar { margin-top: 12px !important; background: #ffffff40 !important; }
 #loading#loading.bild .ldBar i { background: #fff !important; }
 #loading#loading.bild .ldTxt { margin-top: 12px !important; }
+#hub#hub#hub#hub#hub { background: #07090d !important; }
+#mSteps:not(:has(.on)) { visibility: hidden; }
+#menu#menu#menu#menu:is([data-scr=season], [data-scr=name], [data-scr=career])::after { content: none !important; }
+body:has(:is(#pause, #results, #congrats):not(.hidden)) :is(#hud, #controls, #pauseBtn, #camBtn) { visibility: hidden !important; }
+#ldTipp { display: none; }
+#loading.bild.bereit { cursor: pointer; }
+#loading.bild.bereit .ldBar, #loading.bild.bereit .ldTxt { visibility: hidden; }
+#loading#loading.bild.bereit #ldTipp { display: block; position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); white-space: nowrap; font-size: 19px; font-weight: 700; color: #fff; animation: ldTipp 1.6s ease-in-out infinite alternate; }
+@keyframes ldTipp { from { opacity: 1; } to { opacity: .45; } }
+#tierIntro { position: fixed; inset: 0; z-index: 99999; box-sizing: border-box; background: #07090d; color: #fff; font-family: Arc, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px; padding: 18px max(36px, env(safe-area-inset-right)) 16px max(36px, env(safe-area-inset-left)); }
+#tierIntro h2 { margin: 0; font-size: 28px; line-height: 1.05; font-weight: 800; font-stretch: 112%; letter-spacing: -.04em; }
+#tierIntro .intZ { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#tierIntro figure { margin: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; animation: intAuf .5s cubic-bezier(.2,.8,.2,1) both; } #tierIntro figure + figure { animation-delay: .12s; }
+#tierIntro img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; display: block; border-radius: 4px; }
+#tierIntro b { display: block; font-size: 19px; line-height: 1.1; font-weight: 760; letter-spacing: -.02em; }
+#tierIntro p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: #ffffffc4; min-height: 2.8em; }
+#tierIntroOk { align-self: flex-end; flex: none; height: 48px; min-width: 160px; padding: 0 24px; border: 0; border-radius: 4px; background: #f2f3f5; color: #0b0d10; font: 760 18px Arc, system-ui, sans-serif; letter-spacing: -.01em; }
+@keyframes intAuf { from { opacity: 0; transform: translateY(14px); } }
+/* Übrige Seiten (P60): Einstellungen, Pause, Ergebnis, F1 Hub, Pokal. Links Titel und Reiter als Wörter, rechts der Inhalt, eine helle Hauptaktion */
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z), :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) * { font-family: Arc, system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; letter-spacing: -.01em !important; text-shadow: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) *::before, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) *::after { content: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) * { border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; clip-path: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) { background: linear-gradient(90deg, rgba(5,7,11,.97), rgba(5,7,11,.9) 60%, rgba(5,7,11,.8)) !important; padding: 0 !important; overflow: hidden !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z)::before, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z)::after { content: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .card { position: absolute !important; inset: 0 !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 20px max(36px, env(safe-area-inset-right)) 18px max(36px, env(safe-area-inset-left)) !important; background: none !important; border: 0 !important; display: grid !important; grid-template: auto auto 1fr auto / 232px minmax(0, 1fr); column-gap: 36px; overflow: hidden !important; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) h2 { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; font-size: 34px !important; font-weight: 800 !important; font-stretch: 112% !important; letter-spacing: -.045em !important; line-height: 1.05 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; text-align: left !important; white-space: nowrap; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .head { grid-area: 1 / 1; display: block !important; padding: 0 !important; margin: 0 0 14px !important; border: 0 !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .pinfo, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .card > .sub { font-size: 13px !important; line-height: 1.35 !important; font-weight: 500 !important; color: #ffffffb0 !important; margin: 6px 0 0 !important; padding: 0 !important; text-align: left !important; white-space: normal !important; background: none !important; border: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #closeSettings { display: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .ptabs { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; display: flex !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .ptabs.hidden { display: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .card .ptabs { grid-area: 2 / 1; flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .ptabs button { background: none !important; border: 0 !important; color: #ffffff80 !important; font-weight: 700 !important; font-size: 18px !important; line-height: 1 !important; height: 40px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; flex: none !important; width: auto !important; text-align: left !important; white-space: nowrap; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .ptabs button.on { color: #fff !important; font-size: 22px !important; font-weight: 800 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .ppane { grid-area: 1 / 2 / 5 / 3; position: static !important; margin: 0 !important; padding: 0 6px 0 0 !important; max-width: 640px; min-height: 0 !important; max-height: 100% !important; height: 100% !important; overflow-y: auto !important; scrollbar-width: none; background: none !important; border: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .panel { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
+/* Knöpfe */
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .big { background: #ffffff1c !important; color: #fff !important; border: 0 !important; border-radius: 4px !important; height: 46px !important; min-height: 0 !important; padding: 0 18px !important; margin: 0 !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: -.01em !important; display: inline-flex !important; align-items: center; justify-content: center; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .big > * { transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #settingsDone, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #resume, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #again, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #cgOk { background: #f2f3f5 !important; color: #0b0d10 !important; height: 50px !important; font-size: 18px !important; font-weight: 760 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #settingsDone { grid-area: 4 / 1; justify-self: start; width: 150px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .big.danger { color: #ff8d84 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .row2 { display: flex !important; gap: 8px !important; margin: 14px 0 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .row2 > * { flex: 1 1 0 !important; min-width: 0; }
+/* Zeilen, Schalter, Regler */
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .slider { display: grid !important; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 16px; height: 54px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .slider span, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .tog span { font-size: 16px !important; font-weight: 600 !important; color: #fff !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .slider b { font-size: 16px !important; font-weight: 760 !important; text-align: right; color: #fff !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) input[type=range] { -webkit-appearance: none; appearance: none; height: 30px !important; width: 100%; background: linear-gradient(#fff, #fff) 0 50% / var(--p, 50%) 3px no-repeat, linear-gradient(#ffffff38, #ffffff38) 0 50% / 100% 3px no-repeat !important; border: 0 !important; margin: 0; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) input[type=range]::-webkit-slider-runnable-track { background: none !important; height: 30px; border: 0; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px !important; height: 26px !important; margin-top: 2px !important; border-radius: 3px !important; background: #f2f3f5 !important; border: 0 !important; box-shadow: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .tog { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .tog .sw { position: relative; flex: none; width: 52px !important; height: 28px !important; min-height: 0 !important; background: #ffffff30 !important; border: 0 !important; border-radius: 14px !important; padding: 0 !important; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .tog .sw.on { background: #f2f3f5 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .tog .sw::after { content: "" !important; position: absolute; left: 4px !important; top: 4px !important; right: auto !important; bottom: auto !important; width: 20px !important; height: 20px !important; border-radius: 10px !important; background: #fff !important; transform: none !important; transition: transform .16s; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .tog .sw.on::after { background: #0b0d10 !important; transform: translateX(24px) !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .field { margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .field > label { display: flex !important; gap: 10px; font-size: 14px !important; font-weight: 600 !important; color: #ffffffa8 !important; margin: 0 0 6px !important; padding: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .field > label span { font-size: 13px !important; font-weight: 500 !important; color: #ffffff80 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .seg { display: flex !important; gap: 4px !important; background: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 10px !important; max-width: none !important; width: 100% !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .seg button { flex: 1 1 0 !important; height: 42px !important; min-height: 0 !important; background: #ffffff17 !important; border: 0 !important; border-radius: 4px !important; color: #ffffffb8 !important; font-size: 15px !important; font-weight: 700 !important; padding: 0 8px !important; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .seg button.on { background: #f2f3f5 !important; color: #0b0d10 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .hint { font-size: 13px !important; line-height: 1.45 !important; font-weight: 480 !important; color: #ffffff9c !important; margin: 2px 0 12px !important; text-align: left !important; max-width: 62ch; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .devm { margin: 4px 0 12px; border: 0 !important; background: none !important; padding: 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .devm summary { font-size: 15px !important; font-weight: 700 !important; color: #ffffffb0 !important; padding: 8px 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) textarea { background: #ffffff12 !important; border: 0 !important; border-radius: 4px !important; color: #fff !important; font-size: 13px !important; padding: 10px !important; margin: 8px 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #alBalken, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #alBalken i { border-radius: 2px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #alBalken i { background: #f2f3f5 !important; }
+/* Pause */
+#pause#pause#pause#pause#pause { background: linear-gradient(90deg, rgba(5,7,11,.95), rgba(5,7,11,.82) 45%, rgba(5,7,11,.5)) !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #pRace.on { display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #pRace .big { width: 330px !important; justify-content: flex-start; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #pRace .row2 { flex-direction: column; margin: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #pRace .row2 > * { flex: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #pRace #resume { height: 58px !important; font-size: 22px !important; font-weight: 800 !important; margin-bottom: 6px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #pCtl .big { margin: 8px 0 !important; }
+/* Ergebnis */
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #resTitle { grid-area: 1 / 1; white-space: normal !important; font-size: 30px !important; overflow-wrap: anywhere; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #resSub { grid-area: 2 / 1; margin: 8px 0 12px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #resTabs { grid-area: 3 / 1; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .card > .tablewrap { grid-area: 1 / 2 / 5 / 3; max-height: none !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: auto !important; scrollbar-width: none; background: none !important; border: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .card > .tablewrap ~ .row2 { grid-area: 4 / 1; flex-direction: column; margin: 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .card > .tablewrap ~ .row2 > * { flex: none !important; width: 100%; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) table { width: 100%; border-collapse: collapse !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) th { position: sticky; top: 0; z-index: 1; background: #07090d !important; font-size: 12px !important; font-weight: 600 !important; color: #ffffff90 !important; border: 0 !important; padding: 0 10px 8px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) td { font-size: 14px !important; font-weight: 600 !important; color: #fff; background: none !important; border: 0 !important; border-top: 1px solid #ffffff14 !important; padding: 7px 10px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) tr { background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) tr.me td { background: #f2f3f5 !important; color: #0b0d10 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) tr.me td * { color: #0b0d10 !important; }
+/* Pokal */
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .cgcard { background: none !important; border: 0 !important; text-align: left !important; display: grid !important; justify-items: start; align-content: center; gap: 4px; width: min(720px, 86vw) !important; max-width: none !important; padding: 0 !important; margin: 0 !important; position: absolute !important; left: max(36px, env(safe-area-inset-left)); top: 0; bottom: 0; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .cgcard h2 { font-size: 56px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .cgkick { font-size: 16px !important; font-weight: 600 !important; color: #ffffffc0 !important; margin: 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #cgTeam { font-size: 18px !important; font-weight: 600 !important; margin: 0 0 10px !important; color: #fff !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .cgtro { font-size: 46px !important; margin: 0 !important; animation: none !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .cgstats { display: flex !important; gap: 26px !important; margin: 0 0 16px !important; background: none !important; border: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .cgstats > * { background: none !important; border: 0 !important; padding: 0 !important; text-align: left !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #cgOk { border: 0 !important; border-radius: 4px !important; padding: 0 28px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) #cgOk span { display: none !important; }
+/* F1 Hub */
+#hub#hub#hub#hub#hub { overflow: auto !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xw { max-width: none !important; margin: 0 !important; padding: 0 max(36px, env(safe-area-inset-right)) 20px max(36px, env(safe-area-inset-left)) !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xh { background: #07090df5 !important; border: 0 !important; padding: 12px 0 8px !important; margin: 0 !important; display: flex !important; align-items: center !important; gap: 34px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xh h2 { font-size: 30px !important; display: flex !important; align-items: center; gap: 10px; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xh h2 span { border: 0 !important; padding: 0 !important; margin: 0 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; font-size: 30px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xlogo { height: 20px !important; width: auto !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xh .ptabs { gap: 24px !important; align-items: baseline; flex: 1 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xh .ptabs button { font-size: 16px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xh .ptabs button.on { font-size: 20px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .iconbtn { background: #ffffff1c !important; border: 0 !important; border-radius: 4px !important; width: 44px !important; height: 44px !important; color: #fff !important; font-size: 16px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xaside { background: none !important; border: 0 !important; padding: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xchips { gap: 6px !important; margin: 0 0 12px !important; background: none !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xchip, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xch2, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xb { background: #ffffff17 !important; border: 0 !important; border-radius: 4px !important; color: #ffffffb8 !important; font-size: 14px !important; font-weight: 700 !important; height: 38px !important; padding: 0 16px !important; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xchip.on, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xch2.on, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xb.pri { background: #f2f3f5 !important; color: #0b0d10 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xnote, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xst, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xsub, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xfoot2 { font-size: 12px !important; line-height: 1.4 !important; color: #ffffff8c !important; font-weight: 500 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xgp, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xrs, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xnw { background: #ffffff0e !important; border: 0 !important; border-radius: 4px !important; margin-bottom: 8px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xgh { background: none !important; border: 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xrow { border: 0 !important; border-top: 1px solid #ffffff12 !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtable { background: none !important; border: 0 !important; gap: 0 24px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtable .xrow { border: 0 !important; border-bottom: 1px solid #ffffff14 !important; min-height: 48px; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtable .xrow .xpos { font-size: 16px !important; font-weight: 760 !important; color: #ffffff90 !important; border-left: 4px solid var(--tc, #ffffff40) !important; padding-left: 10px !important; text-align: left !important; width: 42px !important; background: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xs b, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtm b { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xs i, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtm span { font-size: 12px !important; font-weight: 500 !important; color: #ffffff90 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtm b { font-size: 16px !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xtag { background: #ffffff26 !important; color: #fff !important; border: 0 !important; border-radius: 3px !important; font-size: 11.5px !important; font-weight: 700 !important; transform: none !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xs em.xspr { background: none !important; border: 0 !important; color: #ffffffa0 !important; font-size: 12px !important; font-weight: 600 !important; margin-left: 8px !important; padding: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xchk { display: none !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xny h2 b { color: #fff !important; -webkit-text-fill-color: #fff !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xny h2 { font-size: 28px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xny { background: none !important; border: 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xny small { font-size: 12.5px !important; color: #ffffff90 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xhero { border: 0 !important; border-radius: 4px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xhero small, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xhd { font-size: 12.5px !important; font-weight: 600 !important; color: #ffffffd0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xht { font-size: 20px !important; font-weight: 800 !important; letter-spacing: -.03em !important; line-height: 1.1 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xcd > div { background: none !important; border: 0 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xcd b { font-size: 22px !important; font-weight: 800 !important; color: #fff !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xcd span { font-size: 11.5px !important; color: #ffffffb0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xnw h3 { font-size: 15px !important; font-weight: 700 !important; line-height: 1.25 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xnw small, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xrs small, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xgt span { font-size: 12px !important; font-weight: 500 !important; color: #ffffff90 !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xrh b, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xgt b { font-size: 18px !important; font-weight: 760 !important; letter-spacing: -.03em !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xdh { background: none !important; color: #ffffffa0 !important; font-size: 13px !important; font-weight: 700 !important; border: 0 !important; }
+:is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xsheet { background: #10131a !important; border: 0 !important; border-radius: 4px !important; } :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xsheet input, :is(#settings, #pause, #results, #hub, #congrats, #z#z#z#z) .xsheet select { background: #ffffff14 !important; color: #fff !important; border: 0 !important; border-radius: 4px !important; }
+/* Karriere: dieselbe Sprache */
+#menu#menu#menu#menu .setabs { gap: 26px !important; margin: 6px 0 12px !important; align-items: baseline; }
+#menu#menu#menu#menu .setabs button { flex: none !important; background: none !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; padding: 0 !important; height: 34px !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: -.01em !important; color: #ffffff80 !important; }
+#menu#menu#menu#menu .setabs button.on { color: #fff !important; font-size: 20px !important; font-weight: 800 !important; } #menu#menu#menu#menu .setabs button::before, #menu#menu#menu#menu .setabs button::after { content: none !important; }
+#menu#menu#menu#menu .setabs button em { background: #f2f3f5 !important; color: #0b0d10 !important; border-radius: 3px !important; letter-spacing: 0 !important; }
+#menu#menu#menu#menu #seChips i { background: none !important; border: 0 !important; box-shadow: none !important; color: #ffffffc0 !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: -.01em !important; padding: 0 0 0 16px !important; } #menu#menu#menu#menu #seChips i::before, #menu#menu#menu#menu #seChips i::after { content: none !important; } #menu#menu#menu#menu #seChips i b { color: #fff !important; }
+#menu#menu#menu#menu .rpanel, #menu#menu#menu#menu .spanel { background: #0a0d12ec !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; clip-path: none !important; backdrop-filter: none !important; } #menu#menu#menu#menu .rpanel::before, #menu#menu#menu#menu .rpanel::after, #menu#menu#menu#menu .spanel::before, #menu#menu#menu#menu .spanel::after { content: none !important; display: none !important; }
+#menu#menu#menu#menu .selab, #menu#menu#menu#menu .field > label { font-size: 13px !important; font-weight: 600 !important; letter-spacing: -.01em !important; color: #ffffffa0 !important; }
+#menu#menu#menu#menu #scrSeason .seg { gap: 2px !important; border: 0 !important; } #menu#menu#menu#menu #scrSeason .seg button { background: none !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; transform: none !important; color: #ffffffa0 !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: -.02em !important; min-width: 0 !important; height: 34px !important; } #menu#menu#menu#menu #scrSeason .seg button::before, #menu#menu#menu#menu #scrSeason .seg button::after { content: none !important; }
+#menu#menu#menu#menu #scrSeason .seg button.on { background: #f2f3f5 !important; color: #0b0d10 !important; }
+#menu#menu#menu#menu #seNext { background: #0a0d12ec !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; clip-path: none !important; padding: 12px 18px !important; } #menu#menu#menu#menu #seNext::before, #menu#menu#menu#menu #seNext::after { content: none !important; display: none !important; }
+#menu#menu#menu#menu #seNext .sn-l small, #menu#menu#menu#menu #seNext .sn-l span { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -.01em !important; color: #ffffffb8 !important; } #menu#menu#menu#menu #seNext .sn-l b { font-size: 40px !important; font-weight: 800 !important; font-stretch: 116% !important; letter-spacing: -.045em !important; line-height: 1.1 !important; }
+#menu#menu#menu#menu #seNext .sn-tags i { background: none !important; border: 0 !important; padding: 0 14px 0 0 !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: -.01em !important; color: #fff !important; }
+#menu#menu#menu#menu #seBtns .mbtn { background: #0a0d12ec !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; } #menu#menu#menu#menu #seBtns .mbtn small { font-size: 12px !important; letter-spacing: 0 !important; } #menu#menu#menu#menu #seBtns .seMsg { background: #0a0d12ec !important; border: 0 !important; border-radius: 4px !important; }
+#menu#menu#menu#menu #seTbl .strow { background: none !important; border: 0 !important; border-bottom: 1px solid #ffffff1c !important; box-shadow: none !important; margin: 0 !important; clip-path: none !important; } #menu#menu#menu#menu #seTbl { background: #0a0d12c4; border-radius: 4px; } #menu#menu#menu#menu #seTbl .strow .n { background: none !important; color: #ffffffa0 !important; } #menu#menu#menu#menu #seTbl .strow .tmn { font-size: 13px !important; letter-spacing: -.01em !important; font-weight: 500 !important; color: #ffffff90 !important; }
+#menu#menu#menu#menu #seTbl .strow.me { background: #f2f3f5 !important; } #menu#menu#menu#menu #seTbl .strow.me > * { color: #0b0d10 !important; }
+#menu#menu#menu#menu .secal .cc { background: #0a0d12ec !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; clip-path: none !important; } #menu#menu#menu#menu .secal .cc::before, #menu#menu#menu#menu .secal .cc::after { content: none !important; } #menu#menu#menu#menu .secal .cc .ct { font-size: 12px !important; letter-spacing: -.01em !important; font-weight: 600 !important; } #menu#menu#menu#menu .secal .cc b { font-size: 18px !important; font-weight: 760 !important; letter-spacing: -.03em !important; }
+#menu#menu#menu#menu .secal .cc.next { background: #f2f3f5 !important; } #menu#menu#menu#menu .secal .cc.next * { color: #0b0d10 !important; }
+#menu#menu#menu#menu .uprow { background: none !important; border: 0 !important; border-bottom: 1px solid #ffffff1c !important; box-shadow: none !important; clip-path: none !important; } #menu#menu#menu#menu .uprow::before, #menu#menu#menu#menu .uprow::after { content: none !important; } #menu#menu#menu#menu .uprow.on { background: #ffffff1c !important; outline: 0 !important; }
+#menu#menu#menu#menu .uprow button, #menu#menu#menu#menu .uprow .buy { background: #f2f3f5 !important; color: #0b0d10 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; clip-path: none !important; transform: none !important; }
+#menu#menu#menu#menu #scrName input { background: #ffffff14 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; } #menu#menu#menu#menu #scrName .swatches > * { border-radius: 4px !important; clip-path: none !important; }
 </style>
 <body>
 <canvas id="c"></canvas>
@@ -18666,7 +18801,7 @@ function gpMove([dx, dy]) {
     if (along <= 4) continue; const sc = along + perp * 2.2; if (sc < bs) { bs = sc; best = e; } }
   if (best) gpSet(best);
 }
-function gpPress() { const L = gpLayer(); if (!L) return; const cur = gpCur(L); if (!cur) { const d = gpDefault(L); if (d) gpSet(d); return; } const k = gpKey(cur); cur.click(); setTimeout(() => { const L2 = gpLayer(); if (L2) { const again = gpItems(L2).find(x => gpKey(x) === k); gpSet(again || gpDefault(L2)); } }, 60); }
+function gpPress() { if (ldWeiter) return ldWeiter(); const L = gpLayer(); if (!L) return; const cur = gpCur(L); if (!cur) { const d = gpDefault(L); if (d) gpSet(d); return; } const k = gpKey(cur); cur.click(); setTimeout(() => { const L2 = gpLayer(); if (L2) { const again = gpItems(L2).find(x => gpKey(x) === k); gpSet(again || gpDefault(L2)); } }, 60); }
 function gpBack() {
   if (window.F1Hub && F1Hub.on) return F1Hub.close();
   if (!$('#settings').classList.contains('hidden')) return $('#closeSettings').click();
@@ -21000,22 +21135,14 @@ function teamStandings() {
 }
 // ===== Karriere: Saison, Qualifying, Rennen =====
 // Erklärbildschirm beim ersten Einstieg in F2 (Windschatten) bzw. F1 (E-Motor-Boost + Upgrades) mit gezeichneten Spielausschnitten
+// Erklärfenster beim Aufstieg: zwei echte Spielszenen, je ein Satz dazu (P60 e)
+const INTRO = {
+  f2: ['Neu in der Formula 2: Windschatten', [['intro_f2a', 'Dranbleiben', 'Dicht hinter einem Auto zieht dich sein Windschatten mit. Auf der Geraden wirst du schneller als der Vordermann.'], ['intro_f2b', 'Ausscheren', 'Kurz vor der Bremszone nach außen und vorbei. In engen Kurven hilft der Windschatten nicht, dort zählt nur Grip.']]],
+  f1: ['Neu in der Formula 1: ERS & Upgrades', [['intro_f1a', 'ERS', 'Beim Gasgeben auf ERS tippen: Der E-Motor schiebt kurz an. Die Batterie lädt beim Bremsen und Ausrollen.'], ['intro_f1b', 'Upgrades', 'Siege und Pole-Positions bringen Punkte. Damit verbesserst du im Saison-Menü Motor, Aerodynamik, Bremsen und mehr.']]],
+};
 function showTierIntro(tier, next) {
-  const car = (x, y, c, w = 1) => '<g transform="translate(' + x + ' ' + y + ') scale(' + w + ')"><rect x="-34" y="-10" width="60" height="20" rx="8" fill="' + c + '"/><rect x="-44" y="-14" width="8" height="28" rx="2" fill="#16181b"/><rect x="24" y="-9" width="14" height="18" rx="3" fill="#16181b"/><rect x="-22" y="-14" width="14" height="5" rx="2" fill="#0d0d10"/><rect x="-22" y="9" width="14" height="5" rx="2" fill="#0d0d10"/><rect x="6" y="-14" width="14" height="5" rx="2" fill="#0d0d10"/><rect x="6" y="9" width="14" height="5" rx="2" fill="#0d0d10"/><circle cx="-4" cy="0" r="5" fill="#f4f4f4"/></g>';
-  let title, body, art;
-  if (tier === 'f2') {
-    title = 'Neu in der Formula 2: Windschatten';
-    body = '<p>Fährst du <b>dicht hinter einem Auto</b>, schiebt dich sein Windschatten: Du wirst auf den Geraden schneller als der Vordermann.</p><p>So nutzt du ihn: Bleib auf der Geraden hinter dem Auto, <b>scher kurz vor der Bremszone aus</b> und zieh außen vorbei. In engen Kurven hilft er nicht, dort zählt nur Grip.</p>';
-    art = '<svg viewBox="0 0 560 190" class="intArt"><rect width="560" height="190" rx="12" fill="#2a2d33"/><rect y="28" width="560" height="134" fill="#3a3d44"/><g stroke="#e8e8e8" stroke-width="3" stroke-dasharray="26 22"><line x1="0" y1="95" x2="560" y2="95"/></g><polygon points="372,95 120,52 120,138" fill="#4aa8ff" fill-opacity=".28"/><polygon points="372,95 120,70 120,120" fill="#4aa8ff" fill-opacity=".28"/>' + car(400, 95, '#e10600') + car(208, 95, '#f2d100') + '<g fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="14"><text x="400" y="62" text-anchor="middle">Vordermann</text><text x="208" y="166" text-anchor="middle" fill="#9fd0ff">du im Windschatten</text><text x="262" y="48" text-anchor="middle" fill="#9fd0ff">Windschatten</text></g><g stroke="#ffd400" stroke-width="4" stroke-linecap="round"><line x1="132" y1="95" x2="160" y2="95"/><line x1="124" y1="82" x2="146" y2="82"/><line x1="124" y1="108" x2="146" y2="108"/></g><text x="150" y="130" fill="#ffd400" font-family="system-ui,sans-serif" font-weight="900" font-size="15" text-anchor="middle">+ Tempo</text></svg>';
-  } else {
-    title = 'Neu in der Formula 1: ERS & Upgrades';
-    body = '<p><b>ERS:</b> Tippe auf ERS (oder die ERS-Taste), während du Gas gibst: Der E-Motor schiebt dich kurz stärker an. Die <b>Batterie</b> lädt sich beim <b>Bremsen und Ausrollen</b> wieder auf, leer ist das ERS aus.</p><p><b>Upgrades:</b> Für Siege und Pole-Positions bekommst du Punkte und kaufst damit Motor, Aerodynamik, Fahrwerk, Bremsen, Reifen und Getriebe. Die Upgrades findest du im Saison-Menü.</p>';
-    const bar = (y, n, lv) => '<text x="318" y="' + (y + 11) + '" fill="#cfd5dc" font-family="system-ui,sans-serif" font-weight="700" font-size="13">' + n + '</text>' + [0, 1, 2, 3, 4].map(k => '<rect x="' + (420 + k * 26) + '" y="' + y + '" width="22" height="14" rx="3" fill="' + (k < lv ? '#e10600' : '#3a3f47') + '"/>').join('');
-    art = '<svg viewBox="0 0 560 190" class="intArt"><rect width="560" height="190" rx="12" fill="#1b1f26"/><rect x="26" y="34" width="150" height="62" rx="9" fill="none" stroke="#cfd5dc" stroke-width="4"/><rect x="176" y="52" width="9" height="26" rx="3" fill="#cfd5dc"/><rect x="34" y="42" width="96" height="46" rx="5" fill="#ffd400"/><path d="M96 40 L70 70 H88 L80 92 L112 58 H94 Z" fill="#16181b"/><text x="100" y="124" text-anchor="middle" fill="#cfd5dc" font-family="system-ui,sans-serif" font-weight="800" font-size="14">ERS-Batterie</text><text x="100" y="144" text-anchor="middle" fill="#9fa7b1" font-family="system-ui,sans-serif" font-size="12">lädt beim Bremsen</text><circle cx="250" cy="76" r="36" fill="rgba(255,196,0,.14)" stroke="#ffc400" stroke-width="3"/><path d="M256 46 L236 82 H250 L244 108 L268 70 H254 Z" fill="#ffc400"/><text x="250" y="132" text-anchor="middle" fill="#ffc400" font-family="system-ui,sans-serif" font-weight="900" font-size="14">ERS</text>' + bar(34, 'Motor', 3) + bar(62, 'Aero', 2) + bar(90, 'Fahrwerk', 4) + bar(118, 'Bremsen', 1) + '<text x="318" y="160" fill="#9fa7b1" font-family="system-ui,sans-serif" font-size="12">Upgrades mit Punkten kaufen</text></svg>';
-  }
-  const el = document.createElement('div'); el.id = 'tierIntro';
-  el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(5,7,11,.92);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;font-family:system-ui,sans-serif;color:#fff';
-  el.innerHTML = '<div style="max-width:720px;width:100%;background:#15151e;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px 20px"><div style="font-size:12px;letter-spacing:.14em;color:#e10600;font-weight:800;text-transform:uppercase">Neue Funktion</div><h2 style="margin:4px 0 12px;font-size:22px;font-style:italic">' + title + '</h2><style>#tierIntro .intArt{width:100%;height:auto;display:block;margin-bottom:12px}#tierIntro p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#dfe3e8}</style>' + art + body + '<button id="tierIntroOk" style="margin-top:8px;width:100%;height:46px;border:0;border-radius:6px;background:#e10600;color:#fff;font-weight:900;font-size:16px;letter-spacing:.06em">VERSTANDEN</button></div>';
+  const [title, teile] = INTRO[tier === 'f2' ? 'f2' : 'f1'], el = document.createElement('div'); el.id = 'tierIntro';
+  el.innerHTML = '<h2>' + title.replace('&', '&amp;') + '</h2><div class="intZ">' + teile.map(([b, k, s]) => '<figure><img src="textures/menue/' + b + '.webp" alt=""><figcaption><b>' + k + '</b><p>' + s + '</p></figcaption></figure>').join('') + '</div><button id="tierIntroOk">Verstanden</button>';
   document.body.appendChild(el); el.querySelector('#tierIntroOk').addEventListener('click', () => { el.remove(); next(); });
 }
 function startSeason(tier) {
@@ -21038,7 +21165,7 @@ function setupCareerRace(laps) {
   S.grid = QL ? 1 : (CHP.qpos || fieldSize()); applyPM();
   ['#results', '#pause'].forEach(x => $(x).classList.add('hidden'));
   const go = () => { placeOnGrid(); $('#go').click(); };
-  if (TRK !== TRACKS[S.track] || GFXALT) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();
+  if (TRK !== TRACKS[S.track] || GFXALT) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); } catch (e) { loading(false); throw e; } go(); }, 30)); } else go();
 }
 function careerStartQuali() { if (!CHP || CHP.round >= CAL.length) return; QL = true; CHP.phase = 'quali'; setupCareerRace(1); }
 const LEN_LAPS = { s: 3, m: 5, l: 8 }, LEN_NAME = { s: 'Kurz', m: 'Mittel', l: 'Lang' };   // Rennlänge in der Karriere: wählbar auf dem Saison-Bildschirm
@@ -21209,6 +21336,7 @@ function showScreen(k) {
   if (k === 'series' && MENU.mode !== 'career') MENU.team ||= (byCode(S.driver) || ALL[0]).team;
   if ((k === 'series' && MENU.mode !== 'career' || k === 'team' || k === 'driver' || k === 'track' || k === 'race') && MENU.team && TEAMS[MENU.team]) { SHOW.on = true; showroomTeam(MENU.team); showroomWall(MENU.team, k === 'track' || k === 'race' || k === 'series' ? ' ' : null); }
   else if (k === 'title') { try { const cc = CAREER ? loadChamp() : null; if (!(cc && showroomCareer(cc))) { const d0 = byCode(S.driver) || ALL[0]; showroomTeam(d0.team); showroomWall(d0.team, ' '); } SHOW.on = true; } catch (e) { SHOW.on = false; } $('#menu').classList.toggle('carbg', SHOW.on); }   // Hauptmenü: das eigene Auto steht im Fenster der Karriere-Kachel
+  else if (k === 'season' && CHP) { try { SHOW.on = showroomCareer(CHP); } catch (e) { SHOW.on = false; } }   // Saison: das eigene Karriereauto steht auf der Bühne, nicht das zuletzt gezeigte
   else SHOW.on = false;
   const nb = $('#mNext'), car = MENU.mode === 'career';
   nb.style.display = k === 'career' || k === 'upgrade' ? 'none' : '';
@@ -21764,15 +21892,68 @@ $('#go').addEventListener('click', () => {
   }
   initAudio();
   /* Ist noch nicht (oder für ein anderes Starterfeld/Auto) vorgewärmt, läuft das Vorwärmen jetzt – dann aber hinter dem Ladebildschirm statt mit stehendem Bild */
+  const los = () => { try { startRace(); } finally { loading(false); } };
   const launch = () => { const wk = wxPick(), nw = wk !== WX.cur || WX.bid !== BID; placeOnGrid();   /* Wetter für dieses Rennen: gewählt, ausgelost oder aus der Karriere */
     if (nw || (warmKey() !== WARM_KEY && !window.__noWarm)) { loading(true); if (wk !== WX.cur) $('#ldTxt').textContent = wk === 'dry' ? 'Strecke trocknet ab' : 'Regen zieht auf';
-      setTimeout(() => { try { if (nw) { applyWeather(wk); placeOnGrid(); } startRace(); } finally { loading(false); } }, 40); } else try { startRace(); } finally { loading(false); } };   /* auch ohne weiteres Vorwärmen das Ladebild wegnehmen */
+      setTimeout(() => { try { if (nw) { applyWeather(wk); placeOnGrid(); } if (!window.__noWarm) warmRace(); ldWarten(los); } catch (e) { loading(false); throw e; } }, 40); } else ldWarten(los); };   /* auch ohne weiteres Vorwärmen das Ladebild wegnehmen */
   const go0 = () => { if (ROAD_WAIT) { const w = ROAD_WAIT; ROAD_WAIT = null; Promise.race([w, new Promise(r => setTimeout(r, 2000))]).then(launch); } else launch(); };   /* Asphalt-Foto erst fertig laden: sonst wird das Fahrbahn-Material mitten im Start neu übersetzt */
   const go = () => { if (TRK === TRACKS[S.track] && !GFXALT) return go0(); loading(true); wzLaden(S.track).then(() => setTimeout(() => { let ok = false; try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); ok = true; } finally { if (!ok) loading(false); } go0(); }, 30)); };   /* Strecke erst jetzt bauen und vorwärmen, das Ladebild bleibt bis zum Start stehen */
   const hd = byCode(S.driver);   // Klassiker: erst starten, wenn das Modell geladen ist (sonst führe eine leere Hülle, und die Shader kämen mitten im Rennen)
   if (hd && HIST_CAR[hd.team] && !HIST.tpl[hd.team]) { loading(true); $('#ldTxt').textContent = 'Klassiker wird geladen'; histLoad(hd.team).then(T => { loading(false); if (T) go(); else toast('Klassiker konnte nicht geladen werden – Internetverbindung prüfen'); }); return; }
   go();
 });
+/* Streckenmodell im Ladebild (P60): Band in echter Lage und Höhe, Höhen je Strecke gleichmäßig überhöht, dreht sich langsam. Steht, solange der Streckenbau rechnet */
+const LD3 = { raf: 0, a: 0, m: null, cv: null, key: '', letzt: 0,
+  modell(t) {
+    const P = (t.hd && t.hd.pts) || t.pts, E0 = (t.hd && t.hd.el) || null, n = P.length, L = [0]; for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % n]; L.push(L[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    const M = 420, X = [], Z = [], E = []; for (let k = 0, j = 0; k < M; k++) { const s = L[n] * k / M; while (j < n - 1 && L[j + 1] < s) j++; const f = (s - L[j]) / (L[j + 1] - L[j] || 1), a = P[j], b = P[(j + 1) % n]; X.push(a[0] + (b[0] - a[0]) * f); Z.push(a[1] + (b[1] - a[1]) * f); E.push(E0 ? E0[j] + (E0[(j + 1) % n] - E0[j]) * f : 0); }
+    for (let w = 0; w < 2; w++) { const Q = E.slice(); for (let k = 0; k < M; k++) E[k] = (Q[(k + M - 1) % M] + Q[k] * 2 + Q[(k + 1) % M]) / 4; }
+    const x0 = (Math.min(...X) + Math.max(...X)) / 2, z0 = (Math.min(...Z) + Math.max(...Z)) / 2; let R = 1; for (let k = 0; k < M; k++) R = Math.max(R, Math.hypot(X[k] - x0, Z[k] - z0));
+    const e0 = Math.min(...E), sp = Math.max(...E) - e0, h = sp > .5 ? Math.min(4, .34 * R / sp) : 0, B = .021, V = [];
+    for (let k = 0; k < M; k++) { X[k] = (X[k] - x0) / R; Z[k] = (Z[k] - z0) / R; E[k] = .07 + (E[k] - e0) * h / R; }
+    for (let k = 0; k < M; k++) { const a = (k + M - 1) % M, b = (k + 1) % M, dx = X[b] - X[a], dz = Z[b] - Z[a], l = Math.hypot(dx, dz) || 1; V.push([X[k] + dz / l * B, Z[k] - dx / l * B, X[k] - dz / l * B, Z[k] + dx / l * B, E[k]]); }
+    return V;
+  },
+  zeichne() {
+    const cv = this.cv, V = this.m; if (!cv || !V) return; const g = cv.getContext('2d'), W = cv.width, H = cv.height, c = Math.cos(this.a), s = Math.sin(this.a), n = V.length, nk = .62, ck = Math.cos(nk), sk = Math.sin(nk), D = 3.6, F = W * 1.3;
+    const pr = (x, z, y) => { const u = x * c - z * s, v = -(x * s + z * c), d = D + v * ck - y * sk; return [W / 2 + u * F / d, H * .51 - v * sk * F / d - y * ck * F / d, d]; };
+    g.clearRect(0, 0, W, H); g.lineJoin = 'round';
+    const Q = V.map(v => [pr(v[0], v[1], v[4]), pr(v[2], v[3], v[4]), pr(v[0], v[1], 0), pr(v[2], v[3], 0)]), O = Q.map((q, k) => k).sort((a, b) => Q[b][2][2] + Q[b][3][2] - Q[a][2][2] - Q[a][3][2]);
+    const vier = (a, b, d, e, f) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(d[0], d[1]); g.lineTo(e[0], e[1]); g.closePath(); g.fillStyle = f; g.fill(); g.strokeStyle = f; g.lineWidth = 1; g.stroke(); };
+    for (const k of O) { const q = Q[k], r = Q[(k + 1) % n], i = q[0][2] + r[0][2] < q[1][2] + r[1][2] ? 0 : 1, a = q[i], b = r[i], d = r[i + 2], e = q[i + 2];   /* nur die Wange, die zum Betrachter zeigt */
+      const li = Math.abs(b[0] - a[0]) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1), w = Math.round(58 + 62 * li); vier(a, b, d, e, `rgb(${w},${w + 6},${w + 14})`); vier(q[0], r[0], r[1], q[1], '#f3f5f8'); }
+    const q = Q[0], r = Q[2]; vier(q[0], r[0], r[1], q[1], '#e10600');
+  },
+  // Der Streckenbau blockiert den Hauptthread sekundenlang; das Modell zeichnet deshalb ein eigener Worker, sonst stünde es beim Laden still. Ohne OffscreenCanvas zeichnet der Hauptthread
+  helfer(cv) {
+    if (this.wk !== undefined) return this.wk; this.wk = null;
+    try {
+      if (!cv.transferControlToOffscreen || typeof Worker === 'undefined') return null;
+      const q = 'const L = { cv: null, m: null, a: 0, ' + this.zeichne.toString() + ' }; let an = 0, z0 = 0, n = 0, mx = 0;' +
+        'const weiter = f => self.requestAnimationFrame ? requestAnimationFrame(f) : setTimeout(() => f(performance.now()), 33);' +
+        'const lauf = z => { if (!an) return; weiter(lauf); const d = z - z0; if (d < 30) return; z0 = z; n++; mx = Math.max(mx, d); L.a += Math.min(d, 100) / 1000 * ' + this.tempo + '; L.zeichne(); };' +
+        'onmessage = e => { const d = e.data; if (d.cv) L.cv = d.cv; if (d.m) { L.m = d.m; L.a = d.a; } if (d.an === 1 && !an) { an = 1; n = mx = 0; z0 = performance.now(); L.zeichne(); weiter(lauf); } if (d.an === 0) { an = 0; postMessage({ n, mx }); } };';
+      const u = URL.createObjectURL(new Blob([q], { type: 'text/javascript' })), w = new Worker(u), o = cv.transferControlToOffscreen();
+      w.onmessage = e => { this.lauf = e.data; }; w.onerror = e => console.warn('Streckenmodell', e.message); w.postMessage({ cv: o }, [o]); this.wk = w;
+    } catch (e) { console.warn('Streckenmodell', e); }
+    return this.wk;
+  },
+  tempo: .24,   /* rad/s, eine Umdrehung in rund 26 s */
+  start(cv, t) {
+    const neu = this.key !== t.name || !this.m; if (neu) { this.key = t.name; this.m = this.modell(t); this.a = -.5; }
+    const w = this.helfer(cv); if (w) { w.postMessage(neu ? { m: this.m, a: this.a, an: 1 } : { an: 1 }); return; }
+    this.cv = cv; this.zeichne(); if (this.raf) return; this.letzt = performance.now(); const lauf = z => { this.raf = requestAnimationFrame(lauf); const d = z - this.letzt; if (d < 30) return; this.letzt = z; this.a += Math.min(d, 60) / 1000 * this.tempo; this.zeichne(); }; this.raf = requestAnimationFrame(lauf); },
+  stop() { if (this.wk) this.wk.postMessage({ an: 0 }); cancelAnimationFrame(this.raf); this.raf = 0; }
+};
+/* Nach dem Laden bleibt das Ladebild stehen, bis man tippt, klickt, eine Taste oder einen Knopf am Controller drückt. Prüfläufe (?qc, ?nopre) starten ohne Tippen, mit &tipp wie beim Spieler */
+let ldWeiter = null; const LD_AUTO = /[?&](qc|nopre)\b/.test(location.search) && !/[?&]tipp\b/.test(location.search);
+function ldWarten(f) {
+  const L = $('#loading'); if (LD_AUTO || L.classList.contains('hidden') || !L.classList.contains('bild')) return f();
+  let h = $('#ldTipp'); if (!h) { h = document.createElement('div'); h.id = 'ldTipp'; L.append(h); } h.textContent = isTouch ? 'Zum Starten tippen' : 'Zum Starten klicken';
+  L.classList.add('bereit'); const ab = performance.now() + 250; ldWeiter = () => { if (performance.now() < ab) return; ldWeiter = null; f(); };
+}
+$('#loading').addEventListener('click', () => { if (ldWeiter) ldWeiter(); });
+addEventListener('keydown', e => { if (!ldWeiter || e.repeat || /^(F\d+|Shift|Control|Alt|Meta|Tab)$/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); ldWeiter(); }, true);
 // Streckenladebildschirm: Foto der Strecke, unten Fahrer und Startplatz, groß der Streckenname (ohne Strecke bleibt das Startbild)
 function ladeBild() {
   const L = $('#loading'), t = typeof TRACKS !== 'undefined' && TRACKS[S.track]; L.classList.toggle('bild', !!t); if (!t) return;
@@ -21781,10 +21962,10 @@ function ladeBild() {
   z.innerHTML = (art ? `<span>${art}</span>, ` : '') + `<span>${TEAMS[d.team].name}</span>, <span>${d.name}</span>` + (art ? '' : `, <span>Startplatz ${S.grid}</span>`);
   let l = $('#ldLand'); if (!l) { l = document.createElement('div'); l.id = 'ldLand'; $('#ldTrk').after(l); }
   l.textContent = t.land || '';
-  let m = $('#ldMap'); if (!m) { m = document.createElement('canvas'); m.id = 'ldMap'; m.width = 900; m.height = 620; L.prepend(m); } trkMap(m, t, '#fff', 9, 64);
+  let m = $('#ldMap'); if (!m) { m = document.createElement('canvas'); m.id = 'ldMap'; m.width = 1200; m.height = 760; L.prepend(m); } LD3.start(m, t);
   L.style.setProperty('--foto', `url("textures/menue/st_${S.track}.webp")`);
 }
-function loading(on) { if (on) { ladeBild(); const t = typeof TRACKS !== 'undefined' && TRACKS[S.track]; $('#ldTrk').textContent = t ? t.name : ''; $('#ldTxt').textContent = 'Strecke wird geladen'; }   /* beim Spielstart steht „Wird geladen“ (aus dem HTML), danach beim Streckenbau „Strecke wird geladen“ */ $('#loading').classList.toggle('hidden', !on); }
+function loading(on) { if (on) { ladeBild(); const t = typeof TRACKS !== 'undefined' && TRACKS[S.track]; $('#ldTrk').textContent = t ? t.name : ''; $('#ldTxt').textContent = 'Strecke wird geladen'; }   /* beim Spielstart steht „Wird geladen“ (aus dem HTML), danach beim Streckenbau „Strecke wird geladen“ */ $('#loading').classList.toggle('hidden', !on); if (!on) { LD3.stop(); ldWeiter = null; $('#loading').classList.remove('bereit'); } }
 
 /* ======================= Web-App ======================= */
 let installEvt = null;
@@ -21794,7 +21975,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.36'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.37'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
