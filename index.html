@@ -22091,17 +22091,34 @@ const SHOW = { on: false, scene: null, cam: null, cars: [], team: null, t: 0, ri
    Der Boden liest es am eigenen Bildpunkt; die Tiefe sagt, wie weit das Gespiegelte entfernt ist: am Reifen scharf, nach oben immer weicher. */
 const STU = { t: { value: 0 }, farbe: { value: new THREE.Color(0xe10600) }, auto: { value: [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0)] }, rt: null, cam: null };
 const STU_VS = 'varying vec2 vUv; varying vec3 vP; varying float vZ; void main() { vUv = uv; vP = position; vec4 m = modelViewMatrix * vec4(position, 1.); vZ = -m.z; gl_Position = projectionMatrix * m; }';
-function studioWand(tx) { return new THREE.ShaderMaterial({ uniforms: { map: { value: tx }, foto: { value: 0 }, t: STU.t }, vertexShader: STU_VS, toneMapped: false, fragmentShader: `
-  uniform float foto; uniform sampler2D map; uniform float t; varying vec2 vUv; varying vec3 vP; varying float vZ;
+/* LED-Wand auf allen Menüseiten: Teamgrafik (map) oder Streckenbild (fa alt, fb neu) laufen über dieselben Leuchtpunkte und Module. gl = Fortschritt des Bildwechsels:
+   Module fallen aus, Zeilen verrutschen, Farben laufen auseinander, dann baut sich das neue Bild Modul für Modul auf. ka/kb: 1 = Streckenbild, ha/hb = Helligkeit, qa/qb = Seitenverhältnis und Horizont */
+const WAND_SCHIRM = [-10.5, 8.05, .42, 5.72];   /* Schirm für Streckenbilder in Metern auf der Wand: links, rechts, unten, oben */
+function studioWand(tx) { const V = (x, y) => ({ value: new THREE.Vector2(x, y) }); return new THREE.ShaderMaterial({ uniforms: { map: { value: tx }, fa: { value: tx }, fb: { value: tx }, ka: { value: 0 }, kb: { value: 0 }, ha: { value: 1 }, hb: { value: 1 }, qa: V(2.8, .5), qb: V(2.8, .5), gl: { value: 1 }, samen: { value: 1 }, farbe: STU.farbe, schirm: { value: new THREE.Vector4(...WAND_SCHIRM) }, t: STU.t }, vertexShader: STU_VS, toneMapped: false, fragmentShader: `
+  uniform sampler2D map, fa, fb; uniform float ka, kb, ha, hb, gl, samen, t; uniform vec2 qa, qb; uniform vec4 schirm; uniform vec3 farbe; varying vec2 vUv; varying vec3 vP; varying float vZ;
+  float z1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7)) + samen * 7.13) * 43758.5453); }
+  vec2 fotoUv(vec2 m, vec2 q) { vec2 g = vec2(schirm.y - schirm.x, schirm.w - schirm.z), u = (m - schirm.xz) / g; float w = g.x / g.y; if (w > q.x) { float h = q.x / w; u.y = u.y * h + clamp(q.y - .5 * h + .06, 0., 1. - h); } else u.x = (u.x - .5) * w / q.x + .5; return u; }
+  vec3 inhalt(vec2 m, float neu, float lod) { float k = neu > .5 ? kb : ka; if (k < .5) { vec2 u = (m + vec2(22., 0.)) / vec2(44., 13.75); return lod < 0. ? texture2D(map, u).rgb : textureLod(map, u, lod).rgb; }
+    vec2 c = clamp(m, schirm.xz, schirm.yw); vec3 f; if (neu > .5) { vec2 u = fotoUv(c, qb); f = (lod < 0. ? texture2D(fb, u).rgb : textureLod(fb, u, lod).rgb) * hb; } else { vec2 u = fotoUv(c, qa); f = (lod < 0. ? texture2D(fa, u).rgb : textureLod(fa, u, lod).rgb) * ha; } return f; }
+  vec3 bunt(vec2 m, float neu, float d) { if (d < .004) return inhalt(m, neu, -1.); return vec3(inhalt(m + vec2(d, 0.), neu, 0.).r, inhalt(m, neu, 0.).g, inhalt(m - vec2(d, 0.), neu, 0.).b); }
   void main() {
-    const vec2 N = vec2(880., 275.); vec2 g = vUv * N, f = fract(g) - .5; float fw = max(fwidth(g.x), fwidth(g.y));
-    vec3 a = texture2D(map, (floor(g) + .5) / N).rgb, b = texture2D(map, vUv).rgb;
-    float r = length(f), p = smoothstep(.47, .47 - clamp(fw, .1, .4), r) * (1.38 - 1.2 * r * r), k = smoothstep(.42, .85, fw);   /* einzelne Leuchtpunkte, in der Ferne glatt (kein Flimmern) */
-    vec3 c = mix(a * p, b * .74, k);
-    vec3 h = textureLod(map, vUv, 3.5).rgb * .10 + textureLod(map, vUv, 5.5).rgb * .08; { float hm = min(h.r, min(h.g, h.b)); h = max(vec3(0.), h - hm * .9); }   /* Lichtschein auf den Platten rund um helle Flächen */
+    vec2 m = vP.xy + vec2(0., 6.875), mo = floor(m), fu = fract(m); float an = step(gl, .9999), z = z1(mo), wo = .12 + .5 * clamp(abs(m.x + 2.) / 12., 0., 1.) + .3 * z;   /* von der Bildmitte nach außen */
+    float neu = step(wo, gl), nah = an * smoothstep(.16, 0., abs(gl - wo)), st = an * sin(3.1416 * clamp(gl * 1.08, 0., 1.)), ta = floor(gl * 11.);
+    float ze = floor(m.y * 5.), v = z1(vec2(ze, ta)), ve = st * step(.55, v) * (v - .775) * 7. * step(.35, z1(vec2(floor(m.x / 4.), ze + ta))), d = st * (.10 + .22 * z1(vec2(ta, ze * 3.)));
+    float foto = neu > .5 ? kb : ka;
+    vec2 N = vec2(20., 20.) * (1. + .6 * foto), g = m * N, f = fract(g) - .5; float fw = max(fwidth(vP.x), fwidth(vP.y)) * N.x; vec2 mv = m + vec2(ve, 0.);
+    vec3 a = bunt((floor(mv * N) + .5) / N, neu, d), b = bunt(mv, neu, d);
+    float rr = length(f), p = smoothstep(.47, .47 - clamp(fw, .1, .4), rr) * (1.38 - 1.2 * rr * rr), k = smoothstep(.42, .85, fw);   /* einzelne Leuchtpunkte, in der Ferne glatt (kein Flimmern) */
+    vec3 c = mix(a * p, b * .74, k), h = inhalt(m, neu, 3.5) * .10 + inhalt(m, neu, 5.5) * .08; { float hm = min(h.r, min(h.g, h.b)); h = max(vec3(0.), h - hm * .9); }   /* Lichtschein auf den Platten rund um helle Flächen */
     float q = vUv.x * 1.0 + vUv.y * .13 - t * .035, s1 = fract(q), s2 = fract(q * 1. + .55), sw = exp(-pow((s1 - .5) / .085, 2.)) + .5 * exp(-pow((s2 - .5) / .03, 2.));   /* wandernde Lichtbänder wie bisher */
-    c += h + (c * .38 + mix(p, .7, k) * vec3(.004, .0045, .006)) * sw; c = max(vec3(0.), mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.14));
-    gl_FragColor = vec4(mix(c, texture2D(map, vUv).rgb, foto), 1.);
+    c += h * (1. - .6 * foto) + (c * .38 + mix(p, .7, k) * vec3(.004, .0045, .006)) * sw * (1. - .55 * foto); c = max(vec3(0.), mix(vec3(dot(c, vec3(.2126, .7152, .0722))), c, 1.14));
+    if (foto > .5) { float fx = fwidth(vP.x) * 1.2, fy = fwidth(vP.y) * 1.2; vec2 o = min(fu, 1. - fu); float ju = min(smoothstep(.008, .014 + fx, o.x), smoothstep(.008, .014 + fy, o.y));   /* Modulfugen, je Modul ein Hauch andere Helligkeit, Rahmen, dunkles Gehäuse mit Lichtschein */
+      c = mix(c, b * .96, .34 * (1. - k)) * (.93 + .09 * fract(sin(dot(mo, vec2(12.99, 78.23))) * 437.5)) * mix(.62, 1., ju); c *= 1. + .05 * (vP.y / 6.);
+      vec2 r0 = max(schirm.xz - m, m - schirm.yw); float au = max(r0.x, r0.y), l = length(max(r0, 0.)); vec3 sch = inhalt(m, neu, 6.) * (.20 * exp(-l * 1.5) + .035) * (.75 + .25 * step(.03, min(o.x, o.y))) + vec3(.006, .007, .009);
+      float ra = smoothstep(.0, .02, au) * smoothstep(.13, .11, au), ka2 = smoothstep(.0, .012 + fy, au) * smoothstep(.034 + fy, .02, au); c = mix(c, sch, smoothstep(0., .015 + fy, au)); c = mix(c, vec3(.018, .020, .024), ra) + ka2 * (farbe * .55 + .10) * .8; }
+    { float y = m.y, lf = smoothstep(.30, .05, y) * kb * foto; c += lf * lf * (farbe * .9 + .22) * .9; }   /* Lichtleiste am Fuß */
+    float aus = an * step(.5, z1(mo + ta)) * smoothstep(.02, .10, nah); c *= 1. - .92 * aus; c += nah * nah * (farbe * .8 + .25) * .55 * step(.6, z1(vec2(ze, ta + mo.x))); c *= 1. - .25 * st;   /* ausgefallene und neu zündende Module */
+    gl_FragColor = vec4(c, 1.);
     #include <colorspace_fragment>
   }` }); }
 function studioBoden() { return new THREE.ShaderMaterial({ uniforms: { bild: { value: null }, tiefe: { value: null }, wand: { value: null }, res: { value: new THREE.Vector2(1, 1) }, nf: { value: new THREE.Vector2(.5, 400) }, px: { value: 1 }, t: STU.t, wagen: STU.auto, modelM: { value: new THREE.Matrix4() } }, vertexShader: STU_VS, toneMapped: false, fragmentShader: `
@@ -22181,7 +22198,7 @@ function initShowroom() {
   const key = new THREE.DirectionalLight(0xffffff, 3.0); key.position.set(4, 9, 6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); const kc = key.shadow.camera; kc.left = kc.bottom = -8; kc.right = kc.top = 8; kc.near = 1; kc.far = 30; key.shadow.bias = -0.0004; sc.add(key);
   const rim = new THREE.DirectionalLight(0x9fd8ff, 2.2); rim.position.set(-6, 4, -8); sc.add(rim); SHOW.rim = rim;
   { const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 640; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(44, 13.75), studioWand(tx)); wall.position.set(0, 6.875, -6.5); sc.add(wall); const wall2 = new THREE.Mesh(wall.geometry, wall.material); wall2.rotation.y = -Math.PI / 2; wall2.position.set(8.5, 6.875, 1.6); sc.add(wall2);   /* zweite Wand im rechten Winkel: Hintergrund der Frontalansicht (Fahrerwahl) */ SHOW.wall = { cv, tx }; SHOW.w1 = wall; SHOW.w2 = wall2; SHOW.floor.material.uniforms.wand.value = tx;
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(44, 13.75), studioWand(tx)); wall.position.set(0, 6.875, -6.5); sc.add(wall); const wall2 = new THREE.Mesh(wall.geometry, wall.material); wall2.rotation.y = -Math.PI / 2; wall2.position.set(8.5, 6.875, 1.6); sc.add(wall2);   /* zweite Wand im rechten Winkel: Hintergrund der Frontalansicht (Fahrerwahl) */ SHOW.wall = { cv, tx, gA: -9 }; SHOW.w1 = wall; SHOW.w2 = wall2; SHOW.floor.material.uniforms.wand.value = tx;
     studioDunst(sc); }
   // Alles (Raum, Licht, Autos) hängt an EINER Bühnengruppe: sie lässt sich als Ganzes um die Kamera drehen (Teamwechsel: das neue Team steht „auf der anderen Seite des Raums“)
   { const st = new THREE.Group(); for (const o of [...sc.children]) { st.add(o); if (o.isLight && o.target && !o.target.parent) st.add(o.target); } sc.add(st); SHOW.stage = st; }
@@ -22189,7 +22206,7 @@ function initShowroom() {
 }
 // Rückwand des Showrooms: dunkles Graphit, schräge Farbflächen in der Teamfarbe, feine Linien und der Teamname als große Konturschrift
 function showroomWall(team, text) { const W = SHOW.wall; if (!W || !TEAMS[team]) return; const T = TEAMS[team], nm = String(text || T.short || T.name).toUpperCase(), c1 = hex(uiCol(T)), c2 = hex(T.acc ?? uiCol(T));
-  if (W.name !== nm || W.c1 !== c1) { W.t0 = SHOW.t || 0; W.pat = ((W.pat || 0) + 1) % 3; W.tp0 = SHOW.t || 0; } if (SHOW.rim) SHOW.rim.color.setHex(0x9fd8ff).lerp(new THREE.Color(c1), .55); W.name = nm; W.c1 = c1; W.c2 = c2; W.key = team + '|' + nm; W.team = team; }
+  if (W.name !== nm || W.c1 !== c1) { W.t0 = SHOW.t || 0; const ix = Math.max(0, Object.keys(TEAMS).indexOf(team)) % 3; W.pv = W.pat ?? (ix + 2) % 3; W.pat = ix; W.tp0 = SHOW.t || 0; } if (SHOW.rim) SHOW.rim.color.setHex(0x9fd8ff).lerp(new THREE.Color(c1), .55); W.name = nm; W.c1 = c1; W.c2 = c2; W.key = team + '|' + nm; W.team = team; }
 // LED-Wand zeichnen (etwa 15× pro Sekunde): Farbstreifen wechseln alle paar Sekunden ihre Anordnung und schieben sich dabei über die Wand; der Name wird Zeichen für Zeichen
 // „eingetippt“ (mit Zufallszeichen davor) und zuckt ab und zu mit Farbversatz und verschobenen Zeilen (Glitch).
 const WALL_PAT = [[[.36, .56, 0, 1, 0, 1], [.575, .59, 0, 1, 1, .55], [.2, .33, .78, 1, 0, .9], [.62, .9, .62, .7, 0, .35]], [[.1, .24, 0, 1, 0, .9], [.26, .28, 0, 1, 1, .6], [.6, .86, .1, .2, 0, .4], [.5, .94, .8, 1, 0, .85]], [[.52, .78, 0, 1, 0, 1], [.44, .5, 0, 1, 1, .7], [.05, .3, .5, .58, 0, .4], [.08, .22, .86, 1, 1, .8]]];
@@ -22220,16 +22237,20 @@ function wallRaster(W) { if (W.ras) return W.ras; const M = f => { const c = doc
     module: M((g, w, h) => { const p = w / 44; let z = 7; for (let x = 0; x < w; x += p) for (let y = h; y > 0; y -= p) { z = (z * 16807) % 2147483647; const v = z / 2147483647; g.fillStyle = v > .5 ? `rgba(255,255,255,${(v - .5) * .07})` : `rgba(0,0,0,${(.5 - v) * .16})`; g.fillRect(x, y - p, p, p); g.fillStyle = 'rgba(0,0,0,.38)'; g.fillRect(x, y - p, 1.4, p); g.fillRect(x, y - p, p, 1.4); } }) }; }
 // Streckenbild auf der LED-Wand (Studio-Menü): scharfes Foto statt Leuchtpunkten, der Horizont liegt auf Augenhöhe der Kamera, damit die Straße in den Studioboden läuft
 const WB_HZ = { mc: .56, spa: .55, sgp: .56, vegas: .55 }, WB = {};
-function wallBild(k) { const W = SHOW.wall; if (!W) return; if (k && !WB[k]) { const im = WB[k] = new Image(); im.onload = () => { im.da = true; }; im.onerror = () => { im.weg = true; }; im.src = `textures/menue/st_${k}.webp`; } W.bild = k || null; }
-function wallFoto(now, W) { const im = WB[W.bild]; if (!im || !im.da) return !!W.foto && !(im && im.weg); const neu = W.foto !== W.bild; if (neu) { W.alt = W.foto; W.foto = W.bild; W.ab = now; } else if (W.fertig === W.bild) return true;
-  const g = W.cv.getContext('2d'), w = W.cv.width, h = W.cv.height, q = W.alt ? clamp((now - W.ab) / .4, 0, 1) : 1, s = w * 1.12 / im.width, dh = im.height * s, y0 = h * (1 - 3.6 / 13.75) - (WB_HZ[W.bild] || .52) * dh;
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.shadowBlur = 0; g.globalAlpha = q < 1 ? .45 : 1; g.filter = `brightness(${M3NACHT.includes(W.bild) ? 1.35 : 1.02}) saturate(1.06)`; if (y0 > 0) g.drawImage(im, 0, 0, im.width, 2, 0, 0, w, Math.ceil(y0) + 1); g.drawImage(im, (w - im.width * s) / 2, y0, im.width * s, dh); g.filter = 'none'; g.globalAlpha = 1; W.fertig = q >= 1 ? W.bild : null; W.tx.needsUpdate = true; return true; }
-function wallDraw(now) { const W = SHOW.wall; if (!W) return; const fo = !!W.bild && wallFoto(now, W); if (!fo) W.foto = W.fertig = null; SHOW.w1.material.uniforms.foto.value = fo ? 1 : 0; SHOW.w2.visible = !fo; for (const d of SHOW.dunst || []) d.visible = !fo; if (fo || !W.c1) return; if (W.team && HIST_CAR[W.team] && TEAMS[W.team]) return wallDrawLegend(now, W, HIST_CAR[W.team]); const g = W.cv.getContext('2d'), w = W.cv.width / 2, h = W.cv.height / 2, sk = h * 0.42, E = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, F = '"Titillium Web",system-ui,sans-serif';
-  if (now - (W.tp0 || 0) > 7) { W.tp0 = now; W.pat = ((W.pat || 0) + 1) % 3; }
+function wallTex(k) { const B = WB[k]; if (B) return B; const im = new Image(), o = WB[k] = { im }; im.onload = () => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; try { renderer.initTexture(t); } catch (e) {} o.q = im.width / im.height; o.t = t; }; im.onerror = () => { o.weg = true; }; im.src = `textures/menue/st_${k}.webp`; return o; }
+function wallBild(k) { const W = SHOW.wall; if (W) { if (k) wallTex(k); W.bild = k || null; } }
+const WAND_T = .7;   /* Dauer des Bildwechsels der LED-Wand in Sekunden, auf jeder Seite gleich */
+function wallWechsel(zu) { const W = SHOW.wall, U = SHOW.w1.material.uniforms, B = zu && WB[zu]; U.fa.value = U.fb.value; U.ka.value = U.kb.value; U.ha.value = U.hb.value; U.qa.value.copy(U.qb.value);
+  U.kb.value = B ? 1 : 0; if (B) { U.fb.value = B.t; U.hb.value = M3NACHT.includes(zu) ? 1.3 : 1.02; U.qb.value.set(B.q, 1 - (WB_HZ[zu] || .5)); } W.da = zu; W.gA = SHOW.t; U.samen.value = (U.samen.value + 1) % 17; }
+// Jedes Bild: Ist das gewünschte Streckenbild geladen, wechselt die Wand; bis dahin bleibt das bisherige Bild stehen
+function wallLauf() { const W = SHOW.wall; if (!W) return; const U = SHOW.w1.material.uniforms, B = W.bild && WB[W.bild], zu = B ? (B.t ? W.bild : B.weg ? null : W.da) : null;
+  if (W.da === undefined) { W.da = null; if (zu) wallWechsel(zu); W.gA = -9; } else if (zu !== W.da) wallWechsel(zu);
+  U.gl.value = clamp((SHOW.t - W.gA) / WAND_T, 0, 1); const halb = U.gl.value < .5 ? U.ka.value : U.kb.value; SHOW.w2.visible = !halb; for (const d of SHOW.dunst || []) d.visible = !halb; SHOW.floor.material.uniforms.wand.value = halb ? (U.gl.value < .5 ? U.fa.value : U.fb.value) : W.tx; }
+function wallDraw(now) { const W = SHOW.wall; if (!W) return; const U = SHOW.w1.material.uniforms; if (!W.c1 || (U.kb.value && (U.ka.value || U.gl.value >= 1))) return;   /* nur zeichnen, solange die Teamgrafik zu sehen ist */ if (W.team && HIST_CAR[W.team] && TEAMS[W.team]) return wallDrawLegend(now, W, HIST_CAR[W.team]); const g = W.cv.getContext('2d'), w = W.cv.width / 2, h = W.cv.height / 2, sk = h * 0.42, E = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, F = '"Titillium Web",system-ui,sans-serif';
   g.setTransform(2, 0, 0, 2, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#07090d'); gr.addColorStop(0.55, '#12151b'); gr.addColorStop(1, '#1b1f27'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
   const R = wallRaster(W); { const gr = g.createRadialGradient(w * .6, h * 1.05, 10, w * .6, h * 1.05, w * .34); gr.addColorStop(0, W.c1); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .28 + .05 * Math.sin(now * .9); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.globalAlpha = .5; g.drawImage(R.linien, 0, 0, w, h); g.globalAlpha = 1; }
   if (MENU.scr === 'driver' && SHOW.cars.length > 1) { const n = Math.max(0, SHOW.cars.findIndex(m => m.code === S.driver)); W.sel = lerp(W.sel ?? n, n, .22); W.selX = 465 + (W.sel * 2 - 1) * 58; }   /* Lichthof in der Teamfarbe und feine Schraffur */
-  const A = WALL_PAT[((W.pat || 0) + 2) % 3], B = WALL_PAT[W.pat || 0], f = E((now - (W.tp0 || 0)) / 0.9);
+  const A = WALL_PAT[W.pv ?? 2], B = WALL_PAT[W.pat || 0], f = E((now - (W.tp0 || 0)) / 0.9);
   for (let k = 0; k < 4; k++) { const v = i => lerp(A[k][i], B[k][i], f), x0 = v(0) * w, x1 = v(1) * w, y0 = v(2) * h, y1 = v(3) * h; g.globalAlpha = v(5); g.fillStyle = B[k][4] ? W.c2 : W.c1;
     g.beginPath(); g.moveTo(x0 + sk * (1 - y0 / h), y0); g.lineTo(x1 + sk * (1 - y0 / h), y0); g.lineTo(x1 + sk * (1 - y1 / h), y1); g.lineTo(x0 + sk * (1 - y1 / h), y1); g.closePath(); g.fill();
     { const al = v(5), X = x0 + sk * (1 - (y0 + y1) / 2 / h), gl = g.createLinearGradient(X, 0, X + (x1 - x0), 0); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(.35, 'rgba(255,255,255,.02)'); gl.addColorStop(.7, 'rgba(0,0,0,.12)'); gl.addColorStop(1, 'rgba(0,0,0,.28)');
@@ -22238,7 +22259,7 @@ function wallDraw(now) { const W = SHOW.wall; if (!W) return; const fo = !!W.bil
       g.globalAlpha = Math.min(1, al + .2); g.lineWidth = 1.4; g.strokeStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.moveTo(x0 + sk * (1 - y0 / h), y0); g.lineTo(x0 + sk * (1 - y1 / h), y1); g.stroke(); } }   /* Farbfläche mit Verlauf, Struktur, wanderndem Glanz und heller Kante */
   g.globalAlpha = 1; { const gr = g.createLinearGradient(0, 0, 0, h * 0.5); gr.addColorStop(0, 'rgba(7,9,13,.95)'); gr.addColorStop(1, 'rgba(7,9,13,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h * 0.5); }
   const nm = W.name.trim(); if (nm) { let fs = h * 0.22; g.font = '900 ' + fs + 'px ' + F; const mw = g.measureText(nm).width, lim = w * 0.25; if (mw > lim) { fs *= lim / mw; g.font = '900 ' + fs + 'px ' + F; }
-    const t = now - (W.t0 || 0), shown = Math.floor(t * 16), x0 = w / 2 - g.measureText(nm).width / 2, yb = h * 0.9, glitch = t < nm.length / 16 + 0.3 || (now % 5.3) < 0.2, GL = '#/\\<>01X=+';
+    const t = now - (W.t0 || 0), shown = Math.floor(t * 16), x0 = w / 2 - g.measureText(nm).width / 2, yb = h * 0.9, glitch = t < nm.length / 16 + 0.3, GL = '#/\\<>01X=+';
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const draw = (dx, stroke, fill) => { for (let i = 0; i < nm.length; i++) { if (i >= shown + 2) break; const ch = i < shown ? nm[i] : GL[Math.floor(Math.random() * GL.length)], x = x0 + g.measureText(nm.slice(0, i)).width + dx; if (fill) { g.fillStyle = fill; g.fillText(ch, x, yb); } if (stroke) { g.strokeStyle = stroke; g.strokeText(ch, x, yb); } } };
     g.lineWidth = 2; if (glitch) { g.globalCompositeOperation = 'lighter'; draw(-5, 'rgba(255,40,60,.8)', null); draw(5, 'rgba(40,220,255,.8)', null); g.globalCompositeOperation = 'source-over'; }
@@ -22286,7 +22307,7 @@ function showroomPick() { const scr = MENU.scr, has = SHOW.cars.some(x => x.code
     m.g.visible = scr === 'driver' ? true : solo; const P = scr === 'driver' ? (SHOW.cars.length === 1 ? [0, 0, (SHOW_POS[0][2] + SHOW_POS[1][2]) / 2] : SHOW_POS[n % 2]) : SHOW_POS[0];   /* Klassiker (ein Fahrer): Auto mittig zwischen den Plätzen, dorthin schaut die Kamera */ m.g.position.set(P[0], 0, P[2]);
     const sp = SHOW.spots[n % 2]; sp.visible = m.g.visible; sp.position.set(P[0] - 2.5, 8, P[2] + 1); sp.target.position.set(P[0], 0, P[2]); sp.intensity = scr === 'driver' ? (sel ? 60 : 10) : 30; }); if (SHOW.old) for (const m of SHOW.cars) m.g.visible = false; }
 const _sp = new THREE.Vector3(), _st = new THREE.Vector3();
-const SHOW_BILD = { strecke: [-5.7, 1.2, 4.9, -3.75, 1.42, 0, 44], kart: [-5, .95, 3.6, -3, 1, 0, 44] };   /* Kamera vor dem Streckenbild je Menüseite: Ort, Ziel, Bildwinkel */
+const SHOW_BILD = [-5.7, 1.2, 4.9, -3.75, 1.42, 0, 44];   /* Kamera vor dem Streckenbild, auf allen Seiten dieselbe: Ort, Ziel, Bildwinkel */
 function showroomFrame(dt) {
   const cam = SHOW.cam, scr = MENU.scr, W2 = innerWidth, H2 = innerHeight; SHOW.t += dt; const t = SHOW.t;
   if (SHOW.scr !== scr) { SHOW.scr = scr; showroomPick(); }
@@ -22302,13 +22323,12 @@ function showroomFrame(dt) {
   else { _sp.set(-14.4, 1.05, 17.2); _st.set(-0.35, 0.55, 0); oy = 0.03; }   /* flacher Blickwinkel: Kamera knapp über Radhöhe */                              // Teamwahl: nah, schräg von vorn
   if (scr === 'title') { _sp.set(-16.5, 1.15, 19.5); _st.set(-0.35, 0.55, 0); ox = -0.15; oy = 0.02; }
   if (scr === 'race') { _sp.set(-19, 1.2, 14.5); _st.set(-0.35, 0.6, 0); ox = -0.17; oy = 0.02; }
-  const fs = !!(SHOW.wall && SHOW.wall.bild), fk = fs ? 1 : 0; let fov = SHOW_FOV;
-  if (fs) { const B = SHOW_BILD[/^career\|kart/.test(SHOW.team) || (SER === 'kart' && !/^career/.test(SHOW.team)) ? 'kart' : M3.pg] || SHOW_BILD.strecke; _sp.set(B[0] + Math.sin(t * .21) * .16, B[1] + Math.sin(t * .17) * .03, B[2] + Math.cos(t * .19) * .1); _st.set(B[3], B[4], B[5]); fov = B[6]; ox = oy = 0; }
-  if (SHOW.fk !== fk) { SHOW.fk = fk; SHOW.cp = null; }   // Wechsel zwischen Streckenbild und LED-Muster: Schnitt statt Fahrt (andere Brennweite)
-  cam.fov = fov;
+  wallLauf(); const fs = !!(SHOW.wall && SHOW.wall.bild); let fov = SHOW_FOV;
+  if (fs) { const B = SHOW_BILD; _sp.set(B[0] + Math.sin(t * .21) * .16, B[1] + Math.sin(t * .17) * .03, B[2] + Math.cos(t * .19) * .1); _st.set(B[3], B[4], B[5]); fov = B[6]; ox = oy = 0; }
+  if (SHOW.fk !== fs) { SHOW.fk = fs; SHOW.fa = t; }   // Fahrt zwischen naher und weiter Kamera, kein Schnitt
   if (!fs) _sp.x += Math.sin(t * 0.27) * 0.5, _sp.y += Math.sin(t * 0.19) * 0.1, _sp.z += Math.cos(t * 0.23) * 0.4;   // leichtes Schweben – nie ganz statisch
-  if (!SHOW.cp) { SHOW.cp = _sp.clone(); SHOW.ct = _st.clone(); SHOW.ox = ox; SHOW.oy = oy; }
-  const k = 1 - Math.exp(-dt * (scr === 'title' ? 6 : 2.1)); SHOW.cp.lerp(_sp, k); SHOW.ct.lerp(_st, k); cam.position.copy(SHOW.cp);
+  if (!SHOW.cp) { SHOW.cp = _sp.clone(); SHOW.ct = _st.clone(); SHOW.ox = ox; SHOW.oy = oy; SHOW.fov = fov; }
+  const k = 1 - Math.exp(-dt * (t - (SHOW.fa ?? -9) < 1.6 ? 5 : 2.1)); SHOW.fov += (fov - SHOW.fov) * k; cam.fov = SHOW.fov; SHOW.cp.lerp(_sp, k); SHOW.ct.lerp(_st, k); cam.position.copy(SHOW.cp);
   _st.copy(SHOW.ct); if (SHOW.old && scr !== 'team') showroomSwap(false);
   if (scr !== 'team' && SHOW.orbT !== undefined && SHOW.orbT < 1) SHOW.orbT = 1;   // Schwenk abbrechen, wenn der Teambildschirm verlassen wird (auch nach der Mitte des Schwenks, wenn SHOW.old schon leer ist)
   if (!(scr === 'team' && SHOW.orbT < 1) && (renderer.domElement.style.filter || renderer.domElement.style.transform)) { renderer.domElement.style.filter = ''; renderer.domElement.style.transform = ''; }   // v2.88: Bewegungsunschärfe blieb stehen, wenn während des Schwenks ein Auto/Fahrer gewählt wurde
