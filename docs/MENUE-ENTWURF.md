@@ -202,3 +202,10 @@ Bild: `docs/bilder/menue/p58_3.35.jpg`. Rennseite vor dem Laden, Ladebildschirm 
 
 ### 3.36 (01.01.2027, wartet auf Go für `main`)
 - Klassenwahl: Filmstreifen auf der LED-Wand nur noch bei den Legenden (`wallKlasse`), Kart, Formel 2 und Formel 1 ohne. Prüfen: `node tools/menue/klassenwand.js <ordner>`.
+
+### 3.37 (01.01.2027, P60, wartet auf Go für `main`)
+Bilder: `docs/bilder/menue/p60_intro.jpg` (Erklärbildschirme), `p60_seiten.jpg` (Seiten und Ladebild).
+- Einstellungen, Pause, Ergebnis, Pokal, F1 Hub und Karriereseiten im Aussehen des neuen Menüs (CSS-Block „Übrige Seiten (P60)“).
+- Ladebild (`LD3`): Strecke als 3D-Modell mit echten Höhen, dreht langsam (`tempo` .24 rad/s), gezeichnet in einem eigenen Worker. Nach dem Laden wartet `ldWarten` auf einen Tipp, Hinweis unten in der Mitte. Prüfläufe starten ohne Tippen (`?qc`, `?nopre`), mit `&tipp` wie beim Spieler.
+- Erklärbildschirme (`INTRO`, `showTierIntro`): je zwei Spielszenen mit einem kurzen Text statt Zeichnungen. Bilder `textures/menue/intro_*.webp`, aufgenommen in Monza (F2) und Barcelona (F1).
+- Prüfen: `node tools/menue/ladebild.js <ordner>`, `node tools/menue/seiten.js <ordner> [--en] [--nur=set,hub,kar,race]`.

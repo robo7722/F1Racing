@@ -1821,7 +1821,7 @@ body:has(:is(#pause, #results, #congrats):not(.hidden)) :is(#hud, #controls, #pa
         <div class="field"><label>Dein Name</label><input id="cName" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Name eingeben"></div>
         <div class="field"><label>Helmfarbe</label><div class="swatches" id="cHelm"></div></div>
       </div>
-      <div class="rpanel"><p class="upd">Als Rookie beginnst du im Kart: Schaffst du in jeder Klasse einen Platz unter den Top 3, steigst du auf – Kart → Formula 2 → Formula 1. Als Pro startest du direkt in der Formula 1. In der F2 und F1 wählst du ein Team und ersetzt einen der beiden Fahrer.</p>
+      <div class="rpanel"><p class="upd">Als Rookie beginnst du im Kart: Schaffst du in jeder Klasse einen Platz unter den Top 3, steigst du auf – Kart → Formel 2 → Formel 1. Als Pro startest du direkt in der Formel 1. In der F2 und F1 wählst du ein Team und ersetzt einen der beiden Fahrer.</p>
         <p class="upd" style="margin-top:8px">Vor jedem Rennen fährst du eine Qualifying-Runde, die über deinen Startplatz entscheidet. Nach dem Rennen gibt es Punkte nach den FIA-Regeln.</p></div>
     </div>
   </section>
@@ -2183,8 +2183,8 @@ const KART_DRIVERS = [
 // ph: Fahrzeugleistung gegenüber dem F1-Basismodell (Topspeed, Kurvengrip, Bremse, Beschleunigung); laps: Renndauer im Karrieremodus
 const SERIES = {
   kart: { id: 'kart', name: 'GoKart', sub: 'Rennkart · Sprint-Rennen', teams: KART_TEAMS, drivers: KART_DRIVERS, ph: { top: 0.5, grip: 0.5, brk: 0.5, acc: 1.12 }, laps: 3, cal: ['genk', 'wack', 'sil'], noBoost: true, mass: 165 },
-  f2:   { id: 'f2',   name: 'Formula 2', sub: 'FIA Formula 2 · Saison 2026', teams: F2_TEAMS, drivers: F2_DRIVERS, ph: { top: 0.93, grip: 0.9, brk: 0.92, acc: 0.9 }, laps: 4, cal: ['mel', 'mtl', 'mc', 'rbr', 'sil', 'spa', 'monza', 'yas'], noBoost: true, mass: 795 },
-  f1:   { id: 'f1',   name: 'Formula 1', sub: 'FIA Formula 1 · Saison 2026', teams: F1_TEAMS, drivers: F1_DRIVERS, ph: { top: 1, grip: 1, brk: 1, acc: 1 }, laps: 3, cal: null, noBoost: false, mass: 800 },
+  f2:   { id: 'f2',   name: 'Formel 2', sub: 'FIA Formula 2 · Saison 2026', teams: F2_TEAMS, drivers: F2_DRIVERS, ph: { top: 0.93, grip: 0.9, brk: 0.92, acc: 0.9 }, laps: 4, cal: ['mel', 'mtl', 'mc', 'rbr', 'sil', 'spa', 'monza', 'yas'], noBoost: true, mass: 795 },
+  f1:   { id: 'f1',   name: 'Formel 1', sub: 'FIA Formula 1 · Saison 2026', teams: F1_TEAMS, drivers: F1_DRIVERS, ph: { top: 1, grip: 1, brk: 1, acc: 1 }, laps: 3, cal: null, noBoost: false, mass: 800 },
 };
 const LIVS = {}; for (const k in LIV) LIVS['F2_' + k] = { kind: 'f2', ...LIV[k] };
 let SER = 'f1', TEAMS = F1_TEAMS, DRIVERS = F1_DRIVERS, SERPH = SERIES.f1.ph;
@@ -21137,8 +21137,8 @@ function teamStandings() {
 // Erklärbildschirm beim ersten Einstieg in F2 (Windschatten) bzw. F1 (E-Motor-Boost + Upgrades) mit gezeichneten Spielausschnitten
 // Erklärfenster beim Aufstieg: zwei echte Spielszenen, je ein Satz dazu (P60 e)
 const INTRO = {
-  f2: ['Neu in der Formula 2: Windschatten', [['intro_f2a', 'Dranbleiben', 'Dicht hinter einem Auto zieht dich sein Windschatten mit. Auf der Geraden wirst du schneller als der Vordermann.'], ['intro_f2b', 'Ausscheren', 'Kurz vor der Bremszone nach außen und vorbei. In engen Kurven hilft der Windschatten nicht, dort zählt nur Grip.']]],
-  f1: ['Neu in der Formula 1: ERS & Upgrades', [['intro_f1a', 'ERS', 'Beim Gasgeben auf ERS tippen: Der E-Motor schiebt kurz an. Die Batterie lädt beim Bremsen und Ausrollen.'], ['intro_f1b', 'Upgrades', 'Siege und Pole-Positions bringen Punkte. Damit verbesserst du im Saison-Menü Motor, Aerodynamik, Bremsen und mehr.']]],
+  f2: ['Neu in der Formel 2: Windschatten', [['intro_f2a', 'Dranbleiben', 'Dicht hinter einem Auto zieht dich sein Windschatten mit. Auf der Geraden wirst du schneller als der Vordermann.'], ['intro_f2b', 'Ausscheren', 'Kurz vor der Bremszone nach außen und vorbei. In engen Kurven hilft der Windschatten nicht, dort zählt nur Grip.']]],
+  f1: ['Neu in der Formel 1: ERS & Upgrades', [['intro_f1a', 'ERS', 'Beim Gasgeben auf ERS tippen: Der E-Motor schiebt kurz an. Die Batterie lädt beim Bremsen und Ausrollen.'], ['intro_f1b', 'Upgrades', 'Siege und Pole-Positions bringen Punkte. Damit verbesserst du im Saison-Menü Motor, Aerodynamik, Bremsen und mehr.']]],
 };
 function showTierIntro(tier, next) {
   const [title, teile] = INTRO[tier === 'f2' ? 'f2' : 'f1'], el = document.createElement('div'); el.id = 'tierIntro';
@@ -21216,8 +21216,8 @@ function careerSeasonEnd(myPos) {
   if (CHP.done) return;
   const t = CHP.ser; CHP.done = true; CHP.finalPos = myPos; CAREER.seasons[t]++; CAREER.best[t] = Math.min(CAREER.best[t] || 99, myPos);
   let msg = '';
-  if (t === 'kart') { if (myPos <= 3) { if (!CAREER.unlock.f2) msg = 'Formula 2 freigeschaltet!'; CAREER.unlock.f2 = true; } else msg = 'Für die Formula 2 brauchst du einen Platz unter den Top 3.'; }
-  if (t === 'f2') { if (myPos <= 3) { if (!CAREER.unlock.f1) msg = 'Formula 1 freigeschaltet!'; CAREER.unlock.f1 = true; msg += (msg ? ' ' : '') + (myPos === 1 ? 'Alle F1-Teams stehen dir offen.' : myPos === 2 ? 'Mittelfeld- und Hinterbänkler-Teams stehen dir offen.' : 'Cadillac, Aston Martin und Audi stehen dir offen.'); } else msg = 'Für die Formula 1 brauchst du einen Platz unter den Top 3.'; }
+  if (t === 'kart') { if (myPos <= 3) { if (!CAREER.unlock.f2) msg = 'Formel 2 freigeschaltet!'; CAREER.unlock.f2 = true; } else msg = 'Für die Formel 2 brauchst du einen Platz unter den Top 3.'; }
+  if (t === 'f2') { if (myPos <= 3) { if (!CAREER.unlock.f1) msg = 'Formel 1 freigeschaltet!'; CAREER.unlock.f1 = true; msg += (msg ? ' ' : '') + (myPos === 1 ? 'Alle F1-Teams stehen dir offen.' : myPos === 2 ? 'Mittelfeld- und Hinterbänkler-Teams stehen dir offen.' : 'Cadillac, Aston Martin und Audi stehen dir offen.'); } else msg = 'Für die Formel 1 brauchst du einen Platz unter den Top 3.'; }
   if (t === 'f1') {
     const order = teamStandings().map(r => r.k), rk = order.indexOf(CHP.team) + 1;
     CAREER.f1Rank = { order, mine: CHP.team }; CAREER.up = { lv: {}, earned: 0, spent: 0 };
@@ -21337,6 +21337,7 @@ function showScreen(k) {
   if ((k === 'series' && MENU.mode !== 'career' || k === 'team' || k === 'driver' || k === 'track' || k === 'race') && MENU.team && TEAMS[MENU.team]) { SHOW.on = true; showroomTeam(MENU.team); showroomWall(MENU.team, k === 'track' || k === 'race' || k === 'series' ? ' ' : null); }
   else if (k === 'title') { try { const cc = CAREER ? loadChamp() : null; if (!(cc && showroomCareer(cc))) { const d0 = byCode(S.driver) || ALL[0]; showroomTeam(d0.team); showroomWall(d0.team, ' '); } SHOW.on = true; } catch (e) { SHOW.on = false; } $('#menu').classList.toggle('carbg', SHOW.on); }   // Hauptmenü: das eigene Auto steht im Fenster der Karriere-Kachel
   else if (k === 'season' && CHP) { try { SHOW.on = showroomCareer(CHP); } catch (e) { SHOW.on = false; } }   // Saison: das eigene Karriereauto steht auf der Bühne, nicht das zuletzt gezeigte
+  else if ((k === 'name' || k === 'series') && SHOW.team) SHOW.on = true;   // Karriere beginnen: Wand läuft weiter, sonst bleibt das letzte Bild stehen (mitten im Glitch)
   else SHOW.on = false;
   const nb = $('#mNext'), car = MENU.mode === 'career';
   nb.style.display = k === 'career' || k === 'upgrade' ? 'none' : '';
@@ -21375,7 +21376,7 @@ function renderSeriesCards() {
   const stc = MENU.mode === 'career', cur = stc ? (MENU.startAs || 'kart') : SER;   // Karriere: Einstieg als Rookie (Kart) oder Pro (F1)
   $('#serHead').textContent = stc ? 'Karriere – Einstieg wählen' : MENU.mode === 'tt' ? 'Zeitrennen – Fahrzeugklasse' : 'Schnelles Spiel – Fahrzeugklasse';
   $('#serCards').classList.toggle('stc', stc);
-  const info = { kart: ['Rennkart', 'Leicht · wendig · sehr kurvenstark'], f2: ['Formula 2', 'Dallara F2 2024 · 22 Fahrer · 11 Teams'], f1: ['Formula 1', 'Saison 2026 · 22 Fahrer · 11 Teams'] };
+  const info = { kart: ['Rennkart', 'Leicht · wendig · sehr kurvenstark'], f2: ['Formel 2', 'Dallara F2 2024 · 22 Fahrer · 11 Teams'], f1: ['Formel 1', 'Saison 2026 · 22 Fahrer · 11 Teams'] };
   $('#serCards').innerHTML = (stc ? ['kart', 'f1'] : ['kart', 'f2', 'f1']).map(t => '<button class="tcard scard' + (t === cur ? ' on' : '') + '" data-ser="' + t + '" style="--tc:' + TIER_COL[t] + '"><i class="sbg" style="background-image:url(textures/class_' + t + '.jpg?v=5)"></i><span class="chk">✓</span><div class="sbig">' + (stc ? '<em class="spre">' + (t === 'kart' ? 'Starte als Rookie bei' : 'Starte als Pro bei') + '</em>' : '') + '<img alt="" src="logos/' + (t === 'kart' ? 'KART' : t.toUpperCase()) + '.png"' + (t === 'f1' ? ' data-fb="logos/LOGO.png"' : '') + '><span>' + (t === 'kart' ? 'GoKart' : t === 'f2' ? 'F2' : 'F1') + '</span></div><div class="tn">' + info[t][0] + '</div><div class="tf">' + info[t][1] + '</div></button>').join('');
   $$('#serCards .sbig img').forEach(im => { im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data; let sat = 0; for (let i = 0; i < d.length; i += 4) sat = Math.max(sat, Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2])); if (d[3] > 200 && d[0] > 200 && d[1] > 200 && d[2] > 200 && sat < 40) im.classList.add('inv'); else { let n = 0, l = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { n++; l += d[i] + d[i + 1] + d[i + 2]; } if (n && l / n / 3 < 70 && sat < 60) im.classList.add('wht'); } } catch (e) {} im.parentNode.classList.add('hasimg'); }; im.onerror = () => { const fb = im.dataset.fb; if (fb) { delete im.dataset.fb; im.src = fb; } else im.style.display = 'none'; }; });
   if (!stc) { const leg = document.createElement('button'); leg.className = 'tcard scard'; leg.dataset.ser = 'leg'; leg.innerHTML = '<div class="sbig"></div>'; $('#serCards').appendChild(leg); }
@@ -21420,7 +21421,7 @@ function renderCareer() {
     return t === 'kart' && CAREER.slot.kart ? 'Neue Saison starten' : 'Team wählen & Saison starten';
   };
   const sub = { kart: '3 Rennen · Genk, Wackersdorf, Silverstone', f2: calFor('f2').length + ' Rennen · Kalender 2026', f1: calFor('f1').length + ' Rennen · Upgrades' };
-  $('#carCards').innerHTML = ['kart', 'f2', 'f1'].map(t => '<button class="tcard scard' + (lk[t] ? ' locked' : '') + (c && c.ser === t ? ' cur' : '') + '" data-tier="' + t + '" style="--tc:' + TIER_COL[t] + '"><span class="ctag">' + (lk[t] ? 'Gesperrt' : c && c.ser === t ? (c.done ? 'Beendet' : 'Läuft') : CAREER.best[t] ? 'Bestes: P' + CAREER.best[t] : 'Offen') + '</span><div class="sbig">' + (t === 'kart' ? 'Karts' : t === 'f2' ? 'F2' : 'F1') + '</div><div class="tn">' + (t === 'kart' ? 'Kart-Meisterschaft' : t === 'f2' ? 'Formula 2' : 'Formula 1') + '</div><div class="tf">' + sub[t] + '</div><div class="cst">' + txt(t) + '</div></button>').join('');
+  $('#carCards').innerHTML = ['kart', 'f2', 'f1'].map(t => '<button class="tcard scard' + (lk[t] ? ' locked' : '') + (c && c.ser === t ? ' cur' : '') + '" data-tier="' + t + '" style="--tc:' + TIER_COL[t] + '"><span class="ctag">' + (lk[t] ? 'Gesperrt' : c && c.ser === t ? (c.done ? 'Beendet' : 'Läuft') : CAREER.best[t] ? 'Bestes: P' + CAREER.best[t] : 'Offen') + '</span><div class="sbig">' + (t === 'kart' ? 'Karts' : t === 'f2' ? 'F2' : 'F1') + '</div><div class="tn">' + (t === 'kart' ? 'Kart-Meisterschaft' : t === 'f2' ? 'Formel 2' : 'Formel 1') + '</div><div class="tf">' + sub[t] + '</div><div class="cst">' + txt(t) + '</div></button>').join('');
   $$('#carCards .scard').forEach(b => b.addEventListener('click', () => careerEnter(b.dataset.tier)));
 }
 const swapAsk = { tier: null, until: 0 };
@@ -21839,7 +21840,8 @@ function showroomCareer(c) { initShowroom(); const key = 'career|' + c.ser + '|'
   scene.remove(m.g); m.label.visible = false; m.code = c.driver; m.slot = 0; m.g.rotation.set(0, SHOW_ROT, 0); m.g.traverse(o => { if (o.isMesh) o.castShadow = true; }); showroomMirror(m); SHOW.stage.add(m.g);
   SHOW.cars = [m]; SHOW.team = key; SHOW.ser = SER; showroomPick(); return true; }
 function showroomPick() { const scr = MENU.scr, has = SHOW.cars.some(x => x.code === S.driver);
-  SHOW.cars.forEach((m, n0) => { const n = m.slot ?? n0, sel = m.code === S.driver, solo = scr === 'team' ? n === 0 : has ? sel : n === 0;
+  SHOW.cars.forEach((m, n0) => { const n = m.slot ?? n0, sel = m.code === S.driver, solo = scr === 'season' || scr === 'name' || (scr === 'series' && MENU.mode === 'career') ? false : scr === 'team' ? n === 0 : has ? sel : n === 0;   // Saison: Tafeln füllen die Seite, dahinter nur die Wand (sonst lugt das Auto durch die Lücken)
+   
     m.g.visible = scr === 'driver' ? true : solo; const P = scr === 'driver' ? (SHOW.cars.length === 1 ? [0, 0, (SHOW_POS[0][2] + SHOW_POS[1][2]) / 2] : SHOW_POS[n % 2]) : SHOW_POS[0];   /* Klassiker (ein Fahrer): Auto mittig zwischen den Plätzen, dorthin schaut die Kamera */ m.g.position.set(P[0], 0, P[2]);
     const sp = SHOW.spots[n % 2]; sp.visible = m.g.visible; sp.position.set(P[0] - 2.5, 8, P[2] + 1); sp.target.position.set(P[0], 0, P[2]); sp.intensity = scr === 'driver' ? (sel ? 60 : 10) : 30; }); if (SHOW.old) for (const m of SHOW.cars) m.g.visible = false; }
 const _sp = new THREE.Vector3(), _st = new THREE.Vector3();

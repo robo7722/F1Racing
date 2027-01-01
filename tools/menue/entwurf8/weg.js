@@ -1,5 +1,5 @@
 // Klickwege im umgebauten 3.30-Menü: node weg.js <ordner> [lang]
-const {spiel}=require('/tmp/claude-0/s/252742676029/scratchpad/neu/tools/textur/spiel.js');
+const {spiel}=require('../../textur/spiel.js');
 (async()=>{const out=process.argv[2];const {b,p,ev}=await spiel({w:915,h:412,dpr:1,query:'?qc=none',lang:process.argv[3]||''});
 const F=[];p.on('pageerror',e=>F.push(String(e).slice(0,200)));
 await p.waitForFunction(()=>typeof window.__race==='function',null,{timeout:300000});

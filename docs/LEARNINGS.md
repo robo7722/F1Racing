@@ -826,6 +826,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **„Die Bäume hängen in der Luft“ (Monaco, Nutzer 01.01.2027):** Zwei Pinien standen an der Kante der oberen Terrasse; von der Hafengeraden darunter endete der Stamm frei. Boden 0,7 m rund um jeden Stamm messen (`window.__pinOrt`, höchstens 0,2 m Abweichung) und von der tieferen Straße aus ansehen. Solche Fehler in der Strecke beheben, nicht nur ein anderes Bild nehmen.
 - **Streckenbild zeigt die markanteste Stelle,** nicht irgendeine Gerade: Wahrzeichen zuerst, siehe `tools/menue/streckenbilder.md`.
 
+### Ladebild und Erklärbildschirme (3.37, 01.01.2027)
+- **Bewegung im Ladebild steht still:** Der Streckenbau blockiert den Hauptthread. Was sich beim Laden bewegen soll, in einen Worker mit `OffscreenCanvas` legen und die Bilder zählen.
+- **Auto hinter Tafeln lugt in Stücken durch die Lücken (Karriereseiten):** Füllen Tafeln die Seite, das Auto ausblenden (`showroomPick`) und nur die Wand zeigen; `pruefen` meldet das nicht.
+- **Menüseite zeigt ein eingefrorenes Bild, teils mitten im Glitch (Karriere beginnen):** `showScreen` schaltete dort `SHOW.on` ab. Jede Menüseite muss das Studio anlassen; prüfen, ob `SHOW.t` weiterläuft.
+- **Deutsch heißt es „Formel 1/2“,** nur der Eigenname bleibt „FIA Formula 2“; den Schlüssel in `sprache.js` mit ändern.
+- **Spielszenen für Menübilder aufnehmen:** Autos über `x` und `z` setzen, nicht nur über `d`; Namensschilder (Sprites über dem Auto) ausblenden; helle Autos nehmen, schwarze verschwinden auf dem Asphalt.
+- **Menüprüfung:** `tools/menue/weg.js` und `pruefen.js` passen nicht mehr zum Menü seit 3.34; `entwurf8/weg.js`, `weg3.js` und `seiten.js` nehmen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
