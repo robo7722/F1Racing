@@ -827,6 +827,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Streckenbild zeigt die markanteste Stelle,** nicht irgendeine Gerade: Wahrzeichen zuerst, siehe `tools/menue/streckenbilder.md`.
 
 ### Ladebild und Erklärbildschirme (3.37, 01.01.2027)
+- **Erklärbild muss die erklärte Sache selbst zeigen (Nutzer 01.01.2027):** Ein fahrendes Auto reicht nicht. ERS = gedrückte Taste, Upgrades = die echte Seite, Windschatten = sichtbare Luftströmung. In Anzeigegröße prüfen; bei Text im Bild auch eine englische Fassung.
+- **Auto fehlt in der Aufnahme nach dem Umsetzen:** `requestAnimationFrame` anhalten, `tick` von Hand rufen und `__camFix` setzen.
 - **Bewegung im Ladebild steht still:** Der Streckenbau blockiert den Hauptthread. Was sich beim Laden bewegen soll, in einen Worker mit `OffscreenCanvas` legen und die Bilder zählen.
 - **Auto hinter Tafeln lugt in Stücken durch die Lücken (Karriereseiten):** Füllen Tafeln die Seite, das Auto ausblenden (`showroomPick`) und nur die Wand zeigen; `pruefen` meldet das nicht.
 - **Menüseite zeigt ein eingefrorenes Bild, teils mitten im Glitch (Karriere beginnen):** `showScreen` schaltete dort `SHOW.on` ab. Jede Menüseite muss das Studio anlassen; prüfen, ob `SHOW.t` weiterläuft.

@@ -21142,7 +21142,7 @@ const INTRO = {
 };
 function showTierIntro(tier, next) {
   const [title, teile] = INTRO[tier === 'f2' ? 'f2' : 'f1'], el = document.createElement('div'); el.id = 'tierIntro';
-  el.innerHTML = '<h2>' + title.replace('&', '&amp;') + '</h2><div class="intZ">' + teile.map(([b, k, s]) => '<figure><img src="textures/menue/' + b + '.webp" alt=""><figcaption><b>' + k + '</b><p>' + s + '</p></figcaption></figure>').join('') + '</div><button id="tierIntroOk">Verstanden</button>';
+  el.innerHTML = '<h2>' + title.replace('&', '&amp;') + '</h2><div class="intZ">' + teile.map(([b, k, s]) => '<figure><img src="textures/menue/' + b + (tier !== 'f2' && S.lang === 'en' ? '_en' : '') + '.webp" alt=""><figcaption><b>' + k + '</b><p>' + s + '</p></figcaption></figure>').join('') + '</div><button id="tierIntroOk">Verstanden</button>';
   document.body.appendChild(el); el.querySelector('#tierIntroOk').addEventListener('click', () => { el.remove(); next(); });
 }
 function startSeason(tier) {
