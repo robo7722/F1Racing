@@ -18982,6 +18982,7 @@ function gearInfo(kmh, f2 = SER === 'f2') { const v = kmh / 3.6, R = f2 ? RATIO_
   let g = 1; while (g < n && v * R[g] > up) g++; const r0 = v * R[g], rpm = clamp(r0, 4000, top); return { g, n, f: clamp((rpm - 4000) / (top - 4000), 0, 1), rpm, over: r0 > top }; }   // v2.88: nie über den Begrenzer (vorher bis +1.200 U/min – klang bei Vollgas falsch)
 function updateAudio(thr) {
   if (!ac || !ENG || (typeof OfflineAudioContext !== 'undefined' && ac instanceof OfflineAudioContext)) return;   // __bumpTest rendert gerade offline
+  if (!isFinite(pl.v)) pl.v = 0;   // P44: vor der Aufstellung hat ein neues Auto noch keine Geschwindigkeit, sonst bricht tick() hier jedes Bild ab
   const E = ENG, on = S.sound && running && !paused && !resultsShown, t = ac.currentTime, gi = gearP(pl.v * 3.6);
   const road = !!(pl.mesh && pl.mesh.road);   // Roadster: MX-5 ND2, 2,0-l-Reihenvierzylinder, Begrenzer ~7.500 U/min
   const kart = !!(pl.mesh && pl.mesh.kart), f2 = SER === 'f2' && !road && !kart;   // Kart: hoher Einzylinder-Zweitakter (direkt, ohne Getriebe) · F2: rauer V6-Turbo bis ~10.500 U/min, kein ERS
