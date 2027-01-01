@@ -1606,19 +1606,23 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .s7 input.s7in { position: absolute; height: 38px; padding: 0; background: none !important; border: 0 !important; border-bottom: 2px solid #fff !important; border-radius: 0; color: #fff; font-weight: 700; font-size: 20px; outline: 0; } .s7 input.s7in::placeholder { color: #ffffff80; } .s7 .hf7 { display: grid; grid-template-columns: repeat(7,36px); gap: 4px; } .s7 .hf7 button { width: 36px; height: 36px; border: 5px solid #0000; background-clip: padding-box !important; } #menu .m3s.s7 .hf7 button { border-radius: 50% !important; } .s7 .hf7 button.an { border-color: #fff; border-width: 3px; }
 .s7.neu .ein { animation: s7ein .28s cubic-bezier(.2,.8,.2,1) both; } @keyframes s7ein { from { opacity: 0; transform: translateX(-14px); } }
 @media (prefers-reduced-motion: reduce) { .s7 .ein { animation: none !important; } }
+:is(#settings,#pause,#results,#hub,#loading) .m3s.s7 * { font-family: Arc, system-ui, sans-serif !important; } :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 :is(.z7,.k7) { border-radius: 4px !important; }
+.s7 .u7.p { background: linear-gradient(90deg,#0a0b0df2,#0a0b0dd9 40%,#0a0b0dc4); }
+.s7 .car { position: absolute; } .s7 .sp7 { position: absolute; inset: 0; } .s7 .sp7 .car { transform: scaleY(-1); transform-origin: 50% 86%; opacity: .3; filter: blur(2px); -webkit-mask: linear-gradient(#0000 45%,#000); mask: linear-gradient(#0000 45%,#000); }
+.s7 .e7l button { font-size: 23px; padding: 7px 0; } .s7 .e7l button.an { font-size: 30px; } .s7 .p7 button { font-size: 28px; padding: 7px 0; color: #ffffffd0; } .s7 .p7 button.an { font-size: 50px; }
+.s7 .e7 > div { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 48px; border-bottom: 1px solid #ffffff1f; font-weight: 600; font-size: 16px; } .s7 .e7 > div > span { min-width: 0; } .s7 .e7 small { display: block; font-weight: 500; font-size: 14px; line-height: 1.3; color: #ffffffb8; padding-bottom: 7px; } .s7 .e7 > div:has(small) { padding-top: 7px; }
+.s7 .e7 h6 { margin: 12px 0 0; font-weight: 500; font-size: 14px; line-height: 1.4; color: #ffffffb8; } .s7 .e7.spa { padding-bottom: 46px; scrollbar-width: none; -webkit-mask: linear-gradient(#0000,#000 10px,#000 calc(100% - 36px),#0000); mask: linear-gradient(#0000,#000 10px,#000 calc(100% - 36px),#0000); } .s7 .e7.spa > :first-child { margin-top: 8px; }
+.s7 .e7 p { display: flex; gap: 20px; margin: 0; } .s7 .e7 p button { line-height: 46px; font-weight: 600; font-size: 16px; color: #ffffff9c; white-space: nowrap; box-shadow: inset 0 -3px 0 #0000; } .s7 .e7 p button.an { font-weight: 760; color: #fff; box-shadow: inset 0 -3px 0 var(--f); }
+.s7 .e7 .x7 { white-space: nowrap; flex: none; } .s7 .sw7 { position: relative; flex: 0 0 46px; height: 46px; } #menu .s7 .sw7:before, .overlay .s7 .sw7:before { content: ""; position: absolute; left: 0; top: 10px; width: 46px; height: 26px; border-radius: 13px !important; background: #ffffff40; transition: background-color .16s; } #menu .s7 .sw7:after, .overlay .s7 .sw7:after { content: ""; position: absolute; left: 3px; top: 13px; width: 20px; height: 20px; border-radius: 10px !important; background: #fff; transition: transform .16s; } #menu .s7 .sw7.an:before, .overlay .s7 .sw7.an:before { background: var(--f); } #menu .s7 .sw7.an:after, .overlay .s7 .sw7.an:after { transform: translateX(20px); }
+:is(#settings,#pause,#results,#hub,#loading) .m3s.s7 input[type=range] { -webkit-appearance: none; appearance: none; width: 200px !important; height: 44px !important; margin: 0; padding: 0; border: 0; background: none !important; } :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px !important; background: linear-gradient(90deg,var(--f) var(--p),#ffffff40 var(--p)); } :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 input[type=range]::-moz-range-progress { height: 4px; background: var(--f); }
+:is(#settings,#pause,#results,#hub,#loading) .m3s.s7 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 11px !important; background: #fff; transform: none; box-shadow: none; } :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 11px; background: #fff; transform: none; }
+:is(#settings,#pause,#results,#hub,#loading) .m3s.s7 textarea { display: block; width: 100%; height: 74px; margin: 12px 0 0; padding: 10px 12px; background: #ffffff14; border: 1px solid #ffffff40; border-radius: 4px !important; color: #fff; font-size: 14px; resize: none; }
+.s7 .e7 .bk7 { min-height: 4px; height: 4px; border: 0; background: #ffffff33; } .s7 .bk7 i { display: block; height: 4px; background: var(--f); }
+.s7 .p7g { font-weight: 800; font-stretch: 120%; letter-spacing: -.065em; white-space: nowrap; }
+.s7 .t7k { display: flex; justify-content: flex-end; padding-right: 10px; } .s7 .t7k u, .s7 .t7b u { flex: 0 0 104px; text-align: right; text-decoration: none; } .s7 .t7k u { font-size: 14px; color: #ffffffb8; } .s7 .t7b > div { padding-right: 10px; }
 /* M3-CSS-ENDE */
 /* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
 :is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
-/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
-:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
-/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
-:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
-/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
-:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
-/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
-:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) :is(.k, .umr, button.go) *, :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
-/* Alte Regel „#menu * { font-style: normal !important }“ für die neuen Seiten aufheben */
-:is(#m3kursiv, .m3s) :is(.k, .umr, button.go), :is(#m3kursiv, .m3s) .erg td.num:first-child { font-style: italic !important; }
 </style>
 </head>
 <body>
@@ -21396,9 +21400,9 @@ const m3rl = voll => [...new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25,
 const s7hell = n => (.3 * (n >> 16 & 255) + .59 * (n >> 8 & 255) + .11 * (n & 255)) > 128, s7f = (T = TEAMS[(byCode(S.driver) || ALL[0]).team]) => { const z = n => typeof n === 'number' ? n : parseInt(String(n).slice(1), 16), bunt = n => { const a = [n >> 16 & 255, n >> 8 & 255, n & 255], m = Math.max(...a); return m > 90 && (m - Math.min(...a)) / m > .35; }, c = z(uiCol(T)), a = z(T.acc); return bunt(c) ? c : bunt(a) ? a : s7hell(c) ? c : s7hell(a) ? a : 0xe10600; };
 const s7stil = T => { const n = s7f(T); return `--f:#${n.toString(16).padStart(6, '0')};--t:${s7hell(n) ? '#0a0b0d' : '#fff'}`; };
 const s7sl = (k = '') => `<div class="u7 ${k}" style="left:${-M3.L}px;width:${M3.W + M3.L + M3.R}px"></div>`;
-const s7zu = () => `<button class="z7" data-m="zurueck" aria-label="Zurück"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button>`;
+const s7zu = (m = 'zurueck', v = '') => `<button class="z7" data-m="${m}" data-v="${v}" aria-label="Zurück"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button>`;
 const s7nav = (m, a, an, x2 = '') => `<div class="n7" style="${x2}">${a.map(([v, t]) => m ? `<button data-m="${m}" data-v="${v}" class="${v === an ? 'an' : ''}">${t}</button>` : `<span class="an">${t}</span>`).join('')}</div>`;
-const s7k = (t, m, T, zu) => `<button class="k7" data-m="${m}" style="${zu ? '--f:#3a3d44;--t:#ffffffb0' : s7stil(T)}">${t}</button>`;
+const s7k = (t, m, T, zu, v = '') => `<button class="k7" data-m="${m}" data-v="${v}" style="${zu ? '--f:#3a3d44;--t:#ffffffb0' : s7stil(T)}">${t}</button>`;
 const s7h = (t, y, max = 560, s = 64) => `<h1 class="ein" data-fit="${max}" style="${m3at(36, y)}font-size:${s}px">${t}</h1>`;
 const s7v = (a, x, y, gap = 30) => `<div class="v7 ein" style="${m3at(x, y)}gap:${gap}px">${a.map(([w, n, k]) => k ? `<button data-m="dreh" data-v="${k}:1" aria-label="${n}: ${w}"><b>${w}</b><span>${n}</span></button>` : `<div><b>${w}</b><span>${n}</span></div>`).join('')}</div>`;
 const s7komma = v => String(v).replace('.', ',');
@@ -21455,7 +21459,7 @@ const M3P = {
 const M3VON = { title: 'start', series: 'klasse', team: 'auto', driver: 'fahrer', track: 'strecke', race: 'rennen' };
 function m3zeig(pg) { M3.st = null; M3.pg = pg; M3.neu = true; M3.on = true; $('#menu').classList.add('m3on'); $('#menu').classList.remove('carbg'); m3render(); try { gpSet(null); } catch (e) {} }
 // Hinter den fünf Hauptseiten läuft das Studio mit LED-Wand; Kamera und Wandtext kommen aus showScreen (MENU.scr), hier nur der Wechsel auf derselben Seite
-const M3S7 = ['start', 'klasse', 'auto', 'fahrer', 'strecke', 'rennen', 'saison', 'neu'], M3STUDIO = M3S7.slice(), M3KB = { f1: 'mc', f2: 'zan', kart: 'wack', leg: 'monza' },
+const M3STUDIO = ['start', 'klasse', 'auto', 'fahrer', 'strecke', 'rennen', 'saison', 'neu'], M3S7 = [...M3STUDIO, 'settings', 'pause', 'results'], M3KB = { f1: 'mc', f2: 'zan', kart: 'wack', leg: 'monza' },
   m3bildK = () => ({ start: S.track, klasse: M3KB[m3klasse()], strecke: S.track, rennen: S.track, saison: CHP && ['race', 'kal', undefined].includes(M3.sr) ? CAL[Math.min(CHP.round, CAL.length - 1)][0] : null, neu: MENU.startAs === 'f1' ? 'mc' : 'wack' })[M3.pg] || null, m3klasse = () => TEAMS[(byCode(S.driver) || ALL[0]).team].hist ? 'leg' : SER, m3stk = () => [MENU.team, S.rmode, S.track];
 function m3studio() {
   if (!M3STUDIO.includes(M3.pg)) { M3.st = null; if (!M3STUDIO.includes(M3VON[MENU.scr])) SHOW.on = false; }   // beim Verlassen zeichnet showScreen die alte Seite noch einmal: das neue Studio nicht wieder abschalten
@@ -21482,7 +21486,7 @@ function m3buehne(el, pg, f) {
   Object.assign(M3, { W: (vw - l - r) / z, H: (vh - (hoch ? o : 0)) / z, L: l / z, R: r / z, hoch, z });
   const pos = {}; el.querySelectorAll('[data-sc]').forEach(x => pos[x.dataset.sc] = [x.scrollLeft, x.scrollTop]);
   const alt = el.firstChild && el.firstChild.dataset.pg === pg;
-  el.innerHTML = `<div class="m3s${M3.neu ? ' neu' : ''}${M3S7.includes(pg) ? ' s7' : ''}" data-pg="${pg}" style="left:${l}px;top:${hoch ? o : 0}px;width:${M3.W}px;height:${M3.H}px;transform:scale(${z});${M3S7.includes(pg) ? s7stil(pg === 'saison' ? TEAMS[CHP.team] : pg === 'neu' ? s7karT() : undefined) : ''}">${f(M3)}</div>`; M3.neu = false;
+  el.innerHTML = `<div class="m3s${M3.neu ? ' neu' : ''}${M3S7.includes(pg) ? ' s7' : ''}" data-pg="${pg}" style="left:${l}px;top:${hoch ? o : 0}px;width:${M3.W}px;height:${M3.H}px;transform:scale(${z});${M3S7.includes(pg) ? s7stil(pg === 'saison' ? TEAMS[CHP.team] : pg === 'neu' ? s7karT() : M3STUDIO.includes(pg) ? undefined : s7ft()) : ''}">${f(M3)}</div>`; M3.neu = false;
   el.querySelectorAll('[data-band]').forEach(x => { const c = m3band(x.dataset.band, Math.round(x.offsetWidth), Math.round(x.offsetHeight), JSON.parse(x.dataset.bo)); c.style.cssText = 'width:100%;height:100%;display:block'; x.appendChild(c); });
   m3fit(el); el.querySelectorAll('[data-sc]').forEach(x => { const p = pos[x.dataset.sc]; if (alt && p) { x.scrollLeft = p[0]; x.scrollTop = p[1]; } else { const a = x.querySelector(`[data-key="${x.dataset.sc === 't' ? MENU.team : x.dataset.sc === 'e' ? 'ich' : x.dataset.sc === 'k' ? 'jetzt' : S.track}"]`); if (a) { x.scrollLeft = a.offsetLeft - x.clientWidth / 2 + a.offsetWidth / 2; x.scrollTop = a.offsetTop - x.offsetTop - 60; } } });
 }
@@ -21544,34 +21548,25 @@ function m3back() {
 
 // ---------- Einstellungen, Pause, Ergebnis: eigene Bühne im jeweiligen Fenster. Die alten Bedienelemente bleiben unsichtbar bestehen und führen die Logik aus ----------
 const m3alt = q => document.querySelector(q), m3tt = e => (e ? e.textContent : '').replace(/[›▶◎✥⏭↺⟲✕⏱🏁️]/gu, '').trim();
-const m3zeile = (t, u, r, k = '') => `<div class="ze ${k}"><div><b>${t}</b>${u ? `<small>${u}</small>` : ''}</div>${r}</div>`;
-const m3tog = (k, t, u) => m3zeile(t, u, m3sw('tog', S[k], 0, 0, t).replace('data-m=', `data-v="${k}" data-m=`));
-const m3wahl = (k, t, u, a, w) => m3zeile(t, u, `<div class="seg3" style="width:${w}px">${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'a' : ''}">${n}</button>`).join('')}</div>`, 'br');
-const m3regler = (id, t) => { const v = m3alt('#' + id).value; return m3zeile(t, '', `<input type="range" min="0" max="100" step="1" value="${v}" data-r="${id}" aria-label="${t}" style="--p:${v}%">`); };
-const m3knopf = (id, t, u, n, k = '') => m3zeile(t, u, `<button class="zk ${k}" data-m="alt" data-v="${id}">${n}</button>`);
-const M3E = { bild: 'Bild', ton: 'Ton', steuer: 'Steuerung', extra: 'Zusatzinhalte', stand: 'Spielstand', allg: 'Allgemein' };
+const s7ft = () => TEAMS[CHP && CHP.team || (byCode(S.driver) || ALL[0]).team];   // Farben und Auto der Fenster
+const s7bg = (v, f = '') => { const t = CHP && CHP.team || (byCode(S.driver) || ALL[0]).team, w = 330, x = M3.W + M3.R - w - 14, y = M3.H - 196, sp = x2 => m3car(t, 'v', x, y, w, x2);   // Streckenbild, davor das eigene Auto mit Spiegelung
+  return `<div class="ab" style="inset:0;${f ? 'filter:' + f : ''}">${m3voll(m3st(S.track))}<div class="ab" style="left:${x - 60}px;top:${y + 60}px;width:${w + 120}px;height:190px;background:radial-gradient(closest-side,#0a0b0dd0,#0a0b0d00)"></div><div class="sp7">${sp('')}</div>${sp('')}</div>` + s7sl(v); };
+const s7z = (t, r, u) => `<div><span>${t}${u ? `<small>${u}</small>` : ''}</span>${r}</div>`;   // Zeile der Einstellungen
+const s7zw = (k, t, a) => s7z(t, `<p>${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'an' : ''}">${n}</button>`).join('')}</p>`);
+const s7zs = (k, t, u) => s7z(t, s7sch('tog', k, S[k], t), u);
+const s7zr = (id, t) => { const v = m3alt('#' + id).value; return s7z(t, `<input type="range" min="0" max="100" step="1" value="${v}" data-r="${id}" aria-label="${t}" style="--p:${v}%">`); };
+const s7zk = (id, t, n, u) => s7z(t, `<button class="x7" data-m="alt" data-v="${id}">${n}</button>`, u);
+const s7gfx = () => s7zw('gfx', 'Grafik', [['low', 'Schnell'], ['high', 'Schön'], ['ultra', 'Ultra']]), s7lenk = () => s7zw('ctrl', 'Lenken', [['tilt', 'Neigen'], ['touch', 'Touch']]), s7neig = () => s7zk('calib', 'Neigung', 'Jetzt geradestellen');
 const m3imRennen = () => settingsFrom === 'pause';
+const M3E = { bild: 'Bild', ton: 'Ton', steuer: 'Steuerung', extra: 'Zusatzinhalte', stand: 'Spielstand', allg: 'Allgemein' };
 const M3EB = {   // Inhalt der sechs Bereiche
-  bild: () => `<div class="gfk">` + [['low', 'Schnell', 'Lange Akkulaufzeit', 'saturate(.75) contrast(.9) blur(.7px)'], ['high', 'Schön', 'Empfohlen für dein Gerät', 'none'], ['ultra', 'Ultra', 'Alle Effekte', 'contrast(1.08) saturate(1.1)']].map(([v, t, u, f]) => `<button data-m="seg" data-k="gfx" data-v="${v}" class="${S.gfx === v ? 'a' : ''}"><i style="background-image:url(${m3bild('b_zweikampf')});filter:${f}"></i><i></i><span class="k" style="font-size:20px">${t}</span><small>${u}</small></button>`).join('') + '</div>'
-    + m3tog('pace60', 'Bildrate begrenzen', '60 Bilder je Sekunde, das Handy bleibt kühler') + m3tog('level', 'Horizont waagerecht halten', 'Das Bild kippt beim Neigen nicht mit') + (m3imRennen() ? '' : m3tog('histFx', 'Zeitfilter der Klassiker', 'Filmlook passend zum Baujahr, nur Schön und Ultra')),
-  ton: () => m3regler('volMusic', 'Musik') + m3regler('volCar', 'Motor') + m3regler('volFx', 'Effekte') + m3knopf('nextSong', 'Rennmusik', `<span>${raceSongName()}</span>`, 'Nächstes Lied') + m3knopf('resetMix', 'Tonmischung', 'Alle Regler auf den Ausgangswert', 'Standard'),
-  steuer: () => m3wahl('ctrl', 'Lenken', '', [['tilt', 'Neigen'], ['touch', 'Touch']], 220) + m3wahl('line', 'Ideallinie', '', [['off', 'Aus'], ['brake', 'Nur Bremsen'], ['full', 'Voll']], 300) + m3tog('assist', 'Bremshilfe', 'Bremst vor Kurven mit') + m3tog('autogas', 'Auto-Gas', 'Du lenkst und bremst nur')
-    + m3knopf('calib', 'Neigung geradestellen', 'Handy so halten, wie du fährst, dann tippen', 'Geradestellen') + m3tog('invert', 'Neigung umkehren', 'Falls das Auto falsch herum lenkt') + m3knopf('editCtl', 'Touch-Tasten', 'Lage der Tasten auf dem Bildschirm', 'Verschieben')
-    + `<p class="pt" style="margin-top:12px">${M3.pc}</p>`,
-  extra: () => m3tog('rone', 'RONE Racing', 'Schaltet das Zusatzteam frei') + m3tog('nos', 'Nordschleife', 'Die komplette Nordschleife mit 20,8 km als Zusatzstrecke') + m3app(),
-  stand: () => m3zeile('Spielstand sichern', 'Die Karriere wird von selbst gespeichert. Mit dem Code nimmst du sie auf ein anderes Gerät mit.', '') + `<textarea data-code spellcheck="false" aria-label="Spielstand-Code" placeholder="${m3alt('#saveCode').placeholder}">${m3alt('#saveCode').value.replace(/</g, '&lt;')}</textarea>`
-    + `<div style="display:flex;gap:8px;margin-bottom:18px"><button class="zw" data-m="alt" data-v="saveExp">${m3tt(m3alt('#saveExp'))}</button><button class="zw" data-m="alt" data-v="saveImp">${m3tt(m3alt('#saveImp'))}</button></div>`
-    + m3knopf('careerReset', 'Karriere neu beginnen', 'Löscht Namen, Freischaltungen, Upgrades und die laufende Saison', m3tt(m3alt('#careerReset')), 'rot'),
-  allg: () => m3wahl('lang', 'Sprache', '', [['de', 'Deutsch'], ['en', 'English']], 220) + (m3imRennen() ? '' : m3tog('perfHud', 'Debug-Menü', 'Bildrate und Ruckler-Protokoll für die Entwicklung')) + m3zeile('Version', '', `<span>${VERSION}</span>`)
-    + `<div style="margin:16px 0 8px;font-weight:700;font-size:16px">Mitwirkende</div>` + [...m3alt('#creditSongs').closest('.field').querySelectorAll('p')].map(p => `<p class="pt">${p.innerHTML.replace(/ id="[^"]*"/g, '')}</p>`).join('')
-};
-function m3app() { const a = m3alt('#appLaden'); if (!a || a.classList.contains('hidden') || a.style.display === 'none' || a.hidden) return ''; const i = m3alt('#alBalken i'); return m3zeile('Alle Strecken laden', `<span>${m3tt(m3alt('#alStand'))}</span>`, `<button class="zk" data-m="alt" data-v="alKnopf">${m3tt(m3alt('#alKnopf'))}</button>`) + `<div class="bk"><i style="width:${i ? i.style.width || '0%' : '0%'}"></i></div>`; }
-const m3schnell = (x, y, w) => {   // Pause: die Regler, die man im Rennen wirklich braucht
-  const sch = (k, t, yy) => m3tx(t, 18, yy, 16, 't ab f7') + m3sw('tog', S[k], w - 68, yy - 3, t).replace('data-m=', `data-v="${k}" data-m=`).replace('class="sw3', 'class="ab sw3');
-  const sg = (k, a, yy) => `<div class="seg3 ab" style="${m3at(18, yy, w - 36, 44)}background:rgba(255,255,255,.1)">${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'a' : ''}">${n}</button>`).join('')}</div>`, v = m3alt('#volMusic').value;
-  return `<div class="ein" style="${m3at(x, y, w, 306)}background:rgba(7,8,10,.86)">` + m3tx('Schnell ändern', 18, 12, 16, 't ab g') + sg('gfx', [['low', 'Schnell'], ['high', 'Schön'], ['ultra', 'Ultra']], 44) + sg('ctrl', [['tilt', 'Neigen'], ['touch', 'Touch']], 96)
-    + sch('assist', 'Bremshilfe', 156) + sch('autogas', 'Auto-Gas', 194) + m3tx('Musik', 18, 230, 16, 't ab f7') + `<input class="ab" type="range" min="0" max="100" value="${v}" data-r="volMusic" aria-label="Musik" style="${m3at(w - 198, 221, 180, 40)}--p:${v}%">`
-    + `<button class="ab li" data-m="alt" data-v="calib" style="${m3at(18, 268)}font-size:15px">Neigung jetzt geradestellen</button></div>`;
+  bild: () => s7gfx() + s7zs('pace60', 'Bildrate begrenzen') + s7zs('level', 'Horizont waagerecht halten') + (m3imRennen() ? '' : s7zs('histFx', 'Zeitfilter der Klassiker')) + '<h6>Das Bild rechts zeigt jede Stufe sofort.</h6>',
+  ton: () => s7zr('volMusic', 'Musik') + s7zr('volCar', 'Motor') + s7zr('volFx', 'Effekte') + s7zk('nextSong', 'Rennmusik', 'Nächstes Lied', `<span>${raceSongName()}</span>`) + s7zk('resetMix', 'Tonmischung', 'Standard'),
+  steuer: () => s7lenk() + s7zw('line', 'Ideallinie', [['off', 'Aus'], ['brake', 'Bremspunkte'], ['full', 'Voll']]) + s7zs('assist', 'Bremshilfe') + s7zs('autogas', 'Auto-Gas') + s7zs('invert', 'Neigung umkehren') + s7neig() + s7zk('editCtl', 'Touch-Tasten', 'Verschieben') + `<h6>${M3.pc}</h6>`,
+  extra: () => { const a = m3alt('#appLaden'), da = a && !a.classList.contains('hidden') && a.style.display !== 'none', bk = m3alt('#alBalken i');
+    return s7zs('rone', 'RONE Racing', 'Schaltet das Zusatzteam frei') + s7zs('nos', 'Nordschleife', 'Die komplette Nordschleife mit 20,8 km als Zusatzstrecke') + (da ? s7zk('alKnopf', 'Alle Strecken laden', m3tt(m3alt('#alKnopf')), `<span>${m3tt(m3alt('#alStand'))}</span>`) + `<div class="bk7"><i style="width:${bk ? bk.style.width : 0}"></i></div>` : ''); },
+  stand: () => '<h6>Die Karriere wird von selbst gespeichert. Mit dem Code nimmst du sie auf ein anderes Gerät mit.</h6>' + `<textarea data-code spellcheck="false" aria-label="Spielstand-Code" placeholder="${m3alt('#saveCode').placeholder}">${m3alt('#saveCode').value.replace(/</g, '&lt;')}</textarea><div><button class="x7" data-m="alt" data-v="saveExp">${m3tt(m3alt('#saveExp'))}</button><button class="x7" data-m="alt" data-v="saveImp">${m3tt(m3alt('#saveImp'))}</button></div>` + s7zk('careerReset', 'Karriere neu beginnen', m3tt(m3alt('#careerReset')), 'Löscht Namen, Upgrades und die laufende Saison'),
+  allg: () => s7zw('lang', 'Sprache', [['de', 'Deutsch'], ['en', 'English']]) + (m3imRennen() ? '' : s7zs('perfHud', 'Debug-Menü')) + s7z('Version', `<b>${VERSION}</b>`) + `<h6>Mitwirkende</h6>${[...m3alt('#creditSongs').closest('.field').querySelectorAll('p')].map(p => `<h6>${p.innerHTML.replace(/ id="[^"]*"/g, '')}</h6>`).join('')}`
 };
 const m3daten = () => {   // Ergebnis aus der vorhandenen Tabelle: gilt für Rennen, Qualifying, Zeitfahren und WM-Stände
   const T = m3alt('#resTable'), tr = [...T.querySelectorAll('tr')], ko = tr.shift(), kopf = ko ? [...ko.children].map(x => x.textContent) : [], tab = m3alt('#resTabs'), wm = tab && !tab.classList.contains('hidden');
@@ -21581,47 +21576,44 @@ const m3daten = () => {   // Ergebnis aus der vorhandenen Tabelle: gilt für Ren
 };
 const m3naechste = () => { const nk = TRACKS[S.track].kartOnly, a = m3strecken().filter(k => !nk || TRACKS[k].kartOnly); return a[(a.indexOf(S.track) + 1) % a.length]; };
 const M3Q = {
-  settings({ W, H, hoch }) {
-    let b = M3.sb || 'bild'; const ber = Object.keys(M3E).filter(k => !(m3imRennen() && (k === 'extra' || k === 'stand'))); if (!ber.includes(b)) b = M3.sb = 'bild';
-    const kopf = m3ib('zu', 16, 14, 'einstZu', 'Zurück') + `<div class="k sch" style="${m3at(74, 24)}font-size:25px">Einstellungen</div>`;
-    const hg = m3bi('b_garage_cockpit', -M3.L, 0, W + M3.L + M3.R, H) + m3vv(hoch ? 'linear-gradient(rgba(8,9,11,.8),rgba(8,9,11,.92) 30%)' : 'linear-gradient(90deg,rgba(8,9,11,.95) 24%,rgba(8,9,11,.86))');
-    const re = (k, st) => `<button data-reiter data-m="bereich" data-v="${k}" class="${k === b ? 'on wahl f7' : ''}" style="${st}">${M3E[k]}</button>`;
-    if (hoch) { const rz = Math.ceil(ber.length / 3), bw = (W - 44) / 3; return hg + kopf + ber.map((k, i) => re(k, m3at(16 + i % 3 * (bw + 6), 76 + Math.floor(i / 3) * 50, bw, 44) + 'line-height:44px;padding:0 6px;text-align:center;font-size:16px;' + (k === b ? '' : 'background:rgba(255,255,255,.08)'))).join('') + `<div class="spa" data-sc="s${b}" style="${m3at(16, 90 + rz * 50, W - 32, H - 90 - rz * 50)}padding-bottom:24px">${M3EB[b]()}</div>`; }
-    return hg + kopf + ber.map((k, i) => re(k, m3at(20, 78 + i * 52, 180, 48) + 'font-size:17px;line-height:48px;padding:0 14px')).join('') + `<div class="spa" data-sc="s${b}" style="${m3at(232, 78, Math.min(W - 252, 760), H - 78)}padding-bottom:20px">${M3EB[b]()}</div>`;
+  settings({ W, H }) {
+    const B = Object.keys(M3E).filter(k => !(m3imRennen() && (k === 'extra' || k === 'stand'))); let b = M3.sb || 'bild'; if (!B.includes(b)) b = 'bild';
+    const f = { low: 'saturate(.75) contrast(.9) blur(.8px)', high: '', ultra: 'contrast(1.08) saturate(1.12)' };
+    return s7bg('x', b === 'bild' ? f[S.gfx] : '') + s7zu('einstZu') + s7nav('', [['', 'Einstellungen']])
+      + `<div class="w7 o7 e7l" style="${m3at(36, 80)}">${B.map(k => `<button data-reiter data-m="bereich" data-v="${k}" class="${k === b ? 'an' : ''}">${M3E[k]}</button>`).join('')}</div>`
+      + `<div class="e7 spa ein" data-sc="s${b}" style="${m3at(282, 72, 372, H - 72)}">${M3EB[b]()}</div>`;
   },
-  pause({ W, H, hoch }) {
-    const pos = order.indexOf(pl) + 1, tt = typeof cars !== 'undefined' && cars.length < 2, info = `<span>${TRK.name}</span>, <span>Runde ${clamp(pl.lapsDone + 1, 1, S.laps)} von ${S.laps}</span>${tt ? '' : `, <span>Platz ${pos}</span>`}${pl.best && isFinite(pl.best) ? `, <span>Beste Runde ${m3zeit(pl.best)}</span>` : ''}`;
-    const li = [['reset', 'Zurück auf die Strecke'], ['restart', 'Neu starten'], ['alleEin', 'Alle Einstellungen'], ['toMenu', CHP ? 'Speichern und beenden' : 'Rennen beenden']], bw = hoch ? W - 60 : 330, y0 = 170;
-    const liste = li.map(([a, t], i) => `<button class="ein" data-m="${a === 'alleEin' ? a : 'alt'}" data-v="${a}" style="${m3at(28, y0 + i * 52, bw, 52)}${i ? 'border-top:1px solid rgba(255,255,255,.16);' : ''}animation-delay:${i * .03}s"><span class="k ab" data-fit="${bw - 8}" style="${m3at(2, 16)}">${t}</span></button>`).join('') + (CHP ? m3tx('Das Rennen wird beim nächsten Mal wiederholt', 30, y0 + 4 * 52 - 2, 13, 't g') : '');
-    return (hoch ? m3vl(0, 0, W, 400, 'rgba(7,8,10,.93)', 'clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)') : m3vl(-M3.L, 0, 430 + M3.L, H, 'rgba(7,8,10,.93)', 'clip-path:polygon(0 0,100% 0,calc(100% - 52px) 100%,0 100%)'))
-      + m3K('Pause', 28, 24, 34) + m3tx(info, 29, 62, 15, 't g', '', bw + 20) + m3go('Weiterfahren', 'alt', m3at(24, 98, bw), 'go', 'resume') + liste + m3schnell(hoch ? 20 : W - 355, hoch ? H - 336 : Math.max(20, (H - 306) / 2), hoch ? W - 40 : 335);
+  pause({ W, H }) {
+    const pos = order.indexOf(pl) + 1, tt = typeof cars !== 'undefined' && cars.length < 2, rd = clamp(pl.lapsDone + 1, 1, S.laps);
+    const kopf = ['<span>Pause</span>', `<span>Runde ${rd} von ${S.laps}</span>`, tt ? (pl.best && isFinite(pl.best) ? `<span>Beste Runde ${m3zeit(pl.best)}</span>` : '') : `<span>Platz ${pos}</span>`].filter(Boolean).join(', ');
+    const a = [['alt', 'resume', 'Weiterfahren'], ['alt', 'reset', 'Auf die Strecke setzen'], ['alt', 'restart', 'Neu starten'], ['alleEin', '', 'Alle Einstellungen'], ['alt', 'toMenu', CHP ? 'Speichern und beenden' : 'Rennen beenden']];
+    return s7bg('p') + `<div class="i7 ein" style="${m3at(40, 28)}font-size:16px">${kopf}</div>`
+      + `<div class="w7 o7 p7 ein" style="${m3at(36, 62)}">${a.map(([m, v, t], i) => `<button data-m="${m}" data-v="${v}" class="${i ? '' : 'an'}">${t}</button>`).join('')}</div>` + (CHP ? `<div class="i7" style="${m3at(40, H - 42)}font-size:14px">Das Rennen wird beim nächsten Mal wiederholt.</div>` : '')
+      + `<div class="e7 ein" style="${m3at(500, 62, W - 536)}">${s7gfx() + s7lenk() + s7zs('assist', 'Bremshilfe') + s7zs('autogas', 'Auto-Gas') + s7zr('volMusic', 'Musik') + s7neig()}</div>`;
   },
-  results({ W, H, hoch }) {
-    const D = m3daten(), ich = D.z[D.i], ps = ich ? +ich.p : 0, auto = m3alt('#again'), n = D.z.length, tit = m3tt(m3alt('#resTitle')), sub = m3alt('#resSub').textContent, breit = W + M3.L + M3.R;
-    const reiter = (x, y, w) => `<div class="seg3" style="${m3at(x, y, w, 40)}">${[...m3alt('#resTabs').children].map(b => `<button data-reiter data-m="wm" data-v="${b.dataset.rt}" class="${b.classList.contains('on') ? 'a on' : ''}" style="line-height:40px">${m3tt(b)}</button>`).join('')}</div>`;
-    const raus = `<button class="zw" data-m="alt" data-v="resMenu" style="POS">${D.wm || CHP ? 'Speichern und Menü' : 'Menü'}</button>`;
-    if (M3.alle) return m3voll('b_ziel') + m3vv('rgba(8,9,11,.93)') + m3ib('zu', 16, 14, 'alle', 'Zurück') + `<div class="k sch" style="${m3at(74, 24)}font-size:25px" data-fit="${W - 100 - (D.wm && !hoch ? 330 : 0)}">${tit}</div>` + (D.wm ? hoch ? reiter(16, 72, W - 32) : reiter(W - 340, 16, 320) : '') + `<div class="spa" data-sc="e" style="${m3at(16, D.wm && hoch ? 126 : 76, W - 32, H - (D.wm && hoch ? 126 : 76))}padding-bottom:20px"><table class="erg">${m3alt('#resTable').innerHTML}</table></div>`;
-    const aus = ich && /DNF|Ausfall|ausgef/i.test(ich.w), wort = ps === 1 ? 'Sieg' : ps <= 3 ? 'Podium' : ps <= 10 ? 'In den Punkten' : 'Ziel erreicht', dp = pl.grid - ps, fr = pl.best && isFinite(pl.best) ? pl.best : 0;
-    let gross, t1, t2, t3 = '';
-    if (D.art === 'zeit') { gross = fr || pl.lapTimes && pl.lapTimes.length ? m3zeit(fr || Math.min(...pl.lapTimes)) : ''; t1 = /Neue Bestzeit|New best/.test(tit) ? 'Neue Bestzeit' : 'Zeitfahren beendet'; t2 = `<span>${TRK.name}</span>, <span>${m3rd(S.laps)}</span>`; const b = m3best(); t3 = b && t1 !== 'Neue Bestzeit' ? 'Deine Bestzeit ' + m3zeit(b) : ''; }
-    else if (D.art === 'rennen') { gross = aus ? 'DNF' : 'P' + ps; t1 = aus ? 'Ausgefallen' : `<span>${wort}</span> in <span>${TRK.name}</span>`; t2 = `<span>Von Platz ${pl.grid} gestartet</span>` + (aus ? '' : `, <span>${dp === 0 ? 'Platz gehalten' : Math.abs(dp) + (Math.abs(dp) === 1 ? ' Platz' : ' Plätze') + (dp > 0 ? ' gewonnen' : ' verloren')}</span>`); t3 = fr ? `<span>Beste Runde ${m3zeit(fr)}</span>` + (fastest && fastest.name === pl.name ? ', <span>schnellste des Rennens</span>' : '') : ''; }
-    else if (D.art === 'quali') { gross = 'P' + ps; t1 = ps === 1 ? 'Pole Position' : 'Qualifying beendet'; t2 = `<span>${TRK.name}</span>, <span>${ps === 1 ? 'du startest ganz vorn' : 'dein Startplatz fürs Rennen'}</span>`; t3 = D.z[D.i] && D.z[D.i].w ? 'Beste Runde ' + D.z[D.i].w : ''; }
-    else if (D.wm && /(\d+)\/(\d+)/.test(tit)) {
-      const rt = [...m3alt('#resTabs').children].findIndex(x => x.classList.contains('on')), mm = tit.match(/(\d+)\/(\d+)/), q = sub.replace(' 1 Punkte ', ' 1 Punkt ').split(' · ').slice(1), sp = l => l.map(x => `<span>${x}</span>`).join(', ');
-      gross = 'P' + ps; t1 = rt === 1 ? 'Stand Fahrer-WM' : rt === 2 ? 'Stand Team-WM' : `<span>${wort}</span> in <span>${TRK.name}</span>`; t2 = sp([`Rennen ${mm[1]} von ${mm[2]}`, ...q.slice(0, 2)]); t3 = sp(q.slice(2));
-    } else if (D.wm) { const q = sub.replace(' 1 Punkte ', ' 1 Punkt ').split(' · ').slice(1), sp = l => l.map(x => `<span>${x}</span>`).join(', '); gross = 'P' + (+(q[1] || '').replace(/\D/g, '') || ps); t1 = tit; t2 = sp(q.slice(0, 2)); t3 = sp(q.slice(2)); }
-    else { gross = D.art === 'quali' || !ps ? ps ? 'P' + ps : '' : 'P' + ps; t1 = tit; t2 = sub; }
-    // höchstens sieben Zeilen; liegt der Spieler weiter hinten, bleiben die ersten vier und seine Nachbarn stehen
-    const mx = hoch ? 7 : 7 - (D.wm ? 1 : 0); let zei = D.z.map((q, i) => i); if (n > mx) zei = D.i < mx ? zei.slice(0, mx) : [...zei.slice(0, mx - 3), ...(D.i === n - 1 ? [n - 3, n - 2, n - 1] : [D.i - 1, D.i, D.i + 1])];
-    const lw = hoch ? W - 40 : 391, lx = hoch ? 20 : W - lw - 24, ly = hoch ? H - 7 * 41 - (D.wm ? 208 : 192) : D.wm ? 70 : 24;
-    const liste = zei.map((q, i) => { const r = D.z[q]; return `<div class="ein" style="${m3at(lx, ly + i * 41, lw, 37)}background:${r.ich ? '#fff' : 'rgba(10,11,14,.72)'};color:${r.ich ? '#0b0c0f' : '#fff'};animation-delay:${i * .03}s"><i class="ab" style="${m3at(0, 0, 5, 37)}background:${r.f}"></i><span class="k ab" style="left:14px;top:9px;font-size:18px">${r.p}</span><span class="t ab" data-fit="${lw - 170}" style="left:50px;top:8px;font-size:16px;${r.ich ? 'font-weight:700' : ''}">${r.n}</span><span class="t ab" style="right:14px;top:9px;font-size:15px;font-variant-numeric:tabular-nums">${r.w}</span></div>`; }).join('');
-    const alle = `<button class="li" data-m="alle" style="${m3at(lx, ly + zei.length * 41 + 10)}font-size:15px">${D.art === 'zeit' ? 'Alle Runden' : D.wm && n < 15 ? 'Ganze Tabelle' : `Alle ${n} Plätze`}</button>`, tabs = D.wm ? reiter(lx, hoch ? ly - 50 : 18, lw) : '';
-    const next = D.art === 'rennen' && !CHP ? m3naechste() : null, haupt = next ? m3go(`<span>Nächste:</span> <span>${m3name(next)}</span>`, 'naechste', 'POS', 'go', next) : m3go(m3tt(auto), 'alt', 'POS', 'go', 'again'), noch = next ? m3go('Nochmal', 'alt', 'POS', 'zw', 'again') : '';
-    const an = (h, p) => h.replace('POS', p), gz = D.art === 'zeit' ? 84 : aus ? 130 : 190, bi = D.art === 'zeit' || D.art === 'quali' ? m3st(S.track) : 'b_ziel';
-    if (hoch) return m3bi(bi, -M3.L, 0, breit, ly - 20, '50% 30%') + m3vl(-M3.L, 0, breit, ly - 20, 'linear-gradient(rgba(8,9,11,.15),rgba(8,9,11,.55) 55%,#08090b)') + m3K(gross, 18, 46, D.art === 'zeit' ? 72 : 130, 'line-height:.8;', W - 40) + m3K(t1, 20, ly - (D.wm ? 172 : 130), 27, '', W - 40) + m3tx(t2, 20, ly - (D.wm ? 138 : 96), 15, 't sch', '', W - 40) + m3tx(t3, 20, ly - (D.wm ? 114 : 72), 15, 't f7 sch', '', W - 40) + tabs + liste + alle
-      + an(haupt, `left:16px;top:${H - 136}px;width:${W - 32}px`) + an(raus, `left:16px;top:${H - 72}px;${noch ? `width:${(W - 40) / 2}px;` : `width:${W - 32}px;`}text-align:center`) + an(noch, `left:${16 + (W - 40) / 2 + 8}px;top:${H - 72}px;width:${(W - 40) / 2}px;text-align:center`);
-    return m3voll(bi) + m3vv('linear-gradient(90deg,rgba(8,9,11,.35),rgba(8,9,11,.9) 56%)') + m3vv('linear-gradient(transparent 40%,rgba(8,9,11,.85))') + m3K(gross, 18, 42, gz, 'line-height:.8;', lx - 40) + m3K(t1, 26, 222, 28, '', lx - 50) + m3tx(t2, 26, 254, 15, 't sch', '', lx - 50) + m3tx(t3, 26, 278, 15, 't f7 sch', '', lx - 50) + tabs + liste + alle
-      + `<div style="left:18px;bottom:14px;display:flex;gap:8px">` + an(raus, '') + an(noch, '') + (next ? '' : an(haupt, '')) + '</div>' + (next ? an(haupt, 'right:22px;bottom:14px') : '');
+  results({ W, H }) {
+    const D = m3daten(), ich = D.z[D.i] || {}, ps = +ich.p || 0, tit = m3tt(m3alt('#resTitle')), auto = m3tt(m3alt('#again')), ort = `<span>${TRK.name}</span>`, sp = l => l.map(x => `<span>${x}</span>`).join(', ');
+    const q = m3alt('#resSub').textContent.replace(' 1 Punkte ', ' 1 Punkt ').split(' · ').slice(1), rt = D.wm ? [...m3alt('#resTabs').children].findIndex(x => x.classList.contains('on')) : 0, tr = [...m3alt('#resTable').querySelectorAll('tr')], ko = [...tr[0].children].map(x => x.textContent);
+    const nav = D.wm ? s7nav('wm', [...m3alt('#resTabs').children].map(b => [b.dataset.rt, b.textContent]), m3alt('#resTabs').children[rt].dataset.rt) : '';
+    const tab = (x, y, w, h) => { const sl = ko.map((_, i) => i).filter(i => i > 3 && ko[i]);   // ganze Tabelle mit Spaltenköpfen
+      return `<div class="t7k" style="${m3at(x, y, w)}">${sl.map(i => `<u>${ko[i]}</u>`).join('')}</div><div class="t7 t7b ab ein" data-sc="e" style="${m3at(x, y + 22, w, h)}">${tr.slice(1).map((r, n) => { const c = [...r.children].map(e => e.textContent), z = D.z[n]; return `<div class="${z.ich ? 'ich' : ''}" ${z.ich ? 'data-key="ich"' : ''}><b>${c[0]}</b><i style="background:${z.f}"></i><span>${c[2]}</span>${sl.map(i => `<u>${c[i]}</u>`).join('')}</div>`; }).join('')}</div>`; };
+    const next = D.art === 'rennen' && !CHP ? m3naechste() : null, haupt = next ? s7k(`<span>Nächstes Rennen</span>: <span>${m3name(next)}</span>`, 'naechste', s7ft(), 0, next) : s7k(auto, 'alt', s7ft(), 0, 'again');
+    const raus = s7zu('alt', 'resMenu');
+    if (M3.alle || rt > 0) return s7bg('x') + (M3.alle ? s7zu('alle') + s7nav('', [['', D.art === 'zeit' ? 'Alle Runden' : `Alle Plätze in ${TRK.name}`]]) : raus + nav) + tab(36, 66, 540, H - 88) + haupt;
+    const aus = /DNF|Ausfall|ausgef/i.test(ich.w), wort = ps === 1 ? 'Sieg' : ps <= 3 ? 'Auf dem Podium' : ps <= 10 ? 'In den Punkten' : 'Ziel erreicht', fr = pl.best && isFinite(pl.best) ? pl.best : 0, dp = pl.grid - ps, ende = D.wm && !/\d+\/\d+/.test(tit);
+    let gross = aus ? 'DNF' : 'P' + ps, t1 = aus ? `<span>Ausgefallen</span> in ${ort}.` : `<span>${wort}</span> in ${ort}.`, t2 = '', V = [];
+    const sieg = /^\+/.test(ich.w) ? [[m3dz(ich.w), 'auf den Sieger']] : [], punkte = tr[D.i + 1] ? tr[D.i + 1].children[6] : 0, best = fr ? [[m3zeit(fr), fastest && fastest.name === pl.name ? 'schnellste des Rennens' : 'beste Runde']] : [];
+    if (D.art === 'zeit') { const z = fr || Math.min(...pl.lapTimes), b = m3best(); gross = m3zeit(z); t1 = `<span>${/Neue Bestzeit|New best/.test(tit) ? 'Neue Bestzeit' : 'Zeitfahren beendet'}</span> in ${ort}.`; V = [[m3rd(S.laps), 'gefahren'], ...(b && isFinite(b) ? [[m3zeit(b), 'deine Bestzeit']] : [])]; }
+    else if (D.art === 'quali') { t1 = ps === 1 ? `<span>Pole Position</span> in ${ort}.` : `<span>Qualifying beendet</span> in ${ort}.`; t2 = ps === 1 ? '<span>Du startest ganz vorn.</span>' : `<span>Du startest von Platz ${ps}.</span>`; V = [[m3dz(ich.w), 'beste Runde']]; }
+    else {
+      if (pl.grid) t2 = `<span>Von Platz ${pl.grid} gestartet</span>` + (aus ? '.' : `, <span>${dp === 0 ? 'Platz gehalten' : Math.abs(dp) + (Math.abs(dp) === 1 ? ' Platz' : ' Plätze') + (dp > 0 ? ' gewonnen' : ' verloren')}</span>.`);
+      V = [...sieg, ...best, ...(D.wm ? (punkte && +punkte.textContent ? [[punkte.textContent, 'Punkte']] : []) : !aus && PTS[ps - 1] ? [[PTS[ps - 1], 'Punkte']] : [])];
+      if (ende) { const p = +(q[1] || '').replace(/\D/g, '') || ps; gross = 'P' + p; t1 = `<span>${tit}</span>`; t2 = sp(q.slice(2)); V = [[(q[0] || '').replace(/\D/g, ''), 'Punkte'], [p, 'Platz in der Tabelle']]; }
+      else if (D.wm) t2 += `</div><div class="i7 ein" style="${m3at(40, 322)}font-size:15px">${sp(q)}`;
+    }
+    return s7bg('l') + raus + nav + `<div class="p7g ein" data-fit="560" style="${m3at(34, 72)}font-size:${D.art === 'zeit' ? 100 : 146}px;line-height:144px">${gross}</div>`
+      + `<div class="i7 ein" style="${m3at(40, 216)}font-size:19px;font-weight:700">${t1}</div><div class="i7 ein" style="${m3at(40, 242)}font-size:16px">${t2}</div>` + s7v(V, 40, 274, 34)
+      + `<div class="o7l" style="${m3at(40, H - 50)}"><button class="x7" data-m="alle">${D.art === 'zeit' ? 'Alle Runden' : 'Alle Plätze'}</button>${next ? '<button class="x7" data-m="alt" data-v="again">Nochmal</button>' : ''}<button class="x7" data-m="alt" data-v="resMenu">${D.wm || CHP ? 'Speichern und zum Menü' : 'Zum Menü'}</button></div>` + haupt;
   }
 };
 function m3fenster(id) {
