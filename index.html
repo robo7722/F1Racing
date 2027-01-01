@@ -1619,8 +1619,9 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 .s7 .ze7 > div { display: flex; align-items: center; justify-content: space-between; min-height: 40px; border-bottom: 1px solid #ffffff1f; font-weight: 600; font-size: 16px; white-space: nowrap; } .s7 .ze7 b { font-weight: 760; font-size: 21px; letter-spacing: -.02em; } .s7 .ze7 small { font-weight: 560; font-size: 18px; color: #ffffff80; margin-right: 12px; }
 .s7 .neu7 button { font-size: 38px; padding: 3px 0; } .s7 .neu7 button.an { font-size: 54px; } .s7 .neu7 button:not(.an) small { color: #ffffffa6; }
 .s7 input.s7in { position: absolute; height: 38px; padding: 0; background: none !important; border: 0 !important; border-bottom: 2px solid #fff !important; border-radius: 0; color: #fff; font-weight: 700; font-size: 20px; outline: 0; } .s7 input.s7in::placeholder { color: #ffffff80; } .s7 .hf7 { display: grid; grid-template-columns: repeat(7,36px); gap: 4px; } .s7 .hf7 button { width: 36px; height: 36px; border: 5px solid #0000; background-clip: padding-box !important; } #menu .m3s.s7 .hf7 button { border-radius: 50% !important; } .s7 .hf7 button:last-child:not(.an) { box-shadow: inset 0 0 0 1.5px #ffffff73; } .s7 .hf7 button.an { border-color: #fff; border-width: 3px; }
-.s7.neu .ein { animation: s7ein .28s cubic-bezier(.2,.8,.2,1) both; } @keyframes s7ein { from { opacity: 0; transform: translateX(-14px); } }
-@media (prefers-reduced-motion: reduce) { .s7 .ein { animation: none !important; } }
+.s7.neu .rein { animation: s7rein .46s cubic-bezier(.16,.84,.24,1) both; animation-delay: calc(70ms + var(--n) * 38ms); } @keyframes s7rein { from { opacity: 0; translate: var(--x) 0; } }
+.s7.raus { pointer-events: none !important; } .s7.raus * { pointer-events: none !important; } .s7.raus > * { animation: s7raus .17s cubic-bezier(.6,0,.9,.4) both !important; } @keyframes s7raus { to { opacity: 0; translate: var(--x,-40px) 0; } }
+@media (prefers-reduced-motion: reduce) { .s7 .rein, .s7.raus > * { animation: none !important; } .s7.raus { display: none; } }
 :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 * { font-family: Arc, system-ui, sans-serif !important; } :is(#settings,#pause,#results,#hub,#loading) .m3s.s7 :is(.z7,.k7) { border-radius: 4px !important; }
 .s7 .u7.up { background: linear-gradient(90deg,#0a0b0df2,#0a0b0de6 50%,#0a0b0dd9 80%,#0a0b0d8c); }
 .s7 .u7.p { background: linear-gradient(90deg,#0a0b0df2,#0a0b0dd9 40%,#0a0b0dc4); }
@@ -7211,7 +7212,7 @@ function histLod(m, c, d2) { if (!m.lodG.length) return; const LD = m.lodD, own 
 // Vorlage fertig: wartende Autos füllen, Kollisionsmaße neu messen, Vorwärmen neu auslösen, Showroom neu aufbauen
 function histDone(team) {
   for (const m of HIST.pend[team] || []) histFill(m); HIST.pend[team] = [];
-  for (const c of ALL) if (c.mesh && c.mesh.hist === team) c.hb = hitboxOf(c.mesh);
+  for (const c of ALL) if (gebaut(c) && c.mesh && c.mesh.hist === team) c.hb = hitboxOf(c.mesh);
   WARM_KEY = '';
   if (typeof SHOW !== 'undefined' && SHOW.team === team) { SHOW.team = null; try { showroomTeam(team); } catch (e) {} }
 }
@@ -7989,10 +7990,20 @@ function carLabel(d, T) {
   return label;
 }
 
-const buildAll = () => DRIVERS.map(d => {
+// Im Menü wird beim Klassenwechsel nur die Liste angelegt; die Autos des Feldes entstehen erst beim Laden des Rennens (feldBauen), sonst steht das Menü über eine Sekunde.
+const buildAll = spaet => DRIVERS.map(d => {
   const c = { code: d[0], name: d[1], num: d[2], team: d[3], helmet: d[4], skill: skillOf(d), liv: d[5] ? 'F2_' + d[5] : undefined };
-  c.mesh = makeCar(c); c.hb = hitboxOf(c.mesh); c.mass = TEAMS[c.team].road ? STREET.m : HIST_CAR[c.team] ? HIST_CAR[c.team].mass : (SERIES[SER].mass || 800); return c;
+  c.mass = TEAMS[c.team].road ? STREET.m : HIST_CAR[c.team] ? HIST_CAR[c.team].mass : (SERIES[SER].mass || 800);
+  if (!spaet) { c.mesh = makeCar(c); c.hb = hitboxOf(c.mesh); return c; }
+  const baue = () => { delete c.mesh; delete c.hb; c.mesh = makeCar(c); c.hb = hitboxOf(c.mesh); c.mesh.g.visible = false; };
+  Object.defineProperty(c, 'mesh', { configurable: true, enumerable: true, get() { baue(); return c.mesh; }, set(v) { Object.defineProperty(c, 'mesh', { value: v, writable: true, configurable: true, enumerable: true }); } });
+  Object.defineProperty(c, 'hb', { configurable: true, enumerable: true, get() { baue(); return c.hb; }, set(v) { Object.defineProperty(c, 'hb', { value: v, writable: true, configurable: true, enumerable: true }); } });
+  return c;
 });
+const gebaut = c => { const q = Object.getOwnPropertyDescriptor(c, 'mesh'); return !!(q && !q.get); };
+let FELD_OFFEN = false;
+function feldBauen() { if (!FELD_OFFEN) return; FELD_OFFEN = false; for (const c of ALL) void c.mesh; fieldDims(); if (TRK) seriesProfiles(); }
+const gridMenue = () => { if (!FELD_OFFEN) return placeOnGrid(); pl = byCode(S.driver) || ALL[0]; };   // Auswahl im Menü: nur den Fahrer merken, solange das Feld noch nicht gebaut ist
 // Hitbox aus dem 3D-Modell gemessen: halbe Breite (über die Reifen), Bug (zf) und Heck (zr) ab Fahrzeugursprung. Schilder (Sprites) und durchsichtige Hilfsflächen zählen nicht.
 function hitboxOf(m) {
   const g = m.g, bb = new THREE.Box3(), b = new THREE.Box3(), inv = new THREE.Matrix4(), rel = new THREE.Matrix4(); g.updateMatrixWorld(true); inv.copy(g.matrixWorld).invert();
@@ -8010,17 +8021,18 @@ function setSeries(k, quiet) {
   if (!SERIES[k]) k = 'f1';
   if (k === SER && ALL && ALL.length && !SERIES._dirty) return;
   SERIES._dirty = false;
-  for (const c of ALL) { scene.remove(c.mesh.g); if (c.mesh.label && c.mesh.label.material.map) c.mesh.label.material.map.dispose(); }
+  for (const c of ALL) { if (!gebaut(c)) continue; scene.remove(c.mesh.g); if (c.mesh.label && c.mesh.label.material.map) c.mesh.label.material.map.dispose(); }
   if (SER && SER !== k) { (S.drv ||= {})[SER] = S.driver; }
   const prevSer = SER; SER = k; const SD = SERIES[k]; TEAMS = SD.teams; SERPH = SD.ph;
   DRIVERS = SD.drivers.map(x => x.slice()); if (typeof applyCareerSlot === 'function') applyCareerSlot(k, DRIVERS);
-  ALL = buildAll(); fieldDims(); cars.length = 0; ais = [];
+  FELD_OFFEN = !running && $('#menu') && !$('#menu').classList.contains('hidden');
+  ALL = buildAll(FELD_OFFEN); if (!FELD_OFFEN) fieldDims(); cars.length = 0; ais = [];
   const want = k === prevSer ? S.driver : (S.drv || {})[k]; S.driver = ALL.find(c => c.code === want) ? want : ALL[0].code;
   pl = byCode(S.driver) || ALL[0]; S.grid = clamp(S.grid, 1, fieldSize()); MENU.team = pl.team;
   S.lastSer = k; if (!quiet) save();
   if (typeof SHOW !== 'undefined' && SHOW.scene) { SHOW.team = null; }
-  if (TRK) { seriesProfiles(); }
-  placeOnGrid();
+  if (TRK && !FELD_OFFEN) { seriesProfiles(); }
+  gridMenue();
   try { renderTeams(); } catch (e) {}
 }
 window.__setSeries = setSeries; window.__dev = { get scene() { return scene; }, get camera() { return camera; }, THREE, get ALL() { return ALL; }, get pl() { return pl; }, showScreen: k => showScreen(k), MENU: () => MENU, step: dt => step(dt), cars: () => cars, startRace: () => startRace(), showResults: () => showResults(), dirt: dt => visorDirtTick(dt), marks: () => { const v = o => o && o.getWorldPosition ? o.getWorldPosition(new THREE.Vector3()).toArray().map(Math.round) : null; return { flyer: v(FLYER.obj), hotel: v(typeof hotelRoof !== 'undefined' && hotelRoof), wheel: v(WHEEL_ROT.obj) }; }, build: k => { buildTrack(k); placeOnGrid(); }, terr: (x, z) => terr(x, z), surfH: (x, z) => surfH(x, z), groundY: (x, z) => groundY(x, z), prof: () => ({ N, DS, profAI, L }), S, setQL: v => { QL = v; } };
@@ -19336,6 +19348,7 @@ function gridOrder() {
   return ai;
 }
 function placeOnGrid() {
+  feldBauen();
   pl = byCode(S.driver) || ALL[0]; ownLivFull();   // v3.04: Lackierung des eigenen Teams in voller Auflösung (Handy)
   cars.length = 0; ALL.forEach(c => { c.mesh.g.visible = false; });
   if (!TRK) return;   // im Menü vor der ersten Streckenwahl gibt es noch keine Strecke (seit 1.82) – aufgestellt wird nach dem Bau
@@ -20875,7 +20888,7 @@ function updateCamera(dt) {
     camera.fov += (fov - camera.fov) * Math.min(1, dt * 2.5); camera.updateProjectionMatrix();
     for (const c of ais) { const d2 = (c.x - camera.position.x) ** 2 + (c.z - camera.position.z) ** 2; c.mesh.label.visible = d2 > 14 * 14 && d2 < 160 * 160; }
     pl.mesh.helm.visible = S.cam !== 2; if (pl.mesh.halo) pl.mesh.halo.visible = S.cam !== 2 || !!pl.mesh.tp;
-    { const flat = S.cam === 3; if (flat !== haloFlatOn) { haloFlatOn = flat; for (const c of ALL) { const m = c.mesh; if (m && m.tp && m.tp.haloFlat && m.halo) { m.halo.geometry = flat ? m.tp.haloFlat : m.tp.halo; m.halo.material = flat ? m.tp.haloMat : m.tp.glossMat; } } } }   // TV-Kamera: Halo einfarbig in Fahrzeugfarbe, ohne Verlauf
+    { const flat = S.cam === 3; if (flat !== haloFlatOn) { haloFlatOn = flat; for (const c of ALL) { if (!gebaut(c)) continue; const m = c.mesh; if (m && m.tp && m.tp.haloFlat && m.halo) { m.halo.geometry = flat ? m.tp.haloFlat : m.tp.halo; m.halo.material = flat ? m.tp.haloMat : m.tp.glossMat; } } } }   // TV-Kamera: Halo einfarbig in Fahrzeugfarbe, ohne Verlauf
     if (pl.mesh.tp && pl.mesh.halo) { const m = pl.mesh, tp = m.tp, gh = S.cam === 2;   // Cockpit (Test): Halo bleibt sichtbar, aber als „Geister-Halo“ – halbtransparent, auf Blickhöhe fast durchsichtig, nach oben und unten zunehmend deckend
       if (gh !== !!m.haloGh) { m.haloGh = gh;
         if (gh) { tp.haloGhost ||= haloGhostMat(tp.tk); HALO_L.value = TH.night ? 0.3 : 1 - .7 * (TH.nachtT || 0); if (!m.haloPre) { m.haloPre = new THREE.Mesh(tp.haloCk || tp.halo, HALO_PRE); m.haloPre.renderOrder = 998; m.haloPre.frustumCulled = false; m.g.add(m.haloPre); } m.halo.geometry = tp.haloCk || tp.halo; m.halo.material = tp.haloGhost; m.halo.renderOrder = 999; m.halo.castShadow = false; }
@@ -21341,7 +21354,7 @@ function menuNext() {
     if (TRK !== TRACKS[S.track] || GFXALT) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();   /* Strecke bauen UND fürs Rennen vorwärmen in einer Ladezeit */
     return;
   }
-  if (k === 'team') { if (!teamOpen(MENU.team)) return; const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } return showScreen('driver'); }
+  if (k === 'team') { if (!teamOpen(MENU.team)) return; const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); gridMenue(); } return showScreen('driver'); }
   if (k === 'driver') { if (car) return careerPickCommit(); return showScreen('track'); }
   if (k === 'race') $('#go').click();
 }
@@ -21527,10 +21540,18 @@ function m3buehne(el, pg, f) {
   const z = hoch ? Math.min((vw - l - r) / 412, (vh - o) / 800) : Math.min(vh / 412, (vw - l - r) / 850);
   Object.assign(M3, { W: (vw - l - r) / z, H: (vh - (hoch ? o : 0)) / z, L: l / z, R: r / z, hoch, z });
   const pos = {}; el.querySelectorAll('[data-sc]').forEach(x => pos[x.dataset.sc] = [x.scrollLeft, x.scrollTop]);
-  const alt = el.firstChild && el.firstChild.dataset.pg === pg;
+  const alt = el.firstChild && el.firstChild.dataset.pg === pg, weg = M3.neu && el.firstChild && el.firstChild.dataset.pg !== pg && el.firstChild.classList.contains('s7') ? el.firstChild : null, neu = M3.neu;
   el.innerHTML = `<div class="m3s${M3.neu ? ' neu' : ''}${M3S7.includes(pg) ? ' s7' : ''}" data-pg="${pg}" style="left:${l}px;top:${hoch ? o : 0}px;width:${M3.W}px;height:${M3.H}px;transform:scale(${z});${M3S7.includes(pg) ? s7stil(pg === 'saison' ? TEAMS[CHP.team] : pg === 'neu' ? s7karT() : M3STUDIO.includes(pg) ? undefined : s7ft()) : ''}">${f(M3)}</div>`; M3.neu = false;
   el.querySelectorAll('[data-band]').forEach(x => { const c = m3band(x.dataset.band, Math.round(x.offsetWidth), Math.round(x.offsetHeight), JSON.parse(x.dataset.bo)); c.style.cssText = 'width:100%;height:100%;display:block'; x.appendChild(c); });
   m3fit(el); el.querySelectorAll('[data-sc]').forEach(x => { const p = pos[x.dataset.sc]; if (alt && p) { x.scrollLeft = p[0]; x.scrollTop = p[1]; } else { const a = x.querySelector(`[data-key="${x.dataset.sc === 't' ? MENU.team : x.dataset.sc === 'e' ? 'ich' : x.dataset.sc === 'k' ? 'jetzt' : S.track}"]`); if (a) { x.scrollLeft = a.offsetLeft - x.clientWidth / 2 + a.offsetWidth / 2; x.scrollTop = a.offsetTop - x.offsetTop - 60; } } });
+  if (neu) m3rein(el, weg);
+}
+// Seitenwechsel, überall gleich: Die alte Seite fährt zu ihren Rändern hinaus, die neue von dort herein, nacheinander von oben nach unten. Dazu wechselt die LED-Wand mit ihrem Glitch.
+function m3rein(el, weg) {
+  const s = el.firstChild; if (!s || !s.classList.contains('s7')) return;
+  const T = [...s.children].filter(x => x.textContent.trim() || x.querySelector('button,input,canvas,svg,img')).map(x => [x, x.offsetTop, x.offsetLeft + x.offsetWidth / 2]).sort((a, b) => a[1] - b[1]);
+  T.forEach(([x, , m], n) => { x.classList.add('rein'); x.style.setProperty('--n', Math.min(n, 8)); x.style.setProperty('--x', m < M3.W * .55 ? '-46px' : '46px'); });
+  if (weg) { weg.classList.remove('neu'); weg.classList.add('raus'); weg.inert = true; el.appendChild(weg); setTimeout(() => weg.remove(), 190); }
 }
 // Zu lange Texte (auch nach dem Übersetzen) werden kleiner statt abgeschnitten
 function m3fit(el = M3.el) { if (!el) return; el.querySelectorAll('[data-fit]').forEach(e => { const w = +e.dataset.fit; if (!e.dataset.fs) e.dataset.fs = parseFloat(e.style.fontSize); e.style.fontSize = e.dataset.fs + 'px'; const alt = e.style.right; if (e.classList.contains('ab') && e.style.left === '0px') e.style.right = 'auto'; const b = e.scrollWidth; e.style.right = alt; if (b > w) e.style.fontSize = (e.dataset.fs * w / b).toFixed(2) + 'px'; }); }
@@ -21555,18 +21576,18 @@ const M3A = {
   zurueck() { menuBack(); }, klasseOk() { showScreen('team'); },
   klasse(v) {
     const leg = v === 'leg', ser = leg ? 'f1' : v; if (ser !== SER) setSeries(ser);
-    if (leg !== !!TEAMS[(byCode(S.driver) || ALL[0]).team].hist) { const c = ALL.find(c => !!TEAMS[c.team].hist === leg && (leg || !TEAMS[c.team].playerOnly) && leg) || ALL.find(c => !!TEAMS[c.team].hist === leg && !TEAMS[c.team].playerOnly) || ALL.find(c => !!TEAMS[c.team].hist === leg); if (c) S.driver = c.code; placeOnGrid(); }
+    if (leg !== !!TEAMS[(byCode(S.driver) || ALL[0]).team].hist) { const c = ALL.find(c => !!TEAMS[c.team].hist === leg && (leg || !TEAMS[c.team].playerOnly) && leg) || ALL.find(c => !!TEAMS[c.team].hist === leg && !TEAMS[c.team].playerOnly) || ALL.find(c => !!TEAMS[c.team].hist === leg); if (c) S.driver = c.code; gridMenue(); }
     MENU.team = (byCode(S.driver) || ALL[0]).team; MENU.leg = leg; if (!m3strecken().includes(S.track)) S.track = 'monza'; save(); M3.el.querySelectorAll('[data-sc]').forEach(x => x.remove()); renderMenu();
   },
-  team(k) { if (MENU.mode === 'career' && !teamOpen(k)) { MENU.team = k; m3render(); return; } MENU.team = k; const c = ALL.find(c => c.team === k); if ((byCode(S.driver) || {}).team !== k && c) { S.driver = c.code; save(); placeOnGrid(); } if (MENU.scr === 'driver') showScreen('team'); else renderMenu(); },
-  fahrer(c) { if (c === S.driver) return; const alt = S.driver; S.driver = c; save(); placeOnGrid(); fahrerLicht(alt); m3render(); }, rmode(v) { m3setz('rmode', v); },
-  autoOk() { if (MENU.mode === 'career') { if (!teamOpen(MENU.team)) return toast(lockMsg(MENU.team)); const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } } M3A.fahrerOk(); },
-  fahrerOk() { const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); placeOnGrid(); } if (MENU.mode === 'career') return careerPickCommit(); showScreen(MENU.rueck ? 'race' : 'track'); },
+  team(k) { if (MENU.mode === 'career' && !teamOpen(k)) { MENU.team = k; m3render(); return; } MENU.team = k; const c = ALL.find(c => c.team === k); if ((byCode(S.driver) || {}).team !== k && c) { S.driver = c.code; save(); gridMenue(); } if (MENU.scr === 'driver') showScreen('team'); else renderMenu(); },
+  fahrer(c) { if (c === S.driver) return; const alt = S.driver; S.driver = c; save(); gridMenue(); fahrerLicht(alt); m3render(); }, rmode(v) { m3setz('rmode', v); },
+  autoOk() { if (MENU.mode === 'career') { if (!teamOpen(MENU.team)) return toast(lockMsg(MENU.team)); const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); gridMenue(); } } M3A.fahrerOk(); },
+  fahrerOk() { const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); gridMenue(); } if (MENU.mode === 'career') return careerPickCommit(); showScreen(MENU.rueck ? 'race' : 'track'); },
   filter(v) { M3.filt = v; M3.el.querySelectorAll('[data-sc]').forEach(x => x.remove()); m3render(); },
   strecke(k) { S.track = k; const t = TRACKS[k]; if (S.laps > t.laps && !t.extra) S.laps = t.laps; save(); renderMenu(); }, streckeOk() { showScreen('race'); },
   fav() { const k = S.track, f = S.fav || []; m3setz('fav', f.includes(k) ? f.filter(x => x !== k) : [...f, k]); },
   wetter(v) { const b = document.querySelector(`[data-wx="${v}"]`); if (b) b.click(); else m3setz('wx', v); m3render(); }, runden(v) { m3setz('laps', +v); }, runde(v) { m3setz('laps', clamp(S.laps + +v, 1, TRACKS[S.track].laps)); },
-  gegner(v) { m3setz('diff', v); }, platz(v) { S.grid = clamp(+v, 1, fieldSize()); save(); placeOnGrid(); renderMenu(); }, steuer(v) { if (v === 'tilt') { try { enableMotion(); } catch (e) {} } m3setz('ctrl', v); }, linie(v) { m3setz('line', v); },
+  gegner(v) { m3setz('diff', v); }, platz(v) { S.grid = clamp(+v, 1, fieldSize()); save(); gridMenue(); renderMenu(); }, steuer(v) { if (v === 'tilt') { try { enableMotion(); } catch (e) {} } m3setz('ctrl', v); }, linie(v) { m3setz('line', v); },
   dreh(v) {
     if (v === 'kniv:1') { const a = Object.keys(DIFF_NAME); return M3A.kNiveau(a[(a.indexOf(CHP.diff) + 1) % a.length]); } if (v === 'klen:1') { const a = ['s', 'm', 'l']; return M3A.kLang(a[(a.indexOf(champLen()) + 1) % 3]); }
     const [k, r] = v.split(':'), w = (l, x) => l[((Math.max(0, l.indexOf(x)) + +r) + l.length) % l.length], voll = TRACKS[S.track].laps;
@@ -21943,7 +21964,7 @@ function renderUpgrade() {
 }
 function renderTeams() {
   const histOk = MENU.mode !== 'career', shown = k => TEAMS[k].hist ? histOk : !TEAMS[k].playerOnly || S.rone;   // Klassiker: nur Schnelles Spiel und Zeitfahren, nie in der Karriere
-  if (!shown((byCode(S.driver) || ALL[0]).team)) { S.driver = 'RUS'; save(); placeOnGrid(); }
+  if (!shown((byCode(S.driver) || ALL[0]).team)) { S.driver = 'RUS'; save(); gridMenue(); }
   if (MENU.team && TEAMS[MENU.team] && !shown(MENU.team)) MENU.team = 'MER';
   const btn = k => { const T = TEAMS[k], ds = ALL.filter(c => c.team === k), H = HIST_CAR[k];
     return '<button class="tm' + (H ? ' hist' : '') + '" data-team="' + k + '" title="' + T.name + (H ? ' · ' + H.title + ' (Legende)' : '') + '" style="--c1:' + hex(uiCol(T)) + '">' + teamBadge(k) + '<span><b>' + T.name + '</b><small>' + ds.map(c => c.code).join(' · ') + '</small></span></button>'; };
@@ -22041,7 +22062,7 @@ function renderDrivers() {
       + '<div class="meta"><i style="background:' + hex(c.helmet) + '"></i>Helm · ' + T.name + '</div>'
       + '<div class="bars"><div class="bar">Fahrer-Tempo<u><i style="width:' + pace.toFixed(0) + '%"></i></u></div><div class="bar">Auto<u><i style="width:' + clamp(team, 30, 100).toFixed(0) + '%"></i></u></div></div>'
       + '<div class="pick">' + (c.code === S.driver ? 'Ausgewählt' : (n ? 'Rechts' : 'Links') + ' wählen') + '</div></button>'; }).join('');
-  $$('.dcard').forEach(b => b.addEventListener('click', () => { S.driver = b.dataset.drv; save(); placeOnGrid(); renderMenu(); if (SHOW.on) showroomPick(); }));
+  $$('.dcard').forEach(b => b.addEventListener('click', () => { S.driver = b.dataset.drv; save(); gridMenue(); renderMenu(); if (SHOW.on) showroomPick(); }));
 }
 // „Rennen einstellen“ (v2.95): Reiter, Zusammenfassungen und Wetterkarten
 const WX_NAME = { dry: 'Trocken', light: 'Leichter Regen', heavy: 'Starker Regen', auto: 'Zufall' }, DIFF_NAME = { easy: 'Leicht', mid: 'Mittel', hard: 'Schwer', pro: 'Profi', leg: 'Legende' };
@@ -22244,7 +22265,10 @@ function wallTex(k) { const B = WB[k]; if (B) return B; const im = new Image(), 
     const bw = WB_BW, bh = WB_BH, q = bw / bh, iq = im.width / im.height, sw = iq > q ? im.height * q : im.width, sh = iq > q ? im.height : im.width / q;
     const mal = ton => { const c = document.createElement('canvas'); c.width = bw; c.height = bh; const g = c.getContext('2d'); g.drawImage(im, (im.width - sw) / 2, (im.height - sh) * .5, sw, sh, 0, 0, bw, bh); if (ton) { g.globalCompositeOperation = 'multiply'; g.fillStyle = ton; g.fillRect(0, 0, bw, bh); } else { g.globalCompositeOperation = 'lighter'; g.globalAlpha = M3NACHT.includes(k) ? .55 : .28; g.drawImage(c, 0, 0); } return c; };
     o.c = mal(null); o.r = mal('#ff283c'); o.b = mal('#28dcff'); }; im.onerror = () => { o.weg = true; }; im.src = `textures/menue/st_${k}.webp`; return o; }
-function wallBild(k) { const W = SHOW.wall; if (W) { if (k) wallTex(k); W.bild = k || null; } }
+function wallBild(k) { const W = SHOW.wall; if (W) { if (k) wallTex(k); W.bild = k || null; }
+  if (k) { const J = WB_ALT; const i = J.indexOf(k); if (i >= 0) J.splice(i, 1); J.push(k); while (J.length > 6) delete WB[J.shift()]; }   /* nur die letzten sechs Bilder behalten (je rund 3 MB) */
+  if (M3.pg === 'strecke' && !WB_ALT.vor) { WB_ALT.vor = []; let t = 400; for (const q of document.querySelectorAll('#menu [data-key]')) { const n = q.dataset.key; if (TRACKS[n]) setTimeout(() => { const im = new Image(); im.src = `textures/menue/st_${n}.webp`; WB_ALT.vor.push(im); }, t += 60); } } }
+const WB_ALT = [];
 const WAND_T = .7;   /* Dauer des Fahrerwechsels in Sekunden */
 // Inhalt der Wand wechseln: genau der Ablauf des Teamwechsels (Farbflächen wandern, Schrift tippt sich mit Glitch neu)
 function wallWechsel(zu) { const W = SHOW.wall; W.vor = W.da; W.da = zu; W.t0 = W.tp0 = SHOW.t; W.pv = W.pat || 0; W.pat = (W.pv + 1) % WALL_PAT.length; }
@@ -22361,7 +22385,7 @@ function showroomFrame(dt) {
 }
 $$('[data-step]').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.step, dd = +b.dataset.d;
-  S[k] = k === 'laps' ? clamp(S.laps + dd, 1, 99) : clamp(S.grid + dd, 1, fieldSize()); save(); if (k === 'grid') placeOnGrid(); renderMenu();
+  S[k] = k === 'laps' ? clamp(S.laps + dd, 1, 99) : clamp(S.grid + dd, 1, fieldSize()); save(); if (k === 'grid') gridMenue(); renderMenu();
 }));
 $$('.seg button').forEach(b => b.addEventListener('click', () => { const k = b.parentElement.dataset.key; if (k === 'lang' && S.lang === b.dataset.v) return; S[k] = b.dataset.v; save(); if (k === 'lang') return location.reload();
   if (k === 'line') applyLine();
