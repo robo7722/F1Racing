@@ -190,3 +190,6 @@ Nutzer: Strecken auf der ganzen LED-Wand, „Rennen“ umbauen, neue Klassenausw
 - Rennen: acht Einstellungen als Felder mit Pfeilen, bedient die vorhandenen Knöpfe aus 3.30.
 - Boden: weniger deckend, Wand und Auto spiegeln stärker.
 - Beim Einbau beachten: `roadSpiegel` braucht `(TH || {}).night`, sonst fehlen die Legenden vor dem ersten Streckenbau.
+
+### Entwurf 8c (01.01.2027)
+Rennseite: Auto startbereit mit dem Heck zum Betrachter, dreht beim Öffnen weich hinein, frei neben den Feldern. Danach `fix7.py`, `fix8.py`. Bild: `docs/bilder/menue/e8c_rennen.jpg`.
