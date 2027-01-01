@@ -12,5 +12,5 @@
 
 ## Neues Menü (3.31)
 - Texte des neuen Menüs stehen in `sprache.js` zwischen `// neues Menü (3.31)` und `// Ende neues Menü`: `D2` (feste Texte) und `M2` (Muster).
-- Gleich lautende Wörter mit zwei Bedeutungen: Der Reiter „Fahrer“ der Fahrer-WM trägt ein unsichtbares Zeichen (`\u200b`), damit er „Drivers“ heißt und nicht „Driver“.
+- Gleich lautende Wörter mit zwei Bedeutungen: Der Reiter „Fahrer“ der Fahrer-WM trägt ein unsichtbares Zeichen (`\u200b`), damit er „Drivers“ heißt und nicht „Driver“. Gilt auch für den Reiter im F1 Hub (`hbNav`). Texte des Studio-Menüs stehen in `D3`.
 - Prüfen: `node tools/menue/pruefen.js <ordner> --en`; `offen.json` listet alles ohne Übersetzung. Übrig bleiben dürfen nur Eigennamen, gleich lautende Wörter und die Schlagzeilen im Hub.

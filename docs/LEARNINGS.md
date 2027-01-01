@@ -790,6 +790,14 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Kameraruhe messen:** Auto und Kamera wackeln absichtlich zufällig; `Math.random` vorher festsetzen, sonst vergleicht man Zufall.
 - **`probe.py`:** `--size` mit Komma (`1098,696`, das Bild wird 200 px niedriger), Fahrzeugklasse im Rennen über `--ser`, nicht über `F1SER`.
 
+### Studio-Menü eingebaut (01.01.2027)
+- **Startseite zeigte nach der Karriere das Kart:** Karriere und freies Rennen teilten sich `S.driver`/`S.track`. Jeder Modus, der die Auswahl überschreibt, merkt sie vorher (`S.frei`) und stellt sie wieder her. Wege immer hin UND zurück ansehen.
+- **Langer Knopftext verdeckt Nachbarn:** Seiten mit Teamnamen im Knopf immer mit dem längsten Namen ansehen, `pruefen.js` meldet das nicht. Erst die Messung Knopf gegen Logoleiste über alle 32 Teams in allen drei Klassen fand sieben F2-Teams und ein Kartteam; nur Aston Martin anzusehen reichte nicht. `m3kurz` kürzt die Namen jetzt.
+- **Alte Regeln mit `!important`** (`.mnext`, `border-radius:0`) wirkten wieder auf neue Seiten: dieselbe Eigenschaft überschreiben und am Bild prüfen.
+- **Hinweisfenster ohne Text:** fehlendes Semikolon nach einem Aufruf mit Vorlagentext, `node --check` meldet es nicht.
+- **Vergleichsbilder der Autoseite** erst nach 9 s aufnehmen, vorher läuft die Kamerafahrt.
+- **Prüfskript bricht mit „browser has been closed“ ab:** meist die eigene Zeitgrenze, kein Spielfehler. `weg.js` und `mehrfinger.js` brauchen je rund 100 s.
+
 ### Bedienung mit mehreren Fingern (30.12.)
 - **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
 - **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.

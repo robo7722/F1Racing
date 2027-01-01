@@ -21365,7 +21365,7 @@ const m3st = k => 'st_' + k;
 const m3flag = (k, x, y) => `<div class="fl" style="${m3at(x, y)}">${flagSVG(k)}</div>`;
 const m3mix = (n, f) => { const a = [n >> 16 & 255, n >> 8 & 255, n & 255]; return 'rgb(' + a.map(v => Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1))).join() + ')'; };
 const m3lauf = (T, w) => { const n = uiCol(T), l = (.3 * (n >> 16 & 255) + .59 * (n >> 8 & 255) + .11 * (n & 255)) / 255, f = l > .6 ? .62 : l < .16 ? 1.22 : 1; return `linear-gradient(${w}deg,${m3mix(n, .28 * Math.min(f, 1))},${m3mix(n, f * (f > 1 ? 1 : .95))})`; };
-const m3kurz = T => T.short || T.name;
+const m3kurz = T => T.short || T.name.replace(/^Van Amersfoort/, 'VAR').replace(/ (Kart|Karting|Kart Team|Team|Racing|Motorsport|Corse|Grand Prix)$/, '');   // kurz für Knöpfe, sonst liegt er auf den Logos
 const m3zeit = s => { const m = Math.floor(s / 60), r = (s - m * 60).toFixed(3); return m + ':' + (r < 10 ? '0' : '') + r; };
 const m3ttKey = () => { const T = TEAMS[(byCode(S.driver) || ALL[0]).team]; return SER !== 'f1' ? S.track + '|' + SER : T && T.hist ? null : T && T.road ? S.track + '|' + (S.rmode === 'street' ? 'street' : 'road') : S.track; };
 const m3best = () => { const k = m3ttKey(); return k && (S.ttBest || {})[k]; };
@@ -21454,7 +21454,7 @@ const M3P = {
     const gr = ds.length > 2 ? [36, 24] : [46, 30], nach = c => { const n = c.name.split(' '); return ds.length > 2 && n.length > 1 ? n.slice(1).join(' ') : c.name; };
     return s7sl('l') + s7zu() + (car ? s7nav('', [['', 'Karriere, ' + (SER === 'f2' ? 'Formel 2' : SER === 'kart' ? 'Kart' : 'Formel 1')]]) : s7nav('klasseT', [['f1', 'Formel 1'], ['f2', 'Formel 2'], ['kart', 'Kart'], ['leg', 'Legenden']], m3klasse()))
       + `<div class="w7 o7 spa" data-sc="f" style="left:36px;top:78px;max-height:140px">${ds.map(c => `<button data-m="fahrer" data-v="${c.code}" class="ein${c === d ? ' an' : ''}" style="font-size:${gr[c === d ? 0 : 1]}px">${nach(c)}</button>`).join('')}</div>`
-      + (d ? s7v([[d.num, 'Startnummer'], [H0 ? H0.title : T.name, H0 ? 'Baujahr ' + H0.year : 'Auto']].filter(x => x[0] !== undefined && x[0] !== ''), 38, 226) : '')
+      + (d ? s7v([[d.num, 'Startnummer'], ...(H0 ? [[H0.year, 'Baujahr']] : [])].filter(x => x[0] !== undefined && x[0] !== ''), 38, 226) : '')
       + (auf ? '' : `<div class="i7" data-fit="520" style="left:38px;top:286px;font-size:15px;color:#ffd23a">${lockMsg(MENU.team)}</div>`)
       + (T.road && !car ? `<div class="o8" style="left:38px;top:284px">${[['f1', 'Rennversion'], ['street', 'Serie']].map(([v, t]) => `<button data-m="rmode" data-v="${v}" class="${(S.rmode || 'f1') === v ? 'an' : ''}">${t}</button>`).join('')}</div>` : '')
       + `<div class="l7 rei" data-sc="t" style="left:30px;width:${W - 292}px">${keys.map(k => `<button data-m="team" data-v="${k}" data-key="${k}" aria-label="${HIST_CAR[k] ? HIST_CAR[k].title : TEAMS[k].name}" class="${k === MENU.team ? 'an' : ''}${car && !teamOpen(k) ? ' zu' : ''}${leg ? ' tx' : ''}">${leg ? `<b>${HIST_CAR[k].title}</b><span>${HIST_CAR[k].year}</span>` : teamBadge(k)}</button>`).join('')}</div>`
@@ -21758,7 +21758,7 @@ function hbZeile(r, i) {   // eine Tabellenzeile: Platz, Logo, Name, Punkte
   return `<div><b>${i + 1}</b><p>${k ? `<img alt="" src="logos/${k}.png" onerror="this.remove()">` : ''}</p><span>${hbEsc(r[0])}</span><u>${r[2]}</u></div>`;
 }
 function hbDaten() { const d = F1Hub.std(HB.ser + (HB.dt === 't' ? 't' : 'd')); HB.max = d.r[0] ? +d.r[0][2] : 1; HB.stand = (String(d.s).match(/Stand.*$/) || [(String(d.s).match(/Abruf (.*Uhr)/) || ['', ''])[1].replace(/^(.+)$/, 'Live, $1')])[0]; return d.r; }
-const hbNav = an => s7zu('hbZu') + s7nav('hbR', [['f', 'Fahrer'], ['t', 'Teams'], ['r', 'Ergebnisse'], ['n', 'News'], ['k', 'Kalender']], an);
+const hbNav = an => s7zu('hbZu') + s7nav('hbR', [['f', 'Fahrer\u200b'], ['t', 'Teams'], ['r', 'Ergebnisse'], ['n', 'News'], ['k', 'Kalender']], an);
 const M3H = {
   haupt({ H }) {
     const n = F1Hub.next(), k = hbStrecke(n.g), ort = k ? m3name(k) : (n.g.match(/\(([^)]*)\)/) || [0, n.g])[1], tab = HB.r === 'f' || HB.r === 't';

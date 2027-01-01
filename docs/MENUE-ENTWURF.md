@@ -142,7 +142,7 @@ Nutzer: „LERNE NEUE SKILLS UND ANLEITUNGEN WIE MAN GESTALTET. MACHE MIR DANN A
 ## Stand nach Entwurf 6 (31.12.2026)
 Plakat verworfen („hässlich“), Streckenmodell gestoppt (Nutzer: „Such anderes Design“). Entwurf 7 geht von der LED-Wand aus, Quelle `tools/menue/entwurf7/`.
 
-## Entwurf 7 „Studio“ (31.12.2026, zu „Such anderes Design“), wartet auf Go
+## Entwurf 7 „Studio“ (31.12.2026, zu „Such anderes Design“), Go „Ja, Menü so einbauen“, eingebaut am 01.01.2027
 - Alle Seiten spielen im vorhandenen 3D-Studio: Die LED-Wand zeigt die gewählte Strecke, das eigene Auto steht davor, beides spiegelt sich im Boden. Bilder: `docs/bilder/menue/e7_strecke.jpg`, `e7_start_klasse.jpg`, Quelle `tools/menue/entwurf7/`.
 - Streckenauswahl: Name, eine Datenzeile, Leiste aus Streckenumrissen, ein Knopf in Teamfarbe. Start und Fahrzeugklasse: große Wörterliste, das Auto wechselt mit.
 - Fällt weg: Kacheln und schräge Felder, die Karriere-Übersicht (Karriere führt direkt zum nächsten Rennen). Bleibt: LED-Wand mit Animationen, Kamerafahrten, Fahrerwechsel, Teamlogos.
@@ -153,3 +153,10 @@ Nutzer: „Ja, übrige Menüseiten in diesem Stil ausarbeiten“. Fünfzehn Seit
 - Entfällt: Karriere-Übersicht Kart/F2/F1, Flaggen im Kalender (Streckenumrisse stattdessen).
 - Nicht gezeichnet, beim Einbau im selben Aufbau übernehmen: Zusatzinhalte, Spielstand, Allgemein, Fahrer, Ergebnisse und News im Hub, Hub-Kalender mit Filter und „Daten neu laden“, Helmansicht, F2-, Kart- und Legenden-Auswahl.
 - Lesbarkeit: Schrift links braucht einen Verlauf von links UND oben; Werte enden vor dem Auto (x unter 500), Einstellungszeilen vor x 650.
+
+### Entwurf 7, eingebaut auf `grafik-modelle` (01.01.2027)
+- Alle Menüseiten im neuen Stil, Code: Helfer `s7…`, Stil `.s7`, Seiten `m3…`. Vergleich 3.31 und neu: `docs/bilder/menue/e7_eingebaut_alt_neu.jpg`.
+- Entfallen gegenüber 3.31: schräge Felder und Kacheln, Karriere-Übersicht, Flaggen, Kurvenzahl und Umriss groß auf der Streckenseite, Erklärzeilen unter den Schaltern, drei Vorschaubilder der Grafikstufen (das Studio rechts zeigt die Stufe sofort).
+- Karriere merkt sich die Auswahl des freien Rennens (`S.frei`) und stellt sie auf der Startseite wieder her.
+- Geprüft bei 915 × 412: `pruefen.js` Deutsch und Englisch je 30 Bildschirme, 0 Befunde; `weg.js` a bis e; `mehrfinger.js`; Startseite bis ins laufende Rennen geklickt. Zeichenaufrufe im Menü gleich oder weniger als 3.31 (44 auf 38, Autoseite 44).
+- Offen: Test am Handy, Go für `main`.
