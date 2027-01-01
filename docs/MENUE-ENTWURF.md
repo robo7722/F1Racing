@@ -193,3 +193,6 @@ Nutzer: Strecken auf der ganzen LED-Wand, „Rennen“ umbauen, neue Klassenausw
 
 ### Entwurf 8c (01.01.2027)
 Rennseite: Auto startbereit mit dem Heck zum Betrachter, dreht beim Öffnen weich hinein, frei neben den Feldern. Danach `fix7.py`, `fix8.py`. Bild: `docs/bilder/menue/e8c_rennen.jpg`.
+
+### Einbau als 3.34 (01.01.2027, nur `grafik-modelle`)
+Go des Nutzers („Ja“) für Entwurf 8c. Menü-Code von 3.30 plus die Spielkorrekturen seitdem (Boden unter den Autos, mehrere Finger, leeres Tempo, Fahrerfeld erst beim Rennstart), Entwurf 8c und neuer Streckenladebildschirm. Bild: `docs/bilder/menue/einbau_3.34.jpg`. Klickwege: `tools/menue/entwurf8/weg.js`, `weg3.js`. Die älteren Skripte in `tools/menue/` (pruefen.js, weg.js) passen nur zum 3.33-Menü.

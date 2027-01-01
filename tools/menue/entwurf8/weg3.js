@@ -1,0 +1,21 @@
+// Karriere, Zeitfahren, Einstellungen, Hub, Legenden, Rennstart
+const {spiel}=require('/tmp/claude-0/s/252742676029/scratchpad/neu/tools/textur/spiel.js');
+(async()=>{const out=process.argv[2];const {b,p,ev}=await spiel({w:915,h:412,dpr:1,query:'?qc=none',lang:process.argv[3]||''});
+const F=[];p.on('pageerror',e=>F.push(String(e).slice(0,200)));p.on('console',m=>{if(/TypeError|ReferenceError/.test(m.text()))F.push(m.text().slice(0,200))});
+await p.waitForFunction(()=>typeof window.__race==='function',null,{timeout:300000});
+await ev('window.__noPre=true;window.__noWarm=true;S.sound=false;S.music=false;1');
+const w=ms=>p.waitForTimeout(ms), shot=async n=>{console.log(n.padEnd(16),await ev('[MENU.scr,MENU.mode,SER,S.driver,!!running].join()'));await p.screenshot({path:`${out}/${n}.png`})};
+const run=async(c,n,ms=3000)=>{try{await ev(c+';1')}catch(e){console.log('FEHLER',n,String(e).slice(0,200))}await w(ms);await shot(n)};
+await run("document.querySelector('#cPlay').click()",'k1',4000);
+await run("const n=document.querySelector('#scrName input');n.value='Rob';n.dispatchEvent(new Event('input'));menuNext()",'k2_einstieg',5000);
+await run("menuNext()",'k3',6000);
+await run("menuNext()",'k4',6000);
+await run("menuNext()",'k5',8000);
+await run("showScreen('title');document.querySelector('#qPlay').click()",'quick',3000);
+await run("document.querySelector('#serCards [data-ser=leg]').click()",'legenden',8000);
+await run("menuNext()",'leg_team',3000);
+await run("menuNext()",'leg_fahrer',3000);
+await run("menuNext()",'leg_strecke',3000);
+await run("menuNext()",'leg_rennen',20000);
+await run("document.querySelector('#mNext').click()",'start',25000);
+console.log('FEHLER',JSON.stringify([...new Set(F)]));await b.close()})().catch(e=>{console.log('ABBRUCH',String(e).slice(0,300));process.exit(1)});

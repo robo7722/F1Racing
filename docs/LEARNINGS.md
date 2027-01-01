@@ -1042,3 +1042,7 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Ein `window.__…`-Name nur für eine Bedeutung:** `__wzWeg` war Zahl und Liste, nach Monaco brach der Aufbau von Interlagos mittendrin ab.
 - **Nach `speicherFrei()` nie eine Geometrie `dispose()`n, die wieder gebraucht wird:** Die Kopie im Arbeitsspeicher ist leer, Fahrbahn und Banden der Nordschleife verschwanden beim Fahren. Nachstellen nur mit `probe.py … --race --frei`.
 - **Freie Bande weit außen:** `trackFree` kennt nur `WL`/`WR`; `pflanzenFrei` prüft jetzt zusätzlich gegen `ZWALL`. Messen mit `tools/pruefen/baum_strecke.js` (auch Netze ohne Baum-Kennzeichen).
+
+### Zurück auf den gelobten Stand (3.34, 01.01.2027)
+- **„Gehen wir zum ursprünglichen Design zurück“ (Nutzer):** Nach mehreren abgelehnten Menüumbauten nicht weiter am neuen flicken. Unterbau und Abläufe des gelobten Stands nehmen, nur die Oberfläche ändern, und die Spielkorrekturen seitdem einzeln übernehmen.
+- **`.mh` aus dem alten Menü hat durchsichtige Schrift** (Farbverlauf als Text): Wird der Hintergrund entfernt, bleibt nur der Schatten als Wisch. Immer `color` und `-webkit-text-fill-color` mitsetzen.
