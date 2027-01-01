@@ -798,6 +798,16 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Vergleichsbilder der Autoseite** erst nach 9 s aufnehmen, vorher läuft die Kamerafahrt.
 - **Prüfskript bricht mit „browser has been closed“ ab:** meist die eigene Zeitgrenze, kein Spielfehler. `weg.js` und `mehrfinger.js` brauchen je rund 100 s.
 
+### Menülogik (3.33, 01.01.2027)
+- **„Die Logik macht kein Sinn“, „komplett random“ (Nutzer):** Die Klickwege funktionierten, der Ablauf war trotzdem falsch. `weg.js` prüft nur, ob ein Knopf etwas tut. Vor dem Hochladen den Weg als Spieler gehen: Wird etwas zweimal gefragt? Führt Zurück genau einen Schritt zurück, auch nach einem Karrierebesuch? Ist ohne Scrollen zu sehen, was es gibt?
+- **Was dem Nutzer gefällt, überall gleich verwenden:** Die LED-Wand der Teamauswahl war gut, die anderen Seiten hatten eine eigene Fotodarstellung ohne Leuchtpunkte. Eine Wandgrafik, ein Glitch, ein Seitenwechsel für alles.
+- **Hänger beim Klassenwechsel:** Es wurde das ganze Fahrerfeld im Menü gebaut. Teures erst bauen, wenn es gebraucht wird (`feldBauen` beim Aufstellen). Code, der das Feld liest, muss vorher `feldBauen()` rufen.
+- **Streckenbilder als Kontaktblatt ansehen,** nicht einzeln: nur nebeneinander fallen die schlechten auf.
+- **Vorladen nicht aus dem DOM ableiten** und die Zahl der geladenen Bilder nachmessen (war 0, jetzt 24).
+- **Animationen in der Cloud mit festem Zeitschritt aufnehmen,** ein Bildschirmfoto zeigt nur den Endzustand.
+- **Neue CSS-Klassennamen auf Doppelbelegung prüfen** (`.u7` gab es schon). Fehlen Knöpfe in einer Leiste, zuerst ihre Breite messen.
+- **`pruefen.js` immer mit Ausgabeordner außerhalb des Repos aufrufen.**
+
 ### Bedienung mit mehreren Fingern (30.12.)
 - **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
 - **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.

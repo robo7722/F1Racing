@@ -160,3 +160,19 @@ Nutzer: „Ja, übrige Menüseiten in diesem Stil ausarbeiten“. Fünfzehn Seit
 - Karriere merkt sich die Auswahl des freien Rennens (`S.frei`) und stellt sie auf der Startseite wieder her.
 - Geprüft bei 915 × 412: `pruefen.js` Deutsch und Englisch je 30 Bildschirme, 0 Befunde; `weg.js` a bis e; `mehrfinger.js`; Startseite bis ins laufende Rennen geklickt. Zeichenaufrufe im Menü gleich oder weniger als 3.31 (44 auf 38, Autoseite 44).
 - Offen: Test am Handy, Go für `main`.
+
+### Menülogik hinterfragt, 3.33 (Nutzer 01.01.2027: „Die Logik macht kein Sinn“, „Menüs sind komplett random grade“)
+Ein Weg, jede Entscheidung genau einmal: **Start → Klasse → Auto und Fahrer → Strecke → Rennen → los.** Zurück geht immer genau einen Schritt zurück.
+
+| Seite | Vorher (3.32) | Jetzt |
+|---|---|---|
+| Klasse | danach auf der Autoseite noch einmal wählbar | nur hier |
+| Auto und Fahrer | Teams teils erst nach Scrollen sichtbar, Fahrer unklar | alle Teams auf einmal, beide Fahrer als zwei Felder nebeneinander, der gewählte ist markiert |
+| Strecke | Leiste zum Scrollen | alle Strecken auf einmal als Raster |
+| Rennen | mehrere Wege zurück zu Strecke und Auto | „Strecke wechseln“ und „Auto wechseln“ führen hin, „Übernehmen“ und Zurück wieder zur Rennseite |
+| Zurück aus der Autoseite | landete nach einem Karrierebesuch in der Karriere | führt zur Klasse, in der Karriere zur Saison |
+
+- **LED-Wand:** eine einzige Wandgrafik (`wallDraw`) für alle Seiten. Das Streckenbild liegt als schräge Fläche darin, mit denselben Modulen, Leuchtpunkten und demselben Glitch wie beim Teamwechsel (`wallWechsel`, `wallFoto`).
+- **Bewegung:** ein Ablauf für jeden Seitenwechsel (`m3rein`): alte Seite geht in 190 ms hinaus, neue kommt gestaffelt herein. Fahrerwechsel immer gleich: Glitch, Helm wechselt in der Mitte, 0,7 s (`WAND_T`).
+- **Hänger:** Der Klassenwechsel baute alle Autos der neuen Klasse sofort. Jetzt entsteht das Feld erst beim Aufstellen zum Rennen (`FELD_OFFEN`, `feldBauen`). In der Cloud gemessen: Formel 1 auf Formel 2 1180 auf 256 ms, nur beim ersten Mal.
+- **Streckenbilder:** `textures/menue/st_<k>.webp`, 1280 × 518, aus dem Spiel. Auswahl immer als Kontaktblatt aller Strecken nebeneinander.
