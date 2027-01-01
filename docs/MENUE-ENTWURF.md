@@ -176,3 +176,9 @@ Ein Weg, jede Entscheidung genau einmal: **Start → Klasse → Auto und Fahrer 
 - **Bewegung:** ein Ablauf für jeden Seitenwechsel (`m3rein`): alte Seite geht in 190 ms hinaus, neue kommt gestaffelt herein. Fahrerwechsel immer gleich: Glitch, Helm wechselt in der Mitte, 0,7 s (`WAND_T`).
 - **Hänger:** Der Klassenwechsel baute alle Autos der neuen Klasse sofort. Jetzt entsteht das Feld erst beim Aufstellen zum Rennen (`FELD_OFFEN`, `feldBauen`). In der Cloud gemessen: Formel 1 auf Formel 2 1180 auf 256 ms, nur beim ersten Mal.
 - **Streckenbilder:** `textures/menue/st_<k>.webp`, 1280 × 518, aus dem Spiel. Auswahl immer als Kontaktblatt aller Strecken nebeneinander.
+
+## Entwurf 8: Unterbau 3.30, neues Aussehen (01.01.2027, wartet auf Abnahme)
+Nutzer: „Die Menülogik und Animationen von da sollen bleiben“, „Kombinierte beides“. Bild: `docs/bilder/menue/e8_neu_auf_3.30.jpg`, Quelle `tools/menue/entwurf8/` (auf eine Kopie von `e6464b9` anwenden: `skin.py`, `fix1.py` bis `fix3.py`, `inl.py`).
+- Unverändert aus 3.30: Seitenfolge, Kamerafahrten, Teamschwenk, Fahrerfahrt, Auswahl durch Antippen und weiter nur per Knopf.
+- Neu: Schrift Archivo, Schritte als Wörter, ein heller Knopf rechts unten, Start als Wörterliste, gewählte Strecke auf der LED-Wand (Start, Strecke, Rennen), Wand mit doppelter Auflösung und feineren Leuchtpunkten, Auto auch auf der Rennseite.
+- Noch nicht gestaltet: Karriere, F1 Hub, Einstellungen, Pause, Ergebnis, Legenden. Nicht geprüft: Englisch, Überlauf, Handy.

@@ -1,0 +1,81 @@
+@font-face { font-family: Arc; src: url(textures/menue/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+#menu, #menu * { font-family: Arc, system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; }
+/* Kopfzeile: Schritte als ruhige Wörter, keine Kästen und Ziffern */
+#menu .msteps { background: none !important; border: 0 !important; box-shadow: none !important; justify-content: flex-start !important; gap: 22px !important; }
+#menu .msteps i { font-size: 15px !important; font-weight: 700 !important; letter-spacing: -.01em !important; padding: 0 !important; flex: none !important; color: #ffffff70 !important; box-shadow: none !important; }
+#menu .msteps i.on { color: #fff !important; font-size: 18px !important; }
+#menu .msteps i.done { color: #ffffffb0 !important; }
+#menu .msteps i b, #menu .msteps i::before, #menu .msteps i::after, #menu .msteps i.on::after { display: none !important; content: none !important; }
+#menu .mtop button { background: #0a0b0db0 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; }
+/* eine Hauptaktion unten rechts */
+#menu .mnext { background: #f2f3f5 !important; color: #0b0d10 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; font-weight: 760 !important; font-size: 18px !important; letter-spacing: -.01em !important; height: 50px !important; min-width: 150px; padding: 0 28px !important; justify-content: center !important; transform: none !important; }
+#menu .mnext span { display: none !important; }
+#menu .mfoot .msel { display: none !important; }
+#menu .mh { font-weight: 800 !important; font-size: 34px !important; font-stretch: 120% !important; letter-spacing: -.045em !important; background: none !important; border: 0 !important; padding-left: 0 !important; margin-left: 0 !important; }
+#menu .mh::before, #menu .mh::after { display: none !important; }
+/* Start: große Wörterliste, das Auto rechts vor der Wand */
+#scrTitle .logo2, #scrTitle .tag, #scrTitle .hub .hi, #scrTitle .hbtn small, #scrTitle .hk + .hs, #scrTitle .hst, #scrTitle .hgo, #scrTitle .ic, #scrTitle .chev, #menu .mlogo { display: none !important; }
+#scrTitle .hub, #scrTitle .hrow, #scrTitle .hfoot { display: flex !important; flex-direction: column !important; gap: 2px !important; align-items: flex-start !important; }
+#scrTitle .tleft { position: absolute !important; left: 36px; top: 0; bottom: 0; width: 360px !important; display: flex !important; flex-direction: column; justify-content: center; }
+#scrTitle .hero, #scrTitle .hbtn { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; height: auto !important; min-height: 0 !important; width: auto !important; flex: none !important; margin: 0 !important; text-align: left !important; display: block !important; overflow: visible !important; transform: none !important; }
+#scrTitle .hero::before, #scrTitle .hbtn::before, #scrTitle .hero::after, #scrTitle .hbtn::after { display: none !important; }
+#scrTitle .hband { background: none !important; padding: 0 !important; display: block !important; }
+#scrTitle .hk, #scrTitle .hbtn b { font-size: 27px !important; font-weight: 800 !important; font-stretch: 120% !important; letter-spacing: -.035em !important; line-height: 48px !important; color: #ffffff9c !important; display: block !important; position: static !important; }
+#scrTitle .hero .hk { font-size: 44px !important; color: #fff !important; line-height: 58px !important; }
+#scrTitle .hbody { position: fixed !important; right: 5vw; top: 30vh; width: 50vw !important; height: 50vh !important; visibility: hidden !important; }
+#scrTitle .tver { font-size: 12px; opacity: .6; }
+/* Strecke: Bild oben auf der Wand, unten eine ruhige Leiste */
+#scrTrack .tsel .tinfo { background: none !important; border: 0 !important; box-shadow: none !important; width: auto !important; backdrop-filter: none !important; padding: 0 !important; }
+#scrTrack .tsel .tinfo::before, #scrTrack .tsel .tinfo::after, #scrTrack .tsel .tinfo canvas, #scrTrack .mh { display: none !important; }
+#scrTrack .tsel .tkopf { font-size: 40px !important; font-weight: 800 !important; font-stretch: 112% !important; letter-spacing: -.045em; border: 0 !important; background: none !important; max-width: 46vw; line-height: 1 !important; padding: 0 !important; }
+#scrTrack .tsel .tst { display: flex !important; gap: 24px; margin-top: 14px; background: none !important; border: 0 !important; }
+#scrTrack .tsel .tst > div { border: 0 !important; padding: 0 !important; display: flex; flex-direction: column-reverse; }
+#scrTrack .tsel .tst small { font-size: 12px !important; letter-spacing: 0 !important; opacity: .65; }
+#scrTrack .tsel .tst b { font-size: 21px !important; font-weight: 760 !important; }
+#scrTrack .tcards { gap: 4px !important; margin-bottom: 2px; -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 98%); }
+#scrTrack .tcard { background: #0a0d12c0 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; }
+#scrTrack .tcard.on { background: #f2f3f5 !important; outline: 0 !important; }
+#scrTrack .tcard .tn { font-size: 13px !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
+#scrTrack .tcard.on .tn { color: #0b0d10 !important; } #scrTrack .tcard.on canvas { filter: brightness(0) !important; }
+#scrTrack .tcard canvas { filter: brightness(0) invert(1) !important; }
+/* Team: nur Wappen, ohne Kacheln */
+#scrTeam .mh, #scrTeam .tmseg button i { display: none !important; }
+#scrTeam .tm { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; opacity: .5; }
+#scrTeam .tm.on { opacity: 1; border-bottom: 3px solid #f2f3f5 !important; }
+#scrTeam .teaminfo { background: none !important; border: 0 !important; box-shadow: none !important; }
+#scrTeam .teaminfo h3 { font-size: 34px !important; font-weight: 800 !important; font-stretch: 120% !important; letter-spacing: -.045em !important; }
+#scrTeam .tmseg { background: none !important; border: 0 !important; margin-top: 44px; }
+/* Fahrer */
+#scrDriver .mh { display: none !important; }
+#scrDriver .dcards > * { background: #0a0d12b8 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; transform: none !important; }
+#scrDriver .dcards > *::before, #scrDriver .dcards > *::after { display: none !important; }
+#scrDriver .dcards > .on { background: #f2f3f5 !important; color: #0b0d10 !important; }
+#scrDriver .dcards > .on * { color: #0b0d10 !important; text-shadow: none !important; }
+/* Rennen: flache Felder, die Wand bleibt sichtbar */
+#scrRace .mh { display: none !important; }
+#scrRace .rx-nav button, #scrRace .rx-pane { background: #0a0d12b0 !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; backdrop-filter: none !important; }
+#scrRace .rx-nav button::before, #scrRace .rx-pane::before, #scrRace .rx-pane::after { display: none !important; }
+#scrRace .rx-nav button.on { background: #f2f3f5 !important; } #scrRace .rx-nav button.on * { color: #0b0d10 !important; stroke: #0b0d10; }
+/* Klasse: flache Felder */
+#scrSeries .scard { border: 0 !important; border-radius: 4px !important; box-shadow: none !important; filter: brightness(.45) saturate(.6); }
+#scrSeries .scard::before, #scrSeries .scard .chk { display: none !important; }
+#scrSeries .scard.on { filter: none; border-bottom: 4px solid #f2f3f5 !important; }
+#menu .mnext { margin-left: auto !important; }
+#menu .msteps i, #menu .msteps i.on { background: none !important; }
+#menu.carbg, #menu.carbg::before, #menu.carbg::after { background: none !important; -webkit-mask: none !important; mask: none !important; }
+#menu.carbg #scrTitle, #scrTitle { background: linear-gradient(90deg, rgba(6,8,11,.88) 0, rgba(6,8,11,.6) 30%, transparent 52%) !important; }
+#scrTitle .hero, #scrTitle .hbtn { outline: 0 !important; }
+#scrTrack .tsel .tst b, #scrTrack .tsel .tst small, #scrTrack .tsel .tkopf { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
+#scrTrack .tsel .tst > div { min-width: max-content !important; }
+#scrTrack .tsel, #scrTrack .tsel .tinfo { overflow: visible !important; }
+#scrTeam .tmseg { position: absolute !important; right: 26px; top: 66px; left: auto !important; margin: 0 !important; transform: none !important; }
+#menu::before, #menu::after { background: none !important; }
+#scrRace .rx { grid-template-columns: 190px 300px !important; justify-content: start !important; }
+#scrRace .rx-pane { max-width: 300px !important; overflow-y: auto !important; }
+#scrRace .rx-2, #scrRace .rx-p.on { grid-template-columns: 1fr !important; gap: 10px !important; }
+#menu#menu#menu::before { background: none !important; }
+#menu#menu[data-scr=race]::before { background: linear-gradient(90deg, rgba(5,7,11,.8), rgba(5,7,11,.3) 55%, transparent 70%) !important; }
+#menu#menu[data-scr=race] .mvig { background: none !important; }
+#scrRace .rx-nav button small { font-size: 11px !important; letter-spacing: -.01em !important; }
+#scrRace .rx-nav button b { letter-spacing: 0 !important; }
+#scrTrack .tsel .tst { margin-top: 10px; }
