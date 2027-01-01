@@ -22267,7 +22267,7 @@ function wallTex(k) { const B = WB[k]; if (B) return B; const im = new Image(), 
     o.c = mal(null); o.r = mal('#ff283c'); o.b = mal('#28dcff'); }; im.onerror = () => { o.weg = true; }; im.src = `textures/menue/st_${k}.webp`; return o; }
 function wallBild(k) { const W = SHOW.wall; if (W) { if (k) wallTex(k); W.bild = k || null; }
   if (k) { const J = WB_ALT; const i = J.indexOf(k); if (i >= 0) J.splice(i, 1); J.push(k); while (J.length > 6) delete WB[J.shift()]; }   /* nur die letzten sechs Bilder behalten (je rund 3 MB) */
-  if (M3.pg === 'strecke' && !WB_ALT.vor) { WB_ALT.vor = []; let t = 400; for (const q of document.querySelectorAll('#menu [data-key]')) { const n = q.dataset.key; if (TRACKS[n]) setTimeout(() => { const im = new Image(); im.src = `textures/menue/st_${n}.webp`; WB_ALT.vor.push(im); }, t += 60); } } }
+  if (M3.pg === 'strecke' && !WB_ALT.vor) { WB_ALT.vor = []; let t = 400; for (const n of m3strecken()) { setTimeout(() => { const im = new Image(); im.src = `textures/menue/st_${n}.webp`; WB_ALT.vor.push(im); }, t += 60); } } }
 const WB_ALT = [];
 const WAND_T = .7;   /* Dauer des Fahrerwechsels in Sekunden */
 // Inhalt der Wand wechseln: genau der Ablauf des Teamwechsels (Farbflächen wandern, Schrift tippt sich mit Glitch neu)
