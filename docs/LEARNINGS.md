@@ -801,6 +801,11 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 ### Menülogik (3.33, 01.01.2027)
 - **„Die Logik macht kein Sinn“, „komplett random“ (Nutzer):** Die Klickwege funktionierten, der Ablauf war trotzdem falsch. `weg.js` prüft nur, ob ein Knopf etwas tut. Vor dem Hochladen den Weg als Spieler gehen: Wird etwas zweimal gefragt? Führt Zurück genau einen Schritt zurück, auch nach einem Karrierebesuch? Ist ohne Scrollen zu sehen, was es gibt?
 - **Was dem Nutzer gefällt, überall gleich verwenden:** Die LED-Wand der Teamauswahl war gut, die anderen Seiten hatten eine eigene Fotodarstellung ohne Leuchtpunkte. Eine Wandgrafik, ein Glitch, ein Seitenwechsel für alles.
+- **„Überall“ heißt wirklich überall (LED-Wand):** auch Einstellungen, F1 Hub, Laden, Pause und Ergebnis. Alle Seiten auflisten und einzeln am Bild abhaken.
+- **Standbild der Wand** erst aufnehmen, wenn sie die gewählte Strecke zeigt (`wandDa`), sonst steht in Pause und Ergebnis die vorige.
+- **Seitenwechsel:** erst die alte Seite hinaus, dann die neue herein, sonst liegen beide Texte übereinander.
+- **`pl.v` ist vor der Aufstellung leer** und brach `updateAudio` und damit den Rest von `tick` ab.
+- **`git log -S` auf `index.html` nicht benutzen,** es läuft minutenlang.
 - **Hänger beim Klassenwechsel:** Es wurde das ganze Fahrerfeld im Menü gebaut. Teures erst bauen, wenn es gebraucht wird (`feldBauen` beim Aufstellen). Code, der das Feld liest, muss vorher `feldBauen()` rufen.
 - **Streckenbilder als Kontaktblatt ansehen,** nicht einzeln: nur nebeneinander fallen die schlechten auf.
 - **Vorladen nicht aus dem DOM ableiten** und die Zahl der geladenen Bilder nachmessen (war 0, jetzt 24).

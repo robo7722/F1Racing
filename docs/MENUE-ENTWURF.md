@@ -172,7 +172,7 @@ Ein Weg, jede Entscheidung genau einmal: **Start → Klasse → Auto und Fahrer 
 | Rennen | mehrere Wege zurück zu Strecke und Auto | „Strecke wechseln“ und „Auto wechseln“ führen hin, „Übernehmen“ und Zurück wieder zur Rennseite |
 | Zurück aus der Autoseite | landete nach einem Karrierebesuch in der Karriere | führt zur Klasse, in der Karriere zur Saison |
 
-- **LED-Wand:** eine einzige Wandgrafik (`wallDraw`) für alle Seiten. Das Streckenbild liegt als schräge Fläche darin, mit denselben Modulen, Leuchtpunkten und demselben Glitch wie beim Teamwechsel (`wallWechsel`, `wallFoto`).
+- **LED-Wand:** eine einzige Wandgrafik (`wallDraw`) für alle Seiten, auch hinter Einstellungen und F1 Hub (läuft dort live weiter) sowie Laden, Pause und Ergebnis (Standbild des Studios, `s7schuss`). Das Streckenbild liegt als schräge Fläche darin, mit denselben Modulen, Leuchtpunkten und demselben Glitch wie beim Teamwechsel (`wallWechsel`, `wallFoto`).
 - **Bewegung:** ein Ablauf für jeden Seitenwechsel (`m3rein`): alte Seite geht in 190 ms hinaus, neue kommt gestaffelt herein. Fahrerwechsel immer gleich: Glitch, Helm wechselt in der Mitte, 0,7 s (`WAND_T`).
 - **Hänger:** Der Klassenwechsel baute alle Autos der neuen Klasse sofort. Jetzt entsteht das Feld erst beim Aufstellen zum Rennen (`FELD_OFFEN`, `feldBauen`). In der Cloud gemessen: Formel 1 auf Formel 2 1180 auf 256 ms, nur beim ersten Mal.
 - **Streckenbilder:** `textures/menue/st_<k>.webp`, 1280 × 518, aus dem Spiel. Auswahl immer als Kontaktblatt aller Strecken nebeneinander.

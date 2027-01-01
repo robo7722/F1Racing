@@ -1570,7 +1570,7 @@ body.m3pz :is(#hud, #controls, #rot) { opacity: 0 !important; pointer-events: no
 #hub.m3on .xsheet { background: #171a20; border: 0; box-shadow: 0 20px 60px #000; clip-path: none; }
 #hub.m3on :is(.xchip, .xb) { background: #171a20; border: 0; box-shadow: none; clip-path: none; height: 44px; font: 600 14px 'Titillium Web', sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.75); }
 #hub.m3on :is(.xchip.on, .xb.pri) { background: #fff; color: #0d0f13; }
-#menu.m3on.led, #menu.m3on.led #m3 { background: none; }
+#menu.m3on.led, #menu.m3on.led #m3, .m3x.led { background: none !important; } #hub.m3on.led { background: none !important; } body.hubauf #menu { visibility: hidden; }
 .m3s .lg svg { display: block; width: 100%; height: 100%; }
 .m3s .tw { background: #33373f; box-shadow: inset 0 0 0 2px #fff; }
 @font-face { font-family: Arc; src: url(textures/menue/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
@@ -21559,11 +21559,13 @@ function m3fit(el = M3.el) { if (!el) return; el.querySelectorAll('[data-fit]').
 function m3geste() {   // Vollbild, Neigungssensor und Ton brauchen die Berührung selbst, nicht erst das Ende des Ladens
   try { if (isTouch) { if (!standalone && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); if (S.ctrl === 'tilt') enableMotion(); } initAudio(); } catch (e) {}
 }
+// Vor dem Laden zeigt die LED-Wand die gewählte Strecke (höchstens 1 s warten); danach das Standbild für Laden, Pause und Ergebnis
+function wandDa(go, t = 20) { const W = SHOW.wall, k = S.track; if (!SHOW.on || !W || !W.c1) return go(); if (W.bild !== k) wallBild(k); wallLauf(); const B = WB[k]; if (W.da === k || t <= 0 || B && B.weg) { s7schuss(); return go(); } setTimeout(() => wandDa(go, t - 1), 50); }
 function m3los() {
   if (M3.laedt) return; m3geste();
   if (!m3strecken().includes(S.track)) S.track = 'monza';
   S.zuletzt = [S.track, ...(S.zuletzt || []).filter(k => k !== S.track)].slice(0, 8); save();
-  m3baue(() => { M3.laedt = false; $('#go').click(); });
+  M3.laedt = true; wandDa(() => m3baue(() => { M3.laedt = false; $('#go').click(); }));
 }
 function m3baue(go) {   // Strecke bauen, falls nötig, danach go()
   if (TRK !== TRACKS[S.track] || GFXALT) { M3.laedt = true; loading(true); wzLaden(S.track).then(() => setTimeout(() => { let gut = false; try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); gut = true; } finally { loading(false); if (!gut) M3.laedt = false; } go(); }, 30)); } else go();
@@ -21614,7 +21616,12 @@ function m3back() {
 // ---------- Einstellungen, Pause, Ergebnis: eigene Bühne im jeweiligen Fenster. Die alten Bedienelemente bleiben unsichtbar bestehen und führen die Logik aus ----------
 const m3alt = q => document.querySelector(q), m3tt = e => (e ? e.textContent : '').replace(/[›▶◎✥⏭↺⟲✕⏱🏁️]/gu, '').trim();
 const s7ft = () => TEAMS[CHP && CHP.team || (byCode(S.driver) || ALL[0]).team];   // Farben und Auto der Fenster
-const s7bg = (v, f = '', k = S.track) => { const t = CHP && CHP.team || (byCode(S.driver) || ALL[0]).team, w = 330, x = M3.W + M3.R - w - 14, y = M3.H - 196, sp = x2 => m3car(t, 'v', x, y, w, x2);   // Streckenbild, davor das eigene Auto mit Spiegelung
+// Hinter Einstellungen (aus dem Menü) und F1 Hub läuft das Studio mit der LED-Wand weiter. Laden, Pause und Ergebnis zeigen dessen letztes Bild, denn dort gehört die Grafikkarte der Strecke
+const s7live = () => SHOW.on && !running && (F1Hub.on || settingsFrom === 'menu' && !$('#settings').classList.contains('hidden'));
+function s7schuss() { const W = SHOW.wall, d = byCode(S.driver) || ALL[0]; if (!SHOW.on || running || !W || W.da !== S.track) return;
+  try { studioBild(); const q = renderer.domElement, c = document.createElement('canvas'); c.width = Math.min(1600, q.width); c.height = Math.round(c.width * q.height / q.width); c.getContext('2d').drawImage(q, 0, 0, c.width, c.height); SHOW.foto = { k: S.track, t: d.team, u: c.toDataURL('image/jpeg', .9) }; } catch (e) { console.warn('Studiobild', e); } }
+const s7bg = (v, f = '', k = S.track) => { if (s7live()) return s7sl(v); const F = SHOW.foto, t0 = (byCode(S.driver) || ALL[0]).team; if (F && F.k === k && F.t === t0) return `<div class="ab" style="left:${-M3.L}px;top:0;width:${M3.W + M3.L + M3.R}px;height:${M3.H}px;background:#07080b url(${F.u}) center/cover"></div>` + s7sl(v);
+  const t = CHP && CHP.team || (byCode(S.driver) || ALL[0]).team, w = 330, x = M3.W + M3.R - w - 14, y = M3.H - 196, sp = x2 => m3car(t, 'v', x, y, w, x2);   // Streckenbild, davor das eigene Auto mit Spiegelung
   return `<div class="ab" style="inset:0;${f ? 'filter:' + f : ''}">${m3voll(m3st(k))}<div class="ab" style="left:${x - 60}px;top:${y + 60}px;width:${w + 120}px;height:190px;background:radial-gradient(closest-side,#0a0b0dd0,#0a0b0d00)"></div><div class="sp7">${sp('')}</div>${sp('')}</div>` + s7sl(v); };
 const s7z = (t, r, u) => `<div><span>${t}${u ? `<small>${u}</small>` : ''}</span>${r}</div>`;   // Zeile der Einstellungen
 const s7zw = (k, t, a) => s7z(t, `<p>${a.map(([v, n]) => `<button data-m="seg" data-k="${k}" data-v="${v}" class="${S[k] === v ? 'an' : ''}">${n}</button>`).join('')}</p>`);
@@ -21625,7 +21632,7 @@ const s7gfx = () => s7zw('gfx', 'Grafik', [['low', 'Schnell'], ['high', 'Schön'
 const m3imRennen = () => settingsFrom === 'pause';
 const M3E = { bild: 'Bild', ton: 'Ton', steuer: 'Steuerung', extra: 'Zusatzinhalte', stand: 'Spielstand', allg: 'Allgemein' };
 const M3EB = {   // Inhalt der sechs Bereiche
-  bild: () => s7gfx() + s7zs('pace60', 'Bildrate begrenzen') + s7zs('level', 'Horizont waagerecht halten') + (m3imRennen() ? '' : s7zs('histFx', 'Zeitfilter der Klassiker')) + '<h6>Das Bild rechts zeigt jede Stufe sofort.</h6>',
+  bild: () => s7gfx() + s7zs('pace60', 'Bildrate begrenzen') + s7zs('level', 'Horizont waagerecht halten') + (m3imRennen() ? '' : s7zs('histFx', 'Zeitfilter der Klassiker')),
   ton: () => s7zr('volMusic', 'Musik') + s7zr('volCar', 'Motor') + s7zr('volFx', 'Effekte') + s7zk('nextSong', 'Rennmusik', 'Nächstes Lied', `<span>${raceSongName()}</span>`) + s7zk('resetMix', 'Tonmischung', 'Standard'),
   steuer: () => s7lenk() + s7zw('line', 'Ideallinie', [['off', 'Aus'], ['brake', 'Bremspunkte'], ['full', 'Voll']]) + s7zs('assist', 'Bremshilfe') + s7zs('autogas', 'Auto-Gas') + s7zs('invert', 'Neigung umkehren') + s7neig() + s7zk('editCtl', 'Touch-Tasten', 'Verschieben') + `<h6>${M3.pc}</h6>`,
   extra: () => { const a = m3alt('#appLaden'), da = a && !a.classList.contains('hidden') && a.style.display !== 'none', bk = m3alt('#alBalken i');
@@ -21644,7 +21651,7 @@ const M3Q = {
   settings({ W, H }) {
     const B = Object.keys(M3E).filter(k => !(m3imRennen() && (k === 'extra' || k === 'stand'))); let b = M3.sb || 'bild'; if (!B.includes(b)) b = 'bild';
     const f = { low: 'saturate(.75) contrast(.9) blur(.8px)', high: '', ultra: 'contrast(1.08) saturate(1.12)' };
-    return s7bg('x', b === 'bild' ? f[S.gfx] : '') + s7zu('einstZu') + s7nav('', [['', 'Einstellungen']])
+    return s7bg('x', b === 'bild' && !s7live() ? f[S.gfx] : '') + s7zu('einstZu') + s7nav('', [['', 'Einstellungen']])
       + `<div class="w7 o7 e7l" style="${m3at(36, 80)}">${B.map(k => `<button data-reiter data-m="bereich" data-v="${k}" class="${k === b ? 'an' : ''}">${M3E[k]}</button>`).join('')}</div>`
       + `<div class="e7 spa ein" data-sc="s${b}" style="${m3at(282, 72, 372, H - 72)}">${M3EB[b]()}</div>`;
   },
@@ -21691,7 +21698,7 @@ function m3fenster(id) {
   const ak = document.activeElement; if (el.contains(ak) && (ak.type === 'range' && M3.zieh || ak.tagName === 'TEXTAREA' && !M3.klick) || !M3.klick && GP.focus && GP.focus.type === 'range' && el.contains(GP.focus)) return;   // Regler oder Textfeld in Benutzung: nicht neu aufbauen
   if (!M3.pc) M3.pc = 'Am Rechner: Pfeiltasten oder WASD zum Fahren. Controller: rechter Trigger Gas, linker Trigger Bremse, linker Stick lenkt.';
   const fk = GP.focus && el.contains(GP.focus) ? [GP.focus.dataset.m, GP.focus.dataset.k, GP.focus.dataset.v] : null;
-  m3buehne(el, id, M3Q[id]); el.firstChild.classList.toggle('hk', M3.hoch);
+  el.classList.toggle('led', id === 'settings' && s7live()); m3buehne(el, id, M3Q[id]); el.firstChild.classList.toggle('hk', M3.hoch);
   if (fk) { const b = [...el.querySelectorAll('button')].find(x => x.dataset.m === fk[0] && x.dataset.k === fk[1] && x.dataset.v === fk[2]); if (b) gpSet(b); }
 }
 const m3fensterAlle = () => ['settings', 'pause', 'results'].forEach(m3fenster);
@@ -21714,7 +21721,7 @@ const m3dz = v => document.documentElement.lang === 'en' ? v : String(v).replace
 function m3laden(on) {
   const L = $('#loading'); if (!on || typeof TRACKS === 'undefined' || !TRACKS[S.track]) return;
   let el = L.querySelector('.m3x'); if (!el) { el = document.createElement('div'); el.className = 'm3x'; L.appendChild(el); L.classList.add('m3on'); new MutationObserver(() => { const z = el.querySelector('[data-lt]'); if (z) z.textContent = $('#ldTxt').textContent; }).observe($('#ldTxt'), { childList: true, characterData: true, subtree: true }); }
-  const k = S.track, t = TRACKS[k], d = byCode(S.driver) || ALL[0], T = m3kurz(TEAMS[d.team]);
+  s7schuss(); const k = S.track, t = TRACKS[k], d = byCode(S.driver) || ALL[0], T = m3kurz(TEAMS[d.team]);
   const auto = (S.mode === 'tt' ? 'Zeitfahren' : typeof QL !== 'undefined' && QL ? 'Qualifying' : '') , satz = auto ? `<span>${auto}</span>, <span>${T}</span>` : `<span>${T}</span>, <span>${d.name}</span>, <span>Startplatz ${S.grid}</span>`;
   const unten = [m3lk(k), M3NACHT.includes(k) ? 'Nachtrennen' : ''].filter(Boolean).map(x => `<span>${x}</span>`).join(', ');
   m3buehne(el, 'laden', ({ W, H }) => s7bg('l') + `<div class="i7" style="${m3at(40, H - 176)}font-size:17px">${satz}</div>` + s7h(m3name(k), H - 148, W * .58, 64)
@@ -21813,6 +21820,7 @@ function m3hub() {
   if (!F1Hub.on) return; const F = $('#hub'); let el = F.querySelector('.m3x');
   if (!el) { el = document.createElement('div'); el.className = 'm3x'; F.insertBefore(el, F.firstChild); F.classList.add('m3on'); m3horch(el); }
   const fk = GP.focus && el.contains(GP.focus) ? [GP.focus.dataset.m, GP.focus.dataset.v] : null;
+  { const a = s7live(); el.classList.toggle('led', a); F.classList.toggle('led', a); document.body.classList.toggle('hubauf', a); if (a) wallBild(hbStrecke(F1Hub.next().g) || S.track); }
   m3buehne(el, HB.pg, M3H[HB.pg]); el.firstChild.classList.toggle('hk', M3.hoch);
   const alt = HB.pg === 'kal' ? 't' : HB.pg === 'haupt' && (HB.r === 'r' || HB.r === 'n') ? HB.r : '', { W, z, L } = M3;
   for (const k of ['t', 'w', 'r', 'n']) $('#hub-p-' + k).classList.toggle('on', k === alt);
@@ -21825,7 +21833,7 @@ Object.assign(M3A, {
   hbR(v) { HB.pg = v === 'k' ? 'kal' : 'haupt'; if (v !== 'k') HB.r = v; M3.neu = true; m3hub(); }, hbSer(v) { HB.ser = v; m3hub(); },
   hbFahr() { const k = hbStrecke(F1Hub.next().g); if (!k) return; F1Hub.close(); S.track = k; save(); setMode('quick'); showScreen('race'); }
 });
-if (window.F1Hub) { Object.assign(F1Hub, { neu: () => { if (HB.pg !== 'kal') m3hub(); }, auf: () => { HB.pg = 'haupt'; m3hub(); }, zurueck: () => { if (HB.pg === 'haupt') return false; M3A.hbZu(); return true; } }); if (F1Hub.on) m3hub(); let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(m3hub, 90); }); }
+if (window.F1Hub) { Object.assign(F1Hub, { neu: () => { if (HB.pg !== 'kal') m3hub(); }, auf: () => { HB.pg = 'haupt'; m3hub(); }, zurueck: () => { if (HB.pg === 'haupt') return false; M3A.hbZu(); return true; } }); if (F1Hub.on) m3hub(); new MutationObserver(() => { if (F1Hub.on) return; document.body.classList.remove('hubauf'); if (SHOW.on) wallBild(m3bildK()); }).observe($('#hub'), { attributes: true, attributeFilter: ['class'] }); let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(m3hub, 90); }); }
 /* M3-ENDE */
 // ===== Karriere-Menüs =====
 const TIER_COL = { kart: '#ffc400', f2: '#3ba7e8', f1: '#e10600' };
@@ -22186,6 +22194,8 @@ function studioDunst(sc) { // Dunst am Fuß der Wände in Teamfarbe und langsam 
     vertexShader: 'uniform float t, h; varying float a; void main() { vec3 p = position; float k = fract(p.x * 7.31); p.y = mod(p.y + t * (.02 + .04 * k), 3.2); p.x += sin(t * .2 + k * 40.) * .4; p.z += cos(t * .17 + k * 30.) * .3; a = (.35 + .65 * sin(t * (.5 + k) + k * 50.) * .5 + .3) * smoothstep(0., .3, p.y) * smoothstep(3.2, 2.4, p.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_PointSize = h * (.0022 + .004 * k * k); }',
     fragmentShader: 'uniform vec3 farbe; varying float a; void main() { float r = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4((farbe * .5 + .5) * a * .5 * smoothstep(1., .1, r), 1.); }' }));
   st.frustumCulled = false; sc.add(st); SHOW.staub = st; }
+// Studio einmal sofort zeichnen (für das Standbild hinter Laden, Pause und Ergebnis)
+function studioBild() { const on = ENVP.on, et = ENVP.tex, bo = BAKE.u.bakeOn.value; BAKE.u.bakeOn.value = 0; ENVP.on = true; if (SHOW.env) ENVP.tex = SHOW.env; wallDraw(SHOW.t + 9); studioZeichnen(); ENVP.tex = et; ENVP.on = on; BAKE.u.bakeOn.value = bo; }
 function studioZeichnen() { const sc = SHOW.scene, cam = SHOW.cam, fl = SHOW.floor, U = fl.material.uniforms, v = renderer.getDrawingBufferSize(new THREE.Vector2()), w = Math.max(2, Math.round(v.x * .5)), h = Math.max(2, Math.round(v.y * .5));
   if (!STU.rt) { STU.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) }); STU.cam = new THREE.PerspectiveCamera(); STU.cam.matrixAutoUpdate = STU.cam.matrixWorldAutoUpdate = false; STU.S = new THREE.Matrix4().makeScale(1, -1, 1); }
   if (STU.rt.width !== w || STU.rt.height !== h) STU.rt.setSize(w, h);
@@ -22422,7 +22432,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.32'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.33'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
@@ -22654,10 +22664,10 @@ function tick(now, forced) {
   if (REBUILD) { last = now; return; }   /* Grafik wird gerade umgestellt */   // forced: Testhilfen zeichnen direkt, ohne eine zweite Bildschleife zu starten
   if (!forced) perfTick(now);   // keine Bildratenbegrenzung: gezeichnet wird jedes Bild, das der Browser anfordert
   const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
-  if (window.F1Hub && F1Hub.on && !running) { pollPad(dt); musicTick(); return; }   /* F1 Hub offen: dahinter nichts zeichnen (spart Akku) */
+  if (window.F1Hub && F1Hub.on && !running && !SHOW.on) { pollPad(dt); musicTick(); return; }   /* F1 Hub ohne Studio: dahinter nichts zeichnen (spart Akku) */
   if (!TRK) {   // Spielstart: es ist noch keine Strecke gebaut (sie entsteht erst nach der Streckenwahl) – nur Menü und Showroom
     pollPad(dt); musicTick();
-    if (SHOW.on && !window.__norender && !$('#menu').classList.contains('hidden') && !(settingsFrom === 'menu' && !$('#settings').classList.contains('hidden'))) { showroomFrame(dt); const on = ENVP.on, et = ENVP.tex; ENVP.on = true; if (SHOW.env) ENVP.tex = SHOW.env; studioZeichnen(); ENVP.tex = et; ENVP.on = on; }
+    if (SHOW.on && !window.__norender && (!$('#menu').classList.contains('hidden') || s7live())) { showroomFrame(dt); const on = ENVP.on, et = ENVP.tex; ENVP.on = true; if (SHOW.env) ENVP.tex = SHOW.env; studioZeichnen(); ENVP.tex = et; ENVP.on = on; }
     return; }
   if (running && !paused) { const n = dt > 0.025 ? 2 : 1; for (let k = 0; k < n; k++) step(dt / n); }
   if (!running || !paused) updateMeshes(running && !paused ? dt : 0);
@@ -22692,7 +22702,7 @@ function tick(now, forced) {
   if (running && paused) { if (pauseDrawn >= 2) return; pauseDrawn++; } else pauseDrawn = 0;
   const tR0 = performance.now(); PERF.rT = 0;
   if (running && !window.__norender) mirHeck();
-  if (!window.__norender && !(!running && settingsFrom === 'menu' && !$('#settings').classList.contains('hidden')) && !(!running && !SHOW.on && !$('#menu').classList.contains('hidden'))) {   /* Einstellungen aus dem Menü: nichts neu zeichnen – sonst lief dahinter die Strecke des letzten Rennens weiter */   /* Hauptmenü: fester Hintergrund statt Kamerafahrt – dort wird die Strecke nicht gerendert (spart Akku) */ if (SHOW.on && !running && !$('#menu').classList.contains('hidden')) { showroomFrame(dt); const bo = BAKE.u.bakeOn.value, et = ENVP.tex; BAKE.u.bakeOn.value = 0; if (SHOW.env) ENVP.tex = SHOW.env; studioZeichnen(); ENVP.tex = et; BAKE.u.bakeOn.value = bo;   /* im Showroom spiegelt sich das Studio, nicht die Strecke */ } else if (composer && !window.__ptPlain) { syncAoCam(); if (FPACE.zwei && !forced && finishPass && FPACE.gr === bildNeu && !window.__qcF && !window.__ohneTakt) fpRechne(dt); else composer.render(dt); FPACE.gr = bildNeu; }   /* nach einem Größenwechsel sofort zeigen, sonst blitzt es schwarz */ else renderPlain(); }
+  if (!window.__norender && !(!running && settingsFrom === 'menu' && !$('#settings').classList.contains('hidden') && !s7live()) && !(!running && !SHOW.on && !$('#menu').classList.contains('hidden'))) {   /* Einstellungen aus dem Menü: nichts neu zeichnen – sonst lief dahinter die Strecke des letzten Rennens weiter */   /* Hauptmenü: fester Hintergrund statt Kamerafahrt – dort wird die Strecke nicht gerendert (spart Akku) */ if (SHOW.on && !running && (!$('#menu').classList.contains('hidden') || s7live())) { showroomFrame(dt); const bo = BAKE.u.bakeOn.value, et = ENVP.tex; BAKE.u.bakeOn.value = 0; if (SHOW.env) ENVP.tex = SHOW.env; studioZeichnen(); ENVP.tex = et; BAKE.u.bakeOn.value = bo;   /* im Showroom spiegelt sich das Studio, nicht die Strecke */ } else if (composer && !window.__ptPlain) { syncAoCam(); if (FPACE.zwei && !forced && finishPass && FPACE.gr === bildNeu && !window.__qcF && !window.__ohneTakt) fpRechne(dt); else composer.render(dt); FPACE.gr = bildNeu; }   /* nach einem Größenwechsel sofort zeigen, sonst blitzt es schwarz */ else renderPlain(); }
   PERF.rT = performance.now() - tR0;   /* Anteil „Zeichnen“ an der Rechenzeit: Befehle an die Grafikkarte abschicken (inkl. Warten, falls sie nicht nachkommt) */
   if (window.__qcF) window.__qcF(now, forced);   /* QC-Bot: Bildzeiten messen und direkt nach dem Zeichnen Bilder auswerten */
 }
