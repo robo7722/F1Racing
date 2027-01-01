@@ -1508,7 +1508,8 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 #menu#menu[data-scr=race] .mvig { background: none !important; }
 #scrRace .rx-nav button small { font-size: 11px !important; letter-spacing: -.01em !important; }
 #scrRace .rx-nav button b { letter-spacing: 0 !important; }
-#scrTrack .tsel .tst { margin-top: 10px; }
+#scrTrack .tsel .tst { margin-top: 10px; gap: 16px; }
+#scrTrack .tsel .tst b { font-size: 18px !important; } #scrTrack .tsel .tst small { opacity: .92; color: #fff; text-shadow: 0 1px 4px #000a; }
 #menu[data-scr=title] #scrTitle { background: linear-gradient(90deg, rgba(6,8,11,.92) 0, rgba(6,8,11,.7) 30%, transparent 55%) !important; }
 /* Klassenwahl: Wörterliste, Legenden als eigene Kategorie */
 #menu#menu[data-scr=series]::before, #menu#menu[data-scr=race]::before { background: linear-gradient(90deg, rgba(5,7,11,.92), rgba(5,7,11,.7) 35%, transparent 62%) !important; }
@@ -1535,7 +1536,8 @@ body.warmhelm:not(.cockpit) #helmet{display:block!important;opacity:.01}   /* nu
 #menu#menu #scrSeries #serCards .scard { position: static !important; inset: auto !important; grid-area: auto !important; margin: 0 !important; }
 #menu#menu .mh { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; text-transform: none !important; font-style: normal !important; }
 /* Streckenladebildschirm */
-#loading.bild { background: linear-gradient(0deg, #07080af2 0%, #07080ab0 30%, #07080a00 62%), var(--foto) center / cover no-repeat, #07080a !important; display: block !important; }
+#loading.bild #ldMap { position: absolute; right: max(40px, env(safe-area-inset-right)); top: 3vh; height: 84vh; width: 50vw; object-fit: contain; object-position: 100% 50%; }
+#loading.bild { background: linear-gradient(0deg, #07080af2 0%, #07080acc 40%, #07080aa6 100%), var(--foto) center / cover no-repeat, #07080a !important; display: block !important; }
 #loading.bild.hidden { display: none !important; }
 #loading.bild::before, #loading.bild::after, #loading.bild .ldLogo { display: none !important; }
 #loading.bild .ldBox { position: absolute; left: max(40px, env(safe-area-inset-left)); right: max(40px, env(safe-area-inset-right)); bottom: 22px; top: auto; width: auto !important; max-width: none !important; margin: 0; padding: 0; transform: none !important; display: grid; grid-template-columns: 300px 1fr; column-gap: 20px; align-items: center; text-align: left; background: none !important; border: 0 !important; box-shadow: none !important; animation: none !important; font-family: Arc, system-ui, sans-serif; color: #fff; }
@@ -21218,15 +21220,14 @@ function showScreen(k) {
 }
 function menuNext() {
   const k = MENU.scr, car = MENU.mode === 'career';
+  if (MENU.serBau) MENU.serBau();
   if (k === 'title') return;
   if (k === 'name') return careerNameNext();
   if (k === 'series' && car) return careerCreate();
   if (k === 'season') return careerSeasonNext();
   if (k === 'series') { setSeries(SER, true); MENU.team = (byCode(S.driver) || ALL[0]).team; return showScreen('team'); }
   if (k === 'track') {
-    const go = () => showScreen('race');
-    if (TRK !== TRACKS[S.track] || GFXALT) { loading(true); wzLaden(S.track).then(() => setTimeout(() => { try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); } finally { loading(false); } go(); }, 30)); } else go();   /* Strecke bauen UND fürs Rennen vorwärmen in einer Ladezeit */
-    return;
+    return showScreen('race');   /* erst einstellen; die Strecke wird beim Start geladen (#go) */
   }
   if (k === 'team') { if (!teamOpen(MENU.team)) return; const d = byCode(S.driver); if (!d || d.team !== MENU.team) { S.driver = ALL.find(c => c.team === MENU.team).code; save(); gridMenue(); } return showScreen('driver'); }
   if (k === 'driver') { if (car) return careerPickCommit(); return showScreen('track'); }
@@ -21252,7 +21253,7 @@ function renderSeriesCards() {
   if (!stc) { const leg = document.createElement('button'); leg.className = 'tcard scard'; leg.dataset.ser = 'leg'; leg.innerHTML = '<div class="sbig"></div>'; $('#serCards').appendChild(leg); }
   const NAMEN = { f1: 'Formel 1', f2: 'Formel 2', kart: 'Kart', leg: 'Legenden' }, istLeg = () => !!TEAMS[(byCode(S.driver) || ALL[0]).team].hist;
   $$('#serCards .scard').forEach(b => { b.insertAdjacentHTML('beforeend', '<span class="wort">' + (stc ? (b.dataset.ser === 'kart' ? 'Rookie: Kart' : 'Pro: Formel 1') : NAMEN[b.dataset.ser]) + '</span>'); if (!stc) b.classList.toggle('on', b.dataset.ser === (istLeg() ? 'leg' : SER)); });
-  $$('#serCards .scard').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ser; if (stc) MENU.startAs = k; else { const leg = k === 'leg'; setSeries(leg ? 'f1' : k); MENU.leg = leg; if (leg !== istLeg()) { const d = leg ? ALL.find(c => HIST_CAR[c.team] && TEAMS[c.team].hist) : ALL.find(c => !TEAMS[c.team].hist && !TEAMS[c.team].playerOnly); if (d) { S.driver = d.code; save(); placeOnGrid(); } } MENU.team = (byCode(S.driver) || ALL[0]).team; showroomTeam(MENU.team); showroomWall(MENU.team, ' '); SHOW.on = true; renderTeams(); } $$('#serCards .scard').forEach(x => x.classList.toggle('on', x === b)); }));
+  $$('#serCards .scard').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ser; $$('#serCards .scard').forEach(x => x.classList.toggle('on', x === b)); MENU.serBau = null; if (stc) MENU.startAs = k; else { const bau = MENU.serBau = () => { if (MENU.serBau !== bau) return; MENU.serBau = null; const leg = k === 'leg'; setSeries(leg ? 'f1' : k); MENU.leg = leg; if (leg !== istLeg()) { const d = leg ? ALL.find(c => HIST_CAR[c.team] && TEAMS[c.team].hist) : ALL.find(c => !TEAMS[c.team].hist && !TEAMS[c.team].playerOnly); if (d) { S.driver = d.code; save(); gridMenue(); } } MENU.team = (byCode(S.driver) || ALL[0]).team; showroomTeam(MENU.team); showroomWall(MENU.team, ' '); SHOW.on = true; }; requestAnimationFrame(() => setTimeout(bau, 0)); } }));   /* Auswahl sofort zeigen, das Auto danach */
 }
 function renderTitle() {
   const c = CAREER ? loadChamp() : null, tiers = ['kart', 'f2', 'f1'], nm = { kart: 'Kart', f2: 'F2', f1: 'F1' };
@@ -21429,12 +21430,24 @@ function showroomPreload(lt) {
       catch (e) {} finally { if (m) m.g.traverse(o => { if (o.isSprite && o.material.map) o.material.map.dispose(); }); }
       PRE.push(k + ' ' + Math.round(performance.now() - t0) + ' ms');
     }
+    for (const k0 of ['f1', 'f2', 'kart', 'leg']) { const k = k0 === 'leg' ? 'f1' : k0;   /* je Fahrzeugklasse das erste Auto ganz auf die Grafikkarte, sonst hängt der erste Klassenwechsel */
+      if (running) break; const t0 = performance.now(); if (bg) await idle(); else await paint(); if (running || !SHOW.scene) break; let m = null;
+      const alt = [SER, TEAMS, DRIVERS];
+      try { SER = k; TEAMS = SERIES[k].teams; DRIVERS = SERIES[k].drivers.map(x => x.slice()); const A = buildAll(true), d = k0 === 'leg' ? A.find(c => HIST_CAR[c.team] && TEAMS[c.team].hist) : A.find(c => c.code === (S.drv || {})[k]) || A[0]; if (k0 === 'leg' && !(d && HIST.tpl[d.team])) continue; m = makeCar(d); scene.remove(m.g); m.label.visible = false; showroomMirror(m); } catch (e) { PRE.push(k + ' ' + e); } finally { [SER, TEAMS, DRIVERS] = alt; }
+      if (!m) continue;
+      try { if (renderer.compileAsync) await renderer.compileAsync(m.g, SHOW.cam, SHOW.scene);
+        const tx = new Set(); m.g.traverse(o => { for (const q of [].concat(o.material || [])) for (const v of Object.values(q)) if (v && v.isTexture && v.image) tx.add(v); });
+        for (const t of tx) { if (running) break; renderer.initTexture(t); if (bg) await idle(); }
+        if (!running) { m.g.position.set(0, 0, -30); m.g.traverse(o => { o.userData.fcA = o.frustumCulled; o.frustumCulled = false; }); SHOW.scene.add(m.g); const on = ENVP.on, et = ENVP.tex; ENVP.on = true; if (SHOW.env) ENVP.tex = SHOW.env; try { renderer.render(SHOW.scene, SHOW.cam); } finally { ENVP.tex = et; ENVP.on = on; SHOW.scene.remove(m.g); m.g.traverse(o => { o.frustumCulled = o.userData.fcA; }); } }   /* hinter der LED-Wand, also unsichtbar */
+      } catch (e) { PRE.push(k + ' ' + e); } finally { m.g.traverse(o => { if (o.isSprite && o.material.map) o.material.map.dispose(); }); }
+      PRE.push('Klasse ' + k0 + ' ' + Math.round(performance.now() - t0) + ' ms');
+    }
     PRE.push('gesamt ' + Math.round(performance.now() - t00) + ' ms' + (bg ? ' (Menü nach ' + PRE_MAX / 1000 + ' s freigegeben)' : '')); clearTimeout(tm); open(); })();
   return gate;
 }
 function buildMenu() { renderTracks(); buildMenu2(); }
-function trkMap(cv, t, col2, lw = 3) { const g = cv.getContext('2d'), W2 = cv.width, H2 = cv.height; g.clearRect(0, 0, W2, H2); let a = 1e9, bb = -1e9, c = 1e9, d = -1e9; for (const p of t.pts) { a = Math.min(a, p[0]); bb = Math.max(bb, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
-  const sc = Math.min((W2 - 30) / (bb - a), (H2 - 30) / (d - c)), ox = (W2 - (bb - a) * sc) / 2, oz = (H2 - (d - c) * sc) / 2, fx = x => ox + (x - a) * sc, fz = z => oz + (z - c) * sc;
+function trkMap(cv, t, col2, lw = 3, rd = 15) { const g = cv.getContext('2d'), W2 = cv.width, H2 = cv.height; g.clearRect(0, 0, W2, H2); let a = 1e9, bb = -1e9, c = 1e9, d = -1e9; for (const p of t.pts) { a = Math.min(a, p[0]); bb = Math.max(bb, p[0]); c = Math.min(c, p[1]); d = Math.max(d, p[1]); }
+  const sc = Math.min((W2 - rd * 2) / (bb - a), (H2 - rd * 2) / (d - c)), ox = (W2 - (bb - a) * sc) / 2, oz = (H2 - (d - c) * sc) / 2, fx = x => ox + (x - a) * sc, fz = z => oz + (z - c) * sc;
   const path = () => { g.beginPath(); t.pts.forEach((p, k) => k ? g.lineTo(fx(p[0]), fz(p[1])) : g.moveTo(fx(p[0]), fz(p[1]))); g.closePath(); };
   g.lineJoin = 'round'; g.shadowColor = col2; g.shadowBlur = lw * 6; path(); g.strokeStyle = col2; g.lineWidth = lw * 2.3; g.stroke(); g.shadowBlur = 0; path(); g.strokeStyle = '#f4f7fa'; g.lineWidth = lw; g.stroke();
   const p0 = t.pts[0]; g.fillStyle = '#fff'; g.beginPath(); g.arc(fx(p0[0]), fz(p0[1]), lw * 1.7, 0, 7); g.fill(); g.fillStyle = '#e10600'; g.beginPath(); g.arc(fx(p0[0]), fz(p0[1]), lw, 0, 7); g.fill(); }
@@ -21586,6 +21599,10 @@ function initShowroom() {
     const MIRK = 2.4, mirGeo = wall.geometry.clone(); { const ps = mirGeo.attributes.position, cl = new Float32Array(ps.count * 3); for (let k = 0; k < ps.count; k++) { const f = clamp(0.5 - ps.getY(k) / 13.75, 0, 1), v = 0.4 + 0.6 * f; cl[k * 3] = cl[k * 3 + 1] = cl[k * 3 + 2] = v; } mirGeo.setAttribute('color', new THREE.BufferAttribute(cl, 3)); }   /* Helligkeit der Spiegelung: unten (an der Bodenlinie) voll, oben (= vorn beim Betrachter) fast aus */
     const dim = new Map(); for (const wl of walls) { let mm = dim.get(wl.material); if (!mm) { mm = wl.material.clone(); mm.color.multiplyScalar(MIRK); mm.vertexColors = true; if (mm.opacity < 1) mm.opacity *= 0.5; dim.set(wl.material, mm); }   /* Spiegelbild der Wand: der Boden bleibt schwarz, spiegelt die Wand aber sichtbar – am Fuß der Wand kräftig, zum Betrachter hin läuft die Spiegelung aus */ const o = new THREE.Mesh(mirGeo, mm); o.position.copy(wl.position); o.position.y = -wl.position.y; o.rotation.copy(wl.rotation); o.scale.y = -1; sc.add(o); } }
   // Alles (Raum, Licht, Autos) hängt an EINER Bühnengruppe: sie lässt sich als Ganzes um die Kamera drehen (Teamwechsel: das neue Team steht „auf der anderen Seite des Raums“)
+  {   /* leichter Dunst: drei weiche Schwaden am Boden, Farbe folgt dem Team */
+    const dt = canvasTex(512, 128, (g, w, h) => { let z = 7; const R = () => (z = z * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 90; i++) { const x = R() * w, y = h * (.35 + .5 * R()), rx = 36 + R() * 70, ry = 10 + R() * 20, a = .05 + R() * .09; for (const q of [-w, 0, w]) { g.save(); g.translate(x + q, y); g.scale(1, ry / rx); const v = g.createRadialGradient(0, 0, 0, 0, 0, rx); v.addColorStop(0, `rgba(255,255,255,${a})`); v.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = v; g.fillRect(-rx, -rx, rx * 2, rx * 2); g.restore(); } } g.globalCompositeOperation = 'destination-in'; const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(.55, 'rgba(0,0,0,.8)'); f.addColorStop(.9, 'rgba(0,0,0,1)'); f.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = f; g.fillRect(0, 0, w, h); });
+    SHOW.dunst = [[-5.6, 5, .55, 2, .006], [-3, 2.6, .4, 3, -.01], [3.2, 1.2, .2, 3, .014]].map(([z, hh, o, n, v]) => { const t = dt.clone(); t.repeat.set(n * 1.5, 1); t.needsUpdate = true; const pg = new THREE.PlaneGeometry(66, hh, 132, 1), fa = []; for (let i = 0; i < pg.attributes.position.count; i++) { const px = pg.attributes.position.getX(i), e = clamp(Math.min((33 + px) / 16, (8.3 - px) / 9), 0, 1); fa.push(1, 1, 1, e * e * (3 - 2 * e)); } pg.setAttribute('color', new THREE.Float32BufferAttribute(fa, 4));   /* Enden laufen weich aus, rechts schon vor der zweiten Wand (x 8,5), sonst schneidet sie eine senkrechte Kante */ const m = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: t, vertexColors: true, transparent: true, opacity: o, depthWrite: false, fog: false, toneMapped: false })); m.position.set(0, hh / 2 - .12 * hh, z); m.renderOrder = 4; m.userData.v = v; sc.add(m); return m; });
+  }
   { const st = new THREE.Group(); for (const o of [...sc.children]) { st.add(o); if (o.isLight && o.target && !o.target.parent) st.add(o.target); } sc.add(st); SHOW.stage = st; }
   SHOW.scene = sc; SHOW.cam = new THREE.PerspectiveCamera(SHOW_FOV, innerWidth / innerHeight, 0.5, 400);
 }
@@ -21632,7 +21649,7 @@ function wallDraw(now) { const W = SHOW.wall; if (!W || !W.c1) return; if (W.tea
   if (WS_SEITEN.includes(MENU.scr)) wallStrecke(g, now, W); else W.sk = null;
   W.tx.needsUpdate = true; }
 const WS = {}, WS_SEITEN = ['title', 'series', 'track', 'race'];
-function wallStrecke(g, now, W) { const k = S.track, R = SHOW.wr; if (!R) return; let o = WS[k]; if (!o) { o = WS[k] = new Image(); o.src = `textures/menue/st_${k}.webp`; } if (!o.complete || !o.width) return;
+function wallStrecke(g, now, W) { for (const q of ['f1', 'f2', 'kart']) if (!WS['wand_' + q]) (WS['wand_' + q] = new Image()).src = `textures/menue/wand_${q}.webp`;   /* schon auf der Startseite vorladen */ const k = MENU.scr === 'series' ? 'wand_' + (MENU.mode === 'career' ? MENU.startAs || 'kart' : SER) : S.track, R = SHOW.wr; if (!R) return; let o = WS[k]; if (!o) { o = WS[k] = new Image(); o.src = `textures/menue/${k.startsWith('wand_') ? k : 'st_' + k}.webp`; } if (!o.complete || !o.width) return;
   if (W.sk !== k) { W.sk = k; W.st0 = now; } const gl = now - W.st0 < .55, [x0, y0, x1, y1] = R, bw = x1 - x0, bh = y1 - y0, q = bw / bh, iq = o.width / o.height, sw = iq > q ? o.height * q : o.width, sh = iq > q ? o.height : o.width / q;
   g.save(); g.beginPath(); g.rect(x0, y0, bw, bh); g.clip(); g.filter = 'saturate(1.35) contrast(1.08) brightness(1.1)'; const z = 1.04 + .02 * Math.sin(now * .25), zw = bw * z, zh = bh * z;
   g.drawImage(o, (o.width - sw) / 2, (o.height - sh) / 2, sw, sh, x0 - (zw - bw) / 2, y0 - (zh - bh) / 2, zw, zh); g.filter = 'none';
@@ -21664,7 +21681,9 @@ function showroomSwap(flip) { if (!SHOW.old) return; for (const m of SHOW.old) {
   if (flip) { const st = SHOW.stage; st.updateMatrixWorld(); const W = SHOW.cp.clone().applyMatrix4(st.matrixWorld), ph = (SHOW.phi = (SHOW.phi || 0) - SHOW_SW), c = Math.cos(ph), sn = Math.sin(ph); st.rotation.y = ph; st.position.set(W.x - (SHOW.cp.x * c + SHOW.cp.z * sn), 0, W.z - (-SHOW.cp.x * sn + SHOW.cp.z * c)); st.updateMatrixWorld(true); }
   if (SHOW.pendWall) { showroomWall(SHOW.pendWall, null); SHOW.pendWall = null; } showroomPick(); }
 // Spiegelung am Boden: das Auto noch einmal, an der Bodenebene gespiegelt, unter dem leicht durchscheinenden Hallenboden
-function showroomMirror(m) { const r = m.g.clone(true); r.position.set(0, 0, 0); r.rotation.set(0, 0, 0); r.scale.set(1, -1, 1); r.traverse(o => { o.castShadow = false; o.receiveShadow = false; if (o.isSprite) o.visible = false; }); m.g.add(r); }
+function showroomMirror(m) { const ud = []; m.g.traverse(o => { ud.push([o, o.userData]); o.userData = {}; });   /* three.js kopiert userData über JSON, bei Kart und F2 rund 300 ms */
+  let r; try { r = m.g.clone(true); } finally { for (const [o, u] of ud) o.userData = u; } let un = 0; r.traverse(o => { o.userData = { ...ud[un++][1] }; });
+  r.position.set(0, 0, 0); r.rotation.set(0, 0, 0); r.scale.set(1, -1, 1); r.traverse(o => { o.castShadow = false; o.receiveShadow = false; if (o.isSprite) o.visible = false; }); m.g.add(r); }
 // Teamwechsel: die Kamera wird seitlich um das Auto versetzt und schwenkt weich an ihren Platz zurück
 function showroomSwing() {}
 // Hauptmenü mit laufender Karriere: das Karriere-Auto (Klasse, Team, eigener Helm) – unabhängig davon, was im Schnellen Spiel gewählt ist
@@ -21685,11 +21704,12 @@ function showroomFrame(dt) {
   if (SHOW.scr !== scr) { SHOW.scr = scr; showroomPick(); }
   { const ziel = scr === 'race' ? SHOW_ROT - Math.PI / 2 + .42 : SHOW_ROT, kd = 1 - Math.exp(-dt * 3); for (const m of SHOW.cars) m.g.rotation.y += (ziel - m.g.rotation.y) * kd; }
   SHOW.wT = (SHOW.wT || 0) - dt; if (SHOW.wT <= 0) { SHOW.wT = 1 / 15; wallDraw(SHOW.t); }
+  if (SHOW.dunst) { const T = TEAMS[SHOW.team], c = (SHOW.dcol ||= new THREE.Color()); if (WS_SEITEN.includes(MENU.scr) || !T) c.set(0x59626e); else c.set(uiCol(T)); for (const m of SHOW.dunst) { m.material.map.offset.x = (m.material.map.offset.x + dt * m.userData.v) % 1; m.material.color.lerp(c, Math.min(1, dt * 4)); } }
   if (SHOW.sweep) SHOW.sweep.offset.x = (SHOW.sweep.offset.x - dt * 0.035) % 1;
   let ox = 0, oy = 0;
   if (scr === 'driver') { _sp.set(-34, 1.25, 1.22); _st.set(0, 0.6, 1.22); }                       // frontal auf beide Autos
-  else if (scr === 'track') { _sp.set(-0.4, 1.46, 21.4); _st.set(-0.4, 0.6, 0); ox = -0.175; oy = 0.06; }   // genau von der Seite, Auto rechts neben der Infotafel
-  else if (scr === 'title' || scr === 'series' || scr === 'race') { _sp.set(-0.4, 1.9, 24); _st.set(-0.4, 0.9, 0); ox = scr === 'race' ? -0.25 : -0.2; oy = 0.02; if (scr === 'race') { _sp.y = 2.7; _sp.z = 21; ox = -0.22; } }
+  else if (scr === 'track') { _sp.set(-0.4, 1.7, 27.5); _st.set(-0.4, 0.6, 0); ox = -0.225; oy = 0.04; }   // genau von der Seite, Auto rechts neben der Infotafel
+  else if (scr === 'title' || scr === 'series' || scr === 'race') { _sp.set(-0.4, 1.9, 24); _st.set(-0.4, 0.9, 0); ox = scr === 'race' ? -0.25 : -0.2; oy = 0.02; if (scr === 'race') { _sp.y = 2.7; _sp.z = 22.5; ox = -0.22; oy = -0.06; } }
   else { _sp.set(-14.4, 1.05, 17.2); _st.set(-0.35, 0.55, 0); oy = 0.03; }   /* flacher Blickwinkel: Kamera knapp über Radhöhe */                              // Teamwahl: nah, schräg von vorn
   _sp.x += Math.sin(t * 0.27) * 0.5; _sp.y += Math.sin(t * 0.19) * 0.1; _sp.z += Math.cos(t * 0.23) * 0.4;   // leichtes Schweben – nie ganz statisch
   wallZiel(scr, _sp, _st, ox, oy, W2, H2);
@@ -21730,8 +21750,9 @@ $('#go').addEventListener('click', () => {
   /* Ist noch nicht (oder für ein anderes Starterfeld/Auto) vorgewärmt, läuft das Vorwärmen jetzt – dann aber hinter dem Ladebildschirm statt mit stehendem Bild */
   const launch = () => { const wk = wxPick(), nw = wk !== WX.cur || WX.bid !== BID; placeOnGrid();   /* Wetter für dieses Rennen: gewählt, ausgelost oder aus der Karriere */
     if (nw || (warmKey() !== WARM_KEY && !window.__noWarm)) { loading(true); if (wk !== WX.cur) $('#ldTxt').textContent = wk === 'dry' ? 'Strecke trocknet ab' : 'Regen zieht auf';
-      setTimeout(() => { try { if (nw) { applyWeather(wk); placeOnGrid(); } startRace(); } finally { loading(false); } }, 40); } else startRace(); };
-  const go = () => { if (ROAD_WAIT) { const w = ROAD_WAIT; ROAD_WAIT = null; Promise.race([w, new Promise(r => setTimeout(r, 2000))]).then(launch); } else launch(); };   /* Asphalt-Foto erst fertig laden: sonst wird das Fahrbahn-Material mitten im Start neu übersetzt */
+      setTimeout(() => { try { if (nw) { applyWeather(wk); placeOnGrid(); } startRace(); } finally { loading(false); } }, 40); } else try { startRace(); } finally { loading(false); } };   /* auch ohne weiteres Vorwärmen das Ladebild wegnehmen */
+  const go0 = () => { if (ROAD_WAIT) { const w = ROAD_WAIT; ROAD_WAIT = null; Promise.race([w, new Promise(r => setTimeout(r, 2000))]).then(launch); } else launch(); };   /* Asphalt-Foto erst fertig laden: sonst wird das Fahrbahn-Material mitten im Start neu übersetzt */
+  const go = () => { if (TRK === TRACKS[S.track] && !GFXALT) return go0(); loading(true); wzLaden(S.track).then(() => setTimeout(() => { let ok = false; try { wxPreset(); buildTrack(S.track); GFXALT = false; placeOnGrid(); warmRace(); ok = true; } finally { if (!ok) loading(false); } go0(); }, 30)); };   /* Strecke erst jetzt bauen und vorwärmen, das Ladebild bleibt bis zum Start stehen */
   const hd = byCode(S.driver);   // Klassiker: erst starten, wenn das Modell geladen ist (sonst führe eine leere Hülle, und die Shader kämen mitten im Rennen)
   if (hd && HIST_CAR[hd.team] && !HIST.tpl[hd.team]) { loading(true); $('#ldTxt').textContent = 'Klassiker wird geladen'; histLoad(hd.team).then(T => { loading(false); if (T) go(); else toast('Klassiker konnte nicht geladen werden – Internetverbindung prüfen'); }); return; }
   go();
@@ -21744,6 +21765,7 @@ function ladeBild() {
   z.innerHTML = (art ? `<span>${art}</span>, ` : '') + `<span>${TEAMS[d.team].name}</span>, <span>${d.name}</span>` + (art ? '' : `, <span>Startplatz ${S.grid}</span>`);
   let l = $('#ldLand'); if (!l) { l = document.createElement('div'); l.id = 'ldLand'; $('#ldTrk').after(l); }
   l.textContent = t.land || '';
+  let m = $('#ldMap'); if (!m) { m = document.createElement('canvas'); m.id = 'ldMap'; m.width = 900; m.height = 620; L.prepend(m); } trkMap(m, t, '#fff', 9, 64);
   L.style.setProperty('--foto', `url("textures/menue/st_${S.track}.webp")`);
 }
 function loading(on) { if (on) { ladeBild(); const t = typeof TRACKS !== 'undefined' && TRACKS[S.track]; $('#ldTrk').textContent = t ? t.name : ''; $('#ldTxt').textContent = 'Strecke wird geladen'; }   /* beim Spielstart steht „Wird geladen“ (aus dem HTML), danach beim Streckenbau „Strecke wird geladen“ */ $('#loading').classList.toggle('hidden', !on); }
@@ -21756,7 +21778,7 @@ addEventListener('appinstalled', () => $('#install').classList.add('hidden'));
 if (isIOS && !standalone) $('#sub').textContent = 'iPhone: Teilen → „Zum Home-Bildschirm“ für die App';
 // Updates: Der Service Worker sucht beim Start und beim Zurückkehren in die App nach einer neuen Version.
 // Ist eine da, wird sie geladen und das Spiel im Menü einmal neu gestartet (nie mitten im Rennen); danach kurzer Hinweis.
-const VERSION = '3.34'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
+const VERSION = '3.35'; { const el = document.getElementById('verNo'); if (el) el.textContent = VERSION; }   /* Anzeige unten rechts folgt immer der Versionskonstante */
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.classList.add('on'), 30); setTimeout(() => { d.classList.remove('on'); setTimeout(() => d.remove(), 500); }, 3400); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;

@@ -36,26 +36,21 @@ function audit() {
     const shot = async name => { await p.evaluate(() => [...document.querySelectorAll('div')].filter(d => d.textContent.trim().startsWith('QC-Bot') && d.children.length < 4).forEach(d => d.style.display = 'none')); await W(450);
       const f = String(++nr).padStart(2, '0') + '_' + name; await p.screenshot({ path: path.join(dir, f + '.png') }); F[f] = await p.evaluate(audit); };
     const auf = async (name, c) => { const r = await ev(c + ';1').catch(e => 'FEHLER ' + String(e).slice(0, 90)); if (r !== 1) console.log('  ' + name + ': ' + r); await W(350); await shot(name); };
-    // Schnelles Rennen, Zeitfahren, Auto je Serie, Strecke
-    await auf('start', "m3zeig('start')");
-    for (const m of ['race', 'tt']) await auf('rennen_' + m, `S.mode = '${m}'; m3zeig('rennen')`); await ev("S.mode = 'race'; 1");
-    await auf('auto', "m3zeig('auto')"); await auf('strecke', "m3zeig('strecke')");
-    // Einstellungen, längster Liedtitel
-    await ev(`raceSongName = () => 'FRED AGAIN.. X SWEDISH HOUSE MAFIA – TURN ON THE LIGHTS AGAIN.. (FEAT. FUTURE) [VISUALISER]'; m3zeig('start'); 1`);
-    await p.evaluate(() => document.querySelector('.m3s [data-m=einst]').click()); await W(300);
-    for (const t of ['bild', 'ton', 'steuer', 'extra', 'stand', 'allg']) await auf('einst_' + t, `M3A.bereich('${t}')`);
-    await ev('M3A.einstZu(); 1');
-    // Karriere: neu, Klassen, Saison mit allen Reitern
-    await auf('karriere_neu', "CAREER = null; showScreen('name')");
-    await auf('klasse', "MENU.mode = 'race'; showScreen('series')");
-    for (const t of ['kart', 'f1']) { await ev(`window.__season('${t}'); CAREER.up.earned = 60; 1`); await ev("m3zeig('saison'); 1"); await W(300);
-      for (const r of await p.evaluate(() => [...document.querySelectorAll('.m3s [data-m=kReiter]')].map(e => e.dataset.v))) await auf('saison_' + t + '_' + r, `M3A.kReiter('${r}')`); }
-    // F1 Hub
-    await ev("m3zeig('start'); 1"); await p.evaluate(() => document.querySelector('.m3s [data-m=hub]').click()); await W(900);
-    for (const r of ['f', 't', 'r', 'n']) await auf('hub_' + r, `M3A.hbR('${r}')`); await auf('hub_kalender', "M3A.hbR('k')"); await auf('hub_f2', "M3A.hbR('f'); M3A.hbSer('f2')"); await ev("M3A.hbSer('f1'); M3A.hbR('r'); 1"); await W(300); await auf('hub_ergebnis_auf', "document.querySelectorAll('#hub .xrs, #hub .xss').forEach(e => { e.open = true })"); await ev("document.querySelector('#hub').classList.add('hidden'); 1");
+    // Menü seit 3.34: Klasse, Team, Fahrer, Strecke, Rennen
+    await auf('start', "showScreen('title')"); await ev("MENU.mode = 'quick'; 1");
+    for (const k of ['series', 'team', 'driver']) { await auf(k, `showScreen('${k}')`); await W(900); }
+    await auf('strecke', "showScreen('track')"); for (const t of ['nos', 'yas', 'rbr']) await auf('strecke_' + t, `S.track = '${t}'; MENU.trkShown = ''; renderTracks(); renderTrackInfo()`);
+    await auf('rennen', "showScreen('race')");
+    // Karriere
+    await auf('karriere_neu', "MENU.mode = 'career'; CAREER = null; showScreen('name')");
+    for (const t of ['kart', 'f1']) { await ev(`window.__season('${t}'); CAREER.up.earned = 60; 1`); await auf('saison_' + t, "showScreen('season')"); }
+    // Einstellungen und F1 Hub
+    await ev("MENU.mode = 'quick'; showScreen('title'); 1"); await W(300);
+    await click('#tSettings'); await shot('einstellungen'); await ev("document.querySelector('#settings').classList.add('hidden'); 1");
+    await click('#tHub'); await W(900); await shot('hub'); await ev("document.querySelector('#hub').classList.add('hidden'); 1");
     // Rennen: Pause und Ergebnis
     if (!norace) { await ev("CHP = null; 1"); await p.evaluate(() => window.__race('Wackersdorf', 'kart')); await W(1500); await auf('pause', 'pause()'); await ev('resume(); 1'); await p.evaluate(() => window.__results()); await W(700); await shot('ergebnis');
-      await p.evaluate(() => { const e = document.querySelector('.m3s [data-m=alle]'); if (e) e.click(); }); await shot('ergebnis_alle'); }
+    }
     if (en) { const o = await p.evaluate(() => [...window.__spOffen]); fs.writeFileSync(path.join(dir, 'offen.json'), JSON.stringify(o, null, 1)); console.log('  ohne Übersetzung: ' + o.length);  }
     fs.writeFileSync(path.join(dir, 'befunde.json'), JSON.stringify(F, null, 1));
     const n = Object.values(F).reduce((s, x) => s + x.length, 0); console.log(w + 'x' + h + ': ' + nr + ' Bildschirme, ' + n + ' Befunde');

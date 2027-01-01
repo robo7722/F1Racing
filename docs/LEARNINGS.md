@@ -817,6 +817,13 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Knopf im Rennen reagiert nicht, während man lenkt:** `click` gibt es nur für den ersten Finger. Knöpfe, die man beim Fahren braucht, auf `pointerdown` legen und den nachfolgenden `click` desselben Fingers übergehen. Prüfen mit `tools/menue/mehrfinger.js`.
 - **Knopf ohne eigene Seite dahinter** („Helm ansehen“ öffnete die alte Oberfläche ohne Rückweg): nach jedem Menüumbau jede Schaltfläche einmal anklicken.
 
+### Menü nach dem Handytest (3.35, 01.01.2027)
+- **Erst einstellen, dann laden (Nutzer):** Die Strecke wird erst mit „Rennen starten“ gebaut, nicht schon beim Wechsel auf die Rennseite.
+- **Hänger beim Klassenwechsel:** Auswahl sofort anzeigen, Auto danach bauen (`MENU.serBau`), alle Klassen im Hintergrund vorbereiten (`showroomPreload`). Gemessen in der Cloud: längstes Bild 1.920 auf höchstens 523 ms, am Handy zu bestätigen.
+- **Ladebild blieb über dem Rennen stehen:** Nach jeder Änderung am Startablauf Kart, Formel 1, Legende und Karriere bis ins Rennen fahren, dazu ein zweites Rennen auf anderer Strecke.
+- **Senkrechte Kante im Dunst des Studios:** Nicht das Ende der Schwade, sondern die zweite Wand bei x 8,5 schnitt sie ab. Zuerst die Lage aller Flächen ausgeben, dann ändern.
+- **Streckenbilder ohne fremde Autos,** auch kleine in der Ferne; vergrößert ansehen.
+
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
 - Autolack 2026 kommt aus der gebackenen Textur, nicht aus dem Lack-Shader: Farbänderungen dort oder über `NASE_KANTE`.
