@@ -823,6 +823,8 @@ Zuerst lesen, nach jedem Komprimieren und vor jeder neuen Strecke. Neue Fehler h
 - **Ladebild blieb über dem Rennen stehen:** Nach jeder Änderung am Startablauf Kart, Formel 1, Legende und Karriere bis ins Rennen fahren, dazu ein zweites Rennen auf anderer Strecke.
 - **Senkrechte Kante im Dunst des Studios:** Nicht das Ende der Schwade, sondern die zweite Wand bei x 8,5 schnitt sie ab. Zuerst die Lage aller Flächen ausgeben, dann ändern.
 - **Streckenbilder ohne fremde Autos,** auch kleine in der Ferne; vergrößert ansehen.
+- **„Die Bäume hängen in der Luft“ (Monaco, Nutzer 01.01.2027):** Zwei Pinien standen an der Kante der oberen Terrasse; von der Hafengeraden darunter endete der Stamm frei. Boden 0,7 m rund um jeden Stamm messen (`window.__pinOrt`, höchstens 0,2 m Abweichung) und von der tieferen Straße aus ansehen. Solche Fehler in der Strecke beheben, nicht nur ein anderes Bild nehmen.
+- **Streckenbild zeigt die markanteste Stelle,** nicht irgendeine Gerade: Wahrzeichen zuerst, siehe `tools/menue/streckenbilder.md`.
 
 ## Aus dem Vault und den Chat-Notizen übernommen (23.12.2026)
 - Tribünen von der Seite: nach zwei erfolglosen Versuchen die Bauweise wechseln, nicht weiter an der alten drehen.
